@@ -41,7 +41,7 @@
 
 using namespace ns3;
 
-NS_LOG_COMPONENT_DEFINE ("WifiPrimaryChannelsTest");
+NS_LOG_COMPONENT_DEFINE("WifiPrimaryChannelsTest");
 
 /**
  * \ingroup wifi-test
@@ -68,8 +68,8 @@ public:
    * \param channelWidth the operating channel width (in MHz)
    * \param useDistinctBssColors whether to set distinct BSS colors to BSSes
    */
-  WifiPrimaryChannelsTest (uint16_t channelWidth, bool useDistinctBssColors);
-  virtual ~WifiPrimaryChannelsTest ();
+  WifiPrimaryChannelsTest(uint16_t channelWidth, bool useDistinctBssColors);
+  virtual ~WifiPrimaryChannelsTest();
 
   /**
    * Callback invoked when PHY receives a PSDU to transmit. Used to print
@@ -80,8 +80,10 @@ public:
    * \param txVector the TX vector
    * \param txPowerW the tx power in Watts
    */
-  void
-  Transmit (std::string context, WifiConstPsduMap psduMap, WifiTxVector txVector, double txPowerW);
+  void Transmit(std::string context,
+                WifiConstPsduMap psduMap,
+                WifiTxVector txVector,
+                double txPowerW);
   /**
    * Have the AP of the given BSS transmit a SU PPDU using the given
    * transmission channel width
@@ -89,7 +91,7 @@ public:
    * \param bss the given BSS
    * \param txChannelWidth the given transmission channel width in MHz
    */
-  void SendDlSuPpdu (uint8_t bss, uint16_t txChannelWidth);
+  void SendDlSuPpdu(uint8_t bss, uint16_t txChannelWidth);
   /**
    * Have the AP of the given BSS transmit a MU PPDU using the given
    * transmission channel width and RU type
@@ -99,7 +101,7 @@ public:
    * \param ruType the given RU type
    * \param nRus the number of RUs
    */
-  void SendDlMuPpdu (uint8_t bss, uint16_t txChannelWidth, HeRu::RuType ruType, std::size_t nRus);
+  void SendDlMuPpdu(uint8_t bss, uint16_t txChannelWidth, HeRu::RuType ruType, std::size_t nRus);
   /**
    * Have the AP of the given BSS transmit a Basic Trigger Frame. This method calls
    * DoSendHeTbPpdu to actually have STAs transmit HE TB PPDUs using the given
@@ -110,7 +112,7 @@ public:
    * \param ruType the given RU type
    * \param nRus the number of RUs
    */
-  void SendHeTbPpdu (uint8_t bss, uint16_t txChannelWidth, HeRu::RuType ruType, std::size_t nRus);
+  void SendHeTbPpdu(uint8_t bss, uint16_t txChannelWidth, HeRu::RuType ruType, std::size_t nRus);
   /**
    * Have the STAs of the given BSS transmit an HE TB PPDU using the given
    * transmission channel width and RU type
@@ -120,7 +122,7 @@ public:
    * \param ruType the given RU type
    * \param nRus the number of RUs
    */
-  void DoSendHeTbPpdu (uint8_t bss, uint16_t txChannelWidth, HeRu::RuType ruType, std::size_t nRus);
+  void DoSendHeTbPpdu(uint8_t bss, uint16_t txChannelWidth, HeRu::RuType ruType, std::size_t nRus);
   /**
    * Callback invoked when a station receives a DL PPDU.
    *
@@ -131,12 +133,12 @@ public:
    * \param txVector TxVector of the received PSDU
    * \param perMpduStatus per MPDU reception status
    */
-  void ReceiveDl (uint8_t bss,
-                  uint8_t station,
-                  Ptr<WifiPsdu> psdu,
-                  RxSignalInfo rxSignalInfo,
-                  WifiTxVector txVector,
-                  std::vector<bool> perMpduStatus);
+  void ReceiveDl(uint8_t bss,
+                 uint8_t station,
+                 Ptr<WifiPsdu> psdu,
+                 RxSignalInfo rxSignalInfo,
+                 WifiTxVector txVector,
+                 std::vector<bool> perMpduStatus);
   /**
    * Callback invoked when an AP receives an UL PPDU.
    *
@@ -146,15 +148,15 @@ public:
    * \param txVector TxVector of the received PSDU
    * \param perMpduStatus per MPDU reception status
    */
-  void ReceiveUl (uint8_t bss,
-                  Ptr<WifiPsdu> psdu,
-                  RxSignalInfo rxSignalInfo,
-                  WifiTxVector txVector,
-                  std::vector<bool> perMpduStatus);
+  void ReceiveUl(uint8_t bss,
+                 Ptr<WifiPsdu> psdu,
+                 RxSignalInfo rxSignalInfo,
+                 WifiTxVector txVector,
+                 std::vector<bool> perMpduStatus);
   /**
    * Check that all stations associated with an AP.
    */
-  void CheckAssociation (void);
+  void CheckAssociation(void);
   /**
    * Check that (i) all stations belonging to the given BSSes received the SU PPDUs
    * transmitted over the given channel width; and (ii) all stations belonging to
@@ -165,7 +167,7 @@ public:
    * \param txBss the set of BSSes that transmitted an SU PPDU
    * \param txChannelWidth the given transmission channel width in MHz
    */
-  void CheckReceivedSuPpdus (std::set<uint8_t> txBss, uint16_t txChannelWidth);
+  void CheckReceivedSuPpdus(std::set<uint8_t> txBss, uint16_t txChannelWidth);
   /**
    * Check that (i) all stations/APs belonging to the given BSSes received the DL/UL MU PPDUs
    * transmitted over the given channel width and RU width; and (ii) stations/APs belonging to
@@ -179,11 +181,11 @@ public:
    * \param nRus the number of RUs
    * \param isDlMu true for DL MU PPDU, false for HE TB PPDU
    */
-  void CheckReceivedMuPpdus (std::set<uint8_t> txBss,
-                             uint16_t txChannelWidth,
-                             HeRu::RuType ruType,
-                             std::size_t nRus,
-                             bool isDlMu);
+  void CheckReceivedMuPpdus(std::set<uint8_t> txBss,
+                            uint16_t txChannelWidth,
+                            HeRu::RuType ruType,
+                            std::size_t nRus,
+                            bool isDlMu);
   /**
    * Check that (i) all stations belonging to the given BSSes received the transmitted
    * Trigger Frame; and (ii) all stations belonging to the other BSSes did not receive
@@ -193,11 +195,11 @@ public:
    * \param txBss the set of BSSes that transmitted a Trigger Frame
    * \param txChannelWidth the given transmission channel width in MHz
    */
-  void CheckReceivedTriggerFrames (std::set<uint8_t> txBss, uint16_t txChannelWidth);
+  void CheckReceivedTriggerFrames(std::set<uint8_t> txBss, uint16_t txChannelWidth);
 
 private:
-  void DoSetup (void) override;
-  void DoRun (void) override;
+  void DoSetup(void) override;
+  void DoRun(void) override;
 
   uint16_t m_channelWidth;                      ///< operating channel width in MHz
   bool m_useDistinctBssColors;                  ///< true to set distinct BSS colors to BSSes
@@ -215,327 +217,317 @@ private:
   Time m_triggerTxDuration;                 ///< TX duration for Basic Trigger Frame
 };
 
-WifiPrimaryChannelsTest::WifiPrimaryChannelsTest (uint16_t channelWidth, bool useDistinctBssColors)
-    : TestCase ("Check correct transmissions for various primary channel settings"),
-      m_channelWidth (channelWidth),
-      m_useDistinctBssColors (useDistinctBssColors)
+WifiPrimaryChannelsTest::WifiPrimaryChannelsTest(uint16_t channelWidth, bool useDistinctBssColors)
+    : TestCase("Check correct transmissions for various primary channel settings"),
+      m_channelWidth(channelWidth),
+      m_useDistinctBssColors(useDistinctBssColors)
 {
 }
 
-WifiPrimaryChannelsTest::~WifiPrimaryChannelsTest ()
+WifiPrimaryChannelsTest::~WifiPrimaryChannelsTest()
 {
 }
 
-void
-WifiPrimaryChannelsTest::Transmit (std::string context,
-                                   WifiConstPsduMap psduMap,
-                                   WifiTxVector txVector,
-                                   double txPowerW)
+void WifiPrimaryChannelsTest::Transmit(std::string context,
+                                       WifiConstPsduMap psduMap,
+                                       WifiTxVector txVector,
+                                       double txPowerW)
 {
   for (const auto& psduPair : psduMap)
-    {
-      std::stringstream ss;
+  {
+    std::stringstream ss;
 
-      if (psduPair.first != SU_STA_ID)
-        {
-          ss << " STA-ID " << psduPair.first;
-        }
-      ss << " " << psduPair.second->GetHeader (0).GetTypeString () << " seq "
-         << psduPair.second->GetHeader (0).GetSequenceNumber () << " from "
-         << psduPair.second->GetAddr2 () << " to " << psduPair.second->GetAddr1 ();
-      NS_LOG_INFO (ss.str ());
+    if (psduPair.first != SU_STA_ID)
+    {
+      ss << " STA-ID " << psduPair.first;
     }
-  NS_LOG_INFO (" TXVECTOR " << txVector);
+    ss << " " << psduPair.second->GetHeader(0).GetTypeString() << " seq "
+       << psduPair.second->GetHeader(0).GetSequenceNumber() << " from "
+       << psduPair.second->GetAddr2() << " to " << psduPair.second->GetAddr1();
+    NS_LOG_INFO(ss.str());
+  }
+  NS_LOG_INFO(" TXVECTOR " << txVector);
 }
 
-void
-WifiPrimaryChannelsTest::ReceiveDl (uint8_t bss,
-                                    uint8_t station,
-                                    Ptr<WifiPsdu> psdu,
-                                    RxSignalInfo rxSignalInfo,
-                                    WifiTxVector txVector,
-                                    std::vector<bool> perMpduStatus)
+void WifiPrimaryChannelsTest::ReceiveDl(uint8_t bss,
+                                        uint8_t station,
+                                        Ptr<WifiPsdu> psdu,
+                                        RxSignalInfo rxSignalInfo,
+                                        WifiTxVector txVector,
+                                        std::vector<bool> perMpduStatus)
 {
-  if (psdu->GetNMpdus () == 1)
-    {
-      const WifiMacHeader& hdr = psdu->GetHeader (0);
+  if (psdu->GetNMpdus() == 1)
+  {
+    const WifiMacHeader& hdr = psdu->GetHeader(0);
 
-      if (hdr.IsQosData () || hdr.IsTrigger ())
-        {
-          NS_LOG_INFO ("RECEIVED BY BSS=" << +bss << " STA=" << +station << "  " << *psdu);
-          // the MAC received a PSDU from the PHY
-          NS_TEST_EXPECT_MSG_EQ (m_received[bss].test (station),
-                                 false,
-                                 "Station [" << +bss << "][" << +station
-                                             << "] received a frame twice");
-          m_received[bss].set (station);
-          // check if we are the intended destination of the PSDU
-          auto dev = DynamicCast<WifiNetDevice> (m_staDevices[bss].Get (station));
-          if ((hdr.IsQosData () && hdr.GetAddr1 () == dev->GetMac ()->GetAddress ())
-              || (hdr.IsTrigger () && hdr.GetAddr1 () == Mac48Address::GetBroadcast ()))
-            {
-              NS_TEST_EXPECT_MSG_EQ (m_processed[bss].test (station),
-                                     false,
-                                     "Station [" << +bss << "][" << +station
-                                                 << "] processed a frame twice");
-              m_processed[bss].set (station);
-            }
-        }
+    if (hdr.IsQosData() || hdr.IsTrigger())
+    {
+      NS_LOG_INFO("RECEIVED BY BSS=" << +bss << " STA=" << +station << "  " << *psdu);
+      // the MAC received a PSDU from the PHY
+      NS_TEST_EXPECT_MSG_EQ(m_received[bss].test(station),
+                            false,
+                            "Station [" << +bss << "][" << +station << "] received a frame twice");
+      m_received[bss].set(station);
+      // check if we are the intended destination of the PSDU
+      auto dev = DynamicCast<WifiNetDevice>(m_staDevices[bss].Get(station));
+      if ((hdr.IsQosData() && hdr.GetAddr1() == dev->GetMac()->GetAddress()) ||
+          (hdr.IsTrigger() && hdr.GetAddr1() == Mac48Address::GetBroadcast()))
+      {
+        NS_TEST_EXPECT_MSG_EQ(m_processed[bss].test(station),
+                              false,
+                              "Station [" << +bss << "][" << +station
+                                          << "] processed a frame twice");
+        m_processed[bss].set(station);
+      }
     }
+  }
 }
 
-void
-WifiPrimaryChannelsTest::ReceiveUl (uint8_t bss,
-                                    Ptr<WifiPsdu> psdu,
-                                    RxSignalInfo rxSignalInfo,
-                                    WifiTxVector txVector,
-                                    std::vector<bool> perMpduStatus)
+void WifiPrimaryChannelsTest::ReceiveUl(uint8_t bss,
+                                        Ptr<WifiPsdu> psdu,
+                                        RxSignalInfo rxSignalInfo,
+                                        WifiTxVector txVector,
+                                        std::vector<bool> perMpduStatus)
 {
   // if the BSS color is zero, this AP might receive the frame sent by another AP. Given that
   // stations only send TB PPDUs, we ignore this frame if the TX vector is not UL MU.
-  if (psdu->GetNMpdus () == 1 && psdu->GetHeader (0).IsQosData () && txVector.IsUlMu ())
-    {
-      auto dev = DynamicCast<WifiNetDevice> (m_apDevices.Get (bss));
+  if (psdu->GetNMpdus() == 1 && psdu->GetHeader(0).IsQosData() && txVector.IsUlMu())
+  {
+    auto dev = DynamicCast<WifiNetDevice>(m_apDevices.Get(bss));
 
-      uint16_t staId = txVector.GetHeMuUserInfoMap ().begin ()->first;
-      uint8_t station = staId - 1;
-      NS_LOG_INFO ("RECEIVED FROM BSSID=" << psdu->GetHeader (0).GetAddr3 () << " STA=" << +station
-                                          << "  " << *psdu);
-      // the MAC received a PSDU containing a QoS data frame from the PHY
-      NS_TEST_EXPECT_MSG_EQ (m_received[bss].test (station),
-                             false,
-                             "AP of BSS " << +bss << " received a frame from station " << +station
-                                          << " twice");
-      m_received[bss].set (station);
-      // check if we are the intended destination of the PSDU
-      if (psdu->GetHeader (0).GetAddr1 () == dev->GetMac ()->GetAddress ())
-        {
-          NS_TEST_EXPECT_MSG_EQ (m_processed[bss].test (station),
-                                 false,
-                                 "AP of BSS " << +bss << " received a frame from station "
-                                              << +station << " twice");
-          m_processed[bss].set (station);
-        }
+    uint16_t staId = txVector.GetHeMuUserInfoMap().begin()->first;
+    uint8_t station = staId - 1;
+    NS_LOG_INFO("RECEIVED FROM BSSID=" << psdu->GetHeader(0).GetAddr3() << " STA=" << +station
+                                       << "  " << *psdu);
+    // the MAC received a PSDU containing a QoS data frame from the PHY
+    NS_TEST_EXPECT_MSG_EQ(m_received[bss].test(station),
+                          false,
+                          "AP of BSS " << +bss << " received a frame from station " << +station
+                                       << " twice");
+    m_received[bss].set(station);
+    // check if we are the intended destination of the PSDU
+    if (psdu->GetHeader(0).GetAddr1() == dev->GetMac()->GetAddress())
+    {
+      NS_TEST_EXPECT_MSG_EQ(m_processed[bss].test(station),
+                            false,
+                            "AP of BSS " << +bss << " received a frame from station " << +station
+                                         << " twice");
+      m_processed[bss].set(station);
     }
+  }
 }
 
-void
-WifiPrimaryChannelsTest::DoSetup (void)
+void WifiPrimaryChannelsTest::DoSetup(void)
 {
-  RngSeedManager::SetSeed (1);
-  RngSeedManager::SetRun (40);
+  RngSeedManager::SetSeed(1);
+  RngSeedManager::SetRun(40);
   int64_t streamNumber = 100;
   uint8_t channelNum;
 
   // we create as many stations per BSS as the number of 26-tone RUs in a channel
   // of the configured width
   switch (m_channelWidth)
-    {
-    case 20:
-      m_nStationsPerBss = 9;
-      channelNum = 36;
-      break;
-    case 40:
-      m_nStationsPerBss = 18;
-      channelNum = 38;
-      break;
-    case 80:
-      m_nStationsPerBss = 37;
-      channelNum = 42;
-      break;
-    case 160:
-      m_nStationsPerBss = 74;
-      channelNum = 50;
-      break;
-    default:
-      NS_ABORT_MSG ("Channel width (" << m_channelWidth << ") not allowed");
-    }
+  {
+  case 20:
+    m_nStationsPerBss = 9;
+    channelNum = 36;
+    break;
+  case 40:
+    m_nStationsPerBss = 18;
+    channelNum = 38;
+    break;
+  case 80:
+    m_nStationsPerBss = 37;
+    channelNum = 42;
+    break;
+  case 160:
+    m_nStationsPerBss = 74;
+    channelNum = 50;
+    break;
+  default:
+    NS_ABORT_MSG("Channel width (" << m_channelWidth << ") not allowed");
+  }
 
   // we create as many BSSes as the number of 20 MHz subchannels
   m_nBss = m_channelWidth / 20;
 
   NodeContainer wifiApNodes;
-  wifiApNodes.Create (m_nBss);
+  wifiApNodes.Create(m_nBss);
 
-  std::vector<NodeContainer> wifiStaNodes (m_nBss);
+  std::vector<NodeContainer> wifiStaNodes(m_nBss);
   for (auto& container : wifiStaNodes)
-    {
-      container.Create (m_nStationsPerBss);
-    }
+  {
+    container.Create(m_nStationsPerBss);
+  }
 
-  Ptr<MultiModelSpectrumChannel> spectrumChannel = CreateObject<MultiModelSpectrumChannel> ();
-  Ptr<FriisPropagationLossModel> lossModel = CreateObject<FriisPropagationLossModel> ();
-  spectrumChannel->AddPropagationLossModel (lossModel);
-  Ptr<ConstantSpeedPropagationDelayModel> delayModel
-      = CreateObject<ConstantSpeedPropagationDelayModel> ();
-  spectrumChannel->SetPropagationDelayModel (delayModel);
+  Ptr<MultiModelSpectrumChannel> spectrumChannel = CreateObject<MultiModelSpectrumChannel>();
+  Ptr<FriisPropagationLossModel> lossModel = CreateObject<FriisPropagationLossModel>();
+  spectrumChannel->AddPropagationLossModel(lossModel);
+  Ptr<ConstantSpeedPropagationDelayModel> delayModel =
+      CreateObject<ConstantSpeedPropagationDelayModel>();
+  spectrumChannel->SetPropagationDelayModel(delayModel);
 
   SpectrumWifiPhyHelper phy;
-  phy.SetChannel (spectrumChannel);
+  phy.SetChannel(spectrumChannel);
 
   WifiHelper wifi;
-  wifi.SetStandard (WIFI_STANDARD_80211ax);
-  wifi.SetRemoteStationManager ("ns3::ConstantRateWifiManager");
+  wifi.SetStandard(WIFI_STANDARD_80211ax);
+  wifi.SetRemoteStationManager("ns3::ConstantRateWifiManager");
 
   WifiMacHelper mac;
-  mac.SetType ("ns3::StaWifiMac",
-               "Ssid",
-               SsidValue (Ssid ("non-existent-ssid")),
-               "MaxMissedBeacons",
-               UintegerValue (20),
-               "WaitBeaconTimeout",
-               TimeValue (MicroSeconds (102400))); // same as BeaconInterval
+  mac.SetType("ns3::StaWifiMac",
+              "Ssid",
+              SsidValue(Ssid("non-existent-ssid")),
+              "MaxMissedBeacons",
+              UintegerValue(20),
+              "WaitBeaconTimeout",
+              TimeValue(MicroSeconds(102400))); // same as BeaconInterval
 
   TupleValue<UintegerValue, UintegerValue, EnumValue, UintegerValue> channelValue;
 
   // Each BSS uses a distinct primary20 channel
   for (uint8_t bss = 0; bss < m_nBss; bss++)
-    {
-      channelValue.Set (
-          WifiPhy::ChannelTuple{ channelNum, m_channelWidth, WIFI_PHY_BAND_5GHZ, bss });
-      phy.Set ("ChannelSettings", channelValue);
+  {
+    channelValue.Set(WifiPhy::ChannelTuple{channelNum, m_channelWidth, WIFI_PHY_BAND_5GHZ, bss});
+    phy.Set("ChannelSettings", channelValue);
 
-      m_staDevices.push_back (wifi.Install (phy, mac, wifiStaNodes[bss]));
-    }
+    m_staDevices.push_back(wifi.Install(phy, mac, wifiStaNodes[bss]));
+  }
 
   for (uint8_t bss = 0; bss < m_nBss; bss++)
-    {
-      channelValue.Set (
-          WifiPhy::ChannelTuple{ channelNum, m_channelWidth, WIFI_PHY_BAND_5GHZ, bss });
-      phy.Set ("ChannelSettings", channelValue);
+  {
+    channelValue.Set(WifiPhy::ChannelTuple{channelNum, m_channelWidth, WIFI_PHY_BAND_5GHZ, bss});
+    phy.Set("ChannelSettings", channelValue);
 
-      mac.SetType ("ns3::ApWifiMac",
-                   "Ssid",
-                   SsidValue (Ssid ("wifi-ssid-" + std::to_string (bss))),
-                   "BeaconInterval",
-                   TimeValue (MicroSeconds (102400)),
-                   "EnableBeaconJitter",
-                   BooleanValue (false));
+    mac.SetType("ns3::ApWifiMac",
+                "Ssid",
+                SsidValue(Ssid("wifi-ssid-" + std::to_string(bss))),
+                "BeaconInterval",
+                TimeValue(MicroSeconds(102400)),
+                "EnableBeaconJitter",
+                BooleanValue(false));
 
-      m_apDevices.Add (wifi.Install (phy, mac, wifiApNodes.Get (bss)));
-    }
+    m_apDevices.Add(wifi.Install(phy, mac, wifiApNodes.Get(bss)));
+  }
 
   // Assign fixed streams to random variables in use
-  streamNumber = wifi.AssignStreams (m_apDevices, streamNumber);
+  streamNumber = wifi.AssignStreams(m_apDevices, streamNumber);
   for (uint8_t bss = 0; bss < m_nBss; bss++)
-    {
-      streamNumber = wifi.AssignStreams (m_staDevices[bss], streamNumber);
-    }
+  {
+    streamNumber = wifi.AssignStreams(m_staDevices[bss], streamNumber);
+  }
 
   // set BSS color
   if (m_useDistinctBssColors)
+  {
+    for (uint8_t bss = 0; bss < m_nBss; bss++)
     {
-      for (uint8_t bss = 0; bss < m_nBss; bss++)
-        {
-          auto dev = DynamicCast<WifiNetDevice> (m_apDevices.Get (bss));
-          dev->GetHeConfiguration ()->SetBssColor (bss + 1);
-        }
+      auto dev = DynamicCast<WifiNetDevice>(m_apDevices.Get(bss));
+      dev->GetHeConfiguration()->SetBssColor(bss + 1);
     }
+  }
 
   MobilityHelper mobility;
-  Ptr<ListPositionAllocator> positionAlloc = CreateObject<ListPositionAllocator> ();
+  Ptr<ListPositionAllocator> positionAlloc = CreateObject<ListPositionAllocator>();
 
-  positionAlloc->Add (Vector (0.0, 0.0, 0.0)); // all stations are co-located
-  mobility.SetPositionAllocator (positionAlloc);
+  positionAlloc->Add(Vector(0.0, 0.0, 0.0)); // all stations are co-located
+  mobility.SetPositionAllocator(positionAlloc);
 
-  mobility.SetMobilityModel ("ns3::ConstantPositionMobilityModel");
-  mobility.Install (wifiApNodes);
+  mobility.SetMobilityModel("ns3::ConstantPositionMobilityModel");
+  mobility.Install(wifiApNodes);
   for (uint8_t bss = 0; bss < m_nBss; bss++)
-    {
-      mobility.Install (wifiStaNodes[bss]);
-    }
+  {
+    mobility.Install(wifiStaNodes[bss]);
+  }
 
-  m_received.resize (m_nBss);
-  m_processed.resize (m_nBss);
+  m_received.resize(m_nBss);
+  m_processed.resize(m_nBss);
 
   // pre-compute the Basic Trigger Frame to send
-  auto apDev = DynamicCast<WifiNetDevice> (m_apDevices.Get (0));
+  auto apDev = DynamicCast<WifiNetDevice>(m_apDevices.Get(0));
 
   WifiMacHeader hdr;
-  hdr.SetType (WIFI_MAC_CTL_TRIGGER);
-  hdr.SetAddr1 (Mac48Address::GetBroadcast ());
+  hdr.SetType(WIFI_MAC_CTL_TRIGGER);
+  hdr.SetAddr1(Mac48Address::GetBroadcast());
   // Addr2 has to be set
-  hdr.SetSequenceNumber (1);
+  hdr.SetSequenceNumber(1);
 
-  Ptr<Packet> pkt = Create<Packet> ();
+  Ptr<Packet> pkt = Create<Packet>();
   CtrlTriggerHeader trigger;
-  trigger.SetType (TriggerFrameType::BASIC_TRIGGER);
-  pkt->AddHeader (trigger);
+  trigger.SetType(TriggerFrameType::BASIC_TRIGGER);
+  pkt->AddHeader(trigger);
 
-  m_triggerTxVector = WifiTxVector (OfdmPhy::GetOfdmRate6Mbps (),
-                                    0,
-                                    WIFI_PREAMBLE_LONG,
-                                    800,
-                                    1,
-                                    1,
-                                    0,
-                                    20,
-                                    false,
-                                    false,
-                                    false);
-  m_trigger = Create<WifiPsdu> (pkt, hdr);
+  m_triggerTxVector = WifiTxVector(OfdmPhy::GetOfdmRate6Mbps(),
+                                   0,
+                                   WIFI_PREAMBLE_LONG,
+                                   800,
+                                   1,
+                                   1,
+                                   0,
+                                   20,
+                                   false,
+                                   false,
+                                   false);
+  m_trigger = Create<WifiPsdu>(pkt, hdr);
 
-  m_triggerTxDuration
-      = WifiPhy::CalculateTxDuration (m_trigger->GetSize (),
-                                      m_triggerTxVector,
-                                      apDev->GetMac ()->GetWifiPhy ()->GetPhyBand ());
+  m_triggerTxDuration = WifiPhy::CalculateTxDuration(m_trigger->GetSize(),
+                                                     m_triggerTxVector,
+                                                     apDev->GetMac()->GetWifiPhy()->GetPhyBand());
 }
 
-void
-WifiPrimaryChannelsTest::DoRun (void)
+void WifiPrimaryChannelsTest::DoRun(void)
 {
   // schedule association requests at different times
   Ptr<WifiNetDevice> dev;
 
   for (uint16_t i = 0; i < m_nStationsPerBss; i++)
+  {
+    // association can be done in parallel over the multiple BSSes
+    for (uint8_t bss = 0; bss < m_nBss; bss++)
     {
-      // association can be done in parallel over the multiple BSSes
-      for (uint8_t bss = 0; bss < m_nBss; bss++)
-        {
-          dev = DynamicCast<WifiNetDevice> (m_staDevices[bss].Get (i));
-          Simulator::Schedule (i * MicroSeconds (102400),
-                               &WifiMac::SetSsid,
-                               dev->GetMac (),
-                               Ssid ("wifi-ssid-" + std::to_string (bss)));
-        }
+      dev = DynamicCast<WifiNetDevice>(m_staDevices[bss].Get(i));
+      Simulator::Schedule(i * MicroSeconds(102400),
+                          &WifiMac::SetSsid,
+                          dev->GetMac(),
+                          Ssid("wifi-ssid-" + std::to_string(bss)));
     }
+  }
 
   // just before sending the beacon preceding the last association, increase the beacon
   // interval (to the max allowed value) so that beacons do not interfere with data frames
   for (uint8_t bss = 0; bss < m_nBss; bss++)
-    {
-      dev = DynamicCast<WifiNetDevice> (m_apDevices.Get (bss));
-      auto mac = DynamicCast<ApWifiMac> (dev->GetMac ());
+  {
+    dev = DynamicCast<WifiNetDevice>(m_apDevices.Get(bss));
+    auto mac = DynamicCast<ApWifiMac>(dev->GetMac());
 
-      Simulator::Schedule ((m_nStationsPerBss - 1) * MicroSeconds (102400),
-                           &ApWifiMac::SetBeaconInterval,
-                           mac,
-                           MicroSeconds (1024 * 65535));
-    }
+    Simulator::Schedule((m_nStationsPerBss - 1) * MicroSeconds(102400),
+                        &ApWifiMac::SetBeaconInterval,
+                        mac,
+                        MicroSeconds(1024 * 65535));
+  }
 
-  m_time = (m_nStationsPerBss + 1) * MicroSeconds (102400);
+  m_time = (m_nStationsPerBss + 1) * MicroSeconds(102400);
 
-  Simulator::Schedule (m_time, &WifiPrimaryChannelsTest::CheckAssociation, this);
+  Simulator::Schedule(m_time, &WifiPrimaryChannelsTest::CheckAssociation, this);
 
   // we are done with association. We now intercept frames received by the
   // PHY layer on stations and APs, which will no longer be passed to the FEM.
   for (uint8_t bss = 0; bss < m_nBss; bss++)
+  {
+    for (uint8_t i = 0; i < m_nStationsPerBss; i++)
     {
-      for (uint8_t i = 0; i < m_nStationsPerBss; i++)
-        {
-          auto dev = DynamicCast<WifiNetDevice> (m_staDevices[bss].Get (i));
-          Simulator::Schedule (
-              m_time,
-              &WifiPhy::SetReceiveOkCallback,
-              dev->GetPhy (),
-              MakeCallback (&WifiPrimaryChannelsTest::ReceiveDl, this).TwoBind (bss, i));
-        }
-      auto dev = DynamicCast<WifiNetDevice> (m_apDevices.Get (bss));
-      Simulator::Schedule (m_time,
-                           &WifiPhy::SetReceiveOkCallback,
-                           dev->GetPhy (),
-                           MakeCallback (&WifiPrimaryChannelsTest::ReceiveUl, this).Bind (bss));
+      auto dev = DynamicCast<WifiNetDevice>(m_staDevices[bss].Get(i));
+      Simulator::Schedule(m_time,
+                          &WifiPhy::SetReceiveOkCallback,
+                          dev->GetPhy(),
+                          MakeCallback(&WifiPrimaryChannelsTest::ReceiveDl, this).TwoBind(bss, i));
     }
+    auto dev = DynamicCast<WifiNetDevice>(m_apDevices.Get(bss));
+    Simulator::Schedule(m_time,
+                        &WifiPhy::SetReceiveOkCallback,
+                        dev->GetPhy(),
+                        MakeCallback(&WifiPrimaryChannelsTest::ReceiveUl, this).Bind(bss));
+  }
 
   /*
    * We start generating (downlink) SU PPDUs.
@@ -605,7 +597,7 @@ WifiPrimaryChannelsTest::DoRun (void)
    * The transmission channel width reached the operating channel width, we are done.
    */
 
-  Time roundDuration = MilliSeconds (5); // upper bound on the duration of a round
+  Time roundDuration = MilliSeconds(5); // upper bound on the duration of a round
 
   // To have simultaneous transmissions on adjacent channels, just initialize
   // nRounds to 1 and nApsPerRound to m_channelWidth / 20. Of course, the test
@@ -613,33 +605,33 @@ WifiPrimaryChannelsTest::DoRun (void)
   for (uint16_t txChannelWidth = 20, nRounds = 2, nApsPerRound = m_channelWidth / 20 / 2;
        txChannelWidth <= m_channelWidth;
        txChannelWidth *= 2, nRounds *= 2, nApsPerRound /= 2)
+  {
+    nRounds = std::min<uint16_t>(nRounds, m_nBss);
+    nApsPerRound = std::max<uint16_t>(nApsPerRound, 1);
+
+    for (uint16_t round = 0; round < nRounds; round++)
     {
-      nRounds = std::min<uint16_t> (nRounds, m_nBss);
-      nApsPerRound = std::max<uint16_t> (nApsPerRound, 1);
+      std::set<uint8_t> txBss;
 
-      for (uint16_t round = 0; round < nRounds; round++)
-        {
-          std::set<uint8_t> txBss;
-
-          for (uint16_t i = 0; i < nApsPerRound; i++)
-            {
-              uint16_t ap = round + i * nRounds;
-              txBss.insert (ap);
-              Simulator::Schedule (m_time,
-                                   &WifiPrimaryChannelsTest::SendDlSuPpdu,
-                                   this,
-                                   ap,
-                                   txChannelWidth);
-            }
-          // check that the SU frames were correctly received
-          Simulator::Schedule (m_time + roundDuration,
-                               &WifiPrimaryChannelsTest::CheckReceivedSuPpdus,
-                               this,
-                               txBss,
-                               txChannelWidth);
-          m_time += roundDuration;
-        }
+      for (uint16_t i = 0; i < nApsPerRound; i++)
+      {
+        uint16_t ap = round + i * nRounds;
+        txBss.insert(ap);
+        Simulator::Schedule(m_time,
+                            &WifiPrimaryChannelsTest::SendDlSuPpdu,
+                            this,
+                            ap,
+                            txChannelWidth);
+      }
+      // check that the SU frames were correctly received
+      Simulator::Schedule(m_time + roundDuration,
+                          &WifiPrimaryChannelsTest::CheckReceivedSuPpdus,
+                          this,
+                          txBss,
+                          txChannelWidth);
+      m_time += roundDuration;
     }
+  }
 
   /*
    * Repeat the same scheme as before with DL MU transmissions. For each transmission
@@ -649,45 +641,45 @@ WifiPrimaryChannelsTest::DoRun (void)
   for (uint16_t txChannelWidth = 20, nRounds = 2, nApsPerRound = m_channelWidth / 20 / 2;
        txChannelWidth <= m_channelWidth;
        txChannelWidth *= 2, nRounds *= 2, nApsPerRound /= 2)
-    {
-      nRounds = std::min<uint16_t> (nRounds, m_nBss);
-      nApsPerRound = std::max<uint16_t> (nApsPerRound, 1);
+  {
+    nRounds = std::min<uint16_t>(nRounds, m_nBss);
+    nApsPerRound = std::max<uint16_t>(nApsPerRound, 1);
 
-      for (uint16_t round = 0; round < nRounds; round++)
+    for (uint16_t round = 0; round < nRounds; round++)
+    {
+      for (unsigned int type = 0; type < 7; type++)
+      {
+        HeRu::RuType ruType = static_cast<HeRu::RuType>(type);
+        std::size_t nRus = HeRu::GetNRus(txChannelWidth, ruType);
+        std::set<uint8_t> txBss;
+        if (nRus > 0)
         {
-          for (unsigned int type = 0; type < 7; type++)
-            {
-              HeRu::RuType ruType = static_cast<HeRu::RuType> (type);
-              std::size_t nRus = HeRu::GetNRus (txChannelWidth, ruType);
-              std::set<uint8_t> txBss;
-              if (nRus > 0)
-                {
-                  for (uint16_t i = 0; i < nApsPerRound; i++)
-                    {
-                      uint16_t ap = round + i * nRounds;
-                      txBss.insert (ap);
-                      Simulator::Schedule (m_time,
-                                           &WifiPrimaryChannelsTest::SendDlMuPpdu,
-                                           this,
-                                           ap,
-                                           txChannelWidth,
-                                           ruType,
-                                           nRus);
-                    }
-                  // check that the MU frame was correctly received
-                  Simulator::Schedule (m_time + roundDuration,
-                                       &WifiPrimaryChannelsTest::CheckReceivedMuPpdus,
-                                       this,
-                                       txBss,
-                                       txChannelWidth,
-                                       ruType,
-                                       nRus,
-                                       /* isDlMu */ true);
-                  m_time += roundDuration;
-                }
-            }
+          for (uint16_t i = 0; i < nApsPerRound; i++)
+          {
+            uint16_t ap = round + i * nRounds;
+            txBss.insert(ap);
+            Simulator::Schedule(m_time,
+                                &WifiPrimaryChannelsTest::SendDlMuPpdu,
+                                this,
+                                ap,
+                                txChannelWidth,
+                                ruType,
+                                nRus);
+          }
+          // check that the MU frame was correctly received
+          Simulator::Schedule(m_time + roundDuration,
+                              &WifiPrimaryChannelsTest::CheckReceivedMuPpdus,
+                              this,
+                              txBss,
+                              txChannelWidth,
+                              ruType,
+                              nRus,
+                              /* isDlMu */ true);
+          m_time += roundDuration;
         }
+      }
     }
+  }
 
   /*
    * Repeat the same scheme as before with UL MU transmissions. For each transmission
@@ -697,512 +689,499 @@ WifiPrimaryChannelsTest::DoRun (void)
   for (uint16_t txChannelWidth = 20, nRounds = 2, nApsPerRound = m_channelWidth / 20 / 2;
        txChannelWidth <= m_channelWidth;
        txChannelWidth *= 2, nRounds *= 2, nApsPerRound /= 2)
-    {
-      nRounds = std::min<uint16_t> (nRounds, m_nBss);
-      nApsPerRound = std::max<uint16_t> (nApsPerRound, 1);
+  {
+    nRounds = std::min<uint16_t>(nRounds, m_nBss);
+    nApsPerRound = std::max<uint16_t>(nApsPerRound, 1);
 
-      for (uint16_t round = 0; round < nRounds; round++)
+    for (uint16_t round = 0; round < nRounds; round++)
+    {
+      for (unsigned int type = 0; type < 7; type++)
+      {
+        HeRu::RuType ruType = static_cast<HeRu::RuType>(type);
+        std::size_t nRus = HeRu::GetNRus(txChannelWidth, ruType);
+        std::set<uint8_t> txBss;
+        if (nRus > 0)
         {
-          for (unsigned int type = 0; type < 7; type++)
-            {
-              HeRu::RuType ruType = static_cast<HeRu::RuType> (type);
-              std::size_t nRus = HeRu::GetNRus (txChannelWidth, ruType);
-              std::set<uint8_t> txBss;
-              if (nRus > 0)
-                {
-                  for (uint16_t i = 0; i < nApsPerRound; i++)
-                    {
-                      uint16_t ap = round + i * nRounds;
-                      txBss.insert (ap);
-                      Simulator::Schedule (m_time,
-                                           &WifiPrimaryChannelsTest::SendHeTbPpdu,
-                                           this,
-                                           ap,
-                                           txChannelWidth,
-                                           ruType,
-                                           nRus);
-                    }
-                  // check that Trigger Frames and TB PPDUs were correctly received
-                  Simulator::Schedule (m_time + m_triggerTxDuration
-                                           + MicroSeconds (10), /* during SIFS */
-                                       &WifiPrimaryChannelsTest::CheckReceivedTriggerFrames,
-                                       this,
-                                       txBss,
-                                       txChannelWidth);
-                  Simulator::Schedule (m_time + roundDuration,
-                                       &WifiPrimaryChannelsTest::CheckReceivedMuPpdus,
-                                       this,
-                                       txBss,
-                                       txChannelWidth,
-                                       ruType,
-                                       nRus,
-                                       /* isDlMu */ false);
-                  m_time += roundDuration;
-                }
-            }
+          for (uint16_t i = 0; i < nApsPerRound; i++)
+          {
+            uint16_t ap = round + i * nRounds;
+            txBss.insert(ap);
+            Simulator::Schedule(m_time,
+                                &WifiPrimaryChannelsTest::SendHeTbPpdu,
+                                this,
+                                ap,
+                                txChannelWidth,
+                                ruType,
+                                nRus);
+          }
+          // check that Trigger Frames and TB PPDUs were correctly received
+          Simulator::Schedule(m_time + m_triggerTxDuration + MicroSeconds(10), /* during SIFS */
+                              &WifiPrimaryChannelsTest::CheckReceivedTriggerFrames,
+                              this,
+                              txBss,
+                              txChannelWidth);
+          Simulator::Schedule(m_time + roundDuration,
+                              &WifiPrimaryChannelsTest::CheckReceivedMuPpdus,
+                              this,
+                              txBss,
+                              txChannelWidth,
+                              ruType,
+                              nRus,
+                              /* isDlMu */ false);
+          m_time += roundDuration;
         }
+      }
     }
+  }
 
   // Trace PSDUs passed to the PHY on all devices
-  Config::Connect ("/NodeList/*/DeviceList/*/$ns3::WifiNetDevice/Phy/PhyTxPsduBegin",
-                   MakeCallback (&WifiPrimaryChannelsTest::Transmit, this));
+  Config::Connect("/NodeList/*/DeviceList/*/$ns3::WifiNetDevice/Phy/PhyTxPsduBegin",
+                  MakeCallback(&WifiPrimaryChannelsTest::Transmit, this));
 
-  Simulator::Stop (m_time);
-  Simulator::Run ();
+  Simulator::Stop(m_time);
+  Simulator::Run();
 
-  Simulator::Destroy ();
+  Simulator::Destroy();
 }
 
-void
-WifiPrimaryChannelsTest::SendDlSuPpdu (uint8_t bss, uint16_t txChannelWidth)
+void WifiPrimaryChannelsTest::SendDlSuPpdu(uint8_t bss, uint16_t txChannelWidth)
 {
-  NS_LOG_INFO ("*** BSS " << +bss << " transmits on primary " << txChannelWidth << " MHz channel");
+  NS_LOG_INFO("*** BSS " << +bss << " transmits on primary " << txChannelWidth << " MHz channel");
 
-  auto apDev = DynamicCast<WifiNetDevice> (m_apDevices.Get (bss));
-  auto staDev = DynamicCast<WifiNetDevice> (m_staDevices[bss].Get (0));
+  auto apDev = DynamicCast<WifiNetDevice>(m_apDevices.Get(bss));
+  auto staDev = DynamicCast<WifiNetDevice>(m_staDevices[bss].Get(0));
 
-  uint8_t bssColor = apDev->GetHeConfiguration ()->GetBssColor ();
-  WifiTxVector txVector = WifiTxVector (HePhy::GetHeMcs8 (),
-                                        0,
-                                        WIFI_PREAMBLE_HE_SU,
-                                        800,
-                                        1,
-                                        1,
-                                        0,
-                                        txChannelWidth,
-                                        false,
-                                        false,
-                                        false,
-                                        bssColor);
+  uint8_t bssColor = apDev->GetHeConfiguration()->GetBssColor();
+  WifiTxVector txVector = WifiTxVector(HePhy::GetHeMcs8(),
+                                       0,
+                                       WIFI_PREAMBLE_HE_SU,
+                                       800,
+                                       1,
+                                       1,
+                                       0,
+                                       txChannelWidth,
+                                       false,
+                                       false,
+                                       false,
+                                       bssColor);
   WifiMacHeader hdr;
-  hdr.SetType (WIFI_MAC_QOSDATA);
-  hdr.SetQosTid (0);
-  hdr.SetAddr1 (staDev->GetMac ()->GetAddress ());
-  hdr.SetAddr2 (apDev->GetMac ()->GetAddress ());
-  hdr.SetAddr3 (apDev->GetMac ()->GetBssid ());
-  hdr.SetSequenceNumber (1);
-  Ptr<WifiPsdu> psdu = Create<WifiPsdu> (Create<Packet> (1000), hdr);
-  apDev->GetPhy ()->Send (WifiConstPsduMap ({ std::make_pair (SU_STA_ID, psdu) }), txVector);
+  hdr.SetType(WIFI_MAC_QOSDATA);
+  hdr.SetQosTid(0);
+  hdr.SetAddr1(staDev->GetMac()->GetAddress());
+  hdr.SetAddr2(apDev->GetMac()->GetAddress());
+  hdr.SetAddr3(apDev->GetMac()->GetBssid());
+  hdr.SetSequenceNumber(1);
+  Ptr<WifiPsdu> psdu = Create<WifiPsdu>(Create<Packet>(1000), hdr);
+  apDev->GetPhy()->Send(WifiConstPsduMap({std::make_pair(SU_STA_ID, psdu)}), txVector);
 }
 
-void
-WifiPrimaryChannelsTest::SendDlMuPpdu (uint8_t bss,
-                                       uint16_t txChannelWidth,
-                                       HeRu::RuType ruType,
-                                       std::size_t nRus)
+void WifiPrimaryChannelsTest::SendDlMuPpdu(uint8_t bss,
+                                           uint16_t txChannelWidth,
+                                           HeRu::RuType ruType,
+                                           std::size_t nRus)
 {
-  NS_LOG_INFO ("*** BSS " << +bss << " transmits on primary " << txChannelWidth
-                          << " MHz channel a DL MU PPDU "
-                          << "addressed to " << nRus << " stations (RU type: " << ruType << ")");
+  NS_LOG_INFO("*** BSS " << +bss << " transmits on primary " << txChannelWidth
+                         << " MHz channel a DL MU PPDU "
+                         << "addressed to " << nRus << " stations (RU type: " << ruType << ")");
 
-  auto apDev = DynamicCast<WifiNetDevice> (m_apDevices.Get (bss));
-  uint8_t bssColor = apDev->GetHeConfiguration ()->GetBssColor ();
+  auto apDev = DynamicCast<WifiNetDevice>(m_apDevices.Get(bss));
+  uint8_t bssColor = apDev->GetHeConfiguration()->GetBssColor();
 
-  WifiTxVector txVector = WifiTxVector (HePhy::GetHeMcs8 (),
-                                        0,
-                                        WIFI_PREAMBLE_HE_MU,
-                                        800,
-                                        1,
-                                        1,
-                                        0,
-                                        txChannelWidth,
-                                        false,
-                                        false,
-                                        false,
-                                        bssColor);
+  WifiTxVector txVector = WifiTxVector(HePhy::GetHeMcs8(),
+                                       0,
+                                       WIFI_PREAMBLE_HE_MU,
+                                       800,
+                                       1,
+                                       1,
+                                       0,
+                                       txChannelWidth,
+                                       false,
+                                       false,
+                                       false,
+                                       bssColor);
   WifiMacHeader hdr;
-  hdr.SetType (WIFI_MAC_QOSDATA);
-  hdr.SetQosTid (0);
-  hdr.SetAddr2 (apDev->GetMac ()->GetAddress ());
-  hdr.SetAddr3 (apDev->GetMac ()->GetBssid ());
-  hdr.SetSequenceNumber (1);
+  hdr.SetType(WIFI_MAC_QOSDATA);
+  hdr.SetQosTid(0);
+  hdr.SetAddr2(apDev->GetMac()->GetAddress());
+  hdr.SetAddr3(apDev->GetMac()->GetBssid());
+  hdr.SetSequenceNumber(1);
 
   WifiConstPsduMap psduMap;
 
   for (std::size_t i = 1; i <= nRus; i++)
-    {
-      bool primary80 = !(txChannelWidth == 160 && i > nRus / 2);
-      std::size_t index = (primary80 ? i : i - nRus / 2);
+  {
+    bool primary80 = !(txChannelWidth == 160 && i > nRus / 2);
+    std::size_t index = (primary80 ? i : i - nRus / 2);
 
-      auto staDev = DynamicCast<WifiNetDevice> (m_staDevices[bss].Get (i - 1));
-      uint16_t staId = DynamicCast<StaWifiMac> (staDev->GetMac ())->GetAssociationId ();
-      txVector.SetHeMuUserInfo (staId, { { ruType, index, primary80 }, HePhy::GetHeMcs8 (), 1 });
-      hdr.SetAddr1 (staDev->GetMac ()->GetAddress ());
-      psduMap[staId] = Create<const WifiPsdu> (Create<Packet> (1000), hdr);
-    }
-  apDev->GetPhy ()->Send (psduMap, txVector);
+    auto staDev = DynamicCast<WifiNetDevice>(m_staDevices[bss].Get(i - 1));
+    uint16_t staId = DynamicCast<StaWifiMac>(staDev->GetMac())->GetAssociationId();
+    txVector.SetHeMuUserInfo(staId, {{ruType, index, primary80}, HePhy::GetHeMcs8(), 1});
+    hdr.SetAddr1(staDev->GetMac()->GetAddress());
+    psduMap[staId] = Create<const WifiPsdu>(Create<Packet>(1000), hdr);
+  }
+  apDev->GetPhy()->Send(psduMap, txVector);
 }
 
-void
-WifiPrimaryChannelsTest::SendHeTbPpdu (uint8_t bss,
-                                       uint16_t txChannelWidth,
-                                       HeRu::RuType ruType,
-                                       std::size_t nRus)
+void WifiPrimaryChannelsTest::SendHeTbPpdu(uint8_t bss,
+                                           uint16_t txChannelWidth,
+                                           HeRu::RuType ruType,
+                                           std::size_t nRus)
 {
-  NS_LOG_INFO ("*** BSS " << +bss << " transmits a Basic Trigger Frame");
+  NS_LOG_INFO("*** BSS " << +bss << " transmits a Basic Trigger Frame");
 
-  auto apDev = DynamicCast<WifiNetDevice> (m_apDevices.Get (bss));
+  auto apDev = DynamicCast<WifiNetDevice>(m_apDevices.Get(bss));
 
-  m_trigger->GetHeader (0).SetAddr2 (apDev->GetMac ()->GetAddress ());
+  m_trigger->GetHeader(0).SetAddr2(apDev->GetMac()->GetAddress());
 
-  apDev->GetPhy ()->Send (m_trigger, m_triggerTxVector);
+  apDev->GetPhy()->Send(m_trigger, m_triggerTxVector);
 
   // schedule the transmission of HE TB PPDUs
-  Simulator::Schedule (m_triggerTxDuration + apDev->GetPhy ()->GetSifs (),
-                       &WifiPrimaryChannelsTest::DoSendHeTbPpdu,
-                       this,
-                       bss,
-                       txChannelWidth,
-                       ruType,
-                       nRus);
+  Simulator::Schedule(m_triggerTxDuration + apDev->GetPhy()->GetSifs(),
+                      &WifiPrimaryChannelsTest::DoSendHeTbPpdu,
+                      this,
+                      bss,
+                      txChannelWidth,
+                      ruType,
+                      nRus);
 }
 
-void
-WifiPrimaryChannelsTest::DoSendHeTbPpdu (uint8_t bss,
-                                         uint16_t txChannelWidth,
-                                         HeRu::RuType ruType,
-                                         std::size_t nRus)
+void WifiPrimaryChannelsTest::DoSendHeTbPpdu(uint8_t bss,
+                                             uint16_t txChannelWidth,
+                                             HeRu::RuType ruType,
+                                             std::size_t nRus)
 {
-  auto apDev = DynamicCast<WifiNetDevice> (m_apDevices.Get (bss));
-  uint8_t bssColor = apDev->GetHeConfiguration ()->GetBssColor ();
+  auto apDev = DynamicCast<WifiNetDevice>(m_apDevices.Get(bss));
+  uint8_t bssColor = apDev->GetHeConfiguration()->GetBssColor();
 
   WifiMacHeader hdr;
-  hdr.SetType (WIFI_MAC_QOSDATA);
-  hdr.SetQosTid (0);
-  hdr.SetAddr1 (apDev->GetMac ()->GetAddress ());
-  hdr.SetAddr3 (apDev->GetMac ()->GetBssid ());
-  hdr.SetSequenceNumber (1);
+  hdr.SetType(WIFI_MAC_QOSDATA);
+  hdr.SetQosTid(0);
+  hdr.SetAddr1(apDev->GetMac()->GetAddress());
+  hdr.SetAddr3(apDev->GetMac()->GetBssid());
+  hdr.SetSequenceNumber(1);
 
-  Time duration = Seconds (0);
+  Time duration = Seconds(0);
   uint16_t length = 0;
-  WifiTxVector trigVector (HePhy::GetHeMcs8 (),
-                           0,
-                           WIFI_PREAMBLE_HE_TB,
-                           3200,
-                           1,
-                           1,
-                           0,
-                           txChannelWidth,
-                           false,
-                           false,
-                           false,
-                           bssColor);
+  WifiTxVector trigVector(HePhy::GetHeMcs8(),
+                          0,
+                          WIFI_PREAMBLE_HE_TB,
+                          3200,
+                          1,
+                          1,
+                          0,
+                          txChannelWidth,
+                          false,
+                          false,
+                          false,
+                          bssColor);
 
   for (std::size_t i = 1; i <= nRus; i++)
+  {
+    NS_LOG_INFO("*** BSS " << +bss << " STA " << i - 1 << " transmits on primary " << txChannelWidth
+                           << " MHz channel an HE TB PPDU (RU type: " << ruType << ")");
+
+    bool primary80 = !(txChannelWidth == 160 && i > nRus / 2);
+    std::size_t index = (primary80 ? i : i - nRus / 2);
+
+    auto staDev = DynamicCast<WifiNetDevice>(m_staDevices[bss].Get(i - 1));
+    uint16_t staId = DynamicCast<StaWifiMac>(staDev->GetMac())->GetAssociationId();
+
+    WifiTxVector txVector(HePhy::GetHeMcs8(),
+                          0,
+                          WIFI_PREAMBLE_HE_TB,
+                          3200,
+                          1,
+                          1,
+                          0,
+                          txChannelWidth,
+                          false,
+                          false,
+                          false,
+                          bssColor);
+    txVector.SetHeMuUserInfo(staId, {{ruType, index, primary80}, HePhy::GetHeMcs8(), 1});
+    trigVector.SetHeMuUserInfo(staId, {{ruType, index, primary80}, HePhy::GetHeMcs8(), 1});
+
+    hdr.SetAddr2(staDev->GetMac()->GetAddress());
+    Ptr<const WifiPsdu> psdu = Create<const WifiPsdu>(Create<Packet>(1000), hdr);
+
+    if (duration.IsZero())
     {
-      NS_LOG_INFO ("*** BSS " << +bss << " STA " << i - 1 << " transmits on primary "
-                              << txChannelWidth << " MHz channel an HE TB PPDU (RU type: " << ruType
-                              << ")");
-
-      bool primary80 = !(txChannelWidth == 160 && i > nRus / 2);
-      std::size_t index = (primary80 ? i : i - nRus / 2);
-
-      auto staDev = DynamicCast<WifiNetDevice> (m_staDevices[bss].Get (i - 1));
-      uint16_t staId = DynamicCast<StaWifiMac> (staDev->GetMac ())->GetAssociationId ();
-
-      WifiTxVector txVector (HePhy::GetHeMcs8 (),
-                             0,
-                             WIFI_PREAMBLE_HE_TB,
-                             3200,
-                             1,
-                             1,
-                             0,
-                             txChannelWidth,
-                             false,
-                             false,
-                             false,
-                             bssColor);
-      txVector.SetHeMuUserInfo (staId, { { ruType, index, primary80 }, HePhy::GetHeMcs8 (), 1 });
-      trigVector.SetHeMuUserInfo (staId, { { ruType, index, primary80 }, HePhy::GetHeMcs8 (), 1 });
-
-      hdr.SetAddr2 (staDev->GetMac ()->GetAddress ());
-      Ptr<const WifiPsdu> psdu = Create<const WifiPsdu> (Create<Packet> (1000), hdr);
-
-      if (duration.IsZero ())
-        {
-          // calculate just once
-          duration = WifiPhy::CalculateTxDuration (psdu->GetSize (),
-                                                   txVector,
-                                                   staDev->GetMac ()->GetWifiPhy ()->GetPhyBand (),
-                                                   staId);
-          std::tie (length, duration) = HePhy::ConvertHeTbPpduDurationToLSigLength (
-              duration,
-              txVector,
-              staDev->GetMac ()->GetWifiPhy ()->GetPhyBand ());
-        }
-      txVector.SetLength (length);
-
-      staDev->GetPhy ()->Send (WifiConstPsduMap{ { staId, psdu } }, txVector);
+      // calculate just once
+      duration = WifiPhy::CalculateTxDuration(psdu->GetSize(),
+                                              txVector,
+                                              staDev->GetMac()->GetWifiPhy()->GetPhyBand(),
+                                              staId);
+      std::tie(length, duration) =
+          HePhy::ConvertHeTbPpduDurationToLSigLength(duration,
+                                                     txVector,
+                                                     staDev->GetMac()->GetWifiPhy()->GetPhyBand());
     }
+    txVector.SetLength(length);
+
+    staDev->GetPhy()->Send(WifiConstPsduMap{{staId, psdu}}, txVector);
+  }
 
   // AP's PHY expects to receive a TRIGVECTOR (just once)
-  trigVector.SetLength (length);
-  auto apHePhy = StaticCast<HePhy> (apDev->GetPhy ()->GetPhyEntity (WIFI_MOD_CLASS_HE));
-  apHePhy->SetTrigVector (trigVector, duration);
+  trigVector.SetLength(length);
+  auto apHePhy = StaticCast<HePhy>(apDev->GetPhy()->GetPhyEntity(WIFI_MOD_CLASS_HE));
+  apHePhy->SetTrigVector(trigVector, duration);
 }
 
-void
-WifiPrimaryChannelsTest::CheckAssociation (void)
+void WifiPrimaryChannelsTest::CheckAssociation(void)
 {
   for (uint8_t bss = 0; bss < m_nBss; bss++)
+  {
+    auto dev = DynamicCast<WifiNetDevice>(m_apDevices.Get(bss));
+    auto mac = DynamicCast<ApWifiMac>(dev->GetMac());
+    NS_TEST_EXPECT_MSG_EQ(mac->GetStaList().size(),
+                          m_nStationsPerBss,
+                          "Not all the stations completed association");
+  }
+}
+
+void WifiPrimaryChannelsTest::CheckReceivedSuPpdus(std::set<uint8_t> txBss, uint16_t txChannelWidth)
+{
+  for (uint8_t bss = 0; bss < m_nBss; bss++)
+  {
+    if (txBss.find(bss) != txBss.end())
     {
-      auto dev = DynamicCast<WifiNetDevice> (m_apDevices.Get (bss));
-      auto mac = DynamicCast<ApWifiMac> (dev->GetMac ());
-      NS_TEST_EXPECT_MSG_EQ (mac->GetStaList ().size (),
-                             m_nStationsPerBss,
-                             "Not all the stations completed association");
+      // Every station in the BSS of an AP that transmitted the frame hears (i.e.,
+      // passes to the MAC) the frame
+      for (uint8_t sta = 0; sta < m_nStationsPerBss; sta++)
+      {
+        NS_TEST_EXPECT_MSG_EQ(m_received[bss].test(sta),
+                              true,
+                              "Station [" << +bss << "][" << +sta
+                                          << "] did not receive the SU frame on primary"
+                                          << txChannelWidth << " channel");
+      }
+      // only the first station actually processed the frames
+      NS_TEST_EXPECT_MSG_EQ(m_processed[bss].test(0),
+                            true,
+                            "Station [" << +bss << "][0]"
+                                        << " did not process the SU frame on primary"
+                                        << txChannelWidth << " channel");
+      for (uint8_t sta = 1; sta < m_nStationsPerBss; sta++)
+      {
+        NS_TEST_EXPECT_MSG_EQ(m_processed[bss].test(sta),
+                              false,
+                              "Station [" << +bss << "][" << +sta
+                                          << "] processed the SU frame on primary" << txChannelWidth
+                                          << " channel");
+      }
     }
-}
-
-void
-WifiPrimaryChannelsTest::CheckReceivedSuPpdus (std::set<uint8_t> txBss, uint16_t txChannelWidth)
-{
-  for (uint8_t bss = 0; bss < m_nBss; bss++)
+    else
     {
-      if (txBss.find (bss) != txBss.end ())
+      // There was no transmission in this BSS. If BSS Color filtering is enabled or no frame
+      // transmission overlaps with the primary20 channel of this BSS, stations in this BSS
+      // did not hear any frame.
+      if (m_useDistinctBssColors ||
+          std::none_of(txBss.begin(), txBss.end(), [&](const uint8_t& txAp) {
+            auto txApPhy = DynamicCast<WifiNetDevice>(m_apDevices.Get(txAp))->GetPhy();
+            auto thisApPhy = DynamicCast<WifiNetDevice>(m_apDevices.Get(bss))->GetPhy();
+            return txApPhy->GetOperatingChannel().GetPrimaryChannelIndex(txChannelWidth) ==
+                   thisApPhy->GetOperatingChannel().GetPrimaryChannelIndex(txChannelWidth);
+          }))
+      {
+        for (uint8_t sta = 0; sta < m_nStationsPerBss; sta++)
         {
-          // Every station in the BSS of an AP that transmitted the frame hears (i.e.,
-          // passes to the MAC) the frame
-          for (uint8_t sta = 0; sta < m_nStationsPerBss; sta++)
-            {
-              NS_TEST_EXPECT_MSG_EQ (m_received[bss].test (sta),
-                                     true,
-                                     "Station [" << +bss << "][" << +sta
-                                                 << "] did not receive the SU frame on primary"
-                                                 << txChannelWidth << " channel");
-            }
-          // only the first station actually processed the frames
-          NS_TEST_EXPECT_MSG_EQ (m_processed[bss].test (0),
-                                 true,
-                                 "Station [" << +bss << "][0]"
-                                             << " did not process the SU frame on primary"
-                                             << txChannelWidth << " channel");
-          for (uint8_t sta = 1; sta < m_nStationsPerBss; sta++)
-            {
-              NS_TEST_EXPECT_MSG_EQ (m_processed[bss].test (sta),
-                                     false,
-                                     "Station [" << +bss << "][" << +sta
-                                                 << "] processed the SU frame on primary"
-                                                 << txChannelWidth << " channel");
-            }
+          NS_TEST_EXPECT_MSG_EQ(m_received[bss].test(sta),
+                                false,
+                                "Station [" << +bss << "][" << +sta
+                                            << "] received the SU frame on primary"
+                                            << txChannelWidth << " channel");
         }
+      }
       else
+      {
+        // all stations heard the frame but no station processed it
+        for (uint8_t sta = 0; sta < m_nStationsPerBss; sta++)
         {
-          // There was no transmission in this BSS. If BSS Color filtering is enabled or no frame
-          // transmission overlaps with the primary20 channel of this BSS, stations in this BSS
-          // did not hear any frame.
-          if (m_useDistinctBssColors
-              || std::none_of (txBss.begin (), txBss.end (), [&] (const uint8_t& txAp) {
-                   auto txApPhy = DynamicCast<WifiNetDevice> (m_apDevices.Get (txAp))->GetPhy ();
-                   auto thisApPhy = DynamicCast<WifiNetDevice> (m_apDevices.Get (bss))->GetPhy ();
-                   return txApPhy->GetOperatingChannel ().GetPrimaryChannelIndex (txChannelWidth)
-                          == thisApPhy->GetOperatingChannel ().GetPrimaryChannelIndex (
-                              txChannelWidth);
-                 }))
-            {
-              for (uint8_t sta = 0; sta < m_nStationsPerBss; sta++)
-                {
-                  NS_TEST_EXPECT_MSG_EQ (m_received[bss].test (sta),
-                                         false,
-                                         "Station [" << +bss << "][" << +sta
-                                                     << "] received the SU frame on primary"
-                                                     << txChannelWidth << " channel");
-                }
-            }
-          else
-            {
-              // all stations heard the frame but no station processed it
-              for (uint8_t sta = 0; sta < m_nStationsPerBss; sta++)
-                {
-                  NS_TEST_EXPECT_MSG_EQ (m_received[bss].test (sta),
-                                         true,
-                                         "Station [" << +bss << "][" << +sta
-                                                     << "] did not receive the SU frame on primary"
-                                                     << txChannelWidth << " channel");
-                  NS_TEST_EXPECT_MSG_EQ (m_processed[bss].test (sta),
-                                         false,
-                                         "Station [" << +bss << "][" << +sta
-                                                     << "] processed the SU frame on primary"
-                                                     << txChannelWidth << " channel");
-                }
-            }
+          NS_TEST_EXPECT_MSG_EQ(m_received[bss].test(sta),
+                                true,
+                                "Station [" << +bss << "][" << +sta
+                                            << "] did not receive the SU frame on primary"
+                                            << txChannelWidth << " channel");
+          NS_TEST_EXPECT_MSG_EQ(m_processed[bss].test(sta),
+                                false,
+                                "Station [" << +bss << "][" << +sta
+                                            << "] processed the SU frame on primary"
+                                            << txChannelWidth << " channel");
         }
-      // reset bitmaps
-      m_received[bss].reset ();
-      m_processed[bss].reset ();
+      }
     }
+    // reset bitmaps
+    m_received[bss].reset();
+    m_processed[bss].reset();
+  }
 }
 
-void
-WifiPrimaryChannelsTest::CheckReceivedMuPpdus (std::set<uint8_t> txBss,
-                                               uint16_t txChannelWidth,
-                                               HeRu::RuType ruType,
-                                               std::size_t nRus,
-                                               bool isDlMu)
+void WifiPrimaryChannelsTest::CheckReceivedMuPpdus(std::set<uint8_t> txBss,
+                                                   uint16_t txChannelWidth,
+                                                   HeRu::RuType ruType,
+                                                   std::size_t nRus,
+                                                   bool isDlMu)
 {
   for (uint8_t bss = 0; bss < m_nBss; bss++)
+  {
+    if (txBss.find(bss) != txBss.end())
     {
-      if (txBss.find (bss) != txBss.end ())
-        {
-          // There was a transmission in this BSS.
-          // [DL] Due to AID filtering, only stations that are addressed by the MU PPDU do hear the
-          // frame [UL] The AP hears a TB PPDU sent by all and only the solicited stations
-          for (uint8_t sta = 0; sta < nRus; sta++)
-            {
-              NS_TEST_EXPECT_MSG_EQ (
-                  m_received[bss].test (sta),
-                  true,
-                  (isDlMu ? "A DL MU PPDU transmitted to" : "An HE TB PPDU transmitted by")
-                      << " station [" << +bss << "][" << +sta << "] on primary" << txChannelWidth
-                      << " channel, RU type " << ruType << " was not received");
-            }
-          for (uint8_t sta = nRus; sta < m_nStationsPerBss; sta++)
-            {
-              NS_TEST_EXPECT_MSG_EQ (m_received[bss].test (sta),
-                                     false,
-                                     (isDlMu ? "A DL MU PPDU" : "An HE TB PPDU")
-                                         << " transmitted on primary" << txChannelWidth
-                                         << " channel, RU type " << ruType << " was received "
-                                         << (isDlMu ? "by" : "from") << " station [" << +bss << "]["
-                                         << +sta << "]");
-            }
-          // [DL] Only the addressed stations actually processed the frames
-          // [UL] The AP processed the frames sent by all and only the addressed stations
-          for (uint8_t sta = 0; sta < nRus; sta++)
-            {
-              NS_TEST_EXPECT_MSG_EQ (
-                  m_processed[bss].test (sta),
-                  true,
-                  (isDlMu ? "A DL MU PPDU transmitted to" : "An HE TB PPDU transmitted by")
-                      << " station [" << +bss << "][" << +sta << "] on primary" << txChannelWidth
-                      << " channel, RU type " << ruType << " was not processed");
-            }
-          for (uint8_t sta = nRus; sta < m_nStationsPerBss; sta++)
-            {
-              NS_TEST_EXPECT_MSG_EQ (m_processed[bss].test (sta),
-                                     false,
-                                     (isDlMu ? "A DL MU PPDU" : "An HE TB PPDU")
-                                         << " transmitted on primary" << txChannelWidth
-                                         << " channel, RU type " << ruType << " was received "
-                                         << (isDlMu ? "by" : "from") << " station [" << +bss << "]["
-                                         << +sta << "] and processed");
-            }
-        }
-      else
-        {
-          // There was no transmission in this BSS.
-          // [DL] If BSS Color filtering is enabled or no frame transmission overlaps with
-          // the primary20 channel of this BSS, stations in this BSS did not hear any frame.
-          // [UL] The AP did not hear any TB PPDU because no TRIGVECTOR was passed to the PHY
-          if (!isDlMu || m_useDistinctBssColors
-              || std::none_of (txBss.begin (), txBss.end (), [&] (const uint8_t& txAp) {
-                   auto txApPhy = DynamicCast<WifiNetDevice> (m_apDevices.Get (txAp))->GetPhy ();
-                   auto thisApPhy = DynamicCast<WifiNetDevice> (m_apDevices.Get (bss))->GetPhy ();
-                   return txApPhy->GetOperatingChannel ().GetPrimaryChannelIndex (txChannelWidth)
-                          == thisApPhy->GetOperatingChannel ().GetPrimaryChannelIndex (
-                              txChannelWidth);
-                 }))
-            {
-              for (uint8_t sta = 0; sta < m_nStationsPerBss; sta++)
-                {
-                  NS_TEST_EXPECT_MSG_EQ (m_received[bss].test (sta),
-                                         false,
-                                         (isDlMu ? "A DL MU PPDU" : "An HE TB PPDU")
-                                             << " transmitted on primary" << txChannelWidth
-                                             << " channel, RU type " << ruType << " was received "
-                                             << (isDlMu ? "by" : "from") << " station [" << +bss
-                                             << "][" << +sta << "]");
-                }
-            }
-          else
-            {
-              // [DL] Stations having the same AID of the stations addressed by the MU PPDU received
-              // the frame
-              for (uint8_t sta = 0; sta < nRus; sta++)
-                {
-                  NS_TEST_EXPECT_MSG_EQ (
-                      m_received[bss].test (sta),
-                      true,
-                      (isDlMu ? "A DL MU PPDU transmitted to" : "An HE TB PPDU transmitted by")
-                          << " station [" << +bss << "][" << +sta << "] on primary"
-                          << txChannelWidth << " channel, RU type " << ruType
-                          << " was not received");
-                }
-              for (uint8_t sta = nRus; sta < m_nStationsPerBss; sta++)
-                {
-                  NS_TEST_EXPECT_MSG_EQ (m_received[bss].test (sta),
-                                         false,
-                                         (isDlMu ? "A DL MU PPDU" : "An HE TB PPDU")
-                                             << " transmitted on primary" << txChannelWidth
-                                             << " channel, RU type " << ruType << " was received "
-                                             << (isDlMu ? "by" : "from") << " station [" << +bss
-                                             << "][" << +sta << "]");
-                }
-              // no station processed the frame
-              for (uint8_t sta = 0; sta < m_nStationsPerBss; sta++)
-                {
-                  NS_TEST_EXPECT_MSG_EQ (m_processed[bss].test (sta),
-                                         false,
-                                         (isDlMu ? "A DL MU PPDU" : "An HE TB PPDU")
-                                             << " transmitted on primary" << txChannelWidth
-                                             << " channel, RU type " << ruType << " was received "
-                                             << (isDlMu ? "by" : "from") << " station [" << +bss
-                                             << "][" << +sta << "] and processed");
-                }
-            }
-        }
-      // reset bitmaps
-      m_received[bss].reset ();
-      m_processed[bss].reset ();
+      // There was a transmission in this BSS.
+      // [DL] Due to AID filtering, only stations that are addressed by the MU PPDU do hear the
+      // frame [UL] The AP hears a TB PPDU sent by all and only the solicited stations
+      for (uint8_t sta = 0; sta < nRus; sta++)
+      {
+        NS_TEST_EXPECT_MSG_EQ(
+            m_received[bss].test(sta),
+            true,
+            (isDlMu ? "A DL MU PPDU transmitted to" : "An HE TB PPDU transmitted by")
+                << " station [" << +bss << "][" << +sta << "] on primary" << txChannelWidth
+                << " channel, RU type " << ruType << " was not received");
+      }
+      for (uint8_t sta = nRus; sta < m_nStationsPerBss; sta++)
+      {
+        NS_TEST_EXPECT_MSG_EQ(m_received[bss].test(sta),
+                              false,
+                              (isDlMu ? "A DL MU PPDU" : "An HE TB PPDU")
+                                  << " transmitted on primary" << txChannelWidth
+                                  << " channel, RU type " << ruType << " was received "
+                                  << (isDlMu ? "by" : "from") << " station [" << +bss << "]["
+                                  << +sta << "]");
+      }
+      // [DL] Only the addressed stations actually processed the frames
+      // [UL] The AP processed the frames sent by all and only the addressed stations
+      for (uint8_t sta = 0; sta < nRus; sta++)
+      {
+        NS_TEST_EXPECT_MSG_EQ(
+            m_processed[bss].test(sta),
+            true,
+            (isDlMu ? "A DL MU PPDU transmitted to" : "An HE TB PPDU transmitted by")
+                << " station [" << +bss << "][" << +sta << "] on primary" << txChannelWidth
+                << " channel, RU type " << ruType << " was not processed");
+      }
+      for (uint8_t sta = nRus; sta < m_nStationsPerBss; sta++)
+      {
+        NS_TEST_EXPECT_MSG_EQ(m_processed[bss].test(sta),
+                              false,
+                              (isDlMu ? "A DL MU PPDU" : "An HE TB PPDU")
+                                  << " transmitted on primary" << txChannelWidth
+                                  << " channel, RU type " << ruType << " was received "
+                                  << (isDlMu ? "by" : "from") << " station [" << +bss << "]["
+                                  << +sta << "] and processed");
+      }
     }
+    else
+    {
+      // There was no transmission in this BSS.
+      // [DL] If BSS Color filtering is enabled or no frame transmission overlaps with
+      // the primary20 channel of this BSS, stations in this BSS did not hear any frame.
+      // [UL] The AP did not hear any TB PPDU because no TRIGVECTOR was passed to the PHY
+      if (!isDlMu || m_useDistinctBssColors ||
+          std::none_of(txBss.begin(), txBss.end(), [&](const uint8_t& txAp) {
+            auto txApPhy = DynamicCast<WifiNetDevice>(m_apDevices.Get(txAp))->GetPhy();
+            auto thisApPhy = DynamicCast<WifiNetDevice>(m_apDevices.Get(bss))->GetPhy();
+            return txApPhy->GetOperatingChannel().GetPrimaryChannelIndex(txChannelWidth) ==
+                   thisApPhy->GetOperatingChannel().GetPrimaryChannelIndex(txChannelWidth);
+          }))
+      {
+        for (uint8_t sta = 0; sta < m_nStationsPerBss; sta++)
+        {
+          NS_TEST_EXPECT_MSG_EQ(m_received[bss].test(sta),
+                                false,
+                                (isDlMu ? "A DL MU PPDU" : "An HE TB PPDU")
+                                    << " transmitted on primary" << txChannelWidth
+                                    << " channel, RU type " << ruType << " was received "
+                                    << (isDlMu ? "by" : "from") << " station [" << +bss << "]["
+                                    << +sta << "]");
+        }
+      }
+      else
+      {
+        // [DL] Stations having the same AID of the stations addressed by the MU PPDU received
+        // the frame
+        for (uint8_t sta = 0; sta < nRus; sta++)
+        {
+          NS_TEST_EXPECT_MSG_EQ(
+              m_received[bss].test(sta),
+              true,
+              (isDlMu ? "A DL MU PPDU transmitted to" : "An HE TB PPDU transmitted by")
+                  << " station [" << +bss << "][" << +sta << "] on primary" << txChannelWidth
+                  << " channel, RU type " << ruType << " was not received");
+        }
+        for (uint8_t sta = nRus; sta < m_nStationsPerBss; sta++)
+        {
+          NS_TEST_EXPECT_MSG_EQ(m_received[bss].test(sta),
+                                false,
+                                (isDlMu ? "A DL MU PPDU" : "An HE TB PPDU")
+                                    << " transmitted on primary" << txChannelWidth
+                                    << " channel, RU type " << ruType << " was received "
+                                    << (isDlMu ? "by" : "from") << " station [" << +bss << "]["
+                                    << +sta << "]");
+        }
+        // no station processed the frame
+        for (uint8_t sta = 0; sta < m_nStationsPerBss; sta++)
+        {
+          NS_TEST_EXPECT_MSG_EQ(m_processed[bss].test(sta),
+                                false,
+                                (isDlMu ? "A DL MU PPDU" : "An HE TB PPDU")
+                                    << " transmitted on primary" << txChannelWidth
+                                    << " channel, RU type " << ruType << " was received "
+                                    << (isDlMu ? "by" : "from") << " station [" << +bss << "]["
+                                    << +sta << "] and processed");
+        }
+      }
+    }
+    // reset bitmaps
+    m_received[bss].reset();
+    m_processed[bss].reset();
+  }
 }
 
-void
-WifiPrimaryChannelsTest::CheckReceivedTriggerFrames (std::set<uint8_t> txBss,
-                                                     uint16_t txChannelWidth)
+void WifiPrimaryChannelsTest::CheckReceivedTriggerFrames(std::set<uint8_t> txBss,
+                                                         uint16_t txChannelWidth)
 {
   for (uint8_t bss = 0; bss < m_nBss; bss++)
+  {
+    if (txBss.find(bss) != txBss.end())
     {
-      if (txBss.find (bss) != txBss.end ())
-        {
-          // Every station in the BSS of an AP that transmitted the Trigger Frame hears (i.e.,
-          // passes to the MAC) and processes the frame
-          for (uint8_t sta = 0; sta < m_nStationsPerBss; sta++)
-            {
-              NS_TEST_EXPECT_MSG_EQ (
-                  m_received[bss].test (sta),
-                  true,
-                  "Station ["
-                      << +bss << "][" << +sta
-                      << "] did not receive the Trigger Frame soliciting a transmission on primary"
-                      << txChannelWidth << " channel");
-              NS_TEST_EXPECT_MSG_EQ (
-                  m_processed[bss].test (sta),
-                  true,
-                  "Station ["
-                      << +bss << "][" << +sta
-                      << "] did not process the Trigger Frame soliciting a transmission on primary"
-                      << txChannelWidth << " channel");
-            }
-        }
-      else
-        {
-          // Given that a Trigger Frame is transmitted on the primary20 channel and all the
-          // primary20 channels are distinct, stations in other BSSes did not hear the frame
-          for (uint8_t sta = 0; sta < m_nStationsPerBss; sta++)
-            {
-              NS_TEST_EXPECT_MSG_EQ (
-                  m_received[bss].test (sta),
-                  false,
-                  "Station [" << +bss << "][" << +sta
-                              << "] received the Trigger Frame soliciting a transmission on primary"
-                              << txChannelWidth << " channel");
-            }
-        }
-      // reset bitmaps
-      m_received[bss].reset ();
-      m_processed[bss].reset ();
+      // Every station in the BSS of an AP that transmitted the Trigger Frame hears (i.e.,
+      // passes to the MAC) and processes the frame
+      for (uint8_t sta = 0; sta < m_nStationsPerBss; sta++)
+      {
+        NS_TEST_EXPECT_MSG_EQ(
+            m_received[bss].test(sta),
+            true,
+            "Station ["
+                << +bss << "][" << +sta
+                << "] did not receive the Trigger Frame soliciting a transmission on primary"
+                << txChannelWidth << " channel");
+        NS_TEST_EXPECT_MSG_EQ(
+            m_processed[bss].test(sta),
+            true,
+            "Station ["
+                << +bss << "][" << +sta
+                << "] did not process the Trigger Frame soliciting a transmission on primary"
+                << txChannelWidth << " channel");
+      }
     }
+    else
+    {
+      // Given that a Trigger Frame is transmitted on the primary20 channel and all the
+      // primary20 channels are distinct, stations in other BSSes did not hear the frame
+      for (uint8_t sta = 0; sta < m_nStationsPerBss; sta++)
+      {
+        NS_TEST_EXPECT_MSG_EQ(
+            m_received[bss].test(sta),
+            false,
+            "Station [" << +bss << "][" << +sta
+                        << "] received the Trigger Frame soliciting a transmission on primary"
+                        << txChannelWidth << " channel");
+      }
+    }
+    // reset bitmaps
+    m_received[bss].reset();
+    m_processed[bss].reset();
+  }
 }
 
 /**
@@ -1218,8 +1197,8 @@ public:
   /**
    * Constructor
    */
-  Wifi20MHzChannelIndicesTest ();
-  virtual ~Wifi20MHzChannelIndicesTest () = default;
+  Wifi20MHzChannelIndicesTest();
+  virtual ~Wifi20MHzChannelIndicesTest() = default;
 
   /**
    * Check that the indices of the 20 MHz channels included in all the primary
@@ -1232,115 +1211,113 @@ public:
    * \param primary80 the expected indices of the 20 MHz channels in the primary80 channel
    * \param secondary80 the expected indices of the 20 MHz channels in the secondary80 channel
    */
-  void RunOne (uint8_t primary20,
-               const std::set<uint8_t>& secondary20,
-               const std::set<uint8_t>& primary40,
-               const std::set<uint8_t>& secondary40,
-               const std::set<uint8_t>& primary80,
-               const std::set<uint8_t>& secondary80);
+  void RunOne(uint8_t primary20,
+              const std::set<uint8_t>& secondary20,
+              const std::set<uint8_t>& primary40,
+              const std::set<uint8_t>& secondary40,
+              const std::set<uint8_t>& primary80,
+              const std::set<uint8_t>& secondary80);
 
 private:
-  void DoRun (void) override;
+  void DoRun(void) override;
 
   WifiPhyOperatingChannel m_channel; //!< operating channel
 };
 
-Wifi20MHzChannelIndicesTest::Wifi20MHzChannelIndicesTest ()
-    : TestCase ("Check computation of primary and secondary channel indices")
+Wifi20MHzChannelIndicesTest::Wifi20MHzChannelIndicesTest()
+    : TestCase("Check computation of primary and secondary channel indices")
 {
 }
 
-void
-Wifi20MHzChannelIndicesTest::RunOne (uint8_t primary20,
-                                     const std::set<uint8_t>& secondary20,
-                                     const std::set<uint8_t>& primary40,
-                                     const std::set<uint8_t>& secondary40,
-                                     const std::set<uint8_t>& primary80,
-                                     const std::set<uint8_t>& secondary80)
+void Wifi20MHzChannelIndicesTest::RunOne(uint8_t primary20,
+                                         const std::set<uint8_t>& secondary20,
+                                         const std::set<uint8_t>& primary40,
+                                         const std::set<uint8_t>& secondary40,
+                                         const std::set<uint8_t>& primary80,
+                                         const std::set<uint8_t>& secondary80)
 {
-  auto printToStr = [] (const std::set<uint8_t>& s) {
+  auto printToStr = [](const std::set<uint8_t>& s) {
     std::stringstream ss;
     ss << "{";
     for (const auto& index : s)
-      {
-        ss << +index << " ";
-      }
+    {
+      ss << +index << " ";
+    }
     ss << "}";
-    return ss.str ();
+    return ss.str();
   };
 
-  m_channel.SetPrimary20Index (primary20);
+  m_channel.SetPrimary20Index(primary20);
 
-  auto actualPrimary20 = m_channel.GetAll20MHzChannelIndicesInPrimary (20);
-  NS_TEST_ASSERT_MSG_EQ ((actualPrimary20 == std::set<uint8_t>{ primary20 }),
-                         true,
-                         "Expected Primary20 {" << +primary20 << "}"
+  auto actualPrimary20 = m_channel.GetAll20MHzChannelIndicesInPrimary(20);
+  NS_TEST_ASSERT_MSG_EQ((actualPrimary20 == std::set<uint8_t>{primary20}),
+                        true,
+                        "Expected Primary20 {" << +primary20 << "}"
+                                               << " differs from actual "
+                                               << printToStr(actualPrimary20));
+
+  auto actualSecondary20 = m_channel.GetAll20MHzChannelIndicesInSecondary(actualPrimary20);
+  NS_TEST_ASSERT_MSG_EQ((actualSecondary20 == secondary20),
+                        true,
+                        "Expected Secondary20 " << printToStr(secondary20)
                                                 << " differs from actual "
-                                                << printToStr (actualPrimary20));
+                                                << printToStr(actualSecondary20));
 
-  auto actualSecondary20 = m_channel.GetAll20MHzChannelIndicesInSecondary (actualPrimary20);
-  NS_TEST_ASSERT_MSG_EQ ((actualSecondary20 == secondary20),
-                         true,
-                         "Expected Secondary20 " << printToStr (secondary20)
-                                                 << " differs from actual "
-                                                 << printToStr (actualSecondary20));
+  auto actualPrimary40 = m_channel.GetAll20MHzChannelIndicesInPrimary(40);
+  NS_TEST_ASSERT_MSG_EQ((actualPrimary40 == primary40),
+                        true,
+                        "Expected Primary40 " << printToStr(primary40) << " differs from actual "
+                                              << printToStr(actualPrimary40));
 
-  auto actualPrimary40 = m_channel.GetAll20MHzChannelIndicesInPrimary (40);
-  NS_TEST_ASSERT_MSG_EQ ((actualPrimary40 == primary40),
-                         true,
-                         "Expected Primary40 " << printToStr (primary40) << " differs from actual "
-                                               << printToStr (actualPrimary40));
+  auto actualSecondary40 = m_channel.GetAll20MHzChannelIndicesInSecondary(primary40);
+  NS_TEST_ASSERT_MSG_EQ((actualSecondary40 == secondary40),
+                        true,
+                        "Expected Secondary40 " << printToStr(secondary40)
+                                                << " differs from actual "
+                                                << printToStr(actualSecondary40));
 
-  auto actualSecondary40 = m_channel.GetAll20MHzChannelIndicesInSecondary (primary40);
-  NS_TEST_ASSERT_MSG_EQ ((actualSecondary40 == secondary40),
-                         true,
-                         "Expected Secondary40 " << printToStr (secondary40)
-                                                 << " differs from actual "
-                                                 << printToStr (actualSecondary40));
+  auto actualPrimary80 = m_channel.GetAll20MHzChannelIndicesInPrimary(80);
+  NS_TEST_ASSERT_MSG_EQ((actualPrimary80 == primary80),
+                        true,
+                        "Expected Primary80 " << printToStr(primary80) << " differs from actual "
+                                              << printToStr(actualPrimary80));
 
-  auto actualPrimary80 = m_channel.GetAll20MHzChannelIndicesInPrimary (80);
-  NS_TEST_ASSERT_MSG_EQ ((actualPrimary80 == primary80),
-                         true,
-                         "Expected Primary80 " << printToStr (primary80) << " differs from actual "
-                                               << printToStr (actualPrimary80));
-
-  auto actualSecondary80 = m_channel.GetAll20MHzChannelIndicesInSecondary (primary80);
-  NS_TEST_ASSERT_MSG_EQ ((actualSecondary80 == secondary80),
-                         true,
-                         "Expected Secondary80 " << printToStr (secondary80)
-                                                 << " differs from actual "
-                                                 << printToStr (actualSecondary80));
+  auto actualSecondary80 = m_channel.GetAll20MHzChannelIndicesInSecondary(primary80);
+  NS_TEST_ASSERT_MSG_EQ((actualSecondary80 == secondary80),
+                        true,
+                        "Expected Secondary80 " << printToStr(secondary80)
+                                                << " differs from actual "
+                                                << printToStr(actualSecondary80));
 }
 
-void
-Wifi20MHzChannelIndicesTest::DoRun ()
+void Wifi20MHzChannelIndicesTest::DoRun()
 {
   /* 20 MHz channel */
-  m_channel.SetDefault (20, WIFI_STANDARD_80211ax, WIFI_PHY_BAND_5GHZ);
-  RunOne (0, {}, {}, {}, {}, {});
+  m_channel.SetDefault(20, WIFI_STANDARD_80211ax, WIFI_PHY_BAND_5GHZ);
+  RunOne(0, {}, {}, {}, {}, {});
 
   /* 40 MHz channel */
-  m_channel.SetDefault (40, WIFI_STANDARD_80211ax, WIFI_PHY_BAND_5GHZ);
-  RunOne (0, { 1 }, { 0, 1 }, {}, {}, {});
-  RunOne (1, { 0 }, { 0, 1 }, {}, {}, {});
+  m_channel.SetDefault(40, WIFI_STANDARD_80211ax, WIFI_PHY_BAND_5GHZ);
+  RunOne(0, {1}, {0, 1}, {}, {}, {});
+  RunOne(1, {0}, {0, 1}, {}, {}, {});
 
   /* 80 MHz channel */
-  m_channel.SetDefault (80, WIFI_STANDARD_80211ax, WIFI_PHY_BAND_5GHZ);
-  RunOne (0, { 1 }, { 0, 1 }, { 2, 3 }, { 0, 1, 2, 3 }, {});
-  RunOne (1, { 0 }, { 0, 1 }, { 2, 3 }, { 0, 1, 2, 3 }, {});
-  RunOne (2, { 3 }, { 2, 3 }, { 0, 1 }, { 0, 1, 2, 3 }, {});
-  RunOne (3, { 2 }, { 2, 3 }, { 0, 1 }, { 0, 1, 2, 3 }, {});
+  m_channel.SetDefault(80, WIFI_STANDARD_80211ax, WIFI_PHY_BAND_5GHZ);
+  RunOne(0, {1}, {0, 1}, {2, 3}, {0, 1, 2, 3}, {});
+  RunOne(1, {0}, {0, 1}, {2, 3}, {0, 1, 2, 3}, {});
+  RunOne(2, {3}, {2, 3}, {0, 1}, {0, 1, 2, 3}, {});
+  RunOne(3, {2}, {2, 3}, {0, 1}, {0, 1, 2, 3}, {});
 
   /* 160 MHz channel */
-  m_channel.SetDefault (160, WIFI_STANDARD_80211ax, WIFI_PHY_BAND_5GHZ);
-  RunOne (0, { 1 }, { 0, 1 }, { 2, 3 }, { 0, 1, 2, 3 }, { 4, 5, 6, 7 });
-  RunOne (1, { 0 }, { 0, 1 }, { 2, 3 }, { 0, 1, 2, 3 }, { 4, 5, 6, 7 });
-  RunOne (2, { 3 }, { 2, 3 }, { 0, 1 }, { 0, 1, 2, 3 }, { 4, 5, 6, 7 });
-  RunOne (3, { 2 }, { 2, 3 }, { 0, 1 }, { 0, 1, 2, 3 }, { 4, 5, 6, 7 });
-  RunOne (4, { 5 }, { 4, 5 }, { 6, 7 }, { 4, 5, 6, 7 }, { 0, 1, 2, 3 });
-  RunOne (5, { 4 }, { 4, 5 }, { 6, 7 }, { 4, 5, 6, 7 }, { 0, 1, 2, 3 });
-  RunOne (6, { 7 }, { 6, 7 }, { 4, 5 }, { 4, 5, 6, 7 }, { 0, 1, 2, 3 });
-  RunOne (7, { 6 }, { 6, 7 }, { 4, 5 }, { 4, 5, 6, 7 }, { 0, 1, 2, 3 });
+  m_channel.SetDefault(160, WIFI_STANDARD_80211ax, WIFI_PHY_BAND_5GHZ);
+  RunOne(0, {1}, {0, 1}, {2, 3}, {0, 1, 2, 3}, {4, 5, 6, 7});
+  RunOne(1, {0}, {0, 1}, {2, 3}, {0, 1, 2, 3}, {4, 5, 6, 7});
+  RunOne(2, {3}, {2, 3}, {0, 1}, {0, 1, 2, 3}, {4, 5, 6, 7});
+  RunOne(3, {2}, {2, 3}, {0, 1}, {0, 1, 2, 3}, {4, 5, 6, 7});
+  RunOne(4, {5}, {4, 5}, {6, 7}, {4, 5, 6, 7}, {0, 1, 2, 3});
+  RunOne(5, {4}, {4, 5}, {6, 7}, {4, 5, 6, 7}, {0, 1, 2, 3});
+  RunOne(6, {7}, {6, 7}, {4, 5}, {4, 5, 6, 7}, {0, 1, 2, 3});
+  RunOne(7, {6}, {6, 7}, {4, 5}, {4, 5, 6, 7}, {0, 1, 2, 3});
 }
 
 /**
@@ -1352,20 +1329,20 @@ Wifi20MHzChannelIndicesTest::DoRun ()
 class WifiPrimaryChannelsTestSuite : public TestSuite
 {
 public:
-  WifiPrimaryChannelsTestSuite ();
+  WifiPrimaryChannelsTestSuite();
 };
 
-WifiPrimaryChannelsTestSuite::WifiPrimaryChannelsTestSuite ()
-    : TestSuite ("wifi-primary-channels", UNIT)
+WifiPrimaryChannelsTestSuite::WifiPrimaryChannelsTestSuite()
+    : TestSuite("wifi-primary-channels", UNIT)
 {
   // Test cases for 20 MHz can be added, but are not that useful (there would be a single BSS)
-  AddTestCase (new WifiPrimaryChannelsTest (40, true), TestCase::QUICK);
-  AddTestCase (new WifiPrimaryChannelsTest (40, false), TestCase::QUICK);
-  AddTestCase (new WifiPrimaryChannelsTest (80, true), TestCase::EXTENSIVE);
-  AddTestCase (new WifiPrimaryChannelsTest (80, false), TestCase::EXTENSIVE);
-  AddTestCase (new WifiPrimaryChannelsTest (160, true), TestCase::TAKES_FOREVER);
-  AddTestCase (new WifiPrimaryChannelsTest (160, false), TestCase::TAKES_FOREVER);
-  AddTestCase (new Wifi20MHzChannelIndicesTest (), TestCase::QUICK);
+  AddTestCase(new WifiPrimaryChannelsTest(40, true), TestCase::QUICK);
+  AddTestCase(new WifiPrimaryChannelsTest(40, false), TestCase::QUICK);
+  AddTestCase(new WifiPrimaryChannelsTest(80, true), TestCase::EXTENSIVE);
+  AddTestCase(new WifiPrimaryChannelsTest(80, false), TestCase::EXTENSIVE);
+  AddTestCase(new WifiPrimaryChannelsTest(160, true), TestCase::TAKES_FOREVER);
+  AddTestCase(new WifiPrimaryChannelsTest(160, false), TestCase::TAKES_FOREVER);
+  AddTestCase(new Wifi20MHzChannelIndicesTest(), TestCase::QUICK);
 }
 
 static WifiPrimaryChannelsTestSuite g_wifiPrimaryChannelsTestSuite; ///< the test suite

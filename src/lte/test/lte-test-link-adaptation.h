@@ -34,7 +34,7 @@ using namespace ns3;
 class LteLinkAdaptationTestSuite : public TestSuite
 {
 public:
-  LteLinkAdaptationTestSuite ();
+  LteLinkAdaptationTestSuite();
 };
 
 /**
@@ -54,18 +54,18 @@ public:
    * \param loss the loss
    * \param mcsIndex the DL se
    */
-  LteLinkAdaptationTestCase (std::string name, double snrDb, double loss, uint16_t mcsIndex);
-  LteLinkAdaptationTestCase ();
-  virtual ~LteLinkAdaptationTestCase ();
+  LteLinkAdaptationTestCase(std::string name, double snrDb, double loss, uint16_t mcsIndex);
+  LteLinkAdaptationTestCase();
+  virtual ~LteLinkAdaptationTestCase();
 
   /**
    * \brief DL scheduling function
    * \param dlInfo the DL info
    */
-  void DlScheduling (DlSchedulingCallbackInfo dlInfo);
+  void DlScheduling(DlSchedulingCallbackInfo dlInfo);
 
 private:
-  virtual void DoRun (void);
+  virtual void DoRun(void);
 
   double m_snrDb;      ///< the SNR in dB
   double m_loss;       ///< the loss

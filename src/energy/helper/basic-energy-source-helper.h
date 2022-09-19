@@ -36,13 +36,13 @@ namespace ns3
 class BasicEnergySourceHelper : public EnergySourceHelper
 {
 public:
-  BasicEnergySourceHelper ();
-  ~BasicEnergySourceHelper ();
+  BasicEnergySourceHelper();
+  ~BasicEnergySourceHelper();
 
-  void Set (std::string name, const AttributeValue& v);
+  void Set(std::string name, const AttributeValue& v);
 
 private:
-  virtual Ptr<EnergySource> DoInstall (Ptr<Node> node) const;
+  virtual Ptr<EnergySource> DoInstall(Ptr<Node> node) const;
 
 private:
   ObjectFactory m_basicEnergySource; //!< Energy source factory

@@ -77,43 +77,43 @@ public:
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
   /**
    * Constructor
    *
    * \param ac the Access Category
    */
-  QosTxop (AcIndex ac = AC_UNDEF);
+  QosTxop(AcIndex ac = AC_UNDEF);
 
-  virtual ~QosTxop ();
+  virtual ~QosTxop();
 
-  bool IsQosTxop (void) const override;
-  bool HasFramesToTransmit (void) override;
-  void NotifyChannelAccessed (uint8_t linkId, Time txopDuration) override;
-  void NotifyChannelReleased (uint8_t linkId) override;
-  void SetDroppedMpduCallback (DroppedMpdu callback) override;
+  bool IsQosTxop(void) const override;
+  bool HasFramesToTransmit(void) override;
+  void NotifyChannelAccessed(uint8_t linkId, Time txopDuration) override;
+  void NotifyChannelReleased(uint8_t linkId) override;
+  void SetDroppedMpduCallback(DroppedMpdu callback) override;
 
   /**
    * Get the access category of this object.
    *
    * \return the access category.
    */
-  AcIndex GetAccessCategory (void) const;
+  AcIndex GetAccessCategory(void) const;
 
   /**
    * Return true if an explicit BlockAckRequest is sent after a missed BlockAck
    *
    * \return true if an explicit BlockAckRequest is sent after a missed BlockAck
    */
-  bool UseExplicitBarAfterMissedBlockAck (void) const;
+  bool UseExplicitBarAfterMissedBlockAck(void) const;
 
   /**
    * Get the Block Ack Manager associated with this QosTxop.
    *
    * \returns the Block Ack Manager
    */
-  Ptr<BlockAckManager> GetBaManager (void);
+  Ptr<BlockAckManager> GetBaManager(void);
   /**
    * \param address recipient address of the peer station
    * \param tid traffic ID.
@@ -123,7 +123,7 @@ public:
    * Checks if a block ack agreement is established with station addressed by
    * <i>recipient</i> for TID <i>tid</i>.
    */
-  bool GetBaAgreementEstablished (Mac48Address address, uint8_t tid) const;
+  bool GetBaAgreementEstablished(Mac48Address address, uint8_t tid) const;
   /**
    * \param address recipient address of the peer station
    * \param tid traffic ID.
@@ -133,7 +133,7 @@ public:
    * Returns the negotiated buffer size during ADDBA handshake with station addressed by
    * <i>recipient</i> for TID <i>tid</i>.
    */
-  uint16_t GetBaBufferSize (Mac48Address address, uint8_t tid) const;
+  uint16_t GetBaBufferSize(Mac48Address address, uint8_t tid) const;
   /**
    * \param address recipient address of the peer station
    * \param tid traffic ID.
@@ -144,7 +144,7 @@ public:
    * originator (WinStartO) of the block ack agreement established with the given
    * recipient for the given TID.
    */
-  uint16_t GetBaStartingSequence (Mac48Address address, uint8_t tid) const;
+  uint16_t GetBaStartingSequence(Mac48Address address, uint8_t tid) const;
   /**
    * \param recipient MAC address of recipient
    * \param tid traffic ID
@@ -153,7 +153,7 @@ public:
    *
    * This function returns the type of Block Ack Requests sent to the recipient.
    */
-  BlockAckReqType GetBlockAckReqType (Mac48Address recipient, uint8_t tid) const;
+  BlockAckReqType GetBlockAckReqType(Mac48Address recipient, uint8_t tid) const;
   /**
    * \param recipient MAC address
    * \param tid traffic ID
@@ -162,7 +162,7 @@ public:
    *
    * This function returns the type of Block Acks sent by the recipient.
    */
-  BlockAckType GetBlockAckType (Mac48Address recipient, uint8_t tid) const;
+  BlockAckType GetBlockAckType(Mac48Address recipient, uint8_t tid) const;
   /**
    * \param recipient Address of recipient.
    * \param tid traffic ID.
@@ -173,7 +173,7 @@ public:
    * corresponding to the given TID. A block ack agreement with the given recipient
    * for the given TID must have been established by such QosTxop.
    */
-  Ptr<const WifiMacQueueItem> PrepareBlockAckRequest (Mac48Address recipient, uint8_t tid) const;
+  Ptr<const WifiMacQueueItem> PrepareBlockAckRequest(Mac48Address recipient, uint8_t tid) const;
   /**
    * \param bar the BlockAckRequest to schedule
    * \param skipIfNoDataQueued do not send if there is no data queued
@@ -181,7 +181,7 @@ public:
    * Request the block ack manager to schedule the transmission of the given
    * BlockAckRequest.
    */
-  void ScheduleBar (Ptr<const WifiMacQueueItem> bar, bool skipIfNoDataQueued = false);
+  void ScheduleBar(Ptr<const WifiMacQueueItem> bar, bool skipIfNoDataQueued = false);
 
   /* Event handlers */
   /**
@@ -190,28 +190,28 @@ public:
    * \param respHdr ADDBA response header.
    * \param recipient address of the recipient.
    */
-  void GotAddBaResponse (const MgtAddBaResponseHeader* respHdr, Mac48Address recipient);
+  void GotAddBaResponse(const MgtAddBaResponseHeader* respHdr, Mac48Address recipient);
   /**
    * Event handler when a DELBA frame is received.
    *
    * \param delBaHdr DELBA header.
    * \param recipient address of the recipient.
    */
-  void GotDelBaFrame (const MgtDelBaHeader* delBaHdr, Mac48Address recipient);
+  void GotDelBaFrame(const MgtDelBaHeader* delBaHdr, Mac48Address recipient);
   /**
    * Callback when ADDBA response is not received after timeout.
    *
    * \param recipient MAC address of recipient
    * \param tid traffic ID
    */
-  void AddBaResponseTimeout (Mac48Address recipient, uint8_t tid);
+  void AddBaResponseTimeout(Mac48Address recipient, uint8_t tid);
   /**
    * Reset BA agreement after BA negotiation failed.
    *
    * \param recipient MAC address of recipient
    * \param tid traffic ID
    */
-  void ResetBa (Mac48Address recipient, uint8_t tid);
+  void ResetBa(Mac48Address recipient, uint8_t tid);
 
   /**
    * \param packet packet to send.
@@ -220,7 +220,7 @@ public:
    * Store the packet in the front of the internal queue until it
    * can be sent safely.
    */
-  void PushFront (Ptr<const Packet> packet, const WifiMacHeader& hdr);
+  void PushFront(Ptr<const Packet> packet, const WifiMacHeader& hdr);
 
   /**
    * Set threshold for block ack mechanism. If number of packets in the
@@ -228,58 +228,58 @@ public:
    *
    * \param threshold block ack threshold value.
    */
-  void SetBlockAckThreshold (uint8_t threshold);
+  void SetBlockAckThreshold(uint8_t threshold);
   /**
    * Return the current threshold for block ack mechanism.
    *
    * \return the current threshold for block ack mechanism.
    */
-  uint8_t GetBlockAckThreshold (void) const;
+  uint8_t GetBlockAckThreshold(void) const;
 
   /**
    * Set the BlockAck inactivity timeout.
    *
    * \param timeout the BlockAck inactivity timeout.
    */
-  void SetBlockAckInactivityTimeout (uint16_t timeout);
+  void SetBlockAckInactivityTimeout(uint16_t timeout);
   /**
    * Get the BlockAck inactivity timeout.
    *
    * \return the BlockAck inactivity timeout.
    */
-  uint16_t GetBlockAckInactivityTimeout (void) const;
+  uint16_t GetBlockAckInactivityTimeout(void) const;
   /**
    * Stores an MPDU (part of an A-MPDU) in block ack agreement (i.e. the sender is waiting
    * for a BlockAck containing the sequence number of this MPDU).
    *
    * \param mpdu received MPDU.
    */
-  void CompleteMpduTx (Ptr<WifiMacQueueItem> mpdu);
+  void CompleteMpduTx(Ptr<WifiMacQueueItem> mpdu);
   /**
    * Set the timeout to wait for ADDBA response.
    *
    * \param addBaResponseTimeout the timeout to wait for ADDBA response
    */
-  void SetAddBaResponseTimeout (Time addBaResponseTimeout);
+  void SetAddBaResponseTimeout(Time addBaResponseTimeout);
   /**
    * Get the timeout for ADDBA response.
    *
    * \returns the timeout to wait for ADDBA response
    */
-  Time GetAddBaResponseTimeout (void) const;
+  Time GetAddBaResponseTimeout(void) const;
   /**
    * Set the timeout for failed BA agreement. During the timeout period,
    * all packets will be transmitted using normal MPDU.
    *
    * \param failedAddBaTimeout the timeout for failed BA agreement
    */
-  void SetFailedAddBaTimeout (Time failedAddBaTimeout);
+  void SetFailedAddBaTimeout(Time failedAddBaTimeout);
   /**
    * Get the timeout for failed BA agreement.
    *
    * \returns the timeout for failed BA agreement
    */
-  Time GetFailedAddBaTimeout (void) const;
+  Time GetFailedAddBaTimeout(void) const;
 
   /**
    * Return the next sequence number for the given header.
@@ -288,7 +288,7 @@ public:
    *
    * \return the next sequence number.
    */
-  uint16_t GetNextSequenceNumberFor (const WifiMacHeader* hdr);
+  uint16_t GetNextSequenceNumberFor(const WifiMacHeader* hdr);
   /**
    * Return the next sequence number for the Traffic ID and destination, but do not pick it (i.e.
    * the current sequence number remains unchanged).
@@ -297,7 +297,7 @@ public:
    *
    * \return the next sequence number.
    */
-  uint16_t PeekNextSequenceNumberFor (const WifiMacHeader* hdr);
+  uint16_t PeekNextSequenceNumberFor(const WifiMacHeader* hdr);
   /**
    * Peek the next frame to transmit to the given receiver and of the given TID
    * from the EDCA queue. If <i>tid</i> is equal to 8 (invalid value) and <i>recipient</i>
@@ -312,9 +312,9 @@ public:
    * \param item the item after which the search starts from
    * \returns the peeked frame.
    */
-  Ptr<const WifiMacQueueItem> PeekNextMpdu (uint8_t tid = 8,
-                                            Mac48Address recipient = Mac48Address::GetBroadcast (),
-                                            Ptr<const WifiMacQueueItem> item = nullptr);
+  Ptr<const WifiMacQueueItem> PeekNextMpdu(uint8_t tid = 8,
+                                           Mac48Address recipient = Mac48Address::GetBroadcast(),
+                                           Ptr<const WifiMacQueueItem> item = nullptr);
   /**
    * Prepare the frame to transmit starting from the MPDU that has been previously
    * peeked by calling PeekNextMpdu. A frame is only returned if it meets the
@@ -333,10 +333,10 @@ public:
    * \param initialFrame true if the frame is the initial PPDU of a TXOP
    * \return the frame to transmit or a null pointer if no frame meets the time constraints
    */
-  Ptr<WifiMacQueueItem> GetNextMpdu (Ptr<const WifiMacQueueItem> peekedItem,
-                                     WifiTxParameters& txParams,
-                                     Time availableTime,
-                                     bool initialFrame);
+  Ptr<WifiMacQueueItem> GetNextMpdu(Ptr<const WifiMacQueueItem> peekedItem,
+                                    WifiTxParameters& txParams,
+                                    Time availableTime,
+                                    bool initialFrame);
 
   /**
    * Assign a sequence number to the given MPDU, if it is not a fragment
@@ -344,7 +344,7 @@ public:
    *
    * \param mpdu the MPDU
    */
-  void AssignSequenceNumber (Ptr<WifiMacQueueItem> mpdu) const;
+  void AssignSequenceNumber(Ptr<WifiMacQueueItem> mpdu) const;
 
   /**
    * Get the value for the Queue Size subfield of the QoS Control field of a
@@ -354,7 +354,7 @@ public:
    * \param receiver the address of the given receiver
    * \return the value for the Queue Size subfield
    */
-  uint8_t GetQosQueueSize (uint8_t tid, Mac48Address receiver) const;
+  uint8_t GetQosQueueSize(uint8_t tid, Mac48Address receiver) const;
 
   /**
    * Return true if a TXOP has started on the given link.
@@ -362,14 +362,14 @@ public:
    * \param linkId the ID of the given link
    * \return true if a TXOP has started, false otherwise.
    */
-  virtual bool IsTxopStarted (uint8_t linkId) const;
+  virtual bool IsTxopStarted(uint8_t linkId) const;
   /**
    * Return the remaining duration in the current TXOP on the given link.
    *
    * \param linkId the ID of the given link
    * \return the remaining duration in the current TXOP.
    */
-  virtual Time GetRemainingTxop (uint8_t linkId) const;
+  virtual Time GetRemainingTxop(uint8_t linkId) const;
 
   /**
    * Set the minimum contention window size to use while the MU EDCA Timer
@@ -378,7 +378,7 @@ public:
    * \param cwMin the minimum contention window size.
    * \param linkId the ID of the given link
    */
-  void SetMuCwMin (uint16_t cwMin, uint8_t linkId);
+  void SetMuCwMin(uint16_t cwMin, uint8_t linkId);
   /**
    * Set the maximum contention window size to use while the MU EDCA Timer
    * is running for the given link.
@@ -386,7 +386,7 @@ public:
    * \param cwMax the maximum contention window size.
    * \param linkId the ID of the given link
    */
-  void SetMuCwMax (uint16_t cwMax, uint8_t linkId);
+  void SetMuCwMax(uint16_t cwMax, uint8_t linkId);
   /**
    * Set the number of slots that make up an AIFS while the MU EDCA Timer
    * is running for the given link.
@@ -394,27 +394,27 @@ public:
    * \param aifsn the number of slots that make up an AIFS.
    * \param linkId the ID of the given link
    */
-  void SetMuAifsn (uint8_t aifsn, uint8_t linkId);
+  void SetMuAifsn(uint8_t aifsn, uint8_t linkId);
   /**
    * Set the MU EDCA Timer for the given link.
    *
    * \param timer the timer duration.
    * \param linkId the ID of the given link
    */
-  void SetMuEdcaTimer (Time timer, uint8_t linkId);
+  void SetMuEdcaTimer(Time timer, uint8_t linkId);
   /**
    * Start the MU EDCA Timer for the given link.
    *
    * \param linkId the ID of the given link
    */
-  void StartMuEdcaTimerNow (uint8_t linkId);
+  void StartMuEdcaTimerNow(uint8_t linkId);
   /**
    * Return true if the MU EDCA Timer is running for the given link, false otherwise.
    *
    * \param linkId the ID of the given link
    * \return whether the MU EDCA Timer is running
    */
-  bool MuEdcaTimerRunning (uint8_t linkId) const;
+  bool MuEdcaTimerRunning(uint8_t linkId) const;
   /**
    * Return true if the EDCA is disabled (the MU EDCA Timer is running and the
    * MU AIFSN is zero) for the given link, false otherwise.
@@ -422,7 +422,7 @@ public:
    * \param linkId the ID of the given link
    * \return whether the EDCA is disabled
    */
-  bool EdcaDisabled (uint8_t linkId) const;
+  bool EdcaDisabled(uint8_t linkId) const;
   /**
    * For the given link, return the minimum contention window size from the
    * EDCA Parameter Set or the MU EDCA Parameter Set, depending on whether the
@@ -431,7 +431,7 @@ public:
    * \param linkId the ID of the given link
    * \return the currently used minimum contention window size.
    */
-  uint32_t GetMinCw (uint8_t linkId) const override;
+  uint32_t GetMinCw(uint8_t linkId) const override;
   /**
    * For the given link, return the maximum contention window size from the
    * EDCA Parameter Set or the MU EDCA Parameter Set, depending on whether the
@@ -440,7 +440,7 @@ public:
    * \param linkId the ID of the given link
    * \return the currently used maximum contention window size.
    */
-  uint32_t GetMaxCw (uint8_t linkId) const override;
+  uint32_t GetMaxCw(uint8_t linkId) const override;
   /**
    * For the given link, return the number of slots that make up an AIFS according
    * to the EDCA Parameter Set or the MU EDCA Parameter Set, depending on whether
@@ -449,7 +449,7 @@ public:
    * \param linkId the ID of the given link
    * \return the number of slots that currently make up an AIFS.
    */
-  uint8_t GetAifsn (uint8_t linkId) const override;
+  uint8_t GetAifsn(uint8_t linkId) const override;
 
 protected:
   /**
@@ -460,18 +460,18 @@ protected:
   struct QosLinkEntity : public Txop::LinkEntity
   {
     /// Destructor (a virtual method is needed to make this struct polymorphic)
-    virtual ~QosLinkEntity () = default;
+    virtual ~QosLinkEntity() = default;
 
-    Time startTxop{ 0 };            //!< the start TXOP time
-    Time txopDuration{ 0 };         //!< the duration of a TXOP
-    uint32_t muCwMin{ 0 };          //!< the MU CW minimum
-    uint32_t muCwMax{ 0 };          //!< the MU CW maximum
-    uint8_t muAifsn{ 0 };           //!< the MU AIFSN
-    Time muEdcaTimer{ 0 };          //!< the MU EDCA Timer
-    Time muEdcaTimerStartTime{ 0 }; //!< last start time of the MU EDCA Timer
+    Time startTxop{0};            //!< the start TXOP time
+    Time txopDuration{0};         //!< the duration of a TXOP
+    uint32_t muCwMin{0};          //!< the MU CW minimum
+    uint32_t muCwMax{0};          //!< the MU CW maximum
+    uint8_t muAifsn{0};           //!< the MU AIFSN
+    Time muEdcaTimer{0};          //!< the MU EDCA Timer
+    Time muEdcaTimerStartTime{0}; //!< last start time of the MU EDCA Timer
   };
 
-  void DoDispose (void) override;
+  void DoDispose(void) override;
 
   /**
    * Get a reference to the link associated with the given ID.
@@ -479,13 +479,13 @@ protected:
    * \param linkId the given link ID
    * \return a reference to the link associated with the given ID
    */
-  QosLinkEntity& GetLink (uint8_t linkId) const;
+  QosLinkEntity& GetLink(uint8_t linkId) const;
 
 private:
   /// allow AggregationCapableTransmissionListener class access
   friend class AggregationCapableTransmissionListener;
 
-  std::unique_ptr<LinkEntity> CreateLinkEntity (void) const override;
+  std::unique_ptr<LinkEntity> CreateLinkEntity(void) const override;
 
   /**
    * Check if the given MPDU is to be considered old according to the current
@@ -495,7 +495,7 @@ private:
    * \param mpdu the given MPDU
    * \return true if the MPDU is to be considered old, false otherwise
    */
-  bool IsQosOldPacket (Ptr<const WifiMacQueueItem> mpdu);
+  bool IsQosOldPacket(Ptr<const WifiMacQueueItem> mpdu);
 
   AcIndex m_ac;                                         //!< the access category
   Ptr<QosBlockedDestinations> m_qosBlockedDestinations; //!< the QoS blocked destinations

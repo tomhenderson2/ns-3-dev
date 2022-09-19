@@ -28,114 +28,107 @@
 namespace ns3
 {
 
-NS_LOG_COMPONENT_DEFINE ("VsaManager");
+NS_LOG_COMPONENT_DEFINE("VsaManager");
 
-NS_OBJECT_ENSURE_REGISTERED (VsaManager);
+NS_OBJECT_ENSURE_REGISTERED(VsaManager);
 
 /// OI bytes for use in organization identifier
-const static uint8_t oi_bytes_1609[5] = { 0x00, 0x50, 0xC2, 0x4A, 0x40 };
+const static uint8_t oi_bytes_1609[5] = {0x00, 0x50, 0xC2, 0x4A, 0x40};
 /// OI for IEEE standard 1609
-const static OrganizationIdentifier oi_1609 = OrganizationIdentifier (oi_bytes_1609, 5);
+const static OrganizationIdentifier oi_1609 = OrganizationIdentifier(oi_bytes_1609, 5);
 
-TypeId
-VsaManager::GetTypeId (void)
+TypeId VsaManager::GetTypeId(void)
 {
-  static TypeId tid = TypeId ("ns3::VsaManager")
-                          .SetParent<Object> ()
-                          .SetGroupName ("Wave")
-                          .AddConstructor<VsaManager> ();
+  static TypeId tid = TypeId("ns3::VsaManager")
+                          .SetParent<Object>()
+                          .SetGroupName("Wave")
+                          .AddConstructor<VsaManager>();
   return tid;
 }
 
-VsaManager::VsaManager (void)
-    : m_device (0)
+VsaManager::VsaManager(void)
+    : m_device(0)
 {
-  m_vsaReceived = MakeNullCallback<bool, Ptr<const Packet>, const Address&, uint32_t, uint32_t> ();
+  m_vsaReceived = MakeNullCallback<bool, Ptr<const Packet>, const Address&, uint32_t, uint32_t>();
 }
 
-VsaManager::~VsaManager (void)
+VsaManager::~VsaManager(void)
 {
 }
 
-void
-VsaManager::DoDispose (void)
+void VsaManager::DoDispose(void)
 {
-  NS_LOG_FUNCTION (this);
-  RemoveAll ();
+  NS_LOG_FUNCTION(this);
+  RemoveAll();
   m_device = 0;
 }
 
-void
-VsaManager::DoInitialize (void)
+void VsaManager::DoInitialize(void)
 {
-  std::map<uint32_t, Ptr<OcbWifiMac>> macs = m_device->GetMacs ();
-  for (std::map<uint32_t, Ptr<OcbWifiMac>>::iterator i = macs.begin (); i != macs.end (); ++i)
-    {
-      i->second->AddReceiveVscCallback (oi_1609, MakeCallback (&VsaManager::ReceiveVsc, this));
-    }
+  std::map<uint32_t, Ptr<OcbWifiMac>> macs = m_device->GetMacs();
+  for (std::map<uint32_t, Ptr<OcbWifiMac>>::iterator i = macs.begin(); i != macs.end(); ++i)
+  {
+    i->second->AddReceiveVscCallback(oi_1609, MakeCallback(&VsaManager::ReceiveVsc, this));
+  }
 }
 
-void
-VsaManager::SetWaveNetDevice (Ptr<WaveNetDevice> device)
+void VsaManager::SetWaveNetDevice(Ptr<WaveNetDevice> device)
 {
-  NS_LOG_FUNCTION (this << device);
+  NS_LOG_FUNCTION(this << device);
   m_device = device;
 }
 
-void
-VsaManager::SendVsa (const VsaInfo& vsaInfo)
+void VsaManager::SendVsa(const VsaInfo& vsaInfo)
 {
-  NS_LOG_FUNCTION (this << &vsaInfo);
+  NS_LOG_FUNCTION(this << &vsaInfo);
   OrganizationIdentifier oi;
-  if (vsaInfo.oi.IsNull ())
-    {
-      // refer to 1609.4-2010 chapter 6.4.1.1
-      uint8_t oibytes[5] = { 0x00, 0x50, 0xC2, 0x4A, 0x40 };
-      oibytes[4] |= (vsaInfo.managementId & 0x0f);
-      oi = OrganizationIdentifier (oibytes, 5);
-    }
+  if (vsaInfo.oi.IsNull())
+  {
+    // refer to 1609.4-2010 chapter 6.4.1.1
+    uint8_t oibytes[5] = {0x00, 0x50, 0xC2, 0x4A, 0x40};
+    oibytes[4] |= (vsaInfo.managementId & 0x0f);
+    oi = OrganizationIdentifier(oibytes, 5);
+  }
   else
-    {
-      oi = vsaInfo.oi;
-    }
+  {
+    oi = vsaInfo.oi;
+  }
 
   // if destination MAC address is the unicast address or  repeat rate is 0,
   // then only single one VSA frame is to be sent.
-  if (vsaInfo.peer.IsGroup () && (vsaInfo.repeatRate != 0))
-    {
-      VsaWork* vsa = new VsaWork ();
-      vsa->sentInterval = vsaInfo.sendInterval;
-      vsa->channelNumber = vsaInfo.channelNumber;
-      vsa->peer = vsaInfo.peer;
-      vsa->repeatPeriod = MilliSeconds (VSA_REPEAT_PERIOD * 1000 / vsaInfo.repeatRate);
-      vsa->vsc = vsaInfo.vsc;
-      vsa->oi = oi;
-      vsa->repeat = Simulator::Schedule (vsa->repeatPeriod, &VsaManager::DoRepeat, this, vsa);
-      m_vsas.push_back (vsa);
-    }
-  DoSendVsa (vsaInfo.sendInterval, vsaInfo.channelNumber, vsaInfo.vsc->Copy (), oi, vsaInfo.peer);
+  if (vsaInfo.peer.IsGroup() && (vsaInfo.repeatRate != 0))
+  {
+    VsaWork* vsa = new VsaWork();
+    vsa->sentInterval = vsaInfo.sendInterval;
+    vsa->channelNumber = vsaInfo.channelNumber;
+    vsa->peer = vsaInfo.peer;
+    vsa->repeatPeriod = MilliSeconds(VSA_REPEAT_PERIOD * 1000 / vsaInfo.repeatRate);
+    vsa->vsc = vsaInfo.vsc;
+    vsa->oi = oi;
+    vsa->repeat = Simulator::Schedule(vsa->repeatPeriod, &VsaManager::DoRepeat, this, vsa);
+    m_vsas.push_back(vsa);
+  }
+  DoSendVsa(vsaInfo.sendInterval, vsaInfo.channelNumber, vsaInfo.vsc->Copy(), oi, vsaInfo.peer);
 }
 
-void
-VsaManager::DoRepeat (VsaWork* vsa)
+void VsaManager::DoRepeat(VsaWork* vsa)
 {
-  NS_LOG_FUNCTION (this << vsa);
-  vsa->repeat = Simulator::Schedule (vsa->repeatPeriod, &VsaManager::DoRepeat, this, vsa);
-  DoSendVsa (vsa->sentInterval, vsa->channelNumber, vsa->vsc->Copy (), vsa->oi, vsa->peer);
+  NS_LOG_FUNCTION(this << vsa);
+  vsa->repeat = Simulator::Schedule(vsa->repeatPeriod, &VsaManager::DoRepeat, this, vsa);
+  DoSendVsa(vsa->sentInterval, vsa->channelNumber, vsa->vsc->Copy(), vsa->oi, vsa->peer);
 }
 
-void
-VsaManager::DoSendVsa (enum VsaTransmitInterval interval,
-                       uint32_t channel,
-                       Ptr<Packet> vsc,
-                       OrganizationIdentifier oi,
-                       Mac48Address peer)
+void VsaManager::DoSendVsa(enum VsaTransmitInterval interval,
+                           uint32_t channel,
+                           Ptr<Packet> vsc,
+                           OrganizationIdentifier oi,
+                           Mac48Address peer)
 {
-  NS_LOG_FUNCTION (this << interval << channel << vsc << oi << peer);
-  NS_ASSERT (m_device);
-  Ptr<ChannelCoordinator> coordinator = m_device->GetChannelCoordinator ();
-  Ptr<ChannelScheduler> scheduler = m_device->GetChannelScheduler ();
-  Ptr<ChannelManager> manager = m_device->GetChannelManager ();
+  NS_LOG_FUNCTION(this << interval << channel << vsc << oi << peer);
+  NS_ASSERT(m_device);
+  Ptr<ChannelCoordinator> coordinator = m_device->GetChannelCoordinator();
+  Ptr<ChannelScheduler> scheduler = m_device->GetChannelScheduler();
+  Ptr<ChannelManager> manager = m_device->GetChannelManager();
 
   // if the request is for transmitting in SCH Interval (or CCH Interval), but currently
   // is not in SCH Interval (or CCH Interval) and , then the WAVE device  will wait
@@ -143,152 +136,133 @@ VsaManager::DoSendVsa (enum VsaTransmitInterval interval,
   // if the request is for transmitting in any channel interval, then the WAVE device
   // insert this VSA frame into MAC internal queue immediately.
   if (interval == VSA_TRANSMIT_IN_SCHI)
+  {
+    Time wait = coordinator->NeedTimeToSchInterval();
+    if (wait != Seconds(0))
     {
-      Time wait = coordinator->NeedTimeToSchInterval ();
-      if (wait != Seconds (0))
-        {
-          Simulator::Schedule (wait,
-                               &VsaManager::DoSendVsa,
-                               this,
-                               interval,
-                               channel,
-                               vsc,
-                               oi,
-                               peer);
-          return;
-        }
-    }
-  else if (interval == VSA_TRANSMIT_IN_CCHI)
-    {
-      Time wait = coordinator->NeedTimeToCchInterval ();
-      if (wait != Seconds (0))
-        {
-          Simulator::Schedule (wait,
-                               &VsaManager::DoSendVsa,
-                               this,
-                               interval,
-                               channel,
-                               vsc,
-                               oi,
-                               peer);
-          return;
-        }
-    }
-  else
-    {
-      NS_ASSERT (interval == VSA_TRANSMIT_IN_BOTHI);
-      // do nothing here, since VSA_IN_BOTHI allows to sent VSA frames in any interval.
-    }
-
-  if (!scheduler->IsChannelAccessAssigned (channel))
-    {
-      NS_LOG_DEBUG ("there is no channel access assigned for channel " << channel);
+      Simulator::Schedule(wait, &VsaManager::DoSendVsa, this, interval, channel, vsc, oi, peer);
       return;
     }
+  }
+  else if (interval == VSA_TRANSMIT_IN_CCHI)
+  {
+    Time wait = coordinator->NeedTimeToCchInterval();
+    if (wait != Seconds(0))
+    {
+      Simulator::Schedule(wait, &VsaManager::DoSendVsa, this, interval, channel, vsc, oi, peer);
+      return;
+    }
+  }
+  else
+  {
+    NS_ASSERT(interval == VSA_TRANSMIT_IN_BOTHI);
+    // do nothing here, since VSA_IN_BOTHI allows to sent VSA frames in any interval.
+  }
+
+  if (!scheduler->IsChannelAccessAssigned(channel))
+  {
+    NS_LOG_DEBUG("there is no channel access assigned for channel " << channel);
+    return;
+  }
 
   // refer to 1609.4-2010 chapter 5.4.1
   // Management frames are assigned the highest AC (AC_VO).
   SocketPriorityTag priorityTag;
-  priorityTag.SetPriority (7);
-  vsc->AddPacketTag (priorityTag);
+  priorityTag.SetPriority(7);
+  vsc->AddPacketTag(priorityTag);
 
   WifiTxVector txVector;
-  txVector.SetChannelWidth (10);
-  txVector.SetTxPowerLevel (manager->GetManagementPowerLevel (channel));
-  txVector.SetMode (manager->GetManagementDataRate (channel));
-  txVector.SetPreambleType (manager->GetManagementPreamble (channel));
-  HigherLayerTxVectorTag tag
-      = HigherLayerTxVectorTag (txVector, manager->GetManagementAdaptable (channel));
-  vsc->AddPacketTag (tag);
+  txVector.SetChannelWidth(10);
+  txVector.SetTxPowerLevel(manager->GetManagementPowerLevel(channel));
+  txVector.SetMode(manager->GetManagementDataRate(channel));
+  txVector.SetPreambleType(manager->GetManagementPreamble(channel));
+  HigherLayerTxVectorTag tag =
+      HigherLayerTxVectorTag(txVector, manager->GetManagementAdaptable(channel));
+  vsc->AddPacketTag(tag);
 
-  Ptr<OcbWifiMac> mac = m_device->GetMac (channel);
-  mac->SendVsc (vsc, peer, oi);
+  Ptr<OcbWifiMac> mac = m_device->GetMac(channel);
+  mac->SendVsc(vsc, peer, oi);
 }
 
-void
-VsaManager::RemoveAll (void)
+void VsaManager::RemoveAll(void)
 {
-  NS_LOG_FUNCTION (this);
-  for (std::vector<VsaWork*>::iterator i = m_vsas.begin (); i != m_vsas.end (); ++i)
+  NS_LOG_FUNCTION(this);
+  for (std::vector<VsaWork*>::iterator i = m_vsas.begin(); i != m_vsas.end(); ++i)
+  {
+    if (!(*i)->repeat.IsExpired())
     {
-      if (!(*i)->repeat.IsExpired ())
-        {
-          (*i)->repeat.Cancel ();
-        }
+      (*i)->repeat.Cancel();
+    }
+    (*i)->vsc = 0;
+    delete (*i);
+  }
+  m_vsas.clear();
+}
+
+void VsaManager::RemoveByChannel(uint32_t channelNumber)
+{
+  NS_LOG_FUNCTION(this << channelNumber);
+  for (std::vector<VsaWork*>::iterator i = m_vsas.begin(); i != m_vsas.end();)
+  {
+    if ((*i)->channelNumber == channelNumber)
+    {
+      if (!(*i)->repeat.IsExpired())
+      {
+        (*i)->repeat.Cancel();
+      }
       (*i)->vsc = 0;
       delete (*i);
+      i = m_vsas.erase(i);
     }
-  m_vsas.clear ();
-}
-
-void
-VsaManager::RemoveByChannel (uint32_t channelNumber)
-{
-  NS_LOG_FUNCTION (this << channelNumber);
-  for (std::vector<VsaWork*>::iterator i = m_vsas.begin (); i != m_vsas.end ();)
+    else
     {
-      if ((*i)->channelNumber == channelNumber)
-        {
-          if (!(*i)->repeat.IsExpired ())
-            {
-              (*i)->repeat.Cancel ();
-            }
-          (*i)->vsc = 0;
-          delete (*i);
-          i = m_vsas.erase (i);
-        }
-      else
-        {
-          ++i;
-        }
+      ++i;
     }
+  }
 }
 
-void
-VsaManager::RemoveByOrganizationIdentifier (const OrganizationIdentifier& oi)
+void VsaManager::RemoveByOrganizationIdentifier(const OrganizationIdentifier& oi)
 {
-  NS_LOG_FUNCTION (this << oi);
-  for (std::vector<VsaWork*>::iterator i = m_vsas.begin (); i != m_vsas.end ();)
+  NS_LOG_FUNCTION(this << oi);
+  for (std::vector<VsaWork*>::iterator i = m_vsas.begin(); i != m_vsas.end();)
+  {
+    if ((*i)->oi == oi)
     {
-      if ((*i)->oi == oi)
-        {
-          if (!(*i)->repeat.IsExpired ())
-            {
-              (*i)->repeat.Cancel ();
-            }
-          (*i)->vsc = 0;
-          delete (*i);
-          i = m_vsas.erase (i);
-        }
-      else
-        {
-          ++i;
-        }
+      if (!(*i)->repeat.IsExpired())
+      {
+        (*i)->repeat.Cancel();
+      }
+      (*i)->vsc = 0;
+      delete (*i);
+      i = m_vsas.erase(i);
     }
+    else
+    {
+      ++i;
+    }
+  }
 }
 
-void
-VsaManager::SetWaveVsaCallback (
+void VsaManager::SetWaveVsaCallback(
     Callback<bool, Ptr<const Packet>, const Address&, uint32_t, uint32_t> vsaCallback)
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
   m_vsaReceived = vsaCallback;
 }
 
-bool
-VsaManager::ReceiveVsc (Ptr<WifiMac> mac,
-                        const OrganizationIdentifier& oi,
-                        Ptr<const Packet> vsc,
-                        const Address& src)
+bool VsaManager::ReceiveVsc(Ptr<WifiMac> mac,
+                            const OrganizationIdentifier& oi,
+                            Ptr<const Packet> vsc,
+                            const Address& src)
 {
-  NS_LOG_FUNCTION (this << mac << oi << vsc << src);
-  NS_ASSERT (oi == oi_1609);
-  if (m_vsaReceived.IsNull ())
-    {
-      return true;
-    }
-  uint32_t channelNumber = mac->GetWifiPhy ()->GetChannelNumber ();
-  uint32_t managementId = oi.GetManagementId ();
-  return m_vsaReceived (vsc, src, managementId, channelNumber);
+  NS_LOG_FUNCTION(this << mac << oi << vsc << src);
+  NS_ASSERT(oi == oi_1609);
+  if (m_vsaReceived.IsNull())
+  {
+    return true;
+  }
+  uint32_t channelNumber = mac->GetWifiPhy()->GetChannelNumber();
+  uint32_t managementId = oi.GetManagementId();
+  return m_vsaReceived(vsc, src, managementId, channelNumber);
 }
 } // namespace ns3

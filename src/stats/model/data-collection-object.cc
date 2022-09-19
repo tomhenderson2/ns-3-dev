@@ -27,75 +27,69 @@
 namespace ns3
 {
 
-NS_LOG_COMPONENT_DEFINE ("DataCollectionObject");
+NS_LOG_COMPONENT_DEFINE("DataCollectionObject");
 
-NS_OBJECT_ENSURE_REGISTERED (DataCollectionObject);
+NS_OBJECT_ENSURE_REGISTERED(DataCollectionObject);
 
-TypeId
-DataCollectionObject::GetTypeId (void)
+TypeId DataCollectionObject::GetTypeId(void)
 {
-  static TypeId tid = TypeId ("ns3::DataCollectionObject")
-                          .SetParent<Object> ()
-                          .SetGroupName ("Stats")
-                          .AddConstructor<DataCollectionObject> ()
-                          .AddAttribute ("Name",
-                                         "Object's name",
-                                         StringValue ("unnamed"),
-                                         MakeStringAccessor (&DataCollectionObject::GetName,
-                                                             &DataCollectionObject::SetName),
-                                         MakeStringChecker ())
-                          .AddAttribute ("Enabled",
-                                         "Object's enabled status",
-                                         BooleanValue (true),
-                                         MakeBooleanAccessor (&DataCollectionObject::m_enabled),
-                                         MakeBooleanChecker ());
+  static TypeId tid = TypeId("ns3::DataCollectionObject")
+                          .SetParent<Object>()
+                          .SetGroupName("Stats")
+                          .AddConstructor<DataCollectionObject>()
+                          .AddAttribute("Name",
+                                        "Object's name",
+                                        StringValue("unnamed"),
+                                        MakeStringAccessor(&DataCollectionObject::GetName,
+                                                           &DataCollectionObject::SetName),
+                                        MakeStringChecker())
+                          .AddAttribute("Enabled",
+                                        "Object's enabled status",
+                                        BooleanValue(true),
+                                        MakeBooleanAccessor(&DataCollectionObject::m_enabled),
+                                        MakeBooleanChecker());
   return tid;
 }
 
-DataCollectionObject::DataCollectionObject ()
+DataCollectionObject::DataCollectionObject()
 {
 }
 
-DataCollectionObject::~DataCollectionObject ()
+DataCollectionObject::~DataCollectionObject()
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
 }
 
-bool
-DataCollectionObject::IsEnabled (void) const
+bool DataCollectionObject::IsEnabled(void) const
 {
   return m_enabled;
 }
 
-std::string
-DataCollectionObject::GetName (void) const
+std::string DataCollectionObject::GetName(void) const
 {
   return m_name;
 }
 
-void
-DataCollectionObject::SetName (std::string name)
+void DataCollectionObject::SetName(std::string name)
 {
-  NS_LOG_FUNCTION (this << name);
-  for (size_t pos = name.find (" "); pos != std::string::npos; pos = name.find (" ", pos + 1, 1))
-    {
-      name[pos] = '_';
-    }
+  NS_LOG_FUNCTION(this << name);
+  for (size_t pos = name.find(" "); pos != std::string::npos; pos = name.find(" ", pos + 1, 1))
+  {
+    name[pos] = '_';
+  }
 
   m_name = name;
 }
 
-void
-DataCollectionObject::Enable (void)
+void DataCollectionObject::Enable(void)
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
   m_enabled = true;
 }
 
-void
-DataCollectionObject::Disable (void)
+void DataCollectionObject::Disable(void)
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
   m_enabled = false;
 }
 

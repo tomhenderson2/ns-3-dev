@@ -54,7 +54,7 @@ public:
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId ();
+  static TypeId GetTypeId();
 
   /**
    * \param outputFileName name of the file to write.
@@ -64,9 +64,9 @@ public:
    * outputFileName with values printed as specified by fileType.  The
    * default file type is space-separated.
    */
-  FileAggregator (const std::string& outputFileName, enum FileType fileType = SPACE_SEPARATED);
+  FileAggregator(const std::string& outputFileName, enum FileType fileType = SPACE_SEPARATED);
 
-  virtual ~FileAggregator ();
+  virtual ~FileAggregator();
 
   /**
    * \param fileType file type specifies the separator to use in
@@ -75,7 +75,7 @@ public:
    * \brief Set the file type to create, which determines the
    * separator to use when printing values to the file.
    */
-  void SetFileType (enum FileType fileType);
+  void SetFileType(enum FileType fileType);
 
   /**
    * \param heading the heading string.
@@ -86,7 +86,7 @@ public:
    * Note that the heading string will only be printed if it has been
    * set by calling this function.
    */
-  void SetHeading (const std::string& heading);
+  void SetHeading(const std::string& heading);
 
   /**
    * \param format the 1D format string.
@@ -94,7 +94,7 @@ public:
    * \brief Sets the 1D format string for the C-style sprintf()
    * function.
    */
-  void Set1dFormat (const std::string& format);
+  void Set1dFormat(const std::string& format);
 
   /**
    * \param format the 2D format string.
@@ -102,7 +102,7 @@ public:
    * \brief Sets the 2D format string for the C-style sprintf()
    * function.
    */
-  void Set2dFormat (const std::string& format);
+  void Set2dFormat(const std::string& format);
 
   /**
    * \param format the 3D format string.
@@ -110,7 +110,7 @@ public:
    * \brief Sets the 3D format string for the C-style sprintf()
    * function.
    */
-  void Set3dFormat (const std::string& format);
+  void Set3dFormat(const std::string& format);
 
   /**
    * \param format the 4D format string.
@@ -118,7 +118,7 @@ public:
    * \brief Sets the 4D format string for the C-style sprintf()
    * function.
    */
-  void Set4dFormat (const std::string& format);
+  void Set4dFormat(const std::string& format);
 
   /**
    * \param format the 5D format string.
@@ -126,7 +126,7 @@ public:
    * \brief Sets the 5D format string for the C-style sprintf()
    * function.
    */
-  void Set5dFormat (const std::string& format);
+  void Set5dFormat(const std::string& format);
 
   /**
    * \param format the 6D format string.
@@ -134,7 +134,7 @@ public:
    * \brief Sets the 6D format string for the C-style sprintf()
    * function.
    */
-  void Set6dFormat (const std::string& format);
+  void Set6dFormat(const std::string& format);
 
   /**
    * \param format the 7D format string.
@@ -142,7 +142,7 @@ public:
    * \brief Sets the 7D format string for the C-style sprintf()
    * function.
    */
-  void Set7dFormat (const std::string& format);
+  void Set7dFormat(const std::string& format);
 
   /**
    * \param format the 8D format string.
@@ -150,7 +150,7 @@ public:
    * \brief Sets the 8D format string for the C-style sprintf()
    * function.
    */
-  void Set8dFormat (const std::string& format);
+  void Set8dFormat(const std::string& format);
 
   /**
    * \param format the 9D format string.
@@ -158,7 +158,7 @@ public:
    * \brief Sets the 9D format string for the C-style sprintf()
    * function.
    */
-  void Set9dFormat (const std::string& format);
+  void Set9dFormat(const std::string& format);
 
   /**
    * \param format the 10D format string.
@@ -166,7 +166,7 @@ public:
    * \brief Sets the 10D format string for the C-style sprintf()
    * function.
    */
-  void Set10dFormat (const std::string& format);
+  void Set10dFormat(const std::string& format);
 
   // Below are hooked to connectors exporting data
   // They are not overloaded since it confuses the compiler when made
@@ -178,7 +178,7 @@ public:
    *
    * \brief Writes 1 value to the file.
    */
-  void Write1d (std::string context, double v1);
+  void Write1d(std::string context, double v1);
 
   /**
    * \param context specifies the 2D dataset these values came from.
@@ -187,7 +187,7 @@ public:
    *
    * \brief Writes 2 values to the file.
    */
-  void Write2d (std::string context, double v1, double v2);
+  void Write2d(std::string context, double v1, double v2);
 
   /**
    * \param context specifies the 3D dataset these values came from.
@@ -197,7 +197,7 @@ public:
    *
    * \brief Writes 3 values to the file.
    */
-  void Write3d (std::string context, double v1, double v2, double v3);
+  void Write3d(std::string context, double v1, double v2, double v3);
 
   /**
    * \param context specifies the 4D dataset these values came from.
@@ -208,7 +208,7 @@ public:
    *
    * \brief Writes 4 values to the file.
    */
-  void Write4d (std::string context, double v1, double v2, double v3, double v4);
+  void Write4d(std::string context, double v1, double v2, double v3, double v4);
 
   /**
    * \param context specifies the 5D dataset these values came from.
@@ -220,7 +220,7 @@ public:
    *
    * \brief Writes 5 values to the file.
    */
-  void Write5d (std::string context, double v1, double v2, double v3, double v4, double v5);
+  void Write5d(std::string context, double v1, double v2, double v3, double v4, double v5);
 
   /**
    * \param context specifies the 6D dataset these values came from.
@@ -233,8 +233,13 @@ public:
    *
    * \brief Writes 6 values to the file.
    */
-  void
-  Write6d (std::string context, double v1, double v2, double v3, double v4, double v5, double v6);
+  void Write6d(std::string context,
+               double v1,
+               double v2,
+               double v3,
+               double v4,
+               double v5,
+               double v6);
 
   /**
    * \param context specifies the 7D dataset these values came from.
@@ -248,14 +253,14 @@ public:
    *
    * \brief Writes 7 values to the file.
    */
-  void Write7d (std::string context,
-                double v1,
-                double v2,
-                double v3,
-                double v4,
-                double v5,
-                double v6,
-                double v7);
+  void Write7d(std::string context,
+               double v1,
+               double v2,
+               double v3,
+               double v4,
+               double v5,
+               double v6,
+               double v7);
 
   /**
    * \param context specifies the 8D dataset these values came from.
@@ -270,15 +275,15 @@ public:
    *
    * \brief Writes 8 values to the file.
    */
-  void Write8d (std::string context,
-                double v1,
-                double v2,
-                double v3,
-                double v4,
-                double v5,
-                double v6,
-                double v7,
-                double v8);
+  void Write8d(std::string context,
+               double v1,
+               double v2,
+               double v3,
+               double v4,
+               double v5,
+               double v6,
+               double v7,
+               double v8);
 
   /**
    * \param context specifies the 9D dataset these values came from.
@@ -294,16 +299,16 @@ public:
    *
    * \brief Writes 9 values to the file.
    */
-  void Write9d (std::string context,
-                double v1,
-                double v2,
-                double v3,
-                double v4,
-                double v5,
-                double v6,
-                double v7,
-                double v8,
-                double v9);
+  void Write9d(std::string context,
+               double v1,
+               double v2,
+               double v3,
+               double v4,
+               double v5,
+               double v6,
+               double v7,
+               double v8,
+               double v9);
 
   /**
    * \param context specifies the 10D dataset these values came from.
@@ -320,17 +325,17 @@ public:
    *
    * \brief Writes 10 values to the file.
    */
-  void Write10d (std::string context,
-                 double v1,
-                 double v2,
-                 double v3,
-                 double v4,
-                 double v5,
-                 double v6,
-                 double v7,
-                 double v8,
-                 double v9,
-                 double v10);
+  void Write10d(std::string context,
+                double v1,
+                double v2,
+                double v3,
+                double v4,
+                double v5,
+                double v6,
+                double v7,
+                double v8,
+                double v9,
+                double v10);
 
 private:
   /// The file name.

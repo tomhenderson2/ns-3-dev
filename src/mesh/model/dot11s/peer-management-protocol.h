@@ -55,19 +55,19 @@ class IeConfiguration;
 class PeerManagementProtocol : public Object
 {
 public:
-  PeerManagementProtocol ();
-  ~PeerManagementProtocol ();
+  PeerManagementProtocol();
+  ~PeerManagementProtocol();
 
   // Delete copy constructor and assignment operator to avoid misuse
-  PeerManagementProtocol (const PeerManagementProtocol&) = delete;
-  PeerManagementProtocol& operator= (const PeerManagementProtocol&) = delete;
+  PeerManagementProtocol(const PeerManagementProtocol&) = delete;
+  PeerManagementProtocol& operator=(const PeerManagementProtocol&) = delete;
 
   /**
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId ();
-  void DoDispose ();
+  static TypeId GetTypeId();
+  void DoDispose();
   /**
    * \brief Install PMP on given mesh point.
    * \param mp the MeshPointDevice to install onto
@@ -78,7 +78,7 @@ public:
    * Also MP aggregates all installed protocols, PMP protocol can be accessed
    * via MeshPointDevice::GetObject<PeerManagementProtocol>();
    */
-  bool Install (Ptr<MeshPointDevice> mp);
+  bool Install(Ptr<MeshPointDevice> mp);
   /**
    * \brief Methods that handle beacon sending/receiving procedure.
    *
@@ -91,7 +91,7 @@ public:
    * \return IeBeaconTiming is a beacon timing element that should be present in beacon
    * \param interface is a interface sending a beacon
    */
-  Ptr<IeBeaconTiming> GetBeaconTimingElement (uint32_t interface);
+  Ptr<IeBeaconTiming> GetBeaconTimingElement(uint32_t interface);
   /**
    * \brief To initiate peer link we must notify about received beacon
    * \param interface the interface where a beacon was received from
@@ -99,10 +99,10 @@ public:
    * \param beaconInterval beacon interval (needed by beacon loss counter)
    * \param beaconTiming beacon timing element (needed by BCA)
    */
-  void ReceiveBeacon (uint32_t interface,
-                      Mac48Address peerAddress,
-                      Time beaconInterval,
-                      Ptr<IeBeaconTiming> beaconTiming);
+  void ReceiveBeacon(uint32_t interface,
+                     Mac48Address peerAddress,
+                     Time beaconInterval,
+                     Ptr<IeBeaconTiming> beaconTiming);
   ///@}
 
   /**
@@ -118,38 +118,38 @@ public:
    * peerManagementElement is peer link management element \param meshConfig is mesh configuration
    * element taken from the peer management frame
    */
-  void ReceivePeerLinkFrame (uint32_t interface,
-                             Mac48Address peerAddress,
-                             Mac48Address peerMeshPointAddress,
-                             uint16_t aid,
-                             IePeerManagement peerManagementElement,
-                             IeConfiguration meshConfig);
+  void ReceivePeerLinkFrame(uint32_t interface,
+                            Mac48Address peerAddress,
+                            Mac48Address peerMeshPointAddress,
+                            uint16_t aid,
+                            IePeerManagement peerManagementElement,
+                            IeConfiguration meshConfig);
   /**
    * \brief Cancels peer link due to broken configuration (Mesh ID or Supported
    * rates)
    * \param interface interface of the link to cancel
    * \param peerAddress peer address of the link to cancel
    */
-  void ConfigurationMismatch (uint32_t interface, Mac48Address peerAddress);
+  void ConfigurationMismatch(uint32_t interface, Mac48Address peerAddress);
   /**
    * \brief Cancels peer link due to successive transmission failures
    * \param interface interface of the link to cancel
    * \param peerAddress peer address of the link to cancel
    */
-  void TransmissionFailure (uint32_t interface, const Mac48Address peerAddress);
+  void TransmissionFailure(uint32_t interface, const Mac48Address peerAddress);
   /**
    * \brief resets transmission failure statistics
    * \param interface interface of the link to reset
    * \param peerAddress peer address of the link to reset
    */
-  void TransmissionSuccess (uint32_t interface, const Mac48Address peerAddress);
+  void TransmissionSuccess(uint32_t interface, const Mac48Address peerAddress);
   /**
    * \brief Checks if there is established link
    * \param interface interface of the link to check
    * \param peerAddress peer address of the link to check
    * \return true if the link is active
    */
-  bool IsActiveLink (uint32_t interface, Mac48Address peerAddress);
+  bool IsActiveLink(uint32_t interface, Mac48Address peerAddress);
   ///@}
 
   /// \name Interface to other protocols (MLME)
@@ -158,72 +158,72 @@ public:
    *  Set peer link status change callback
    *  \param cb the callback
    */
-  void SetPeerLinkStatusCallback (Callback<void, Mac48Address, Mac48Address, uint32_t, bool> cb);
+  void SetPeerLinkStatusCallback(Callback<void, Mac48Address, Mac48Address, uint32_t, bool> cb);
   /**
    * Find active peer link by my interface and peer interface MAC
    * \param interface interface of the link to find
    * \param peerAddress peer address of the link to find
    * \return The peer link (null if not found)
    */
-  Ptr<PeerLink> FindPeerLink (uint32_t interface, Mac48Address peerAddress);
+  Ptr<PeerLink> FindPeerLink(uint32_t interface, Mac48Address peerAddress);
   /**
    * Get list of all active peer links
    * \return a list of all the active peer links
    */
-  std::vector<Ptr<PeerLink>> GetPeerLinks () const;
+  std::vector<Ptr<PeerLink>> GetPeerLinks() const;
   /**
    * Get list of active peers of my given interface
    * \param interface the interface
    * \return a list of all the active peer links on an interface
    */
-  std::vector<Mac48Address> GetPeers (uint32_t interface) const;
+  std::vector<Mac48Address> GetPeers(uint32_t interface) const;
   /**
    * Get mesh point address. \todo this used by plugins only. Now MAC plugins can ask MP address
    * directly from main MAC
    *
    * \return Mac48Address
    */
-  Mac48Address GetAddress ();
+  Mac48Address GetAddress();
   /**
    * Get number of links
    * \returns the number of links
    */
-  uint8_t GetNumberOfLinks ();
+  uint8_t GetNumberOfLinks();
   /**
    * Set mesh ID to a string value
    * \param s the mesh ID string value
    */
-  void SetMeshId (std::string s);
+  void SetMeshId(std::string s);
   /**
    * Get mesh ID information element
    * \returns the mesh ID information element
    */
-  Ptr<IeMeshId> GetMeshId () const;
+  Ptr<IeMeshId> GetMeshId() const;
   /**
    * Enable or disable beacon collision avoidance
    * \param enable true to enable beacon collision avoidance
    */
-  void SetBeaconCollisionAvoidance (bool enable);
+  void SetBeaconCollisionAvoidance(bool enable);
   /**
    * Get beacon collision avoidance
    * \returns the beacon collision avoidance flag
    */
-  bool GetBeaconCollisionAvoidance () const;
+  bool GetBeaconCollisionAvoidance() const;
   /**
    * Notify about beacon send event, needed to schedule BCA
    * \param interface the interface to use
    * \param beaconInterval the beacon interval
    */
-  void NotifyBeaconSent (uint32_t interface, Time beaconInterval);
+  void NotifyBeaconSent(uint32_t interface, Time beaconInterval);
   ///@}
 
   /**
    * \brief Report statistics
    * \param os the output stream
    */
-  void Report (std::ostream& os) const;
+  void Report(std::ostream& os) const;
   /// Reset statistics function
-  void ResetStats ();
+  void ResetStats();
   /**
    * Assign a fixed random variable stream number to the random variables
    * used by this model.  Return the number of streams (possibly zero) that
@@ -232,7 +232,7 @@ public:
    * \param stream first stream index to use
    * \return the number of stream indices assigned by this model
    */
-  int64_t AssignStreams (int64_t stream);
+  int64_t AssignStreams(int64_t stream);
 
   /**
    * TracedCallback signature for link open/close events.
@@ -240,10 +240,10 @@ public:
    * \param [in] src MAC address of source interface.
    * \param [in] dst MAC address of destination interface.
    */
-  typedef void (*LinkOpenCloseTracedCallback) (Mac48Address src, const Mac48Address dst);
+  typedef void (*LinkOpenCloseTracedCallback)(Mac48Address src, const Mac48Address dst);
 
 private:
-  virtual void DoInitialize ();
+  virtual void DoInitialize();
 
   // Private structures
   /// Keeps information about beacon of peer station: beacon interval, association ID, last time we
@@ -275,15 +275,16 @@ private:
    * \param peerMeshPointAddress the peer mesh point address
    * \returns the peer link
    */
-  Ptr<PeerLink>
-  InitiateLink (uint32_t interface, Mac48Address peerAddress, Mac48Address peerMeshPointAddress);
+  Ptr<PeerLink> InitiateLink(uint32_t interface,
+                             Mac48Address peerAddress,
+                             Mac48Address peerMeshPointAddress);
   /**
    * \brief External peer-chooser
    * \param interface the interface to use
    * \param peerAddress the peer address
    * \returns true is should send an open
    */
-  bool ShouldSendOpen (uint32_t interface, Mac48Address peerAddress);
+  bool ShouldSendOpen(uint32_t interface, Mac48Address peerAddress);
   /**
    * \brief External peer-chooser
    * \param interface the interface to use
@@ -291,7 +292,7 @@ private:
    * \param reasonCode reason code
    * \returns true is should send an open
    */
-  bool ShouldAcceptOpen (uint32_t interface, Mac48Address peerAddress, PmpReasonCode& reasonCode);
+  bool ShouldAcceptOpen(uint32_t interface, Mac48Address peerAddress, PmpReasonCode& reasonCode);
   /**
    * \brief Indicates changes in peer links
    * \param interface the interface
@@ -300,33 +301,33 @@ private:
    * \param ostate old state
    * \param nstate new state
    */
-  void PeerLinkStatus (uint32_t interface,
-                       Mac48Address peerAddress,
-                       Mac48Address peerMeshPointAddres,
-                       PeerLink::PeerState ostate,
-                       PeerLink::PeerState nstate);
+  void PeerLinkStatus(uint32_t interface,
+                      Mac48Address peerAddress,
+                      Mac48Address peerMeshPointAddres,
+                      PeerLink::PeerState ostate,
+                      PeerLink::PeerState nstate);
   /**
    * \brief BCA
    * \param interface interface
    */
-  void CheckBeaconCollisions (uint32_t interface);
+  void CheckBeaconCollisions(uint32_t interface);
   /**
    * Shift own beacon function
    * \param interface interface
    */
-  void ShiftOwnBeacon (uint32_t interface);
+  void ShiftOwnBeacon(uint32_t interface);
   /**
    * \brief Time<-->TU converters:
    * \param x TU
    * \return Time
    */
-  Time TuToTime (int x);
+  Time TuToTime(int x);
   /**
    * \brief Time<-->TU converters:
    * \param x Time
    * \return TU
    */
-  int TimeToTu (Time x);
+  int TimeToTu(Time x);
 
   /**
    * Aux. method to register open links
@@ -335,10 +336,10 @@ private:
    * \param myIface my address
    * \param interface interface
    */
-  void NotifyLinkOpen (Mac48Address peerMp,
-                       Mac48Address peerIface,
-                       Mac48Address myIface,
-                       uint32_t interface);
+  void NotifyLinkOpen(Mac48Address peerMp,
+                      Mac48Address peerIface,
+                      Mac48Address myIface,
+                      uint32_t interface);
   /**
    * Aux. method to register closed links
    * \param peerMp peer mesh point address
@@ -346,10 +347,10 @@ private:
    * \param myIface my address
    * \param interface interface
    */
-  void NotifyLinkClose (Mac48Address peerMp,
-                        Mac48Address peerIface,
-                        Mac48Address myIface,
-                        uint32_t interface);
+  void NotifyLinkClose(Mac48Address peerMp,
+                       Mac48Address peerIface,
+                       Mac48Address myIface,
+                       uint32_t interface);
 
 private:
   PeerManagementProtocolMacMap m_plugins; ///< plugins
@@ -400,12 +401,12 @@ private:
      *
      * \param t
      */
-    Statistics (uint16_t t = 0);
+    Statistics(uint16_t t = 0);
     /**
      * Print function
      * \param os the output stream to print to
      */
-    void Print (std::ostream& os) const;
+    void Print(std::ostream& os) const;
   };
   struct Statistics m_stats; ///< statistics
 

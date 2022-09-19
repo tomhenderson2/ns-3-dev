@@ -55,20 +55,20 @@ public:
   class LSigHeader : public Header
   {
   public:
-    LSigHeader ();
-    virtual ~LSigHeader ();
+    LSigHeader();
+    virtual ~LSigHeader();
 
     /**
      * \brief Get the type ID.
      * \return the object TypeId
      */
-    static TypeId GetTypeId (void);
+    static TypeId GetTypeId(void);
 
-    TypeId GetInstanceTypeId (void) const override;
-    void Print (std::ostream& os) const override;
-    uint32_t GetSerializedSize (void) const override;
-    void Serialize (Buffer::Iterator start) const override;
-    uint32_t Deserialize (Buffer::Iterator start) override;
+    TypeId GetInstanceTypeId(void) const override;
+    void Print(std::ostream& os) const override;
+    uint32_t GetSerializedSize(void) const override;
+    void Serialize(Buffer::Iterator start) const override;
+    uint32_t Deserialize(Buffer::Iterator start) override;
 
     /**
      * Fill the RATE field of L-SIG (in bit/s).
@@ -76,26 +76,26 @@ public:
      * \param rate the RATE field of L-SIG expressed in bit/s
      * \param channelWidth the channel width (in MHz)
      */
-    void SetRate (uint64_t rate, uint16_t channelWidth = 20);
+    void SetRate(uint64_t rate, uint16_t channelWidth = 20);
     /**
      * Return the RATE field of L-SIG (in bit/s).
      *
      * \param channelWidth the channel width (in MHz)
      * \return the RATE field of L-SIG expressed in bit/s
      */
-    uint64_t GetRate (uint16_t channelWidth = 20) const;
+    uint64_t GetRate(uint16_t channelWidth = 20) const;
     /**
      * Fill the LENGTH field of L-SIG (in bytes).
      *
      * \param length the LENGTH field of L-SIG expressed in bytes
      */
-    void SetLength (uint16_t length);
+    void SetLength(uint16_t length);
     /**
      * Return the LENGTH field of L-SIG (in bytes).
      *
      * \return the LENGTH field of L-SIG expressed in bytes
      */
-    uint16_t GetLength (void) const;
+    uint16_t GetLength(void) const;
 
   private:
     uint8_t m_rate;    ///< RATE field
@@ -113,19 +113,19 @@ public:
    * \param instantiateLSig flag used to instantiate LSigHeader (set LSigHeader's
    *                        rate and length), should be disabled by child classes
    */
-  OfdmPpdu (Ptr<const WifiPsdu> psdu,
-            const WifiTxVector& txVector,
-            uint16_t txCenterFreq,
-            WifiPhyBand band,
-            uint64_t uid,
-            bool instantiateLSig = true);
+  OfdmPpdu(Ptr<const WifiPsdu> psdu,
+           const WifiTxVector& txVector,
+           uint16_t txCenterFreq,
+           WifiPhyBand band,
+           uint64_t uid,
+           bool instantiateLSig = true);
   /**
    * Destructor for OfdmPpdu.
    */
-  virtual ~OfdmPpdu ();
+  virtual ~OfdmPpdu();
 
-  Time GetTxDuration (void) const override;
-  Ptr<WifiPpdu> Copy (void) const override;
+  Time GetTxDuration(void) const override;
+  Ptr<WifiPpdu> Copy(void) const override;
 
 protected:
   WifiPhyBand m_band;      //!< the WifiPhyBand used to transmit that PPDU
@@ -133,7 +133,7 @@ protected:
   LSigHeader m_lSig;       //!< the L-SIG PHY header
 
 private:
-  WifiTxVector DoGetTxVector (void) const override;
+  WifiTxVector DoGetTxVector(void) const override;
 }; // class OfdmPpdu
 
 } // namespace ns3

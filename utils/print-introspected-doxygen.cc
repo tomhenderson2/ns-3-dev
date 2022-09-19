@@ -44,7 +44,7 @@
 
 using namespace ns3;
 
-NS_LOG_COMPONENT_DEFINE ("PrintIntrospectedDoxygen");
+NS_LOG_COMPONENT_DEFINE("PrintIntrospectedDoxygen");
 
 namespace
 {
@@ -103,100 +103,99 @@ std::string variable;         ///< variable or class member
  *
  * \param [in] outputText true for text output, false for doxygen output.
  */
-void
-SetMarkup (bool outputText)
+void SetMarkup(bool outputText)
 {
-  NS_LOG_FUNCTION (outputText);
+  NS_LOG_FUNCTION(outputText);
   if (outputText)
-    {
-      anchor = "";
-      argument = "  Arg: ";
-      boldStart = "";
-      boldStop = "";
-      breakBoth = "\n";
-      breakHtmlOnly = "";
-      breakTextOnly = "\n";
-      brief = "";
-      classStart = "";
-      classStop = "\n\n";
-      codeWord = " ";
-      commentStart = "===============================================================\n";
-      commentStop = "";
-      copyDoc = "  See: ";
-      file = "File: ";
-      flagSpanStart = "";
-      flagSpanStop = "";
-      functionStart = "";
-      functionStop = "\n\n";
-      headingStart = "";
-      headingStop = "";
-      // Linking:  The link text displayed (see TheTarget)
-      hrefStart = "";
-      hrefMid = "(see ";
-      hrefStop = ")";
-      indentHtmlOnly = "";
-      listLineStart = "    * ";
-      listLineStop = "";
-      listStart = "";
-      listStop = "";
-      note = "Note: ";
-      page = "Page ";
-      reference = " ";
-      referenceNo = " ";
-      returns = "  Returns: ";
-      sectionStart = "Section ";
-      seeAlso = "  See: ";
-      subSectionStart = "Subsection ";
-      templArgDeduced = "[deduced]  ";
-      templArgExplicit = "[explicit] ";
-      templateArgument = "Template Arg: ";
-      variable = "Variable: ";
-    }
+  {
+    anchor = "";
+    argument = "  Arg: ";
+    boldStart = "";
+    boldStop = "";
+    breakBoth = "\n";
+    breakHtmlOnly = "";
+    breakTextOnly = "\n";
+    brief = "";
+    classStart = "";
+    classStop = "\n\n";
+    codeWord = " ";
+    commentStart = "===============================================================\n";
+    commentStop = "";
+    copyDoc = "  See: ";
+    file = "File: ";
+    flagSpanStart = "";
+    flagSpanStop = "";
+    functionStart = "";
+    functionStop = "\n\n";
+    headingStart = "";
+    headingStop = "";
+    // Linking:  The link text displayed (see TheTarget)
+    hrefStart = "";
+    hrefMid = "(see ";
+    hrefStop = ")";
+    indentHtmlOnly = "";
+    listLineStart = "    * ";
+    listLineStop = "";
+    listStart = "";
+    listStop = "";
+    note = "Note: ";
+    page = "Page ";
+    reference = " ";
+    referenceNo = " ";
+    returns = "  Returns: ";
+    sectionStart = "Section ";
+    seeAlso = "  See: ";
+    subSectionStart = "Subsection ";
+    templArgDeduced = "[deduced]  ";
+    templArgExplicit = "[explicit] ";
+    templateArgument = "Template Arg: ";
+    variable = "Variable: ";
+  }
   else
-    {
-      anchor = "\\anchor ";
-      argument = "\\param ";
-      boldStart = "<b>";
-      boldStop = "</b>";
-      breakBoth = "<br>";
-      breakHtmlOnly = "<br>";
-      breakTextOnly = "";
-      brief = "\\brief ";
-      classStart = "\\class ";
-      classStop = "";
-      codeWord = "\\p ";
-      commentStart = "/*!\n";
-      commentStop = "*/\n";
-      copyDoc = "\\copydoc ";
-      file = "\\file ";
-      flagSpanStart = "<span class=\"mlabel\">";
-      flagSpanStop = "</span>";
-      functionStart = "\\fn ";
-      functionStop = "";
-      headingStart = "<h3>";
-      headingStop = "</h3>";
-      // Linking:  [The link text displayed](\ref TheTarget)
-      hrefStart = "[";
-      hrefMid = "](\\ref ";
-      hrefStop = ")";
-      indentHtmlOnly = "  ";
-      listLineStart = "<li>";
-      listLineStop = "</li>";
-      listStart = "<ul>";
-      listStop = "</ul>";
-      note = "\\note ";
-      page = "\\page ";
-      reference = " \\ref ";
-      referenceNo = " %";
-      returns = "\\returns ";
-      sectionStart = "\\ingroup ";
-      seeAlso = "\\see ";
-      subSectionStart = "\\addtogroup ";
-      templArgDeduced = "\\deduced ";
-      templArgExplicit = "\\explicit ";
-      templateArgument = "\\tparam ";
-      variable = "\\var ";
-    }
+  {
+    anchor = "\\anchor ";
+    argument = "\\param ";
+    boldStart = "<b>";
+    boldStop = "</b>";
+    breakBoth = "<br>";
+    breakHtmlOnly = "<br>";
+    breakTextOnly = "";
+    brief = "\\brief ";
+    classStart = "\\class ";
+    classStop = "";
+    codeWord = "\\p ";
+    commentStart = "/*!\n";
+    commentStop = "*/\n";
+    copyDoc = "\\copydoc ";
+    file = "\\file ";
+    flagSpanStart = "<span class=\"mlabel\">";
+    flagSpanStop = "</span>";
+    functionStart = "\\fn ";
+    functionStop = "";
+    headingStart = "<h3>";
+    headingStop = "</h3>";
+    // Linking:  [The link text displayed](\ref TheTarget)
+    hrefStart = "[";
+    hrefMid = "](\\ref ";
+    hrefStop = ")";
+    indentHtmlOnly = "  ";
+    listLineStart = "<li>";
+    listLineStop = "</li>";
+    listStart = "<ul>";
+    listStop = "</ul>";
+    note = "\\note ";
+    page = "\\page ";
+    reference = " \\ref ";
+    referenceNo = " %";
+    returns = "\\returns ";
+    sectionStart = "\\ingroup ";
+    seeAlso = "\\see ";
+    subSectionStart = "\\addtogroup ";
+    templArgDeduced = "\\deduced ";
+    templArgExplicit = "\\explicit ";
+    templateArgument = "\\tparam ";
+    variable = "\\var ";
+  }
 } // SetMarkup ()
 
 /***************************************************************
@@ -215,53 +214,53 @@ public:
    * \param a [in] the source(?) TypeId name
    * \param b [in] the destination(?) TypeId name
    */
-  void RecordAggregationInfo (std::string a, std::string b);
+  void RecordAggregationInfo(std::string a, std::string b);
   /**
    * Gather aggregation and configuration path information for tid
    *
    * \param tid [in] the TypeId to gather information from
    */
-  void Gather (TypeId tid);
+  void Gather(TypeId tid);
   /**
    * Print output in "a -> b" form on std::cout
    */
-  void Print (void) const;
+  void Print(void) const;
 
   /**
    * \return the configuration paths for tid
    *
    * \param tid [in] the TypeId to return information for
    */
-  std::vector<std::string> Get (TypeId tid) const;
+  std::vector<std::string> Get(TypeId tid) const;
 
   /**
    * \return the type names we couldn't aggregate.
    */
-  std::vector<std::string> GetNoTypeIds (void) const;
+  std::vector<std::string> GetNoTypeIds(void) const;
 
 private:
   /**
    * \return the current configuration path
    */
-  std::string GetCurrentPath (void) const;
+  std::string GetCurrentPath(void) const;
   /**
    * Gather attribute, configuration path information for tid
    *
    * \param tid [in] the TypeId to gather information from
    */
-  void DoGather (TypeId tid);
+  void DoGather(TypeId tid);
   /**
    *  Record the current config path for tid.
    *
    * \param tid [in] the TypeId to record.
    */
-  void RecordOutput (TypeId tid);
+  void RecordOutput(TypeId tid);
   /**
    * \return whether the tid has already been processed
    *
    * \param tid [in] the TypeId to check.
    */
-  bool HasAlreadyBeenProcessed (TypeId tid) const;
+  bool HasAlreadyBeenProcessed(TypeId tid) const;
   /**
    * Configuration path for each TypeId
    */
@@ -288,83 +287,77 @@ private:
 
 }; // class StaticInformation
 
-void
-StaticInformation::RecordAggregationInfo (std::string a, std::string b)
+void StaticInformation::RecordAggregationInfo(std::string a, std::string b)
 {
-  NS_LOG_FUNCTION (this << a << b);
+  NS_LOG_FUNCTION(this << a << b);
   TypeId aTid;
-  bool found = TypeId::LookupByNameFailSafe (a, &aTid);
+  bool found = TypeId::LookupByNameFailSafe(a, &aTid);
   if (!found)
-    {
-      m_noTids.push_back (a);
-      return;
-    }
+  {
+    m_noTids.push_back(a);
+    return;
+  }
   TypeId bTid;
-  found = TypeId::LookupByNameFailSafe (b, &bTid);
+  found = TypeId::LookupByNameFailSafe(b, &bTid);
   if (!found)
-    {
-      m_noTids.push_back (b);
-      return;
-    }
+  {
+    m_noTids.push_back(b);
+    return;
+  }
 
-  m_aggregates.push_back (std::make_pair (aTid, bTid));
+  m_aggregates.push_back(std::make_pair(aTid, bTid));
 }
 
-void
-StaticInformation::Print (void) const
+void StaticInformation::Print(void) const
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
   for (auto item : m_output)
-    {
-      std::cout << item.first.GetName () << " -> " << item.second << std::endl;
-    }
+  {
+    std::cout << item.first.GetName() << " -> " << item.second << std::endl;
+  }
 }
 
-std::string
-StaticInformation::GetCurrentPath (void) const
+std::string StaticInformation::GetCurrentPath(void) const
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
   std::ostringstream oss;
   for (auto item : m_currentPath)
-    {
-      oss << "/" << item;
-    }
-  return oss.str ();
+  {
+    oss << "/" << item;
+  }
+  return oss.str();
 }
 
-void
-StaticInformation::RecordOutput (TypeId tid)
+void StaticInformation::RecordOutput(TypeId tid)
 {
-  NS_LOG_FUNCTION (this << tid);
-  m_output.push_back (std::make_pair (tid, GetCurrentPath ()));
+  NS_LOG_FUNCTION(this << tid);
+  m_output.push_back(std::make_pair(tid, GetCurrentPath()));
 }
 
-bool
-StaticInformation::HasAlreadyBeenProcessed (TypeId tid) const
+bool StaticInformation::HasAlreadyBeenProcessed(TypeId tid) const
 {
-  NS_LOG_FUNCTION (this << tid);
+  NS_LOG_FUNCTION(this << tid);
   for (auto it : m_alreadyProcessed)
+  {
+    if (it == tid)
     {
-      if (it == tid)
-        {
-          return true;
-        }
+      return true;
     }
+  }
   return false;
 }
 
-std::vector<std::string>
-StaticInformation::Get (TypeId tid) const
+std::vector<std::string> StaticInformation::Get(TypeId tid) const
 {
-  NS_LOG_FUNCTION (this << tid);
+  NS_LOG_FUNCTION(this << tid);
   std::vector<std::string> paths;
   for (auto item : m_output)
+  {
+    if (item.first == tid)
     {
-      if (item.first == tid)
-        {
-          paths.push_back (item.second);
-        }
+      paths.push_back(item.second);
     }
+  }
   return paths;
 }
 
@@ -384,132 +377,127 @@ StaticInformation::Get (TypeId tid) const
  * \param t The container.
  */
 template <typename T>
-void
-Uniquefy (T t)
+void Uniquefy(T t)
 {
-  std::sort (t.begin (), t.end ());
-  t.erase (std::unique (t.begin (), t.end ()), t.end ());
+  std::sort(t.begin(), t.end());
+  t.erase(std::unique(t.begin(), t.end()), t.end());
 }
 
-std::vector<std::string>
-StaticInformation::GetNoTypeIds (void) const
+std::vector<std::string> StaticInformation::GetNoTypeIds(void) const
 {
-  NS_LOG_FUNCTION (this);
-  Uniquefy (m_noTids);
+  NS_LOG_FUNCTION(this);
+  Uniquefy(m_noTids);
   return m_noTids;
 }
 
-void
-StaticInformation::Gather (TypeId tid)
+void StaticInformation::Gather(TypeId tid)
 {
-  NS_LOG_FUNCTION (this << tid);
-  DoGather (tid);
-  Uniquefy (m_output);
+  NS_LOG_FUNCTION(this << tid);
+  DoGather(tid);
+  Uniquefy(m_output);
 }
 
-void
-StaticInformation::DoGather (TypeId tid)
+void StaticInformation::DoGather(TypeId tid)
 {
-  NS_LOG_FUNCTION (this << tid);
-  if (HasAlreadyBeenProcessed (tid))
+  NS_LOG_FUNCTION(this << tid);
+  if (HasAlreadyBeenProcessed(tid))
+  {
+    return;
+  }
+  RecordOutput(tid);
+  for (uint32_t i = 0; i < tid.GetAttributeN(); ++i)
+  {
+    struct TypeId::AttributeInformation info = tid.GetAttribute(i);
+    const PointerChecker* ptrChecker =
+        dynamic_cast<const PointerChecker*>(PeekPointer(info.checker));
+    if (ptrChecker != 0)
     {
-      return;
-    }
-  RecordOutput (tid);
-  for (uint32_t i = 0; i < tid.GetAttributeN (); ++i)
-    {
-      struct TypeId::AttributeInformation info = tid.GetAttribute (i);
-      const PointerChecker* ptrChecker
-          = dynamic_cast<const PointerChecker*> (PeekPointer (info.checker));
-      if (ptrChecker != 0)
-        {
-          TypeId pointee = ptrChecker->GetPointeeTypeId ();
+      TypeId pointee = ptrChecker->GetPointeeTypeId();
 
-          // See if this is a pointer to an Object.
-          Ptr<Object> object = CreateObject<Object> ();
-          TypeId objectTypeId = object->GetTypeId ();
-          if (objectTypeId == pointee)
-            {
-              // Stop the recursion at this attribute if it is a
-              // pointer to an Object, which create too many spurious
-              // paths in the list of attribute paths because any
-              // Object can be in that part of the path.
-              continue;
-            }
+      // See if this is a pointer to an Object.
+      Ptr<Object> object = CreateObject<Object>();
+      TypeId objectTypeId = object->GetTypeId();
+      if (objectTypeId == pointee)
+      {
+        // Stop the recursion at this attribute if it is a
+        // pointer to an Object, which create too many spurious
+        // paths in the list of attribute paths because any
+        // Object can be in that part of the path.
+        continue;
+      }
 
-          m_currentPath.push_back (info.name);
-          m_alreadyProcessed.push_back (tid);
-          DoGather (pointee);
-          m_alreadyProcessed.pop_back ();
-          m_currentPath.pop_back ();
-          continue;
-        }
-      // attempt to cast to an object vector.
-      const ObjectPtrContainerChecker* vectorChecker
-          = dynamic_cast<const ObjectPtrContainerChecker*> (PeekPointer (info.checker));
-      if (vectorChecker != 0)
-        {
-          TypeId item = vectorChecker->GetItemTypeId ();
-          m_currentPath.push_back (info.name + "/[i]");
-          m_alreadyProcessed.push_back (tid);
-          DoGather (item);
-          m_alreadyProcessed.pop_back ();
-          m_currentPath.pop_back ();
-          continue;
-        }
+      m_currentPath.push_back(info.name);
+      m_alreadyProcessed.push_back(tid);
+      DoGather(pointee);
+      m_alreadyProcessed.pop_back();
+      m_currentPath.pop_back();
+      continue;
     }
-  for (uint32_t j = 0; j < TypeId::GetRegisteredN (); j++)
+    // attempt to cast to an object vector.
+    const ObjectPtrContainerChecker* vectorChecker =
+        dynamic_cast<const ObjectPtrContainerChecker*>(PeekPointer(info.checker));
+    if (vectorChecker != 0)
     {
-      TypeId child = TypeId::GetRegistered (j);
-      if (child.IsChildOf (tid))
-        {
-          std::string childName = "$" + child.GetName ();
-          m_currentPath.push_back (childName);
-          m_alreadyProcessed.push_back (tid);
-          DoGather (child);
-          m_alreadyProcessed.pop_back ();
-          m_currentPath.pop_back ();
-        }
+      TypeId item = vectorChecker->GetItemTypeId();
+      m_currentPath.push_back(info.name + "/[i]");
+      m_alreadyProcessed.push_back(tid);
+      DoGather(item);
+      m_alreadyProcessed.pop_back();
+      m_currentPath.pop_back();
+      continue;
     }
+  }
+  for (uint32_t j = 0; j < TypeId::GetRegisteredN(); j++)
+  {
+    TypeId child = TypeId::GetRegistered(j);
+    if (child.IsChildOf(tid))
+    {
+      std::string childName = "$" + child.GetName();
+      m_currentPath.push_back(childName);
+      m_alreadyProcessed.push_back(tid);
+      DoGather(child);
+      m_alreadyProcessed.pop_back();
+      m_currentPath.pop_back();
+    }
+  }
   for (auto item : m_aggregates)
+  {
+    if (item.first == tid || item.second == tid)
     {
-      if (item.first == tid || item.second == tid)
-        {
-          TypeId other;
-          if (item.first == tid)
-            {
-              other = item.second;
-            }
-          if (item.second == tid)
-            {
-              other = item.first;
-            }
-          std::string name = "$" + other.GetName ();
-          m_currentPath.push_back (name);
-          m_alreadyProcessed.push_back (tid);
-          DoGather (other);
-          m_alreadyProcessed.pop_back ();
-          m_currentPath.pop_back ();
-        }
+      TypeId other;
+      if (item.first == tid)
+      {
+        other = item.second;
+      }
+      if (item.second == tid)
+      {
+        other = item.first;
+      }
+      std::string name = "$" + other.GetName();
+      m_currentPath.push_back(name);
+      m_alreadyProcessed.push_back(tid);
+      DoGather(other);
+      m_alreadyProcessed.pop_back();
+      m_currentPath.pop_back();
     }
+  }
 } // StaticInformation::DoGather ()
 
 /// Register aggregation relationships that are not automatically
 /// detected by this introspection program.  Statements added here
 /// result in more configuration paths being added to the doxygen.
 /// \return instance of StaticInformation with the registered information
-StaticInformation
-GetTypicalAggregations ()
+StaticInformation GetTypicalAggregations()
 {
-  NS_LOG_FUNCTION_NOARGS ();
+  NS_LOG_FUNCTION_NOARGS();
 
   static StaticInformation info;
   static bool mapped = false;
 
   if (mapped)
-    {
-      return info;
-    }
+  {
+    return info;
+  }
 
   // Short circuit next call
   mapped = true;
@@ -520,38 +508,38 @@ GetTypicalAggregations ()
   // aggregation relationships that you would like to see show up in
   // the list of configuration paths in the doxygen, add additional
   // statements below.
-  info.RecordAggregationInfo ("ns3::Node", "ns3::TcpSocketFactory");
-  info.RecordAggregationInfo ("ns3::Node", "ns3::UdpSocketFactory");
-  info.RecordAggregationInfo ("ns3::Node", "ns3::PacketSocketFactory");
-  info.RecordAggregationInfo ("ns3::Node", "ns3::MobilityModel");
-  info.RecordAggregationInfo ("ns3::Node", "ns3::Ipv4L3Protocol");
-  info.RecordAggregationInfo ("ns3::Node", "ns3::Ipv4NixVectorRouting");
-  info.RecordAggregationInfo ("ns3::Node", "ns3::Icmpv4L4Protocol");
-  info.RecordAggregationInfo ("ns3::Node", "ns3::ArpL3Protocol");
-  info.RecordAggregationInfo ("ns3::Node", "ns3::Icmpv4L4Protocol");
-  info.RecordAggregationInfo ("ns3::Node", "ns3::UdpL4Protocol");
-  info.RecordAggregationInfo ("ns3::Node", "ns3::Ipv6L3Protocol");
-  info.RecordAggregationInfo ("ns3::Node", "ns3::Icmpv6L4Protocol");
-  info.RecordAggregationInfo ("ns3::Node", "ns3::TcpL4Protocol");
-  info.RecordAggregationInfo ("ns3::Node", "ns3::RipNg");
-  info.RecordAggregationInfo ("ns3::Node", "ns3::GlobalRouter");
-  info.RecordAggregationInfo ("ns3::Node", "ns3::aodv::RoutingProtocol");
-  info.RecordAggregationInfo ("ns3::Node", "ns3::dsdv::RoutingProtocol");
-  info.RecordAggregationInfo ("ns3::Node", "ns3::dsr::DsrRouting");
-  info.RecordAggregationInfo ("ns3::Node", "ns3::olsr::RoutingProtocol");
-  info.RecordAggregationInfo ("ns3::Node", "ns3::EnergyHarvesterContainer");
-  info.RecordAggregationInfo ("ns3::Node", "ns3::EnergySourceContainer");
+  info.RecordAggregationInfo("ns3::Node", "ns3::TcpSocketFactory");
+  info.RecordAggregationInfo("ns3::Node", "ns3::UdpSocketFactory");
+  info.RecordAggregationInfo("ns3::Node", "ns3::PacketSocketFactory");
+  info.RecordAggregationInfo("ns3::Node", "ns3::MobilityModel");
+  info.RecordAggregationInfo("ns3::Node", "ns3::Ipv4L3Protocol");
+  info.RecordAggregationInfo("ns3::Node", "ns3::Ipv4NixVectorRouting");
+  info.RecordAggregationInfo("ns3::Node", "ns3::Icmpv4L4Protocol");
+  info.RecordAggregationInfo("ns3::Node", "ns3::ArpL3Protocol");
+  info.RecordAggregationInfo("ns3::Node", "ns3::Icmpv4L4Protocol");
+  info.RecordAggregationInfo("ns3::Node", "ns3::UdpL4Protocol");
+  info.RecordAggregationInfo("ns3::Node", "ns3::Ipv6L3Protocol");
+  info.RecordAggregationInfo("ns3::Node", "ns3::Icmpv6L4Protocol");
+  info.RecordAggregationInfo("ns3::Node", "ns3::TcpL4Protocol");
+  info.RecordAggregationInfo("ns3::Node", "ns3::RipNg");
+  info.RecordAggregationInfo("ns3::Node", "ns3::GlobalRouter");
+  info.RecordAggregationInfo("ns3::Node", "ns3::aodv::RoutingProtocol");
+  info.RecordAggregationInfo("ns3::Node", "ns3::dsdv::RoutingProtocol");
+  info.RecordAggregationInfo("ns3::Node", "ns3::dsr::DsrRouting");
+  info.RecordAggregationInfo("ns3::Node", "ns3::olsr::RoutingProtocol");
+  info.RecordAggregationInfo("ns3::Node", "ns3::EnergyHarvesterContainer");
+  info.RecordAggregationInfo("ns3::Node", "ns3::EnergySourceContainer");
 
   // Create a channel object so that channels appear in the namespace
   // paths that will be generated here.
   Ptr<SimpleChannel> simpleChannel;
-  simpleChannel = CreateObject<SimpleChannel> ();
+  simpleChannel = CreateObject<SimpleChannel>();
 
-  for (uint32_t i = 0; i < Config::GetRootNamespaceObjectN (); ++i)
-    {
-      Ptr<Object> object = Config::GetRootNamespaceObject (i);
-      info.Gather (object->GetInstanceTypeId ());
-    }
+  for (uint32_t i = 0; i < Config::GetRootNamespaceObjectN(); ++i)
+  {
+    Ptr<Object> object = Config::GetRootNamespaceObject(i);
+    info.Gather(object->GetInstanceTypeId());
+  }
 
   return info;
 
@@ -567,49 +555,48 @@ typedef NameMap::const_iterator NameMapIterator; ///< NameMap iterator
  *
  * \returns NameMap
  */
-NameMap
-GetNameMap (void)
+NameMap GetNameMap(void)
 {
-  NS_LOG_FUNCTION_NOARGS ();
+  NS_LOG_FUNCTION_NOARGS();
 
   static NameMap nameMap;
   static bool mapped = false;
 
   if (mapped)
-    {
-      return nameMap;
-    }
+  {
+    return nameMap;
+  }
 
   // Short circuit next call
   mapped = true;
 
   // Get typical aggregation relationships.
-  StaticInformation info = GetTypicalAggregations ();
+  StaticInformation info = GetTypicalAggregations();
 
   // Registered types
-  for (uint32_t i = 0; i < TypeId::GetRegisteredN (); i++)
+  for (uint32_t i = 0; i < TypeId::GetRegisteredN(); i++)
+  {
+    TypeId tid = TypeId::GetRegistered(i);
+    if (tid.MustHideFromDocumentation())
     {
-      TypeId tid = TypeId::GetRegistered (i);
-      if (tid.MustHideFromDocumentation ())
-        {
-          continue;
-        }
-
-      // Capitalize all of letters in the name so that it sorts
-      // correctly in the map.
-      std::string name = tid.GetName ();
-      std::transform (name.begin (), name.end (), name.begin (), ::toupper);
-
-      // Save this name's index.
-      nameMap[name] = i;
+      continue;
     }
+
+    // Capitalize all of letters in the name so that it sorts
+    // correctly in the map.
+    std::string name = tid.GetName();
+    std::transform(name.begin(), name.end(), name.begin(), ::toupper);
+
+    // Save this name's index.
+    nameMap[name] = i;
+  }
 
   // Type names without TypeIds
-  std::vector<std::string> noTids = info.GetNoTypeIds ();
+  std::vector<std::string> noTids = info.GetNoTypeIds();
   for (auto item : noTids)
-    {
-      nameMap[item] = -1;
-    }
+  {
+    nameMap[item] = -1;
+  }
 
   return nameMap;
 } // GetNameMap ()
@@ -623,30 +610,29 @@ GetNameMap (void)
  * \param os the output stream
  * \param tid the type ID
  */
-void
-PrintConfigPaths (std::ostream& os, const TypeId tid)
+void PrintConfigPaths(std::ostream& os, const TypeId tid)
 {
-  NS_LOG_FUNCTION (tid);
-  std::vector<std::string> paths = GetTypicalAggregations ().Get (tid);
+  NS_LOG_FUNCTION(tid);
+  std::vector<std::string> paths = GetTypicalAggregations().Get(tid);
 
   // Config --------------
-  if (paths.empty ())
-    {
-      os << "Introspection did not find any typical Config paths." << breakBoth << std::endl;
-    }
+  if (paths.empty())
+  {
+    os << "Introspection did not find any typical Config paths." << breakBoth << std::endl;
+  }
   else
+  {
+    os << headingStart << "Config Paths" << headingStop << std::endl;
+    os << std::endl;
+    os << tid.GetName() << " is accessible through the following paths"
+       << " with Config::Set and Config::Connect:" << std::endl;
+    os << listStart << std::endl;
+    for (auto path : paths)
     {
-      os << headingStart << "Config Paths" << headingStop << std::endl;
-      os << std::endl;
-      os << tid.GetName () << " is accessible through the following paths"
-         << " with Config::Set and Config::Connect:" << std::endl;
-      os << listStart << std::endl;
-      for (auto path : paths)
-        {
-          os << listLineStart << "\"" << path << "\"" << listLineStop << breakTextOnly << std::endl;
-        }
-      os << listStop << std::endl;
+      os << listLineStart << "\"" << path << "\"" << listLineStop << breakTextOnly << std::endl;
     }
+    os << listStop << std::endl;
+  }
 } // PrintConfigPaths ()
 
 /**
@@ -657,108 +643,106 @@ PrintConfigPaths (std::ostream& os, const TypeId tid)
  * \param [in,out] os The output stream.
  * \param [in] tid The TypeId to print.
  */
-void
-PrintAttributesTid (std::ostream& os, const TypeId tid)
+void PrintAttributesTid(std::ostream& os, const TypeId tid)
 {
-  NS_LOG_FUNCTION (tid);
+  NS_LOG_FUNCTION(tid);
   os << listStart << std::endl;
-  for (uint32_t j = 0; j < tid.GetAttributeN (); j++)
+  for (uint32_t j = 0; j < tid.GetAttributeN(); j++)
+  {
+    struct TypeId::AttributeInformation info = tid.GetAttribute(j);
+    os << listLineStart << boldStart << info.name << boldStop << ": " << info.help << std::endl;
+    os << "  " << listStart << std::endl;
+    os << "    " << listLineStart << "Set with class: " << reference
+       << info.checker->GetValueTypeName() << listLineStop << std::endl;
+    if (info.checker->HasUnderlyingTypeInformation())
     {
-      struct TypeId::AttributeInformation info = tid.GetAttribute (j);
-      os << listLineStart << boldStart << info.name << boldStop << ": " << info.help << std::endl;
-      os << "  " << listStart << std::endl;
-      os << "    " << listLineStart << "Set with class: " << reference
-         << info.checker->GetValueTypeName () << listLineStop << std::endl;
-      if (info.checker->HasUnderlyingTypeInformation ())
+      os << "    " << listLineStart << "Underlying type: ";
+
+      std::string valType = info.checker->GetValueTypeName();
+      std::string underType = info.checker->GetUnderlyingTypeInformation();
+      if ((valType != "ns3::EnumValue") && (underType != "std::string"))
+      {
+        // Indirect cases to handle
+        bool handled = false;
+
+        if (valType == "ns3::PointerValue")
         {
-          os << "    " << listLineStart << "Underlying type: ";
-
-          std::string valType = info.checker->GetValueTypeName ();
-          std::string underType = info.checker->GetUnderlyingTypeInformation ();
-          if ((valType != "ns3::EnumValue") && (underType != "std::string"))
-            {
-              // Indirect cases to handle
-              bool handled = false;
-
-              if (valType == "ns3::PointerValue")
-                {
-                  const PointerChecker* ptrChecker
-                      = dynamic_cast<const PointerChecker*> (PeekPointer (info.checker));
-                  if (ptrChecker != 0)
-                    {
-                      os << reference << "ns3::Ptr"
-                         << "< " << reference << ptrChecker->GetPointeeTypeId ().GetName () << ">";
-                      handled = true;
-                    }
-                }
-              else if (valType == "ns3::ObjectPtrContainerValue")
-                {
-                  const ObjectPtrContainerChecker* ptrChecker
-                      = dynamic_cast<const ObjectPtrContainerChecker*> (PeekPointer (info.checker));
-                  if (ptrChecker != 0)
-                    {
-                      os << reference << "ns3::Ptr"
-                         << "< " << reference << ptrChecker->GetItemTypeId ().GetName () << ">";
-                      handled = true;
-                    }
-                }
-
-              // Helper to match first part of string
-              class StringBeginMatcher
-              {
-              public:
-                StringBeginMatcher (const std::string s)
-                    : m_string (s){};
-
-                bool
-                operator() (const std::string t)
-                {
-                  std::size_t pos = m_string.find (t);
-                  return pos == 0;
-                };
-
-              private:
-                std::string m_string;
-              };
-
-              StringBeginMatcher match (underType);
-
-              if (match ("bool") || match ("double") || match ("int8_t") || match ("uint8_t")
-                  || match ("int16_t") || match ("uint16_t") || match ("int32_t")
-                  || match ("uint32_t") || match ("int64_t") || match ("uint64_t"))
-                {
-                  os << underType;
-                  handled = true;
-                }
-              if (!handled)
-                {
-                  os << reference << underType;
-                }
-            }
-          os << listLineStop << std::endl;
+          const PointerChecker* ptrChecker =
+              dynamic_cast<const PointerChecker*>(PeekPointer(info.checker));
+          if (ptrChecker != 0)
+          {
+            os << reference << "ns3::Ptr"
+               << "< " << reference << ptrChecker->GetPointeeTypeId().GetName() << ">";
+            handled = true;
+          }
         }
-      if (info.flags & TypeId::ATTR_CONSTRUCT && info.accessor->HasSetter ())
+        else if (valType == "ns3::ObjectPtrContainerValue")
         {
-          os << "    " << listLineStart
-             << "Initial value: " << info.initialValue->SerializeToString (info.checker)
-             << listLineStop << std::endl;
+          const ObjectPtrContainerChecker* ptrChecker =
+              dynamic_cast<const ObjectPtrContainerChecker*>(PeekPointer(info.checker));
+          if (ptrChecker != 0)
+          {
+            os << reference << "ns3::Ptr"
+               << "< " << reference << ptrChecker->GetItemTypeId().GetName() << ">";
+            handled = true;
+          }
         }
-      os << "    " << listLineStart << "Flags: ";
-      if (info.flags & TypeId::ATTR_CONSTRUCT && info.accessor->HasSetter ())
+
+        // Helper to match first part of string
+        class StringBeginMatcher
         {
-          os << flagSpanStart << "construct " << flagSpanStop;
-        }
-      if (info.flags & TypeId::ATTR_SET && info.accessor->HasSetter ())
+        public:
+          StringBeginMatcher(const std::string s)
+              : m_string(s){};
+
+          bool operator()(const std::string t)
+          {
+            std::size_t pos = m_string.find(t);
+            return pos == 0;
+          };
+
+        private:
+          std::string m_string;
+        };
+
+        StringBeginMatcher match(underType);
+
+        if (match("bool") || match("double") || match("int8_t") || match("uint8_t") ||
+            match("int16_t") || match("uint16_t") || match("int32_t") || match("uint32_t") ||
+            match("int64_t") || match("uint64_t"))
         {
-          os << flagSpanStart << "write " << flagSpanStop;
+          os << underType;
+          handled = true;
         }
-      if (info.flags & TypeId::ATTR_GET && info.accessor->HasGetter ())
+        if (!handled)
         {
-          os << flagSpanStart << "read " << flagSpanStop;
+          os << reference << underType;
         }
+      }
       os << listLineStop << std::endl;
-      os << "  " << listStop << " " << std::endl;
     }
+    if (info.flags & TypeId::ATTR_CONSTRUCT && info.accessor->HasSetter())
+    {
+      os << "    " << listLineStart
+         << "Initial value: " << info.initialValue->SerializeToString(info.checker) << listLineStop
+         << std::endl;
+    }
+    os << "    " << listLineStart << "Flags: ";
+    if (info.flags & TypeId::ATTR_CONSTRUCT && info.accessor->HasSetter())
+    {
+      os << flagSpanStart << "construct " << flagSpanStop;
+    }
+    if (info.flags & TypeId::ATTR_SET && info.accessor->HasSetter())
+    {
+      os << flagSpanStart << "write " << flagSpanStop;
+    }
+    if (info.flags & TypeId::ATTR_GET && info.accessor->HasGetter())
+    {
+      os << flagSpanStart << "read " << flagSpanStop;
+    }
+    os << listLineStop << std::endl;
+    os << "  " << listStop << " " << std::endl;
+  }
   os << listStop << std::endl;
 } // PrintAttributesTid ()
 
@@ -772,33 +756,32 @@ PrintAttributesTid (std::ostream& os, const TypeId tid)
  * \param [in,out] os The output stream.
  * \param [in] tid The TypeId to print.
  */
-void
-PrintAttributes (std::ostream& os, const TypeId tid)
+void PrintAttributes(std::ostream& os, const TypeId tid)
 {
-  NS_LOG_FUNCTION (tid);
-  if (tid.GetAttributeN () == 0)
-    {
-      os << "No Attributes are defined for this type." << breakBoth << std::endl;
-    }
+  NS_LOG_FUNCTION(tid);
+  if (tid.GetAttributeN() == 0)
+  {
+    os << "No Attributes are defined for this type." << breakBoth << std::endl;
+  }
   else
-    {
-      os << headingStart << "Attributes" << headingStop << std::endl;
-      PrintAttributesTid (os, tid);
-    }
+  {
+    os << headingStart << "Attributes" << headingStop << std::endl;
+    PrintAttributesTid(os, tid);
+  }
 
   // Attributes from base classes
-  TypeId tmp = tid.GetParent ();
-  while (tmp.GetParent () != tmp)
+  TypeId tmp = tid.GetParent();
+  while (tmp.GetParent() != tmp)
+  {
+    if (tmp.GetAttributeN() != 0)
     {
-      if (tmp.GetAttributeN () != 0)
-        {
-          os << headingStart << "Attributes defined in parent class " << tmp.GetName ()
-             << headingStop << std::endl;
-          PrintAttributesTid (os, tmp);
-        }
-      tmp = tmp.GetParent ();
+      os << headingStart << "Attributes defined in parent class " << tmp.GetName() << headingStop
+         << std::endl;
+      PrintAttributesTid(os, tmp);
+    }
+    tmp = tmp.GetParent();
 
-    } // Attributes
+  } // Attributes
 } // PrintAttributes ()
 
 /**
@@ -809,20 +792,19 @@ PrintAttributes (std::ostream& os, const TypeId tid)
  * \param [in,out] os The output stream.
  * \param [in] tid The TypeId to print.
  */
-void
-PrintTraceSourcesTid (std::ostream& os, const TypeId tid)
+void PrintTraceSourcesTid(std::ostream& os, const TypeId tid)
 {
-  NS_LOG_FUNCTION (tid);
+  NS_LOG_FUNCTION(tid);
   os << listStart << std::endl;
-  for (uint32_t i = 0; i < tid.GetTraceSourceN (); ++i)
-    {
-      struct TypeId::TraceSourceInformation info = tid.GetTraceSource (i);
-      os << listLineStart << boldStart << info.name << boldStop << ": " << info.help
-         << breakBoth
-         //    '%' prevents doxygen from linking to the Callback class...
-         << "%Callback signature: " << info.callback << std::endl;
-      os << listLineStop << std::endl;
-    }
+  for (uint32_t i = 0; i < tid.GetTraceSourceN(); ++i)
+  {
+    struct TypeId::TraceSourceInformation info = tid.GetTraceSource(i);
+    os << listLineStart << boldStart << info.name << boldStop << ": " << info.help
+       << breakBoth
+       //    '%' prevents doxygen from linking to the Callback class...
+       << "%Callback signature: " << info.callback << std::endl;
+    os << listLineStop << std::endl;
+  }
   os << listStop << std::endl;
 } // PrintTraceSourcesTid ()
 
@@ -836,32 +818,31 @@ PrintTraceSourcesTid (std::ostream& os, const TypeId tid)
  * \param [in,out] os The output stream.
  * \param [in] tid The TypeId to print.
  */
-void
-PrintTraceSources (std::ostream& os, const TypeId tid)
+void PrintTraceSources(std::ostream& os, const TypeId tid)
 {
-  NS_LOG_FUNCTION (tid);
-  if (tid.GetTraceSourceN () == 0)
-    {
-      os << "No TraceSources are defined for this type." << breakBoth << std::endl;
-    }
+  NS_LOG_FUNCTION(tid);
+  if (tid.GetTraceSourceN() == 0)
+  {
+    os << "No TraceSources are defined for this type." << breakBoth << std::endl;
+  }
   else
-    {
-      os << headingStart << "TraceSources" << headingStop << std::endl;
-      PrintTraceSourcesTid (os, tid);
-    }
+  {
+    os << headingStart << "TraceSources" << headingStop << std::endl;
+    PrintTraceSourcesTid(os, tid);
+  }
 
   // Trace sources from base classes
-  TypeId tmp = tid.GetParent ();
-  while (tmp.GetParent () != tmp)
+  TypeId tmp = tid.GetParent();
+  while (tmp.GetParent() != tmp)
+  {
+    if (tmp.GetTraceSourceN() != 0)
     {
-      if (tmp.GetTraceSourceN () != 0)
-        {
-          os << headingStart << "TraceSources defined in parent class " << tmp.GetName ()
-             << headingStop << std::endl;
-          PrintTraceSourcesTid (os, tmp);
-        }
-      tmp = tmp.GetParent ();
+      os << headingStart << "TraceSources defined in parent class " << tmp.GetName() << headingStop
+         << std::endl;
+      PrintTraceSourcesTid(os, tmp);
     }
+    tmp = tmp.GetParent();
+  }
 
 } // PrintTraceSources ()
 
@@ -871,15 +852,14 @@ PrintTraceSources (std::ostream& os, const TypeId tid)
  * \param [in,out] os The output stream.
  * \param [in] tid The TypeId to print.
  */
-void
-PrintSize (std::ostream& os, const TypeId tid)
+void PrintSize(std::ostream& os, const TypeId tid)
 {
-  NS_LOG_FUNCTION (tid);
-  NS_ASSERT_MSG (CHAR_BIT != 0, "CHAR_BIT is zero");
+  NS_LOG_FUNCTION(tid);
+  NS_ASSERT_MSG(CHAR_BIT != 0, "CHAR_BIT is zero");
 
-  std::size_t arch = (sizeof (void*) * CHAR_BIT);
+  std::size_t arch = (sizeof(void*) * CHAR_BIT);
 
-  os << boldStart << "Size" << boldStop << " of this type is " << tid.GetSize () << " bytes (on a "
+  os << boldStart << "Size" << boldStop << " of this type is " << tid.GetSize() << " bytes (on a "
      << arch << "-bit architecture)." << std::endl;
 } // PrintSize ()
 
@@ -888,38 +868,37 @@ PrintSize (std::ostream& os, const TypeId tid)
  *
  * \param [in,out] os The output stream.
  */
-void
-PrintTypeIdBlocks (std::ostream& os)
+void PrintTypeIdBlocks(std::ostream& os)
 {
-  NS_LOG_FUNCTION_NOARGS ();
+  NS_LOG_FUNCTION_NOARGS();
 
-  NameMap nameMap = GetNameMap ();
+  NameMap nameMap = GetNameMap();
 
   // Iterate over the map, which will print the class names in
   // alphabetical order.
   for (auto item : nameMap)
+  {
+    // Handle only real TypeIds
+    if (item.second < 0)
     {
-      // Handle only real TypeIds
-      if (item.second < 0)
-        {
-          continue;
-        }
-      // Get the class's index out of the map;
-      TypeId tid = TypeId::GetRegistered (item.second);
-      std::string name = tid.GetName ();
+      continue;
+    }
+    // Get the class's index out of the map;
+    TypeId tid = TypeId::GetRegistered(item.second);
+    std::string name = tid.GetName();
 
-      std::cout << commentStart << std::endl;
+    std::cout << commentStart << std::endl;
 
-      std::cout << classStart << name << std::endl;
-      std::cout << std::endl;
+    std::cout << classStart << name << std::endl;
+    std::cout << std::endl;
 
-      PrintConfigPaths (std::cout, tid);
-      PrintAttributes (std::cout, tid);
-      PrintTraceSources (std::cout, tid);
-      PrintSize (std::cout, tid);
+    PrintConfigPaths(std::cout, tid);
+    PrintAttributes(std::cout, tid);
+    PrintTraceSources(std::cout, tid);
+    PrintSize(std::cout, tid);
 
-      std::cout << commentStop << std::endl;
-    } // for class documentation
+    std::cout << commentStop << std::endl;
+  } // for class documentation
 
 } // PrintTypeIdBlocks
 
@@ -932,10 +911,9 @@ PrintTypeIdBlocks (std::ostream& os)
  *
  * \param [in,out] os The output stream.
  */
-void
-PrintAllTypeIds (std::ostream& os)
+void PrintAllTypeIds(std::ostream& os)
 {
-  NS_LOG_FUNCTION_NOARGS ();
+  NS_LOG_FUNCTION_NOARGS();
   os << commentStart << page << "TypeIdList All ns3::TypeId's\n" << std::endl;
   os << "This is a list of all" << reference << "ns3::TypeId's.\n"
      << "For more information see the" << reference << "ns3::TypeId "
@@ -945,22 +923,22 @@ PrintAllTypeIds (std::ostream& os)
 
   os << listStart << std::endl;
 
-  NameMap nameMap = GetNameMap ();
+  NameMap nameMap = GetNameMap();
   // Iterate over the map, which will print the class names in
   // alphabetical order.
   for (auto item : nameMap)
+  {
+    // Handle only real TypeIds
+    if (item.second < 0)
     {
-      // Handle only real TypeIds
-      if (item.second < 0)
-        {
-          continue;
-        }
-      // Get the class's index out of the map;
-      TypeId tid = TypeId::GetRegistered (item.second);
-
-      os << indentHtmlOnly << listLineStart << boldStart << tid.GetName () << boldStop
-         << listLineStop << std::endl;
+      continue;
     }
+    // Get the class's index out of the map;
+    TypeId tid = TypeId::GetRegistered(item.second);
+
+    os << indentHtmlOnly << listLineStart << boldStart << tid.GetName() << boldStop << listLineStop
+       << std::endl;
+  }
   os << listStop << std::endl;
   os << commentStop << std::endl;
 
@@ -974,10 +952,9 @@ PrintAllTypeIds (std::ostream& os)
  * \todo Print this sorted by class (the current version)
  * as well as by Attribute name.
  */
-void
-PrintAllAttributes (std::ostream& os)
+void PrintAllAttributes(std::ostream& os)
 {
-  NS_LOG_FUNCTION_NOARGS ();
+  NS_LOG_FUNCTION_NOARGS();
   os << commentStart << page << "AttributeList All Attributes\n" << std::endl;
   os << "This is a list of all" << reference << "attributes classes.  "
      << "For more information see the" << reference << "attributes "
@@ -985,34 +962,34 @@ PrintAllAttributes (std::ostream& os)
      << "in the Tutorial and Manual.\n"
      << std::endl;
 
-  NameMap nameMap = GetNameMap ();
+  NameMap nameMap = GetNameMap();
   // Iterate over the map, which will print the class names in
   // alphabetical order.
   for (auto item : nameMap)
+  {
+    // Handle only real TypeIds
+    if (item.second < 0)
     {
-      // Handle only real TypeIds
-      if (item.second < 0)
-        {
-          continue;
-        }
-      // Get the class's index out of the map;
-      TypeId tid = TypeId::GetRegistered (item.second);
-
-      if (tid.GetAttributeN () == 0)
-        {
-          continue;
-        }
-      os << boldStart << tid.GetName () << boldStop << breakHtmlOnly << std::endl;
-
-      os << listStart << std::endl;
-      for (uint32_t j = 0; j < tid.GetAttributeN (); ++j)
-        {
-          struct TypeId::AttributeInformation info = tid.GetAttribute (j);
-          os << listLineStart << boldStart << info.name << boldStop << ": " << info.help
-             << listLineStop << std::endl;
-        }
-      os << listStop << std::endl;
+      continue;
     }
+    // Get the class's index out of the map;
+    TypeId tid = TypeId::GetRegistered(item.second);
+
+    if (tid.GetAttributeN() == 0)
+    {
+      continue;
+    }
+    os << boldStart << tid.GetName() << boldStop << breakHtmlOnly << std::endl;
+
+    os << listStart << std::endl;
+    for (uint32_t j = 0; j < tid.GetAttributeN(); ++j)
+    {
+      struct TypeId::AttributeInformation info = tid.GetAttribute(j);
+      os << listLineStart << boldStart << info.name << boldStop << ": " << info.help << listLineStop
+         << std::endl;
+    }
+    os << listStop << std::endl;
+  }
   os << commentStop << std::endl;
 
 } // PrintAllAttributes ()
@@ -1022,23 +999,22 @@ PrintAllAttributes (std::ostream& os)
  *
  * \param [in,out] os The output stream.
  */
-void
-PrintAllGlobals (std::ostream& os)
+void PrintAllGlobals(std::ostream& os)
 {
-  NS_LOG_FUNCTION_NOARGS ();
+  NS_LOG_FUNCTION_NOARGS();
   os << commentStart << page << "GlobalValueList All GlobalValues\n" << std::endl;
   os << "This is a list of all" << reference << "ns3::GlobalValue instances.\n"
      << "See ns3::GlobalValue for how to set these." << std::endl;
 
   os << listStart << std::endl;
-  for (GlobalValue::Iterator i = GlobalValue::Begin (); i != GlobalValue::End (); ++i)
-    {
-      StringValue val;
-      (*i)->GetValue (val);
-      os << indentHtmlOnly << listLineStart << boldStart << hrefStart << (*i)->GetName () << hrefMid
-         << "GlobalValue" << (*i)->GetName () << hrefStop << boldStop << ": " << (*i)->GetHelp ()
-         << ".  Default value: " << val.Get () << ". " << listLineStop << std::endl;
-    }
+  for (GlobalValue::Iterator i = GlobalValue::Begin(); i != GlobalValue::End(); ++i)
+  {
+    StringValue val;
+    (*i)->GetValue(val);
+    os << indentHtmlOnly << listLineStart << boldStart << hrefStart << (*i)->GetName() << hrefMid
+       << "GlobalValue" << (*i)->GetName() << hrefStop << boldStop << ": " << (*i)->GetHelp()
+       << ".  Default value: " << val.Get() << ". " << listLineStop << std::endl;
+  }
   os << listStop << std::endl;
   os << commentStop << std::endl;
 
@@ -1049,10 +1025,9 @@ PrintAllGlobals (std::ostream& os)
  *
  * \param [in,out] os The output stream.
  */
-void
-PrintAllLogComponents (std::ostream& os)
+void PrintAllLogComponents(std::ostream& os)
 {
-  NS_LOG_FUNCTION_NOARGS ();
+  NS_LOG_FUNCTION_NOARGS();
   os << commentStart << page << "LogComponentList All LogComponents\n" << std::endl;
   os << "This is a list of all" << reference << "ns3::LogComponent instances.\n" << std::endl;
 
@@ -1060,44 +1035,44 @@ PrintAllLogComponents (std::ostream& os)
    * \todo Switch to a border-less table, so the file links align
    * See https://www.doxygen.nl/manual/htmlcmds.html
    */
-  LogComponent::ComponentList* logs = LogComponent::GetComponentList ();
+  LogComponent::ComponentList* logs = LogComponent::GetComponentList();
   // Find longest log name
-  std::size_t widthL = std::string ("Log Component").size ();
-  std::size_t widthR = std::string ("file").size ();
+  std::size_t widthL = std::string("Log Component").size();
+  std::size_t widthR = std::string("file").size();
   for (auto it : (*logs))
+  {
+    widthL = std::max(widthL, it.first.size());
+    std::string file = it.second->File();
+    // Strip leading "../" related to depth in build directory
+    // since doxygen only sees the path starting with "src/", etc.
+    while (file.find("../") == 0)
     {
-      widthL = std::max (widthL, it.first.size ());
-      std::string file = it.second->File ();
-      // Strip leading "../" related to depth in build directory
-      // since doxygen only sees the path starting with "src/", etc.
-      while (file.find ("../") == 0)
-        {
-          file = file.substr (3);
-        }
-      widthR = std::max (widthR, file.size ());
+      file = file.substr(3);
     }
-  const std::string sep (" | ");
+    widthR = std::max(widthR, file.size());
+  }
+  const std::string sep(" | ");
 
-  os << std::setw (widthL) << std::left << "Log Component"
+  os << std::setw(widthL) << std::left << "Log Component"
      << sep
      // Header line has to be padded to same length as separator line
-     << std::setw (widthR) << std::left << "File " << std::endl;
-  os << ":" << std::string (widthL - 1, '-') << sep << ":" << std::string (widthR - 1, '-')
+     << std::setw(widthR) << std::left << "File " << std::endl;
+  os << ":" << std::string(widthL - 1, '-') << sep << ":" << std::string(widthR - 1, '-')
      << std::endl;
 
   LogComponent::ComponentList::const_iterator it;
   for (auto it : (*logs))
+  {
+    std::string file = it.second->File();
+    // Strip leading "../" related to depth in build directory
+    // since doxygen only sees the path starting with "src/", etc.
+    while (file.find("../") == 0)
     {
-      std::string file = it.second->File ();
-      // Strip leading "../" related to depth in build directory
-      // since doxygen only sees the path starting with "src/", etc.
-      while (file.find ("../") == 0)
-        {
-          file = file.substr (3);
-        }
-
-      os << std::setw (widthL) << std::left << it.first << sep << file << std::endl;
+      file = file.substr(3);
     }
+
+    os << std::setw(widthL) << std::left << it.first << sep << file << std::endl;
+  }
   os << std::right << std::endl;
   os << commentStop << std::endl;
 } // PrintAllLogComponents ()
@@ -1110,10 +1085,9 @@ PrintAllLogComponents (std::ostream& os)
  * \todo Print this sorted by class (the current version)
  * as well as by TraceSource name.
  */
-void
-PrintAllTraceSources (std::ostream& os)
+void PrintAllTraceSources(std::ostream& os)
 {
-  NS_LOG_FUNCTION_NOARGS ();
+  NS_LOG_FUNCTION_NOARGS();
   os << commentStart << page << "TraceSourceList All TraceSources\n" << std::endl;
   os << "This is a list of all" << reference << "tracing sources.  "
      << "For more information see the " << reference << "tracing "
@@ -1121,35 +1095,35 @@ PrintAllTraceSources (std::ostream& os)
      << "in the Tutorial and Manual.\n"
      << std::endl;
 
-  NameMap nameMap = GetNameMap ();
+  NameMap nameMap = GetNameMap();
 
   // Iterate over the map, which will print the class names in
   // alphabetical order.
   for (auto item : nameMap)
+  {
+    // Handle only real TypeIds
+    if (item.second < 0)
     {
-      // Handle only real TypeIds
-      if (item.second < 0)
-        {
-          continue;
-        }
-      // Get the class's index out of the map;
-      TypeId tid = TypeId::GetRegistered (item.second);
-
-      if (tid.GetTraceSourceN () == 0)
-        {
-          continue;
-        }
-      os << boldStart << tid.GetName () << boldStop << breakHtmlOnly << std::endl;
-
-      os << listStart << std::endl;
-      for (uint32_t j = 0; j < tid.GetTraceSourceN (); ++j)
-        {
-          struct TypeId::TraceSourceInformation info = tid.GetTraceSource (j);
-          os << listLineStart << boldStart << info.name << boldStop << ": " << info.help
-             << listLineStop << std::endl;
-        }
-      os << listStop << std::endl;
+      continue;
     }
+    // Get the class's index out of the map;
+    TypeId tid = TypeId::GetRegistered(item.second);
+
+    if (tid.GetTraceSourceN() == 0)
+    {
+      continue;
+    }
+    os << boldStart << tid.GetName() << boldStop << breakHtmlOnly << std::endl;
+
+    os << listStart << std::endl;
+    for (uint32_t j = 0; j < tid.GetTraceSourceN(); ++j)
+    {
+      struct TypeId::TraceSourceInformation info = tid.GetTraceSource(j);
+      os << listLineStart << boldStart << info.name << boldStop << ": " << info.help << listLineStop
+         << std::endl;
+    }
+    os << listStop << std::endl;
+  }
   os << commentStop << std::endl;
 
 } // PrintAllTraceSources ()
@@ -1171,10 +1145,11 @@ PrintAllTraceSources (std::ostream& os)
  * \param [in] name The base name of the resulting AttributeValue type.
  * \param [in] seeBase Print a "see also" pointing to the base class.
  */
-void
-PrintAttributeValueSection (std::ostream& os, const std::string& name, const bool seeBase = true)
+void PrintAttributeValueSection(std::ostream& os,
+                                const std::string& name,
+                                const bool seeBase = true)
 {
-  NS_LOG_FUNCTION (name);
+  NS_LOG_FUNCTION(name);
   std::string section = "attribute_" + name;
 
   // \ingroup attributes
@@ -1183,17 +1158,17 @@ PrintAttributeValueSection (std::ostream& os, const std::string& name, const boo
      << subSectionStart << "attribute_" << name << " " << name << " Attribute\n"
      << "AttributeValue implementation for " << name << "\n";
   if (seeBase)
+  {
+    // Some classes don't live in ns3::.  Yuck
+    if (name != "IeMeshId")
     {
-      // Some classes don't live in ns3::.  Yuck
-      if (name != "IeMeshId")
-        {
-          os << seeAlso << "ns3::" << name << "\n";
-        }
-      else
-        {
-          os << seeAlso << "ns3::dot11s::" << name << "\n";
-        }
+      os << seeAlso << "ns3::" << name << "\n";
     }
+    else
+    {
+      os << seeAlso << "ns3::dot11s::" << name << "\n";
+    }
+  }
   os << commentStop;
 
 } // PrintAttributeValueSection ()
@@ -1208,13 +1183,12 @@ PrintAttributeValueSection (std::ostream& os, const std::string& name, const boo
  * \param [in] type The underlying type name.
  * \param [in] header The header file which contains this declaration.
  */
-void
-PrintAttributeValueWithName (std::ostream& os,
-                             const std::string& name,
-                             const std::string& type,
-                             const std::string& header)
+void PrintAttributeValueWithName(std::ostream& os,
+                                 const std::string& name,
+                                 const std::string& type,
+                                 const std::string& header)
 {
-  NS_LOG_FUNCTION (name << type << header);
+  NS_LOG_FUNCTION(name << type << header);
   std::string sectAttr = sectionStart + "attribute_" + name;
 
   // \ingroup attribute_<name>Value
@@ -1231,17 +1205,17 @@ PrintAttributeValueWithName (std::ostream& os,
   // Copy ctor: <name>Value::<name>Value
   os << commentStart << functionStart << name << qualClass << "::" << valClass;
   if ((name == "EmptyAttribute") || (name == "ObjectPtrContainer"))
-    {
-      // Just default constructors.
-      os << "(void)\n";
-    }
+  {
+    // Just default constructors.
+    os << "(void)\n";
+  }
   else
-    {
-      // Copy constructors
-      os << "(const " << type << " & value)\n"
-         << "Copy constructor.\n"
-         << argument << "[in] value The " << name << " value to copy.\n";
-    }
+  {
+    // Copy constructors
+    os << "(const " << type << " & value)\n"
+       << "Copy constructor.\n"
+       << argument << "[in] value The " << name << " value to copy.\n";
+  }
   os << commentStop;
 
   // <name>Value::Get (void) const
@@ -1259,13 +1233,13 @@ PrintAttributeValueWithName (std::ostream& os,
 
   // <name>Value::Set (const name & value)
   if (type != "Callback") // Yuck
-    {
-      os << commentStart << functionStart << "void" << qualClass << "::Set (const " << type
-         << " & value)\n"
-         << "Set the value.\n"
-         << argument << "[in] value The value to adopt.\n"
-         << commentStop;
-    }
+  {
+    os << commentStart << functionStart << "void" << qualClass << "::Set (const " << type
+       << " & value)\n"
+       << "Set the value.\n"
+       << argument << "[in] value The value to adopt.\n"
+       << commentStop;
+  }
 
   // <name>Value::m_value
   os << commentStart << variable << type << qualClass << "::m_value\n"
@@ -1282,10 +1256,9 @@ PrintAttributeValueWithName (std::ostream& os,
  * \param [in,out] os The output stream.
  * \param [in] name The token to use in defining the accessor name.
  */
-void
-PrintMakeAccessors (std::ostream& os, const std::string& name)
+void PrintMakeAccessors(std::ostream& os, const std::string& name)
 {
-  NS_LOG_FUNCTION (name);
+  NS_LOG_FUNCTION(name);
   std::string sectAttr = sectionStart + "attribute_" + name + "\n";
   std::string make = "ns3::Make" + name + "Accessor ";
 
@@ -1315,10 +1288,9 @@ PrintMakeAccessors (std::ostream& os, const std::string& name)
  * \param [in] name The token to use in defining the accessor name.
  * \param [in] header The header file which contains this declaration.
  */
-void
-PrintMakeChecker (std::ostream& os, const std::string& name, const std::string& header)
+void PrintMakeChecker(std::ostream& os, const std::string& name, const std::string& header)
 {
-  NS_LOG_FUNCTION (name << header);
+  NS_LOG_FUNCTION(name << header);
   std::string sectAttr = sectionStart + "attribute_" + name + "\n";
   std::string make = "ns3::Make" + name + "Checker ";
 
@@ -1357,139 +1329,135 @@ typedef struct
  * \param [in,out] os The output stream.
  * \param [in] attr The AttributeDescriptor.
  */
-void
-PrintAttributeHelper (std::ostream& os, const AttributeDescriptor& attr)
+void PrintAttributeHelper(std::ostream& os, const AttributeDescriptor& attr)
 {
-  NS_LOG_FUNCTION (attr.m_name << attr.m_type << attr.m_seeBase << attr.m_header);
-  PrintAttributeValueSection (os, attr.m_name, attr.m_seeBase);
-  PrintAttributeValueWithName (os, attr.m_name, attr.m_type, attr.m_header);
-  PrintMakeAccessors (os, attr.m_name);
-  PrintMakeChecker (os, attr.m_name, attr.m_header);
+  NS_LOG_FUNCTION(attr.m_name << attr.m_type << attr.m_seeBase << attr.m_header);
+  PrintAttributeValueSection(os, attr.m_name, attr.m_seeBase);
+  PrintAttributeValueWithName(os, attr.m_name, attr.m_type, attr.m_header);
+  PrintMakeAccessors(os, attr.m_name);
+  PrintMakeChecker(os, attr.m_name, attr.m_header);
 } // PrintAttributeHelper ()
 
 /**
  * Print documentation for Attribute implementations.
  * \param os The stream to print on.
  */
-void
-PrintAttributeImplementations (std::ostream& os)
+void PrintAttributeImplementations(std::ostream& os)
 {
-  NS_LOG_FUNCTION_NOARGS ();
+  NS_LOG_FUNCTION_NOARGS();
 
-  const AttributeDescriptor attributes[]
-      = { // Name             Type             see Base  header-file
-          // Users of ATTRIBUTE_HELPER_HEADER
-          //
-          { "Address", "Address", true, "address.h" },
-          { "Box", "Box", true, "box.h" },
-          { "DataRate", "DataRate", true, "data-rate.h" },
-          { "Length", "Length", true, "length.h" },
-          { "IeMeshId", "IeMeshId", true, "ie-dot11s-id.h" },
-          { "Ipv4Address", "Ipv4Address", true, "ipv4-address.h" },
-          { "Ipv4Mask", "Ipv4Mask", true, "ipv4-address.h" },
-          { "Ipv6Address", "Ipv6Address", true, "ipv6-address.h" },
-          { "Ipv6Prefix", "Ipv6Prefix", true, "ipv6-address.h" },
-          { "Mac16Address", "Mac16Address", true, "mac16-address.h" },
-          { "Mac48Address", "Mac48Address", true, "mac48-address.h" },
-          { "Mac64Address", "Mac64Address", true, "mac64-address.h" },
-          { "ObjectFactory", "ObjectFactory", true, "object-factory.h" },
-          { "OrganizationIdentifier", "OrganizationIdentifier", true, "vendor-specific-action.h" },
-          { "Priomap", "Priomap", true, "prio-queue-disc.h" },
-          { "QueueSize", "QueueSize", true, "queue-size.h" },
-          { "Rectangle", "Rectangle", true, "rectangle.h" },
-          { "Ssid", "Ssid", true, "ssid.h" },
-          { "TypeId", "TypeId", true, "type-id.h" },
-          { "UanModesList", "UanModesList", true, "uan-tx-mode.h" },
-          { "ValueClassTest", "ValueClassTest", false, "attribute-test-suite.cc" /* core/test/ */ },
-          { "Vector", "Vector", true, "vector.h" },
-          { "Vector2D", "Vector2D", true, "vector.h" },
-          { "Vector3D", "Vector3D", true, "vector.h" },
-          { "Waypoint", "Waypoint", true, "waypoint.h" },
-          { "WifiMode", "WifiMode", true, "wifi-mode.h" },
+  const AttributeDescriptor attributes[] = {
+      // Name             Type             see Base  header-file
+      // Users of ATTRIBUTE_HELPER_HEADER
+      //
+      {"Address", "Address", true, "address.h"},
+      {"Box", "Box", true, "box.h"},
+      {"DataRate", "DataRate", true, "data-rate.h"},
+      {"Length", "Length", true, "length.h"},
+      {"IeMeshId", "IeMeshId", true, "ie-dot11s-id.h"},
+      {"Ipv4Address", "Ipv4Address", true, "ipv4-address.h"},
+      {"Ipv4Mask", "Ipv4Mask", true, "ipv4-address.h"},
+      {"Ipv6Address", "Ipv6Address", true, "ipv6-address.h"},
+      {"Ipv6Prefix", "Ipv6Prefix", true, "ipv6-address.h"},
+      {"Mac16Address", "Mac16Address", true, "mac16-address.h"},
+      {"Mac48Address", "Mac48Address", true, "mac48-address.h"},
+      {"Mac64Address", "Mac64Address", true, "mac64-address.h"},
+      {"ObjectFactory", "ObjectFactory", true, "object-factory.h"},
+      {"OrganizationIdentifier", "OrganizationIdentifier", true, "vendor-specific-action.h"},
+      {"Priomap", "Priomap", true, "prio-queue-disc.h"},
+      {"QueueSize", "QueueSize", true, "queue-size.h"},
+      {"Rectangle", "Rectangle", true, "rectangle.h"},
+      {"Ssid", "Ssid", true, "ssid.h"},
+      {"TypeId", "TypeId", true, "type-id.h"},
+      {"UanModesList", "UanModesList", true, "uan-tx-mode.h"},
+      {"ValueClassTest", "ValueClassTest", false, "attribute-test-suite.cc" /* core/test/ */},
+      {"Vector", "Vector", true, "vector.h"},
+      {"Vector2D", "Vector2D", true, "vector.h"},
+      {"Vector3D", "Vector3D", true, "vector.h"},
+      {"Waypoint", "Waypoint", true, "waypoint.h"},
+      {"WifiMode", "WifiMode", true, "wifi-mode.h"},
 
-          // All three (Value, Access and Checkers) defined, but custom
-          { "Boolean", "bool", false, "boolean.h" },
-          { "Callback", "Callback", true, "callback.h" },
-          { "Double", "double", false, "double.h" },
-          { "Enum", "int", false, "enum.h" },
-          { "Integer", "int64_t", false, "integer.h" },
-          { "Pointer", "Pointer", false, "pointer.h" },
-          { "String", "std::string", false, "string.h" },
-          { "Time", "Time", true, "nstime.h" },
-          { "Uinteger", "uint64_t", false, "uinteger.h" },
-          { "", "", false, "last placeholder" }
-        };
+      // All three (Value, Access and Checkers) defined, but custom
+      {"Boolean", "bool", false, "boolean.h"},
+      {"Callback", "Callback", true, "callback.h"},
+      {"Double", "double", false, "double.h"},
+      {"Enum", "int", false, "enum.h"},
+      {"Integer", "int64_t", false, "integer.h"},
+      {"Pointer", "Pointer", false, "pointer.h"},
+      {"String", "std::string", false, "string.h"},
+      {"Time", "Time", true, "nstime.h"},
+      {"Uinteger", "uint64_t", false, "uinteger.h"},
+      {"", "", false, "last placeholder"}};
 
   int i = 0;
   while (attributes[i].m_name != "")
-    {
-      PrintAttributeHelper (os, attributes[i]);
-      ++i;
-    }
+  {
+    PrintAttributeHelper(os, attributes[i]);
+    ++i;
+  }
 
   // Special cases
-  PrintAttributeValueSection (os, "EmptyAttribute", false);
-  PrintAttributeValueWithName (os, "EmptyAttribute", "EmptyAttribute", "attribute.h");
+  PrintAttributeValueSection(os, "EmptyAttribute", false);
+  PrintAttributeValueWithName(os, "EmptyAttribute", "EmptyAttribute", "attribute.h");
 
-  PrintAttributeValueSection (os, "ObjectPtrContainer", false);
-  PrintAttributeValueWithName (os,
-                               "ObjectPtrContainer",
-                               "ObjectPtrContainer",
-                               "object-ptr-container.h");
-  PrintMakeChecker (os, "ObjectPtrContainer", "object-ptr-container.h");
+  PrintAttributeValueSection(os, "ObjectPtrContainer", false);
+  PrintAttributeValueWithName(os,
+                              "ObjectPtrContainer",
+                              "ObjectPtrContainer",
+                              "object-ptr-container.h");
+  PrintMakeChecker(os, "ObjectPtrContainer", "object-ptr-container.h");
 
-  PrintAttributeValueSection (os, "ObjectVector", false);
-  PrintMakeAccessors (os, "ObjectVector");
-  PrintMakeChecker (os, "ObjectVector", "object-vector.h");
+  PrintAttributeValueSection(os, "ObjectVector", false);
+  PrintMakeAccessors(os, "ObjectVector");
+  PrintMakeChecker(os, "ObjectVector", "object-vector.h");
 
-  PrintAttributeValueSection (os, "ObjectMap", false);
-  PrintMakeAccessors (os, "ObjectMap");
-  PrintMakeChecker (os, "ObjectMap", "object-map.h");
+  PrintAttributeValueSection(os, "ObjectMap", false);
+  PrintMakeAccessors(os, "ObjectMap");
+  PrintMakeChecker(os, "ObjectMap", "object-map.h");
 
-  PrintAttributeValueSection (os, "Pair", false);
-  PrintAttributeValueWithName (os, "Pair", "std::pair<A, B>", "pair.h");
-  PrintMakeChecker (os, "Pair", "pair.h");
+  PrintAttributeValueSection(os, "Pair", false);
+  PrintAttributeValueWithName(os, "Pair", "std::pair<A, B>", "pair.h");
+  PrintMakeChecker(os, "Pair", "pair.h");
 
-  PrintAttributeValueSection (os, "Tuple", false);
-  PrintAttributeValueWithName (os, "Tuple", "std::tuple<Args...>", "tuple.h");
-  PrintMakeChecker (os, "Tuple", "tuple.h");
+  PrintAttributeValueSection(os, "Tuple", false);
+  PrintAttributeValueWithName(os, "Tuple", "std::tuple<Args...>", "tuple.h");
+  PrintMakeChecker(os, "Tuple", "tuple.h");
 
   // AttributeContainer is already documented.
   // PrintAttributeValueSection  (os, "AttributeContainer", false);
   // PrintAttributeValueWithName (os, "AttributeContainer", "AttributeContainer",
   // "attribute-container.h");
-  PrintMakeChecker (os, "AttributeContainer", "attribute-container.h");
+  PrintMakeChecker(os, "AttributeContainer", "attribute-container.h");
 } // PrintAttributeImplementations ()
 
 /***************************************************************
  *        Main
  ***************************************************************/
 
-int
-main (int argc, char* argv[])
+int main(int argc, char* argv[])
 {
-  NS_LOG_FUNCTION_NOARGS ();
+  NS_LOG_FUNCTION_NOARGS();
   bool outputText = false;
 
-  CommandLine cmd (__FILE__);
-  cmd.Usage ("Generate documentation for all ns-3 registered types, "
-             "trace sources, attributes and global variables.");
-  cmd.AddValue ("output-text", "format output as plain text", outputText);
-  cmd.Parse (argc, argv);
+  CommandLine cmd(__FILE__);
+  cmd.Usage("Generate documentation for all ns-3 registered types, "
+            "trace sources, attributes and global variables.");
+  cmd.AddValue("output-text", "format output as plain text", outputText);
+  cmd.Parse(argc, argv);
 
-  SetMarkup (outputText);
+  SetMarkup(outputText);
 
   // Create a Node, to force linking and instantiation of our TypeIds
   NodeContainer c;
-  c.Create (1);
+  c.Create(1);
 
   // mode-line:  helpful when debugging introspected-doxygen.h
   if (!outputText)
-    {
-      std::cout << "/* -*- Mode:C++; c-file-style:\"gnu\"; "
-                   "indent-tabs-mode:nil; -*- */\n"
-                << std::endl;
-    }
+  {
+    std::cout << "/* -*- Mode:C++; c-file-style:\"gnu\"; "
+                 "indent-tabs-mode:nil; -*- */\n"
+              << std::endl;
+  }
 
   // Doxygen file header
   std::cout << std::endl;
@@ -1501,14 +1469,14 @@ main (int argc, char* argv[])
             << "Edit that file instead.\n"
             << commentStop << std::endl;
 
-  PrintTypeIdBlocks (std::cout);
+  PrintTypeIdBlocks(std::cout);
 
-  PrintAllTypeIds (std::cout);
-  PrintAllAttributes (std::cout);
-  PrintAllGlobals (std::cout);
-  PrintAllLogComponents (std::cout);
-  PrintAllTraceSources (std::cout);
-  PrintAttributeImplementations (std::cout);
+  PrintAllTypeIds(std::cout);
+  PrintAllAttributes(std::cout);
+  PrintAllGlobals(std::cout);
+  PrintAllLogComponents(std::cout);
+  PrintAllTraceSources(std::cout);
+  PrintAttributeImplementations(std::cout);
 
   return 0;
 }

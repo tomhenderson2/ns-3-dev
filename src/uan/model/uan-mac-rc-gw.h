@@ -55,21 +55,21 @@ class UanTxMode;
 class UanMacRcGw : public UanMac
 {
 public:
-  UanMacRcGw ();          //!< Constructor
-  virtual ~UanMacRcGw (); //!< Dummy destructor, see DoDispose.
+  UanMacRcGw();          //!< Constructor
+  virtual ~UanMacRcGw(); //!< Dummy destructor, see DoDispose.
 
   /**
    * Register this type.
    * \return The type ID.
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
   // Inherited methods
-  virtual bool Enqueue (Ptr<Packet> pkt, uint16_t protocolNumber, const Address& dest);
-  virtual void SetForwardUpCb (Callback<void, Ptr<Packet>, uint16_t, const Mac8Address&> cb);
-  virtual void AttachPhy (Ptr<UanPhy> phy);
-  virtual void Clear (void);
-  int64_t AssignStreams (int64_t stream);
+  virtual bool Enqueue(Ptr<Packet> pkt, uint16_t protocolNumber, const Address& dest);
+  virtual void SetForwardUpCb(Callback<void, Ptr<Packet>, uint16_t, const Mac8Address&> cb);
+  virtual void AttachPhy(Ptr<UanPhy> phy);
+  virtual void Clear(void);
+  int64_t AssignStreams(int64_t stream);
 
   /**
    * TracedCallback signature for
@@ -83,13 +83,13 @@ public:
    * \param [in] ctlRate CTL rate in Bps.
    * \param [in] actualX Current retry rate.
    */
-  typedef void (*CycleCallback) (Time now,
-                                 Time delay,
-                                 uint32_t numRts,
-                                 uint32_t totalBytes,
-                                 double secs,
-                                 uint32_t ctlRate,
-                                 double actualX);
+  typedef void (*CycleCallback)(Time now,
+                                Time delay,
+                                uint32_t numRts,
+                                uint32_t totalBytes,
+                                double secs,
+                                uint32_t ctlRate,
+                                double actualX);
 
 private:
   /** Gateway state. */
@@ -187,28 +187,28 @@ private:
    * \param sinr The SINR on the channel
    * \param mode The transmission mode
    */
-  void ReceivePacket (Ptr<Packet> pkt, double sinr, UanTxMode mode);
+  void ReceivePacket(Ptr<Packet> pkt, double sinr, UanTxMode mode);
 
   /** Cycle through pending requests. */
-  void StartCycle (void);
+  void StartCycle(void);
   /** End cycle by scheduling pending ACKs. */
-  void EndCycle (void);
+  void EndCycle(void);
   /**
    * Send packet on PHY.
    *
    * \param pkt The Packet.
    * \param rate The UanTxMode number, m_currentRateNum.
    */
-  void SendPacket (Ptr<Packet> pkt, uint32_t rate);
+  void SendPacket(Ptr<Packet> pkt, uint32_t rate);
   /** Set state to INCYCLE. */
-  void CycleStarted (void);
+  void CycleStarted(void);
   /**
    * PHY receive error callback.
    *
    * \param pkt The failed packet.
    * \param sinr The SINR value on the channel.
    */
-  void ReceiveError (Ptr<Packet> pkt, double sinr);
+  void ReceiveError(Ptr<Packet> pkt, double sinr);
 
   // Stuff for computing exp throughput
   /**
@@ -221,14 +221,17 @@ private:
    * \param deltaK Propagation delay.
    * \return Alpha parameter.
    */
-  double
-  ComputeAlpha (uint32_t totalFrames, uint32_t totalBytes, uint32_t n, uint32_t a, double deltaK);
+  double ComputeAlpha(uint32_t totalFrames,
+                      uint32_t totalBytes,
+                      uint32_t n,
+                      uint32_t a,
+                      double deltaK);
   /**
    * Get the expected propagation delay to each node.
    *
    * \return Vector of expected propagation delays.
    */
-  std::vector<double> GetExpPdk (void);
+  std::vector<double> GetExpPdk(void);
   /**
    * Throughput for \pname{a} reservations with framesize \pname{ld},
    * given expected delays exppdk.
@@ -238,7 +241,7 @@ private:
    * \param exppdk Expected delays, given by GetExpPdk.
    * \return Expected throughput.
    */
-  double ComputeExpS (uint32_t a, uint32_t ld, std::vector<double> exppdk);
+  double ComputeExpS(uint32_t a, uint32_t ld, std::vector<double> exppdk);
   /**
    * Throughput for \pname{a} reservations with framesize \pname{ld}.
    *
@@ -246,7 +249,7 @@ private:
    * \param ld Frame size.
    * \return Expected throughput.
    */
-  double ComputeExpS (uint32_t a, uint32_t ld);
+  double ComputeExpS(uint32_t a, uint32_t ld);
   /**
    * Index to the k'th expected delay among n nodes.
    *
@@ -254,7 +257,7 @@ private:
    * \param k Target index.
    * \return The expected index.
    */
-  uint32_t CompExpMinIndex (uint32_t n, uint32_t k);
+  uint32_t CompExpMinIndex(uint32_t n, uint32_t k);
   /**
    * Numeric function.
    *
@@ -263,7 +266,7 @@ private:
    * \param k K'th node.
    * \return Value.
    */
-  double ComputePiK (uint32_t a, uint32_t n, uint32_t k);
+  double ComputePiK(uint32_t a, uint32_t n, uint32_t k);
   /**
    * Numeric function.
    *
@@ -273,7 +276,7 @@ private:
    * \param deltaK Result of GetExpPdk
    * \return value.
    */
-  double ComputeExpBOverA (uint32_t n, uint32_t a, uint32_t ldlh, std::vector<double> deltaK);
+  double ComputeExpBOverA(uint32_t n, uint32_t a, uint32_t ldlh, std::vector<double> deltaK);
   /**
    * Binomial coefficient.
    *
@@ -281,16 +284,16 @@ private:
    * \param k Selection size.
    * \return Binomial coefficient n choose k.
    */
-  uint64_t NchooseK (uint32_t n, uint32_t k);
+  uint64_t NchooseK(uint32_t n, uint32_t k);
   /**
    * Compute the optimum maximum number of reservations to accept per cycle.
    *
    * \return Optimum number.
    */
-  uint32_t FindOptA (void);
+  uint32_t FindOptA(void);
 
 protected:
-  virtual void DoDispose ();
+  virtual void DoDispose();
 
 }; // class UanMacRcGw
 

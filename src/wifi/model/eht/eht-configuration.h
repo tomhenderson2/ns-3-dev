@@ -37,14 +37,14 @@ namespace ns3
 class EhtConfiguration : public Object
 {
 public:
-  EhtConfiguration ();
-  virtual ~EhtConfiguration ();
+  EhtConfiguration();
+  virtual ~EhtConfiguration();
 
   /**
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 };
 
 } // namespace ns3

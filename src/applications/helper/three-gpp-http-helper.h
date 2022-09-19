@@ -46,7 +46,7 @@ public:
    * applications.
    * \param address The address of the remote server node to send traffic to.
    */
-  ThreeGppHttpClientHelper (const Address& address);
+  ThreeGppHttpClientHelper(const Address& address);
 
   /**
    * Helper function used to set the underlying application attributes, but
@@ -54,7 +54,7 @@ public:
    * \param name The name of the application attribute to set.
    * \param value The value of the application attribute to set.
    */
-  void SetAttribute (const std::string& name, const AttributeValue& value);
+  void SetAttribute(const std::string& name, const AttributeValue& value);
 
   /**
    * Install a ThreeGppHttpClient on each node of the input container configured with
@@ -63,7 +63,7 @@ public:
    *          will be installed.
    * \return Container of Ptr to the applications installed.
    */
-  ApplicationContainer Install (NodeContainer c) const;
+  ApplicationContainer Install(NodeContainer c) const;
 
   /**
    * Install a ThreeGppHttpClient on each node of the input container
@@ -71,7 +71,7 @@ public:
    * \param node The node on which an ThreeGppHttpClient will be installed.
    * \return Container of Ptr to the applications installed.
    */
-  ApplicationContainer Install (Ptr<Node> node) const;
+  ApplicationContainer Install(Ptr<Node> node) const;
 
   /**
    * Install a ThreeGppHttpClient on each node of the input container
@@ -80,7 +80,7 @@ public:
    *                 will be installed.
    * \return Container of Ptr to the applications installed.
    */
-  ApplicationContainer Install (const std::string& nodeName) const;
+  ApplicationContainer Install(const std::string& nodeName) const;
 
 private:
   /**
@@ -90,7 +90,7 @@ private:
    * \param node The node on which an ThreeGppHttpClient will be installed.
    * \return Ptr to the application installed.
    */
-  Ptr<Application> InstallPriv (Ptr<Node> node) const;
+  Ptr<Application> InstallPriv(Ptr<Node> node) const;
 
   /// Used to instantiate an ThreeGppHttpClient instance.
   ObjectFactory m_factory;
@@ -109,7 +109,7 @@ public:
    * ThreeGppHttpServer applications.
    * \param address The address of the server.
    */
-  ThreeGppHttpServerHelper (const Address& address);
+  ThreeGppHttpServerHelper(const Address& address);
 
   /**
    * Helper function used to set the underlying application attributes, but
@@ -117,7 +117,7 @@ public:
    * \param name The name of the application attribute to set.
    * \param value The value of the application attribute to set.
    */
-  void SetAttribute (const std::string& name, const AttributeValue& value);
+  void SetAttribute(const std::string& name, const AttributeValue& value);
 
   /**
    * Install an ThreeGppHttpServer on each node of the input container
@@ -126,7 +126,7 @@ public:
    *              will be installed.
    * \return Container of Ptr to the applications installed.
    */
-  ApplicationContainer Install (NodeContainer c) const;
+  ApplicationContainer Install(NodeContainer c) const;
 
   /**
    * Install an ThreeGppHttpServer on each node of the input container
@@ -134,7 +134,7 @@ public:
    * \param node The node on which an ThreeGppHttpServer will be installed.
    * \return Container of Ptr to the applications installed.
    */
-  ApplicationContainer Install (Ptr<Node> node) const;
+  ApplicationContainer Install(Ptr<Node> node) const;
 
   /**
    * Install an ThreeGppHttpServer on each node of the input container
@@ -143,7 +143,7 @@ public:
    *                             will be installed.
    * \return Container of Ptr to the applications installed.
    */
-  ApplicationContainer Install (const std::string& nodeName) const;
+  ApplicationContainer Install(const std::string& nodeName) const;
 
 private:
   /**
@@ -153,7 +153,7 @@ private:
    * \param node The node on which an ThreeGppHttpServer will be installed.
    * \return Ptr to the application installed.
    */
-  Ptr<Application> InstallPriv (Ptr<Node> node) const;
+  Ptr<Application> InstallPriv(Ptr<Node> node) const;
 
   /// Used to instantiate a ThreeGppHttpServer instance.
   ObjectFactory m_factory;

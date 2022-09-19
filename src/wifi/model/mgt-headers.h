@@ -52,162 +52,162 @@ namespace ns3
 class MgtAssocRequestHeader : public Header
 {
 public:
-  MgtAssocRequestHeader ();
-  ~MgtAssocRequestHeader ();
+  MgtAssocRequestHeader();
+  ~MgtAssocRequestHeader();
 
   /**
    * Set the Service Set Identifier (SSID).
    *
    * \param ssid SSID
    */
-  void SetSsid (const Ssid& ssid);
+  void SetSsid(const Ssid& ssid);
 
   /** \copydoc SetSsid */
-  void SetSsid (Ssid&& ssid);
+  void SetSsid(Ssid&& ssid);
 
   /**
    * Set the supported rates.
    *
    * \param rates the supported rates
    */
-  void SetSupportedRates (const SupportedRates& rates);
+  void SetSupportedRates(const SupportedRates& rates);
 
   /** \copydoc SetSupportedRates */
-  void SetSupportedRates (SupportedRates&& rates);
+  void SetSupportedRates(SupportedRates&& rates);
 
   /**
    * Set the listen interval.
    *
    * \param interval the listen interval
    */
-  void SetListenInterval (uint16_t interval);
+  void SetListenInterval(uint16_t interval);
 
   /**
    * Set the Capability information.
    *
    * \param capabilities Capability information
    */
-  void SetCapabilities (const CapabilityInformation& capabilities);
+  void SetCapabilities(const CapabilityInformation& capabilities);
 
   /** \copydoc SetCapabilities */
-  void SetCapabilities (CapabilityInformation&& capabilities);
+  void SetCapabilities(CapabilityInformation&& capabilities);
 
   /**
    * Set the Extended Capabilities.
    *
    * \param extendedCapabilities the Extended Capabilities
    */
-  void SetExtendedCapabilities (const ExtendedCapabilities& extendedCapabilities);
+  void SetExtendedCapabilities(const ExtendedCapabilities& extendedCapabilities);
 
   /** \copydoc SetExtendedCapabilities */
-  void SetExtendedCapabilities (ExtendedCapabilities&& extendedCapabilities);
+  void SetExtendedCapabilities(ExtendedCapabilities&& extendedCapabilities);
 
   /**
    * Set the HT capabilities.
    *
    * \param htCapabilities HT capabilities
    */
-  void SetHtCapabilities (const HtCapabilities& htCapabilities);
+  void SetHtCapabilities(const HtCapabilities& htCapabilities);
 
   /** \copydoc SetHtCapabilities */
-  void SetHtCapabilities (HtCapabilities&& htCapabilities);
+  void SetHtCapabilities(HtCapabilities&& htCapabilities);
 
   /**
    * Set the VHT capabilities.
    *
    * \param vhtCapabilities VHT capabilities
    */
-  void SetVhtCapabilities (const VhtCapabilities& vhtCapabilities);
+  void SetVhtCapabilities(const VhtCapabilities& vhtCapabilities);
 
   /** \copydoc SetVhtCapabilities */
-  void SetVhtCapabilities (VhtCapabilities&& vhtCapabilities);
+  void SetVhtCapabilities(VhtCapabilities&& vhtCapabilities);
 
   /**
    * Set the HE capabilities.
    *
    * \param heCapabilities HE capabilities
    */
-  void SetHeCapabilities (const HeCapabilities& heCapabilities);
+  void SetHeCapabilities(const HeCapabilities& heCapabilities);
 
   /** \copydoc SetHeCapabilities */
-  void SetHeCapabilities (HeCapabilities&& heCapabilities);
+  void SetHeCapabilities(HeCapabilities&& heCapabilities);
 
   /**
    * Set the EHT capabilities.
    *
    * \param ehtCapabilities EHT capabilities
    */
-  void SetEhtCapabilities (const EhtCapabilities& ehtCapabilities);
+  void SetEhtCapabilities(const EhtCapabilities& ehtCapabilities);
 
   /** \copydoc SetEhtCapabilities */
-  void SetEhtCapabilities (EhtCapabilities&& ehtCapabilities);
+  void SetEhtCapabilities(EhtCapabilities&& ehtCapabilities);
 
   /**
    * Return the Capability information.
    *
    * \return Capability information
    */
-  const CapabilityInformation& GetCapabilities (void) const;
+  const CapabilityInformation& GetCapabilities(void) const;
   /**
    * Return the extended capabilities.
    *
    * \return the extended capabilities
    */
-  const ExtendedCapabilities& GetExtendedCapabilities (void) const;
+  const ExtendedCapabilities& GetExtendedCapabilities(void) const;
   /**
    * Return the HT capabilities.
    *
    * \return HT capabilities
    */
-  const HtCapabilities& GetHtCapabilities (void) const;
+  const HtCapabilities& GetHtCapabilities(void) const;
   /**
    * Return the VHT capabilities.
    *
    * \return VHT capabilities
    */
-  const VhtCapabilities& GetVhtCapabilities (void) const;
+  const VhtCapabilities& GetVhtCapabilities(void) const;
   /**
    * Return the HE capabilities.
    *
    * \return HE capabilities
    */
-  const HeCapabilities& GetHeCapabilities (void) const;
+  const HeCapabilities& GetHeCapabilities(void) const;
   /**
    * Return the EHT capabilities.
    *
    * \return EHT capabilities
    */
-  const EhtCapabilities& GetEhtCapabilities (void) const;
+  const EhtCapabilities& GetEhtCapabilities(void) const;
   /**
    * Return the Service Set Identifier (SSID).
    *
    * \return SSID
    */
-  const Ssid& GetSsid (void) const;
+  const Ssid& GetSsid(void) const;
   /**
    * Return the supported rates.
    *
    * \return the supported rates
    */
-  const SupportedRates& GetSupportedRates (void) const;
+  const SupportedRates& GetSupportedRates(void) const;
   /**
    * Return the listen interval.
    *
    * \return the listen interval
    */
-  uint16_t GetListenInterval (void) const;
+  uint16_t GetListenInterval(void) const;
 
   /**
    * Register this type.
    * \return The TypeId.
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
-  TypeId GetInstanceTypeId (void) const override;
-  void Print (std::ostream& os) const override;
-  uint32_t GetSerializedSize (void) const override;
-  void Serialize (Buffer::Iterator start) const override;
-  uint32_t Deserialize (Buffer::Iterator start) override;
+  TypeId GetInstanceTypeId(void) const override;
+  void Print(std::ostream& os) const override;
+  uint32_t GetSerializedSize(void) const override;
+  void Serialize(Buffer::Iterator start) const override;
+  uint32_t Deserialize(Buffer::Iterator start) override;
 
 private:
   Ssid m_ssid;                               //!< Service Set ID (SSID)
@@ -228,167 +228,167 @@ private:
 class MgtReassocRequestHeader : public Header
 {
 public:
-  MgtReassocRequestHeader ();
-  ~MgtReassocRequestHeader ();
+  MgtReassocRequestHeader();
+  ~MgtReassocRequestHeader();
 
   /**
    * Set the Service Set Identifier (SSID).
    *
    * \param ssid SSID
    */
-  void SetSsid (const Ssid& ssid);
+  void SetSsid(const Ssid& ssid);
 
   /** \copydoc SetSsid */
-  void SetSsid (Ssid&& ssid);
+  void SetSsid(Ssid&& ssid);
 
   /**
    * Set the supported rates.
    *
    * \param rates the supported rates
    */
-  void SetSupportedRates (const SupportedRates& rates);
+  void SetSupportedRates(const SupportedRates& rates);
 
   /** \copydoc SetSupportedRates */
-  void SetSupportedRates (SupportedRates&& rates);
+  void SetSupportedRates(SupportedRates&& rates);
 
   /**
    * Set the listen interval.
    *
    * \param interval the listen interval
    */
-  void SetListenInterval (uint16_t interval);
+  void SetListenInterval(uint16_t interval);
 
   /**
    * Set the Capability information.
    *
    * \param capabilities Capability information
    */
-  void SetCapabilities (const CapabilityInformation& capabilities);
+  void SetCapabilities(const CapabilityInformation& capabilities);
 
   /** \copydoc SetCapabilities */
-  void SetCapabilities (CapabilityInformation&& capabilities);
+  void SetCapabilities(CapabilityInformation&& capabilities);
 
   /**
    * Set the Extended Capabilities.
    *
    * \param extendedCapabilities the Extended Capabilities
    */
-  void SetExtendedCapabilities (const ExtendedCapabilities& extendedCapabilities);
+  void SetExtendedCapabilities(const ExtendedCapabilities& extendedCapabilities);
 
   /** \copydoc SetExtendedCapabilities */
-  void SetExtendedCapabilities (ExtendedCapabilities&& extendedCapabilities);
+  void SetExtendedCapabilities(ExtendedCapabilities&& extendedCapabilities);
 
   /**
    * Set the HT capabilities.
    *
    * \param htCapabilities HT capabilities
    */
-  void SetHtCapabilities (const HtCapabilities& htCapabilities);
+  void SetHtCapabilities(const HtCapabilities& htCapabilities);
 
   /** \copydoc SetHtCapabilities */
-  void SetHtCapabilities (HtCapabilities&& htCapabilities);
+  void SetHtCapabilities(HtCapabilities&& htCapabilities);
 
   /**
    * Set the VHT capabilities.
    *
    * \param vhtCapabilities VHT capabilities
    */
-  void SetVhtCapabilities (const VhtCapabilities& vhtCapabilities);
+  void SetVhtCapabilities(const VhtCapabilities& vhtCapabilities);
 
   /** \copydoc SetVhtCapabilities */
-  void SetVhtCapabilities (VhtCapabilities&& vhtCapabilities);
+  void SetVhtCapabilities(VhtCapabilities&& vhtCapabilities);
 
   /**
    * Set the HE capabilities.
    *
    * \param heCapabilities HE capabilities
    */
-  void SetHeCapabilities (const HeCapabilities& heCapabilities);
+  void SetHeCapabilities(const HeCapabilities& heCapabilities);
 
   /** \copydoc SetHeCapabilities */
-  void SetHeCapabilities (HeCapabilities&& heCapabilities);
+  void SetHeCapabilities(HeCapabilities&& heCapabilities);
 
   /**
    * Set the EHT capabilities.
    *
    * \param ehtCapabilities EHT capabilities
    */
-  void SetEhtCapabilities (const EhtCapabilities& ehtCapabilities);
+  void SetEhtCapabilities(const EhtCapabilities& ehtCapabilities);
 
   /** \copydoc SetEhtCapabilities */
-  void SetEhtCapabilities (EhtCapabilities&& ehtCapabilities);
+  void SetEhtCapabilities(EhtCapabilities&& ehtCapabilities);
 
   /**
    * Return the Capability information.
    *
    * \return Capability information
    */
-  const CapabilityInformation& GetCapabilities (void) const;
+  const CapabilityInformation& GetCapabilities(void) const;
   /**
    * Return the extended capabilities.
    *
    * \return the extended capabilities
    */
-  const ExtendedCapabilities& GetExtendedCapabilities (void) const;
+  const ExtendedCapabilities& GetExtendedCapabilities(void) const;
   /**
    * Return the HT capabilities.
    *
    * \return HT capabilities
    */
-  const HtCapabilities& GetHtCapabilities (void) const;
+  const HtCapabilities& GetHtCapabilities(void) const;
   /**
    * Return the VHT capabilities.
    *
    * \return VHT capabilities
    */
-  const VhtCapabilities& GetVhtCapabilities (void) const;
+  const VhtCapabilities& GetVhtCapabilities(void) const;
   /**
    * Return the HE capabilities.
    *
    * \return HE capabilities
    */
-  const HeCapabilities& GetHeCapabilities (void) const;
+  const HeCapabilities& GetHeCapabilities(void) const;
   /**
    * Return the EHT capabilities.
    *
    * \return EHT capabilities
    */
-  const EhtCapabilities& GetEhtCapabilities (void) const;
+  const EhtCapabilities& GetEhtCapabilities(void) const;
   /**
    * Return the Service Set Identifier (SSID).
    *
    * \return SSID
    */
-  const Ssid& GetSsid (void) const;
+  const Ssid& GetSsid(void) const;
   /**
    * Return the supported rates.
    *
    * \return the supported rates
    */
-  const SupportedRates& GetSupportedRates (void) const;
+  const SupportedRates& GetSupportedRates(void) const;
   /**
    * Return the listen interval.
    *
    * \return the listen interval
    */
-  uint16_t GetListenInterval (void) const;
+  uint16_t GetListenInterval(void) const;
   /**
    * Set the address of the current access point.
    *
    * \param currentApAddr address of the current access point
    */
-  void SetCurrentApAddress (Mac48Address currentApAddr);
+  void SetCurrentApAddress(Mac48Address currentApAddr);
 
   /**
    * Register this type.
    * \return The TypeId.
    */
-  static TypeId GetTypeId (void);
-  TypeId GetInstanceTypeId (void) const;
-  void Print (std::ostream& os) const;
-  uint32_t GetSerializedSize (void) const;
-  void Serialize (Buffer::Iterator start) const;
-  uint32_t Deserialize (Buffer::Iterator start);
+  static TypeId GetTypeId(void);
+  TypeId GetInstanceTypeId(void) const;
+  void Print(std::ostream& os) const;
+  uint32_t GetSerializedSize(void) const;
+  void Serialize(Buffer::Iterator start) const;
+  uint32_t Deserialize(Buffer::Iterator start);
 
 private:
   Mac48Address m_currentApAddr;              //!< Address of the current access point
@@ -410,253 +410,253 @@ private:
 class MgtAssocResponseHeader : public Header
 {
 public:
-  MgtAssocResponseHeader ();
-  ~MgtAssocResponseHeader ();
+  MgtAssocResponseHeader();
+  ~MgtAssocResponseHeader();
 
   /**
    * Return the status code.
    *
    * \return the status code
    */
-  StatusCode GetStatusCode (void);
+  StatusCode GetStatusCode(void);
   /**
    * Return the supported rates.
    *
    * \return the supported rates
    */
-  const SupportedRates& GetSupportedRates (void);
+  const SupportedRates& GetSupportedRates(void);
   /**
    * Return the Capability information.
    *
    * \return Capability information
    */
-  const CapabilityInformation& GetCapabilities (void) const;
+  const CapabilityInformation& GetCapabilities(void) const;
   /**
    * Return the extended capabilities.
    *
    * \return the extended capabilities
    */
-  const ExtendedCapabilities& GetExtendedCapabilities (void) const;
+  const ExtendedCapabilities& GetExtendedCapabilities(void) const;
   /**
    * Return the HT capabilities.
    *
    * \return HT capabilities
    */
-  const HtCapabilities& GetHtCapabilities (void) const;
+  const HtCapabilities& GetHtCapabilities(void) const;
   /**
    * Return the HT operation.
    *
    * \return HT operation
    */
-  const HtOperation& GetHtOperation (void) const;
+  const HtOperation& GetHtOperation(void) const;
   /**
    * Return the VHT capabilities.
    *
    * \return VHT capabilities
    */
-  const VhtCapabilities& GetVhtCapabilities (void) const;
+  const VhtCapabilities& GetVhtCapabilities(void) const;
   /**
    * Return the VHT operation.
    *
    * \return VHT operation
    */
-  const VhtOperation& GetVhtOperation (void) const;
+  const VhtOperation& GetVhtOperation(void) const;
   /**
    * Return the HE capabilities.
    *
    * \return HE capabilities
    */
-  const HeCapabilities& GetHeCapabilities (void) const;
+  const HeCapabilities& GetHeCapabilities(void) const;
   /**
    * Return the HE operation.
    *
    * \return HE operation
    */
-  const HeOperation& GetHeOperation (void) const;
+  const HeOperation& GetHeOperation(void) const;
   /**
    * Return the EHT capabilities.
    *
    * \return EHT capabilities
    */
-  const EhtCapabilities& GetEhtCapabilities (void) const;
+  const EhtCapabilities& GetEhtCapabilities(void) const;
   /**
    * Return the association ID.
    *
    * \return the association ID
    */
-  uint16_t GetAssociationId (void) const;
+  uint16_t GetAssociationId(void) const;
   /**
    * Return the ERP information.
    *
    * \return the ERP information
    */
-  const ErpInformation& GetErpInformation (void) const;
+  const ErpInformation& GetErpInformation(void) const;
   /**
    * Return the EDCA Parameter Set.
    *
    * \return the EDCA Parameter Set
    */
-  const EdcaParameterSet& GetEdcaParameterSet (void) const;
+  const EdcaParameterSet& GetEdcaParameterSet(void) const;
   /**
    * Return the MU EDCA Parameter Set.
    *
    * \return the MU EDCA Parameter Set
    */
-  const MuEdcaParameterSet& GetMuEdcaParameterSet (void) const;
+  const MuEdcaParameterSet& GetMuEdcaParameterSet(void) const;
   /**
    * Set the Capability information.
    *
    * \param capabilities Capability information
    */
-  void SetCapabilities (const CapabilityInformation& capabilities);
+  void SetCapabilities(const CapabilityInformation& capabilities);
 
   /** \copydoc SetCapabilities */
-  void SetCapabilities (CapabilityInformation&& capabilities);
+  void SetCapabilities(CapabilityInformation&& capabilities);
 
   /**
    * Set the extended capabilities.
    *
    * \param extendedCapabilities the extended capabilities
    */
-  void SetExtendedCapabilities (const ExtendedCapabilities& extendedCapabilities);
+  void SetExtendedCapabilities(const ExtendedCapabilities& extendedCapabilities);
 
   /** \copydoc SetExtendedCapabilities */
-  void SetExtendedCapabilities (ExtendedCapabilities&& extendedCapabilities);
+  void SetExtendedCapabilities(ExtendedCapabilities&& extendedCapabilities);
 
   /**
    * Set the VHT operation.
    *
    * \param vhtOperation VHT operation
    */
-  void SetVhtOperation (const VhtOperation& vhtOperation);
+  void SetVhtOperation(const VhtOperation& vhtOperation);
 
   /** \copydoc SetVhtOperation */
-  void SetVhtOperation (VhtOperation&& vhtOperation);
+  void SetVhtOperation(VhtOperation&& vhtOperation);
 
   /**
    * Set the VHT capabilities.
    *
    * \param vhtCapabilities VHT capabilities
    */
-  void SetVhtCapabilities (const VhtCapabilities& vhtCapabilities);
+  void SetVhtCapabilities(const VhtCapabilities& vhtCapabilities);
 
   /** \copydoc SetVhtCapabilities */
-  void SetVhtCapabilities (VhtCapabilities&& vhtCapabilities);
+  void SetVhtCapabilities(VhtCapabilities&& vhtCapabilities);
 
   /**
    * Set the HT capabilities.
    *
    * \param htCapabilities HT capabilities
    */
-  void SetHtCapabilities (const HtCapabilities& htCapabilities);
+  void SetHtCapabilities(const HtCapabilities& htCapabilities);
 
   /** \copydoc SetHtCapabilities */
-  void SetHtCapabilities (HtCapabilities&& htCapabilities);
+  void SetHtCapabilities(HtCapabilities&& htCapabilities);
 
   /**
    * Set the HT operation.
    *
    * \param htOperation HT operation
    */
-  void SetHtOperation (const HtOperation& htOperation);
+  void SetHtOperation(const HtOperation& htOperation);
 
   /** \copydoc SetHtOperation */
-  void SetHtOperation (HtOperation&& htOperation);
+  void SetHtOperation(HtOperation&& htOperation);
 
   /**
    * Set the supported rates.
    *
    * \param rates the supported rates
    */
-  void SetSupportedRates (const SupportedRates& rates);
+  void SetSupportedRates(const SupportedRates& rates);
 
   /** \copydoc SetSupportedRates */
-  void SetSupportedRates (SupportedRates&& rates);
+  void SetSupportedRates(SupportedRates&& rates);
 
   /**
    * Set the status code.
    *
    * \param code the status code
    */
-  void SetStatusCode (StatusCode code);
+  void SetStatusCode(StatusCode code);
 
   /**
    * Set the association ID.
    *
    * \param aid the association ID
    */
-  void SetAssociationId (uint16_t aid);
+  void SetAssociationId(uint16_t aid);
 
   /**
    * Set the ERP information.
    *
    * \param erpInformation the ERP information
    */
-  void SetErpInformation (const ErpInformation& erpInformation);
+  void SetErpInformation(const ErpInformation& erpInformation);
 
   /** \copydoc SetErpInformation */
-  void SetErpInformation (ErpInformation&& erpInformation);
+  void SetErpInformation(ErpInformation&& erpInformation);
 
   /**
    * Set the EDCA Parameter Set.
    *
    * \param edcaParameterSet the EDCA Parameter Set
    */
-  void SetEdcaParameterSet (const EdcaParameterSet& edcaParameterSet);
+  void SetEdcaParameterSet(const EdcaParameterSet& edcaParameterSet);
 
   /** \copydoc SetEdcaParameterSet */
-  void SetEdcaParameterSet (EdcaParameterSet&& edcaParameterSet);
+  void SetEdcaParameterSet(EdcaParameterSet&& edcaParameterSet);
 
   /**
    * Set the MU EDCA Parameter Set.
    *
    * \param muEdcaParameterSet the MU EDCA Parameter Set
    */
-  void SetMuEdcaParameterSet (const MuEdcaParameterSet& muEdcaParameterSet);
+  void SetMuEdcaParameterSet(const MuEdcaParameterSet& muEdcaParameterSet);
 
   /** \copydoc SetMuEdcaParameterSet */
-  void SetMuEdcaParameterSet (MuEdcaParameterSet&& muEdcaParameterSet);
+  void SetMuEdcaParameterSet(MuEdcaParameterSet&& muEdcaParameterSet);
 
   /**
    * Set the HE capabilities.
    *
    * \param heCapabilities HE capabilities
    */
-  void SetHeCapabilities (const HeCapabilities& heCapabilities);
+  void SetHeCapabilities(const HeCapabilities& heCapabilities);
 
   /** \copydoc SetHeCapabilities */
-  void SetHeCapabilities (HeCapabilities&& heCapabilities);
+  void SetHeCapabilities(HeCapabilities&& heCapabilities);
 
   /**
    * Set the HE operation.
    *
    * \param heOperation HE operation
    */
-  void SetHeOperation (const HeOperation& heOperation);
+  void SetHeOperation(const HeOperation& heOperation);
 
   /** \copydoc SetHeOperation */
-  void SetHeOperation (HeOperation&& heOperation);
+  void SetHeOperation(HeOperation&& heOperation);
 
   /**
    * Set the EHT capabilities.
    *
    * \param ehtCapabilities EHT capabilities
    */
-  void SetEhtCapabilities (const EhtCapabilities& ehtCapabilities);
+  void SetEhtCapabilities(const EhtCapabilities& ehtCapabilities);
 
   /** \copydoc SetEhtCapabilities */
-  void SetEhtCapabilities (EhtCapabilities&& ehtCapabilities);
+  void SetEhtCapabilities(EhtCapabilities&& ehtCapabilities);
 
   /**
    * Register this type.
    * \return The TypeId.
    */
-  static TypeId GetTypeId (void);
-  TypeId GetInstanceTypeId (void) const;
-  void Print (std::ostream& os) const;
-  uint32_t GetSerializedSize (void) const;
-  void Serialize (Buffer::Iterator start) const;
-  uint32_t Deserialize (Buffer::Iterator start);
+  static TypeId GetTypeId(void);
+  TypeId GetInstanceTypeId(void) const;
+  void Print(std::ostream& os) const;
+  uint32_t GetSerializedSize(void) const;
+  void Serialize(Buffer::Iterator start) const;
+  uint32_t Deserialize(Buffer::Iterator start);
 
 private:
   SupportedRates m_rates;                    //!< List of supported rates
@@ -683,137 +683,137 @@ private:
 class MgtProbeRequestHeader : public Header
 {
 public:
-  ~MgtProbeRequestHeader ();
+  ~MgtProbeRequestHeader();
 
   /**
    * Set the Service Set Identifier (SSID).
    *
    * \param ssid SSID
    */
-  void SetSsid (const Ssid& ssid);
+  void SetSsid(const Ssid& ssid);
 
   /** \copydoc SetSsid */
-  void SetSsid (Ssid&& ssid);
+  void SetSsid(Ssid&& ssid);
 
   /**
    * Set the supported rates.
    *
    * \param rates the supported rates
    */
-  void SetSupportedRates (const SupportedRates& rates);
+  void SetSupportedRates(const SupportedRates& rates);
 
   /** \copydoc SetSupportedRates */
-  void SetSupportedRates (SupportedRates&& rates);
+  void SetSupportedRates(SupportedRates&& rates);
 
   /**
    * Set the extended capabilities.
    *
    * \param extendedCapabilities the extended capabilities
    */
-  void SetExtendedCapabilities (const ExtendedCapabilities& extendedCapabilities);
+  void SetExtendedCapabilities(const ExtendedCapabilities& extendedCapabilities);
 
   /** \copydoc SetExtendedCapabilities */
-  void SetExtendedCapabilities (ExtendedCapabilities&& extendedCapabilities);
+  void SetExtendedCapabilities(ExtendedCapabilities&& extendedCapabilities);
 
   /**
    * Set the HT capabilities.
    *
    * \param htCapabilities HT capabilities
    */
-  void SetHtCapabilities (const HtCapabilities& htCapabilities);
+  void SetHtCapabilities(const HtCapabilities& htCapabilities);
 
   /** \copydoc SetHtCapabilities */
-  void SetHtCapabilities (HtCapabilities&& htCapabilities);
+  void SetHtCapabilities(HtCapabilities&& htCapabilities);
 
   /**
    * Set the VHT capabilities.
    *
    * \param vhtCapabilities VHT capabilities
    */
-  void SetVhtCapabilities (const VhtCapabilities& vhtCapabilities);
+  void SetVhtCapabilities(const VhtCapabilities& vhtCapabilities);
 
   /** \copydoc SetVhtCapabilities */
-  void SetVhtCapabilities (VhtCapabilities&& vhtCapabilities);
+  void SetVhtCapabilities(VhtCapabilities&& vhtCapabilities);
 
   /**
    * Set the HE capabilities.
    *
    * \param heCapabilities HE capabilities
    */
-  void SetHeCapabilities (const HeCapabilities& heCapabilities);
+  void SetHeCapabilities(const HeCapabilities& heCapabilities);
 
   /** \copydoc SetHeCapabilities */
-  void SetHeCapabilities (HeCapabilities&& heCapabilities);
+  void SetHeCapabilities(HeCapabilities&& heCapabilities);
 
   /**
    * Set the EHT capabilities.
    *
    * \param ehtCapabilities EHT capabilities
    */
-  void SetEhtCapabilities (const EhtCapabilities& ehtCapabilities);
+  void SetEhtCapabilities(const EhtCapabilities& ehtCapabilities);
 
   /** \copydoc SetEhtCapabilities */
-  void SetEhtCapabilities (EhtCapabilities&& ehtCapabilities);
+  void SetEhtCapabilities(EhtCapabilities&& ehtCapabilities);
 
   /**
    * Return the Service Set Identifier (SSID).
    *
    * \return SSID
    */
-  const Ssid& GetSsid (void) const;
+  const Ssid& GetSsid(void) const;
 
   /**
    * Return the supported rates.
    *
    * \return the supported rates
    */
-  const SupportedRates& GetSupportedRates (void) const;
+  const SupportedRates& GetSupportedRates(void) const;
 
   /**
    * Return the extended capabilities.
    *
    * \return the extended capabilities
    */
-  const ExtendedCapabilities& GetExtendedCapabilities (void) const;
+  const ExtendedCapabilities& GetExtendedCapabilities(void) const;
 
   /**
    * Return the HT capabilities.
    *
    * \return HT capabilities
    */
-  const HtCapabilities& GetHtCapabilities (void) const;
+  const HtCapabilities& GetHtCapabilities(void) const;
 
   /**
    * Return the VHT capabilities.
    *
    * \return VHT capabilities
    */
-  const VhtCapabilities& GetVhtCapabilities (void) const;
+  const VhtCapabilities& GetVhtCapabilities(void) const;
 
   /**
    * Return the HE capabilities.
    *
    * \return HE capabilities
    */
-  const HeCapabilities& GetHeCapabilities (void) const;
+  const HeCapabilities& GetHeCapabilities(void) const;
 
   /**
    * Return the EHT capabilities.
    *
    * \return EHT capabilities
    */
-  const EhtCapabilities& GetEhtCapabilities (void) const;
+  const EhtCapabilities& GetEhtCapabilities(void) const;
 
   /**
    * Register this type.
    * \return The TypeId.
    */
-  static TypeId GetTypeId (void);
-  TypeId GetInstanceTypeId (void) const;
-  void Print (std::ostream& os) const;
-  uint32_t GetSerializedSize (void) const;
-  void Serialize (Buffer::Iterator start) const;
-  uint32_t Deserialize (Buffer::Iterator start);
+  static TypeId GetTypeId(void);
+  TypeId GetInstanceTypeId(void) const;
+  void Print(std::ostream& os) const;
+  uint32_t GetSerializedSize(void) const;
+  void Serialize(Buffer::Iterator start) const;
+  uint32_t Deserialize(Buffer::Iterator start);
 
 private:
   Ssid m_ssid;                               //!< Service Set ID (SSID)
@@ -832,280 +832,280 @@ private:
 class MgtProbeResponseHeader : public Header
 {
 public:
-  MgtProbeResponseHeader ();
-  ~MgtProbeResponseHeader ();
+  MgtProbeResponseHeader();
+  ~MgtProbeResponseHeader();
 
   /**
    * Return the Service Set Identifier (SSID).
    *
    * \return SSID
    */
-  const Ssid& GetSsid (void) const;
+  const Ssid& GetSsid(void) const;
   /**
    * Return the beacon interval in microseconds unit.
    *
    * \return beacon interval in microseconds unit
    */
-  uint64_t GetBeaconIntervalUs (void) const;
+  uint64_t GetBeaconIntervalUs(void) const;
   /**
    * Return the supported rates.
    *
    * \return the supported rates
    */
-  const SupportedRates& GetSupportedRates (void) const;
+  const SupportedRates& GetSupportedRates(void) const;
   /**
    * Return the Capability information.
    *
    * \return Capability information
    */
-  const CapabilityInformation& GetCapabilities (void) const;
+  const CapabilityInformation& GetCapabilities(void) const;
   /**
    * Return the DSSS Parameter Set.
    *
    * \return the DSSS Parameter Set
    */
-  const DsssParameterSet& GetDsssParameterSet (void) const;
+  const DsssParameterSet& GetDsssParameterSet(void) const;
   /**
    * Return the extended capabilities.
    *
    * \return the extended capabilities
    */
-  const ExtendedCapabilities& GetExtendedCapabilities (void) const;
+  const ExtendedCapabilities& GetExtendedCapabilities(void) const;
   /**
    * Return the HT capabilities.
    *
    * \return HT capabilities
    */
-  const HtCapabilities& GetHtCapabilities (void) const;
+  const HtCapabilities& GetHtCapabilities(void) const;
   /**
    * Return the HT operation.
    *
    * \return HT operation
    */
-  const HtOperation& GetHtOperation (void) const;
+  const HtOperation& GetHtOperation(void) const;
   /**
    * Return the VHT capabilities.
    *
    * \return VHT capabilities
    */
-  const VhtCapabilities& GetVhtCapabilities (void) const;
+  const VhtCapabilities& GetVhtCapabilities(void) const;
   /**
    * Return the VHT operation.
    *
    * \return VHT operation
    */
-  const VhtOperation& GetVhtOperation (void) const;
+  const VhtOperation& GetVhtOperation(void) const;
   /**
    * Return the HE capabilities.
    *
    * \return HE capabilities
    */
-  const HeCapabilities& GetHeCapabilities (void) const;
+  const HeCapabilities& GetHeCapabilities(void) const;
   /**
    * Return the HE operation.
    *
    * \return HE operation
    */
-  const HeOperation& GetHeOperation (void) const;
+  const HeOperation& GetHeOperation(void) const;
   /**
    * Return the EHT capabilities.
    *
    * \return EHT capabilities
    */
-  const EhtCapabilities& GetEhtCapabilities (void) const;
+  const EhtCapabilities& GetEhtCapabilities(void) const;
   /**
    * Return the ERP information.
    *
    * \return the ERP information
    */
-  const ErpInformation& GetErpInformation (void) const;
+  const ErpInformation& GetErpInformation(void) const;
   /**
    * Return the EDCA Parameter Set.
    *
    * \return the EDCA Parameter Set
    */
-  const EdcaParameterSet& GetEdcaParameterSet (void) const;
+  const EdcaParameterSet& GetEdcaParameterSet(void) const;
   /**
    * Return the MU EDCA Parameter Set.
    *
    * \return the MU EDCA Parameter Set
    */
-  const MuEdcaParameterSet& GetMuEdcaParameterSet (void) const;
+  const MuEdcaParameterSet& GetMuEdcaParameterSet(void) const;
 
   /**
    * Set the Capability information.
    *
    * \param capabilities Capability information
    */
-  void SetCapabilities (const CapabilityInformation& capabilities);
+  void SetCapabilities(const CapabilityInformation& capabilities);
 
   /** \copydoc SetCapabilities */
-  void SetCapabilities (CapabilityInformation&& capabilities);
+  void SetCapabilities(CapabilityInformation&& capabilities);
 
   /**
    * Set the extended capabilities.
    *
    * \param extendedCapabilities the extended capabilities
    */
-  void SetExtendedCapabilities (const ExtendedCapabilities& extendedCapabilities);
+  void SetExtendedCapabilities(const ExtendedCapabilities& extendedCapabilities);
 
   /** \copydoc SetExtendedCapabilities */
-  void SetExtendedCapabilities (ExtendedCapabilities&& extendedCapabilities);
+  void SetExtendedCapabilities(ExtendedCapabilities&& extendedCapabilities);
 
   /**
    * Set the HT capabilities.
    *
    * \param htCapabilities HT capabilities
    */
-  void SetHtCapabilities (const HtCapabilities& htCapabilities);
+  void SetHtCapabilities(const HtCapabilities& htCapabilities);
 
   /** \copydoc SetHtCapabilities */
-  void SetHtCapabilities (HtCapabilities&& htCapabilities);
+  void SetHtCapabilities(HtCapabilities&& htCapabilities);
 
   /**
    * Set the HT operation.
    *
    * \param htOperation HT operation
    */
-  void SetHtOperation (const HtOperation& htOperation);
+  void SetHtOperation(const HtOperation& htOperation);
 
   /** \copydoc SetHtOperation */
-  void SetHtOperation (HtOperation&& htOperation);
+  void SetHtOperation(HtOperation&& htOperation);
 
   /**
    * Set the VHT capabilities.
    *
    * \param vhtCapabilities VHT capabilities
    */
-  void SetVhtCapabilities (const VhtCapabilities& vhtCapabilities);
+  void SetVhtCapabilities(const VhtCapabilities& vhtCapabilities);
 
   /** \copydoc SetVhtCapabilities */
-  void SetVhtCapabilities (VhtCapabilities&& vhtCapabilities);
+  void SetVhtCapabilities(VhtCapabilities&& vhtCapabilities);
 
   /**
    * Set the VHT operation.
    *
    * \param vhtOperation VHT operation
    */
-  void SetVhtOperation (const VhtOperation& vhtOperation);
+  void SetVhtOperation(const VhtOperation& vhtOperation);
 
   /** \copydoc SetVhtOperation */
-  void SetVhtOperation (VhtOperation&& vhtOperation);
+  void SetVhtOperation(VhtOperation&& vhtOperation);
 
   /**
    * Set the HE capabilities.
    *
    * \param heCapabilities HE capabilities
    */
-  void SetHeCapabilities (const HeCapabilities& heCapabilities);
+  void SetHeCapabilities(const HeCapabilities& heCapabilities);
 
   /** \copydoc SetHeCapabilities */
-  void SetHeCapabilities (HeCapabilities&& heCapabilities);
+  void SetHeCapabilities(HeCapabilities&& heCapabilities);
 
   /**
    * Set the HE operation.
    *
    * \param heOperation HE operation
    */
-  void SetHeOperation (const HeOperation& heOperation);
+  void SetHeOperation(const HeOperation& heOperation);
 
   /** \copydoc SetHeOperation */
-  void SetHeOperation (HeOperation&& heOperation);
+  void SetHeOperation(HeOperation&& heOperation);
 
   /**
    * Set the EHT capabilities.
    *
    * \param ehtCapabilities EHT capabilities
    */
-  void SetEhtCapabilities (const EhtCapabilities& ehtCapabilities);
+  void SetEhtCapabilities(const EhtCapabilities& ehtCapabilities);
 
   /** \copydoc SetEhtCapabilities */
-  void SetEhtCapabilities (EhtCapabilities&& ehtCapabilities);
+  void SetEhtCapabilities(EhtCapabilities&& ehtCapabilities);
 
   /**
    * Set the Service Set Identifier (SSID).
    *
    * \param ssid SSID
    */
-  void SetSsid (const Ssid& ssid);
+  void SetSsid(const Ssid& ssid);
 
   /** \copydoc SetSsid */
-  void SetSsid (Ssid&& ssid);
+  void SetSsid(Ssid&& ssid);
 
   /**
    * Set the beacon interval in microseconds unit.
    *
    * \param us beacon interval in microseconds unit
    */
-  void SetBeaconIntervalUs (uint64_t us);
+  void SetBeaconIntervalUs(uint64_t us);
 
   /**
    * Set the supported rates.
    *
    * \param rates the supported rates
    */
-  void SetSupportedRates (const SupportedRates& rates);
+  void SetSupportedRates(const SupportedRates& rates);
 
   /** \copydoc SetSupportedRates */
-  void SetSupportedRates (SupportedRates&& rates);
+  void SetSupportedRates(SupportedRates&& rates);
 
   /**
    * Set the DSSS Parameter Set.
    *
    * \param dsssParameterSet the DSSS Parameter Set
    */
-  void SetDsssParameterSet (const DsssParameterSet& dsssParameterSet);
+  void SetDsssParameterSet(const DsssParameterSet& dsssParameterSet);
 
   /** \copydoc SetDsssParameterSet */
-  void SetDsssParameterSet (DsssParameterSet&& dsssParameterSet);
+  void SetDsssParameterSet(DsssParameterSet&& dsssParameterSet);
 
   /**
    * Set the ERP information.
    *
    * \param erpInformation the ERP information
    */
-  void SetErpInformation (const ErpInformation& erpInformation);
+  void SetErpInformation(const ErpInformation& erpInformation);
 
   /** \copydoc SetErpInformation */
-  void SetErpInformation (ErpInformation&& erpInformation);
+  void SetErpInformation(ErpInformation&& erpInformation);
 
   /**
    * Set the EDCA Parameter Set.
    *
    * \param edcaParameterSet the EDCA Parameter Set
    */
-  void SetEdcaParameterSet (const EdcaParameterSet& edcaParameterSet);
+  void SetEdcaParameterSet(const EdcaParameterSet& edcaParameterSet);
 
   /** \copydoc SetEdcaParameterSet */
-  void SetEdcaParameterSet (EdcaParameterSet&& edcaParameterSet);
+  void SetEdcaParameterSet(EdcaParameterSet&& edcaParameterSet);
 
   /**
    * Set the MU EDCA Parameter Set.
    *
    * \param muEdcaParameterSet the MU EDCA Parameter Set
    */
-  void SetMuEdcaParameterSet (const MuEdcaParameterSet& muEdcaParameterSet);
+  void SetMuEdcaParameterSet(const MuEdcaParameterSet& muEdcaParameterSet);
 
   /** \copydoc SetMuEdcaParameterSet */
-  void SetMuEdcaParameterSet (MuEdcaParameterSet&& muEdcaParameterSet);
+  void SetMuEdcaParameterSet(MuEdcaParameterSet&& muEdcaParameterSet);
 
   /**
    * Return the time stamp.
    *
    * \return time stamp
    */
-  uint64_t GetTimestamp ();
+  uint64_t GetTimestamp();
 
   /**
    * Register this type.
    * \return The TypeId.
    */
-  static TypeId GetTypeId (void);
-  TypeId GetInstanceTypeId (void) const;
-  void Print (std::ostream& os) const;
-  uint32_t GetSerializedSize (void) const;
-  void Serialize (Buffer::Iterator start) const;
-  uint32_t Deserialize (Buffer::Iterator start);
+  static TypeId GetTypeId(void);
+  TypeId GetInstanceTypeId(void) const;
+  void Print(std::ostream& os) const;
+  uint32_t GetSerializedSize(void) const;
+  void Serialize(Buffer::Iterator start) const;
+  uint32_t Deserialize(Buffer::Iterator start);
 
 private:
   uint64_t m_timestamp;                      //!< Timestamp
@@ -1139,7 +1139,7 @@ public:
    * Register this type.
    * \return The TypeId.
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 };
 
 /****************************
@@ -1156,8 +1156,8 @@ public:
 class WifiActionHeader : public Header
 {
 public:
-  WifiActionHeader ();
-  ~WifiActionHeader ();
+  WifiActionHeader();
+  ~WifiActionHeader();
 
   /*
    * Compatible with table 8-38 IEEE 802.11, Part11, (Year 2012)
@@ -1200,11 +1200,11 @@ public:
     PATH_SELECTION = 1,                  // Action Value:1 in Category 13: Mesh
     PORTAL_ANNOUNCEMENT = 2,             // Action Value:2 in Category 13: Mesh
     CONGESTION_CONTROL_NOTIFICATION = 3, // Action Value:3 in Category 13: Mesh
-    MDA_SETUP_REQUEST
-    = 4,                 // Action Value:4 in Category 13: Mesh MCCA-Setup-Request (not used so far)
+    MDA_SETUP_REQUEST =
+        4,               // Action Value:4 in Category 13: Mesh MCCA-Setup-Request (not used so far)
     MDA_SETUP_REPLY = 5, // Action Value:5 in Category 13: Mesh MCCA-Setup-Reply (not used so far)
-    MDAOP_ADVERTISMENT_REQUEST
-    = 6, // Action Value:6 in Category 13: Mesh MCCA-Advertisement-Request (not used so far)
+    MDAOP_ADVERTISMENT_REQUEST =
+        6, // Action Value:6 in Category 13: Mesh MCCA-Advertisement-Request (not used so far)
     MDAOP_ADVERTISMENTS = 7,       // Action Value:7 in Category 13: Mesh (not used so far)
     MDAOP_SET_TEARDOWN = 8,        // Action Value:8 in Category 13: Mesh (not used so far)
     TBTT_ADJUSTMENT_REQUEST = 9,   // Action Value:9 in Category 13: Mesh (not used so far)
@@ -1225,8 +1225,7 @@ public:
   /**
    * typedef for union of different ActionValues
    */
-  typedef union
-  {
+  typedef union {
     MeshActionValue meshAction;                   ///< mesh action
     MultihopActionValue multihopAction;           ///< multi hop action
     SelfProtectedActionValue selfProtectedAction; ///< self protected action
@@ -1239,31 +1238,31 @@ public:
    * \param type category
    * \param action action
    */
-  void SetAction (CategoryValue type, ActionValue action);
+  void SetAction(CategoryValue type, ActionValue action);
 
   /**
    * Return the category value.
    *
    * \return CategoryValue
    */
-  CategoryValue GetCategory ();
+  CategoryValue GetCategory();
   /**
    * Return the action value.
    *
    * \return ActionValue
    */
-  ActionValue GetAction ();
+  ActionValue GetAction();
 
   /**
    * Register this type.
    * \return The TypeId.
    */
-  static TypeId GetTypeId (void);
-  TypeId GetInstanceTypeId () const;
-  void Print (std::ostream& os) const;
-  uint32_t GetSerializedSize () const;
-  void Serialize (Buffer::Iterator start) const;
-  uint32_t Deserialize (Buffer::Iterator start);
+  static TypeId GetTypeId(void);
+  TypeId GetInstanceTypeId() const;
+  void Print(std::ostream& os) const;
+  uint32_t GetSerializedSize() const;
+  void Serialize(Buffer::Iterator start) const;
+  uint32_t Deserialize(Buffer::Iterator start);
 
 private:
   /**
@@ -1271,13 +1270,13 @@ private:
    * \param value the category value
    * \returns the category value string
    */
-  std::string CategoryValueToString (CategoryValue value) const;
+  std::string CategoryValueToString(CategoryValue value) const;
   /**
    * Self protected action value to string function
    * \param value the protected action value
    * \returns the self protected action value string
    */
-  std::string SelfProtectedActionValueToString (SelfProtectedActionValue value) const;
+  std::string SelfProtectedActionValueToString(SelfProtectedActionValue value) const;
   uint8_t m_category;    //!< Category of the action
   uint8_t m_actionValue; //!< Action value
 };
@@ -1289,94 +1288,94 @@ private:
 class MgtAddBaRequestHeader : public Header
 {
 public:
-  MgtAddBaRequestHeader ();
+  MgtAddBaRequestHeader();
 
   /**
    * Register this type.
    * \return The TypeId.
    */
-  static TypeId GetTypeId (void);
-  TypeId GetInstanceTypeId (void) const;
-  void Print (std::ostream& os) const;
-  uint32_t GetSerializedSize (void) const;
-  void Serialize (Buffer::Iterator start) const;
-  uint32_t Deserialize (Buffer::Iterator start);
+  static TypeId GetTypeId(void);
+  TypeId GetInstanceTypeId(void) const;
+  void Print(std::ostream& os) const;
+  uint32_t GetSerializedSize(void) const;
+  void Serialize(Buffer::Iterator start) const;
+  uint32_t Deserialize(Buffer::Iterator start);
 
   /**
    * Enable delayed BlockAck.
    */
-  void SetDelayedBlockAck ();
+  void SetDelayedBlockAck();
   /**
    * Enable immediate BlockAck
    */
-  void SetImmediateBlockAck ();
+  void SetImmediateBlockAck();
   /**
    * Set Traffic ID (TID).
    *
    * \param tid traffic ID
    */
-  void SetTid (uint8_t tid);
+  void SetTid(uint8_t tid);
   /**
    * Set timeout.
    *
    * \param timeout timeout
    */
-  void SetTimeout (uint16_t timeout);
+  void SetTimeout(uint16_t timeout);
   /**
    * Set buffer size.
    *
    * \param size buffer size
    */
-  void SetBufferSize (uint16_t size);
+  void SetBufferSize(uint16_t size);
   /**
    * Set the starting sequence number.
    *
    * \param seq the starting sequence number
    */
-  void SetStartingSequence (uint16_t seq);
+  void SetStartingSequence(uint16_t seq);
   /**
    * Enable or disable A-MSDU support.
    *
    * \param supported enable or disable A-MSDU support
    */
-  void SetAmsduSupport (bool supported);
+  void SetAmsduSupport(bool supported);
 
   /**
    * Return the starting sequence number.
    *
    * \return the starting sequence number
    */
-  uint16_t GetStartingSequence (void) const;
+  uint16_t GetStartingSequence(void) const;
   /**
    * Return the Traffic ID (TID).
    *
    * \return TID
    */
-  uint8_t GetTid (void) const;
+  uint8_t GetTid(void) const;
   /**
    * Return whether the Block Ack policy is immediate Block Ack.
    *
    * \return true if immediate Block Ack is being used, false otherwise
    */
-  bool IsImmediateBlockAck (void) const;
+  bool IsImmediateBlockAck(void) const;
   /**
    * Return the timeout.
    *
    * \return timeout
    */
-  uint16_t GetTimeout (void) const;
+  uint16_t GetTimeout(void) const;
   /**
    * Return the buffer size.
    *
    * \return the buffer size.
    */
-  uint16_t GetBufferSize (void) const;
+  uint16_t GetBufferSize(void) const;
   /**
    * Return whether A-MSDU capability is supported.
    *
    * \return true is A-MSDU is supported, false otherwise
    */
-  bool IsAmsduSupported (void) const;
+  bool IsAmsduSupported(void) const;
 
 private:
   /**
@@ -1384,25 +1383,25 @@ private:
    *
    * \return the raw parameter set
    */
-  uint16_t GetParameterSet (void) const;
+  uint16_t GetParameterSet(void) const;
   /**
    * Set the parameter set from the given raw value.
    *
    * \param params raw parameter set value
    */
-  void SetParameterSet (uint16_t params);
+  void SetParameterSet(uint16_t params);
   /**
    * Return the raw sequence control.
    *
    * \return the raw sequence control
    */
-  uint16_t GetStartingSequenceControl (void) const;
+  uint16_t GetStartingSequenceControl(void) const;
   /**
    * Set sequence control with the given raw value.
    *
    * \param seqControl the raw sequence control
    */
-  void SetStartingSequenceControl (uint16_t seqControl);
+  void SetStartingSequenceControl(uint16_t seqControl);
 
   uint8_t m_dialogToken;   //!< Not used for now
   uint8_t m_amsduSupport;  //!< Flag if A-MSDU is supported
@@ -1420,94 +1419,94 @@ private:
 class MgtAddBaResponseHeader : public Header
 {
 public:
-  MgtAddBaResponseHeader ();
+  MgtAddBaResponseHeader();
 
   /**
    * Register this type.
    * \return The TypeId.
    */
-  static TypeId GetTypeId (void);
-  TypeId GetInstanceTypeId (void) const;
-  void Print (std::ostream& os) const;
-  uint32_t GetSerializedSize (void) const;
-  void Serialize (Buffer::Iterator start) const;
-  uint32_t Deserialize (Buffer::Iterator start);
+  static TypeId GetTypeId(void);
+  TypeId GetInstanceTypeId(void) const;
+  void Print(std::ostream& os) const;
+  uint32_t GetSerializedSize(void) const;
+  void Serialize(Buffer::Iterator start) const;
+  uint32_t Deserialize(Buffer::Iterator start);
 
   /**
    * Enable delayed BlockAck.
    */
-  void SetDelayedBlockAck ();
+  void SetDelayedBlockAck();
   /**
    * Enable immediate BlockAck.
    */
-  void SetImmediateBlockAck ();
+  void SetImmediateBlockAck();
   /**
    * Set Traffic ID (TID).
    *
    * \param tid traffic ID
    */
-  void SetTid (uint8_t tid);
+  void SetTid(uint8_t tid);
   /**
    * Set timeout.
    *
    * \param timeout timeout
    */
-  void SetTimeout (uint16_t timeout);
+  void SetTimeout(uint16_t timeout);
   /**
    * Set buffer size.
    *
    * \param size buffer size
    */
-  void SetBufferSize (uint16_t size);
+  void SetBufferSize(uint16_t size);
   /**
    * Set the status code.
    *
    * \param code the status code
    */
-  void SetStatusCode (StatusCode code);
+  void SetStatusCode(StatusCode code);
   /**
    * Enable or disable A-MSDU support.
    *
    * \param supported enable or disable A-MSDU support
    */
-  void SetAmsduSupport (bool supported);
+  void SetAmsduSupport(bool supported);
 
   /**
    * Return the status code.
    *
    * \return the status code
    */
-  StatusCode GetStatusCode (void) const;
+  StatusCode GetStatusCode(void) const;
   /**
    * Return the Traffic ID (TID).
    *
    * \return TID
    */
-  uint8_t GetTid (void) const;
+  uint8_t GetTid(void) const;
   /**
    * Return whether the Block Ack policy is immediate Block Ack.
    *
    * \return true if immediate Block Ack is being used, false otherwise
    */
-  bool IsImmediateBlockAck (void) const;
+  bool IsImmediateBlockAck(void) const;
   /**
    * Return the timeout.
    *
    * \return timeout
    */
-  uint16_t GetTimeout (void) const;
+  uint16_t GetTimeout(void) const;
   /**
    * Return the buffer size.
    *
    * \return the buffer size.
    */
-  uint16_t GetBufferSize (void) const;
+  uint16_t GetBufferSize(void) const;
   /**
    * Return whether A-MSDU capability is supported.
    *
    * \return true is A-MSDU is supported, false otherwise
    */
-  bool IsAmsduSupported (void) const;
+  bool IsAmsduSupported(void) const;
 
 private:
   /**
@@ -1515,13 +1514,13 @@ private:
    *
    * \return the raw parameter set
    */
-  uint16_t GetParameterSet (void) const;
+  uint16_t GetParameterSet(void) const;
   /**
    * Set the parameter set from the given raw value.
    *
    * \param params raw parameter set value
    */
-  void SetParameterSet (uint16_t params);
+  void SetParameterSet(uint16_t params);
 
   uint8_t m_dialogToken;   //!< Not used for now
   StatusCode m_code;       //!< Status code
@@ -1539,19 +1538,19 @@ private:
 class MgtDelBaHeader : public Header
 {
 public:
-  MgtDelBaHeader ();
+  MgtDelBaHeader();
 
   /**
    * Register this type.
    * \return The TypeId.
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
-  TypeId GetInstanceTypeId (void) const;
-  void Print (std::ostream& os) const;
-  uint32_t GetSerializedSize (void) const;
-  void Serialize (Buffer::Iterator start) const;
-  uint32_t Deserialize (Buffer::Iterator start);
+  TypeId GetInstanceTypeId(void) const;
+  void Print(std::ostream& os) const;
+  uint32_t GetSerializedSize(void) const;
+  void Serialize(Buffer::Iterator start) const;
+  uint32_t Deserialize(Buffer::Iterator start);
 
   /**
    * Check if the initiator bit in the DELBA is set.
@@ -1559,27 +1558,27 @@ public:
    * \return true if the initiator bit in the DELBA is set,
    *         false otherwise
    */
-  bool IsByOriginator (void) const;
+  bool IsByOriginator(void) const;
   /**
    * Return the Traffic ID (TID).
    *
    * \return TID
    */
-  uint8_t GetTid (void) const;
+  uint8_t GetTid(void) const;
   /**
    * Set Traffic ID (TID).
    *
    * \param tid traffic ID
    */
-  void SetTid (uint8_t tid);
+  void SetTid(uint8_t tid);
   /**
    * Set the initiator bit in the DELBA.
    */
-  void SetByOriginator (void);
+  void SetByOriginator(void);
   /**
    * Un-set the initiator bit in the DELBA.
    */
-  void SetByRecipient (void);
+  void SetByRecipient(void);
 
 private:
   /**
@@ -1587,13 +1586,13 @@ private:
    *
    * \return the raw parameter set
    */
-  uint16_t GetParameterSet (void) const;
+  uint16_t GetParameterSet(void) const;
   /**
    * Set the parameter set from the given raw value.
    *
    * \param params raw parameter set value
    */
-  void SetParameterSet (uint16_t params);
+  void SetParameterSet(uint16_t params);
 
   uint16_t m_initiator;  //!< initiator
   uint16_t m_tid;        //!< Traffic ID

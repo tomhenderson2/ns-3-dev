@@ -52,30 +52,30 @@ public:
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
-  virtual TypeId GetInstanceTypeId (void) const;
+  static TypeId GetTypeId(void);
+  virtual TypeId GetInstanceTypeId(void) const;
 
-  HigherLayerTxVectorTag (void);
+  HigherLayerTxVectorTag(void);
   /**
    * Constructor
    *
    * \param txVector wifi transmit vector
    * \param adaptable is adaptable?
    */
-  HigherLayerTxVectorTag (WifiTxVector txVector, bool adaptable);
+  HigherLayerTxVectorTag(WifiTxVector txVector, bool adaptable);
   /**
    * \returns the tx vector for transmission
    */
-  WifiTxVector GetTxVector (void) const;
+  WifiTxVector GetTxVector(void) const;
   /**
    * \returns the adaptable mode for transmission
    */
-  bool IsAdaptable (void) const;
+  bool IsAdaptable(void) const;
 
-  virtual uint32_t GetSerializedSize (void) const;
-  virtual void Serialize (TagBuffer i) const;
-  virtual void Deserialize (TagBuffer i);
-  virtual void Print (std::ostream& os) const;
+  virtual uint32_t GetSerializedSize(void) const;
+  virtual void Serialize(TagBuffer i) const;
+  virtual void Deserialize(TagBuffer i);
+  virtual void Print(std::ostream& os) const;
 
 private:
   WifiTxVector m_txVector; ///< transmit vector

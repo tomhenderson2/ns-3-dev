@@ -62,29 +62,29 @@ public:
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
-  JakesProcess ();
-  virtual ~JakesProcess ();
+  static TypeId GetTypeId(void);
+  JakesProcess();
+  virtual ~JakesProcess();
 
   /**
    * Get the channel complex gain
    * \return the channel complex gain
    */
-  std::complex<double> GetComplexGain () const;
+  std::complex<double> GetComplexGain() const;
   /**
    * Get the channel gain in dB
    * \return the channel gain [dB]
    */
-  double GetChannelGainDb () const;
+  double GetChannelGainDb() const;
 
   /**
    * Set the propagation model using this class
    * \param model the propagation model using this class
    */
-  void SetPropagationLossModel (Ptr<const PropagationLossModel> model);
+  void SetPropagationLossModel(Ptr<const PropagationLossModel> model);
 
 protected:
-  virtual void DoDispose ();
+  virtual void DoDispose();
 
 private:
   /**
@@ -98,13 +98,13 @@ private:
      * \param initialPhase initial phase
      * \param omega rotation speed
      */
-    Oscillator (std::complex<double> amplitude, double initialPhase, double omega);
+    Oscillator(std::complex<double> amplitude, double initialPhase, double omega);
     /**
      * Get the complex amplitude at a given moment
      * \param t time instant
      * \returns the complex amplitude
      */
-    std::complex<double> GetValueAt (Time t) const;
+    std::complex<double> GetValueAt(Time t) const;
 
     std::complex<double> m_amplitude; //!< Complex number \f$Re=\cos(\psi_n), Im = i\sin(\psi_n)]\f$
     double m_phase;                   //!< Phase \f$\phi_n\f$ of the oscillator
@@ -116,18 +116,18 @@ private:
    * Set the number of Oscillators to use
    * @param nOscillators the number of oscillators
    */
-  void SetNOscillators (unsigned int nOscillators);
+  void SetNOscillators(unsigned int nOscillators);
 
   /**
    * Set the Doppler frequency
    * @param dopplerFrequencyHz the Doppler frequency [Hz]
    */
-  void SetDopplerFrequencyHz (double dopplerFrequencyHz);
+  void SetDopplerFrequencyHz(double dopplerFrequencyHz);
 
   /**
    * Builds the object Oscillators
    */
-  void ConstructOscillators ();
+  void ConstructOscillators();
 
 private:
   std::vector<Oscillator> m_oscillators;        //!< Vector of oscillators

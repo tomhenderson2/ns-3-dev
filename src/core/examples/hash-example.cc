@@ -103,7 +103,7 @@ Murmur3 (64-bit version)            312094       100   4191464     134.301
 namespace ns3
 {
 
-NS_LOG_COMPONENT_DEFINE ("Hasher");
+NS_LOG_COMPONENT_DEFINE("Hasher");
 
 namespace Hash
 {
@@ -138,10 +138,10 @@ public:
    * \param [in] hash Hash function.
    * \param [in] bits Which hash length to use.
    */
-  Collider (const std::string name, Hasher hash, const enum Bits bits)
-      : m_name (name),
-        m_hash (hash),
-        m_bits (bits)
+  Collider(const std::string name, Hasher hash, const enum Bits bits)
+      : m_name(name),
+        m_hash(hash),
+        m_bits(bits)
   {
   }
 
@@ -151,80 +151,77 @@ public:
    * \param [in] phrase The string to add.
    * \return \c true If this was a new string.
    */
-  bool
-  Add (const std::string phrase)
+  bool Add(const std::string phrase)
   {
-    uint64_t h = GetHash (phrase);
+    uint64_t h = GetHash(phrase);
 
     // Check for collisions
-    if (m_dict.count (h) > 0)
+    if (m_dict.count(h) > 0)
+    {
+      // we've seen this hash before, why?
+      if (phrase == m_dict[h])
       {
-        // we've seen this hash before, why?
-        if (phrase == m_dict[h])
-          {
-            // duplicate phrase
-            return false;
-          }
+        // duplicate phrase
+        return false;
+      }
 
-        // new phrase generating a real collision
-        // alphabetize
-        if (m_dict[h] < phrase)
-          {
-            m_coll.push_back (std::make_pair (h, phrase));
-          }
-        else
-          {
-            m_coll.push_back (std::make_pair (h, m_dict[h]));
-            m_dict[h] = phrase;
-          }
-      }
-    else
+      // new phrase generating a real collision
+      // alphabetize
+      if (m_dict[h] < phrase)
       {
-        // Insert new hash
-        m_dict.insert (std::make_pair (h, phrase));
+        m_coll.push_back(std::make_pair(h, phrase));
       }
+      else
+      {
+        m_coll.push_back(std::make_pair(h, m_dict[h]));
+        m_dict[h] = phrase;
+      }
+    }
+    else
+    {
+      // Insert new hash
+      m_dict.insert(std::make_pair(h, phrase));
+    }
     return true;
   } // Add ()
 
   /**
    * \return The hash name, including the length.
    */
-  std::string
-  GetName () const
+  std::string GetName() const
   {
     std::string name = m_name;
 
     switch (m_bits)
-      {
-        /* *NS_CHECK_STYLE_OFF* */
-      case Bits32:
-        name += " (32-bit version)";
-        break;
-      case Bits64:
-        name += " (64-bit version)";
-        break;
-      default:
-        name += " (unknown!?!)";
-        /* *NS_CHECK_STYLE_ON* */
-      }
+    {
+      /* *NS_CHECK_STYLE_OFF* */
+    case Bits32:
+      name += " (32-bit version)";
+      break;
+    case Bits64:
+      name += " (64-bit version)";
+      break;
+    default:
+      name += " (unknown!?!)";
+      /* *NS_CHECK_STYLE_ON* */
+    }
     return name;
   }
 
   /** Print the collisions found. */
-  void
-  Report () const
+  void Report() const
   {
     std::cout << std::endl;
 
-    std::cout << GetName () << ": " << m_coll.size () << " collisions:" << std::endl;
+    std::cout << GetName() << ": " << m_coll.size() << " collisions:" << std::endl;
     for (auto collision : m_coll)
-      {
-        uint64_t h = collision.first;
+    {
+      uint64_t h = collision.first;
 
-        std::cout << std::setfill ('0') << std::hex << std::setw (8) << h << std::dec
-                  << std::setfill (' ') << "  " << std::setw (20) << std::left
-                  << m_dict.find (h)->second << collision.second << std::right << std::endl;
-      }
+      std::cout << std::setfill('0') << std::hex << std::setw(8) << h << std::dec
+                << std::setfill(' ') << "  " << std::setw(20) << std::left << m_dict.find(h)->second
+                << collision.second << std::right << std::endl;
+    }
   } // Report ()
 
 private:
@@ -234,20 +231,19 @@ private:
    * \param [in] phrase The string to hash.
    * \return The hash value, using the number of bits set in the constructor.
    */
-  uint64_t
-  GetHash (const std::string phrase)
+  uint64_t GetHash(const std::string phrase)
   {
-    m_hash.clear ();
+    m_hash.clear();
     uint64_t h = 0;
 
     if (m_bits == Bits32)
-      {
-        h = m_hash.GetHash32 (phrase);
-      }
+    {
+      h = m_hash.GetHash32(phrase);
+    }
     else
-      {
-        h = m_hash.GetHash64 (phrase);
-      }
+    {
+      h = m_hash.GetHash64(phrase);
+    }
     return h;
   }
 
@@ -275,10 +271,10 @@ class Dictionary
 {
 public:
   /** Constructor. */
-  Dictionary ()
-      : m_nphrases (0)
+  Dictionary()
+      : m_nphrases(0)
   {
-    m_words.reserve (320000);
+    m_words.reserve(320000);
   }
 
   /**
@@ -286,10 +282,9 @@ public:
    *
    * \param [in] c The Collider to add.
    */
-  void
-  Add (Collider c)
+  void Add(Collider c)
   {
-    m_hashes.push_back (c);
+    m_hashes.push_back(c);
   }
 
   /**
@@ -297,25 +292,24 @@ public:
    *
    * \param [in] phrase The string to add.
    */
-  void
-  Add (const std::string phrase)
+  void Add(const std::string phrase)
   {
-    if (phrase.size () == 0)
-      {
-        return;
-      }
+    if (phrase.size() == 0)
+    {
+      return;
+    }
 
     int newPhrases = 0;
     for (auto& collider : m_hashes)
-      {
-        newPhrases += collider.Add (phrase);
-      }
+    {
+      newPhrases += collider.Add(phrase);
+    }
 
     if (newPhrases)
-      {
-        ++m_nphrases;
-        m_words.push_back (phrase);
-      }
+    {
+      ++m_nphrases;
+      m_words.push_back(phrase);
+    }
   } // Add ()
 
   /**
@@ -355,14 +349,13 @@ public:
    *   For simplicity, we'll use the first two terms
    *   of the second form.
    */
-  void
-  ReportExpectedCollisions () const
+  void ReportExpectedCollisions() const
   {
     // Expected number of collisions
     //
     // Number of buckets = k = 2^bits
     long double k32 = 0xFFFFFFFF;
-    long double k64 = static_cast<long double> (0xFFFFFFFFFFFFFFFFULL);
+    long double k64 = static_cast<long double>(0xFFFFFFFFFFFFFFFFULL);
 
     long double n = m_nphrases;
     long double Ec32 = n * (n - 1) / (2 * k32) * (1 - (n - 2) / (3 * k32));
@@ -376,15 +369,14 @@ public:
   } // ReportExpectedCollisions
 
   /** Print the collisions for each Collider. */
-  void
-  Report () const
+  void Report() const
   {
-    ReportExpectedCollisions ();
+    ReportExpectedCollisions();
 
     for (auto collider : m_hashes)
-      {
-        collider.Report ();
-      }
+    {
+      collider.Report();
+    }
   } // Report ()
 
   /**
@@ -392,43 +384,41 @@ public:
    *
    * \param [in] collider The hash Collider to use.
    */
-  void
-  TimeOne (const Collider& collider)
+  void TimeOne(const Collider& collider)
   {
     // Hashing speed
     uint32_t reps = 100;
     Hasher h = collider.m_hash;
-    int start = clock ();
+    int start = clock();
     for (const auto& word : m_words)
+    {
+      for (uint32_t i = 0; i < reps; ++i)
       {
-        for (uint32_t i = 0; i < reps; ++i)
-          {
-            h.clear ().GetHash32 (word);
-          }
+        h.clear().GetHash32(word);
       }
-    int stop = clock ();
+    }
+    int stop = clock();
     double delta = stop - start;
     double per = 1e9 * delta / (m_nphrases * reps * CLOCKS_PER_SEC);
 
-    std::cout << std::left << std::setw (32) << collider.GetName () << std::right << std::setw (10)
-              << m_nphrases << std::setw (10) << reps << std::setw (10) << stop - start
-              << std::setw (12) << per << std::endl;
+    std::cout << std::left << std::setw(32) << collider.GetName() << std::right << std::setw(10)
+              << m_nphrases << std::setw(10) << reps << std::setw(10) << stop - start
+              << std::setw(12) << per << std::endl;
 
   } // TimeOne ()
 
   /** Report the execution time of each hash across the entire Dictionary. */
-  void
-  Time ()
+  void Time()
   {
     std::cout << "" << std::endl;
-    std::cout << std::left << std::setw (32) << "Hash timing" << std::right << std::setw (10)
-              << "Phrases" << std::setw (10) << "Reps" << std::setw (10) << "Ticks"
-              << std::setw (12) << "ns/hash" << std::endl;
+    std::cout << std::left << std::setw(32) << "Hash timing" << std::right << std::setw(10)
+              << "Phrases" << std::setw(10) << "Reps" << std::setw(10) << "Ticks" << std::setw(12)
+              << "ns/hash" << std::endl;
 
     for (const auto& collider : m_hashes)
-      {
-        TimeOne (collider);
-      }
+    {
+      TimeOne(collider);
+    }
   } // Time ()
 
 private:
@@ -450,20 +440,18 @@ public:
    * \param [in] file The word file to add.
    * \return \c true If the file is new to the list.
    */
-  bool
-  Add (const std::string file)
+  bool Add(const std::string file)
   {
-    if (std::find (m_files.begin (), m_files.end (), file) == m_files.end ())
-      {
-        m_files.push_back (file);
-      }
+    if (std::find(m_files.begin(), m_files.end(), file) == m_files.end())
+    {
+      m_files.push_back(file);
+    }
 
     return true;
   }
 
   /** \return The default dictionary path. */
-  static std::string
-  GetDefault (void)
+  static std::string GetDefault(void)
   {
     return "/usr/share/dict/words";
   }
@@ -473,42 +461,41 @@ public:
    *
    * \param [in,out] dict The Dictionary to add words to.
    */
-  void
-  ReadInto (Dictionary& dict)
+  void ReadInto(Dictionary& dict)
   {
-    if (m_files.size () == 0)
-      {
-        Add (GetDefault ());
-      }
+    if (m_files.size() == 0)
+    {
+      Add(GetDefault());
+    }
 
-    std::cout << "Hashing the dictionar" << (m_files.size () == 1 ? "y" : "ies") << std::endl;
+    std::cout << "Hashing the dictionar" << (m_files.size() == 1 ? "y" : "ies") << std::endl;
 
     for (auto dictFile : m_files)
+    {
+      std::cout << "Dictionary file: " << dictFile << std::endl;
+
+      // Find collisions
+
+      // Open the file
+      std::ifstream dictStream;
+      dictStream.open(dictFile.c_str());
+      if (!dictStream.is_open())
       {
-        std::cout << "Dictionary file: " << dictFile << std::endl;
+        std::cerr << "Failed to open dictionary file."
+                  << "'" << dictFile << "'" << std::endl;
+        continue;
+      }
 
-        // Find collisions
+      while (dictStream.good())
+      {
+        std::string phrase;
+        getline(dictStream, phrase);
+        dict.Add(phrase);
+      } // while
 
-        // Open the file
-        std::ifstream dictStream;
-        dictStream.open (dictFile.c_str ());
-        if (!dictStream.is_open ())
-          {
-            std::cerr << "Failed to open dictionary file."
-                      << "'" << dictFile << "'" << std::endl;
-            continue;
-          }
+      dictStream.close();
 
-        while (dictStream.good ())
-          {
-            std::string phrase;
-            getline (dictStream, phrase);
-            dict.Add (phrase);
-          } // while
-
-        dictStream.close ();
-
-      } // for m_files
+    } // for m_files
 
   } // ReadInto
 
@@ -526,8 +513,7 @@ private:
 using namespace ns3;
 using namespace ns3::Hash::Example;
 
-int
-main (int argc, char* argv[])
+int main(int argc, char* argv[])
 {
   std::cout << std::endl;
   std::cout << "Hasher" << std::endl;
@@ -535,30 +521,30 @@ main (int argc, char* argv[])
   bool timing = false;
   DictFiles files;
 
-  CommandLine cmd (__FILE__);
-  cmd.Usage ("Find hash collisions in the dictionary.");
-  cmd.AddValue ("dict",
-                "Dictionary file to hash",
-                MakeCallback (&DictFiles::Add, &files),
-                DictFiles::GetDefault ());
+  CommandLine cmd(__FILE__);
+  cmd.Usage("Find hash collisions in the dictionary.");
+  cmd.AddValue("dict",
+               "Dictionary file to hash",
+               MakeCallback(&DictFiles::Add, &files),
+               DictFiles::GetDefault());
 
-  cmd.AddValue ("time", "Run timing test", timing);
-  cmd.Parse (argc, argv);
+  cmd.AddValue("time", "Run timing test", timing);
+  cmd.Parse(argc, argv);
 
   Dictionary dict;
-  dict.Add (Collider ("FNV1a", Hasher (Create<Hash::Function::Fnv1a> ()), Collider::Bits32));
-  dict.Add (Collider ("FNV1a", Hasher (Create<Hash::Function::Fnv1a> ()), Collider::Bits64));
+  dict.Add(Collider("FNV1a", Hasher(Create<Hash::Function::Fnv1a>()), Collider::Bits32));
+  dict.Add(Collider("FNV1a", Hasher(Create<Hash::Function::Fnv1a>()), Collider::Bits64));
 
-  dict.Add (Collider ("Murmur3", Hasher (Create<Hash::Function::Murmur3> ()), Collider::Bits32));
-  dict.Add (Collider ("Murmur3", Hasher (Create<Hash::Function::Murmur3> ()), Collider::Bits64));
+  dict.Add(Collider("Murmur3", Hasher(Create<Hash::Function::Murmur3>()), Collider::Bits32));
+  dict.Add(Collider("Murmur3", Hasher(Create<Hash::Function::Murmur3>()), Collider::Bits64));
 
-  files.ReadInto (dict);
+  files.ReadInto(dict);
 
-  dict.Report ();
+  dict.Report();
 
   if (timing)
-    {
-      dict.Time ();
-    } // if (timing)
+  {
+    dict.Time();
+  } // if (timing)
 
 } // main

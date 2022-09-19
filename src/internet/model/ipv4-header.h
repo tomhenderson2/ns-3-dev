@@ -37,25 +37,25 @@ public:
   /**
    * \brief Construct a null IPv4 header
    */
-  Ipv4Header ();
+  Ipv4Header();
   /**
    * \brief Enable checksum calculation for this header.
    */
-  void EnableChecksum (void);
+  void EnableChecksum(void);
   /**
    * \param size the size of the payload in bytes
    */
-  void SetPayloadSize (uint16_t size);
+  void SetPayloadSize(uint16_t size);
   /**
    * \param identification the Identification field of IPv4 packets.
    *
    * By default, set to zero.
    */
-  void SetIdentification (uint16_t identification);
+  void SetIdentification(uint16_t identification);
   /**
    * \param tos the 8 bits of Ipv4 TOS.
    */
-  void SetTos (uint8_t tos);
+  void SetTos(uint8_t tos);
 
 public:
   /**
@@ -99,14 +99,13 @@ public:
 
     DSCP_CS6 = 0x30, // octal 060
     DSCP_CS7 = 0x38  // octal 070
-
   };
 
   /**
    * \brief Set DSCP Field
    * \param dscp DSCP value
    */
-  void SetDscp (DscpType dscp);
+  void SetDscp(DscpType dscp);
 
   /**
    * \enum EcnType
@@ -125,104 +124,104 @@ public:
    * \brief Set ECN Field
    * \param ecn ECN Type
    */
-  void SetEcn (EcnType ecn);
+  void SetEcn(EcnType ecn);
   /**
    * This packet is not the last packet of a fragmented ipv4 packet.
    */
-  void SetMoreFragments (void);
+  void SetMoreFragments(void);
   /**
    * This packet is the last packet of a fragmented ipv4 packet.
    */
-  void SetLastFragment (void);
+  void SetLastFragment(void);
   /**
    * Don't fragment this packet: if you need to anyway, drop it.
    */
-  void SetDontFragment (void);
+  void SetDontFragment(void);
   /**
    * If you need to fragment this packet, you can do it.
    */
-  void SetMayFragment (void);
+  void SetMayFragment(void);
   /**
    * The offset is measured in bytes for the packet start.
    * Mind that IPv4 "fragment offset" field is 13 bits long and is measured in 8-bytes words.
    * Hence, the function does enforce that the offset is a multiple of 8.
    * \param offsetBytes the ipv4 fragment offset measured in bytes from the start.
    */
-  void SetFragmentOffset (uint16_t offsetBytes);
+  void SetFragmentOffset(uint16_t offsetBytes);
   /**
    * \param ttl the ipv4 TTL
    */
-  void SetTtl (uint8_t ttl);
+  void SetTtl(uint8_t ttl);
   /**
    * \param num the ipv4 protocol field
    */
-  void SetProtocol (uint8_t num);
+  void SetProtocol(uint8_t num);
   /**
    * \param source the source of this packet
    */
-  void SetSource (Ipv4Address source);
+  void SetSource(Ipv4Address source);
   /**
    * \param destination the destination of this packet.
    */
-  void SetDestination (Ipv4Address destination);
+  void SetDestination(Ipv4Address destination);
   /**
    * \returns the size of the payload in bytes
    */
-  uint16_t GetPayloadSize (void) const;
+  uint16_t GetPayloadSize(void) const;
   /**
    * \returns the identification field of this packet.
    */
-  uint16_t GetIdentification (void) const;
+  uint16_t GetIdentification(void) const;
   /**
    * \returns the TOS field of this packet.
    */
-  uint8_t GetTos (void) const;
+  uint8_t GetTos(void) const;
   /**
    * \returns the DSCP field of this packet.
    */
-  DscpType GetDscp (void) const;
+  DscpType GetDscp(void) const;
   /**
    * \param dscp the dscp
    * \returns std::string of DSCPType
    */
-  std::string DscpTypeToString (DscpType dscp) const;
+  std::string DscpTypeToString(DscpType dscp) const;
   /**
    * \returns the ECN field of this packet.
    */
-  EcnType GetEcn (void) const;
+  EcnType GetEcn(void) const;
   /**
    * \param ecn the ECNType
    * \returns std::string of ECNType
    */
-  std::string EcnTypeToString (EcnType ecn) const;
+  std::string EcnTypeToString(EcnType ecn) const;
   /**
    * \returns true if this is the last fragment of a packet, false otherwise.
    */
-  bool IsLastFragment (void) const;
+  bool IsLastFragment(void) const;
   /**
    * \returns true if this is this packet can be fragmented.
    */
-  bool IsDontFragment (void) const;
+  bool IsDontFragment(void) const;
   /**
    * \returns the offset of this fragment measured in bytes from the start.
    */
-  uint16_t GetFragmentOffset (void) const;
+  uint16_t GetFragmentOffset(void) const;
   /**
    * \returns the TTL field of this packet
    */
-  uint8_t GetTtl (void) const;
+  uint8_t GetTtl(void) const;
   /**
    * \returns the protocol field of this packet
    */
-  uint8_t GetProtocol (void) const;
+  uint8_t GetProtocol(void) const;
   /**
    * \returns the source address of this packet
    */
-  Ipv4Address GetSource (void) const;
+  Ipv4Address GetSource(void) const;
   /**
    * \returns the destination address of this packet
    */
-  Ipv4Address GetDestination (void) const;
+  Ipv4Address GetDestination(void) const;
 
   /**
    * \returns true if the ipv4 checksum is correct, false otherwise.
@@ -230,18 +229,18 @@ public:
    * If Ipv4Header::EnableChecksums has not been called prior to
    * deserializing this header, this method will always return true.
    */
-  bool IsChecksumOk (void) const;
+  bool IsChecksumOk(void) const;
 
   /**
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
-  virtual TypeId GetInstanceTypeId (void) const;
-  virtual void Print (std::ostream& os) const;
-  virtual uint32_t GetSerializedSize (void) const;
-  virtual void Serialize (Buffer::Iterator start) const;
-  virtual uint32_t Deserialize (Buffer::Iterator start);
+  static TypeId GetTypeId(void);
+  virtual TypeId GetInstanceTypeId(void) const;
+  virtual void Print(std::ostream& os) const;
+  virtual uint32_t GetSerializedSize(void) const;
+  virtual void Serialize(Buffer::Iterator start) const;
+  virtual uint32_t Deserialize(Buffer::Iterator start);
 
 private:
   /// flags related to IP fragmentation

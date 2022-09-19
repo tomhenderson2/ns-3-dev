@@ -46,10 +46,10 @@ public:
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
-  LteAmc ();
-  virtual ~LteAmc ();
+  LteAmc();
+  virtual ~LteAmc();
 
   /// Types of AMC model.
   enum AmcModel
@@ -74,21 +74,21 @@ public:
    * \param cqi the cqi value
    * \return the MCS value
    */
-  int GetMcsFromCqi (int cqi);
+  int GetMcsFromCqi(int cqi);
 
   /**
    * \brief Get the Transport Block Size for a selected MCS and number of PRB (table 7.1.7.2.1-1
    * of 36.213) \param mcs the MCS index \param nprb the no. of PRB \return the Transport Block Size
    * in bits
    */
-  int GetDlTbSizeFromMcs (int mcs, int nprb);
+  int GetDlTbSizeFromMcs(int mcs, int nprb);
 
   /**
    * \brief Get the Transport Block Size for a selected MCS and number of PRB (table 8.6.1-1
    * of 36.213) \param mcs the MCS index \param nprb the no. of PRB \return the Transport Block Size
    * in bits
    */
-  int GetUlTbSizeFromMcs (int mcs, int nprb);
+  int GetUlTbSizeFromMcs(int mcs, int nprb);
 
   /**
    * \brief Get the spectral efficiency value associated
@@ -96,7 +96,7 @@ public:
    * \param cqi the cqi value
    * \return the spectral efficiency in (bit/s)/Hz
    */
-  double GetSpectralEfficiencyFromCqi (int cqi);
+  double GetSpectralEfficiencyFromCqi(int cqi);
 
   /**
    * \brief Create a message with CQI feedback
@@ -104,7 +104,7 @@ public:
    * \param rbgSize size of RB group (in RBs) for evaluating subband/wideband CQI
    * \return a vector of CQI feedbacks
    */
-  std::vector<int> CreateCqiFeedbacks (const SpectrumValue& sinr, uint8_t rbgSize = 0);
+  std::vector<int> CreateCqiFeedbacks(const SpectrumValue& sinr, uint8_t rbgSize = 0);
 
   /**
    * \brief Get a proper CQI for the spectral efficiency value.
@@ -113,7 +113,7 @@ public:
    * \param s the spectral efficiency
    * \return the CQI value
    */
-  int GetCqiFromSpectralEfficiency (double s);
+  int GetCqiFromSpectralEfficiency(double s);
 
 private:
   /**

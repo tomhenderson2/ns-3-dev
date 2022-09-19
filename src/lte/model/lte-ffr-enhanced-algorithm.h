@@ -45,21 +45,21 @@ public:
   /**
    * \brief Creates a trivial ffr algorithm instance.
    */
-  LteFfrEnhancedAlgorithm ();
-  virtual ~LteFfrEnhancedAlgorithm ();
+  LteFfrEnhancedAlgorithm();
+  virtual ~LteFfrEnhancedAlgorithm();
 
   /**
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId ();
+  static TypeId GetTypeId();
 
   // inherited from LteFfrAlgorithm
-  virtual void SetLteFfrSapUser (LteFfrSapUser* s);
-  virtual LteFfrSapProvider* GetLteFfrSapProvider ();
+  virtual void SetLteFfrSapUser(LteFfrSapUser* s);
+  virtual LteFfrSapProvider* GetLteFfrSapProvider();
 
-  virtual void SetLteFfrRrcSapUser (LteFfrRrcSapUser* s);
-  virtual LteFfrRrcSapProvider* GetLteFfrRrcSapProvider ();
+  virtual void SetLteFfrRrcSapUser(LteFfrRrcSapUser* s);
+  virtual LteFfrRrcSapProvider* GetLteFfrRrcSapProvider();
 
   /// let the forwarder class access the protected and private members
   friend class MemberLteFfrSapProvider<LteFfrEnhancedAlgorithm>;
@@ -68,27 +68,27 @@ public:
 
 protected:
   // inherited from Object
-  virtual void DoInitialize ();
-  virtual void DoDispose ();
+  virtual void DoInitialize();
+  virtual void DoDispose();
 
-  virtual void Reconfigure ();
+  virtual void Reconfigure();
 
   // FFR SAP PROVIDER IMPLEMENTATION
-  virtual std::vector<bool> DoGetAvailableDlRbg ();
-  virtual bool DoIsDlRbgAvailableForUe (int i, uint16_t rnti);
-  virtual std::vector<bool> DoGetAvailableUlRbg ();
-  virtual bool DoIsUlRbgAvailableForUe (int i, uint16_t rnti);
-  virtual void
-  DoReportDlCqiInfo (const struct FfMacSchedSapProvider::SchedDlCqiInfoReqParameters& params);
-  virtual void
-  DoReportUlCqiInfo (const struct FfMacSchedSapProvider::SchedUlCqiInfoReqParameters& params);
-  virtual void DoReportUlCqiInfo (std::map<uint16_t, std::vector<double>> ulCqiMap);
-  virtual uint8_t DoGetTpc (uint16_t rnti);
-  virtual uint16_t DoGetMinContinuousUlBandwidth ();
+  virtual std::vector<bool> DoGetAvailableDlRbg();
+  virtual bool DoIsDlRbgAvailableForUe(int i, uint16_t rnti);
+  virtual std::vector<bool> DoGetAvailableUlRbg();
+  virtual bool DoIsUlRbgAvailableForUe(int i, uint16_t rnti);
+  virtual void DoReportDlCqiInfo(
+      const struct FfMacSchedSapProvider::SchedDlCqiInfoReqParameters& params);
+  virtual void DoReportUlCqiInfo(
+      const struct FfMacSchedSapProvider::SchedUlCqiInfoReqParameters& params);
+  virtual void DoReportUlCqiInfo(std::map<uint16_t, std::vector<double>> ulCqiMap);
+  virtual uint8_t DoGetTpc(uint16_t rnti);
+  virtual uint16_t DoGetMinContinuousUlBandwidth();
 
   // FFR SAP RRC PROVIDER IMPLEMENTATION
-  virtual void DoReportUeMeas (uint16_t rnti, LteRrcSap::MeasResults measResults);
-  virtual void DoRecvLoadInformation (EpcX2Sap::LoadInformationParams params);
+  virtual void DoReportUeMeas(uint16_t rnti, LteRrcSap::MeasResults measResults);
+  virtual void DoRecvLoadInformation(EpcX2Sap::LoadInformationParams params);
 
 private:
   /**
@@ -97,22 +97,22 @@ private:
    * \param cellId the cell ID
    * \param bandwidth the bandwidth
    */
-  void SetDownlinkConfiguration (uint16_t cellId, uint8_t bandwidth);
+  void SetDownlinkConfiguration(uint16_t cellId, uint8_t bandwidth);
   /**
    * Set uplink configuration
    *
    * \param cellId the cell ID
    * \param bandwidth the bandwidth
    */
-  void SetUplinkConfiguration (uint16_t cellId, uint8_t bandwidth);
+  void SetUplinkConfiguration(uint16_t cellId, uint8_t bandwidth);
   /**
    * Initialize downlink RBG maps
    */
-  void InitializeDownlinkRbgMaps ();
+  void InitializeDownlinkRbgMaps();
   /**
    * Initialize uplink RBG maps
    */
-  void InitializeUplinkRbgMaps ();
+  void InitializeUplinkRbgMaps();
 
   /**
    * Initialize uplink RBG maps
@@ -122,15 +122,16 @@ private:
    * \param ulCqiMap UL CQI map
    * \returns UL SINR
    */
-  double
-  EstimateUlSinr (uint16_t rnti, uint16_t rb, std::map<uint16_t, std::vector<double>> ulCqiMap);
+  double EstimateUlSinr(uint16_t rnti,
+                        uint16_t rb,
+                        std::map<uint16_t, std::vector<double>> ulCqiMap);
   /**
    * Get CQI from spectral efficiency
    *
    * \param s spectral efficiency
    * \returns CQI
    */
-  int GetCqiFromSpectralEfficiency (double s);
+  int GetCqiFromSpectralEfficiency(double s);
 
   // FFR SAP
   LteFfrSapUser* m_ffrSapUser;         ///< FFR SAP user

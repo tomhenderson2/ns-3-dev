@@ -43,25 +43,25 @@ namespace ns3
 class TopologyReaderHelper
 {
 public:
-  TopologyReaderHelper ();
+  TopologyReaderHelper();
 
   /**
    * \brief Sets the input file name.
    * \param [in] fileName The input file name.
    */
-  void SetFileName (const std::string fileName);
+  void SetFileName(const std::string fileName);
 
   /**
    * \brief Sets the input file type. Supported file types are "Orbis", "Inet", "Rocketfuel".
    * \param [in] fileType The input file type.
    */
-  void SetFileType (const std::string fileType);
+  void SetFileType(const std::string fileType);
 
   /**
    * \brief Gets a Ptr<TopologyReader> to the actual TopologyReader.
    * \return The created Topology Reader (or null if there was an error).
    */
-  Ptr<TopologyReader> GetTopologyReader ();
+  Ptr<TopologyReader> GetTopologyReader();
 
 private:
   Ptr<TopologyReader> m_inputModel; //!< Smart pointer to the actual topology model.

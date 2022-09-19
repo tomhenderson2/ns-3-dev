@@ -36,24 +36,24 @@ namespace ns3
 class WifiRemoteStationInfo
 {
 public:
-  WifiRemoteStationInfo ();
-  virtual ~WifiRemoteStationInfo ();
+  WifiRemoteStationInfo();
+  virtual ~WifiRemoteStationInfo();
 
   /**
    * \brief Updates average frame error rate when data or RTS was transmitted successfully.
    *
    * \param retryCounter is SLRC or SSRC value at the moment of success transmission.
    */
-  void NotifyTxSuccess (uint32_t retryCounter);
+  void NotifyTxSuccess(uint32_t retryCounter);
   /**
    * Updates average frame error rate when final data or RTS has failed.
    */
-  void NotifyTxFailed ();
+  void NotifyTxFailed();
   /**
    * Return frame error rate (probability that frame is corrupted due to transmission error).
    * \returns the frame error rate
    */
-  double GetFrameErrorRate () const;
+  double GetFrameErrorRate() const;
 
 private:
   /**
@@ -65,7 +65,7 @@ private:
    *
    * \return average coefficient for frame error rate
    */
-  double CalculateAveragingCoefficient ();
+  double CalculateAveragingCoefficient();
 
   Time m_memoryTime; ///< averaging coefficient depends on the memory time
   Time m_lastUpdate; ///< when last update has occurred

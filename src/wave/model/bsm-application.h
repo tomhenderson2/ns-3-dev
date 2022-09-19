@@ -45,13 +45,13 @@ public:
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
   /**
    * \brief Constructor
    */
-  BsmApplication ();
-  virtual ~BsmApplication ();
+  BsmApplication();
+  virtual ~BsmApplication();
 
   /**
    * \brief Setup BSM generation parameters for a node
@@ -71,17 +71,17 @@ public:
    * \param mode
    * \param txDelay
    */
-  void Setup (Ipv4InterfaceContainer& i,
-              int nodeId,
-              Time totalTime,
-              uint32_t wavePacketSize, // bytes
-              Time waveInterval,
-              double gpsAccuracyNs,
-              std::vector<double> rangesSq, // m ^ 2
-              Ptr<WaveBsmStats> waveBsmStats,
-              std::vector<int>* nodesMoving,
-              int mode,
-              Time txDelay);
+  void Setup(Ipv4InterfaceContainer& i,
+             int nodeId,
+             Time totalTime,
+             uint32_t wavePacketSize, // bytes
+             Time waveInterval,
+             double gpsAccuracyNs,
+             std::vector<double> rangesSq, // m ^ 2
+             Ptr<WaveBsmStats> waveBsmStats,
+             std::vector<int>* nodesMoving,
+             int mode,
+             Time txDelay);
 
   /**
    * Assign a fixed random variable stream number to the random variables
@@ -92,7 +92,7 @@ public:
    * \param streamIndex first stream index to use
    * \return the number of stream indices assigned by this helper
    */
-  int64_t AssignStreams (int64_t streamIndex);
+  int64_t AssignStreams(int64_t streamIndex);
 
   /**
    * (Arbitrary) port number that is used to create a socket for transmitting WAVE BSMs.
@@ -100,12 +100,12 @@ public:
   static int wavePort;
 
 protected:
-  virtual void DoDispose (void);
+  virtual void DoDispose(void);
 
 private:
   // inherited from Application base class.
-  virtual void StartApplication (void); ///< Called at time specified by Start
-  virtual void StopApplication (void);  ///< Called at time specified by Stop
+  virtual void StartApplication(void); ///< Called at time specified by Start
+  virtual void StopApplication(void);  ///< Called at time specified by Stop
 
   /**
    * \brief Creates and transmits a WAVE BSM packet
@@ -116,38 +116,38 @@ private:
    * should be transmitted
    * \param sendingNodeId
    */
-  void GenerateWaveTraffic (Ptr<Socket> socket,
-                            uint32_t pktSize,
-                            uint32_t pktCount,
-                            Time pktInterval,
-                            uint32_t sendingNodeId);
+  void GenerateWaveTraffic(Ptr<Socket> socket,
+                           uint32_t pktSize,
+                           uint32_t pktCount,
+                           Time pktInterval,
+                           uint32_t sendingNodeId);
 
   /**
    * \brief Receive a WAVE BSM packet
    * \param socket the receiving socket
    */
-  void ReceiveWavePacket (Ptr<Socket> socket);
+  void ReceiveWavePacket(Ptr<Socket> socket);
 
   /**
    * \brief Handle the receipt of a WAVE BSM packet from sender to receiver
    * \param txNode the sending node
    * \param rxNode the receiving node
    */
-  void HandleReceivedBsmPacket (Ptr<Node> txNode, Ptr<Node> rxNode);
+  void HandleReceivedBsmPacket(Ptr<Node> txNode, Ptr<Node> rxNode);
 
   /**
    * \brief Get the node for the desired id
    * \param id the id of the desired node
    * \return ptr to the desired node
    */
-  Ptr<Node> GetNode (int id);
+  Ptr<Node> GetNode(int id);
 
   /**
    * \brief Get the net device for the desired id
    * \param id the id of the desired net device
    * \return ptr to the desired net device
    */
-  Ptr<NetDevice> GetNetDevice (int id);
+  Ptr<NetDevice> GetNetDevice(int id);
 
   Ptr<WaveBsmStats> m_waveBsmStats; ///< BSM stats
   /// tx safety range squared, for optimization

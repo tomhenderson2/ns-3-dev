@@ -49,7 +49,7 @@ public:
   /**
    * \brief Constructor
    */
-  WaveBsmHelper ();
+  WaveBsmHelper();
 
   /**
    * Helper function used to set the underlying application attributes.
@@ -57,7 +57,7 @@ public:
    * \param name the name of the application attribute to set
    * \param value the value of the application attribute to set
    */
-  void SetAttribute (std::string name, const AttributeValue& value);
+  void SetAttribute(std::string name, const AttributeValue& value);
 
   /**
    * Install an ns3::BsmApplication on each node of the input container
@@ -67,7 +67,7 @@ public:
    * will be installed on the nodes.
    * \returns Container of Ptr to the applications installed.
    */
-  ApplicationContainer Install (Ipv4InterfaceContainer i) const;
+  ApplicationContainer Install(Ipv4InterfaceContainer i) const;
 
   /**
    * Install an ns3::BsmApplication on the node configured with all the
@@ -76,7 +76,7 @@ public:
    * \param node The node on which an BsmApplication will be installed.
    * \returns Container of Ptr to the applications installed.
    */
-  ApplicationContainer Install (Ptr<Node> node) const;
+  ApplicationContainer Install(Ptr<Node> node) const;
 
   /**
    * \brief Installs BSM generation on devices for nodes
@@ -94,20 +94,20 @@ public:
    * \param chAccessMode channel access mode (0=continuous; 1=switching)
    * \param txMaxDelay max delay prior to transmit
    */
-  void Install (Ipv4InterfaceContainer& i,
-                Time totalTime,             // seconds
-                uint32_t wavePacketSize,    // bytes
-                Time waveInterval,          // seconds
-                double gpsAccuracyNs,       // clock drift range in number of ns
-                std::vector<double> ranges, // m
-                int chAccessMode,           // channel access mode (0=continuous; 1=switching)
-                Time txMaxDelay);           // max delay prior to transmit
+  void Install(Ipv4InterfaceContainer& i,
+               Time totalTime,             // seconds
+               uint32_t wavePacketSize,    // bytes
+               Time waveInterval,          // seconds
+               double gpsAccuracyNs,       // clock drift range in number of ns
+               std::vector<double> ranges, // m
+               int chAccessMode,           // channel access mode (0=continuous; 1=switching)
+               Time txMaxDelay);           // max delay prior to transmit
 
   /**
    * \brief Returns the WaveBsmStats instance
    * \return the WaveBsmStats instance
    */
-  Ptr<WaveBsmStats> GetWaveBsmStats ();
+  Ptr<WaveBsmStats> GetWaveBsmStats();
 
   /**
    * Assign a fixed random variable stream number to the random variables
@@ -120,13 +120,13 @@ public:
    *          should be modified to use a fixed stream
    * \return the number of stream indices assigned by this helper
    */
-  int64_t AssignStreams (NodeContainer c, int64_t stream);
+  int64_t AssignStreams(NodeContainer c, int64_t stream);
 
   /**
    * \brief Returns the list of moving nove indicators
    * \return the list of moving node indicators
    */
-  static std::vector<int>& GetNodesMoving ();
+  static std::vector<int>& GetNodesMoving();
 
 private:
   /**
@@ -135,7 +135,7 @@ private:
    * \param node The node on which an BsmApplication will be installed.
    * \returns Ptr to the application installed.
    */
-  Ptr<Application> InstallPriv (Ptr<Node> node) const;
+  Ptr<Application> InstallPriv(Ptr<Node> node) const;
 
   ObjectFactory m_factory;     //!< Object factory.
   WaveBsmStats m_waveBsmStats; ///< wave BSM stats

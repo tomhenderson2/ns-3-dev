@@ -38,7 +38,7 @@ public:
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
   /**
    * A pure virtual method that must be implemented in the subclass.
@@ -51,7 +51,7 @@ public:
    * \return true if the preamble has been detected,
    *         false otherwise
    */
-  virtual bool IsPreambleDetected (double rssi, double snr, double channelWidth) const = 0;
+  virtual bool IsPreambleDetected(double rssi, double snr, double channelWidth) const = 0;
 };
 
 } // namespace ns3

@@ -32,79 +32,71 @@
 namespace ns3
 {
 
-NS_LOG_COMPONENT_DEFINE ("EventId");
+NS_LOG_COMPONENT_DEFINE("EventId");
 
-EventId::EventId ()
-    : m_eventImpl (0),
-      m_ts (0),
-      m_context (0),
-      m_uid (0)
+EventId::EventId()
+    : m_eventImpl(0),
+      m_ts(0),
+      m_context(0),
+      m_uid(0)
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
 }
 
-EventId::EventId (const Ptr<EventImpl>& impl, uint64_t ts, uint32_t context, uint32_t uid)
-    : m_eventImpl (impl),
-      m_ts (ts),
-      m_context (context),
-      m_uid (uid)
+EventId::EventId(const Ptr<EventImpl>& impl, uint64_t ts, uint32_t context, uint32_t uid)
+    : m_eventImpl(impl),
+      m_ts(ts),
+      m_context(context),
+      m_uid(uid)
 {
-  NS_LOG_FUNCTION (this << impl << ts << context << uid);
+  NS_LOG_FUNCTION(this << impl << ts << context << uid);
 }
 
-void
-EventId::Cancel (void)
+void EventId::Cancel(void)
 {
-  NS_LOG_FUNCTION (this);
-  Simulator::Cancel (*this);
+  NS_LOG_FUNCTION(this);
+  Simulator::Cancel(*this);
 }
 
-void
-EventId::Remove (void)
+void EventId::Remove(void)
 {
-  NS_LOG_FUNCTION (this);
-  Simulator::Remove (*this);
+  NS_LOG_FUNCTION(this);
+  Simulator::Remove(*this);
 }
 
-bool
-EventId::IsExpired (void) const
+bool EventId::IsExpired(void) const
 {
-  NS_LOG_FUNCTION (this);
-  return Simulator::IsExpired (*this);
+  NS_LOG_FUNCTION(this);
+  return Simulator::IsExpired(*this);
 }
 
-bool
-EventId::IsRunning (void) const
+bool EventId::IsRunning(void) const
 {
-  NS_LOG_FUNCTION (this);
-  return !IsExpired ();
+  NS_LOG_FUNCTION(this);
+  return !IsExpired();
 }
 
-EventImpl*
-EventId::PeekEventImpl (void) const
+EventImpl* EventId::PeekEventImpl(void) const
 {
-  NS_LOG_FUNCTION (this);
-  return PeekPointer (m_eventImpl);
+  NS_LOG_FUNCTION(this);
+  return PeekPointer(m_eventImpl);
 }
 
-uint64_t
-EventId::GetTs (void) const
+uint64_t EventId::GetTs(void) const
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
   return m_ts;
 }
 
-uint32_t
-EventId::GetContext (void) const
+uint32_t EventId::GetContext(void) const
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
   return m_context;
 }
 
-uint32_t
-EventId::GetUid (void) const
+uint32_t EventId::GetUid(void) const
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
   return m_uid;
 }
 

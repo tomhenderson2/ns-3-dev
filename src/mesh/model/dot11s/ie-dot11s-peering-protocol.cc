@@ -24,47 +24,41 @@ namespace ns3
 {
 namespace dot11s
 {
-uint8_t
-IePeeringProtocol::GetInformationFieldSize () const
+uint8_t IePeeringProtocol::GetInformationFieldSize() const
 {
   return 1;
 }
 
-IePeeringProtocol::IePeeringProtocol ()
-    : m_protocol (0)
+IePeeringProtocol::IePeeringProtocol()
+    : m_protocol(0)
 {
 }
 
-WifiInformationElementId
-IePeeringProtocol::ElementId () const
+WifiInformationElementId IePeeringProtocol::ElementId() const
 {
   return IE11S_MESH_PEERING_PROTOCOL_VERSION;
 }
 
-void
-IePeeringProtocol::SerializeInformationField (Buffer::Iterator i) const
+void IePeeringProtocol::SerializeInformationField(Buffer::Iterator i) const
 {
-  i.WriteU8 (m_protocol);
+  i.WriteU8(m_protocol);
 }
 
-uint8_t
-IePeeringProtocol::DeserializeInformationField (Buffer::Iterator i, uint8_t length)
+uint8_t IePeeringProtocol::DeserializeInformationField(Buffer::Iterator i, uint8_t length)
 {
   Buffer::Iterator start = i;
-  m_protocol = i.ReadU8 ();
-  return i.GetDistanceFrom (start);
+  m_protocol = i.ReadU8();
+  return i.GetDistanceFrom(start);
 }
 
-void
-IePeeringProtocol::Print (std::ostream& os) const
+void IePeeringProtocol::Print(std::ostream& os) const
 {
   os << "PeeringProtocol=(peering protocol=" << m_protocol << ")";
 }
 
-std::ostream&
-operator<< (std::ostream& os, const IePeeringProtocol& a)
+std::ostream& operator<<(std::ostream& os, const IePeeringProtocol& a)
 {
-  a.Print (os);
+  a.Print(os);
   return os;
 }
 } // namespace dot11s

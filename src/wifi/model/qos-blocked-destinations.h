@@ -38,8 +38,8 @@ class Mac48Address;
 class QosBlockedDestinations : public SimpleRefCount<QosBlockedDestinations>
 {
 public:
-  QosBlockedDestinations ();
-  ~QosBlockedDestinations ();
+  QosBlockedDestinations();
+  ~QosBlockedDestinations();
 
   /**
    * Block the given destination address and TID from sending (e.g. pending
@@ -48,7 +48,7 @@ public:
    * \param dest the destination MAC address
    * \param tid the TID
    */
-  void Block (Mac48Address dest, uint8_t tid);
+  void Block(Mac48Address dest, uint8_t tid);
   /**
    * Un-block the given destination address and TID (e.g. BlockAck
    * response received).
@@ -56,7 +56,7 @@ public:
    * \param dest the destination MAC address
    * \param tid the TID
    */
-  void Unblock (Mac48Address dest, uint8_t tid);
+  void Unblock(Mac48Address dest, uint8_t tid);
   /**
    * Check if the given destination address and TID are blocked
    * from sending (e.g. pending BlockAck response).
@@ -67,7 +67,7 @@ public:
    * \return true if the given destination address and TID are blocked from sending,
    *         false otherwise
    */
-  bool IsBlocked (Mac48Address dest, uint8_t tid) const;
+  bool IsBlocked(Mac48Address dest, uint8_t tid) const;
 
 private:
   std::set<std::pair<Mac48Address, uint8_t>> m_blockedQosPackets; ///< blocked QoS packets

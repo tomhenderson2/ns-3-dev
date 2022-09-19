@@ -73,88 +73,88 @@ public:
   /**
    * Class constructor
    */
-  RadioBearerStatsCalculator ();
+  RadioBearerStatsCalculator();
 
   /**
    * Class constructor
    * \param protocolType the name of the protocol type
    */
-  RadioBearerStatsCalculator (std::string protocolType);
+  RadioBearerStatsCalculator(std::string protocolType);
 
   /**
    * Class destructor
    */
-  virtual ~RadioBearerStatsCalculator ();
+  virtual ~RadioBearerStatsCalculator();
 
   // Inherited from ns3::Object
   /**
    *  Register this type.
    *  \return The object TypeId.
    */
-  static TypeId GetTypeId (void);
-  void DoDispose ();
+  static TypeId GetTypeId(void);
+  void DoDispose();
 
   /**
    * Get the name of the file where the uplink statistics will be stored.
    * @return the name of the file where the uplink statistics will be stored
    */
-  std::string GetUlOutputFilename (void);
+  std::string GetUlOutputFilename(void);
 
   /**
    * Get the name of the file where the downlink statistics will be stored.
    * @return the name of the file where the downlink statistics will be stored
    */
-  std::string GetDlOutputFilename (void);
+  std::string GetDlOutputFilename(void);
 
   /**
    * Set the name of the file where the uplink PDCP statistics will be stored.
    *
    * @param outputFilename string with the name of the file
    */
-  void SetUlPdcpOutputFilename (std::string outputFilename);
+  void SetUlPdcpOutputFilename(std::string outputFilename);
 
   /**
    * Get the name of the file where the uplink PDCP statistics will be stored.
    * @return the name of the file where the uplink PDCP statistics will be stored
    */
-  std::string GetUlPdcpOutputFilename (void);
+  std::string GetUlPdcpOutputFilename(void);
 
   /**
    * Set the name of the file where the downlink PDCP statistics will be stored.
    *
    * @param outputFilename string with the name of the file
    */
-  void SetDlPdcpOutputFilename (std::string outputFilename);
+  void SetDlPdcpOutputFilename(std::string outputFilename);
 
   /**
    * Get the name of the file where the downlink PDCP statistics will be stored.
    * @return the name of the file where the downlink PDCP statistics will be stored
    */
-  std::string GetDlPdcpOutputFilename (void);
+  std::string GetDlPdcpOutputFilename(void);
 
   /**
    *
    * \param t the value of the StartTime attribute
    */
-  void SetStartTime (Time t);
+  void SetStartTime(Time t);
 
   /**
    *
    * \return the value of the StartTime attribute
    */
-  Time GetStartTime () const;
+  Time GetStartTime() const;
 
   /**
    *
    * \param e the epoch duration
    */
-  void SetEpoch (Time e);
+  void SetEpoch(Time e);
 
   /**
    *
    * \return the epoch duration
    */
-  Time GetEpoch () const;
+  Time GetEpoch() const;
 
   /**
    * Notifies the stats calculator that an uplink transmission has occurred.
@@ -164,7 +164,7 @@ public:
    * @param lcid LCID through which the PDU has been transmitted
    * @param packetSize size of the PDU in bytes
    */
-  void UlTxPdu (uint16_t cellId, uint64_t imsi, uint16_t rnti, uint8_t lcid, uint32_t packetSize);
+  void UlTxPdu(uint16_t cellId, uint64_t imsi, uint16_t rnti, uint8_t lcid, uint32_t packetSize);
 
   /**
    * Notifies the stats calculator that an uplink reception has occurred.
@@ -175,12 +175,12 @@ public:
    * @param packetSize size of the PDU in bytes
    * @param delay RLC to RLC delay in nanoseconds
    */
-  void UlRxPdu (uint16_t cellId,
-                uint64_t imsi,
-                uint16_t rnti,
-                uint8_t lcid,
-                uint32_t packetSize,
-                uint64_t delay);
+  void UlRxPdu(uint16_t cellId,
+               uint64_t imsi,
+               uint16_t rnti,
+               uint8_t lcid,
+               uint32_t packetSize,
+               uint64_t delay);
 
   /**
    * Notifies the stats calculator that an downlink transmission has occurred.
@@ -190,7 +190,7 @@ public:
    * @param lcid LCID through which the PDU has been transmitted
    * @param packetSize size of the PDU in bytes
    */
-  void DlTxPdu (uint16_t cellId, uint64_t imsi, uint16_t rnti, uint8_t lcid, uint32_t packetSize);
+  void DlTxPdu(uint16_t cellId, uint64_t imsi, uint16_t rnti, uint8_t lcid, uint32_t packetSize);
 
   /**
    * Notifies the stats calculator that an downlink reception has occurred.
@@ -201,12 +201,12 @@ public:
    * @param packetSize size of the PDU in bytes
    * @param delay RLC to RLC delay in nanoseconds
    */
-  void DlRxPdu (uint16_t cellId,
-                uint64_t imsi,
-                uint16_t rnti,
-                uint8_t lcid,
-                uint32_t packetSize,
-                uint64_t delay);
+  void DlRxPdu(uint16_t cellId,
+               uint64_t imsi,
+               uint16_t rnti,
+               uint8_t lcid,
+               uint32_t packetSize,
+               uint64_t delay);
 
   /**
    * Gets the number of transmitted uplink packets.
@@ -214,7 +214,7 @@ public:
    * @param lcid LCID
    * @return number of transmitted uplink packets
    */
-  uint32_t GetUlTxPackets (uint64_t imsi, uint8_t lcid);
+  uint32_t GetUlTxPackets(uint64_t imsi, uint8_t lcid);
 
   /**
    * Gets the number of received uplink packets.
@@ -222,7 +222,7 @@ public:
    * @param lcid LCID
    * @return number of received uplink packets
    */
-  uint32_t GetUlRxPackets (uint64_t imsi, uint8_t lcid);
+  uint32_t GetUlRxPackets(uint64_t imsi, uint8_t lcid);
 
   /**
    * Gets the number of transmitted uplink data bytes.
@@ -230,7 +230,7 @@ public:
    * @param lcid LCID
    * @return number of transmitted data bytes
    */
-  uint64_t GetUlTxData (uint64_t imsi, uint8_t lcid);
+  uint64_t GetUlTxData(uint64_t imsi, uint8_t lcid);
 
   /**
    * Gets the number of received uplink data bytes.
@@ -238,7 +238,7 @@ public:
    * @param lcid LCID
    * @return number of received data bytes
    */
-  uint64_t GetUlRxData (uint64_t imsi, uint8_t lcid);
+  uint64_t GetUlRxData(uint64_t imsi, uint8_t lcid);
 
   /**
    * Gets the attached Enb cellId.
@@ -246,7 +246,7 @@ public:
    * @param lcid LCID
    * @return Enb cellId
    */
-  uint32_t GetUlCellId (uint64_t imsi, uint8_t lcid);
+  uint32_t GetUlCellId(uint64_t imsi, uint8_t lcid);
 
   /**
    * Gets the uplink RLC to RLC delay
@@ -254,7 +254,7 @@ public:
    * @param lcid LCID
    * @return RLC to RLC delay in seconds
    */
-  double GetUlDelay (uint64_t imsi, uint8_t lcid);
+  double GetUlDelay(uint64_t imsi, uint8_t lcid);
 
   /**
    * Gets the uplink RLC to RLC statistics: average, min, max and standard deviation.
@@ -262,7 +262,7 @@ public:
    * @param lcid LCID
    * @return RLC to RLC delay statistics average, min, max and standard deviation in seconds
    */
-  std::vector<double> GetUlDelayStats (uint64_t imsi, uint8_t lcid);
+  std::vector<double> GetUlDelayStats(uint64_t imsi, uint8_t lcid);
 
   /**
    * Gets the uplink PDU size statistics: average, min, max and standard deviation.
@@ -270,7 +270,7 @@ public:
    * @param lcid LCID
    * @return PDU size statistics average, min, max and standard deviation in seconds
    */
-  std::vector<double> GetUlPduSizeStats (uint64_t imsi, uint8_t lcid);
+  std::vector<double> GetUlPduSizeStats(uint64_t imsi, uint8_t lcid);
 
   /**
    * Gets the number of transmitted downlink data bytes.
@@ -278,7 +278,7 @@ public:
    * @param lcid LCID
    * @return number of transmitted data bytes
    */
-  uint32_t GetDlTxPackets (uint64_t imsi, uint8_t lcid);
+  uint32_t GetDlTxPackets(uint64_t imsi, uint8_t lcid);
 
   /**
    * Gets the number of received downlink data bytes.
@@ -286,7 +286,7 @@ public:
    * @param lcid LCID
    * @return number of received data bytes
    */
-  uint32_t GetDlRxPackets (uint64_t imsi, uint8_t lcid);
+  uint32_t GetDlRxPackets(uint64_t imsi, uint8_t lcid);
 
   /**
    * Gets the number of transmitted downlink data bytes.
@@ -294,7 +294,7 @@ public:
    * @param lcid LCID
    * @return number of transmitted data bytes
    */
-  uint64_t GetDlTxData (uint64_t imsi, uint8_t lcid);
+  uint64_t GetDlTxData(uint64_t imsi, uint8_t lcid);
 
   /**
    * Gets the number of received downlink data bytes.
@@ -302,7 +302,7 @@ public:
    * @param lcid LCID
    * @return number of received data bytes
    */
-  uint64_t GetDlRxData (uint64_t imsi, uint8_t lcid);
+  uint64_t GetDlRxData(uint64_t imsi, uint8_t lcid);
 
   /**
    * Gets the attached Enb cellId.
@@ -310,7 +310,7 @@ public:
    * @param lcid LCID
    * @return Enb cellId
    */
-  uint32_t GetDlCellId (uint64_t imsi, uint8_t lcid);
+  uint32_t GetDlCellId(uint64_t imsi, uint8_t lcid);
 
   /**
    * Gets the downlink RLC to RLC delay
@@ -318,7 +318,7 @@ public:
    * @param lcid LCID
    * @return RLC to RLC delay in seconds
    */
-  double GetDlDelay (uint64_t imsi, uint8_t lcid);
+  double GetDlDelay(uint64_t imsi, uint8_t lcid);
 
   /**
    * Gets the downlink RLC to RLC statistics: average, min, max and standard deviation.
@@ -326,7 +326,7 @@ public:
    * @param lcid LCID
    * @return RLC to RLC delay statistics average, min, max and standard deviation in seconds
    */
-  std::vector<double> GetDlDelayStats (uint64_t imsi, uint8_t lcid);
+  std::vector<double> GetDlDelayStats(uint64_t imsi, uint8_t lcid);
 
   /**
    * Gets the downlink PDU size statistics: average, min, max and standard deviation.
@@ -334,7 +334,7 @@ public:
    * @param lcid LCID
    * @return PDU size statistics average, min, max and standard deviation in seconds
    */
-  std::vector<double> GetDlPduSizeStats (uint64_t imsi, uint8_t lcid);
+  std::vector<double> GetDlPduSizeStats(uint64_t imsi, uint8_t lcid);
 
 private:
   /**
@@ -343,39 +343,39 @@ private:
    * it opens output files and write columns descriptions.
    * During next calls it opens output files in append mode.
    */
-  void ShowResults (void);
+  void ShowResults(void);
 
   /**
    * Writes collected statistics to UL output file and
    * closes UL output file.
    * @param outFile ofstream for UL statistics
    */
-  void WriteUlResults (std::ofstream& outFile);
+  void WriteUlResults(std::ofstream& outFile);
 
   /**
    * Writes collected statistics to DL output file and
    * closes DL output file.
    * @param outFile ofstream for DL statistics
    */
-  void WriteDlResults (std::ofstream& outFile);
+  void WriteDlResults(std::ofstream& outFile);
 
   /**
    * Erases collected statistics
    */
-  void ResetResults (void);
+  void ResetResults(void);
 
   /**
    * Reschedules EndEpoch event. Usually used after
    * execution of SetStartTime() or SetEpoch()
    */
-  void RescheduleEndEpoch ();
+  void RescheduleEndEpoch();
 
   /**
    * Function called in every endEpochEvent. It calls
    * ShowResults() to write statistics to output files
    * and ResetResults() to clear collected statistics.
    */
-  void EndEpoch (void);
+  void EndEpoch(void);
 
   EventId m_endEpochEvent; //!< Event id for next end epoch event
 

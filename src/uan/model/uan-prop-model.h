@@ -45,25 +45,25 @@ public:
   /**
    * Default constructor.  Creates Tap with delay=0, amp=0
    */
-  Tap ();
+  Tap();
   /**
    * Constructor
    *
    * \param delay Time delay (usually from first arrival) of signal
    * \param amp Complex amplitude of arrival
    */
-  Tap (Time delay, std::complex<double> amp);
+  Tap(Time delay, std::complex<double> amp);
   /**
    * Get the complex amplitude of arrival.
    *
    * \return The amplitude.
    */
-  std::complex<double> GetAmp (void) const;
+  std::complex<double> GetAmp(void) const;
   /**
    * Get the delay time, usually from first arrival of signal.
    * \return The time delay.
    */
-  Time GetDelay (void) const;
+  Time GetDelay(void) const;
 
 private:
   std::complex<double> m_amplitude; //!< The amplitude.
@@ -97,30 +97,30 @@ public:
   /**
    * Create empty PDP object.
    */
-  UanPdp ();
+  UanPdp();
   /**
    * Create PDP object from a vector of Tap objects.
    *
    * \param taps Taps to include in this PDP.
    * \param resolution Resolution of PDP object.
    */
-  UanPdp (std::vector<Tap> taps, Time resolution);
+  UanPdp(std::vector<Tap> taps, Time resolution);
   /**
    * Create PDP object from vector of arrival amplitudes.
    *
    * \param arrivals  Vector of complex amplitude arrivals.
    * \param resolution Time duration between arrivals in vector.
    */
-  UanPdp (std::vector<std::complex<double>> arrivals, Time resolution);
+  UanPdp(std::vector<std::complex<double>> arrivals, Time resolution);
   /**
    * Create PDP object from real valued arrival amplitudes.
    *
    * \param arrivals Vector of real valued arrivals.
    * \param resolution Time duration between arrivals in vector.
    */
-  UanPdp (std::vector<double> arrivals, Time resolution);
+  UanPdp(std::vector<double> arrivals, Time resolution);
   /** Dummy destructor, see DoDispose. */
-  ~UanPdp ();
+  ~UanPdp();
 
   /**
    * Set the arrival value for a tap.
@@ -132,50 +132,50 @@ public:
    * \param arrival Complex arrival value.
    * \param index Index of arrival.
    */
-  void SetTap (std::complex<double> arrival, uint32_t index);
+  void SetTap(std::complex<double> arrival, uint32_t index);
   /**
    * Resize the tap vector.
    *
    * \param nTaps Number of taps in this PDP
    */
-  void SetNTaps (uint32_t nTaps);
+  void SetNTaps(uint32_t nTaps);
   /**
    * Set the time duration (resolution) between arrivals.
    *
    * \param resolution The resolution.
    */
-  void SetResolution (Time resolution);
+  void SetResolution(Time resolution);
   /**
    * Get the beginning of the tap vector.
    *
    * \return Iterator positioned at first arrival.
    */
-  Iterator GetBegin (void) const;
+  Iterator GetBegin(void) const;
   /**
    * Get the end of the tap list (one beyond the last entry).
    *
    * \return Iterator positioned after last arrival
    */
-  Iterator GetEnd (void) const;
+  Iterator GetEnd(void) const;
   /**
    * Get the number of taps.
    *
    * \return Number of taps in PDP.
    */
-  uint32_t GetNTaps (void) const;
+  uint32_t GetNTaps(void) const;
   /**
    * Get the Tap at the specified delay index.
    *
    * \param i Index number of tap to return (0 based).
    * \return Tap object at index i.
    */
-  const Tap& GetTap (uint32_t i) const;
+  const Tap& GetTap(uint32_t i) const;
   /**
    * Get the delay time resolution (time duration between arrivals).
    *
    * \return Resolution of PDP.
    */
-  Time GetResolution (void) const;
+  Time GetResolution(void) const;
   /**
    * Compute the non-coherent sum of tap amplitudes
    * between a start and end time.
@@ -189,7 +189,7 @@ public:
    * \param end Time value to end summing arrivals.
    * \return Non-coherent sum of arrivals between two time values.
    */
-  double SumTapsNc (Time begin, Time end) const;
+  double SumTapsNc(Time begin, Time end) const;
   /**
    * Compute the coherent sum of tap amplitudes
    * between a start and end time.
@@ -203,7 +203,7 @@ public:
    * \param end Time value to end summing arrivals.
    * \return Coherent sum of arrivals between two time values.
    */
-  std::complex<double> SumTapsC (Time begin, Time end) const;
+  std::complex<double> SumTapsC(Time begin, Time end) const;
   /**
    * Compute the non-coherent sum of tap amplitudes
    * starting after a delay from the maximum amplitude
@@ -217,7 +217,7 @@ public:
    * \param duration Time duration to sum arrivals for.
    * \return Non-coherent sum of arrivals after max in given window.
    */
-  double SumTapsFromMaxNc (Time delay, Time duration) const;
+  double SumTapsFromMaxNc(Time delay, Time duration) const;
   /**
    * Compute the coherent sum of tap amplitudes
    * starting after a delay from the maximum amplitude
@@ -231,23 +231,23 @@ public:
    * \param duration Time duration to sum arrivals for.
    * \return Coherent sum of arrivals after max in given window.
    */
-  std::complex<double> SumTapsFromMaxC (Time delay, Time duration) const;
+  std::complex<double> SumTapsFromMaxC(Time delay, Time duration) const;
   /**
    * Creates a new UanPdp normalized to its non coherent sum.
    * \see SumTapsNc
    * \returns the new PDP
    */
-  UanPdp NormalizeToSumNc (void) const;
+  UanPdp NormalizeToSumNc(void) const;
   /**
    * Get a unit impulse PDP at time 0.
    *
    * \return The unit impulse.
    */
-  static UanPdp CreateImpulsePdp (void);
+  static UanPdp CreateImpulsePdp(void);
 
 private:
-  friend std::ostream& operator<< (std::ostream& os, const UanPdp& pdp);
-  friend std::istream& operator>> (std::istream& is, UanPdp& pdp);
+  friend std::ostream& operator<<(std::ostream& os, const UanPdp& pdp);
+  friend std::istream& operator>>(std::istream& is, UanPdp& pdp);
 
   std::vector<Tap> m_taps; //!< The vector of Taps.
   Time m_resolution;       //!< The time resolution.
@@ -263,7 +263,7 @@ private:
  * \param pdp The PDP.
  * \return The output stream.
  */
-std::ostream& operator<< (std::ostream& os, const UanPdp& pdp);
+std::ostream& operator<<(std::ostream& os, const UanPdp& pdp);
 /**
  * \ingroup uan
  *
@@ -273,7 +273,7 @@ std::ostream& operator<< (std::ostream& os, const UanPdp& pdp);
  * \param pdp The PDP variable to set.
  * \return The input stream.
  */
-std::istream& operator>> (std::istream& is, UanPdp& pdp);
+std::istream& operator>>(std::istream& is, UanPdp& pdp);
 
 /**
  * \ingroup uan
@@ -287,7 +287,7 @@ public:
    * Register this type.
    * \return The object TypeId.
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
   /**
    * Computes pathloss between nodes a and b.
@@ -297,7 +297,7 @@ public:
    * \param txMode TX mode of transmission between a and b
    * \return Pathloss in dB re 1 uPa
    */
-  virtual double GetPathLossDb (Ptr<MobilityModel> a, Ptr<MobilityModel> b, UanTxMode txMode) = 0;
+  virtual double GetPathLossDb(Ptr<MobilityModel> a, Ptr<MobilityModel> b, UanTxMode txMode) = 0;
 
   /**
    * Get the PDP for the path between two nodes.
@@ -307,7 +307,7 @@ public:
    * \param mode TX mode of transmission from a to b.
    * \return PDP for link between nodes a and b.
    */
-  virtual UanPdp GetPdp (Ptr<MobilityModel> a, Ptr<MobilityModel> b, UanTxMode mode) = 0;
+  virtual UanPdp GetPdp(Ptr<MobilityModel> a, Ptr<MobilityModel> b, UanTxMode mode) = 0;
   /**
    * Finds propagation delay between nodes a and b.
    *
@@ -316,12 +316,12 @@ public:
    * \param mode TX mode of transmission.
    * \return Propagation delay.
    */
-  virtual Time GetDelay (Ptr<MobilityModel> a, Ptr<MobilityModel> b, UanTxMode mode) = 0;
+  virtual Time GetDelay(Ptr<MobilityModel> a, Ptr<MobilityModel> b, UanTxMode mode) = 0;
 
   /** Clear all pointer references. */
-  virtual void Clear (void);
+  virtual void Clear(void);
 
-  virtual void DoDispose (void);
+  virtual void DoDispose(void);
 
 }; // class UanPropModel
 

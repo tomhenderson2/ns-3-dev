@@ -40,39 +40,39 @@ namespace ns3
 class LteRlcTm : public LteRlc
 {
 public:
-  LteRlcTm ();
-  virtual ~LteRlcTm ();
+  LteRlcTm();
+  virtual ~LteRlcTm();
   /**
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
-  virtual void DoDispose ();
+  static TypeId GetTypeId(void);
+  virtual void DoDispose();
 
   /**
    * RLC SAP
    *
    * \param p packet
    */
-  virtual void DoTransmitPdcpPdu (Ptr<Packet> p);
+  virtual void DoTransmitPdcpPdu(Ptr<Packet> p);
 
   /**
    * MAC SAP
    *
    * \param txOpParams the LteMacSapUser::TxOpportunityParameters
    */
-  virtual void DoNotifyTxOpportunity (LteMacSapUser::TxOpportunityParameters txOpParams);
+  virtual void DoNotifyTxOpportunity(LteMacSapUser::TxOpportunityParameters txOpParams);
   /**
    * Notify HARQ deliver failure
    */
-  virtual void DoNotifyHarqDeliveryFailure ();
-  virtual void DoReceivePdu (LteMacSapUser::ReceivePduParameters rxPduParams);
+  virtual void DoNotifyHarqDeliveryFailure();
+  virtual void DoReceivePdu(LteMacSapUser::ReceivePduParameters rxPduParams);
 
 private:
   /// Expire RBS timer function
-  void ExpireRbsTimer (void);
+  void ExpireRbsTimer(void);
   /// Report buffer status
-  void DoReportBufferStatus ();
+  void DoReportBufferStatus();
 
 private:
   /**
@@ -85,13 +85,13 @@ private:
      * \param pdu the PDU
      * \param time the arrival time
      */
-    TxPdu (const Ptr<Packet>& pdu, const Time& time)
-        : m_pdu (pdu),
-          m_waitingSince (time)
+    TxPdu(const Ptr<Packet>& pdu, const Time& time)
+        : m_pdu(pdu),
+          m_waitingSince(time)
     {
     }
 
-    TxPdu () = delete;
+    TxPdu() = delete;
 
     Ptr<Packet> m_pdu;   ///< PDU
     Time m_waitingSince; ///< Layer arrival time

@@ -78,7 +78,7 @@ public:
    * \param rhs right operand
    * \returns true if the two operands are identical
    */
-  friend bool operator== (const SpectrumModel& lhs, const SpectrumModel& rhs);
+  friend bool operator==(const SpectrumModel& lhs, const SpectrumModel& rhs);
 
   /**
    * This constructs a SpectrumModel based on a given set of frequencies,
@@ -89,7 +89,7 @@ public:
    *
    * @param centerFreqs the vector of center frequencies.
    */
-  SpectrumModel (const std::vector<double>& centerFreqs);
+  SpectrumModel(const std::vector<double>& centerFreqs);
 
   /**
    * This constructs a SpectrumModel based on the explicit values of
@@ -97,7 +97,7 @@ public:
    *
    * @param bands the vector of bands for this model
    */
-  SpectrumModel (const Bands& bands);
+  SpectrumModel(const Bands& bands);
 
   /**
    * This constructs a SpectrumModel based on the explicit values of
@@ -106,32 +106,32 @@ public:
    *
    * @param bands the vector of bands for this model
    */
-  SpectrumModel (Bands&& bands);
+  SpectrumModel(Bands&& bands);
 
   /**
    *
    * @return the number of frequencies in this SpectrumModel
    */
-  size_t GetNumBands () const;
+  size_t GetNumBands() const;
 
   /**
    *
    * @return the unique id of this SpectrumModel
    */
-  SpectrumModelUid_t GetUid () const;
+  SpectrumModelUid_t GetUid() const;
 
   /**
    * Const Iterator to the model Bands container start.
    *
    * @return a const iterator to the start of the vector of bands
    */
-  Bands::const_iterator Begin () const;
+  Bands::const_iterator Begin() const;
   /**
    * Const Iterator to the model Bands container end.
    *
    * @return a const iterator to past-the-end of the vector of bands
    */
-  Bands::const_iterator End () const;
+  Bands::const_iterator End() const;
 
   /**
    * Check if another SpectrumModels has bands orthogonal to our bands.
@@ -139,7 +139,7 @@ public:
    * \param other another SpectrumModel
    * \returns true if bands are orthogonal
    */
-  bool IsOrthogonal (const SpectrumModel& other) const;
+  bool IsOrthogonal(const SpectrumModel& other) const;
 
 private:
   Bands m_bands;            //!< Actual definition of frequency bands within this SpectrumModel

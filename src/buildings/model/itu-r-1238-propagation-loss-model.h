@@ -40,7 +40,7 @@ public:
    * \brief Get the type ID.
    * \return The object TypeId.
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
   /**
    *
@@ -51,13 +51,12 @@ public:
    * \return the loss in dBm for the propagation between
    * the two given mobility models
    */
-  double GetLoss (Ptr<MobilityModel> a, Ptr<MobilityModel> b) const;
+  double GetLoss(Ptr<MobilityModel> a, Ptr<MobilityModel> b) const;
 
 private:
   // inherited from PropagationLossModel
-  virtual double
-  DoCalcRxPower (double txPowerDbm, Ptr<MobilityModel> a, Ptr<MobilityModel> b) const;
-  virtual int64_t DoAssignStreams (int64_t stream);
+  virtual double DoCalcRxPower(double txPowerDbm, Ptr<MobilityModel> a, Ptr<MobilityModel> b) const;
+  virtual int64_t DoAssignStreams(int64_t stream);
 
   double m_frequency; ///< frequency in MHz
 };

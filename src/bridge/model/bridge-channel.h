@@ -48,23 +48,23 @@ public:
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
-  BridgeChannel ();
-  virtual ~BridgeChannel ();
+  static TypeId GetTypeId(void);
+  BridgeChannel();
+  virtual ~BridgeChannel();
 
   // Delete copy constructor and assignment operator to avoid misuse
-  BridgeChannel (const BridgeChannel&) = delete;
-  BridgeChannel& operator= (const BridgeChannel&) = delete;
+  BridgeChannel(const BridgeChannel&) = delete;
+  BridgeChannel& operator=(const BridgeChannel&) = delete;
 
   /**
    * Adds a channel to the bridged pool
    * \param bridgedChannel  the channel to add to the pool
    */
-  void AddChannel (Ptr<Channel> bridgedChannel);
+  void AddChannel(Ptr<Channel> bridgedChannel);
 
   // virtual methods implementation, from Channel
-  virtual std::size_t GetNDevices (void) const;
-  virtual Ptr<NetDevice> GetDevice (std::size_t i) const;
+  virtual std::size_t GetNDevices(void) const;
+  virtual Ptr<NetDevice> GetDevice(std::size_t i) const;
 
 private:
   std::vector<Ptr<Channel>> m_bridgedChannels; //!< pool of bridged channels

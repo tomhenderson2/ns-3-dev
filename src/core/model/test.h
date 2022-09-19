@@ -76,13 +76,12 @@ namespace tests
  */
 #define ASSERT_ON_FAILURE                                                                          \
   do                                                                                               \
+  {                                                                                                \
+    if (MustAssertOnFailure())                                                                     \
     {                                                                                              \
-      if (MustAssertOnFailure ())                                                                  \
-        {                                                                                          \
-          *(volatile int*)0 = 0;                                                                   \
-        }                                                                                          \
+      *(volatile int*)0 = 0;                                                                       \
     }                                                                                              \
-  while (false)
+  } while (false)
 
 /**
  * \ingroup testing
@@ -90,13 +89,12 @@ namespace tests
  */
 #define CONTINUE_ON_FAILURE                                                                        \
   do                                                                                               \
+  {                                                                                                \
+    if (!MustContinueOnFailure())                                                                  \
     {                                                                                              \
-      if (!MustContinueOnFailure ())                                                               \
-        {                                                                                          \
-          return;                                                                                  \
-        }                                                                                          \
+      return;                                                                                      \
     }                                                                                              \
-  while (false)
+  } while (false)
 
 /**
  * \ingroup testing
@@ -104,13 +102,12 @@ namespace tests
  */
 #define CONTINUE_ON_FAILURE_RETURNS_BOOL                                                           \
   do                                                                                               \
+  {                                                                                                \
+    if (!MustContinueOnFailure())                                                                  \
     {                                                                                              \
-      if (!MustContinueOnFailure ())                                                               \
-        {                                                                                          \
-          return IsStatusFailure ();                                                               \
-        }                                                                                          \
+      return IsStatusFailure();                                                                    \
     }                                                                                              \
-  while (false)
+  } while (false)
 
 // ===========================================================================
 // Test for equality (generic version)
@@ -147,27 +144,25 @@ namespace tests
  */
 #define NS_TEST_ASSERT_MSG_EQ(actual, limit, msg)                                                  \
   do                                                                                               \
+  {                                                                                                \
+    if (!((actual) == (limit)))                                                                    \
     {                                                                                              \
-      if (!((actual) == (limit)))                                                                  \
-        {                                                                                          \
-          ASSERT_ON_FAILURE;                                                                       \
-          std::ostringstream msgStream;                                                            \
-          msgStream << msg;                                                                        \
-          std::ostringstream actualStream;                                                         \
-          actualStream << actual;                                                                  \
-          std::ostringstream limitStream;                                                          \
-          limitStream << limit;                                                                    \
-          ReportTestFailure (std::string (#actual) + " (actual) == " + std::string (#limit)        \
-                                 + " (limit)",                                                     \
-                             actualStream.str (),                                                  \
-                             limitStream.str (),                                                   \
-                             msgStream.str (),                                                     \
-                             __FILE__,                                                             \
-                             __LINE__);                                                            \
-          CONTINUE_ON_FAILURE;                                                                     \
-        }                                                                                          \
+      ASSERT_ON_FAILURE;                                                                           \
+      std::ostringstream msgStream;                                                                \
+      msgStream << msg;                                                                            \
+      std::ostringstream actualStream;                                                             \
+      actualStream << actual;                                                                      \
+      std::ostringstream limitStream;                                                              \
+      limitStream << limit;                                                                        \
+      ReportTestFailure(std::string(#actual) + " (actual) == " + std::string(#limit) + " (limit)", \
+                        actualStream.str(),                                                        \
+                        limitStream.str(),                                                         \
+                        msgStream.str(),                                                           \
+                        __FILE__,                                                                  \
+                        __LINE__);                                                                 \
+      CONTINUE_ON_FAILURE;                                                                         \
     }                                                                                              \
-  while (false)
+  } while (false)
 
 /**
  * \ingroup testing
@@ -203,27 +198,25 @@ namespace tests
  */
 #define NS_TEST_ASSERT_MSG_EQ_RETURNS_BOOL(actual, limit, msg)                                     \
   do                                                                                               \
+  {                                                                                                \
+    if (!((actual) == (limit)))                                                                    \
     {                                                                                              \
-      if (!((actual) == (limit)))                                                                  \
-        {                                                                                          \
-          ASSERT_ON_FAILURE;                                                                       \
-          std::ostringstream msgStream;                                                            \
-          msgStream << msg;                                                                        \
-          std::ostringstream actualStream;                                                         \
-          actualStream << actual;                                                                  \
-          std::ostringstream limitStream;                                                          \
-          limitStream << limit;                                                                    \
-          ReportTestFailure (std::string (#actual) + " (actual) == " + std::string (#limit)        \
-                                 + " (limit)",                                                     \
-                             actualStream.str (),                                                  \
-                             limitStream.str (),                                                   \
-                             msgStream.str (),                                                     \
-                             __FILE__,                                                             \
-                             __LINE__);                                                            \
-          CONTINUE_ON_FAILURE_RETURNS_BOOL;                                                        \
-        }                                                                                          \
+      ASSERT_ON_FAILURE;                                                                           \
+      std::ostringstream msgStream;                                                                \
+      msgStream << msg;                                                                            \
+      std::ostringstream actualStream;                                                             \
+      actualStream << actual;                                                                      \
+      std::ostringstream limitStream;                                                              \
+      limitStream << limit;                                                                        \
+      ReportTestFailure(std::string(#actual) + " (actual) == " + std::string(#limit) + " (limit)", \
+                        actualStream.str(),                                                        \
+                        limitStream.str(),                                                         \
+                        msgStream.str(),                                                           \
+                        __FILE__,                                                                  \
+                        __LINE__);                                                                 \
+      CONTINUE_ON_FAILURE_RETURNS_BOOL;                                                            \
     }                                                                                              \
-  while (false)
+  } while (false)
 
 /**
  * \ingroup testing
@@ -256,26 +249,24 @@ namespace tests
  */
 #define NS_TEST_EXPECT_MSG_EQ(actual, limit, msg)                                                  \
   do                                                                                               \
+  {                                                                                                \
+    if (!((actual) == (limit)))                                                                    \
     {                                                                                              \
-      if (!((actual) == (limit)))                                                                  \
-        {                                                                                          \
-          ASSERT_ON_FAILURE;                                                                       \
-          std::ostringstream msgStream;                                                            \
-          msgStream << msg;                                                                        \
-          std::ostringstream actualStream;                                                         \
-          actualStream << actual;                                                                  \
-          std::ostringstream limitStream;                                                          \
-          limitStream << limit;                                                                    \
-          ReportTestFailure (std::string (#actual) + " (actual) == " + std::string (#limit)        \
-                                 + " (limit)",                                                     \
-                             actualStream.str (),                                                  \
-                             limitStream.str (),                                                   \
-                             msgStream.str (),                                                     \
-                             __FILE__,                                                             \
-                             __LINE__);                                                            \
-        }                                                                                          \
+      ASSERT_ON_FAILURE;                                                                           \
+      std::ostringstream msgStream;                                                                \
+      msgStream << msg;                                                                            \
+      std::ostringstream actualStream;                                                             \
+      actualStream << actual;                                                                      \
+      std::ostringstream limitStream;                                                              \
+      limitStream << limit;                                                                        \
+      ReportTestFailure(std::string(#actual) + " (actual) == " + std::string(#limit) + " (limit)", \
+                        actualStream.str(),                                                        \
+                        limitStream.str(),                                                         \
+                        msgStream.str(),                                                           \
+                        __FILE__,                                                                  \
+                        __LINE__);                                                                 \
     }                                                                                              \
-  while (false)
+  } while (false)
 
 // ===========================================================================
 // Test for equality with a provided tolerance (use for floating point
@@ -343,30 +334,28 @@ namespace tests
  */
 #define NS_TEST_ASSERT_MSG_EQ_TOL(actual, limit, tol, msg)                                         \
   do                                                                                               \
+  {                                                                                                \
+    if ((actual) > (limit) + (tol) || (actual) < (limit) - (tol))                                  \
     {                                                                                              \
-      if ((actual) > (limit) + (tol) || (actual) < (limit) - (tol))                                \
-        {                                                                                          \
-          ASSERT_ON_FAILURE;                                                                       \
-          std::ostringstream msgStream;                                                            \
-          msgStream << msg;                                                                        \
-          std::ostringstream actualStream;                                                         \
-          actualStream << actual;                                                                  \
-          std::ostringstream limitStream;                                                          \
-          limitStream << limit << " +- " << tol;                                                   \
-          std::ostringstream condStream;                                                           \
-          condStream << #actual << " (actual) < " << #limit << " (limit) + " << #tol               \
-                     << " (tol) && " << #actual << " (actual) > " << #limit << " (limit) - "       \
-                     << #tol << " (tol)";                                                          \
-          ReportTestFailure (condStream.str (),                                                    \
-                             actualStream.str (),                                                  \
-                             limitStream.str (),                                                   \
-                             msgStream.str (),                                                     \
-                             __FILE__,                                                             \
-                             __LINE__);                                                            \
-          CONTINUE_ON_FAILURE;                                                                     \
-        }                                                                                          \
+      ASSERT_ON_FAILURE;                                                                           \
+      std::ostringstream msgStream;                                                                \
+      msgStream << msg;                                                                            \
+      std::ostringstream actualStream;                                                             \
+      actualStream << actual;                                                                      \
+      std::ostringstream limitStream;                                                              \
+      limitStream << limit << " +- " << tol;                                                       \
+      std::ostringstream condStream;                                                               \
+      condStream << #actual << " (actual) < " << #limit << " (limit) + " << #tol << " (tol) && "   \
+                 << #actual << " (actual) > " << #limit << " (limit) - " << #tol << " (tol)";      \
+      ReportTestFailure(condStream.str(),                                                          \
+                        actualStream.str(),                                                        \
+                        limitStream.str(),                                                         \
+                        msgStream.str(),                                                           \
+                        __FILE__,                                                                  \
+                        __LINE__);                                                                 \
+      CONTINUE_ON_FAILURE;                                                                         \
     }                                                                                              \
-  while (false)
+  } while (false)
 
 /**
  * \ingroup testing
@@ -432,30 +421,28 @@ namespace tests
  */
 #define NS_TEST_ASSERT_MSG_EQ_TOL_RETURNS_BOOL(actual, limit, tol, msg)                            \
   do                                                                                               \
+  {                                                                                                \
+    if ((actual) > (limit) + (tol) || (actual) < (limit) - (tol))                                  \
     {                                                                                              \
-      if ((actual) > (limit) + (tol) || (actual) < (limit) - (tol))                                \
-        {                                                                                          \
-          ASSERT_ON_FAILURE;                                                                       \
-          std::ostringstream msgStream;                                                            \
-          msgStream << msg;                                                                        \
-          std::ostringstream actualStream;                                                         \
-          actualStream << actual;                                                                  \
-          std::ostringstream limitStream;                                                          \
-          limitStream << limit << " +- " << tol;                                                   \
-          std::ostringstream condStream;                                                           \
-          condStream << #actual << " (actual) < " << #limit << " (limit) + " << #tol               \
-                     << " (tol) && " << #actual << " (actual) > " << #limit << " (limit) - "       \
-                     << #tol << " (tol)";                                                          \
-          ReportTestFailure (condStream.str (),                                                    \
-                             actualStream.str (),                                                  \
-                             limitStream.str (),                                                   \
-                             msgStream.str (),                                                     \
-                             __FILE__,                                                             \
-                             __LINE__);                                                            \
-          CONTINUE_ON_FAILURE_RETURNS_BOOL;                                                        \
-        }                                                                                          \
+      ASSERT_ON_FAILURE;                                                                           \
+      std::ostringstream msgStream;                                                                \
+      msgStream << msg;                                                                            \
+      std::ostringstream actualStream;                                                             \
+      actualStream << actual;                                                                      \
+      std::ostringstream limitStream;                                                              \
+      limitStream << limit << " +- " << tol;                                                       \
+      std::ostringstream condStream;                                                               \
+      condStream << #actual << " (actual) < " << #limit << " (limit) + " << #tol << " (tol) && "   \
+                 << #actual << " (actual) > " << #limit << " (limit) - " << #tol << " (tol)";      \
+      ReportTestFailure(condStream.str(),                                                          \
+                        actualStream.str(),                                                        \
+                        limitStream.str(),                                                         \
+                        msgStream.str(),                                                           \
+                        __FILE__,                                                                  \
+                        __LINE__);                                                                 \
+      CONTINUE_ON_FAILURE_RETURNS_BOOL;                                                            \
     }                                                                                              \
-  while (false)
+  } while (false)
 
 /**
  * \ingroup testing
@@ -518,29 +505,27 @@ namespace tests
  */
 #define NS_TEST_EXPECT_MSG_EQ_TOL(actual, limit, tol, msg)                                         \
   do                                                                                               \
+  {                                                                                                \
+    if ((actual) > (limit) + (tol) || (actual) < (limit) - (tol))                                  \
     {                                                                                              \
-      if ((actual) > (limit) + (tol) || (actual) < (limit) - (tol))                                \
-        {                                                                                          \
-          ASSERT_ON_FAILURE;                                                                       \
-          std::ostringstream msgStream;                                                            \
-          msgStream << msg;                                                                        \
-          std::ostringstream actualStream;                                                         \
-          actualStream << actual;                                                                  \
-          std::ostringstream limitStream;                                                          \
-          limitStream << limit << " +- " << tol;                                                   \
-          std::ostringstream condStream;                                                           \
-          condStream << #actual << " (actual) < " << #limit << " (limit) + " << #tol               \
-                     << " (tol) && " << #actual << " (actual) > " << #limit << " (limit) - "       \
-                     << #tol << " (tol)";                                                          \
-          ReportTestFailure (condStream.str (),                                                    \
-                             actualStream.str (),                                                  \
-                             limitStream.str (),                                                   \
-                             msgStream.str (),                                                     \
-                             __FILE__,                                                             \
-                             __LINE__);                                                            \
-        }                                                                                          \
+      ASSERT_ON_FAILURE;                                                                           \
+      std::ostringstream msgStream;                                                                \
+      msgStream << msg;                                                                            \
+      std::ostringstream actualStream;                                                             \
+      actualStream << actual;                                                                      \
+      std::ostringstream limitStream;                                                              \
+      limitStream << limit << " +- " << tol;                                                       \
+      std::ostringstream condStream;                                                               \
+      condStream << #actual << " (actual) < " << #limit << " (limit) + " << #tol << " (tol) && "   \
+                 << #actual << " (actual) > " << #limit << " (limit) - " << #tol << " (tol)";      \
+      ReportTestFailure(condStream.str(),                                                          \
+                        actualStream.str(),                                                        \
+                        limitStream.str(),                                                         \
+                        msgStream.str(),                                                           \
+                        __FILE__,                                                                  \
+                        __LINE__);                                                                 \
     }                                                                                              \
-  while (false)
+  } while (false)
 
 // ===========================================================================
 // Test for inequality
@@ -573,27 +558,25 @@ namespace tests
  */
 #define NS_TEST_ASSERT_MSG_NE(actual, limit, msg)                                                  \
   do                                                                                               \
+  {                                                                                                \
+    if (!((actual) != (limit)))                                                                    \
     {                                                                                              \
-      if (!((actual) != (limit)))                                                                  \
-        {                                                                                          \
-          ASSERT_ON_FAILURE;                                                                       \
-          std::ostringstream msgStream;                                                            \
-          msgStream << msg;                                                                        \
-          std::ostringstream actualStream;                                                         \
-          actualStream << actual;                                                                  \
-          std::ostringstream limitStream;                                                          \
-          limitStream << limit;                                                                    \
-          ReportTestFailure (std::string (#actual) + " (actual) != " + std::string (#limit)        \
-                                 + " (limit)",                                                     \
-                             actualStream.str (),                                                  \
-                             limitStream.str (),                                                   \
-                             msgStream.str (),                                                     \
-                             __FILE__,                                                             \
-                             __LINE__);                                                            \
-          CONTINUE_ON_FAILURE;                                                                     \
-        }                                                                                          \
+      ASSERT_ON_FAILURE;                                                                           \
+      std::ostringstream msgStream;                                                                \
+      msgStream << msg;                                                                            \
+      std::ostringstream actualStream;                                                             \
+      actualStream << actual;                                                                      \
+      std::ostringstream limitStream;                                                              \
+      limitStream << limit;                                                                        \
+      ReportTestFailure(std::string(#actual) + " (actual) != " + std::string(#limit) + " (limit)", \
+                        actualStream.str(),                                                        \
+                        limitStream.str(),                                                         \
+                        msgStream.str(),                                                           \
+                        __FILE__,                                                                  \
+                        __LINE__);                                                                 \
+      CONTINUE_ON_FAILURE;                                                                         \
     }                                                                                              \
-  while (false)
+  } while (false)
 
 /**
  * \ingroup testing
@@ -625,27 +608,25 @@ namespace tests
  */
 #define NS_TEST_ASSERT_MSG_NE_RETURNS_BOOL(actual, limit, msg)                                     \
   do                                                                                               \
+  {                                                                                                \
+    if (!((actual) != (limit)))                                                                    \
     {                                                                                              \
-      if (!((actual) != (limit)))                                                                  \
-        {                                                                                          \
-          ASSERT_ON_FAILURE;                                                                       \
-          std::ostringstream msgStream;                                                            \
-          msgStream << msg;                                                                        \
-          std::ostringstream actualStream;                                                         \
-          actualStream << actual;                                                                  \
-          std::ostringstream limitStream;                                                          \
-          limitStream << limit;                                                                    \
-          ReportTestFailure (std::string (#actual) + " (actual) != " + std::string (#limit)        \
-                                 + " (limit)",                                                     \
-                             actualStream.str (),                                                  \
-                             limitStream.str (),                                                   \
-                             msgStream.str (),                                                     \
-                             __FILE__,                                                             \
-                             __LINE__);                                                            \
-          CONTINUE_ON_FAILURE_RETURNS_BOOL;                                                        \
-        }                                                                                          \
+      ASSERT_ON_FAILURE;                                                                           \
+      std::ostringstream msgStream;                                                                \
+      msgStream << msg;                                                                            \
+      std::ostringstream actualStream;                                                             \
+      actualStream << actual;                                                                      \
+      std::ostringstream limitStream;                                                              \
+      limitStream << limit;                                                                        \
+      ReportTestFailure(std::string(#actual) + " (actual) != " + std::string(#limit) + " (limit)", \
+                        actualStream.str(),                                                        \
+                        limitStream.str(),                                                         \
+                        msgStream.str(),                                                           \
+                        __FILE__,                                                                  \
+                        __LINE__);                                                                 \
+      CONTINUE_ON_FAILURE_RETURNS_BOOL;                                                            \
     }                                                                                              \
-  while (false)
+  } while (false)
 
 /**
  * \ingroup testing
@@ -677,26 +658,24 @@ namespace tests
  */
 #define NS_TEST_EXPECT_MSG_NE(actual, limit, msg)                                                  \
   do                                                                                               \
+  {                                                                                                \
+    if (!((actual) != (limit)))                                                                    \
     {                                                                                              \
-      if (!((actual) != (limit)))                                                                  \
-        {                                                                                          \
-          ASSERT_ON_FAILURE;                                                                       \
-          std::ostringstream msgStream;                                                            \
-          msgStream << msg;                                                                        \
-          std::ostringstream actualStream;                                                         \
-          actualStream << actual;                                                                  \
-          std::ostringstream limitStream;                                                          \
-          limitStream << limit;                                                                    \
-          ReportTestFailure (std::string (#actual) + " (actual) != " + std::string (#limit)        \
-                                 + " (limit)",                                                     \
-                             actualStream.str (),                                                  \
-                             limitStream.str (),                                                   \
-                             msgStream.str (),                                                     \
-                             __FILE__,                                                             \
-                             __LINE__);                                                            \
-        }                                                                                          \
+      ASSERT_ON_FAILURE;                                                                           \
+      std::ostringstream msgStream;                                                                \
+      msgStream << msg;                                                                            \
+      std::ostringstream actualStream;                                                             \
+      actualStream << actual;                                                                      \
+      std::ostringstream limitStream;                                                              \
+      limitStream << limit;                                                                        \
+      ReportTestFailure(std::string(#actual) + " (actual) != " + std::string(#limit) + " (limit)", \
+                        actualStream.str(),                                                        \
+                        limitStream.str(),                                                         \
+                        msgStream.str(),                                                           \
+                        __FILE__,                                                                  \
+                        __LINE__);                                                                 \
     }                                                                                              \
-  while (false)
+  } while (false)
 
 // ===========================================================================
 // Test for less than relation
@@ -721,27 +700,25 @@ namespace tests
  */
 #define NS_TEST_ASSERT_MSG_LT(actual, limit, msg)                                                  \
   do                                                                                               \
+  {                                                                                                \
+    if (!((actual) < (limit)))                                                                     \
     {                                                                                              \
-      if (!((actual) < (limit)))                                                                   \
-        {                                                                                          \
-          ASSERT_ON_FAILURE;                                                                       \
-          std::ostringstream msgStream;                                                            \
-          msgStream << msg;                                                                        \
-          std::ostringstream actualStream;                                                         \
-          actualStream << actual;                                                                  \
-          std::ostringstream limitStream;                                                          \
-          limitStream << limit;                                                                    \
-          ReportTestFailure (std::string (#actual) + " (actual) < " + std::string (#limit)         \
-                                 + " (limit)",                                                     \
-                             actualStream.str (),                                                  \
-                             limitStream.str (),                                                   \
-                             msgStream.str (),                                                     \
-                             __FILE__,                                                             \
-                             __LINE__);                                                            \
-          CONTINUE_ON_FAILURE;                                                                     \
-        }                                                                                          \
+      ASSERT_ON_FAILURE;                                                                           \
+      std::ostringstream msgStream;                                                                \
+      msgStream << msg;                                                                            \
+      std::ostringstream actualStream;                                                             \
+      actualStream << actual;                                                                      \
+      std::ostringstream limitStream;                                                              \
+      limitStream << limit;                                                                        \
+      ReportTestFailure(std::string(#actual) + " (actual) < " + std::string(#limit) + " (limit)",  \
+                        actualStream.str(),                                                        \
+                        limitStream.str(),                                                         \
+                        msgStream.str(),                                                           \
+                        __FILE__,                                                                  \
+                        __LINE__);                                                                 \
+      CONTINUE_ON_FAILURE;                                                                         \
     }                                                                                              \
-  while (false)
+  } while (false)
 
 /**
  * \ingroup testing
@@ -763,27 +740,25 @@ namespace tests
  */
 #define NS_TEST_ASSERT_MSG_LT_OR_EQ(actual, limit, msg)                                            \
   do                                                                                               \
+  {                                                                                                \
+    if (!((actual) <= (limit)))                                                                    \
     {                                                                                              \
-      if (!((actual) <= (limit)))                                                                  \
-        {                                                                                          \
-          ASSERT_ON_FAILURE;                                                                       \
-          std::ostringstream msgStream;                                                            \
-          msgStream << msg;                                                                        \
-          std::ostringstream actualStream;                                                         \
-          actualStream << actual;                                                                  \
-          std::ostringstream limitStream;                                                          \
-          limitStream << limit;                                                                    \
-          ReportTestFailure (std::string (#actual) + " (actual) < " + std::string (#limit)         \
-                                 + " (limit)",                                                     \
-                             actualStream.str (),                                                  \
-                             limitStream.str (),                                                   \
-                             msgStream.str (),                                                     \
-                             __FILE__,                                                             \
-                             __LINE__);                                                            \
-          CONTINUE_ON_FAILURE;                                                                     \
-        }                                                                                          \
+      ASSERT_ON_FAILURE;                                                                           \
+      std::ostringstream msgStream;                                                                \
+      msgStream << msg;                                                                            \
+      std::ostringstream actualStream;                                                             \
+      actualStream << actual;                                                                      \
+      std::ostringstream limitStream;                                                              \
+      limitStream << limit;                                                                        \
+      ReportTestFailure(std::string(#actual) + " (actual) < " + std::string(#limit) + " (limit)",  \
+                        actualStream.str(),                                                        \
+                        limitStream.str(),                                                         \
+                        msgStream.str(),                                                           \
+                        __FILE__,                                                                  \
+                        __LINE__);                                                                 \
+      CONTINUE_ON_FAILURE;                                                                         \
     }                                                                                              \
-  while (false)
+  } while (false)
 
 /**
  * \ingroup testing
@@ -804,26 +779,24 @@ namespace tests
  */
 #define NS_TEST_EXPECT_MSG_LT(actual, limit, msg)                                                  \
   do                                                                                               \
+  {                                                                                                \
+    if (!((actual) < (limit)))                                                                     \
     {                                                                                              \
-      if (!((actual) < (limit)))                                                                   \
-        {                                                                                          \
-          ASSERT_ON_FAILURE;                                                                       \
-          std::ostringstream msgStream;                                                            \
-          msgStream << msg;                                                                        \
-          std::ostringstream actualStream;                                                         \
-          actualStream << actual;                                                                  \
-          std::ostringstream limitStream;                                                          \
-          limitStream << limit;                                                                    \
-          ReportTestFailure (std::string (#actual) + " (actual) < " + std::string (#limit)         \
-                                 + " (limit)",                                                     \
-                             actualStream.str (),                                                  \
-                             limitStream.str (),                                                   \
-                             msgStream.str (),                                                     \
-                             __FILE__,                                                             \
-                             __LINE__);                                                            \
-        }                                                                                          \
+      ASSERT_ON_FAILURE;                                                                           \
+      std::ostringstream msgStream;                                                                \
+      msgStream << msg;                                                                            \
+      std::ostringstream actualStream;                                                             \
+      actualStream << actual;                                                                      \
+      std::ostringstream limitStream;                                                              \
+      limitStream << limit;                                                                        \
+      ReportTestFailure(std::string(#actual) + " (actual) < " + std::string(#limit) + " (limit)",  \
+                        actualStream.str(),                                                        \
+                        limitStream.str(),                                                         \
+                        msgStream.str(),                                                           \
+                        __FILE__,                                                                  \
+                        __LINE__);                                                                 \
     }                                                                                              \
-  while (false)
+  } while (false)
 
 /**
  * \ingroup testing
@@ -845,26 +818,24 @@ namespace tests
  */
 #define NS_TEST_EXPECT_MSG_LT_OR_EQ(actual, limit, msg)                                            \
   do                                                                                               \
+  {                                                                                                \
+    if (!((actual) <= (limit)))                                                                    \
     {                                                                                              \
-      if (!((actual) <= (limit)))                                                                  \
-        {                                                                                          \
-          ASSERT_ON_FAILURE;                                                                       \
-          std::ostringstream msgStream;                                                            \
-          msgStream << msg;                                                                        \
-          std::ostringstream actualStream;                                                         \
-          actualStream << actual;                                                                  \
-          std::ostringstream limitStream;                                                          \
-          limitStream << limit;                                                                    \
-          ReportTestFailure (std::string (#actual) + " (actual) < " + std::string (#limit)         \
-                                 + " (limit)",                                                     \
-                             actualStream.str (),                                                  \
-                             limitStream.str (),                                                   \
-                             msgStream.str (),                                                     \
-                             __FILE__,                                                             \
-                             __LINE__);                                                            \
-        }                                                                                          \
+      ASSERT_ON_FAILURE;                                                                           \
+      std::ostringstream msgStream;                                                                \
+      msgStream << msg;                                                                            \
+      std::ostringstream actualStream;                                                             \
+      actualStream << actual;                                                                      \
+      std::ostringstream limitStream;                                                              \
+      limitStream << limit;                                                                        \
+      ReportTestFailure(std::string(#actual) + " (actual) < " + std::string(#limit) + " (limit)",  \
+                        actualStream.str(),                                                        \
+                        limitStream.str(),                                                         \
+                        msgStream.str(),                                                           \
+                        __FILE__,                                                                  \
+                        __LINE__);                                                                 \
     }                                                                                              \
-  while (false)
+  } while (false)
 
 // ===========================================================================
 // Test for greater than relation
@@ -890,27 +861,25 @@ namespace tests
  */
 #define NS_TEST_ASSERT_MSG_GT(actual, limit, msg)                                                  \
   do                                                                                               \
+  {                                                                                                \
+    if (!((actual) > (limit)))                                                                     \
     {                                                                                              \
-      if (!((actual) > (limit)))                                                                   \
-        {                                                                                          \
-          ASSERT_ON_FAILURE;                                                                       \
-          std::ostringstream msgStream;                                                            \
-          msgStream << msg;                                                                        \
-          std::ostringstream actualStream;                                                         \
-          actualStream << actual;                                                                  \
-          std::ostringstream limitStream;                                                          \
-          limitStream << limit;                                                                    \
-          ReportTestFailure (std::string (#actual) + " (actual) > " + std::string (#limit)         \
-                                 + " (limit)",                                                     \
-                             actualStream.str (),                                                  \
-                             limitStream.str (),                                                   \
-                             msgStream.str (),                                                     \
-                             __FILE__,                                                             \
-                             __LINE__);                                                            \
-          CONTINUE_ON_FAILURE;                                                                     \
-        }                                                                                          \
+      ASSERT_ON_FAILURE;                                                                           \
+      std::ostringstream msgStream;                                                                \
+      msgStream << msg;                                                                            \
+      std::ostringstream actualStream;                                                             \
+      actualStream << actual;                                                                      \
+      std::ostringstream limitStream;                                                              \
+      limitStream << limit;                                                                        \
+      ReportTestFailure(std::string(#actual) + " (actual) > " + std::string(#limit) + " (limit)",  \
+                        actualStream.str(),                                                        \
+                        limitStream.str(),                                                         \
+                        msgStream.str(),                                                           \
+                        __FILE__,                                                                  \
+                        __LINE__);                                                                 \
+      CONTINUE_ON_FAILURE;                                                                         \
     }                                                                                              \
-  while (false)
+  } while (false)
 
 /**
  * \ingroup testing
@@ -932,27 +901,25 @@ namespace tests
  */
 #define NS_TEST_ASSERT_MSG_GT_OR_EQ(actual, limit, msg)                                            \
   do                                                                                               \
+  {                                                                                                \
+    if (!((actual) >= (limit)))                                                                    \
     {                                                                                              \
-      if (!((actual) >= (limit)))                                                                  \
-        {                                                                                          \
-          ASSERT_ON_FAILURE;                                                                       \
-          std::ostringstream msgStream;                                                            \
-          msgStream << msg;                                                                        \
-          std::ostringstream actualStream;                                                         \
-          actualStream << actual;                                                                  \
-          std::ostringstream limitStream;                                                          \
-          limitStream << limit;                                                                    \
-          ReportTestFailure (std::string (#actual) + " (actual) > " + std::string (#limit)         \
-                                 + " (limit)",                                                     \
-                             actualStream.str (),                                                  \
-                             limitStream.str (),                                                   \
-                             msgStream.str (),                                                     \
-                             __FILE__,                                                             \
-                             __LINE__);                                                            \
-          CONTINUE_ON_FAILURE;                                                                     \
-        }                                                                                          \
+      ASSERT_ON_FAILURE;                                                                           \
+      std::ostringstream msgStream;                                                                \
+      msgStream << msg;                                                                            \
+      std::ostringstream actualStream;                                                             \
+      actualStream << actual;                                                                      \
+      std::ostringstream limitStream;                                                              \
+      limitStream << limit;                                                                        \
+      ReportTestFailure(std::string(#actual) + " (actual) > " + std::string(#limit) + " (limit)",  \
+                        actualStream.str(),                                                        \
+                        limitStream.str(),                                                         \
+                        msgStream.str(),                                                           \
+                        __FILE__,                                                                  \
+                        __LINE__);                                                                 \
+      CONTINUE_ON_FAILURE;                                                                         \
     }                                                                                              \
-  while (false)
+  } while (false)
 
 /**
  * \ingroup testing
@@ -974,26 +941,24 @@ namespace tests
  */
 #define NS_TEST_EXPECT_MSG_GT(actual, limit, msg)                                                  \
   do                                                                                               \
+  {                                                                                                \
+    if (!((actual) > (limit)))                                                                     \
     {                                                                                              \
-      if (!((actual) > (limit)))                                                                   \
-        {                                                                                          \
-          ASSERT_ON_FAILURE;                                                                       \
-          std::ostringstream msgStream;                                                            \
-          msgStream << msg;                                                                        \
-          std::ostringstream actualStream;                                                         \
-          actualStream << actual;                                                                  \
-          std::ostringstream limitStream;                                                          \
-          limitStream << limit;                                                                    \
-          ReportTestFailure (std::string (#actual) + " (actual) > " + std::string (#limit)         \
-                                 + " (limit)",                                                     \
-                             actualStream.str (),                                                  \
-                             limitStream.str (),                                                   \
-                             msgStream.str (),                                                     \
-                             __FILE__,                                                             \
-                             __LINE__);                                                            \
-        }                                                                                          \
+      ASSERT_ON_FAILURE;                                                                           \
+      std::ostringstream msgStream;                                                                \
+      msgStream << msg;                                                                            \
+      std::ostringstream actualStream;                                                             \
+      actualStream << actual;                                                                      \
+      std::ostringstream limitStream;                                                              \
+      limitStream << limit;                                                                        \
+      ReportTestFailure(std::string(#actual) + " (actual) > " + std::string(#limit) + " (limit)",  \
+                        actualStream.str(),                                                        \
+                        limitStream.str(),                                                         \
+                        msgStream.str(),                                                           \
+                        __FILE__,                                                                  \
+                        __LINE__);                                                                 \
     }                                                                                              \
-  while (false)
+  } while (false)
 
 /**
  * \ingroup testing
@@ -1015,26 +980,24 @@ namespace tests
  */
 #define NS_TEST_EXPECT_MSG_GT_OR_EQ(actual, limit, msg)                                            \
   do                                                                                               \
+  {                                                                                                \
+    if (!((actual) >= (limit)))                                                                    \
     {                                                                                              \
-      if (!((actual) >= (limit)))                                                                  \
-        {                                                                                          \
-          ASSERT_ON_FAILURE;                                                                       \
-          std::ostringstream msgStream;                                                            \
-          msgStream << msg;                                                                        \
-          std::ostringstream actualStream;                                                         \
-          actualStream << actual;                                                                  \
-          std::ostringstream limitStream;                                                          \
-          limitStream << limit;                                                                    \
-          ReportTestFailure (std::string (#actual) + " (actual) > " + std::string (#limit)         \
-                                 + " (limit)",                                                     \
-                             actualStream.str (),                                                  \
-                             limitStream.str (),                                                   \
-                             msgStream.str (),                                                     \
-                             __FILE__,                                                             \
-                             __LINE__);                                                            \
-        }                                                                                          \
+      ASSERT_ON_FAILURE;                                                                           \
+      std::ostringstream msgStream;                                                                \
+      msgStream << msg;                                                                            \
+      std::ostringstream actualStream;                                                             \
+      actualStream << actual;                                                                      \
+      std::ostringstream limitStream;                                                              \
+      limitStream << limit;                                                                        \
+      ReportTestFailure(std::string(#actual) + " (actual) > " + std::string(#limit) + " (limit)",  \
+                        actualStream.str(),                                                        \
+                        limitStream.str(),                                                         \
+                        msgStream.str(),                                                           \
+                        __FILE__,                                                                  \
+                        __LINE__);                                                                 \
     }                                                                                              \
-  while (false)
+  } while (false)
 
 /**
  * \ingroup testing
@@ -1060,9 +1023,9 @@ namespace tests
  * \returns Returns \c true if the doubles are equal to a precision
  *          defined by epsilon
  */
-bool TestDoubleIsEqual (const double a,
-                        const double b,
-                        const double epsilon = std::numeric_limits<double>::epsilon ());
+bool TestDoubleIsEqual(const double a,
+                       const double b,
+                       const double epsilon = std::numeric_limits<double>::epsilon());
 
 class TestRunnerImpl;
 
@@ -1091,16 +1054,16 @@ public:
   /**
    *  Destructor
    */
-  virtual ~TestCase ();
+  virtual ~TestCase();
 
   // Delete copy constructor and assignment operator to avoid misuse
-  TestCase (const TestCase&) = delete;
-  TestCase& operator= (const TestCase&) = delete;
+  TestCase(const TestCase&) = delete;
+  TestCase& operator=(const TestCase&) = delete;
 
   /**
    * \return The name of this test
    */
-  std::string GetName (void) const;
+  std::string GetName(void) const;
 
 protected:
   /**
@@ -1108,7 +1071,7 @@ protected:
    *
    * \param [in] name The name of the new TestCase created
    */
-  TestCase (std::string name);
+  TestCase(std::string name);
 
   /**
    * \brief Add an individual child TestCase to this test suite.
@@ -1117,7 +1080,7 @@ protected:
    * \param [in] duration Amount of time this test takes to execute
    *             (defaults to QUICK).
    */
-  void AddTestCase (TestCase* testCase, TestDuration duration = QUICK);
+  void AddTestCase(TestCase* testCase, TestDuration duration = QUICK);
 
   /**
    * \brief Set the data directory where reference trace files can be
@@ -1135,27 +1098,27 @@ protected:
    *
    * Note that NS_TEST_SOURCEDIR is set in src/CMakeLists.txt for each module
    */
-  void SetDataDir (std::string directory);
+  void SetDataDir(std::string directory);
 
   /**
    * \brief Check if any tests failed.
    *
    * \return \c true if any of the tests have failed, \c false otherwise.
    */
-  bool IsStatusFailure (void) const;
+  bool IsStatusFailure(void) const;
   /**
    * \brief Check if all tests passed.
    *
    * \return \c true if the tests have succeeded, \c false otherwise.
    */
-  bool IsStatusSuccess (void) const;
+  bool IsStatusSuccess(void) const;
 
   /**
    * \brief Get the parent of this TestCsse.
    *
    * \return A pointer to the parent of this test.
    */
-  TestCase* GetParent () const;
+  TestCase* GetParent() const;
 
   /**
    * \name Internal Interface
@@ -1173,24 +1136,24 @@ protected:
    * \param [in] file The file where the test failed.
    * \param [in] line The line number in \pname{file} where the test failed.
    */
-  void ReportTestFailure (std::string cond,
-                          std::string actual,
-                          std::string limit,
-                          std::string message,
-                          std::string file,
-                          int32_t line);
+  void ReportTestFailure(std::string cond,
+                         std::string actual,
+                         std::string limit,
+                         std::string message,
+                         std::string file,
+                         int32_t line);
   /**
    * \brief Check if this run should assert on failure.
    *
    * \return \c true if we should assert on failure.
    */
-  bool MustAssertOnFailure (void) const;
+  bool MustAssertOnFailure(void) const;
   /**
    * \brief Check if this run should continue on failure.
    *
    * \return \c true if we should continue on failure.
    */
-  bool MustContinueOnFailure (void) const;
+  bool MustContinueOnFailure(void) const;
   /**
    * \brief Construct the full path to a file in the data directory.
    *
@@ -1199,7 +1162,7 @@ protected:
    * \param [in] filename The bare (no path) file name
    * \return The full path to \pname{filename} in the data directory
    */
-  std::string CreateDataDirFilename (std::string filename);
+  std::string CreateDataDirFilename(std::string filename);
   /**
    * \brief Construct the full path to a file in a temporary directory.
    *
@@ -1209,7 +1172,7 @@ protected:
    * \param [in] filename The bare (no path) file name
    * \return The full path to \pname{filename} in the temporary directory.
    */
-  std::string CreateTempDirFilename (std::string filename);
+  std::string CreateTempDirFilename(std::string filename);
   /**@}*/
 
 private:
@@ -1223,14 +1186,14 @@ private:
    * Subclasses should override this method to perform any costly
    * per-test setup before DoRun is invoked.
    */
-  virtual void DoSetup (void);
+  virtual void DoSetup(void);
 
   /**
    * \brief Implementation to actually run this TestCase.
    *
    * Subclasses should override this method to conduct their tests.
    */
-  virtual void DoRun (void) = 0;
+  virtual void DoRun(void) = 0;
 
   /**
    * \brief Implementation to do any local setup required for this
@@ -1239,7 +1202,7 @@ private:
    * Subclasses should override this method to perform any costly
    * per-test teardown
    */
-  virtual void DoTeardown (void);
+  virtual void DoTeardown(void);
 
   // methods called by TestRunnerImpl
   /**
@@ -1247,9 +1210,9 @@ private:
    *
    * \param [in] runner The test runner implementation.
    */
-  void Run (TestRunnerImpl* runner);
+  void Run(TestRunnerImpl* runner);
   /** \copydoc IsStatusFailure() */
-  bool IsFailed (void) const;
+  bool IsFailed(void) const;
 
   /**
    * \ingroup testingimpl
@@ -1295,18 +1258,18 @@ public:
    * \param [in] name The name of the test suite.
    * \param [in] type The TestType of the test suite (defaults to UNIT test).
    */
-  TestSuite (std::string name, Type type = UNIT);
+  TestSuite(std::string name, Type type = UNIT);
 
   /**
    * \brief get the kind of test this test suite implements
    *
    * \returns The Type of the suite.
    */
-  TestSuite::Type GetTestType (void);
+  TestSuite::Type GetTestType(void);
 
 private:
   // Inherited
-  virtual void DoRun (void);
+  virtual void DoRun(void);
 
   TestSuite::Type m_type; //!< Type of this TestSuite
 };
@@ -1327,7 +1290,7 @@ public:
    * \param [in] argv The vector of command line arguments
    * \returns Success status
    */
-  static int Run (int argc, char* argv[]);
+  static int Run(int argc, char* argv[]);
 };
 
 /**
@@ -1342,41 +1305,41 @@ public:
   /**
    * Constructor
    */
-  TestVectors ();
+  TestVectors();
   /**
    * Virtual destructor
    */
-  virtual ~TestVectors ();
+  virtual ~TestVectors();
 
   // Delete copy constructor and assignment operator to avoid misuse
-  TestVectors (const TestVectors&) = delete;
-  TestVectors& operator= (const TestVectors&) = delete;
+  TestVectors(const TestVectors&) = delete;
+  TestVectors& operator=(const TestVectors&) = delete;
 
   /**
    * \brief Set the expected length of this vector.
    *
    * \param [in] reserve The number of entries to reserve
    */
-  void Reserve (uint32_t reserve);
+  void Reserve(uint32_t reserve);
 
   /**
    * \param [in] vector The test vector to add
    *
    * \returns The new test vector index
    */
-  std::size_t Add (T vector);
+  std::size_t Add(T vector);
 
   /**
    * \brief Get the total number of test vectors.
    * \return The number of test vectors
    */
-  std::size_t GetN (void) const;
+  std::size_t GetN(void) const;
   /**
    * \brief Get the i'th test vector
    * \param [in] i The requested vector index
    * \return The requested vector
    */
-  T Get (std::size_t i) const;
+  T Get(std::size_t i) const;
 
 private:
   typedef std::vector<T> TestVector; //!< Container type
@@ -1384,44 +1347,40 @@ private:
 };
 
 template <typename T>
-TestVectors<T>::TestVectors ()
-    : m_vectors ()
+TestVectors<T>::TestVectors()
+    : m_vectors()
 {
 }
 
 template <typename T>
-void
-TestVectors<T>::Reserve (uint32_t reserve)
+void TestVectors<T>::Reserve(uint32_t reserve)
 {
-  m_vectors.reserve (reserve);
+  m_vectors.reserve(reserve);
 }
 
 template <typename T>
-TestVectors<T>::~TestVectors ()
+TestVectors<T>::~TestVectors()
 {
 }
 
 template <typename T>
-std::size_t
-TestVectors<T>::Add (T vector)
+std::size_t TestVectors<T>::Add(T vector)
 {
-  std::size_t index = m_vectors.size ();
-  m_vectors.push_back (vector);
+  std::size_t index = m_vectors.size();
+  m_vectors.push_back(vector);
   return index;
 }
 
 template <typename T>
-std::size_t
-TestVectors<T>::GetN (void) const
+std::size_t TestVectors<T>::GetN(void) const
 {
-  return m_vectors.size ();
+  return m_vectors.size();
 }
 
 template <typename T>
-T
-TestVectors<T>::Get (std::size_t i) const
+T TestVectors<T>::Get(std::size_t i) const
 {
-  NS_ABORT_MSG_UNLESS (m_vectors.size () > i, "TestVectors::Get(): Bad index");
+  NS_ABORT_MSG_UNLESS(m_vectors.size() > i, "TestVectors::Get(): Bad index");
   return m_vectors[i];
 }
 

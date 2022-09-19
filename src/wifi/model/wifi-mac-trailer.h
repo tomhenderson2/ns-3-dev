@@ -39,19 +39,19 @@ static const uint16_t WIFI_MAC_FCS_LENGTH = 4;
 class WifiMacTrailer : public Trailer
 {
 public:
-  WifiMacTrailer ();
-  virtual ~WifiMacTrailer ();
+  WifiMacTrailer();
+  virtual ~WifiMacTrailer();
 
   /**
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
-  TypeId GetInstanceTypeId (void) const;
-  void Print (std::ostream& os) const;
-  uint32_t GetSerializedSize (void) const;
-  void Serialize (Buffer::Iterator start) const;
-  uint32_t Deserialize (Buffer::Iterator start);
+  static TypeId GetTypeId(void);
+  TypeId GetInstanceTypeId(void) const;
+  void Print(std::ostream& os) const;
+  uint32_t GetSerializedSize(void) const;
+  void Serialize(Buffer::Iterator start) const;
+  uint32_t Deserialize(Buffer::Iterator start);
 };
 
 } // namespace ns3

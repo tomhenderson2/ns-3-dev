@@ -66,13 +66,13 @@ public:
    *                  with the correct name.
    * \param [in] args Any additional arguments to the program.
    */
-  ExampleAsTestCase (const std::string name,
-                     const std::string program,
-                     const std::string dataDir,
-                     const std::string args = "");
+  ExampleAsTestCase(const std::string name,
+                    const std::string program,
+                    const std::string dataDir,
+                    const std::string args = "");
 
   /** Destructor. */
-  virtual ~ExampleAsTestCase (void);
+  virtual ~ExampleAsTestCase(void);
 
   /**
    * Customization point for more complicated patterns
@@ -80,7 +80,7 @@ public:
    *
    * \returns The string to be given to the `ns3 --command-template=` argument.
    */
-  virtual std::string GetCommandTemplate (void) const;
+  virtual std::string GetCommandTemplate(void) const;
 
   /**
    * Customization point for tests requiring post-processing of stdout.
@@ -91,10 +91,10 @@ public:
    *
    * \returns The string of post-processing commands
    */
-  virtual std::string GetPostProcessingCommand (void) const;
+  virtual std::string GetPostProcessingCommand(void) const;
 
   // Inherited
-  virtual void DoRun (void);
+  virtual void DoRun(void);
 
 protected:
   std::string m_program; /**< The program to run. */
@@ -201,11 +201,11 @@ public:
    * \param [in] duration Amount of time this test takes to execute
    *             (defaults to QUICK).
    */
-  ExampleAsTestSuite (const std::string name,
-                      const std::string program,
-                      const std::string dataDir,
-                      const std::string args = "",
-                      const TestDuration duration = QUICK);
+  ExampleAsTestSuite(const std::string name,
+                     const std::string program,
+                     const std::string dataDir,
+                     const std::string args = "",
+                     const TestDuration duration = QUICK);
 }; // class ExampleAsTestSuite
 
 } // namespace ns3

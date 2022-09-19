@@ -91,7 +91,7 @@ public:
 
       /// Constructs an item with the given TagBuffer
       /// \param buf The Tag Buffer
-      Item (TagBuffer buf);
+      Item(TagBuffer buf);
 
     private:
       /// Friend class
@@ -105,21 +105,21 @@ public:
      *
      * \returns true if there are more Items in the list
      */
-    bool HasNext (void) const;
+    bool HasNext(void) const;
 
     /**
      * \brief Returns the next Item from the ByteTagList
      *
      * \returns the next Item in the ByteTagList
      */
-    struct ByteTagList::Iterator::Item Next (void);
+    struct ByteTagList::Iterator::Item Next(void);
 
     /**
      * \brief Returns the offset from the start of the virtual byte buffer to the ByteTagList
      *
      * \returns offset to the start of this ByteTagList
      */
-    uint32_t GetOffsetStart (void) const;
+    uint32_t GetOffsetStart(void) const;
 
   private:
     /// Friend class
@@ -133,16 +133,16 @@ public:
      * \param offsetEnd offset to the end of the tag from the virtual byte buffer
      * \param adjustment adjustment to byte tag offsets
      */
-    Iterator (uint8_t* start,
-              uint8_t* end,
-              int32_t offsetStart,
-              int32_t offsetEnd,
-              int32_t adjustment);
+    Iterator(uint8_t* start,
+             uint8_t* end,
+             int32_t offsetStart,
+             int32_t offsetEnd,
+             int32_t adjustment);
 
     /**
      * \brief Prepare the iterator for the next tag
      */
-    void PrepareForNext (void);
+    void PrepareForNext(void);
     uint8_t* m_current;    //!< Current tag
     uint8_t* m_end;        //!< End tag
     int32_t m_offsetStart; //!< Offset to the start of the tag from the virtual byte buffer
@@ -154,7 +154,7 @@ public:
     int32_t m_nextEnd;     //!< End of the next tag
   };
 
-  ByteTagList ();
+  ByteTagList();
 
   /**
    *
@@ -163,7 +163,7 @@ public:
    * \param o The ByteTagList to copy
    *
    */
-  ByteTagList (const ByteTagList& o);
+  ByteTagList(const ByteTagList& o);
 
   /**
    *
@@ -174,8 +174,8 @@ public:
    * \returns reference to the assignee
    *
    */
-  ByteTagList& operator= (const ByteTagList& o);
-  ~ByteTagList ();
+  ByteTagList& operator=(const ByteTagList& o);
+  ~ByteTagList();
 
   /**
    * \param tid the typeid of the tag added
@@ -187,20 +187,20 @@ public:
    *
    *
    */
-  TagBuffer Add (TypeId tid, uint32_t bufferSize, int32_t start, int32_t end);
+  TagBuffer Add(TypeId tid, uint32_t bufferSize, int32_t start, int32_t end);
 
   /**
    * \param o the other list of tags to aggregate.
    *
    * Aggregate the two lists of tags.
    */
-  void Add (const ByteTagList& o);
+  void Add(const ByteTagList& o);
 
   /**
    *
    * Removes all of the tags from the ByteTagList
    */
-  void RemoveAll (void);
+  void RemoveAll(void);
 
   /**
    * \param offsetStart the offset which uniquely identifies the first data byte
@@ -213,14 +213,14 @@ public:
    * in this list: the boundaries of each tag as reported by their start and
    * end offsets will be included within the input offsetStart and offsetEnd.
    */
-  ByteTagList::Iterator Begin (int32_t offsetStart, int32_t offsetEnd) const;
+  ByteTagList::Iterator Begin(int32_t offsetStart, int32_t offsetEnd) const;
 
   /**
    * Adjust the offsets stored internally by the adjustment delta.
    *
    * \param adjustment value to change stored offsets by
    */
-  inline void Adjust (int32_t adjustment);
+  inline void Adjust(int32_t adjustment);
 
   /**
    * Make sure that all offsets are smaller than appendOffset which represents
@@ -229,7 +229,7 @@ public:
    * \param appendOffset maximum offset value
    *
    */
-  void AddAtEnd (int32_t appendOffset);
+  void AddAtEnd(int32_t appendOffset);
   /**
    * Make sure that all offsets are bigger than prependOffset which represents
    * the location where new bytes have been added to the byte buffer.
@@ -237,13 +237,13 @@ public:
    * \param prependOffset minimum offset value
    *
    */
-  void AddAtStart (int32_t prependOffset);
+  void AddAtStart(int32_t prependOffset);
   /**
    * Returns number of bytes required for packet serialization.
    *
    * \returns number of bytes required for packet serialization
    */
-  uint32_t GetSerializedSize (void) const;
+  uint32_t GetSerializedSize(void) const;
   /**
    * Serialize the tag list into a byte buffer.
    *
@@ -252,7 +252,7 @@ public:
    *
    * \returns zero if complete tag list is not serialized
    */
-  uint32_t Serialize (uint32_t* buffer, uint32_t maxSize) const;
+  uint32_t Serialize(uint32_t* buffer, uint32_t maxSize) const;
   /**
    * Deserialize tag list from the provided buffer.
    *
@@ -261,7 +261,7 @@ public:
    *
    * \returns zero if complete tag list is not deserialized
    */
-  uint32_t Deserialize (const uint32_t* buffer, uint32_t size);
+  uint32_t Deserialize(const uint32_t* buffer, uint32_t size);
 
 private:
   /**
@@ -269,20 +269,20 @@ private:
    *
    * \returns an iterator
    */
-  ByteTagList::Iterator BeginAll (void) const;
+  ByteTagList::Iterator BeginAll(void) const;
 
   /**
    * \brief Allocate the memory for the ByteTagListData
    * \param size the memory to allocate
    * \returns the ByteTagListData structure
    */
-  struct ByteTagListData* Allocate (uint32_t size);
+  struct ByteTagListData* Allocate(uint32_t size);
 
   /**
    * \brief Deallocates a ByteTagListData
    * \param data the ByteTagListData to deallocate
    */
-  void Deallocate (struct ByteTagListData* data);
+  void Deallocate(struct ByteTagListData* data);
 
   int32_t m_minStart;             //!< minimal start offset
   int32_t m_maxEnd;               //!< maximal end offset
@@ -291,8 +291,7 @@ private:
   struct ByteTagListData* m_data; //!< the ByteTagListData structure
 };
 
-void
-ByteTagList::Adjust (int32_t adjustment)
+void ByteTagList::Adjust(int32_t adjustment)
 {
   m_adjustment += adjustment;
 }

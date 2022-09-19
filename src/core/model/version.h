@@ -113,7 +113,7 @@ public:
    *
    * \return ns-3 version tag
    */
-  static std::string VersionTag (void);
+  static std::string VersionTag(void);
 
   /**
    * Returns the closest tag that is attached to a commit that is an ancestor
@@ -124,7 +124,7 @@ public:
    *
    * \return Closest tag attached to an ancestor of the current commit
    */
-  static std::string ClosestAncestorTag (void);
+  static std::string ClosestAncestorTag(void);
 
   /**
    * Major component of the build version
@@ -136,7 +136,7 @@ public:
    *
    * \return The major component of the build version
    */
-  static uint32_t Major (void);
+  static uint32_t Major(void);
 
   /**
    * Minor component of the build version
@@ -148,7 +148,7 @@ public:
    *
    * \return The minor component of the build version
    */
-  static uint32_t Minor (void);
+  static uint32_t Minor(void);
 
   /**
    * Patch component of the build version
@@ -161,7 +161,7 @@ public:
    * \return The patch component of the build version or 0 if the build version
    * does not have a patch component
    */
-  static uint32_t Patch (void);
+  static uint32_t Patch(void);
 
   /**
    * Release candidate component of the build version
@@ -174,7 +174,7 @@ public:
    * \return The release candidate component of the build version or an empty
    * string if the build version does not have a release candidate component
    */
-  static std::string ReleaseCandidate (void);
+  static std::string ReleaseCandidate(void);
 
   /**
    * The number of commits between the current
@@ -182,14 +182,14 @@ public:
    *
    * \return The number of commits made since the last tagged commit
    */
-  static uint32_t TagDistance (void);
+  static uint32_t TagDistance(void);
 
   /**
    * Indicates whether there were uncommitted changes during the build
    *
    * \return \c true if the working tree had uncommitted changes.
    */
-  static bool DirtyWorkingTree (void);
+  static bool DirtyWorkingTree(void);
 
   /**
    * Hash of the most recent commit
@@ -205,7 +205,7 @@ public:
    *
    * \return hexadecimal representation of the most recent commit id
    */
-  static std::string CommitHash (void);
+  static std::string CommitHash(void);
 
   /**
    * Indicates the type of build that was performed (debug/release/optimized).
@@ -214,7 +214,7 @@ public:
    *
    * \return String containing the type of build
    */
-  static std::string BuildProfile (void);
+  static std::string BuildProfile(void);
 
   /**
    * Constructs a string containing the ns-3 major and minor version components,
@@ -233,7 +233,7 @@ public:
    *
    * \return String containing the ns-3 major and minor components and flags.
    */
-  static std::string ShortVersion (void);
+  static std::string ShortVersion(void);
 
   /**
    * Constructs a string containing the most recent tag and status flags.
@@ -251,7 +251,7 @@ public:
    *
    * \return String containing the closest ancestor tag and flags.
    */
-  static std::string BuildSummary (void);
+  static std::string BuildSummary(void);
 
   /**
    * Constructs a string containing all of the build details
@@ -269,7 +269,7 @@ public:
    *
    * \return String containing full version
    */
-  static std::string LongVersion (void);
+  static std::string LongVersion(void);
 
 }; // class Version
 

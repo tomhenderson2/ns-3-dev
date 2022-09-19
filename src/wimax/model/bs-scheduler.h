@@ -48,27 +48,27 @@ class Cid;
 class BSScheduler : public Object
 {
 public:
-  BSScheduler ();
+  BSScheduler();
   /**
    * Constructor
    *
    * \param bs base station device
    */
-  BSScheduler (Ptr<BaseStationNetDevice> bs);
-  ~BSScheduler (void);
+  BSScheduler(Ptr<BaseStationNetDevice> bs);
+  ~BSScheduler(void);
 
   /**
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
   /**
    * \brief This function returns all the downlink bursts scheduled for the next
    * downlink sub-frame
    * \returns  all the downlink bursts scheduled for the next downlink sub-frame
    */
-  virtual std::list<std::pair<OfdmDlMapIe*, Ptr<PacketBurst>>>* GetDownlinkBursts (void) const = 0;
+  virtual std::list<std::pair<OfdmDlMapIe*, Ptr<PacketBurst>>>* GetDownlinkBursts(void) const = 0;
   /**
    * \brief This function adds a downlink burst to the list of downlink bursts
    * scheduled for the next downlink sub-frame
@@ -77,22 +77,21 @@ public:
    * \param modulationType the modulation type of the burst
    * \param burst the downlink burst to add to the downlink sub frame
    */
-  virtual void AddDownlinkBurst (Ptr<const WimaxConnection> connection,
-                                 uint8_t diuc,
-                                 WimaxPhy::ModulationType modulationType,
-                                 Ptr<PacketBurst> burst)
-      = 0;
+  virtual void AddDownlinkBurst(Ptr<const WimaxConnection> connection,
+                                uint8_t diuc,
+                                WimaxPhy::ModulationType modulationType,
+                                Ptr<PacketBurst> burst) = 0;
 
   /**
    * \brief the scheduling function for the downlink subframe.
    */
-  virtual void Schedule (void) = 0;
+  virtual void Schedule(void) = 0;
   /**
    * \brief Selects a connection from the list of connections having packets to be sent .
    * \param connection will point to a connection that have packets to be sent
    * \returns false if no connection has packets to be sent, true otherwise
    */
-  virtual bool SelectConnection (Ptr<WimaxConnection>& connection) = 0;
+  virtual bool SelectConnection(Ptr<WimaxConnection>& connection) = 0;
 
   /**
    * \brief Creates a downlink UGS burst
@@ -101,21 +100,20 @@ public:
    * \param availableSymbols maximum number of OFDM symbols to be used by the burst
    * \returns a Burst (list of packets)
    */
-  virtual Ptr<PacketBurst> CreateUgsBurst (ServiceFlow* serviceFlow,
-                                           WimaxPhy::ModulationType modulationType,
-                                           uint32_t availableSymbols)
-      = 0;
+  virtual Ptr<PacketBurst> CreateUgsBurst(ServiceFlow* serviceFlow,
+                                          WimaxPhy::ModulationType modulationType,
+                                          uint32_t availableSymbols) = 0;
 
   /**
    * \brief Get the base station.
    * \returns the base station net device
    */
-  virtual Ptr<BaseStationNetDevice> GetBs (void);
+  virtual Ptr<BaseStationNetDevice> GetBs(void);
   /**
    * \brief Set the base station.
    * \param bs the base station net device
    */
-  virtual void SetBs (Ptr<BaseStationNetDevice> bs);
+  virtual void SetBs(Ptr<BaseStationNetDevice> bs);
 
   /**
    * \brief Check if the packet fragmentation is possible for transport connection.
@@ -124,9 +122,9 @@ public:
    * \param modulationType the modulation type to be used for the burst
    * \returns false if packet fragmentation is not possible, true otherwise
    */
-  bool CheckForFragmentation (Ptr<WimaxConnection> connection,
-                              int availableSymbols,
-                              WimaxPhy::ModulationType modulationType);
+  bool CheckForFragmentation(Ptr<WimaxConnection> connection,
+                             int availableSymbols,
+                             WimaxPhy::ModulationType modulationType);
 
 private:
   Ptr<BaseStationNetDevice> m_bs;                                         ///< base station

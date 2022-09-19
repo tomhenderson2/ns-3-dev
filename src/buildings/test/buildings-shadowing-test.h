@@ -37,7 +37,7 @@ using namespace ns3;
 class BuildingsShadowingTestSuite : public TestSuite
 {
 public:
-  BuildingsShadowingTestSuite ();
+  BuildingsShadowingTestSuite();
 };
 
 /**
@@ -57,21 +57,21 @@ public:
    * \param sigmaRef Theoretical loss standard deviation
    * \param name Test name
    */
-  BuildingsShadowingTestCase (uint16_t m1,
-                              uint16_t m2,
-                              double refValue,
-                              double sigmaRef,
-                              std::string name);
-  virtual ~BuildingsShadowingTestCase ();
+  BuildingsShadowingTestCase(uint16_t m1,
+                             uint16_t m2,
+                             double refValue,
+                             double sigmaRef,
+                             std::string name);
+  virtual ~BuildingsShadowingTestCase();
 
 private:
-  virtual void DoRun (void);
+  virtual void DoRun(void);
   /**
    * Create a mobility model based on its index
    * \param index MobilityModel index
    * \return The MobilityModel
    */
-  Ptr<MobilityModel> CreateMobilityModel (uint16_t index);
+  Ptr<MobilityModel> CreateMobilityModel(uint16_t index);
 
   uint16_t m_mobilityModelIndex1; //!< First MobilityModel Index
   uint16_t m_mobilityModelIndex2; //!< Second MobilityModel Index

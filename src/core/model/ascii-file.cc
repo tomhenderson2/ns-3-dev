@@ -36,95 +36,89 @@
 namespace ns3
 {
 
-AsciiFile::AsciiFile ()
-    : m_file ()
+AsciiFile::AsciiFile()
+    : m_file()
 {
-  FatalImpl::RegisterStream (&m_file);
+  FatalImpl::RegisterStream(&m_file);
 }
 
-AsciiFile::~AsciiFile ()
+AsciiFile::~AsciiFile()
 {
-  FatalImpl::UnregisterStream (&m_file);
-  Close ();
+  FatalImpl::UnregisterStream(&m_file);
+  Close();
 }
 
-bool
-AsciiFile::Fail (void) const
+bool AsciiFile::Fail(void) const
 {
-  return m_file.fail ();
+  return m_file.fail();
 }
 
-bool
-AsciiFile::Eof (void) const
+bool AsciiFile::Eof(void) const
 {
-  return m_file.eof ();
+  return m_file.eof();
 }
 
-void
-AsciiFile::Close (void)
+void AsciiFile::Close(void)
 {
-  m_file.close ();
+  m_file.close();
 }
 
-void
-AsciiFile::Open (const std::string& filename, std::ios::openmode mode)
+void AsciiFile::Open(const std::string& filename, std::ios::openmode mode)
 {
-  NS_ASSERT ((mode & std::ios::app) == 0);
-  NS_ASSERT (!m_file.fail ());
+  NS_ASSERT((mode & std::ios::app) == 0);
+  NS_ASSERT(!m_file.fail());
 
-  m_file.open (filename.c_str (), mode);
+  m_file.open(filename.c_str(), mode);
 }
 
-void
-AsciiFile::Read (std::string& line)
+void AsciiFile::Read(std::string& line)
 {
-  NS_ASSERT (m_file.good ());
+  NS_ASSERT(m_file.good());
 
   // Read the next line.
-  getline (m_file, line);
+  getline(m_file, line);
 }
 
-bool
-AsciiFile::Diff (const std::string& f1, const std::string& f2, uint64_t& lineNumber)
+bool AsciiFile::Diff(const std::string& f1, const std::string& f2, uint64_t& lineNumber)
 {
   AsciiFile ascii1, ascii2;
-  ascii1.Open (f1, std::ios::in);
-  ascii2.Open (f2, std::ios::in);
-  bool bad = ascii1.Fail () || ascii2.Fail ();
+  ascii1.Open(f1, std::ios::in);
+  ascii2.Open(f2, std::ios::in);
+  bool bad = ascii1.Fail() || ascii2.Fail();
   if (bad)
-    {
-      return true;
-    }
+  {
+    return true;
+  }
 
   std::string line1;
   std::string line2;
   lineNumber = 0;
   bool diff = false;
 
-  while (!ascii1.Eof () && !ascii2.Eof ())
+  while (!ascii1.Eof() && !ascii2.Eof())
+  {
+    ascii1.Read(line1);
+    ascii2.Read(line2);
+
+    lineNumber++;
+
+    bool same = ascii1.Fail() == ascii2.Fail();
+    if (!same)
     {
-      ascii1.Read (line1);
-      ascii2.Read (line2);
-
-      lineNumber++;
-
-      bool same = ascii1.Fail () == ascii2.Fail ();
-      if (!same)
-        {
-          diff = true;
-          break;
-        }
-      if (ascii1.Eof ())
-        {
-          break;
-        }
-
-      if (line1 != line2)
-        {
-          diff = true; // Lines do not match
-          break;
-        }
+      diff = true;
+      break;
     }
+    if (ascii1.Eof())
+    {
+      break;
+    }
+
+    if (line1 != line2)
+    {
+      diff = true; // Lines do not match
+      break;
+    }
+  }
 
   return diff;
 }

@@ -39,43 +39,43 @@ public:
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId ();
+  static TypeId GetTypeId();
 
   /**
    * Construct a FlameStack helper class.
    */
-  FlameStack ();
+  FlameStack();
 
   /**
    * Destroy a FlameStack helper class.
    */
-  ~FlameStack ();
+  ~FlameStack();
 
   /**
    * Break any reference cycles in the installer helper.  Required for ns-3
    * Object support.
    */
-  void DoDispose ();
+  void DoDispose();
 
   /**
    * \brief Install a flame stack on the given MeshPointDevice
    * \param mp The Ptr<MeshPointDevice> to use.
    * \return true if successful
    */
-  bool InstallStack (Ptr<MeshPointDevice> mp);
+  bool InstallStack(Ptr<MeshPointDevice> mp);
 
   /**
    * \brief Print flame protocol statistics.
    * \param mp The Ptr<MeshPointDevice> to use.
    * \param os The output stream
    */
-  void Report (const Ptr<MeshPointDevice> mp, std::ostream&);
+  void Report(const Ptr<MeshPointDevice> mp, std::ostream&);
 
   /**
    * \brief Reset the statistics.
    * \param mp The Ptr<MeshPointDevice> to use.
    */
-  void ResetStats (const Ptr<MeshPointDevice> mp);
+  void ResetStats(const Ptr<MeshPointDevice> mp);
 };
 
 } // namespace ns3

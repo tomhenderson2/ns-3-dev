@@ -23,60 +23,52 @@
 namespace ns3
 {
 
-NS_OBJECT_ENSURE_REGISTERED (LteRlcSduStatusTag);
+NS_OBJECT_ENSURE_REGISTERED(LteRlcSduStatusTag);
 
-LteRlcSduStatusTag::LteRlcSduStatusTag ()
+LteRlcSduStatusTag::LteRlcSduStatusTag()
 {
 }
 
-void
-LteRlcSduStatusTag::SetStatus (uint8_t status)
+void LteRlcSduStatusTag::SetStatus(uint8_t status)
 {
   m_sduStatus = status;
 }
 
-uint8_t
-LteRlcSduStatusTag::GetStatus (void) const
+uint8_t LteRlcSduStatusTag::GetStatus(void) const
 {
   return m_sduStatus;
 }
 
-TypeId
-LteRlcSduStatusTag::GetTypeId (void)
+TypeId LteRlcSduStatusTag::GetTypeId(void)
 {
-  static TypeId tid = TypeId ("ns3::LteRlcSduStatusTag")
-                          .SetParent<Tag> ()
-                          .SetGroupName ("Lte")
-                          .AddConstructor<LteRlcSduStatusTag> ();
+  static TypeId tid = TypeId("ns3::LteRlcSduStatusTag")
+                          .SetParent<Tag>()
+                          .SetGroupName("Lte")
+                          .AddConstructor<LteRlcSduStatusTag>();
   return tid;
 }
 
-TypeId
-LteRlcSduStatusTag::GetInstanceTypeId (void) const
+TypeId LteRlcSduStatusTag::GetInstanceTypeId(void) const
 {
-  return GetTypeId ();
+  return GetTypeId();
 }
 
-uint32_t
-LteRlcSduStatusTag::GetSerializedSize (void) const
+uint32_t LteRlcSduStatusTag::GetSerializedSize(void) const
 {
   return 1;
 }
 
-void
-LteRlcSduStatusTag::Serialize (TagBuffer i) const
+void LteRlcSduStatusTag::Serialize(TagBuffer i) const
 {
-  i.WriteU8 (m_sduStatus);
+  i.WriteU8(m_sduStatus);
 }
 
-void
-LteRlcSduStatusTag::Deserialize (TagBuffer i)
+void LteRlcSduStatusTag::Deserialize(TagBuffer i)
 {
-  m_sduStatus = i.ReadU8 ();
+  m_sduStatus = i.ReadU8();
 }
 
-void
-LteRlcSduStatusTag::Print (std::ostream& os) const
+void LteRlcSduStatusTag::Print(std::ostream& os) const
 {
   os << "SDU Status=" << (uint32_t)m_sduStatus;
 }

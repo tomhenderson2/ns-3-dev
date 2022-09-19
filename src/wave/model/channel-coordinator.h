@@ -31,20 +31,20 @@ namespace ns3
 class ChannelCoordinationListener : public SimpleRefCount<ChannelCoordinationListener>
 {
 public:
-  virtual ~ChannelCoordinationListener (void);
+  virtual ~ChannelCoordinationListener(void);
   /**
    * \param duration the CCH access time (CCHI - GI) continues,
    */
-  virtual void NotifyCchSlotStart (Time duration) = 0;
+  virtual void NotifyCchSlotStart(Time duration) = 0;
   /**
    * \param duration the SCH access time (SCHI - GI) continues,
    */
-  virtual void NotifySchSlotStart (Time duration) = 0;
+  virtual void NotifySchSlotStart(Time duration) = 0;
   /**
    * \param duration the time Guard access time (GI) continues
    * \param cchi indicate whether the guard slot is in the GI of CCHI or SCHI.
    */
-  virtual void NotifyGuardSlotStart (Time duration, bool cchi) = 0;
+  virtual void NotifyGuardSlotStart(Time duration, bool cchi) = 0;
 };
 
 /**
@@ -78,96 +78,96 @@ public:
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
-  ChannelCoordinator ();
-  virtual ~ChannelCoordinator ();
+  static TypeId GetTypeId(void);
+  ChannelCoordinator();
+  virtual ~ChannelCoordinator();
 
   /**
    * \return the default control channel interval for multi-channel operation (50 milliseconds).
    */
-  static Time GetDefaultCchInterval (void);
+  static Time GetDefaultCchInterval(void);
   /**
    * \return the default service channel interval for multi-channel operation (50 milliseconds).
    */
-  static Time GetDefaultSchInterval (void);
+  static Time GetDefaultSchInterval(void);
   /**
    * \return the default sync interval for multi-channel operation (100 milliseconds).
    */
-  static Time GetDefaultSyncInterval (void);
+  static Time GetDefaultSyncInterval(void);
   /**
    * \return the default guard channel interval for multi-channel operation (4 milliseconds).
    */
-  static Time GetDefaultGuardInterval (void);
+  static Time GetDefaultGuardInterval(void);
 
   /**
    * \param cchi the CCH interval for multi-channel operation.
    */
-  void SetCchInterval (Time cchi);
+  void SetCchInterval(Time cchi);
   /**
    * \return the CCH interval for multi-channel operation.
    */
-  Time GetCchInterval (void) const;
+  Time GetCchInterval(void) const;
   /**
    * \param schi the SCH interval for multi-channel operation.
    */
-  void SetSchInterval (Time schi);
+  void SetSchInterval(Time schi);
   /**
    * \return the SCH interval for multi-channel operation.
    */
-  Time GetSchInterval (void) const;
+  Time GetSchInterval(void) const;
   /**
    * \return the Sync interval for multi-channel operation.
    */
-  Time GetSyncInterval (void) const;
+  Time GetSyncInterval(void) const;
   /**
    * \param guardi the guard interval for multi-channel operation.
    */
-  void SetGuardInterval (Time guardi);
+  void SetGuardInterval(Time guardi);
   /**
    * \return the guard interval for multi-channel operation.
    */
-  Time GetGuardInterval (void) const;
+  Time GetGuardInterval(void) const;
   /**
    * \return whether current channel interval configuration is valid.
    *
    * If users set the channel intervals different from default values here,
    * it should be better to test whether the configuration is valid.
    */
-  bool IsValidConfig (void) const;
+  bool IsValidConfig(void) const;
 
   /**
    * \param duration the future time after duration
    * \returns whether future time is in CCH Interval
    */
-  bool IsCchInterval (Time duration = Seconds (0.0)) const;
+  bool IsCchInterval(Time duration = Seconds(0.0)) const;
   /**
    * \param duration the future time after duration
    * \returns whether future time is in SCH Interval
    */
-  bool IsSchInterval (Time duration = Seconds (0.0)) const;
+  bool IsSchInterval(Time duration = Seconds(0.0)) const;
   /**
    * \param duration the future time after duration
    * \returns whether future time is in Guard Interval
    */
-  bool IsGuardInterval (Time duration = Seconds (0.0)) const;
+  bool IsGuardInterval(Time duration = Seconds(0.0)) const;
   /**
    * \param duration the future time after duration
    * \returns the time to the next CCH interval.
    * If current time is already in CCH interval, return 0;
    */
-  Time NeedTimeToCchInterval (Time duration = Seconds (0.0)) const;
+  Time NeedTimeToCchInterval(Time duration = Seconds(0.0)) const;
   /**
    * \param duration the future time after duration
    * \returns the duration time to the next SCH interval.
    * If current time is already in SCH interval, return 0;
    */
-  Time NeedTimeToSchInterval (Time duration = Seconds (0.0)) const;
+  Time NeedTimeToSchInterval(Time duration = Seconds(0.0)) const;
   /**
    * \param duration the future time after duration
    * \returns the duration time to next Guard Interval;
    * return 0 if current time is already in Guard Interval, ;
    */
-  Time NeedTimeToGuardInterval (Time duration = Seconds (0.0)) const;
+  Time NeedTimeToGuardInterval(Time duration = Seconds(0.0)) const;
   /**
    * \param duration the future time after duration
    * \return the time in a Sync Interval of future time
@@ -177,7 +177,7 @@ public:
    *  duration = 50ms;
    *  then GetIntervalTime (duration) = 70ms.
    */
-  Time GetIntervalTime (Time duration = Seconds (0.0)) const;
+  Time GetIntervalTime(Time duration = Seconds(0.0)) const;
   /**
    * \param duration the future time after duration
    * \return the remain time in a Sync Interval of future time
@@ -187,57 +187,57 @@ public:
    *  duration = 50ms;
    *  then GetRemainTime (duration) = 30ms.
    */
-  Time GetRemainTime (Time duration = Seconds (0.0)) const;
+  Time GetRemainTime(Time duration = Seconds(0.0)) const;
   /**
    * \param listener the new listener for channel coordination events.
    *
    * Add the input listener to the list of objects to be notified of
    * channel coordination events.
    */
-  void RegisterListener (Ptr<ChannelCoordinationListener> listener);
+  void RegisterListener(Ptr<ChannelCoordinationListener> listener);
   /**
    * \param listener the current attached listener
    *
    * Remove the specified listener.
    */
-  void UnregisterListener (Ptr<ChannelCoordinationListener> listener);
+  void UnregisterListener(Ptr<ChannelCoordinationListener> listener);
   /**
    * Remove all listeners.
    */
-  void UnregisterAllListeners (void);
+  void UnregisterAllListeners(void);
 
 private:
-  virtual void DoDispose (void);
-  virtual void DoInitialize (void);
+  virtual void DoDispose(void);
+  virtual void DoInitialize(void);
 
   /**
    * start to make channel coordination events
    */
-  void StartChannelCoordination (void);
+  void StartChannelCoordination(void);
   /**
    * stop channel coordination events
    */
-  void StopChannelCoordination (void);
+  void StopChannelCoordination(void);
   /**
    * notify listeners of a SCH slot start
    */
-  void NotifySchSlot (void);
+  void NotifySchSlot(void);
   /**
    * notify listeners of a CCH slot start
    */
-  void NotifyCchSlot (void);
+  void NotifyCchSlot(void);
   /**
    * notify listeners of a guard slot start
    */
-  void NotifyGuardSlot (void);
+  void NotifyGuardSlot(void);
   /**
    * \return SCH channel access time which is SchInterval - GuardInterval, default 46ms
    */
-  Time GetSchSlot (void) const;
+  Time GetSchSlot(void) const;
   /**
    * \return CCH channel access time which is SchInterval - GuardInterval, default 46ms
    */
-  Time GetCchSlot (void) const;
+  Time GetCchSlot(void) const;
 
   Time m_cchi; ///< CchInterval
   Time m_schi; ///< SchInterval

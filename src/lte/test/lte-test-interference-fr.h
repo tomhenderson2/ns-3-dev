@@ -39,7 +39,7 @@ using namespace ns3;
 class LteInterferenceFrTestSuite : public TestSuite
 {
 public:
-  LteInterferenceFrTestSuite ();
+  LteInterferenceFrTestSuite();
 };
 
 /**
@@ -61,15 +61,15 @@ public:
    * \param dlSinr the DL SINR
    * \param ulSinr the UL SINR
    */
-  LteInterferenceHardFrTestCase (std::string name,
-                                 double d1,
-                                 double d2,
-                                 double dlSinr,
-                                 double ulSinr);
-  virtual ~LteInterferenceHardFrTestCase ();
+  LteInterferenceHardFrTestCase(std::string name,
+                                double d1,
+                                double d2,
+                                double dlSinr,
+                                double ulSinr);
+  virtual ~LteInterferenceHardFrTestCase();
 
 private:
-  virtual void DoRun (void);
+  virtual void DoRun(void);
 
   double m_d1;               ///< distance between UE and ENB
   double m_d2;               ///< distance between UE and other ENB
@@ -97,18 +97,18 @@ public:
    * \param edgeUlSinr the UL SINR
    * \param rspqThreshold RSPQ threshold
    */
-  LteInterferenceStrictFrTestCase (std::string name,
-                                   double d1,
-                                   double d2,
-                                   double commonDlSinr,
-                                   double commonUlSinr,
-                                   double edgeDlSinr,
-                                   double edgeUlSinr,
-                                   uint32_t rspqThreshold);
-  virtual ~LteInterferenceStrictFrTestCase ();
+  LteInterferenceStrictFrTestCase(std::string name,
+                                  double d1,
+                                  double d2,
+                                  double commonDlSinr,
+                                  double commonUlSinr,
+                                  double edgeDlSinr,
+                                  double edgeUlSinr,
+                                  uint32_t rspqThreshold);
+  virtual ~LteInterferenceStrictFrTestCase();
 
 private:
-  virtual void DoRun (void);
+  virtual void DoRun(void);
 
   double m_d1;             ///< distance between UE and ENB
   double m_d2;             ///< distance between UE and other ENB

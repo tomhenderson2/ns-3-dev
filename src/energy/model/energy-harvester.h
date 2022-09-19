@@ -49,18 +49,18 @@ public:
    * \brief Get the type ID.
    * \return The object TypeId.
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
-  EnergyHarvester ();
+  EnergyHarvester();
 
-  virtual ~EnergyHarvester ();
+  virtual ~EnergyHarvester();
 
   /**
    * \brief Sets pointer to node containing this EnergyHarvester.
    *
    * \param node Pointer to node containing this EnergyHarvester.
    */
-  void SetNode (Ptr<Node> node);
+  void SetNode(Ptr<Node> node);
 
   /**
    * \returns Pointer to node containing this EnergyHarvester.
@@ -68,7 +68,7 @@ public:
    * When a subclass needs to get access to the underlying node base class to
    * print the nodeId for example, it can invoke this method.
    */
-  Ptr<Node> GetNode (void) const;
+  Ptr<Node> GetNode(void) const;
 
   /**
    * \param source Pointer to energy source to which this EnergyHarvester is
@@ -77,7 +77,7 @@ public:
    * This function sets the pointer to the energy source connected to the energy
    * harvester.
    */
-  void SetEnergySource (Ptr<EnergySource> source);
+  void SetEnergySource(Ptr<EnergySource> source);
 
   /**
    * \returns Pointer to energy source connected to the harvester.
@@ -85,7 +85,7 @@ public:
    * When a subclass needs to get access to the connected energy source,
    * it can invoke this method.
    */
-  Ptr<EnergySource> GetEnergySource (void) const;
+  Ptr<EnergySource> GetEnergySource(void) const;
 
   /**
    * \returns Amount of power currently provided by the harvester.
@@ -93,14 +93,14 @@ public:
    * This method is called by the energy source connected to the harvester in order
    * to determine the amount of energy that the harvester provided since last update.
    */
-  double GetPower (void) const;
+  double GetPower(void) const;
 
 private:
   /**
    *
    * Defined in ns3::Object
    */
-  virtual void DoDispose (void);
+  virtual void DoDispose(void);
 
   /**
    * This method is called by the GetPower method and it needs to be implemented by the
@@ -112,7 +112,7 @@ private:
    *
    * \returns Amount of power currently provided by the harvester.
    */
-  virtual double DoGetPower (void) const;
+  virtual double DoGetPower(void) const;
 
 private:
   /**

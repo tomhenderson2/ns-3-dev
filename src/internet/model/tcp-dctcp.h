@@ -43,26 +43,26 @@ public:
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
   /**
    * Create an unbound tcp socket.
    */
-  TcpDctcp ();
+  TcpDctcp();
 
   /**
    * \brief Copy constructor
    * \param sock the object to copy
    */
-  TcpDctcp (const TcpDctcp& sock);
+  TcpDctcp(const TcpDctcp& sock);
 
   /**
    * \brief Destructor
    */
-  virtual ~TcpDctcp (void);
+  virtual ~TcpDctcp(void);
 
   // Documented in base class
-  virtual std::string GetName () const;
+  virtual std::string GetName() const;
 
   /**
    * \brief Set configuration required by congestion control algorithm,
@@ -72,7 +72,7 @@ public:
    *
    * \param tcb internal congestion state
    */
-  virtual void Init (Ptr<TcpSocketState> tcb);
+  virtual void Init(Ptr<TcpSocketState> tcb);
 
   /**
    * TracedCallback signature for DCTCP update of congestion state
@@ -81,15 +81,15 @@ public:
    * \param [in] bytesMarked Bytes marked in this observation window
    * \param [in] alpha New alpha (congestion estimate) value
    */
-  typedef void (*CongestionEstimateTracedCallback) (uint32_t bytesAcked,
-                                                    uint32_t bytesMarked,
-                                                    double alpha);
+  typedef void (*CongestionEstimateTracedCallback)(uint32_t bytesAcked,
+                                                   uint32_t bytesMarked,
+                                                   double alpha);
 
   // Documented in base class
-  virtual uint32_t GetSsThresh (Ptr<const TcpSocketState> tcb, uint32_t bytesInFlight);
-  virtual Ptr<TcpCongestionOps> Fork ();
-  virtual void PktsAcked (Ptr<TcpSocketState> tcb, uint32_t segmentsAcked, const Time& rtt);
-  virtual void CwndEvent (Ptr<TcpSocketState> tcb, const TcpSocketState::TcpCAEvent_t event);
+  virtual uint32_t GetSsThresh(Ptr<const TcpSocketState> tcb, uint32_t bytesInFlight);
+  virtual Ptr<TcpCongestionOps> Fork();
+  virtual void PktsAcked(Ptr<TcpSocketState> tcb, uint32_t segmentsAcked, const Time& rtt);
+  virtual void CwndEvent(Ptr<TcpSocketState> tcb, const TcpSocketState::TcpCAEvent_t event);
 
 private:
   /**
@@ -97,14 +97,14 @@ private:
    *
    * \param tcb internal congestion state
    */
-  void CeState0to1 (Ptr<TcpSocketState> tcb);
+  void CeState0to1(Ptr<TcpSocketState> tcb);
 
   /**
    * \brief Changes state of m_ceState to false
    *
    * \param tcb internal congestion state
    */
-  void CeState1to0 (Ptr<TcpSocketState> tcb);
+  void CeState1to0(Ptr<TcpSocketState> tcb);
 
   /**
    * \brief Updates the value of m_delayedAckReserved
@@ -112,21 +112,21 @@ private:
    * \param tcb internal congestion state
    * \param event the congestion window event
    */
-  void UpdateAckReserved (Ptr<TcpSocketState> tcb, const TcpSocketState::TcpCAEvent_t event);
+  void UpdateAckReserved(Ptr<TcpSocketState> tcb, const TcpSocketState::TcpCAEvent_t event);
 
   /**
    * \brief Resets the value of m_ackedBytesEcn, m_ackedBytesTotal and m_nextSeq
    *
    * \param tcb internal congestion state
    */
-  void Reset (Ptr<TcpSocketState> tcb);
+  void Reset(Ptr<TcpSocketState> tcb);
 
   /**
    * \brief Initialize the value of m_alpha
    *
    * \param alpha DCTCP alpha parameter
    */
-  void InitializeDctcpAlpha (double alpha);
+  void InitializeDctcpAlpha(double alpha);
 
   uint32_t m_ackedBytesEcn;       //!< Number of acked bytes which are marked
   uint32_t m_ackedBytesTotal;     //!< Total number of acked bytes

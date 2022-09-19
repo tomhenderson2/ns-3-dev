@@ -49,21 +49,21 @@ public:
   /**
    * Constructor for ERP-OFDM PHY
    */
-  ErpOfdmPhy ();
+  ErpOfdmPhy();
   /**
    * Destructor for ERP-OFDM PHY
    */
-  virtual ~ErpOfdmPhy ();
+  virtual ~ErpOfdmPhy();
 
-  Ptr<WifiPpdu> BuildPpdu (const WifiConstPsduMap& psdus,
-                           const WifiTxVector& txVector,
-                           Time ppduDuration) override;
-  uint32_t GetMaxPsduSize (void) const override;
+  Ptr<WifiPpdu> BuildPpdu(const WifiConstPsduMap& psdus,
+                          const WifiTxVector& txVector,
+                          Time ppduDuration) override;
+  uint32_t GetMaxPsduSize(void) const override;
 
   /**
    * Initialize all ERP-OFDM modes.
    */
-  static void InitializeModes (void);
+  static void InitializeModes(void);
   /**
    * Return a WifiMode for ERP-OFDM
    * corresponding to the provided rate.
@@ -71,56 +71,56 @@ public:
    * \param rate the rate in bps
    * \return a WifiMode for ERP-OFDM
    */
-  static WifiMode GetErpOfdmRate (uint64_t rate);
+  static WifiMode GetErpOfdmRate(uint64_t rate);
 
   /**
    * Return a WifiMode for ERP-OFDM at 6 Mbps.
    *
    * \return a WifiMode for ERP-OFDM at 6 Mbps
    */
-  static WifiMode GetErpOfdmRate6Mbps (void);
+  static WifiMode GetErpOfdmRate6Mbps(void);
   /**
    * Return a WifiMode for ERP-OFDM at 9 Mbps.
    *
    * \return a WifiMode for ERP-OFDM at 9 Mbps
    */
-  static WifiMode GetErpOfdmRate9Mbps (void);
+  static WifiMode GetErpOfdmRate9Mbps(void);
   /**
    * Return a WifiMode for ERP-OFDM at 12 Mbps.
    *
    * \return a WifiMode for ERP-OFDM at 12 Mbps
    */
-  static WifiMode GetErpOfdmRate12Mbps (void);
+  static WifiMode GetErpOfdmRate12Mbps(void);
   /**
    * Return a WifiMode for ERP-OFDM at 18 Mbps.
    *
    * \return a WifiMode for ERP-OFDM at 18 Mbps
    */
-  static WifiMode GetErpOfdmRate18Mbps (void);
+  static WifiMode GetErpOfdmRate18Mbps(void);
   /**
    * Return a WifiMode for ERP-OFDM at 24 Mbps.
    *
    * \return a WifiMode for ERP-OFDM at 24 Mbps
    */
-  static WifiMode GetErpOfdmRate24Mbps (void);
+  static WifiMode GetErpOfdmRate24Mbps(void);
   /**
    * Return a WifiMode for ERP-OFDM at 36 Mbps.
    *
    * \return a WifiMode for ERP-OFDM at 36 Mbps
    */
-  static WifiMode GetErpOfdmRate36Mbps (void);
+  static WifiMode GetErpOfdmRate36Mbps(void);
   /**
    * Return a WifiMode for ERP-OFDM at 48 Mbps.
    *
    * \return a WifiMode for ERP-OFDM at 48 Mbps
    */
-  static WifiMode GetErpOfdmRate48Mbps (void);
+  static WifiMode GetErpOfdmRate48Mbps(void);
   /**
    * Return a WifiMode for ERP-OFDM at 54 Mbps.
    *
    * \return a WifiMode for ERP-OFDM at 54 Mbps
    */
-  static WifiMode GetErpOfdmRate54Mbps (void);
+  static WifiMode GetErpOfdmRate54Mbps(void);
 
   /**
    * Return the WifiCodeRate from the ERP-OFDM mode's unique name using
@@ -130,7 +130,7 @@ public:
    * \param name the unique name of the ERP-OFDM mode
    * \return WifiCodeRate corresponding to the unique name
    */
-  static WifiCodeRate GetCodeRate (const std::string& name);
+  static WifiCodeRate GetCodeRate(const std::string& name);
   /**
    * Return the constellation size from the ERP-OFDM mode's unique name using
    * ModulationLookupTable. This is mainly used as a callback for
@@ -139,7 +139,7 @@ public:
    * \param name the unique name of the ERP-OFDM mode
    * \return constellation size corresponding to the unique name
    */
-  static uint16_t GetConstellationSize (const std::string& name);
+  static uint16_t GetConstellationSize(const std::string& name);
   /**
    * Return the PHY rate from the ERP-OFDM mode's unique name and
    * the supplied parameters. This function calls OfdmPhy::CalculatePhyRate
@@ -150,7 +150,7 @@ public:
    *
    * \return the physical bit rate of this signal in bps.
    */
-  static uint64_t GetPhyRate (const std::string& name, uint16_t channelWidth);
+  static uint64_t GetPhyRate(const std::string& name, uint16_t channelWidth);
   /**
    * Return the PHY rate corresponding to
    * the supplied TXVECTOR.
@@ -161,7 +161,7 @@ public:
    * \param staId the station ID (only here to have a common signature for all callbacks)
    * \return the physical bit rate of this signal in bps.
    */
-  static uint64_t GetPhyRateFromTxVector (const WifiTxVector& txVector, uint16_t staId);
+  static uint64_t GetPhyRateFromTxVector(const WifiTxVector& txVector, uint16_t staId);
   /**
    * Return the data rate corresponding to
    * the supplied TXVECTOR.
@@ -172,7 +172,7 @@ public:
    * \param staId the station ID (only here to have a common signature for all callbacks)
    * \return the data bit rate in bps.
    */
-  static uint64_t GetDataRateFromTxVector (const WifiTxVector& txVector, uint16_t staId);
+  static uint64_t GetDataRateFromTxVector(const WifiTxVector& txVector, uint16_t staId);
   /**
    * Return the data rate from the ERP-OFDM mode's unique name and
    * the supplied parameters. This function calls OfdmPhy::CalculateDataRate
@@ -183,7 +183,7 @@ public:
    *
    * \return the data bit rate of this signal in bps.
    */
-  static uint64_t GetDataRate (const std::string& name, uint16_t channelWidth);
+  static uint64_t GetDataRate(const std::string& name, uint16_t channelWidth);
   /**
    * Check whether the combination in TXVECTOR is allowed.
    * This function is used as a callback for WifiMode operation.
@@ -191,12 +191,12 @@ public:
    * \param txVector the TXVECTOR
    * \returns true if this combination is allowed, false otherwise.
    */
-  static bool IsAllowed (const WifiTxVector& txVector);
+  static bool IsAllowed(const WifiTxVector& txVector);
 
 private:
-  WifiMode GetHeaderMode (const WifiTxVector& txVector) const override;
-  Time GetPreambleDuration (const WifiTxVector& txVector) const override;
-  Time GetHeaderDuration (const WifiTxVector& txVector) const override;
+  WifiMode GetHeaderMode(const WifiTxVector& txVector) const override;
+  Time GetPreambleDuration(const WifiTxVector& txVector) const override;
+  Time GetHeaderDuration(const WifiTxVector& txVector) const override;
 
   /**
    * Create an ERP-OFDM mode from a unique name, the unique name
@@ -207,7 +207,7 @@ private:
    * \param isMandatory whether the WifiMode is mandatory
    * \return the ERP-OFDM WifiMode
    */
-  static WifiMode CreateErpOfdmMode (std::string uniqueName, bool isMandatory);
+  static WifiMode CreateErpOfdmMode(std::string uniqueName, bool isMandatory);
 
   static const ModulationLookupTable
       m_erpOfdmModulationLookupTable; //!< lookup table to retrieve code rate and constellation size

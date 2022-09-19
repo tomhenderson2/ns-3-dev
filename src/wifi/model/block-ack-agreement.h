@@ -43,127 +43,127 @@ public:
    * \param peer the peer station
    * \param tid the TID
    */
-  BlockAckAgreement (Mac48Address peer, uint8_t tid);
-  virtual ~BlockAckAgreement ();
+  BlockAckAgreement(Mac48Address peer, uint8_t tid);
+  virtual ~BlockAckAgreement();
   /**
    * Set buffer size.
    *
    * \param bufferSize the buffer size (in number of MPDUs)
    */
-  void SetBufferSize (uint16_t bufferSize);
+  void SetBufferSize(uint16_t bufferSize);
   /**
    * Set timeout.
    *
    * \param timeout the timeout value
    */
-  void SetTimeout (uint16_t timeout);
+  void SetTimeout(uint16_t timeout);
   /**
    * Set starting sequence number.
    *
    * \param seq the starting sequence number
    */
-  void SetStartingSequence (uint16_t seq);
+  void SetStartingSequence(uint16_t seq);
   /**
    * Set starting sequence control.
    *
    * \param seq the starting sequence control
    */
-  void SetStartingSequenceControl (uint16_t seq);
+  void SetStartingSequenceControl(uint16_t seq);
   /**
    * Set block ack policy to immediate Ack.
    */
-  void SetImmediateBlockAck (void);
+  void SetImmediateBlockAck(void);
   /**
    * Set block ack policy to delayed Ack.
    */
-  void SetDelayedBlockAck (void);
+  void SetDelayedBlockAck(void);
   /**
    * Enable or disable A-MSDU support.
    *
    * \param supported enable or disable A-MSDU support
    */
-  void SetAmsduSupport (bool supported);
+  void SetAmsduSupport(bool supported);
   /**
    * Return the Traffic ID (TID).
    *
    * \return TID
    */
-  uint8_t GetTid (void) const;
+  uint8_t GetTid(void) const;
   /**
    * Return the peer address.
    *
    * \return the peer MAC address
    */
-  Mac48Address GetPeer (void) const;
+  Mac48Address GetPeer(void) const;
   /**
    * Return the buffer size.
    *
    * \return the buffer size (in number of MPDUs)
    */
-  uint16_t GetBufferSize (void) const;
+  uint16_t GetBufferSize(void) const;
   /**
    * Return the timeout.
    *
    * \return the timeout
    */
-  uint16_t GetTimeout (void) const;
+  uint16_t GetTimeout(void) const;
   /**
    * Return the starting sequence number.
    *
    * \return starting sequence number
    */
-  virtual uint16_t GetStartingSequence (void) const;
+  virtual uint16_t GetStartingSequence(void) const;
   /**
    * Return the starting sequence control
    *
    * \return starting sequence control
    */
-  uint16_t GetStartingSequenceControl (void) const;
+  uint16_t GetStartingSequenceControl(void) const;
   /**
    * Return the last sequence number covered by the ack window
    *
    * \return ending sequence number
    */
-  uint16_t GetWinEnd (void) const;
+  uint16_t GetWinEnd(void) const;
   /**
    * Check whether the current ack policy is immediate BlockAck.
    *
    * \return true if the current ack policy is immediate BlockAck,
    *         false otherwise
    */
-  bool IsImmediateBlockAck (void) const;
+  bool IsImmediateBlockAck(void) const;
   /**
    * Check whether A-MSDU is supported
    *
    * \return true if A-MSDU is supported,
    *         false otherwise
    */
-  bool IsAmsduSupported (void) const;
+  bool IsAmsduSupported(void) const;
   /**
    * Enable or disable HT support.
    *
    * \param htSupported enable or disable HT support
    */
-  void SetHtSupported (bool htSupported);
+  void SetHtSupported(bool htSupported);
   /**
    * Check whether HT is supported
    *
    * \return true if HT is supported,
    *         false otherwise
    */
-  bool IsHtSupported (void) const;
+  bool IsHtSupported(void) const;
   /**
    * Get the type of the Block Acks sent by the recipient of this agreement.
    *
    * \return the type of the Block Acks sent by the recipient of this agreement
    */
-  BlockAckType GetBlockAckType (void) const;
+  BlockAckType GetBlockAckType(void) const;
   /**
    * Get the type of the Block Ack Requests sent by the originator of this agreement.
    *
    * \return the type of the Block Ack Requests sent by the originator of this agreement
    */
-  BlockAckReqType GetBlockAckReqType (void) const;
+  BlockAckReqType GetBlockAckReqType(void) const;
   /**
    * Get the distance between the given starting sequence number and the
    * given sequence number.
@@ -172,7 +172,7 @@ public:
    * \param startingSeqNumber the given starting sequence number
    * \return the distance of the given sequence number from the given starting sequence number
    */
-  static std::size_t GetDistance (uint16_t seqNumber, uint16_t startingSeqNumber);
+  static std::size_t GetDistance(uint16_t seqNumber, uint16_t startingSeqNumber);
 
 protected:
   Mac48Address m_peer;       //!< Peer address

@@ -50,33 +50,33 @@ public:
    * Register this type with the TypeId system.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
-  RandomDirection2dMobilityModel ();
+  static TypeId GetTypeId(void);
+  RandomDirection2dMobilityModel();
 
 private:
   /**
    * Set a new direction and speed
    */
-  void ResetDirectionAndSpeed (void);
+  void ResetDirectionAndSpeed(void);
   /**
    * Pause, cancel currently scheduled event, schedule end of pause event
    */
-  void BeginPause (void);
+  void BeginPause(void);
   /**
    * Set new velocity and direction, and schedule next pause event
    * \param direction (radians)
    */
-  void SetDirectionAndSpeed (double direction);
+  void SetDirectionAndSpeed(double direction);
   /**
    * Sets a new random direction and calls SetDirectionAndSpeed
    */
-  void DoInitializePrivate (void);
-  virtual void DoDispose (void);
-  virtual void DoInitialize (void);
-  virtual Vector DoGetPosition (void) const;
-  virtual void DoSetPosition (const Vector& position);
-  virtual Vector DoGetVelocity (void) const;
-  virtual int64_t DoAssignStreams (int64_t);
+  void DoInitializePrivate(void);
+  virtual void DoDispose(void);
+  virtual void DoInitialize(void);
+  virtual Vector DoGetPosition(void) const;
+  virtual void DoSetPosition(const Vector& position);
+  virtual Vector DoGetVelocity(void) const;
+  virtual int64_t DoAssignStreams(int64_t);
 
   Ptr<UniformRandomVariable> m_direction; //!< rv to control direction
   Rectangle m_bounds;                     //!< the 2D bounding area

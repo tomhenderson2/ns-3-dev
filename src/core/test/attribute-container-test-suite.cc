@@ -39,7 +39,7 @@
 
 using namespace ns3;
 
-NS_LOG_COMPONENT_DEFINE ("AttributeContainerTestSuite");
+NS_LOG_COMPONENT_DEFINE("AttributeContainerTestSuite");
 
 /**
  * \file
@@ -54,32 +54,32 @@ NS_LOG_COMPONENT_DEFINE ("AttributeContainerTestSuite");
 class AttributeContainerObject : public Object
 {
 public:
-  AttributeContainerObject ();
-  virtual ~AttributeContainerObject ();
+  AttributeContainerObject();
+  virtual ~AttributeContainerObject();
 
   /**
    * Reverses the list of doubles.
    */
-  void ReverseList ();
+  void ReverseList();
 
   /**
    * \brief Get the type ID.
    * \return The object TypeId.
    */
-  static TypeId GetTypeId ();
+  static TypeId GetTypeId();
 
   /**
    * Set the vector of ints to the given vector
    *
    * \param vec the given vector
    */
-  void SetIntVec (std::vector<int> vec);
+  void SetIntVec(std::vector<int> vec);
   /**
    * Get the vector of ints
    *
    * \return the vector of ints
    */
-  std::vector<int> GetIntVec (void) const;
+  std::vector<int> GetIntVec(void) const;
 
   /**
    * \brief Stream insertion operator.
@@ -88,7 +88,7 @@ public:
    * \param [in] obj The AttributeContainer object.
    * \returns The reference to the output stream.
    */
-  friend std::ostream& operator<< (std::ostream& os, const AttributeContainerObject& obj);
+  friend std::ostream& operator<<(std::ostream& os, const AttributeContainerObject& obj);
 
 private:
   std::list<double> m_doublelist; //!< List of doubles.
@@ -97,86 +97,79 @@ private:
   std::map<std::string, int> m_map; //!< Map of <std::string, int>.
 };
 
-AttributeContainerObject::AttributeContainerObject ()
+AttributeContainerObject::AttributeContainerObject()
 {
 }
 
-AttributeContainerObject::~AttributeContainerObject ()
+AttributeContainerObject::~AttributeContainerObject()
 {
 }
 
-TypeId
-AttributeContainerObject::GetTypeId ()
+TypeId AttributeContainerObject::GetTypeId()
 {
-  static TypeId tid
-      = TypeId ("ns3::AttributeContainerObject")
-            .SetParent<Object> ()
-            .SetGroupName ("Test")
-            .AddConstructor<AttributeContainerObject> ()
-            .AddAttribute (
-                "DoubleList",
-                "List of doubles",
-                AttributeContainerValue<DoubleValue> (),
-                MakeAttributeContainerAccessor<DoubleValue> (
-                    &AttributeContainerObject::m_doublelist),
-                MakeAttributeContainerChecker<DoubleValue> (MakeDoubleChecker<double> ()))
-            .AddAttribute ("IntegerVector",
-                           "Vector of integers",
-                           // the container value container differs from the underlying object
-                           AttributeContainerValue<IntegerValue> (),
-                           // the type of the underlying container cannot be deduced
-                           MakeAttributeContainerAccessor<IntegerValue, std::list> (
-                               &AttributeContainerObject::SetIntVec,
-                               &AttributeContainerObject::GetIntVec),
-                           MakeAttributeContainerChecker<IntegerValue> (MakeIntegerChecker<int> ()))
-            .AddAttribute (
-                "MapStringInt",
-                "Map of strings to ints",
-                // the container value container differs from the underlying object
-                AttributeContainerValue<PairValue<StringValue, IntegerValue>> (),
-                MakeAttributeContainerAccessor<PairValue<StringValue, IntegerValue>> (
-                    &AttributeContainerObject::m_map),
-                MakeAttributeContainerChecker<PairValue<StringValue, IntegerValue>> (
-                    MakePairChecker<StringValue, IntegerValue> (MakeStringChecker (),
-                                                                MakeIntegerChecker<int> ())));
+  static TypeId tid =
+      TypeId("ns3::AttributeContainerObject")
+          .SetParent<Object>()
+          .SetGroupName("Test")
+          .AddConstructor<AttributeContainerObject>()
+          .AddAttribute(
+              "DoubleList",
+              "List of doubles",
+              AttributeContainerValue<DoubleValue>(),
+              MakeAttributeContainerAccessor<DoubleValue>(&AttributeContainerObject::m_doublelist),
+              MakeAttributeContainerChecker<DoubleValue>(MakeDoubleChecker<double>()))
+          .AddAttribute("IntegerVector",
+                        "Vector of integers",
+                        // the container value container differs from the underlying object
+                        AttributeContainerValue<IntegerValue>(),
+                        // the type of the underlying container cannot be deduced
+                        MakeAttributeContainerAccessor<IntegerValue, std::list>(
+                            &AttributeContainerObject::SetIntVec,
+                            &AttributeContainerObject::GetIntVec),
+                        MakeAttributeContainerChecker<IntegerValue>(MakeIntegerChecker<int>()))
+          .AddAttribute("MapStringInt",
+                        "Map of strings to ints",
+                        // the container value container differs from the underlying object
+                        AttributeContainerValue<PairValue<StringValue, IntegerValue>>(),
+                        MakeAttributeContainerAccessor<PairValue<StringValue, IntegerValue>>(
+                            &AttributeContainerObject::m_map),
+                        MakeAttributeContainerChecker<PairValue<StringValue, IntegerValue>>(
+                            MakePairChecker<StringValue, IntegerValue>(MakeStringChecker(),
+                                                                       MakeIntegerChecker<int>())));
   return tid;
 }
 
-void
-AttributeContainerObject::ReverseList ()
+void AttributeContainerObject::ReverseList()
 {
-  m_doublelist.reverse ();
+  m_doublelist.reverse();
   std::vector<int> tmp;
-  std::copy_backward (m_intvec.begin (), m_intvec.end (), tmp.begin ());
+  std::copy_backward(m_intvec.begin(), m_intvec.end(), tmp.begin());
   m_intvec = tmp;
 }
 
-void
-AttributeContainerObject::SetIntVec (std::vector<int> vec)
+void AttributeContainerObject::SetIntVec(std::vector<int> vec)
 {
   m_intvec = vec;
 }
 
-std::vector<int>
-AttributeContainerObject::GetIntVec (void) const
+std::vector<int> AttributeContainerObject::GetIntVec(void) const
 {
   return m_intvec;
 }
 
-std::ostream&
-operator<< (std::ostream& os, const AttributeContainerObject& obj)
+std::ostream& operator<<(std::ostream& os, const AttributeContainerObject& obj)
 {
   os << "AttributeContainerObject: ";
   bool first = true;
   for (auto d : obj.m_doublelist)
+  {
+    if (!first)
     {
-      if (!first)
-        {
-          os << ", ";
-        }
-      os << d;
-      first = false;
+      os << ", ";
     }
+    os << d;
+    first = false;
+  }
   return os;
 }
 
@@ -190,8 +183,7 @@ operator<< (std::ostream& os, const AttributeContainerObject& obj)
  * \return true if the pairs have the same numerical values.
  */
 template <class A, class B, class C, class D>
-bool
-operator== (const std::pair<A, B>& x, const std::pair<C, D>& y)
+bool operator==(const std::pair<A, B>& x, const std::pair<C, D>& y)
 {
   return x.first == y.first && x.second == y.second;
 }
@@ -204,100 +196,99 @@ operator== (const std::pair<A, B>& x, const std::pair<C, D>& y)
 class AttributeContainerTestCase : public TestCase
 {
 public:
-  AttributeContainerTestCase ();
+  AttributeContainerTestCase();
 
-  virtual ~AttributeContainerTestCase ()
+  virtual ~AttributeContainerTestCase()
   {
   }
 
 private:
-  virtual void DoRun ();
+  virtual void DoRun();
 };
 
-AttributeContainerTestCase::AttributeContainerTestCase ()
-    : TestCase ("test instantiation, initialization, access")
+AttributeContainerTestCase::AttributeContainerTestCase()
+    : TestCase("test instantiation, initialization, access")
 {
 }
 
-void
-AttributeContainerTestCase::DoRun ()
+void AttributeContainerTestCase::DoRun()
 {
   {
-    std::list<double> ref = { 1.0, 2.1, 3.145269 };
+    std::list<double> ref = {1.0, 2.1, 3.145269};
 
-    AttributeContainerValue<DoubleValue> ac (ref);
+    AttributeContainerValue<DoubleValue> ac(ref);
 
-    NS_TEST_ASSERT_MSG_EQ (ref.size (), ac.GetN (), "Container size mismatch");
-    auto aciter = ac.Begin ();
-    for (auto rend = ref.end (), riter = ref.begin (); riter != rend; ++riter)
-      {
-        NS_TEST_ASSERT_MSG_NE (true, (aciter == ac.End ()), "AC iterator reached end");
-        NS_TEST_ASSERT_MSG_EQ (*riter, (*aciter)->Get (), "Incorrect value");
-        ++aciter;
-      }
-    NS_TEST_ASSERT_MSG_EQ (true, (aciter == ac.End ()), "AC iterator did not reach end");
+    NS_TEST_ASSERT_MSG_EQ(ref.size(), ac.GetN(), "Container size mismatch");
+    auto aciter = ac.Begin();
+    for (auto rend = ref.end(), riter = ref.begin(); riter != rend; ++riter)
+    {
+      NS_TEST_ASSERT_MSG_NE(true, (aciter == ac.End()), "AC iterator reached end");
+      NS_TEST_ASSERT_MSG_EQ(*riter, (*aciter)->Get(), "Incorrect value");
+      ++aciter;
+    }
+    NS_TEST_ASSERT_MSG_EQ(true, (aciter == ac.End()), "AC iterator did not reach end");
   }
 
   {
-    std::vector<int> ref = { -2, 3, 10, -1042 };
+    std::vector<int> ref = {-2, 3, 10, -1042};
 
-    AttributeContainerValue<IntegerValue> ac (ref.begin (), ref.end ());
+    AttributeContainerValue<IntegerValue> ac(ref.begin(), ref.end());
 
-    NS_TEST_ASSERT_MSG_EQ (ref.size (), ac.GetN (), "Container size mismatch");
-    auto aciter = ac.Begin ();
-    for (auto rend = ref.end (), riter = ref.begin (); riter != rend; ++riter)
-      {
-        NS_TEST_ASSERT_MSG_NE (true, (aciter == ac.End ()), "AC iterator reached end");
-        NS_TEST_ASSERT_MSG_EQ (*riter, (*aciter)->Get (), "Incorrect value");
-        ++aciter;
-      }
-    NS_TEST_ASSERT_MSG_EQ (true, (aciter == ac.End ()), "AC iterator did not reach end");
+    NS_TEST_ASSERT_MSG_EQ(ref.size(), ac.GetN(), "Container size mismatch");
+    auto aciter = ac.Begin();
+    for (auto rend = ref.end(), riter = ref.begin(); riter != rend; ++riter)
+    {
+      NS_TEST_ASSERT_MSG_NE(true, (aciter == ac.End()), "AC iterator reached end");
+      NS_TEST_ASSERT_MSG_EQ(*riter, (*aciter)->Get(), "Incorrect value");
+      ++aciter;
+    }
+    NS_TEST_ASSERT_MSG_EQ(true, (aciter == ac.End()), "AC iterator did not reach end");
   }
 
   {
-    auto ref = { "one", "two", "three" };
-    AttributeContainerValue<StringValue> ac (ref.begin (), ref.end ());
+    auto ref = {"one", "two", "three"};
+    AttributeContainerValue<StringValue> ac(ref.begin(), ref.end());
 
-    NS_TEST_ASSERT_MSG_EQ (3, ac.GetN (), "Container size mismatch");
-    auto aciter = ac.Begin ();
+    NS_TEST_ASSERT_MSG_EQ(3, ac.GetN(), "Container size mismatch");
+    auto aciter = ac.Begin();
     for (auto v : ref)
-      {
-        NS_TEST_ASSERT_MSG_NE (true, (aciter == ac.End ()), "AC iterator reached end");
-        NS_TEST_ASSERT_MSG_EQ (v, (*aciter)->Get (), "Incorrect value");
-        ++aciter;
-      }
-    NS_TEST_ASSERT_MSG_EQ (true, (aciter == ac.End ()), "AC iterator did not reach end");
+    {
+      NS_TEST_ASSERT_MSG_NE(true, (aciter == ac.End()), "AC iterator reached end");
+      NS_TEST_ASSERT_MSG_EQ(v, (*aciter)->Get(), "Incorrect value");
+      ++aciter;
+    }
+    NS_TEST_ASSERT_MSG_EQ(true, (aciter == ac.End()), "AC iterator did not reach end");
   }
 
   {
-    auto ref = { "one", "two", "three" };
-    AttributeContainerValue<StringValue, std::vector> ac (ref);
+    auto ref = {"one", "two", "three"};
+    AttributeContainerValue<StringValue, std::vector> ac(ref);
 
-    NS_TEST_ASSERT_MSG_EQ (3, ac.GetN (), "Container size mismatch");
-    auto aciter = ac.Begin ();
+    NS_TEST_ASSERT_MSG_EQ(3, ac.GetN(), "Container size mismatch");
+    auto aciter = ac.Begin();
     for (auto v : ref)
-      {
-        NS_TEST_ASSERT_MSG_NE (true, (aciter == ac.End ()), "AC iterator reached end");
-        NS_TEST_ASSERT_MSG_EQ (v, (*aciter)->Get (), "Incorrect value");
-        ++aciter;
-      }
-    NS_TEST_ASSERT_MSG_EQ (true, (aciter == ac.End ()), "AC iterator did not reach end");
+    {
+      NS_TEST_ASSERT_MSG_NE(true, (aciter == ac.End()), "AC iterator reached end");
+      NS_TEST_ASSERT_MSG_EQ(v, (*aciter)->Get(), "Incorrect value");
+      ++aciter;
+    }
+    NS_TEST_ASSERT_MSG_EQ(true, (aciter == ac.End()), "AC iterator did not reach end");
   }
 
   {
     // use int64_t which is default for IntegerValue
-    std::map<std::string, int64_t> ref = { { "one", 1 }, { "two", 2 }, { "three", 3 } };
-    AttributeContainerValue<PairValue<StringValue, IntegerValue>> ac (ref);
+    std::map<std::string, int64_t> ref = {{"one", 1}, {"two", 2}, {"three", 3}};
+    AttributeContainerValue<PairValue<StringValue, IntegerValue>> ac(ref);
 
-    NS_TEST_ASSERT_MSG_EQ (3, ac.GetN (), "Container size mismatch");
-    auto aciter = ac.Begin ();
+    NS_TEST_ASSERT_MSG_EQ(3, ac.GetN(), "Container size mismatch");
+    auto aciter = ac.Begin();
     for (auto v : ref)
-      {
-        NS_TEST_ASSERT_MSG_NE (true, (aciter == ac.End ()), "AC iterator reached end");
-        NS_TEST_ASSERT_MSG_EQ (v, (*aciter)->Get (), "Incorrect value");
-        ++aciter;
-      }
-    NS_TEST_ASSERT_MSG_EQ (true, (aciter == ac.End ()), "AC iterator did not reach end");
+    {
+      NS_TEST_ASSERT_MSG_NE(true, (aciter == ac.End()), "AC iterator reached end");
+      NS_TEST_ASSERT_MSG_EQ(v, (*aciter)->Get(), "Incorrect value");
+      ++aciter;
+    }
+    NS_TEST_ASSERT_MSG_EQ(true, (aciter == ac.End()), "AC iterator did not reach end");
   }
 }
 
@@ -309,41 +300,38 @@ AttributeContainerTestCase::DoRun ()
 class AttributeContainerSerializationTestCase : public TestCase
 {
 public:
-  AttributeContainerSerializationTestCase ();
+  AttributeContainerSerializationTestCase();
 
-  virtual ~AttributeContainerSerializationTestCase ()
+  virtual ~AttributeContainerSerializationTestCase()
   {
   }
 
 private:
-  virtual void DoRun (void);
+  virtual void DoRun(void);
 };
 
-AttributeContainerSerializationTestCase::AttributeContainerSerializationTestCase ()
-    : TestCase ("test serialization and deserialization")
+AttributeContainerSerializationTestCase::AttributeContainerSerializationTestCase()
+    : TestCase("test serialization and deserialization")
 {
 }
 
-void
-AttributeContainerSerializationTestCase::DoRun (void)
+void AttributeContainerSerializationTestCase::DoRun(void)
 {
   {
     // notice embedded spaces
     std::string doubles = "1.0001, 20.53, -102.3";
 
     AttributeContainerValue<DoubleValue> attr;
-    auto checker = MakeAttributeContainerChecker (attr);
-    auto acchecker = DynamicCast<AttributeContainerChecker> (checker);
-    acchecker->SetItemChecker (MakeDoubleChecker<double> ());
-    NS_TEST_ASSERT_MSG_EQ (attr.DeserializeFromString (doubles, checker),
-                           true,
-                           "Deserialize failed");
-    NS_TEST_ASSERT_MSG_EQ (attr.GetN (), 3, "Incorrect container size");
+    auto checker = MakeAttributeContainerChecker(attr);
+    auto acchecker = DynamicCast<AttributeContainerChecker>(checker);
+    acchecker->SetItemChecker(MakeDoubleChecker<double>());
+    NS_TEST_ASSERT_MSG_EQ(attr.DeserializeFromString(doubles, checker), true, "Deserialize failed");
+    NS_TEST_ASSERT_MSG_EQ(attr.GetN(), 3, "Incorrect container size");
 
-    std::string reserialized = attr.SerializeToString (checker);
+    std::string reserialized = attr.SerializeToString(checker);
     std::string canonical = doubles;
-    canonical.erase (std::remove (canonical.begin (), canonical.end (), ' '), canonical.end ());
-    NS_TEST_ASSERT_MSG_EQ (reserialized, canonical, "Reserialization failed");
+    canonical.erase(std::remove(canonical.begin(), canonical.end(), ' '), canonical.end());
+    NS_TEST_ASSERT_MSG_EQ(reserialized, canonical, "Reserialization failed");
   }
 
   {
@@ -351,51 +339,48 @@ AttributeContainerSerializationTestCase::DoRun (void)
     std::string ints = "1, 2, -3, -4";
 
     AttributeContainerValue<IntegerValue> attr;
-    auto checker = MakeAttributeContainerChecker (attr);
-    auto acchecker = DynamicCast<AttributeContainerChecker> (checker);
-    acchecker->SetItemChecker (MakeIntegerChecker<int> ());
-    NS_TEST_ASSERT_MSG_EQ (attr.DeserializeFromString (ints, checker), true, "Deserialize failed");
-    NS_TEST_ASSERT_MSG_EQ (attr.GetN (), 4, "Incorrect container size");
+    auto checker = MakeAttributeContainerChecker(attr);
+    auto acchecker = DynamicCast<AttributeContainerChecker>(checker);
+    acchecker->SetItemChecker(MakeIntegerChecker<int>());
+    NS_TEST_ASSERT_MSG_EQ(attr.DeserializeFromString(ints, checker), true, "Deserialize failed");
+    NS_TEST_ASSERT_MSG_EQ(attr.GetN(), 4, "Incorrect container size");
 
-    std::string reserialized = attr.SerializeToString (checker);
+    std::string reserialized = attr.SerializeToString(checker);
     std::string canonical = ints;
-    canonical.erase (std::remove (canonical.begin (), canonical.end (), ' '), canonical.end ());
-    NS_TEST_ASSERT_MSG_EQ (reserialized, canonical, "Reserialization failed");
+    canonical.erase(std::remove(canonical.begin(), canonical.end(), ' '), canonical.end());
+    NS_TEST_ASSERT_MSG_EQ(reserialized, canonical, "Reserialization failed");
   }
 
   {
     std::string strings = "this is a sentence with words";
 
-    AttributeContainerValue<StringValue> attr (' ');
-    auto checker = MakeAttributeContainerChecker (attr);
-    auto acchecker = DynamicCast<AttributeContainerChecker> (checker);
-    acchecker->SetItemChecker (MakeStringChecker ());
-    NS_TEST_ASSERT_MSG_EQ (attr.DeserializeFromString (strings, checker),
-                           true,
-                           "Deserialize failed");
-    NS_TEST_ASSERT_MSG_EQ (attr.GetN (), 6, "Incorrect container size");
+    AttributeContainerValue<StringValue> attr(' ');
+    auto checker = MakeAttributeContainerChecker(attr);
+    auto acchecker = DynamicCast<AttributeContainerChecker>(checker);
+    acchecker->SetItemChecker(MakeStringChecker());
+    NS_TEST_ASSERT_MSG_EQ(attr.DeserializeFromString(strings, checker), true, "Deserialize failed");
+    NS_TEST_ASSERT_MSG_EQ(attr.GetN(), 6, "Incorrect container size");
 
-    std::string reserialized = attr.SerializeToString (checker);
+    std::string reserialized = attr.SerializeToString(checker);
     std::string canonical = strings;
-    NS_TEST_ASSERT_MSG_EQ (reserialized, canonical, "Reserialization failed");
+    NS_TEST_ASSERT_MSG_EQ(reserialized, canonical, "Reserialization failed");
   }
 
   {
     std::string pairs = "one 1,two 2,three 3";
     AttributeContainerValue<PairValue<StringValue, IntegerValue>> attr;
-    auto checker = MakeAttributeContainerChecker (attr);
-    auto acchecker = DynamicCast<AttributeContainerChecker> (checker);
-    acchecker->SetItemChecker (
-        MakePairChecker<StringValue, IntegerValue> (MakeStringChecker (),
-                                                    MakeIntegerChecker<int> ()));
-    NS_TEST_ASSERT_MSG_EQ (attr.DeserializeFromString (pairs, checker),
-                           true,
-                           "Deserialization failed");
-    NS_TEST_ASSERT_MSG_EQ (attr.GetN (), 3, "Incorrect container size");
+    auto checker = MakeAttributeContainerChecker(attr);
+    auto acchecker = DynamicCast<AttributeContainerChecker>(checker);
+    acchecker->SetItemChecker(
+        MakePairChecker<StringValue, IntegerValue>(MakeStringChecker(), MakeIntegerChecker<int>()));
+    NS_TEST_ASSERT_MSG_EQ(attr.DeserializeFromString(pairs, checker),
+                          true,
+                          "Deserialization failed");
+    NS_TEST_ASSERT_MSG_EQ(attr.GetN(), 3, "Incorrect container size");
 
-    std::string reserialized = attr.SerializeToString (checker);
+    std::string reserialized = attr.SerializeToString(checker);
     std::string canonical = pairs;
-    NS_TEST_ASSERT_MSG_EQ (reserialized, canonical, "Reserealization failed");
+    NS_TEST_ASSERT_MSG_EQ(reserialized, canonical, "Reserealization failed");
   }
 }
 
@@ -407,110 +392,109 @@ AttributeContainerSerializationTestCase::DoRun (void)
 class AttributeContainerSetGetTestCase : public TestCase
 {
 public:
-  AttributeContainerSetGetTestCase ();
+  AttributeContainerSetGetTestCase();
 
-  virtual ~AttributeContainerSetGetTestCase ()
+  virtual ~AttributeContainerSetGetTestCase()
   {
   }
 
 private:
-  virtual void DoRun (void);
+  virtual void DoRun(void);
 };
 
-AttributeContainerSetGetTestCase::AttributeContainerSetGetTestCase ()
-    : TestCase ("test attribute set and get")
+AttributeContainerSetGetTestCase::AttributeContainerSetGetTestCase()
+    : TestCase("test attribute set and get")
 {
 }
 
-void
-AttributeContainerSetGetTestCase::DoRun (void)
+void AttributeContainerSetGetTestCase::DoRun(void)
 {
-  Ptr<AttributeContainerObject> obj = CreateObject<AttributeContainerObject> ();
+  Ptr<AttributeContainerObject> obj = CreateObject<AttributeContainerObject>();
   {
     std::ostringstream oss;
     oss << *obj;
-    NS_TEST_ASSERT_MSG_EQ (oss.str (),
-                           "AttributeContainerObject: ",
-                           "DoubleList initialized incorrectly");
+    NS_TEST_ASSERT_MSG_EQ(oss.str(),
+                          "AttributeContainerObject: ",
+                          "DoubleList initialized incorrectly");
   }
 
-  std::list<double> doubles = { 1.1, 2.22, 3.333 };
-  obj->SetAttribute ("DoubleList", AttributeContainerValue<DoubleValue> (doubles));
+  std::list<double> doubles = {1.1, 2.22, 3.333};
+  obj->SetAttribute("DoubleList", AttributeContainerValue<DoubleValue>(doubles));
   {
     std::ostringstream oss;
     oss << *obj;
-    NS_TEST_ASSERT_MSG_EQ (oss.str (),
-                           "AttributeContainerObject: 1.1, 2.22, 3.333",
-                           "DoubleList incorrectly set");
+    NS_TEST_ASSERT_MSG_EQ(oss.str(),
+                          "AttributeContainerObject: 1.1, 2.22, 3.333",
+                          "DoubleList incorrectly set");
   }
 
-  obj->ReverseList ();
+  obj->ReverseList();
   {
     std::ostringstream oss;
     oss << *obj;
-    NS_TEST_ASSERT_MSG_EQ (oss.str (),
-                           "AttributeContainerObject: 3.333, 2.22, 1.1",
-                           "DoubleList incorrectly reversed");
+    NS_TEST_ASSERT_MSG_EQ(oss.str(),
+                          "AttributeContainerObject: 3.333, 2.22, 1.1",
+                          "DoubleList incorrectly reversed");
 
     // NOTE: changing the return container here too!
     AttributeContainerValue<DoubleValue> value;
-    obj->GetAttribute ("DoubleList", value);
-    NS_TEST_ASSERT_MSG_EQ (doubles.size (), value.GetN (), "AttributeContainerValue wrong size");
+    obj->GetAttribute("DoubleList", value);
+    NS_TEST_ASSERT_MSG_EQ(doubles.size(), value.GetN(), "AttributeContainerValue wrong size");
 
-    AttributeContainerValue<DoubleValue>::result_type doublevec = value.Get ();
-    NS_TEST_ASSERT_MSG_EQ (doubles.size (), doublevec.size (), "DoublesVec wrong size");
-    auto iter = doubles.rbegin ();
+    AttributeContainerValue<DoubleValue>::result_type doublevec = value.Get();
+    NS_TEST_ASSERT_MSG_EQ(doubles.size(), doublevec.size(), "DoublesVec wrong size");
+    auto iter = doubles.rbegin();
     for (auto d : doublevec)
-      {
-        NS_TEST_ASSERT_MSG_EQ (d, *iter, "Incorrect value in doublesvec");
-        ++iter;
-      }
+    {
+      NS_TEST_ASSERT_MSG_EQ(d, *iter, "Incorrect value in doublesvec");
+      ++iter;
+    }
   }
 
-  std::vector<int> ints = { -1, 0, 1, 2, 3 };
+  std::vector<int> ints = {-1, 0, 1, 2, 3};
   // NOTE: here the underlying attribute container type differs from the actual container
-  obj->SetAttribute ("IntegerVector", AttributeContainerValue<IntegerValue> (ints));
+  obj->SetAttribute("IntegerVector", AttributeContainerValue<IntegerValue>(ints));
 
   {
     // NOTE: changing the container here too!
     AttributeContainerValue<IntegerValue> value;
-    obj->GetAttribute ("IntegerVector", value);
-    NS_TEST_ASSERT_MSG_EQ (ints.size (), value.GetN (), "AttributeContainerValue wrong size");
+    obj->GetAttribute("IntegerVector", value);
+    NS_TEST_ASSERT_MSG_EQ(ints.size(), value.GetN(), "AttributeContainerValue wrong size");
 
-    AttributeContainerValue<IntegerValue>::result_type intlist = value.Get ();
-    NS_TEST_ASSERT_MSG_EQ (ints.size (), intlist.size (), "Intvec wrong size");
-    auto iter = ints.begin ();
+    AttributeContainerValue<IntegerValue>::result_type intlist = value.Get();
+    NS_TEST_ASSERT_MSG_EQ(ints.size(), intlist.size(), "Intvec wrong size");
+    auto iter = ints.begin();
     for (auto d : intlist)
-      {
-        NS_TEST_ASSERT_MSG_EQ (d, *iter, "Incorrect value in intvec");
-        ++iter;
-      }
+    {
+      NS_TEST_ASSERT_MSG_EQ(d, *iter, "Incorrect value in intvec");
+      ++iter;
+    }
   }
 
-  std::map<std::string, int> map = { { "one", 1 }, { "two", 2 }, { "three", 3 } };
-  obj->SetAttribute ("MapStringInt",
-                     AttributeContainerValue<PairValue<StringValue, IntegerValue>> (map));
+  std::map<std::string, int> map = {{"one", 1}, {"two", 2}, {"three", 3}};
+  obj->SetAttribute("MapStringInt",
+                    AttributeContainerValue<PairValue<StringValue, IntegerValue>>(map));
 
   {
     AttributeContainerValue<PairValue<StringValue, IntegerValue>> value;
-    obj->GetAttribute ("MapStringInt", value);
-    NS_TEST_ASSERT_MSG_EQ (map.size (), value.GetN (), "AttributeContainerValue wrong size");
+    obj->GetAttribute("MapStringInt", value);
+    NS_TEST_ASSERT_MSG_EQ(map.size(), value.GetN(), "AttributeContainerValue wrong size");
 
     // could possibly make custom assignment operator to make assignment statement work
     std::map<std::string, int> mapstrint;
-    auto lst = value.Get ();
+    auto lst = value.Get();
     for (auto l : lst)
-      {
-        mapstrint[l.first] = l.second;
-      }
+    {
+      mapstrint[l.first] = l.second;
+    }
 
-    NS_TEST_ASSERT_MSG_EQ (map.size (), mapstrint.size (), "mapstrint wrong size");
-    auto iter = map.begin ();
+    NS_TEST_ASSERT_MSG_EQ(map.size(), mapstrint.size(), "mapstrint wrong size");
+    auto iter = map.begin();
     for (auto v : mapstrint)
-      {
-        NS_TEST_ASSERT_MSG_EQ (v, *iter, "Incorrect value in mapstrint");
-        ++iter;
-      }
+    {
+      NS_TEST_ASSERT_MSG_EQ(v, *iter, "Incorrect value in mapstrint");
+      ++iter;
+    }
   }
 }
 
@@ -522,15 +506,15 @@ AttributeContainerSetGetTestCase::DoRun (void)
 class AttributeContainerTestSuite : public TestSuite
 {
 public:
-  AttributeContainerTestSuite ();
+  AttributeContainerTestSuite();
 };
 
-AttributeContainerTestSuite::AttributeContainerTestSuite ()
-    : TestSuite ("attribute-container-test-suite", UNIT)
+AttributeContainerTestSuite::AttributeContainerTestSuite()
+    : TestSuite("attribute-container-test-suite", UNIT)
 {
-  AddTestCase (new AttributeContainerTestCase (), TestCase::QUICK);
-  AddTestCase (new AttributeContainerSerializationTestCase (), TestCase::QUICK);
-  AddTestCase (new AttributeContainerSetGetTestCase (), TestCase::QUICK);
+  AddTestCase(new AttributeContainerTestCase(), TestCase::QUICK);
+  AddTestCase(new AttributeContainerSerializationTestCase(), TestCase::QUICK);
+  AddTestCase(new AttributeContainerSetGetTestCase(), TestCase::QUICK);
 }
 
 static AttributeContainerTestSuite

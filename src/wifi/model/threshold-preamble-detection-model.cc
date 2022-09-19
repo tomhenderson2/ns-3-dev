@@ -28,66 +28,63 @@
 namespace ns3
 {
 
-NS_LOG_COMPONENT_DEFINE ("ThresholdPreambleDetectionModel");
+NS_LOG_COMPONENT_DEFINE("ThresholdPreambleDetectionModel");
 
-NS_OBJECT_ENSURE_REGISTERED (ThresholdPreambleDetectionModel);
+NS_OBJECT_ENSURE_REGISTERED(ThresholdPreambleDetectionModel);
 
-TypeId
-ThresholdPreambleDetectionModel::GetTypeId (void)
+TypeId ThresholdPreambleDetectionModel::GetTypeId(void)
 {
-  static TypeId tid
-      = TypeId ("ns3::ThresholdPreambleDetectionModel")
-            .SetParent<PreambleDetectionModel> ()
-            .SetGroupName ("Wifi")
-            .AddConstructor<ThresholdPreambleDetectionModel> ()
-            .AddAttribute ("Threshold",
-                           "Preamble is successfully detection if the SNR is at or above this "
-                           "value (expressed in dB).",
-                           DoubleValue (4),
-                           MakeDoubleAccessor (&ThresholdPreambleDetectionModel::m_threshold),
-                           MakeDoubleChecker<double> ())
-            .AddAttribute (
-                "MinimumRssi",
-                "Preamble is dropped if the RSSI is below this value (expressed in dBm).",
-                DoubleValue (-82),
-                MakeDoubleAccessor (&ThresholdPreambleDetectionModel::m_rssiMin),
-                MakeDoubleChecker<double> ());
+  static TypeId tid =
+      TypeId("ns3::ThresholdPreambleDetectionModel")
+          .SetParent<PreambleDetectionModel>()
+          .SetGroupName("Wifi")
+          .AddConstructor<ThresholdPreambleDetectionModel>()
+          .AddAttribute("Threshold",
+                        "Preamble is successfully detection if the SNR is at or above this "
+                        "value (expressed in dB).",
+                        DoubleValue(4),
+                        MakeDoubleAccessor(&ThresholdPreambleDetectionModel::m_threshold),
+                        MakeDoubleChecker<double>())
+          .AddAttribute("MinimumRssi",
+                        "Preamble is dropped if the RSSI is below this value (expressed in dBm).",
+                        DoubleValue(-82),
+                        MakeDoubleAccessor(&ThresholdPreambleDetectionModel::m_rssiMin),
+                        MakeDoubleChecker<double>());
   return tid;
 }
 
-ThresholdPreambleDetectionModel::ThresholdPreambleDetectionModel ()
+ThresholdPreambleDetectionModel::ThresholdPreambleDetectionModel()
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
 }
 
-ThresholdPreambleDetectionModel::~ThresholdPreambleDetectionModel ()
+ThresholdPreambleDetectionModel::~ThresholdPreambleDetectionModel()
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
 }
 
-bool
-ThresholdPreambleDetectionModel::IsPreambleDetected (double rssi,
-                                                     double snr,
-                                                     double channelWidth) const
+bool ThresholdPreambleDetectionModel::IsPreambleDetected(double rssi,
+                                                         double snr,
+                                                         double channelWidth) const
 {
-  NS_LOG_FUNCTION (this << WToDbm (rssi) << RatioToDb (snr) << channelWidth);
-  if (WToDbm (rssi) >= m_rssiMin)
+  NS_LOG_FUNCTION(this << WToDbm(rssi) << RatioToDb(snr) << channelWidth);
+  if (WToDbm(rssi) >= m_rssiMin)
+  {
+    if (RatioToDb(snr) >= m_threshold)
     {
-      if (RatioToDb (snr) >= m_threshold)
-        {
-          return true;
-        }
-      else
-        {
-          NS_LOG_DEBUG ("Received RSSI is above the target RSSI but SNR is too low");
-          return false;
-        }
+      return true;
     }
-  else
+    else
     {
-      NS_LOG_DEBUG ("Received RSSI is below the target RSSI");
+      NS_LOG_DEBUG("Received RSSI is above the target RSSI but SNR is too low");
       return false;
     }
+  }
+  else
+  {
+    NS_LOG_DEBUG("Received RSSI is below the target RSSI");
+    return false;
+  }
 }
 
 } // namespace ns3

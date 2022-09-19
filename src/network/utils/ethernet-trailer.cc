@@ -29,132 +29,120 @@
 namespace ns3
 {
 
-NS_LOG_COMPONENT_DEFINE ("EthernetTrailer");
+NS_LOG_COMPONENT_DEFINE("EthernetTrailer");
 
-NS_OBJECT_ENSURE_REGISTERED (EthernetTrailer);
+NS_OBJECT_ENSURE_REGISTERED(EthernetTrailer);
 
-EthernetTrailer::EthernetTrailer ()
-    : m_calcFcs (false),
-      m_fcs (0)
+EthernetTrailer::EthernetTrailer()
+    : m_calcFcs(false),
+      m_fcs(0)
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
 }
 
-void
-EthernetTrailer::EnableFcs (bool enable)
+void EthernetTrailer::EnableFcs(bool enable)
 {
-  NS_LOG_FUNCTION (this << enable);
+  NS_LOG_FUNCTION(this << enable);
   m_calcFcs = enable;
 }
 
-bool
-EthernetTrailer::CheckFcs (Ptr<const Packet> p) const
+bool EthernetTrailer::CheckFcs(Ptr<const Packet> p) const
 {
-  NS_LOG_FUNCTION (this << p);
-  int len = p->GetSize ();
+  NS_LOG_FUNCTION(this << p);
+  int len = p->GetSize();
   uint8_t* buffer;
   uint32_t crc;
 
   if (!m_calcFcs)
-    {
-      return true;
-    }
+  {
+    return true;
+  }
 
   buffer = new uint8_t[len];
-  p->CopyData (buffer, len);
-  crc = CRC32Calculate (buffer, len);
+  p->CopyData(buffer, len);
+  crc = CRC32Calculate(buffer, len);
   delete[] buffer;
   return (m_fcs == crc);
 }
 
-void
-EthernetTrailer::CalcFcs (Ptr<const Packet> p)
+void EthernetTrailer::CalcFcs(Ptr<const Packet> p)
 {
-  NS_LOG_FUNCTION (this << p);
-  int len = p->GetSize ();
+  NS_LOG_FUNCTION(this << p);
+  int len = p->GetSize();
   uint8_t* buffer;
 
   if (!m_calcFcs)
-    {
-      return;
-    }
+  {
+    return;
+  }
 
   buffer = new uint8_t[len];
-  p->CopyData (buffer, len);
-  m_fcs = CRC32Calculate (buffer, len);
+  p->CopyData(buffer, len);
+  m_fcs = CRC32Calculate(buffer, len);
   delete[] buffer;
 }
 
-void
-EthernetTrailer::SetFcs (uint32_t fcs)
+void EthernetTrailer::SetFcs(uint32_t fcs)
 {
-  NS_LOG_FUNCTION (this << fcs);
+  NS_LOG_FUNCTION(this << fcs);
   m_fcs = fcs;
 }
 
-uint32_t
-EthernetTrailer::GetFcs (void) const
+uint32_t EthernetTrailer::GetFcs(void) const
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
   return m_fcs;
 }
 
-uint32_t
-EthernetTrailer::GetTrailerSize (void) const
+uint32_t EthernetTrailer::GetTrailerSize(void) const
 {
-  NS_LOG_FUNCTION (this);
-  return GetSerializedSize ();
+  NS_LOG_FUNCTION(this);
+  return GetSerializedSize();
 }
 
-TypeId
-EthernetTrailer::GetTypeId (void)
+TypeId EthernetTrailer::GetTypeId(void)
 {
-  static TypeId tid = TypeId ("ns3::EthernetTrailer")
-                          .SetParent<Trailer> ()
-                          .SetGroupName ("Network")
-                          .AddConstructor<EthernetTrailer> ();
+  static TypeId tid = TypeId("ns3::EthernetTrailer")
+                          .SetParent<Trailer>()
+                          .SetGroupName("Network")
+                          .AddConstructor<EthernetTrailer>();
   return tid;
 }
 
-TypeId
-EthernetTrailer::GetInstanceTypeId (void) const
+TypeId EthernetTrailer::GetInstanceTypeId(void) const
 {
-  return GetTypeId ();
+  return GetTypeId();
 }
 
-void
-EthernetTrailer::Print (std::ostream& os) const
+void EthernetTrailer::Print(std::ostream& os) const
 {
-  NS_LOG_FUNCTION (this << &os);
+  NS_LOG_FUNCTION(this << &os);
   os << "fcs=" << m_fcs;
 }
 
-uint32_t
-EthernetTrailer::GetSerializedSize (void) const
+uint32_t EthernetTrailer::GetSerializedSize(void) const
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
   return 4;
 }
 
-void
-EthernetTrailer::Serialize (Buffer::Iterator end) const
+void EthernetTrailer::Serialize(Buffer::Iterator end) const
 {
-  NS_LOG_FUNCTION (this << &end);
+  NS_LOG_FUNCTION(this << &end);
   Buffer::Iterator i = end;
-  i.Prev (GetSerializedSize ());
+  i.Prev(GetSerializedSize());
 
-  i.WriteU32 (m_fcs);
+  i.WriteU32(m_fcs);
 }
 
-uint32_t
-EthernetTrailer::Deserialize (Buffer::Iterator end)
+uint32_t EthernetTrailer::Deserialize(Buffer::Iterator end)
 {
-  NS_LOG_FUNCTION (this << &end);
+  NS_LOG_FUNCTION(this << &end);
   Buffer::Iterator i = end;
-  uint32_t size = GetSerializedSize ();
-  i.Prev (size);
+  uint32_t size = GetSerializedSize();
+  i.Prev(size);
 
-  m_fcs = i.ReadU32 ();
+  m_fcs = i.ReadU32();
 
   return size;
 }

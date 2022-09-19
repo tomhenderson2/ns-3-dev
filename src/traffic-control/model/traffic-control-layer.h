@@ -95,24 +95,24 @@ public:
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
   /**
    * \brief Get the type ID for the instance
    * \return the instance TypeId
    */
-  virtual TypeId GetInstanceTypeId (void) const;
+  virtual TypeId GetInstanceTypeId(void) const;
 
   /**
    * \brief Constructor
    */
-  TrafficControlLayer ();
+  TrafficControlLayer();
 
-  virtual ~TrafficControlLayer ();
+  virtual ~TrafficControlLayer();
 
   // Delete copy constructor and assignment operator to avoid misuse
-  TrafficControlLayer (const TrafficControlLayer&) = delete;
-  TrafficControlLayer& operator= (const TrafficControlLayer&) = delete;
+  TrafficControlLayer(const TrafficControlLayer&) = delete;
+  TrafficControlLayer& operator=(const TrafficControlLayer&) = delete;
 
   /**
    * \brief Register an IN handler
@@ -131,9 +131,9 @@ public:
    *        value is zero, the handler is attached to all
    *        devices.
    */
-  void RegisterProtocolHandler (Node::ProtocolHandler handler,
-                                uint16_t protocolType,
-                                Ptr<NetDevice> device);
+  void RegisterProtocolHandler(Node::ProtocolHandler handler,
+                               uint16_t protocolType,
+                               Ptr<NetDevice> device);
 
   /// Typedef for queue disc vector
   typedef std::vector<Ptr<QueueDisc>> QueueDiscVector;
@@ -145,7 +145,7 @@ public:
    * Checks whether a NetDeviceQueueInterface objects is aggregated to each of
    * the NetDevices of this node and sets the required callbacks properly.
    */
-  virtual void ScanDevices (void);
+  virtual void ScanDevices(void);
 
   /**
    * \brief This method can be used to set the root queue disc installed on a device
@@ -153,7 +153,7 @@ public:
    * \param device the device on which the provided queue disc will be installed
    * \param qDisc the queue disc to be installed as root queue disc on device
    */
-  virtual void SetRootQueueDiscOnDevice (Ptr<NetDevice> device, Ptr<QueueDisc> qDisc);
+  virtual void SetRootQueueDiscOnDevice(Ptr<NetDevice> device, Ptr<QueueDisc> qDisc);
 
   /**
    * \brief This method can be used to get the root queue disc installed on a device
@@ -161,7 +161,7 @@ public:
    * \param device the device on which the requested root queue disc is installed
    * \return the root queue disc installed on the given device
    */
-  virtual Ptr<QueueDisc> GetRootQueueDiscOnDevice (Ptr<NetDevice> device) const;
+  virtual Ptr<QueueDisc> GetRootQueueDiscOnDevice(Ptr<NetDevice> device) const;
 
   /**
    * \brief This method can be used to remove the root queue disc (and associated
@@ -169,13 +169,13 @@ public:
    *
    * \param device the device on which the installed queue disc will be deleted
    */
-  virtual void DeleteRootQueueDiscOnDevice (Ptr<NetDevice> device);
+  virtual void DeleteRootQueueDiscOnDevice(Ptr<NetDevice> device);
 
   /**
    * \brief Set node associated with this stack.
    * \param node node to set
    */
-  void SetNode (Ptr<Node> node);
+  void SetNode(Ptr<Node> node);
 
   /**
    * \brief Called by NetDevices, incoming packet
@@ -190,24 +190,24 @@ public:
    * \param to address of the destination
    * \param packetType type of the packet
    */
-  virtual void Receive (Ptr<NetDevice> device,
-                        Ptr<const Packet> p,
-                        uint16_t protocol,
-                        const Address& from,
-                        const Address& to,
-                        NetDevice::PacketType packetType);
+  virtual void Receive(Ptr<NetDevice> device,
+                       Ptr<const Packet> p,
+                       uint16_t protocol,
+                       const Address& from,
+                       const Address& to,
+                       NetDevice::PacketType packetType);
   /**
    * \brief Called from upper layer to queue a packet for the transmission.
    *
    * \param device the device the packet must be sent to
    * \param item a queue item including a packet and additional information
    */
-  virtual void Send (Ptr<NetDevice> device, Ptr<QueueDiscItem> item);
+  virtual void Send(Ptr<NetDevice> device, Ptr<QueueDiscItem> item);
 
 protected:
-  virtual void DoDispose (void);
-  virtual void DoInitialize (void);
-  virtual void NotifyNewAggregate (void);
+  virtual void DoDispose(void);
+  virtual void DoInitialize(void);
+  virtual void NotifyNewAggregate(void);
 
 private:
   /**
@@ -239,13 +239,13 @@ private:
    * \brief Required by the object map accessor
    * \return the number of devices in the m_netDevices map
    */
-  uint32_t GetNDevices (void) const;
+  uint32_t GetNDevices(void) const;
   /**
    * \brief Required by the object map accessor
    * \param index the index of the device in the node's device list
    * \return the root queue disc installed on the specified device
    */
-  Ptr<QueueDisc> GetRootQueueDiscOnDeviceByIndex (uint32_t index) const;
+  Ptr<QueueDisc> GetRootQueueDiscOnDeviceByIndex(uint32_t index) const;
 
   /// The node this TrafficControlLayer object is aggregated to
   Ptr<Node> m_node;

@@ -99,16 +99,16 @@ public:
    * \param [in] interval The target wallclock interval to show progress.
    * \param [in] os The stream to print on.
    */
-  ShowProgress (const Time interval = Seconds (1.0), std::ostream& os = std::cout);
+  ShowProgress(const Time interval = Seconds(1.0), std::ostream& os = std::cout);
 
   /** Destructor. */
-  ~ShowProgress (void);
+  ~ShowProgress(void);
 
   /**
    * Set the target update interval, in wallclock time.
    * \param [in] interval The target wallclock interval to show progress.
    */
-  void SetInterval (const Time interval);
+  void SetInterval(const Time interval);
 
   /**
    * Set the TimePrinter function to be used
@@ -118,38 +118,38 @@ public:
    *
    * \param [in] lp The TimePrinter function.
    */
-  void SetTimePrinter (TimePrinter lp);
+  void SetTimePrinter(TimePrinter lp);
 
   /**
    * Set the output stream to show progress on.
    * \param [in] os The output stream; defaults to std::cerr.
    */
-  void SetStream (std::ostream& os);
+  void SetStream(std::ostream& os);
 
   /**
    * Set verbose mode to print real and virtual time intervals.
    *
    * \param [in] verbose \c true to turn on verbose mode
    */
-  void SetVerbose (bool verbose);
+  void SetVerbose(bool verbose);
 
 private:
   /**
    * Start the elapsed wallclock timestamp and print the start time.
    * This is triggered by the constructor.
    */
-  void Start (void);
+  void Start(void);
 
   /**
    * Stop the elapsed wallclock timestamp and print the total elapsed time.
    * This is triggered by the destructor.
    */
-  void Stop (void);
+  void Stop(void);
 
   /**
    * Schedule the next CheckProgress.
    */
-  void ScheduleCheckProgress (void);
+  void ScheduleCheckProgress(void);
 
   /**
    * Check on execution progress.
@@ -157,7 +157,7 @@ private:
    * state on rate of progress, and decides if it's time to generate
    * output.
    */
-  void CheckProgress (void);
+  void CheckProgress(void);
 
   /**
    * Show execution progress.
@@ -168,7 +168,7 @@ private:
    *             target update interval.
    * \param [in] speed The execution speed relative to wall clock time.
    */
-  void GiveFeedback (uint64_t nEvents, int64x64_t ratio, int64x64_t speed);
+  void GiveFeedback(uint64_t nEvents, int64x64_t ratio, int64x64_t speed);
 
   /**
    * Hysteresis factor.

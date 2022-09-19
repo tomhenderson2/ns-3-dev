@@ -74,7 +74,6 @@ public:
 
     DSCP_CS6 = 0x30, // octal 060
     DSCP_CS7 = 0x38  // octal 070
-
   };
 
   /**
@@ -104,47 +103,47 @@ public:
    * \brief Get the type identifier.
    * \return type identifier
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
   /**
    * \brief Return the instance type identifier.
    * \return instance type ID
    */
-  virtual TypeId GetInstanceTypeId (void) const;
+  virtual TypeId GetInstanceTypeId(void) const;
 
   /**
    * \brief Constructor.
    */
-  Ipv6Header (void);
+  Ipv6Header(void);
 
   /**
    * \brief Set the "Traffic class" field.
    * \param traffic the 8-bit value
    */
-  void SetTrafficClass (uint8_t traffic);
+  void SetTrafficClass(uint8_t traffic);
 
   /**
    * \brief Get the "Traffic class" field.
    * \return the traffic value
    */
-  uint8_t GetTrafficClass (void) const;
+  uint8_t GetTrafficClass(void) const;
 
   /**
    * \brief Set DSCP Field
    * \param dscp DSCP value
    */
-  void SetDscp (DscpType dscp);
+  void SetDscp(DscpType dscp);
 
   /**
    * \returns the DSCP field of this packet.
    */
-  DscpType GetDscp (void) const;
+  DscpType GetDscp(void) const;
 
   /**
    * \param dscp the dscp
    * \returns std::string of DSCPType
    */
-  std::string DscpTypeToString (DscpType dscp) const;
+  std::string DscpTypeToString(DscpType dscp) const;
 
   /**
    * \enum EcnType
@@ -163,72 +162,72 @@ public:
    * \brief Set ECN field bits
    * \param ecn ECN field bits
    */
-  void SetEcn (EcnType ecn);
+  void SetEcn(EcnType ecn);
 
   /**
    * \return the ECN field bits of this packet.
    */
-  EcnType GetEcn (void) const;
+  EcnType GetEcn(void) const;
 
   /**
    * \param ecn the ECNType
    * \return std::string of ECNType
    */
-  std::string EcnTypeToString (EcnType ecn) const;
+  std::string EcnTypeToString(EcnType ecn) const;
 
   /**
    * \brief Set the "Flow label" field.
    * \param flow the 20-bit value
    */
-  void SetFlowLabel (uint32_t flow);
+  void SetFlowLabel(uint32_t flow);
 
   /**
    * \brief Get the "Flow label" field.
    * \return the flow label value
    */
-  uint32_t GetFlowLabel (void) const;
+  uint32_t GetFlowLabel(void) const;
 
   /**
    * \brief Set the "Payload length" field.
    * \param len the length of the payload in bytes
    */
-  void SetPayloadLength (uint16_t len);
+  void SetPayloadLength(uint16_t len);
 
   /**
    * \brief Get the "Payload length" field.
    * \return the payload length
    */
-  uint16_t GetPayloadLength (void) const;
+  uint16_t GetPayloadLength(void) const;
 
   /**
    * \brief Set the "Next header" field.
    * \param next the next header number
    */
-  void SetNextHeader (uint8_t next);
+  void SetNextHeader(uint8_t next);
 
   /**
    * \brief Get the next header.
    * \return the next header number
    */
-  uint8_t GetNextHeader (void) const;
+  uint8_t GetNextHeader(void) const;
 
   /**
    * \brief Set the "Hop limit" field (TTL).
    * \param limit the 8-bit value
    */
-  void SetHopLimit (uint8_t limit);
+  void SetHopLimit(uint8_t limit);
 
   /**
    * \brief Get the "Hop limit" field (TTL).
    * \return the hop limit value
    */
-  uint8_t GetHopLimit (void) const;
+  uint8_t GetHopLimit(void) const;
 
   /**
    * \brief Set the "Source address" field.
    * \param src the source address
    */
-  void SetSource (Ipv6Address src);
+  void SetSource(Ipv6Address src);
 
   /**
    * \brief Set the "Source address" field.
@@ -236,13 +235,13 @@ public:
    * \param src the source address
    */
   NS_DEPRECATED_3_35
-  void SetSourceAddress (Ipv6Address src);
+  void SetSourceAddress(Ipv6Address src);
 
   /**
    * \brief Get the "Source address" field.
    * \return the source address
    */
-  Ipv6Address GetSource (void) const;
+  Ipv6Address GetSource(void) const;
 
   /**
    * \brief Get the "Source address" field.
@@ -250,13 +249,13 @@ public:
    * \return the source address
    */
   NS_DEPRECATED_3_35
-  Ipv6Address GetSourceAddress (void) const;
+  Ipv6Address GetSourceAddress(void) const;
 
   /**
    * \brief Set the "Destination address" field.
    * \param dst the destination address
    */
-  void SetDestination (Ipv6Address dst);
+  void SetDestination(Ipv6Address dst);
 
   /**
    * \brief Set the "Destination address" field.
@@ -264,13 +263,13 @@ public:
    * \param dst the destination address
    */
   NS_DEPRECATED_3_35
-  void SetDestinationAddress (Ipv6Address dst);
+  void SetDestinationAddress(Ipv6Address dst);
 
   /**
    * \brief Get the "Destination address" field.
    * \return the destination address
    */
-  Ipv6Address GetDestination (void) const;
+  Ipv6Address GetDestination(void) const;
 
   /**
    * \brief Get the "Destination address" field.
@@ -278,32 +277,32 @@ public:
    * \return the destination address
    */
   NS_DEPRECATED_3_35
-  Ipv6Address GetDestinationAddress (void) const;
+  Ipv6Address GetDestinationAddress(void) const;
 
   /**
    * \brief Print some information about the packet.
    * \param os output stream
    */
-  virtual void Print (std::ostream& os) const;
+  virtual void Print(std::ostream& os) const;
 
   /**
    * \brief Get the serialized size of the packet.
    * \return size
    */
-  virtual uint32_t GetSerializedSize (void) const;
+  virtual uint32_t GetSerializedSize(void) const;
 
   /**
    * \brief Serialize the packet.
    * \param start Buffer iterator
    */
-  virtual void Serialize (Buffer::Iterator start) const;
+  virtual void Serialize(Buffer::Iterator start) const;
 
   /**
    * \brief Deserialize the packet.
    * \param start Buffer iterator
    * \return size of the packet
    */
-  virtual uint32_t Deserialize (Buffer::Iterator start);
+  virtual uint32_t Deserialize(Buffer::Iterator start);
 
 private:
   /**

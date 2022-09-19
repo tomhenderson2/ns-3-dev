@@ -29,107 +29,98 @@
 namespace ns3
 {
 
-NS_LOG_COMPONENT_DEFINE ("PacketBurst");
+NS_LOG_COMPONENT_DEFINE("PacketBurst");
 
-NS_OBJECT_ENSURE_REGISTERED (PacketBurst);
+NS_OBJECT_ENSURE_REGISTERED(PacketBurst);
 
-TypeId
-PacketBurst::GetTypeId (void)
+TypeId PacketBurst::GetTypeId(void)
 {
-  static TypeId tid = TypeId ("ns3::PacketBurst")
-                          .SetParent<Object> ()
-                          .SetGroupName ("Network")
-                          .AddConstructor<PacketBurst> ();
+  static TypeId tid = TypeId("ns3::PacketBurst")
+                          .SetParent<Object>()
+                          .SetGroupName("Network")
+                          .AddConstructor<PacketBurst>();
   return tid;
 }
 
-PacketBurst::PacketBurst (void)
+PacketBurst::PacketBurst(void)
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
 }
 
-PacketBurst::~PacketBurst (void)
+PacketBurst::~PacketBurst(void)
 {
-  NS_LOG_FUNCTION (this);
-  for (std::list<Ptr<Packet>>::const_iterator iter = m_packets.begin (); iter != m_packets.end ();
+  NS_LOG_FUNCTION(this);
+  for (std::list<Ptr<Packet>>::const_iterator iter = m_packets.begin(); iter != m_packets.end();
        ++iter)
-    {
-      (*iter)->Unref ();
-    }
+  {
+    (*iter)->Unref();
+  }
 }
 
-void
-PacketBurst::DoDispose (void)
+void PacketBurst::DoDispose(void)
 {
-  NS_LOG_FUNCTION (this);
-  m_packets.clear ();
+  NS_LOG_FUNCTION(this);
+  m_packets.clear();
 }
 
-Ptr<PacketBurst>
-PacketBurst::Copy (void) const
+Ptr<PacketBurst> PacketBurst::Copy(void) const
 {
-  NS_LOG_FUNCTION (this);
-  Ptr<PacketBurst> burst = Create<PacketBurst> ();
+  NS_LOG_FUNCTION(this);
+  Ptr<PacketBurst> burst = Create<PacketBurst>();
 
-  for (std::list<Ptr<Packet>>::const_iterator iter = m_packets.begin (); iter != m_packets.end ();
+  for (std::list<Ptr<Packet>>::const_iterator iter = m_packets.begin(); iter != m_packets.end();
        ++iter)
-    {
-      Ptr<Packet> packet = (*iter)->Copy ();
-      burst->AddPacket (packet);
-    }
+  {
+    Ptr<Packet> packet = (*iter)->Copy();
+    burst->AddPacket(packet);
+  }
   return burst;
 }
 
-void
-PacketBurst::AddPacket (Ptr<Packet> packet)
+void PacketBurst::AddPacket(Ptr<Packet> packet)
 {
-  NS_LOG_FUNCTION (this << packet);
+  NS_LOG_FUNCTION(this << packet);
   if (packet)
-    {
-      m_packets.push_back (packet);
-    }
+  {
+    m_packets.push_back(packet);
+  }
 }
 
-std::list<Ptr<Packet>>
-PacketBurst::GetPackets (void) const
+std::list<Ptr<Packet>> PacketBurst::GetPackets(void) const
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
   return m_packets;
 }
 
-uint32_t
-PacketBurst::GetNPackets (void) const
+uint32_t PacketBurst::GetNPackets(void) const
 {
-  NS_LOG_FUNCTION (this);
-  return m_packets.size ();
+  NS_LOG_FUNCTION(this);
+  return m_packets.size();
 }
 
-uint32_t
-PacketBurst::GetSize (void) const
+uint32_t PacketBurst::GetSize(void) const
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
   uint32_t size = 0;
-  for (std::list<Ptr<Packet>>::const_iterator iter = m_packets.begin (); iter != m_packets.end ();
+  for (std::list<Ptr<Packet>>::const_iterator iter = m_packets.begin(); iter != m_packets.end();
        ++iter)
-    {
-      Ptr<Packet> packet = *iter;
-      size += packet->GetSize ();
-    }
+  {
+    Ptr<Packet> packet = *iter;
+    size += packet->GetSize();
+  }
   return size;
 }
 
-std::list<Ptr<Packet>>::const_iterator
-PacketBurst::Begin (void) const
+std::list<Ptr<Packet>>::const_iterator PacketBurst::Begin(void) const
 {
-  NS_LOG_FUNCTION (this);
-  return m_packets.begin ();
+  NS_LOG_FUNCTION(this);
+  return m_packets.begin();
 }
 
-std::list<Ptr<Packet>>::const_iterator
-PacketBurst::End (void) const
+std::list<Ptr<Packet>>::const_iterator PacketBurst::End(void) const
 {
-  NS_LOG_FUNCTION (this);
-  return m_packets.end ();
+  NS_LOG_FUNCTION(this);
+  return m_packets.end();
 }
 
 } // namespace ns3

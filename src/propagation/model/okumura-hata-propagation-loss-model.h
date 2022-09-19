@@ -47,14 +47,14 @@ public:
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
-  OkumuraHataPropagationLossModel ();
-  virtual ~OkumuraHataPropagationLossModel ();
+  OkumuraHataPropagationLossModel();
+  virtual ~OkumuraHataPropagationLossModel();
 
   // Delete copy constructor and assignment operator to avoid misuse
-  OkumuraHataPropagationLossModel (const OkumuraHataPropagationLossModel&) = delete;
-  OkumuraHataPropagationLossModel& operator= (const OkumuraHataPropagationLossModel&) = delete;
+  OkumuraHataPropagationLossModel(const OkumuraHataPropagationLossModel&) = delete;
+  OkumuraHataPropagationLossModel& operator=(const OkumuraHataPropagationLossModel&) = delete;
 
   /**
    * \param a the first mobility model
@@ -63,12 +63,13 @@ public:
    * \return the loss in dBm for the propagation between
    * the two given mobility models
    */
-  double GetLoss (Ptr<MobilityModel> a, Ptr<MobilityModel> b) const;
+  double GetLoss(Ptr<MobilityModel> a, Ptr<MobilityModel> b) const;
 
 private:
-  double
-  DoCalcRxPower (double txPowerDbm, Ptr<MobilityModel> a, Ptr<MobilityModel> b) const override;
-  int64_t DoAssignStreams (int64_t stream) override;
+  double DoCalcRxPower(double txPowerDbm,
+                       Ptr<MobilityModel> a,
+                       Ptr<MobilityModel> b) const override;
+  int64_t DoAssignStreams(int64_t stream) override;
 
   EnvironmentType m_environment; //!< Environment Scenario
   CitySize m_citySize;           //!< Size of the city

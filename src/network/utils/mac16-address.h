@@ -44,31 +44,31 @@ class Address;
 class Mac16Address
 {
 public:
-  Mac16Address ();
+  Mac16Address();
   /**
    * \param str a string representing the new Mac16Address
    *
    */
-  Mac16Address (const char* str);
+  Mac16Address(const char* str);
 
   /**
    * \param buffer address in network order
    *
    * Copy the input address to our internal buffer.
    */
-  void CopyFrom (const uint8_t buffer[2]);
+  void CopyFrom(const uint8_t buffer[2]);
   /**
    * \param buffer address in network order
    *
    * Copy the internal address to the input buffer.
    */
-  void CopyTo (uint8_t buffer[2]) const;
+  void CopyTo(uint8_t buffer[2]) const;
   /**
    * \returns a new Address instance
    *
    * Convert an instance of this class to a polymorphic Address instance.
    */
-  operator Address () const;
+  operator Address() const;
   /**
    * \param address a polymorphic address
    * \returns a new Mac16Address from the polymorphic address
@@ -77,17 +77,17 @@ public:
    * type of the input address is not compatible with an
    * Mac16Address.
    */
-  static Mac16Address ConvertFrom (const Address& address);
+  static Mac16Address ConvertFrom(const Address& address);
   /**
    * \param address address to test
    * \returns true if the address matches, false otherwise.
    */
-  static bool IsMatchingType (const Address& address);
+  static bool IsMatchingType(const Address& address);
   /**
    * Allocate a new Mac16Address.
    * \returns newly allocated mac16Address
    */
-  static Mac16Address Allocate (void);
+  static Mac16Address Allocate(void);
 
   /**
    * Reset the Mac16Address allocation index.
@@ -102,12 +102,12 @@ public:
    * by user code if there is a need to force a reset
    * of this allocation index.
    */
-  static void ResetAllocationIndex ();
+  static void ResetAllocationIndex();
 
   /**
    * \returns the broadcast address (0xFFFF)
    */
-  static Mac16Address GetBroadcast (void);
+  static Mac16Address GetBroadcast(void);
 
   /**
    * Returns the multicast address associated with an IPv6 address
@@ -132,7 +132,7 @@ public:
    * \returns the multicast 16-bit address.
    */
 
-  static Mac16Address GetMulticast (Ipv6Address address);
+  static Mac16Address GetMulticast(Ipv6Address address);
 
   /**
    * Checks if the address is a broadcast address according
@@ -140,7 +140,7 @@ public:
    *
    * \returns true if the address is 0xFFFF
    */
-  bool IsBroadcast (void) const;
+  bool IsBroadcast(void) const;
 
   /**
    * Checks if the address is a multicast address according
@@ -148,7 +148,7 @@ public:
    *
    * \returns true if the address is in the range 0x8000 - 0x9FFF
    */
-  bool IsMulticast (void) const;
+  bool IsMulticast(void) const;
 
 private:
   /**
@@ -156,13 +156,13 @@ private:
    *
    * Convert an instance of this class to a polymorphic Address instance.
    */
-  Address ConvertTo (void) const;
+  Address ConvertTo(void) const;
 
   /**
    * \brief Return the Type of address.
    * \return type of address
    */
-  static uint8_t GetType (void);
+  static uint8_t GetType(void);
 
   /**
    * \brief Equal to operator.
@@ -171,7 +171,7 @@ private:
    * \param b the first operand
    * \returns true if the operands are equal
    */
-  friend bool operator== (const Mac16Address& a, const Mac16Address& b);
+  friend bool operator==(const Mac16Address& a, const Mac16Address& b);
 
   /**
    * \brief Not equal to operator.
@@ -180,7 +180,7 @@ private:
    * \param b the first operand
    * \returns true if the operands are not equal
    */
-  friend bool operator!= (const Mac16Address& a, const Mac16Address& b);
+  friend bool operator!=(const Mac16Address& a, const Mac16Address& b);
 
   /**
    * \brief Less than operator.
@@ -198,7 +198,7 @@ private:
    * \param address the address
    * \returns a reference to the stream
    */
-  friend std::ostream& operator<< (std::ostream& os, const Mac16Address& address);
+  friend std::ostream& operator<<(std::ostream& os, const Mac16Address& address);
 
   /**
    * \brief Stream extraction operator.
@@ -207,34 +207,31 @@ private:
    * \param address the address
    * \returns a reference to the stream
    */
-  friend std::istream& operator>> (std::istream& is, Mac16Address& address);
+  friend std::istream& operator>>(std::istream& is, Mac16Address& address);
 
   static uint64_t m_allocationIndex; //!< Address allocation index
   uint8_t m_address[2];              //!< address value
 };
 
-ATTRIBUTE_HELPER_HEADER (Mac16Address);
+ATTRIBUTE_HELPER_HEADER(Mac16Address);
 
-inline bool
-operator== (const Mac16Address& a, const Mac16Address& b)
+inline bool operator==(const Mac16Address& a, const Mac16Address& b)
 {
-  return memcmp (a.m_address, b.m_address, 2) == 0;
+  return memcmp(a.m_address, b.m_address, 2) == 0;
 }
 
-inline bool
-operator!= (const Mac16Address& a, const Mac16Address& b)
+inline bool operator!=(const Mac16Address& a, const Mac16Address& b)
 {
-  return memcmp (a.m_address, b.m_address, 2) != 0;
+  return memcmp(a.m_address, b.m_address, 2) != 0;
 }
 
-inline bool
-operator<(const Mac16Address& a, const Mac16Address& b)
+inline bool operator<(const Mac16Address& a, const Mac16Address& b)
 {
-  return memcmp (a.m_address, b.m_address, 2) < 0;
+  return memcmp(a.m_address, b.m_address, 2) < 0;
 }
 
-std::ostream& operator<< (std::ostream& os, const Mac16Address& address);
-std::istream& operator>> (std::istream& is, Mac16Address& address);
+std::ostream& operator<<(std::ostream& os, const Mac16Address& address);
+std::istream& operator>>(std::istream& is, Mac16Address& address);
 
 } // namespace ns3
 

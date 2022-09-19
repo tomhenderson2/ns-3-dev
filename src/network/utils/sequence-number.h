@@ -62,8 +62,8 @@ template <typename NUMERIC_TYPE, typename SIGNED_TYPE>
 class SequenceNumber
 {
 public:
-  SequenceNumber ()
-      : m_value (0)
+  SequenceNumber()
+      : m_value(0)
   {
   }
 
@@ -71,8 +71,8 @@ public:
    * \brief Constructs a SequenceNumber with the given value
    * \param value the sequence number value
    */
-  explicit SequenceNumber (NUMERIC_TYPE value)
-      : m_value (value)
+  explicit SequenceNumber(NUMERIC_TYPE value)
+      : m_value(value)
   {
   }
 
@@ -80,8 +80,8 @@ public:
    * \brief Constructs a SequenceNumber from a copy
    * \param value sequence number to copy
    */
-  SequenceNumber (const SequenceNumber<NUMERIC_TYPE, SIGNED_TYPE>& value)
-      : m_value (value.m_value)
+  SequenceNumber(const SequenceNumber<NUMERIC_TYPE, SIGNED_TYPE>& value)
+      : m_value(value.m_value)
   {
   }
 
@@ -90,8 +90,7 @@ public:
    * \param value sequence number to copy
    * \returns reference to the assignee
    */
-  SequenceNumber<NUMERIC_TYPE, SIGNED_TYPE>&
-  operator= (NUMERIC_TYPE value)
+  SequenceNumber<NUMERIC_TYPE, SIGNED_TYPE>& operator=(NUMERIC_TYPE value)
   {
     m_value = value;
     return *this;
@@ -102,8 +101,8 @@ public:
    * \param value sequence number to copy
    * \returns reference to the assignee
    */
-  SequenceNumber<NUMERIC_TYPE, SIGNED_TYPE>&
-  operator= (const SequenceNumber<NUMERIC_TYPE, SIGNED_TYPE>& value)
+  SequenceNumber<NUMERIC_TYPE, SIGNED_TYPE>& operator=(
+      const SequenceNumber<NUMERIC_TYPE, SIGNED_TYPE>& value)
   {
     m_value = value.m_value;
     return *this;
@@ -122,7 +121,7 @@ public:
    * \returns the sequence number value
    */
   NUMERIC_TYPE
-  GetValue () const
+  GetValue() const
   {
     return m_value;
   }
@@ -131,8 +130,7 @@ public:
    * \brief Prefix increment operator
    * \returns incremented sequence number
    */
-  SequenceNumber<NUMERIC_TYPE, SIGNED_TYPE>
-  operator++ ()
+  SequenceNumber<NUMERIC_TYPE, SIGNED_TYPE> operator++()
   {
     m_value++;
     return *this;
@@ -142,10 +140,9 @@ public:
    * \brief Postfix increment operator
    * \returns incremented sequence number
    */
-  SequenceNumber<NUMERIC_TYPE, SIGNED_TYPE>
-  operator++ (int)
+  SequenceNumber<NUMERIC_TYPE, SIGNED_TYPE> operator++(int)
   {
-    SequenceNumber<NUMERIC_TYPE, SIGNED_TYPE> retval (m_value);
+    SequenceNumber<NUMERIC_TYPE, SIGNED_TYPE> retval(m_value);
     m_value++;
     return retval;
   }
@@ -154,8 +151,7 @@ public:
    * \brief Prefix decrement operator
    * \returns decremented sequence number
    */
-  SequenceNumber<NUMERIC_TYPE, SIGNED_TYPE>
-  operator-- ()
+  SequenceNumber<NUMERIC_TYPE, SIGNED_TYPE> operator--()
   {
     m_value--;
     return *this;
@@ -165,10 +161,9 @@ public:
    * \brief Postfix decrement operator
    * \returns decremented sequence number
    */
-  SequenceNumber<NUMERIC_TYPE, SIGNED_TYPE>
-  operator-- (int)
+  SequenceNumber<NUMERIC_TYPE, SIGNED_TYPE> operator--(int)
   {
-    SequenceNumber<NUMERIC_TYPE, SIGNED_TYPE> retval (m_value);
+    SequenceNumber<NUMERIC_TYPE, SIGNED_TYPE> retval(m_value);
     m_value--;
     return retval;
   }
@@ -178,8 +173,7 @@ public:
    * \param value value to add to sequence number
    * \returns incremented sequence number
    */
-  SequenceNumber<NUMERIC_TYPE, SIGNED_TYPE>&
-  operator+= (SIGNED_TYPE value)
+  SequenceNumber<NUMERIC_TYPE, SIGNED_TYPE>& operator+=(SIGNED_TYPE value)
   {
     m_value += value;
     return *this;
@@ -190,8 +184,7 @@ public:
    * \param value value to subtract from sequence number
    * \returns decremented sequence number
    */
-  SequenceNumber<NUMERIC_TYPE, SIGNED_TYPE>&
-  operator-= (SIGNED_TYPE value)
+  SequenceNumber<NUMERIC_TYPE, SIGNED_TYPE>& operator-=(SIGNED_TYPE value)
   {
     m_value -= value;
     return *this;
@@ -202,10 +195,10 @@ public:
    * \param other sequence number added to this
    * \returns sequence number representing sum
    */
-  SequenceNumber<NUMERIC_TYPE, SIGNED_TYPE>
-  operator+ (const SequenceNumber<NUMERIC_TYPE, SIGNED_TYPE>& other) const
+  SequenceNumber<NUMERIC_TYPE, SIGNED_TYPE> operator+(
+      const SequenceNumber<NUMERIC_TYPE, SIGNED_TYPE>& other) const
   {
-    return SequenceNumber<NUMERIC_TYPE, SIGNED_TYPE> (m_value + other.m_value);
+    return SequenceNumber<NUMERIC_TYPE, SIGNED_TYPE>(m_value + other.m_value);
   }
 
   /**
@@ -213,10 +206,9 @@ public:
    * \param delta value to add to sequence number
    * \returns sequence number representing sum
    */
-  SequenceNumber<NUMERIC_TYPE, SIGNED_TYPE>
-  operator+ (SIGNED_TYPE delta) const
+  SequenceNumber<NUMERIC_TYPE, SIGNED_TYPE> operator+(SIGNED_TYPE delta) const
   {
-    return SequenceNumber<NUMERIC_TYPE, SIGNED_TYPE> (m_value + delta);
+    return SequenceNumber<NUMERIC_TYPE, SIGNED_TYPE>(m_value + delta);
   }
 
   /**
@@ -224,10 +216,9 @@ public:
    * \param delta value to subtract from sequence number
    * \returns sequence number representing difference
    */
-  SequenceNumber<NUMERIC_TYPE, SIGNED_TYPE>
-  operator- (SIGNED_TYPE delta) const
+  SequenceNumber<NUMERIC_TYPE, SIGNED_TYPE> operator-(SIGNED_TYPE delta) const
   {
-    return SequenceNumber<NUMERIC_TYPE, SIGNED_TYPE> (m_value - delta);
+    return SequenceNumber<NUMERIC_TYPE, SIGNED_TYPE>(m_value - delta);
   }
 
   /**
@@ -236,46 +227,46 @@ public:
    * \returns numeric value representing the difference
    */
   SIGNED_TYPE
-  operator- (const SequenceNumber<NUMERIC_TYPE, SIGNED_TYPE>& other) const
+  operator-(const SequenceNumber<NUMERIC_TYPE, SIGNED_TYPE>& other) const
   {
-    static const NUMERIC_TYPE maxValue = std::numeric_limits<NUMERIC_TYPE>::max ();
-    static const NUMERIC_TYPE halfMaxValue = std::numeric_limits<NUMERIC_TYPE>::max () / 2;
+    static const NUMERIC_TYPE maxValue = std::numeric_limits<NUMERIC_TYPE>::max();
+    static const NUMERIC_TYPE halfMaxValue = std::numeric_limits<NUMERIC_TYPE>::max() / 2;
     if (m_value > other.m_value)
+    {
+      NUMERIC_TYPE diff = m_value - other.m_value;
+      if (diff < halfMaxValue)
       {
-        NUMERIC_TYPE diff = m_value - other.m_value;
-        if (diff < halfMaxValue)
-          {
-            return static_cast<SIGNED_TYPE> (diff);
-          }
-        else
-          {
-            //      |------------|------------|
-            //       ====                  ===
-            //          ^                  ^
-            //       other.m_value      m_value
-            return -(static_cast<SIGNED_TYPE> (maxValue - m_value + 1 + other.m_value));
-          }
+        return static_cast<SIGNED_TYPE>(diff);
       }
+      else
+      {
+        //      |------------|------------|
+        //       ====                  ===
+        //          ^                  ^
+        //       other.m_value      m_value
+        return -(static_cast<SIGNED_TYPE>(maxValue - m_value + 1 + other.m_value));
+      }
+    }
     else
+    {
+      NUMERIC_TYPE diff = other.m_value - m_value;
+      if (diff < halfMaxValue)
       {
-        NUMERIC_TYPE diff = other.m_value - m_value;
-        if (diff < halfMaxValue)
-          {
-            //      |------------|------------|
-            //          ========
-            //          ^      ^
-            //     m_value   other.m_value
-            return -(static_cast<SIGNED_TYPE> (diff));
-          }
-        else
-          {
-            //      |------------|------------|
-            //       ====                  ===
-            //          ^                  ^
-            //       m_value      other.m_value
-            return static_cast<SIGNED_TYPE> (maxValue - other.m_value + 1 + m_value);
-          }
+        //      |------------|------------|
+        //          ========
+        //          ^      ^
+        //     m_value   other.m_value
+        return -(static_cast<SIGNED_TYPE>(diff));
       }
+      else
+      {
+        //      |------------|------------|
+        //       ====                  ===
+        //          ^                  ^
+        //       m_value      other.m_value
+        return static_cast<SIGNED_TYPE>(maxValue - other.m_value + 1 + m_value);
+      }
+    }
   }
 
   /**
@@ -290,13 +281,12 @@ public:
    * \param other sequence number to compare to this one
    * \returns true if this sequence number is greater than other
    */
-  bool
-  operator> (const SequenceNumber<NUMERIC_TYPE, SIGNED_TYPE>& other) const
+  bool operator>(const SequenceNumber<NUMERIC_TYPE, SIGNED_TYPE>& other) const
   {
-    static const NUMERIC_TYPE halfMaxValue = std::numeric_limits<NUMERIC_TYPE>::max () / 2;
+    static const NUMERIC_TYPE halfMaxValue = std::numeric_limits<NUMERIC_TYPE>::max() / 2;
 
-    return (((m_value > other.m_value) && (m_value - other.m_value) <= halfMaxValue)
-            || ((other.m_value > m_value) && (other.m_value - m_value) > halfMaxValue));
+    return (((m_value > other.m_value) && (m_value - other.m_value) <= halfMaxValue) ||
+            ((other.m_value > m_value) && (other.m_value - m_value) > halfMaxValue));
   }
 
   /**
@@ -304,8 +294,7 @@ public:
    * \param other sequence number to compare to this sequence number
    * \returns true if the sequence numbers are equal
    */
-  bool
-  operator== (const SequenceNumber<NUMERIC_TYPE, SIGNED_TYPE>& other) const
+  bool operator==(const SequenceNumber<NUMERIC_TYPE, SIGNED_TYPE>& other) const
   {
     return (m_value == other.m_value);
   }
@@ -315,8 +304,7 @@ public:
    * \param other sequence number to compare to this sequence number
    * \returns true if the sequence numbers are not equal
    */
-  bool
-  operator!= (const SequenceNumber<NUMERIC_TYPE, SIGNED_TYPE>& other) const
+  bool operator!=(const SequenceNumber<NUMERIC_TYPE, SIGNED_TYPE>& other) const
   {
     return (m_value != other.m_value);
   }
@@ -326,10 +314,9 @@ public:
    * \param other sequence number to compare to this sequence number
    * \returns true if this sequence number is less than or equal to other
    */
-  bool
-  operator<= (const SequenceNumber<NUMERIC_TYPE, SIGNED_TYPE>& other) const
+  bool operator<=(const SequenceNumber<NUMERIC_TYPE, SIGNED_TYPE>& other) const
   {
-    return (!this->operator> (other));
+    return (!this->operator>(other));
   }
 
   /**
@@ -337,10 +324,9 @@ public:
    * \param other sequence number to compare to this sequence number
    * \returns true if this sequence number is greater than or equal to other
    */
-  bool
-  operator>= (const SequenceNumber<NUMERIC_TYPE, SIGNED_TYPE>& other) const
+  bool operator>=(const SequenceNumber<NUMERIC_TYPE, SIGNED_TYPE>& other) const
   {
-    return (this->operator> (other) || this->operator== (other));
+    return (this->operator>(other) || this->operator==(other));
   }
 
   /**
@@ -348,10 +334,9 @@ public:
    * \param other sequence number to compare to this sequence number
    * \returns true if this sequence number is less than other
    */
-  bool
-  operator<(const SequenceNumber<NUMERIC_TYPE, SIGNED_TYPE>& other) const
+  bool operator<(const SequenceNumber<NUMERIC_TYPE, SIGNED_TYPE>& other) const
   {
-    return !this->operator> (other) && m_value != other.m_value;
+    return !this->operator>(other) && m_value != other.m_value;
   }
 
   /**
@@ -361,8 +346,8 @@ public:
    * \returns output stream os
    */
   template <typename NUMERIC_TYPE2, typename SIGNED_TYPE2>
-  friend std::ostream& operator<< (std::ostream& os,
-                                   const SequenceNumber<NUMERIC_TYPE2, SIGNED_TYPE2>& val);
+  friend std::ostream& operator<<(std::ostream& os,
+                                  const SequenceNumber<NUMERIC_TYPE2, SIGNED_TYPE2>& val);
 
   /**
    * \brief For loading sequence number from input streams
@@ -371,38 +356,36 @@ public:
    * \returns input stream is
    */
   template <typename NUMERIC_TYPE2, typename SIGNED_TYPE2>
-  friend std::istream& operator>> (std::istream& is,
-                                   const SequenceNumber<NUMERIC_TYPE2, SIGNED_TYPE2>& val);
+  friend std::istream& operator>>(std::istream& is,
+                                  const SequenceNumber<NUMERIC_TYPE2, SIGNED_TYPE2>& val);
 
 public:
   // Unimplemented operators
-  SequenceNumber<NUMERIC_TYPE, SIGNED_TYPE>&
-  operator+= (const SequenceNumber<NUMERIC_TYPE, SIGNED_TYPE>&)
-      = delete;
-  SequenceNumber<NUMERIC_TYPE, SIGNED_TYPE>&
-  operator-= (const SequenceNumber<NUMERIC_TYPE, SIGNED_TYPE>&)
-      = delete;
-  SequenceNumber<NUMERIC_TYPE, SIGNED_TYPE>
-  operator* (const SequenceNumber<NUMERIC_TYPE, SIGNED_TYPE>&) const = delete;
-  SequenceNumber<NUMERIC_TYPE, SIGNED_TYPE>
-  operator/ (const SequenceNumber<NUMERIC_TYPE, SIGNED_TYPE>&) const = delete;
-  SequenceNumber<NUMERIC_TYPE, SIGNED_TYPE>
-  operator% (const SequenceNumber<NUMERIC_TYPE, SIGNED_TYPE>&) const = delete;
+  SequenceNumber<NUMERIC_TYPE, SIGNED_TYPE>& operator+=(
+      const SequenceNumber<NUMERIC_TYPE, SIGNED_TYPE>&) = delete;
+  SequenceNumber<NUMERIC_TYPE, SIGNED_TYPE>& operator-=(
+      const SequenceNumber<NUMERIC_TYPE, SIGNED_TYPE>&) = delete;
+  SequenceNumber<NUMERIC_TYPE, SIGNED_TYPE> operator*(
+      const SequenceNumber<NUMERIC_TYPE, SIGNED_TYPE>&) const = delete;
+  SequenceNumber<NUMERIC_TYPE, SIGNED_TYPE> operator/(
+      const SequenceNumber<NUMERIC_TYPE, SIGNED_TYPE>&) const = delete;
+  SequenceNumber<NUMERIC_TYPE, SIGNED_TYPE> operator%(
+      const SequenceNumber<NUMERIC_TYPE, SIGNED_TYPE>&) const = delete;
   bool operator!() const = delete;
-  bool operator&& (const SequenceNumber<NUMERIC_TYPE, SIGNED_TYPE>&) const = delete;
-  bool operator|| (const SequenceNumber<NUMERIC_TYPE, SIGNED_TYPE>&) const = delete;
+  bool operator&&(const SequenceNumber<NUMERIC_TYPE, SIGNED_TYPE>&) const = delete;
+  bool operator||(const SequenceNumber<NUMERIC_TYPE, SIGNED_TYPE>&) const = delete;
   SequenceNumber<NUMERIC_TYPE, SIGNED_TYPE> operator~() const = delete;
-  SequenceNumber<NUMERIC_TYPE, SIGNED_TYPE>
-  operator& (const SequenceNumber<NUMERIC_TYPE, SIGNED_TYPE>&) const = delete;
-  SequenceNumber<NUMERIC_TYPE, SIGNED_TYPE>
-  operator| (const SequenceNumber<NUMERIC_TYPE, SIGNED_TYPE>&) const = delete;
-  SequenceNumber<NUMERIC_TYPE, SIGNED_TYPE>
-  operator^ (const SequenceNumber<NUMERIC_TYPE, SIGNED_TYPE>&) const = delete;
-  SequenceNumber<NUMERIC_TYPE, SIGNED_TYPE>
-  operator<< (const SequenceNumber<NUMERIC_TYPE, SIGNED_TYPE>&) const = delete;
-  SequenceNumber<NUMERIC_TYPE, SIGNED_TYPE>
-  operator>> (const SequenceNumber<NUMERIC_TYPE, SIGNED_TYPE>&) const = delete;
-  int operator* () = delete;
+  SequenceNumber<NUMERIC_TYPE, SIGNED_TYPE> operator&(
+      const SequenceNumber<NUMERIC_TYPE, SIGNED_TYPE>&) const = delete;
+  SequenceNumber<NUMERIC_TYPE, SIGNED_TYPE> operator|(
+      const SequenceNumber<NUMERIC_TYPE, SIGNED_TYPE>&) const = delete;
+  SequenceNumber<NUMERIC_TYPE, SIGNED_TYPE> operator^(
+      const SequenceNumber<NUMERIC_TYPE, SIGNED_TYPE>&) const = delete;
+  SequenceNumber<NUMERIC_TYPE, SIGNED_TYPE> operator<<(
+      const SequenceNumber<NUMERIC_TYPE, SIGNED_TYPE>&) const = delete;
+  SequenceNumber<NUMERIC_TYPE, SIGNED_TYPE> operator>>(
+      const SequenceNumber<NUMERIC_TYPE, SIGNED_TYPE>&) const = delete;
+  int operator*() = delete;
   // SequenceNumber<NUMERIC_TYPE, SIGNED_TYPE>* operator& () = delete;
 
 private:
@@ -417,8 +400,7 @@ private:
  * \returns a reference to the stream
  */
 template <typename NUMERIC_TYPE, typename SIGNED_TYPE>
-std::ostream&
-operator<< (std::ostream& os, const SequenceNumber<NUMERIC_TYPE, SIGNED_TYPE>& val)
+std::ostream& operator<<(std::ostream& os, const SequenceNumber<NUMERIC_TYPE, SIGNED_TYPE>& val)
 {
   os << val.m_value;
   return os;
@@ -432,8 +414,7 @@ operator<< (std::ostream& os, const SequenceNumber<NUMERIC_TYPE, SIGNED_TYPE>& v
  * \returns a reference to the stream
  */
 template <typename NUMERIC_TYPE, typename SIGNED_TYPE>
-std::istream&
-operator>> (std::istream& is, const SequenceNumber<NUMERIC_TYPE, SIGNED_TYPE>& val)
+std::istream& operator>>(std::istream& is, const SequenceNumber<NUMERIC_TYPE, SIGNED_TYPE>& val)
 {
   is >> val.m_value;
   return is;
@@ -465,7 +446,7 @@ namespace TracedValueCallback
  * \param [in] oldValue original value of the traced variable
  * \param [in] newValue new value of the traced variable
  */
-typedef void (*SequenceNumber32) (SequenceNumber32 oldValue, SequenceNumber32 newValue);
+typedef void (*SequenceNumber32)(SequenceNumber32 oldValue, SequenceNumber32 newValue);
 
 } // namespace TracedValueCallback
 
@@ -475,7 +456,7 @@ typedef void (*SequenceNumber32) (SequenceNumber32 oldValue, SequenceNumber32 ne
  * ns3::TypeNameGet<SequenceNumber32>() specialization.
  * \returns The type name as a string.
  */
-TYPENAMEGET_DEFINE (SequenceNumber32);
+TYPENAMEGET_DEFINE(SequenceNumber32);
 
 } // namespace ns3
 

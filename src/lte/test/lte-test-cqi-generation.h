@@ -36,7 +36,7 @@ using namespace ns3;
 class LteCqiGenerationTestSuite : public TestSuite
 {
 public:
-  LteCqiGenerationTestSuite ();
+  LteCqiGenerationTestSuite();
 };
 
 /**
@@ -61,17 +61,17 @@ public:
    * \param dlMcs DL MCS
    * \param ulMcs UL MCS
    */
-  LteCqiGenerationTestCase (std::string name,
-                            bool usePdcchForCqiGeneration,
-                            uint16_t dlMcs,
-                            uint16_t ulMcs);
-  virtual ~LteCqiGenerationTestCase ();
+  LteCqiGenerationTestCase(std::string name,
+                           bool usePdcchForCqiGeneration,
+                           uint16_t dlMcs,
+                           uint16_t ulMcs);
+  virtual ~LteCqiGenerationTestCase();
 
   /**
    * \brief DL Scheduling function
    * \param dlInfo DL info
    */
-  void DlScheduling (DlSchedulingCallbackInfo dlInfo);
+  void DlScheduling(DlSchedulingCallbackInfo dlInfo);
 
   /**
    * \brief UL Scheduling function
@@ -81,11 +81,14 @@ public:
    * \param mcs the MCS
    * \param sizeTb size
    */
-  void
-  UlScheduling (uint32_t frameNo, uint32_t subframeNo, uint16_t rnti, uint8_t mcs, uint16_t sizeTb);
+  void UlScheduling(uint32_t frameNo,
+                    uint32_t subframeNo,
+                    uint16_t rnti,
+                    uint8_t mcs,
+                    uint16_t sizeTb);
 
 private:
-  virtual void DoRun (void);
+  virtual void DoRun(void);
 
   bool m_usePdschForCqiGeneration; ///< use PDCCH for CQI generation
   uint16_t m_dlMcs;                ///< the DL MCS
@@ -112,18 +115,18 @@ public:
    * \param dlMcs DL MCS
    * \param ulMcs UL MCS
    */
-  LteCqiGenerationDlPowerControlTestCase (std::string name,
-                                          uint8_t cell0Pa,
-                                          uint8_t cell1Pa,
-                                          uint16_t dlMcs,
-                                          uint16_t ulMcs);
-  virtual ~LteCqiGenerationDlPowerControlTestCase ();
+  LteCqiGenerationDlPowerControlTestCase(std::string name,
+                                         uint8_t cell0Pa,
+                                         uint8_t cell1Pa,
+                                         uint16_t dlMcs,
+                                         uint16_t ulMcs);
+  virtual ~LteCqiGenerationDlPowerControlTestCase();
 
   /**
    * \brief DL Scheduling function
    * \param dlInfo DL info
    */
-  void DlScheduling (DlSchedulingCallbackInfo dlInfo);
+  void DlScheduling(DlSchedulingCallbackInfo dlInfo);
 
   /**
    * \brief UL Scheduling function
@@ -133,11 +136,14 @@ public:
    * \param mcs the MCS
    * \param sizeTb size
    */
-  void
-  UlScheduling (uint32_t frameNo, uint32_t subframeNo, uint16_t rnti, uint8_t mcs, uint16_t sizeTb);
+  void UlScheduling(uint32_t frameNo,
+                    uint32_t subframeNo,
+                    uint16_t rnti,
+                    uint8_t mcs,
+                    uint16_t sizeTb);
 
 private:
-  virtual void DoRun (void);
+  virtual void DoRun(void);
 
   uint8_t m_cell0Pa; ///< cell #0 PA
   uint8_t m_cell1Pa; ///< cell #1 PA

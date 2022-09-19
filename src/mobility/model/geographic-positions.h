@@ -67,10 +67,10 @@ public:
    * @return a vector containing the Cartesian coordinates (x, y, z referenced
    * in meters) of the point (origin (0, 0, 0) is center of earth)
    */
-  static Vector GeographicToCartesianCoordinates (double latitude,
-                                                  double longitude,
-                                                  double altitude,
-                                                  EarthSpheroidType sphType);
+  static Vector GeographicToCartesianCoordinates(double latitude,
+                                                 double longitude,
+                                                 double altitude,
+                                                 EarthSpheroidType sphType);
 
   /**
    * Inverse of GeographicToCartesianCoordinates using [1]
@@ -90,7 +90,7 @@ public:
    * European Space Agency, Jul 8, 2019.
    * <https://gssc.esa.int/navipedia/index.php/Ellipsoidal_and_Cartesian_Coordinates_Conversion>
    */
-  static Vector CartesianToGeographicCoordinates (Vector pos, EarthSpheroidType sphType);
+  static Vector CartesianToGeographicCoordinates(Vector pos, EarthSpheroidType sphType);
 
   /**
    * Generates uniformly distributed random points (in ECEF Cartesian
@@ -117,13 +117,13 @@ public:
    * @return a list containing the vectors (x, y, z location referenced in
    * meters from origin at center of earth) of each point generated
    */
-  static std::list<Vector>
-  RandCartesianPointsAroundGeographicPoint (double originLatitude,
-                                            double originLongitude,
-                                            double maxAltitude,
-                                            int numPoints,
-                                            double maxDistFromOrigin,
-                                            Ptr<UniformRandomVariable> uniRand);
+  static std::list<Vector> RandCartesianPointsAroundGeographicPoint(
+      double originLatitude,
+      double originLongitude,
+      double maxAltitude,
+      int numPoints,
+      double maxDistFromOrigin,
+      Ptr<UniformRandomVariable> uniRand);
 };
 
 } // namespace ns3

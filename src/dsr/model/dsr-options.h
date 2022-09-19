@@ -80,30 +80,30 @@ public:
    * \brief Get the type identificator.
    * \return type identificator
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
   /**
    * \brief Constructor.
    */
-  DsrOptions ();
+  DsrOptions();
   /**
    * \brief Destructor.
    */
-  virtual ~DsrOptions ();
+  virtual ~DsrOptions();
   /**
    * \brief Get the option number.
    * \return option number
    */
-  virtual uint8_t GetOptionNumber () const = 0;
+  virtual uint8_t GetOptionNumber() const = 0;
   /**
    * \brief Set the node.
    * \param node the node to set
    */
-  void SetNode (Ptr<Node> node);
+  void SetNode(Ptr<Node> node);
   /**
    * \brief Get the node.
    * \return the node
    */
-  Ptr<Node> GetNode () const;
+  Ptr<Node> GetNode() const;
   /**
    * \brief Search for the ipv4 address in the node list.
    *
@@ -112,9 +112,9 @@ public:
    * \param nodeList List of IPv4 addresses
    * \return true if contain ip address
    */
-  bool ContainAddressAfter (Ipv4Address ipv4Address,
-                            Ipv4Address destAddress,
-                            std::vector<Ipv4Address>& nodeList);
+  bool ContainAddressAfter(Ipv4Address ipv4Address,
+                           Ipv4Address destAddress,
+                           std::vector<Ipv4Address>& nodeList);
   /**
    * \brief Cut the route from ipv4Address to the end of the route vector
    *
@@ -122,7 +122,7 @@ public:
    * \param nodeList List of IPv4 addresses
    * \return the vector after the route cut
    */
-  std::vector<Ipv4Address> CutRoute (Ipv4Address ipv4Address, std::vector<Ipv4Address>& nodeList);
+  std::vector<Ipv4Address> CutRoute(Ipv4Address ipv4Address, std::vector<Ipv4Address>& nodeList);
   /**
    * \brief Set the route to use for data packets,
    *        used by the option headers when sending data/control packets
@@ -131,14 +131,14 @@ public:
    * \param srcAddress IPv4 address of the source
    * \return the route
    */
-  virtual Ptr<Ipv4Route> SetRoute (Ipv4Address nextHop, Ipv4Address srcAddress);
+  virtual Ptr<Ipv4Route> SetRoute(Ipv4Address nextHop, Ipv4Address srcAddress);
   /**
    * \brief Reverse the routes.
    *
    * \param vec List of IPv4 addresses
    * \return true if successfully reversed
    */
-  bool ReverseRoutes (std::vector<Ipv4Address>& vec);
+  bool ReverseRoutes(std::vector<Ipv4Address>& vec);
   /**
    * \brief Search for the next hop in the route
    *
@@ -146,7 +146,7 @@ public:
    * \param vec List of IPv4 addresses
    * \return the next hop address if found
    */
-  Ipv4Address SearchNextHop (Ipv4Address ipv4Address, std::vector<Ipv4Address>& vec);
+  Ipv4Address SearchNextHop(Ipv4Address ipv4Address, std::vector<Ipv4Address>& vec);
   /**
    * \brief Reverse search for the next hop in the route
    *
@@ -154,7 +154,7 @@ public:
    * \param vec List of IPv4 addresses
    * \return the previous next hop address if found
    */
-  Ipv4Address ReverseSearchNextHop (Ipv4Address ipv4Address, std::vector<Ipv4Address>& vec);
+  Ipv4Address ReverseSearchNextHop(Ipv4Address ipv4Address, std::vector<Ipv4Address>& vec);
   /**
    * \brief Reverse search for the next two hop in the route
    *
@@ -162,12 +162,12 @@ public:
    * \param vec List of IPv4 addresses
    * \return the previous next two hop address if found
    */
-  Ipv4Address ReverseSearchNextTwoHop (Ipv4Address ipv4Address, std::vector<Ipv4Address>& vec);
+  Ipv4Address ReverseSearchNextTwoHop(Ipv4Address ipv4Address, std::vector<Ipv4Address>& vec);
   /**
    * \brief Print out the elements in the route vector
    * \param vec The route vector to print.
    */
-  void PrintVector (std::vector<Ipv4Address>& vec);
+  void PrintVector(std::vector<Ipv4Address>& vec);
   /**
    * \brief Check if the two vectors contain duplicate or not
    *
@@ -175,7 +175,7 @@ public:
    * \param vec2 the second list of IPv4 addresses
    * \return true if contains duplicate
    */
-  bool IfDuplicates (std::vector<Ipv4Address>& vec, std::vector<Ipv4Address>& vec2);
+  bool IfDuplicates(std::vector<Ipv4Address>& vec, std::vector<Ipv4Address>& vec2);
   /**
    * \brief Check if the route already contains the node ip address
    *
@@ -183,13 +183,13 @@ public:
    * \param vec List of IPv4 addresses
    * \return true if it already exists
    */
-  bool CheckDuplicates (Ipv4Address ipv4Address, std::vector<Ipv4Address>& vec);
+  bool CheckDuplicates(Ipv4Address ipv4Address, std::vector<Ipv4Address>& vec);
   /**
    * \brief Remove the duplicates from the route
    *
    * \param [in,out] vec List of IPv4 addresses to clean
    */
-  void RemoveDuplicates (std::vector<Ipv4Address>& vec);
+  void RemoveDuplicates(std::vector<Ipv4Address>& vec);
   /**
    * \brief Schedule the intermediate node route request broadcast
    * \param packet the original packet
@@ -197,24 +197,24 @@ public:
    * \param source address
    * \param destination address
    */
-  void ScheduleReply (Ptr<Packet>& packet,
-                      std::vector<Ipv4Address>& nodeList,
-                      Ipv4Address& source,
-                      Ipv4Address& destination);
+  void ScheduleReply(Ptr<Packet>& packet,
+                     std::vector<Ipv4Address>& nodeList,
+                     Ipv4Address& source,
+                     Ipv4Address& destination);
   /**
    * \brief Get the node id with Ipv4Address
    *
    * \param address IPv4 address to look for ID
    * \return the id of the node
    */
-  uint32_t GetIDfromIP (Ipv4Address address);
+  uint32_t GetIDfromIP(Ipv4Address address);
   /**
    * \brief Get the node object with Ipv4Address
    *
    * \param ipv4Address IPv4 address of the node
    * \return the object of the node
    */
-  Ptr<Node> GetNodeWithAddress (Ipv4Address ipv4Address);
+  Ptr<Node> GetNodeWithAddress(Ipv4Address ipv4Address);
   /**
    * \brief Process method
    *
@@ -229,15 +229,14 @@ public:
    * \param promiscSource IPv4 address
    * \return the processed size
    */
-  virtual uint8_t Process (Ptr<Packet> packet,
-                           Ptr<Packet> dsrP,
-                           Ipv4Address ipv4Address,
-                           Ipv4Address source,
-                           const Ipv4Header& ipv4Header,
-                           uint8_t protocol,
-                           bool& isPromisc,
-                           Ipv4Address promiscSource)
-      = 0;
+  virtual uint8_t Process(Ptr<Packet> packet,
+                          Ptr<Packet> dsrP,
+                          Ipv4Address ipv4Address,
+                          Ipv4Address source,
+                          const Ipv4Header& ipv4Header,
+                          uint8_t protocol,
+                          bool& isPromisc,
+                          Ipv4Address promiscSource) = 0;
 
 protected:
   /**
@@ -301,20 +300,20 @@ public:
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId ();
+  static TypeId GetTypeId();
 
-  DsrOptionPad1 ();
-  virtual ~DsrOptionPad1 ();
+  DsrOptionPad1();
+  virtual ~DsrOptionPad1();
 
-  virtual uint8_t GetOptionNumber () const;
-  virtual uint8_t Process (Ptr<Packet> packet,
-                           Ptr<Packet> dsrP,
-                           Ipv4Address ipv4Address,
-                           Ipv4Address source,
-                           const Ipv4Header& ipv4Header,
-                           uint8_t protocol,
-                           bool& isPromisc,
-                           Ipv4Address promiscSource);
+  virtual uint8_t GetOptionNumber() const;
+  virtual uint8_t Process(Ptr<Packet> packet,
+                          Ptr<Packet> dsrP,
+                          Ipv4Address ipv4Address,
+                          Ipv4Address source,
+                          const Ipv4Header& ipv4Header,
+                          uint8_t protocol,
+                          bool& isPromisc,
+                          Ipv4Address promiscSource);
 };
 
 /**
@@ -333,20 +332,20 @@ public:
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId ();
+  static TypeId GetTypeId();
 
-  DsrOptionPadn ();
-  virtual ~DsrOptionPadn ();
+  DsrOptionPadn();
+  virtual ~DsrOptionPadn();
 
-  virtual uint8_t GetOptionNumber () const;
-  virtual uint8_t Process (Ptr<Packet> packet,
-                           Ptr<Packet> dsrP,
-                           Ipv4Address ipv4Address,
-                           Ipv4Address source,
-                           const Ipv4Header& ipv4Header,
-                           uint8_t protocol,
-                           bool& isPromisc,
-                           Ipv4Address promiscSource);
+  virtual uint8_t GetOptionNumber() const;
+  virtual uint8_t Process(Ptr<Packet> packet,
+                          Ptr<Packet> dsrP,
+                          Ipv4Address ipv4Address,
+                          Ipv4Address source,
+                          const Ipv4Header& ipv4Header,
+                          uint8_t protocol,
+                          bool& isPromisc,
+                          Ipv4Address promiscSource);
 };
 
 /**
@@ -365,30 +364,30 @@ public:
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId ();
+  static TypeId GetTypeId();
   /**
    * \brief Get the instance type ID.
    * \return instance type ID
    */
-  virtual TypeId GetInstanceTypeId () const;
+  virtual TypeId GetInstanceTypeId() const;
   /**
    * \brief Constructor.
    */
-  DsrOptionRreq ();
+  DsrOptionRreq();
   /**
    * \brief Destructor.
    */
-  virtual ~DsrOptionRreq ();
+  virtual ~DsrOptionRreq();
 
-  virtual uint8_t GetOptionNumber () const;
-  virtual uint8_t Process (Ptr<Packet> packet,
-                           Ptr<Packet> dsrP,
-                           Ipv4Address ipv4Address,
-                           Ipv4Address source,
-                           const Ipv4Header& ipv4Header,
-                           uint8_t protocol,
-                           bool& isPromisc,
-                           Ipv4Address promiscSource);
+  virtual uint8_t GetOptionNumber() const;
+  virtual uint8_t Process(Ptr<Packet> packet,
+                          Ptr<Packet> dsrP,
+                          Ipv4Address ipv4Address,
+                          Ipv4Address source,
+                          const Ipv4Header& ipv4Header,
+                          uint8_t protocol,
+                          bool& isPromisc,
+                          Ipv4Address promiscSource);
 
 private:
   /**
@@ -417,25 +416,25 @@ public:
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId ();
+  static TypeId GetTypeId();
   /**
    * \brief Get the instance type ID.
    * \return instance type ID
    */
-  virtual TypeId GetInstanceTypeId () const;
+  virtual TypeId GetInstanceTypeId() const;
 
-  DsrOptionRrep ();
-  virtual ~DsrOptionRrep ();
+  DsrOptionRrep();
+  virtual ~DsrOptionRrep();
 
-  virtual uint8_t GetOptionNumber () const;
-  virtual uint8_t Process (Ptr<Packet> packet,
-                           Ptr<Packet> dsrP,
-                           Ipv4Address ipv4Address,
-                           Ipv4Address source,
-                           const Ipv4Header& ipv4Header,
-                           uint8_t protocol,
-                           bool& isPromisc,
-                           Ipv4Address promiscSource);
+  virtual uint8_t GetOptionNumber() const;
+  virtual uint8_t Process(Ptr<Packet> packet,
+                          Ptr<Packet> dsrP,
+                          Ipv4Address ipv4Address,
+                          Ipv4Address source,
+                          const Ipv4Header& ipv4Header,
+                          uint8_t protocol,
+                          bool& isPromisc,
+                          Ipv4Address promiscSource);
 
 private:
   /**
@@ -464,25 +463,25 @@ public:
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId ();
+  static TypeId GetTypeId();
   /**
    * \brief Get the instance type ID.
    * \return instance type ID
    */
-  virtual TypeId GetInstanceTypeId () const;
+  virtual TypeId GetInstanceTypeId() const;
 
-  DsrOptionSR ();
-  virtual ~DsrOptionSR ();
+  DsrOptionSR();
+  virtual ~DsrOptionSR();
 
-  virtual uint8_t GetOptionNumber () const;
-  virtual uint8_t Process (Ptr<Packet> packet,
-                           Ptr<Packet> dsrP,
-                           Ipv4Address ipv4Address,
-                           Ipv4Address source,
-                           const Ipv4Header& ipv4Header,
-                           uint8_t protocol,
-                           bool& isPromisc,
-                           Ipv4Address promiscSource);
+  virtual uint8_t GetOptionNumber() const;
+  virtual uint8_t Process(Ptr<Packet> packet,
+                          Ptr<Packet> dsrP,
+                          Ipv4Address ipv4Address,
+                          Ipv4Address source,
+                          const Ipv4Header& ipv4Header,
+                          uint8_t protocol,
+                          bool& isPromisc,
+                          Ipv4Address promiscSource);
 
 private:
   /**
@@ -507,25 +506,25 @@ public:
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId ();
+  static TypeId GetTypeId();
   /**
    * \brief Get the instance type ID.
    * \return instance type ID
    */
-  virtual TypeId GetInstanceTypeId () const;
+  virtual TypeId GetInstanceTypeId() const;
 
-  DsrOptionRerr ();
-  virtual ~DsrOptionRerr ();
+  DsrOptionRerr();
+  virtual ~DsrOptionRerr();
 
-  virtual uint8_t GetOptionNumber () const;
-  virtual uint8_t Process (Ptr<Packet> packet,
-                           Ptr<Packet> dsrP,
-                           Ipv4Address ipv4Address,
-                           Ipv4Address source,
-                           const Ipv4Header& ipv4Header,
-                           uint8_t protocol,
-                           bool& isPromisc,
-                           Ipv4Address promiscSource);
+  virtual uint8_t GetOptionNumber() const;
+  virtual uint8_t Process(Ptr<Packet> packet,
+                          Ptr<Packet> dsrP,
+                          Ipv4Address ipv4Address,
+                          Ipv4Address source,
+                          const Ipv4Header& ipv4Header,
+                          uint8_t protocol,
+                          bool& isPromisc,
+                          Ipv4Address promiscSource);
   /**
    * \brief Do Send error message
    *
@@ -536,11 +535,11 @@ public:
    * \param protocol the protocol number of the up layer
    * \return the processed size
    */
-  uint8_t DoSendError (Ptr<Packet> p,
-                       DsrOptionRerrUnreachHeader& rerr,
-                       uint32_t rerrSize,
-                       Ipv4Address ipv4Address,
-                       uint8_t protocol);
+  uint8_t DoSendError(Ptr<Packet> p,
+                      DsrOptionRerrUnreachHeader& rerr,
+                      uint32_t rerrSize,
+                      Ipv4Address ipv4Address,
+                      uint8_t protocol);
 
 private:
   /**
@@ -569,25 +568,25 @@ public:
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId ();
+  static TypeId GetTypeId();
   /**
    * \brief Get the instance type ID.
    * \return instance type ID
    */
-  virtual TypeId GetInstanceTypeId () const;
+  virtual TypeId GetInstanceTypeId() const;
 
-  DsrOptionAckReq ();
-  virtual ~DsrOptionAckReq ();
+  DsrOptionAckReq();
+  virtual ~DsrOptionAckReq();
 
-  virtual uint8_t GetOptionNumber () const;
-  virtual uint8_t Process (Ptr<Packet> packet,
-                           Ptr<Packet> dsrP,
-                           Ipv4Address ipv4Address,
-                           Ipv4Address source,
-                           const Ipv4Header& ipv4Header,
-                           uint8_t protocol,
-                           bool& isPromisc,
-                           Ipv4Address promiscSource);
+  virtual uint8_t GetOptionNumber() const;
+  virtual uint8_t Process(Ptr<Packet> packet,
+                          Ptr<Packet> dsrP,
+                          Ipv4Address ipv4Address,
+                          Ipv4Address source,
+                          const Ipv4Header& ipv4Header,
+                          uint8_t protocol,
+                          bool& isPromisc,
+                          Ipv4Address promiscSource);
 
 private:
   /**
@@ -616,25 +615,25 @@ public:
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId ();
+  static TypeId GetTypeId();
   /**
    * \brief Get the instance type ID.
    * \return instance type ID
    */
-  virtual TypeId GetInstanceTypeId () const;
+  virtual TypeId GetInstanceTypeId() const;
 
-  DsrOptionAck ();
-  virtual ~DsrOptionAck ();
+  DsrOptionAck();
+  virtual ~DsrOptionAck();
 
-  virtual uint8_t GetOptionNumber () const;
-  virtual uint8_t Process (Ptr<Packet> packet,
-                           Ptr<Packet> dsrP,
-                           Ipv4Address ipv4Address,
-                           Ipv4Address source,
-                           const Ipv4Header& ipv4Header,
-                           uint8_t protocol,
-                           bool& isPromisc,
-                           Ipv4Address promiscSource);
+  virtual uint8_t GetOptionNumber() const;
+  virtual uint8_t Process(Ptr<Packet> packet,
+                          Ptr<Packet> dsrP,
+                          Ipv4Address ipv4Address,
+                          Ipv4Address source,
+                          const Ipv4Header& ipv4Header,
+                          uint8_t protocol,
+                          bool& isPromisc,
+                          Ipv4Address promiscSource);
 
 private:
   /**

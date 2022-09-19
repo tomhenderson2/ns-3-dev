@@ -58,7 +58,7 @@ public:
    *
    * @see SPFVertex
    */
-  CandidateQueue ();
+  CandidateQueue();
 
   /**
    * @brief Destroy an SPF Candidate Queue and release any resources held
@@ -66,11 +66,11 @@ public:
    *
    * @see SPFVertex
    */
-  virtual ~CandidateQueue ();
+  virtual ~CandidateQueue();
 
   // Delete copy constructor and assignment operator to avoid misuse
-  CandidateQueue (const CandidateQueue&) = delete;
-  CandidateQueue& operator= (const CandidateQueue&) = delete;
+  CandidateQueue(const CandidateQueue&) = delete;
+  CandidateQueue& operator=(const CandidateQueue&) = delete;
 
   /**
    * @brief Empty the Candidate Queue and release all of the resources
@@ -78,7 +78,7 @@ public:
    *
    * @see SPFVertex
    */
-  void Clear (void);
+  void Clear(void);
 
   /**
    * @brief Push a Shortest Path First Vertex pointer onto the queue according
@@ -92,7 +92,7 @@ public:
    * @see SPFVertex
    * @param vNew The Shortest Path First Vertex to add to the queue.
    */
-  void Push (SPFVertex* vNew);
+  void Push(SPFVertex* vNew);
 
   /**
    * @brief Pop the Shortest Path First Vertex pointer at the top of the queue.
@@ -104,7 +104,7 @@ public:
    * @see Top ()
    * @returns The Shortest Path First Vertex pointer at the top of the queue.
    */
-  SPFVertex* Pop (void);
+  SPFVertex* Pop(void);
 
   /**
    * @brief Return the Shortest Path First Vertex pointer at the top of the
@@ -117,14 +117,14 @@ public:
    * @see Pop ()
    * @returns The Shortest Path First Vertex pointer at the top of the queue.
    */
-  SPFVertex* Top (void) const;
+  SPFVertex* Top(void) const;
 
   /**
    * @brief Test the Candidate Queue to determine if it is empty.
    *
    * @returns True if the queue is empty, false otherwise.
    */
-  bool Empty (void) const;
+  bool Empty(void) const;
 
   /**
    * @brief Return the number of Shortest Path First Vertex pointers presently
@@ -133,7 +133,7 @@ public:
    * @see SPFVertex
    * @returns The number of SPFVertex* pointers in the Candidate Queue.
    */
-  uint32_t Size (void) const;
+  uint32_t Size(void) const;
 
   /**
    * @brief Searches the Candidate Queue for a Shortest Path First Vertex
@@ -143,7 +143,7 @@ public:
    * @param addr The IP address to search for.
    * @returns The SPFVertex* pointer corresponding to the given IP address.
    */
-  SPFVertex* Find (const Ipv4Address addr) const;
+  SPFVertex* Find(const Ipv4Address addr) const;
 
   /**
    * @brief Reorders the Candidate Queue according to the priority scheme.
@@ -158,7 +158,7 @@ public:
    *
    * @see SPFVertex
    */
-  void Reorder (void);
+  void Reorder(void);
 
 private:
   /**
@@ -172,7 +172,7 @@ private:
    * \param v2 second operand
    * \return True if v1 should be popped before v2; false otherwise
    */
-  static bool CompareSPFVertex (const SPFVertex* v1, const SPFVertex* v2);
+  static bool CompareSPFVertex(const SPFVertex* v1, const SPFVertex* v2);
 
   typedef std::list<SPFVertex*> CandidateList_t; //!< container of SPFVertex pointers
   CandidateList_t m_candidates;                  //!< SPFVertex candidates
@@ -184,7 +184,7 @@ private:
    * \param q the CandidateQueue
    * \returns the reference to the output stream
    */
-  friend std::ostream& operator<< (std::ostream& os, const CandidateQueue& q);
+  friend std::ostream& operator<<(std::ostream& os, const CandidateQueue& q);
 };
 
 } // namespace ns3

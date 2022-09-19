@@ -39,7 +39,7 @@ namespace ns3
 class EpcEnbS1SapProvider
 {
 public:
-  virtual ~EpcEnbS1SapProvider ();
+  virtual ~EpcEnbS1SapProvider();
 
   /**
    *
@@ -47,7 +47,7 @@ public:
    * \param imsi
    * \param rnti
    */
-  virtual void InitialUeMessage (uint64_t imsi, uint16_t rnti) = 0;
+  virtual void InitialUeMessage(uint64_t imsi, uint16_t rnti) = 0;
 
   /**
    *  \brief Triggers epc-enb-application to send ERAB Release Indication message towards MME
@@ -55,7 +55,7 @@ public:
    *  \param rnti the UE RNTI
    *  \param bearerId Bearer Identity which is to be de-activated
    */
-  virtual void DoSendReleaseIndication (uint64_t imsi, uint16_t rnti, uint8_t bearerId) = 0;
+  virtual void DoSendReleaseIndication(uint64_t imsi, uint16_t rnti, uint8_t bearerId) = 0;
 
   /// BearerToBeSwitched structure
   struct BearerToBeSwitched
@@ -78,7 +78,7 @@ public:
    *
    * \param params
    */
-  virtual void PathSwitchRequest (PathSwitchRequestParameters params) = 0;
+  virtual void PathSwitchRequest(PathSwitchRequestParameters params) = 0;
 
   /**
    * release UE context at the S1 Application of the source eNB after
@@ -87,7 +87,7 @@ public:
    *
    * \param rnti
    */
-  virtual void UeContextRelease (uint16_t rnti) = 0;
+  virtual void UeContextRelease(uint16_t rnti) = 0;
 };
 
 /**
@@ -100,7 +100,7 @@ public:
 class EpcEnbS1SapUser
 {
 public:
-  virtual ~EpcEnbS1SapUser ();
+  virtual ~EpcEnbS1SapUser();
 
   /**
    * Parameters passed to InitialContextSetupRequest ()
@@ -115,7 +115,7 @@ public:
    *
    * \param params
    */
-  virtual void InitialContextSetupRequest (InitialContextSetupRequestParameters params) = 0;
+  virtual void InitialContextSetupRequest(InitialContextSetupRequestParameters params) = 0;
 
   /**
    * Parameters passed to DataRadioBearerSetupRequest ()
@@ -135,7 +135,7 @@ public:
    *
    *  \param params
    */
-  virtual void DataRadioBearerSetupRequest (DataRadioBearerSetupRequestParameters params) = 0;
+  virtual void DataRadioBearerSetupRequest(DataRadioBearerSetupRequestParameters params) = 0;
 
   /// PathSwitchRequestAcknowledgeParameters structure
   struct PathSwitchRequestAcknowledgeParameters
@@ -148,7 +148,7 @@ public:
    *
    *  \param params
    */
-  virtual void PathSwitchRequestAcknowledge (PathSwitchRequestAcknowledgeParameters params) = 0;
+  virtual void PathSwitchRequestAcknowledge(PathSwitchRequestAcknowledgeParameters params) = 0;
 };
 
 /**
@@ -165,59 +165,55 @@ public:
    *
    * \param owner the owner class
    */
-  MemberEpcEnbS1SapProvider (C* owner);
+  MemberEpcEnbS1SapProvider(C* owner);
 
   // inherited from EpcEnbS1SapProvider
-  virtual void InitialUeMessage (uint64_t imsi, uint16_t rnti);
-  virtual void DoSendReleaseIndication (uint64_t imsi, uint16_t rnti, uint8_t bearerId);
+  virtual void InitialUeMessage(uint64_t imsi, uint16_t rnti);
+  virtual void DoSendReleaseIndication(uint64_t imsi, uint16_t rnti, uint8_t bearerId);
 
-  virtual void PathSwitchRequest (PathSwitchRequestParameters params);
-  virtual void UeContextRelease (uint16_t rnti);
+  virtual void PathSwitchRequest(PathSwitchRequestParameters params);
+  virtual void UeContextRelease(uint16_t rnti);
 
 private:
-  MemberEpcEnbS1SapProvider ();
+  MemberEpcEnbS1SapProvider();
   C* m_owner; ///< owner class
 };
 
 template <class C>
-MemberEpcEnbS1SapProvider<C>::MemberEpcEnbS1SapProvider (C* owner)
-    : m_owner (owner)
+MemberEpcEnbS1SapProvider<C>::MemberEpcEnbS1SapProvider(C* owner)
+    : m_owner(owner)
 {
 }
 
 template <class C>
-MemberEpcEnbS1SapProvider<C>::MemberEpcEnbS1SapProvider ()
+MemberEpcEnbS1SapProvider<C>::MemberEpcEnbS1SapProvider()
 {
 }
 
 template <class C>
-void
-MemberEpcEnbS1SapProvider<C>::InitialUeMessage (uint64_t imsi, uint16_t rnti)
+void MemberEpcEnbS1SapProvider<C>::InitialUeMessage(uint64_t imsi, uint16_t rnti)
 {
-  m_owner->DoInitialUeMessage (imsi, rnti);
+  m_owner->DoInitialUeMessage(imsi, rnti);
 }
 
 template <class C>
-void
-MemberEpcEnbS1SapProvider<C>::DoSendReleaseIndication (uint64_t imsi,
-                                                       uint16_t rnti,
-                                                       uint8_t bearerId)
+void MemberEpcEnbS1SapProvider<C>::DoSendReleaseIndication(uint64_t imsi,
+                                                           uint16_t rnti,
+                                                           uint8_t bearerId)
 {
-  m_owner->DoReleaseIndication (imsi, rnti, bearerId);
+  m_owner->DoReleaseIndication(imsi, rnti, bearerId);
 }
 
 template <class C>
-void
-MemberEpcEnbS1SapProvider<C>::PathSwitchRequest (PathSwitchRequestParameters params)
+void MemberEpcEnbS1SapProvider<C>::PathSwitchRequest(PathSwitchRequestParameters params)
 {
-  m_owner->DoPathSwitchRequest (params);
+  m_owner->DoPathSwitchRequest(params);
 }
 
 template <class C>
-void
-MemberEpcEnbS1SapProvider<C>::UeContextRelease (uint16_t rnti)
+void MemberEpcEnbS1SapProvider<C>::UeContextRelease(uint16_t rnti)
 {
-  m_owner->DoUeContextRelease (rnti);
+  m_owner->DoUeContextRelease(rnti);
 }
 
 /**
@@ -234,49 +230,48 @@ public:
    *
    * \param owner the owner class
    */
-  MemberEpcEnbS1SapUser (C* owner);
+  MemberEpcEnbS1SapUser(C* owner);
 
   // inherited from EpcEnbS1SapUser
-  virtual void InitialContextSetupRequest (InitialContextSetupRequestParameters params);
-  virtual void DataRadioBearerSetupRequest (DataRadioBearerSetupRequestParameters params);
-  virtual void PathSwitchRequestAcknowledge (PathSwitchRequestAcknowledgeParameters params);
+  virtual void InitialContextSetupRequest(InitialContextSetupRequestParameters params);
+  virtual void DataRadioBearerSetupRequest(DataRadioBearerSetupRequestParameters params);
+  virtual void PathSwitchRequestAcknowledge(PathSwitchRequestAcknowledgeParameters params);
 
 private:
-  MemberEpcEnbS1SapUser ();
+  MemberEpcEnbS1SapUser();
   C* m_owner; ///< owner class
 };
 
 template <class C>
-MemberEpcEnbS1SapUser<C>::MemberEpcEnbS1SapUser (C* owner)
-    : m_owner (owner)
+MemberEpcEnbS1SapUser<C>::MemberEpcEnbS1SapUser(C* owner)
+    : m_owner(owner)
 {
 }
 
 template <class C>
-MemberEpcEnbS1SapUser<C>::MemberEpcEnbS1SapUser ()
+MemberEpcEnbS1SapUser<C>::MemberEpcEnbS1SapUser()
 {
 }
 
 template <class C>
-void
-MemberEpcEnbS1SapUser<C>::InitialContextSetupRequest (InitialContextSetupRequestParameters params)
+void MemberEpcEnbS1SapUser<C>::InitialContextSetupRequest(
+    InitialContextSetupRequestParameters params)
 {
-  m_owner->DoInitialContextSetupRequest (params);
+  m_owner->DoInitialContextSetupRequest(params);
 }
 
 template <class C>
-void
-MemberEpcEnbS1SapUser<C>::DataRadioBearerSetupRequest (DataRadioBearerSetupRequestParameters params)
+void MemberEpcEnbS1SapUser<C>::DataRadioBearerSetupRequest(
+    DataRadioBearerSetupRequestParameters params)
 {
-  m_owner->DoDataRadioBearerSetupRequest (params);
+  m_owner->DoDataRadioBearerSetupRequest(params);
 }
 
 template <class C>
-void
-MemberEpcEnbS1SapUser<C>::PathSwitchRequestAcknowledge (
+void MemberEpcEnbS1SapUser<C>::PathSwitchRequestAcknowledge(
     PathSwitchRequestAcknowledgeParameters params)
 {
-  m_owner->DoPathSwitchRequestAcknowledge (params);
+  m_owner->DoPathSwitchRequestAcknowledge(params);
 }
 
 } // namespace ns3

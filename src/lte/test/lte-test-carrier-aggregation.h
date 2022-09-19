@@ -57,17 +57,17 @@ public:
    * \param ulBandwidth the UL badnwidth
    * \param numberOfComponentCarriers number of component carriers to be used in test configuration
    */
-  CarrierAggregationTestCase (uint16_t nUser,
-                              uint16_t dist,
-                              uint32_t dlbandwidth,
-                              uint32_t ulBandwidth,
-                              uint32_t numberOfComponentCarriers);
-  virtual ~CarrierAggregationTestCase ();
+  CarrierAggregationTestCase(uint16_t nUser,
+                             uint16_t dist,
+                             uint32_t dlbandwidth,
+                             uint32_t ulBandwidth,
+                             uint32_t numberOfComponentCarriers);
+  virtual ~CarrierAggregationTestCase();
   /**
    * DL Scheduling function that is used in this test as callback function of DL scheduling trace
    * \param dlInfo the DL scheduling callback info
    */
-  void DlScheduling (DlSchedulingCallbackInfo dlInfo);
+  void DlScheduling(DlSchedulingCallbackInfo dlInfo);
   /**
    * UL Scheduling function that is used in this test as callback function of UL sceduling trace
    * \param frameNo the frame number
@@ -77,17 +77,17 @@ public:
    * \param sizeTb
    * \param componentCarrierId the component carrier ID
    */
-  void UlScheduling (uint32_t frameNo,
-                     uint32_t subframeNo,
-                     uint16_t rnti,
-                     uint8_t mcs,
-                     uint16_t sizeTb,
-                     uint8_t componentCarrierId);
+  void UlScheduling(uint32_t frameNo,
+                    uint32_t subframeNo,
+                    uint16_t rnti,
+                    uint8_t mcs,
+                    uint16_t sizeTb,
+                    uint8_t componentCarrierId);
   /// Write result to file function
-  void WriteResultToFile ();
+  void WriteResultToFile();
 
 private:
-  virtual void DoRun (void);
+  virtual void DoRun(void);
   /**
    * Builds the test name string based on provided parameter values
    * \param nUser number of users
@@ -97,11 +97,11 @@ private:
    * \param numberOfComponentCarriers number of component carriers
    * \returns the test name
    */
-  static std::string BuildNameString (uint16_t nUser,
-                                      uint16_t dist,
-                                      uint32_t dlBandwidth,
-                                      uint32_t ulBandwidth,
-                                      uint32_t numberOfComponentCarriers);
+  static std::string BuildNameString(uint16_t nUser,
+                                     uint16_t dist,
+                                     uint32_t dlBandwidth,
+                                     uint32_t ulBandwidth,
+                                     uint32_t numberOfComponentCarriers);
 
   uint16_t m_nUser;                     ///< the number of users
   uint16_t m_dist;                      ///< the distance
@@ -125,7 +125,7 @@ private:
 class TestCarrierAggregationSuite : public TestSuite
 {
 public:
-  TestCarrierAggregationSuite ();
+  TestCarrierAggregationSuite();
 };
 
 #endif /* TEST_CARRIER_AGGREGATION_H */

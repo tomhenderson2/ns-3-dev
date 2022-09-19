@@ -44,7 +44,7 @@ namespace ns3
 class EnergyHarvesterHelper
 {
 public:
-  virtual ~EnergyHarvesterHelper ();
+  virtual ~EnergyHarvesterHelper();
 
   /**
    * \param name Name of attribute to set.
@@ -52,7 +52,7 @@ public:
    *
    * Sets one of the attributes of underlying EnergyHarvester.
    */
-  virtual void Set (std::string name, const AttributeValue& v) = 0;
+  virtual void Set(std::string name, const AttributeValue& v) = 0;
 
   /**
    * \param source Pointer to the energy source where EnergyHarvester will be installed.
@@ -60,7 +60,7 @@ public:
    *
    * This function installs an EnergyHarvester onto an energy source.
    */
-  EnergyHarvesterContainer Install (Ptr<EnergySource> source) const;
+  EnergyHarvesterContainer Install(Ptr<EnergySource> source) const;
 
   /**
    * \param sourceContainer List of nodes where EnergyHarvester will be installed.
@@ -68,7 +68,7 @@ public:
    *
    * This function installs an EnergyHarvester onto a list of energy sources.
    */
-  EnergyHarvesterContainer Install (EnergySourceContainer sourceContainer) const;
+  EnergyHarvesterContainer Install(EnergySourceContainer sourceContainer) const;
 
   /**
    * \param sourceName Name of node where EnergyHarvester will be installed.
@@ -76,7 +76,7 @@ public:
    *
    * This function installs an EnergyHarvester onto a node.
    */
-  EnergyHarvesterContainer Install (std::string sourceName) const;
+  EnergyHarvesterContainer Install(std::string sourceName) const;
 
 private:
   /**
@@ -88,7 +88,7 @@ private:
    * the installation process (eg. installing EnergyHarvester on set of nodes) is
    * implemented in the EnergyHarvesterHelper base class.
    */
-  virtual Ptr<EnergyHarvester> DoInstall (Ptr<EnergySource> source) const = 0;
+  virtual Ptr<EnergyHarvester> DoInstall(Ptr<EnergySource> source) const = 0;
 };
 
 } // namespace ns3

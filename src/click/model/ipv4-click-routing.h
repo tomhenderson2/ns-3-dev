@@ -67,42 +67,42 @@ public:
   friend class ::ClickIfidFromNameTest;
   friend class ::ClickIpMacAddressFromNameTest;
 
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
-  Ipv4ClickRouting ();
-  virtual ~Ipv4ClickRouting ();
+  Ipv4ClickRouting();
+  virtual ~Ipv4ClickRouting();
 
-  Ptr<UniformRandomVariable> GetRandomVariable (void);
+  Ptr<UniformRandomVariable> GetRandomVariable(void);
 
 protected:
-  virtual void DoInitialize (void);
+  virtual void DoInitialize(void);
 
 public:
-  virtual void DoDispose ();
+  virtual void DoDispose();
 
   /**
    * \brief Click configuration file to be used by the node's Click Instance.
    * \param clickfile name of .click configuration file
    */
-  void SetClickFile (std::string clickfile);
+  void SetClickFile(std::string clickfile);
 
   /**
    * \brief Click defines to be used by the node's Click Instance.
    * \param defines mapping of defines for .click configuration file parsing
    */
-  void SetDefines (std::map<std::string, std::string> defines);
+  void SetDefines(std::map<std::string, std::string> defines);
 
   /**
    * \brief Name of the node as to be used by Click. Required for Click Dumps.
    * \param name Name to be assigned to the node.
    */
-  void SetNodeName (std::string name);
+  void SetNodeName(std::string name);
 
   /**
    * \brief Name of the routing table element being used by Click. Required for RouteOutput ()
    * \param name Name of the routing table element.
    */
-  void SetClickRoutingTableElement (std::string name);
+  void SetClickRoutingTableElement(std::string name);
 
   /**
    * \brief Read Handler interface for a node's Click Elements.
@@ -110,7 +110,7 @@ public:
    * \param elementName name of the Click element
    * \param handlerName name of the handler to be read
    */
-  std::string ReadHandler (std::string elementName, std::string handlerName);
+  std::string ReadHandler(std::string elementName, std::string handlerName);
 
   /**
    * \brief Write Handler interface for a node's Click Elements
@@ -119,13 +119,13 @@ public:
    * \param handlerName name of the handler to be read
    * \param writeString string to be written using the write handler
    */
-  int WriteHandler (std::string elementName, std::string handlerName, std::string writeString);
+  int WriteHandler(std::string elementName, std::string handlerName, std::string writeString);
 
   /**
    *
    * \brief Sets an interface to run on promiscuous mode.
    */
-  void SetPromisc (int ifid);
+  void SetPromisc(int ifid);
 
 private:
   simclick_node_t* m_simNode;
@@ -143,84 +143,84 @@ public:
    * which the Ipv4ClickRouting instance is required \return A Ptr to the required Ipv4ClickRouting
    * instance
    */
-  static Ptr<Ipv4ClickRouting> GetClickInstanceFromSimNode (simclick_node_t* simnode);
+  static Ptr<Ipv4ClickRouting> GetClickInstanceFromSimNode(simclick_node_t* simnode);
 
 public:
   /**
    * \brief Provides for SIMCLICK_GET_DEFINES
    * \return The defines mapping for .click configuration file parsing
    */
-  std::map<std::string, std::string> GetDefines (void);
+  std::map<std::string, std::string> GetDefines(void);
 
   /**
    * \brief Provides for SIMCLICK_IFID_FROM_NAME
    * \param ifname The name of the interface
    * \return The interface ID which corresponds to ifname
    */
-  int GetInterfaceId (const char* ifname);
+  int GetInterfaceId(const char* ifname);
 
   /**
    * \brief Provides for SIMCLICK_IPADDR_FROM_NAME
    * \param ifid The interface ID for which the IP Address is required
    * \return The IP Address of the interface in string format
    */
-  std::string GetIpAddressFromInterfaceId (int ifid);
+  std::string GetIpAddressFromInterfaceId(int ifid);
 
   /**
    * \brief Provides for SIMCLICK_IPPREFIX_FROM_NAME
    * \param ifid The interface ID for which the IP Prefix is required
    * \return The IP Prefix of the interface in string format
    */
-  std::string GetIpPrefixFromInterfaceId (int ifid);
+  std::string GetIpPrefixFromInterfaceId(int ifid);
 
   /**
    * \brief Provides for SIMCLICK_MACADDR_FROM_NAME
    * \param ifid The interface ID for which the MAC Address is required
    * \return The MAC Address of the interface in string format
    */
-  std::string GetMacAddressFromInterfaceId (int ifid);
+  std::string GetMacAddressFromInterfaceId(int ifid);
 
   /**
    * \brief Provides for SIMCLICK_GET_NODE_NAME
    * \return The Node name
    */
-  std::string GetNodeName ();
+  std::string GetNodeName();
 
   /**
    * \brief Provides for SIMCLICK_IF_READY
    * \return Returns 1, if the interface is ready, -1 if ifid is invalid
    */
-  bool IsInterfaceReady (int ifid);
+  bool IsInterfaceReady(int ifid);
 
   /**
    * \brief Set the Ipv4 instance to be used
    * \param ipv4 The Ipv4 instance
    */
-  virtual void SetIpv4 (Ptr<Ipv4> ipv4);
+  virtual void SetIpv4(Ptr<Ipv4> ipv4);
 
 private:
   /**
    * \brief Used internally in DoInitialize () to Add a mapping to m_clickInstanceFromSimNode
    * mapping
    */
-  void AddSimNodeToClickMapping ();
+  void AddSimNodeToClickMapping();
 
   /**
    * \brief Get current simulation time as a timeval
    */
-  struct timeval GetTimevalFromNow () const;
+  struct timeval GetTimevalFromNow() const;
 
   /**
    * \brief This method has to be scheduled every time Click calls SIMCLICK_SCHEDULE
    */
-  void RunClickEvent ();
+  void RunClickEvent();
 
 public:
   /**
    * \brief Schedules simclick_click_run to run at the given time
    * \param when Time at which the simclick_click_run instance should be run
    */
-  void HandleScheduleFromClick (const struct timeval* when);
+  void HandleScheduleFromClick(const struct timeval* when);
 
   /**
    * \brief Receives a packet from Click
@@ -229,7 +229,7 @@ public:
    * \param data The contents of the packet
    * \param len The length of the packet
    */
-  void HandlePacketFromClick (int ifid, int type, const unsigned char* data, int len);
+  void HandlePacketFromClick(int ifid, int type, const unsigned char* data, int len);
 
   /**
    * \brief Sends a packet to Click
@@ -238,7 +238,7 @@ public:
    * \param data The contents of the packet
    * \param len The length of the packet
    */
-  void SendPacketToClick (int ifid, int type, const unsigned char* data, int len);
+  void SendPacketToClick(int ifid, int type, const unsigned char* data, int len);
 
   /**
    * \brief Allow a higher layer to send data through Click. (From Ipv4ExtRouting)
@@ -246,7 +246,7 @@ public:
    * \param src The source IP Address
    * \param dest The destination IP Address
    */
-  void Send (Ptr<Packet> p, Ipv4Address src, Ipv4Address dest);
+  void Send(Ptr<Packet> p, Ipv4Address src, Ipv4Address dest);
 
   /**
    * \brief Allow a lower layer to send data to Click. (From Ipv4ExtRouting)
@@ -254,25 +254,25 @@ public:
    * \param receiverAddr Receiving interface's address
    * \param dest The Destination MAC address
    */
-  void Receive (Ptr<Packet> p, Mac48Address receiverAddr, Mac48Address dest);
+  void Receive(Ptr<Packet> p, Mac48Address receiverAddr, Mac48Address dest);
 
   // From Ipv4RoutingProtocol
-  virtual Ptr<Ipv4Route> RouteOutput (Ptr<Packet> p,
-                                      const Ipv4Header& header,
-                                      Ptr<NetDevice> oif,
-                                      Socket::SocketErrno& sockerr);
-  virtual bool RouteInput (Ptr<const Packet> p,
-                           const Ipv4Header& header,
-                           Ptr<const NetDevice> idev,
-                           UnicastForwardCallback ucb,
-                           MulticastForwardCallback mcb,
-                           LocalDeliverCallback lcb,
-                           ErrorCallback ecb);
-  virtual void PrintRoutingTable (Ptr<OutputStreamWrapper> stream, Time::Unit unit = Time::S) const;
-  virtual void NotifyInterfaceUp (uint32_t interface);
-  virtual void NotifyInterfaceDown (uint32_t interface);
-  virtual void NotifyAddAddress (uint32_t interface, Ipv4InterfaceAddress address);
-  virtual void NotifyRemoveAddress (uint32_t interface, Ipv4InterfaceAddress address);
+  virtual Ptr<Ipv4Route> RouteOutput(Ptr<Packet> p,
+                                     const Ipv4Header& header,
+                                     Ptr<NetDevice> oif,
+                                     Socket::SocketErrno& sockerr);
+  virtual bool RouteInput(Ptr<const Packet> p,
+                          const Ipv4Header& header,
+                          Ptr<const NetDevice> idev,
+                          UnicastForwardCallback ucb,
+                          MulticastForwardCallback mcb,
+                          LocalDeliverCallback lcb,
+                          ErrorCallback ecb);
+  virtual void PrintRoutingTable(Ptr<OutputStreamWrapper> stream, Time::Unit unit = Time::S) const;
+  virtual void NotifyInterfaceUp(uint32_t interface);
+  virtual void NotifyInterfaceDown(uint32_t interface);
+  virtual void NotifyAddAddress(uint32_t interface, Ipv4InterfaceAddress address);
+  virtual void NotifyRemoveAddress(uint32_t interface, Ipv4InterfaceAddress address);
 
 private:
   std::string m_clickFile;

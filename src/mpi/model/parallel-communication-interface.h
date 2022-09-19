@@ -63,46 +63,46 @@ public:
   /**
    * Destructor
    */
-  virtual ~ParallelCommunicationInterface ()
+  virtual ~ParallelCommunicationInterface()
   {
   }
 
   /**
    * \copydoc MpiInterface::Destroy
    */
-  virtual void Destroy () = 0;
+  virtual void Destroy() = 0;
   /**
    * \copydoc MpiInterface::GetSystemId
    */
-  virtual uint32_t GetSystemId () = 0;
+  virtual uint32_t GetSystemId() = 0;
   /**
    * \copydoc MpiInterface::GetSize
    */
-  virtual uint32_t GetSize () = 0;
+  virtual uint32_t GetSize() = 0;
   /**
    * \copydoc MpiInterface::IsEnabled
    */
-  virtual bool IsEnabled () = 0;
+  virtual bool IsEnabled() = 0;
   /**
    * \copydoc MpiInterface::Enable(int* pargc,char*** pargv)
    */
-  virtual void Enable (int* pargc, char*** pargv) = 0;
+  virtual void Enable(int* pargc, char*** pargv) = 0;
   /**
    * \copydoc MpiInterface::Enable(MPI_Comm communicator)
    */
-  virtual void Enable (MPI_Comm communicator) = 0;
+  virtual void Enable(MPI_Comm communicator) = 0;
   /**
    * \copydoc MpiInterface::Disable
    */
-  virtual void Disable () = 0;
+  virtual void Disable() = 0;
   /**
    * \copydoc MpiInterface::SendPacket
    */
-  virtual void SendPacket (Ptr<Packet> p, const Time& rxTime, uint32_t node, uint32_t dev) = 0;
+  virtual void SendPacket(Ptr<Packet> p, const Time& rxTime, uint32_t node, uint32_t dev) = 0;
   /**
    * \copydoc MpiInterface::GetCommunicator
    */
-  virtual MPI_Comm GetCommunicator () = 0;
+  virtual MPI_Comm GetCommunicator() = 0;
 
 private:
 };

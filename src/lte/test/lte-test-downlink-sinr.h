@@ -37,7 +37,7 @@ using namespace ns3;
 class LteDownlinkSinrTestSuite : public TestSuite
 {
 public:
-  LteDownlinkSinrTestSuite ();
+  LteDownlinkSinrTestSuite();
 };
 
 /**
@@ -61,11 +61,11 @@ public:
    * \param sinr the SINR
    * \param name the name of the test
    */
-  LteDownlinkDataSinrTestCase (Ptr<SpectrumValue> sv, Ptr<SpectrumValue> sinr, std::string name);
-  virtual ~LteDownlinkDataSinrTestCase ();
+  LteDownlinkDataSinrTestCase(Ptr<SpectrumValue> sv, Ptr<SpectrumValue> sinr, std::string name);
+  virtual ~LteDownlinkDataSinrTestCase();
 
 private:
-  virtual void DoRun (void);
+  virtual void DoRun(void);
 
   Ptr<SpectrumValue> m_sv;           ///< the spectrum value
   Ptr<const SpectrumModel> m_sm;     ///< the spectrum model
@@ -94,11 +94,11 @@ public:
    * \param sinr the SINR
    * \param name the name of the test
    */
-  LteDownlinkCtrlSinrTestCase (Ptr<SpectrumValue> sv, Ptr<SpectrumValue> sinr, std::string name);
-  virtual ~LteDownlinkCtrlSinrTestCase ();
+  LteDownlinkCtrlSinrTestCase(Ptr<SpectrumValue> sv, Ptr<SpectrumValue> sinr, std::string name);
+  virtual ~LteDownlinkCtrlSinrTestCase();
 
 private:
-  virtual void DoRun (void);
+  virtual void DoRun(void);
 
   Ptr<SpectrumValue> m_sv;           ///< the spectrum value
   Ptr<const SpectrumModel> m_sm;     ///< the spectrum model

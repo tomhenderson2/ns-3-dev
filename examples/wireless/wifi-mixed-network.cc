@@ -62,7 +62,7 @@
 
 using namespace ns3;
 
-NS_LOG_COMPONENT_DEFINE ("MixedNetwork");
+NS_LOG_COMPONENT_DEFINE("MixedNetwork");
 
 /** Parameters */
 struct Parameters
@@ -87,31 +87,30 @@ struct Parameters
 class Experiment
 {
 public:
-  Experiment ();
+  Experiment();
   /**
    * Run an experiment with the given parameters
    * \param params the given parameters
    * \return the throughput
    */
-  double Run (Parameters params);
+  double Run(Parameters params);
 };
 
-Experiment::Experiment ()
+Experiment::Experiment()
 {
 }
 
-double
-Experiment::Run (Parameters params)
+double Experiment::Run(Parameters params)
 {
   std::string apTypeString;
   if (params.apType == WIFI_STANDARD_80211g)
-    {
-      apTypeString = "WIFI_STANDARD_80211g";
-    }
+  {
+    apTypeString = "WIFI_STANDARD_80211g";
+  }
   else if (params.apType == WIFI_STANDARD_80211n)
-    {
-      apTypeString = "WIFI_STANDARD_80211n_2_4GHZ";
-    }
+  {
+    apTypeString = "WIFI_STANDARD_80211n_2_4GHZ";
+  }
 
   std::cout << "Run: " << params.testName
             << "\n\t enableErpProtection=" << params.enableErpProtection
@@ -123,8 +122,8 @@ Experiment::Run (Parameters params)
             << "\n\t gHasTraffic=" << params.gHasTraffic << "\n\t nWifiN=" << params.nWifiN
             << "\n\t nHasTraffic=" << params.nHasTraffic << std::endl;
 
-  Config::SetDefault ("ns3::WifiRemoteStationManager::ErpProtectionMode",
-                      StringValue (params.erpProtectionMode));
+  Config::SetDefault("ns3::WifiRemoteStationManager::ErpProtectionMode",
+                     StringValue(params.erpProtectionMode));
 
   double throughput = 0;
   uint32_t nWifiB = params.nWifiB;
@@ -134,225 +133,224 @@ Experiment::Run (Parameters params)
   uint32_t payloadSize = params.payloadSize;
 
   NodeContainer wifiBStaNodes;
-  wifiBStaNodes.Create (nWifiB);
+  wifiBStaNodes.Create(nWifiB);
   NodeContainer wifiGStaNodes;
-  wifiGStaNodes.Create (nWifiG);
+  wifiGStaNodes.Create(nWifiG);
   NodeContainer wifiNStaNodes;
-  wifiNStaNodes.Create (nWifiN);
+  wifiNStaNodes.Create(nWifiN);
   NodeContainer wifiApNode;
-  wifiApNode.Create (1);
+  wifiApNode.Create(1);
 
-  YansWifiChannelHelper channel = YansWifiChannelHelper::Default ();
-  channel.AddPropagationLoss ("ns3::RangePropagationLossModel");
+  YansWifiChannelHelper channel = YansWifiChannelHelper::Default();
+  channel.AddPropagationLoss("ns3::RangePropagationLossModel");
 
   YansWifiPhyHelper phy;
-  phy.SetChannel (channel.Create ());
+  phy.SetChannel(channel.Create());
 
   WifiHelper wifi;
-  wifi.SetRemoteStationManager ("ns3::IdealWifiManager");
+  wifi.SetRemoteStationManager("ns3::IdealWifiManager");
 
   // 802.11b STA
-  wifi.SetStandard (WIFI_STANDARD_80211b);
+  wifi.SetStandard(WIFI_STANDARD_80211b);
 
   WifiMacHelper mac;
-  Ssid ssid = Ssid ("ns-3-ssid");
+  Ssid ssid = Ssid("ns-3-ssid");
 
-  mac.SetType ("ns3::StaWifiMac",
-               "Ssid",
-               SsidValue (ssid),
-               "ShortSlotTimeSupported",
-               BooleanValue (params.enableShortSlotTime));
+  mac.SetType("ns3::StaWifiMac",
+              "Ssid",
+              SsidValue(ssid),
+              "ShortSlotTimeSupported",
+              BooleanValue(params.enableShortSlotTime));
 
   // Configure the PHY preamble type: long or short
-  phy.Set ("ShortPlcpPreambleSupported", BooleanValue (params.enableShortPhyPreamble));
+  phy.Set("ShortPlcpPreambleSupported", BooleanValue(params.enableShortPhyPreamble));
 
   NetDeviceContainer bStaDevice;
-  bStaDevice = wifi.Install (phy, mac, wifiBStaNodes);
+  bStaDevice = wifi.Install(phy, mac, wifiBStaNodes);
 
   // 802.11b/g STA
-  wifi.SetStandard (WIFI_STANDARD_80211g);
+  wifi.SetStandard(WIFI_STANDARD_80211g);
   NetDeviceContainer gStaDevice;
-  gStaDevice = wifi.Install (phy, mac, wifiGStaNodes);
+  gStaDevice = wifi.Install(phy, mac, wifiGStaNodes);
 
   // 802.11b/g/n STA
-  wifi.SetStandard (WIFI_STANDARD_80211n);
+  wifi.SetStandard(WIFI_STANDARD_80211n);
   NetDeviceContainer nStaDevice;
-  mac.SetType ("ns3::StaWifiMac",
-               "Ssid",
-               SsidValue (ssid),
-               "BE_BlockAckThreshold",
-               UintegerValue (2),
-               "ShortSlotTimeSupported",
-               BooleanValue (params.enableShortSlotTime));
-  nStaDevice = wifi.Install (phy, mac, wifiNStaNodes);
+  mac.SetType("ns3::StaWifiMac",
+              "Ssid",
+              SsidValue(ssid),
+              "BE_BlockAckThreshold",
+              UintegerValue(2),
+              "ShortSlotTimeSupported",
+              BooleanValue(params.enableShortSlotTime));
+  nStaDevice = wifi.Install(phy, mac, wifiNStaNodes);
 
   // AP
   NetDeviceContainer apDevice;
-  wifi.SetStandard (params.apType);
-  mac.SetType ("ns3::ApWifiMac",
-               "Ssid",
-               SsidValue (ssid),
-               "EnableBeaconJitter",
-               BooleanValue (false),
-               "BE_BlockAckThreshold",
-               UintegerValue (2),
-               "EnableNonErpProtection",
-               BooleanValue (params.enableErpProtection),
-               "ShortSlotTimeSupported",
-               BooleanValue (params.enableShortSlotTime));
-  apDevice = wifi.Install (phy, mac, wifiApNode);
+  wifi.SetStandard(params.apType);
+  mac.SetType("ns3::ApWifiMac",
+              "Ssid",
+              SsidValue(ssid),
+              "EnableBeaconJitter",
+              BooleanValue(false),
+              "BE_BlockAckThreshold",
+              UintegerValue(2),
+              "EnableNonErpProtection",
+              BooleanValue(params.enableErpProtection),
+              "ShortSlotTimeSupported",
+              BooleanValue(params.enableShortSlotTime));
+  apDevice = wifi.Install(phy, mac, wifiApNode);
 
   // Set TXOP limit
   if (params.apType == WIFI_STANDARD_80211n)
-    {
-      Ptr<NetDevice> dev = wifiApNode.Get (0)->GetDevice (0);
-      Ptr<WifiNetDevice> wifi_dev = DynamicCast<WifiNetDevice> (dev);
-      Ptr<WifiMac> wifi_mac = wifi_dev->GetMac ();
-      PointerValue ptr;
-      wifi_mac->GetAttribute ("BE_Txop", ptr);
-      Ptr<QosTxop> edca = ptr.Get<QosTxop> ();
-      edca->SetTxopLimit (MicroSeconds (3008));
-    }
+  {
+    Ptr<NetDevice> dev = wifiApNode.Get(0)->GetDevice(0);
+    Ptr<WifiNetDevice> wifi_dev = DynamicCast<WifiNetDevice>(dev);
+    Ptr<WifiMac> wifi_mac = wifi_dev->GetMac();
+    PointerValue ptr;
+    wifi_mac->GetAttribute("BE_Txop", ptr);
+    Ptr<QosTxop> edca = ptr.Get<QosTxop>();
+    edca->SetTxopLimit(MicroSeconds(3008));
+  }
   if (nWifiN > 0)
-    {
-      Ptr<NetDevice> dev = wifiNStaNodes.Get (0)->GetDevice (0);
-      Ptr<WifiNetDevice> wifi_dev = DynamicCast<WifiNetDevice> (dev);
-      Ptr<WifiMac> wifi_mac = wifi_dev->GetMac ();
-      PointerValue ptr;
-      wifi_mac->GetAttribute ("BE_Txop", ptr);
-      Ptr<QosTxop> edca = ptr.Get<QosTxop> ();
-      edca->SetTxopLimit (MicroSeconds (3008));
-    }
+  {
+    Ptr<NetDevice> dev = wifiNStaNodes.Get(0)->GetDevice(0);
+    Ptr<WifiNetDevice> wifi_dev = DynamicCast<WifiNetDevice>(dev);
+    Ptr<WifiMac> wifi_mac = wifi_dev->GetMac();
+    PointerValue ptr;
+    wifi_mac->GetAttribute("BE_Txop", ptr);
+    Ptr<QosTxop> edca = ptr.Get<QosTxop>();
+    edca->SetTxopLimit(MicroSeconds(3008));
+  }
 
-  Config::Set ("/NodeList/*/DeviceList/*/$ns3::WifiNetDevice/Mac/BE_MaxAmpduSize",
-               UintegerValue (0)); // Disable A-MPDU
+  Config::Set("/NodeList/*/DeviceList/*/$ns3::WifiNetDevice/Mac/BE_MaxAmpduSize",
+              UintegerValue(0)); // Disable A-MPDU
 
   // Define mobility model
   MobilityHelper mobility;
-  Ptr<ListPositionAllocator> positionAlloc = CreateObject<ListPositionAllocator> ();
+  Ptr<ListPositionAllocator> positionAlloc = CreateObject<ListPositionAllocator>();
 
-  positionAlloc->Add (Vector (0.0, 0.0, 0.0));
+  positionAlloc->Add(Vector(0.0, 0.0, 0.0));
   for (uint32_t i = 0; i < nWifiB; i++)
-    {
-      positionAlloc->Add (Vector (5.0, 0.0, 0.0));
-    }
+  {
+    positionAlloc->Add(Vector(5.0, 0.0, 0.0));
+  }
   for (uint32_t i = 0; i < nWifiG; i++)
-    {
-      positionAlloc->Add (Vector (0.0, 5.0, 0.0));
-    }
+  {
+    positionAlloc->Add(Vector(0.0, 5.0, 0.0));
+  }
   for (uint32_t i = 0; i < nWifiN; i++)
-    {
-      positionAlloc->Add (Vector (0.0, 0.0, 5.0));
-    }
+  {
+    positionAlloc->Add(Vector(0.0, 0.0, 5.0));
+  }
 
-  mobility.SetPositionAllocator (positionAlloc);
-  mobility.SetMobilityModel ("ns3::ConstantPositionMobilityModel");
-  mobility.Install (wifiApNode);
-  mobility.Install (wifiBStaNodes);
-  mobility.Install (wifiGStaNodes);
-  mobility.Install (wifiNStaNodes);
+  mobility.SetPositionAllocator(positionAlloc);
+  mobility.SetMobilityModel("ns3::ConstantPositionMobilityModel");
+  mobility.Install(wifiApNode);
+  mobility.Install(wifiBStaNodes);
+  mobility.Install(wifiGStaNodes);
+  mobility.Install(wifiNStaNodes);
 
   // Internet stack
   InternetStackHelper stack;
-  stack.Install (wifiApNode);
-  stack.Install (wifiBStaNodes);
-  stack.Install (wifiGStaNodes);
-  stack.Install (wifiNStaNodes);
+  stack.Install(wifiApNode);
+  stack.Install(wifiBStaNodes);
+  stack.Install(wifiGStaNodes);
+  stack.Install(wifiNStaNodes);
 
   Ipv4AddressHelper address;
-  address.SetBase ("192.168.1.0", "255.255.255.0");
+  address.SetBase("192.168.1.0", "255.255.255.0");
   Ipv4InterfaceContainer bStaInterface;
-  bStaInterface = address.Assign (bStaDevice);
+  bStaInterface = address.Assign(bStaDevice);
   Ipv4InterfaceContainer gStaInterface;
-  gStaInterface = address.Assign (gStaDevice);
+  gStaInterface = address.Assign(gStaDevice);
   Ipv4InterfaceContainer nStaInterface;
-  nStaInterface = address.Assign (nStaDevice);
+  nStaInterface = address.Assign(nStaDevice);
   Ipv4InterfaceContainer ApInterface;
-  ApInterface = address.Assign (apDevice);
+  ApInterface = address.Assign(apDevice);
 
   // Setting applications
   if (params.isUdp)
+  {
+    uint16_t port = 9;
+    UdpServerHelper server(port);
+    ApplicationContainer serverApp = server.Install(wifiApNode);
+    serverApp.Start(Seconds(0.0));
+    serverApp.Stop(Seconds(simulationTime + 1));
+
+    UdpClientHelper client(ApInterface.GetAddress(0), port);
+    client.SetAttribute("MaxPackets", UintegerValue(4294967295u));
+    client.SetAttribute("Interval", TimeValue(Time("0.0002"))); // packets/s
+    client.SetAttribute("PacketSize", UintegerValue(payloadSize));
+
+    ApplicationContainer clientApps;
+    if (params.bHasTraffic)
     {
-      uint16_t port = 9;
-      UdpServerHelper server (port);
-      ApplicationContainer serverApp = server.Install (wifiApNode);
-      serverApp.Start (Seconds (0.0));
-      serverApp.Stop (Seconds (simulationTime + 1));
-
-      UdpClientHelper client (ApInterface.GetAddress (0), port);
-      client.SetAttribute ("MaxPackets", UintegerValue (4294967295u));
-      client.SetAttribute ("Interval", TimeValue (Time ("0.0002"))); // packets/s
-      client.SetAttribute ("PacketSize", UintegerValue (payloadSize));
-
-      ApplicationContainer clientApps;
-      if (params.bHasTraffic)
-        {
-          clientApps.Add (client.Install (wifiBStaNodes));
-        }
-      if (params.gHasTraffic)
-        {
-          clientApps.Add (client.Install (wifiGStaNodes));
-        }
-      if (params.nHasTraffic)
-        {
-          clientApps.Add (client.Install (wifiNStaNodes));
-        }
-      clientApps.Start (Seconds (1.0));
-      clientApps.Stop (Seconds (simulationTime + 1));
-
-      Simulator::Stop (Seconds (simulationTime + 1));
-      Simulator::Run ();
-
-      uint64_t totalPacketsThrough = DynamicCast<UdpServer> (serverApp.Get (0))->GetReceived ();
-      throughput = totalPacketsThrough * payloadSize * 8 / (simulationTime * 1000000.0);
+      clientApps.Add(client.Install(wifiBStaNodes));
     }
+    if (params.gHasTraffic)
+    {
+      clientApps.Add(client.Install(wifiGStaNodes));
+    }
+    if (params.nHasTraffic)
+    {
+      clientApps.Add(client.Install(wifiNStaNodes));
+    }
+    clientApps.Start(Seconds(1.0));
+    clientApps.Stop(Seconds(simulationTime + 1));
+
+    Simulator::Stop(Seconds(simulationTime + 1));
+    Simulator::Run();
+
+    uint64_t totalPacketsThrough = DynamicCast<UdpServer>(serverApp.Get(0))->GetReceived();
+    throughput = totalPacketsThrough * payloadSize * 8 / (simulationTime * 1000000.0);
+  }
   else
+  {
+    uint16_t port = 50000;
+    Address localAddress(InetSocketAddress(Ipv4Address::GetAny(), port));
+    PacketSinkHelper packetSinkHelper("ns3::TcpSocketFactory", localAddress);
+
+    ApplicationContainer serverApp = packetSinkHelper.Install(wifiApNode.Get(0));
+    serverApp.Start(Seconds(0.0));
+    serverApp.Stop(Seconds(simulationTime + 1));
+
+    OnOffHelper onoff("ns3::TcpSocketFactory", Ipv4Address::GetAny());
+    onoff.SetAttribute("OnTime", StringValue("ns3::ConstantRandomVariable[Constant=1]"));
+    onoff.SetAttribute("OffTime", StringValue("ns3::ConstantRandomVariable[Constant=0]"));
+    onoff.SetAttribute("PacketSize", UintegerValue(payloadSize));
+    onoff.SetAttribute("DataRate", DataRateValue(150000000)); // bit/s
+
+    AddressValue remoteAddress(InetSocketAddress(ApInterface.GetAddress(0), port));
+    onoff.SetAttribute("Remote", remoteAddress);
+
+    ApplicationContainer clientApps;
+    if (params.bHasTraffic)
     {
-      uint16_t port = 50000;
-      Address localAddress (InetSocketAddress (Ipv4Address::GetAny (), port));
-      PacketSinkHelper packetSinkHelper ("ns3::TcpSocketFactory", localAddress);
-
-      ApplicationContainer serverApp = packetSinkHelper.Install (wifiApNode.Get (0));
-      serverApp.Start (Seconds (0.0));
-      serverApp.Stop (Seconds (simulationTime + 1));
-
-      OnOffHelper onoff ("ns3::TcpSocketFactory", Ipv4Address::GetAny ());
-      onoff.SetAttribute ("OnTime", StringValue ("ns3::ConstantRandomVariable[Constant=1]"));
-      onoff.SetAttribute ("OffTime", StringValue ("ns3::ConstantRandomVariable[Constant=0]"));
-      onoff.SetAttribute ("PacketSize", UintegerValue (payloadSize));
-      onoff.SetAttribute ("DataRate", DataRateValue (150000000)); // bit/s
-
-      AddressValue remoteAddress (InetSocketAddress (ApInterface.GetAddress (0), port));
-      onoff.SetAttribute ("Remote", remoteAddress);
-
-      ApplicationContainer clientApps;
-      if (params.bHasTraffic)
-        {
-          clientApps.Add (onoff.Install (wifiBStaNodes));
-        }
-      if (params.gHasTraffic)
-        {
-          clientApps.Add (onoff.Install (wifiGStaNodes));
-        }
-      if (params.nHasTraffic)
-        {
-          clientApps.Add (onoff.Install (wifiNStaNodes));
-        }
-      clientApps.Start (Seconds (1.0));
-      clientApps.Stop (Seconds (simulationTime + 1));
-
-      Simulator::Stop (Seconds (simulationTime + 1));
-      Simulator::Run ();
-
-      uint64_t totalPacketsThrough = DynamicCast<PacketSink> (serverApp.Get (0))->GetTotalRx ();
-      throughput += totalPacketsThrough * 8 / (simulationTime * 1000000.0);
+      clientApps.Add(onoff.Install(wifiBStaNodes));
     }
-  Simulator::Destroy ();
+    if (params.gHasTraffic)
+    {
+      clientApps.Add(onoff.Install(wifiGStaNodes));
+    }
+    if (params.nHasTraffic)
+    {
+      clientApps.Add(onoff.Install(wifiNStaNodes));
+    }
+    clientApps.Start(Seconds(1.0));
+    clientApps.Stop(Seconds(simulationTime + 1));
+
+    Simulator::Stop(Seconds(simulationTime + 1));
+    Simulator::Run();
+
+    uint64_t totalPacketsThrough = DynamicCast<PacketSink>(serverApp.Get(0))->GetTotalRx();
+    throughput += totalPacketsThrough * 8 / (simulationTime * 1000000.0);
+  }
+  Simulator::Destroy();
   return throughput;
 }
 
-int
-main (int argc, char* argv[])
+int main(int argc, char* argv[])
 {
   Parameters params;
   params.testName = "";
@@ -373,25 +371,25 @@ main (int argc, char* argv[])
 
   bool verifyResults = 0; // used for regression
 
-  CommandLine cmd (__FILE__);
-  cmd.AddValue ("payloadSize", "Payload size in bytes", params.payloadSize);
-  cmd.AddValue ("simulationTime", "Simulation time in seconds", params.simulationTime);
-  cmd.AddValue ("isUdp", "UDP if set to 1, TCP otherwise", params.isUdp);
-  cmd.AddValue ("verifyResults",
-                "Enable/disable results verification at the end of the simulation",
-                verifyResults);
-  cmd.Parse (argc, argv);
+  CommandLine cmd(__FILE__);
+  cmd.AddValue("payloadSize", "Payload size in bytes", params.payloadSize);
+  cmd.AddValue("simulationTime", "Simulation time in seconds", params.simulationTime);
+  cmd.AddValue("isUdp", "UDP if set to 1, TCP otherwise", params.isUdp);
+  cmd.AddValue("verifyResults",
+               "Enable/disable results verification at the end of the simulation",
+               verifyResults);
+  cmd.Parse(argc, argv);
 
   Experiment experiment;
   double throughput = 0;
 
   params.testName = "g only with all g features disabled";
-  throughput = experiment.Run (params);
+  throughput = experiment.Run(params);
   if (verifyResults && (throughput < 22.5 || throughput > 23.5))
-    {
-      NS_LOG_ERROR ("Obtained throughput " << throughput << " is not in the expected boundaries!");
-      exit (1);
-    }
+  {
+    NS_LOG_ERROR("Obtained throughput " << throughput << " is not in the expected boundaries!");
+    exit(1);
+  }
   std::cout << "Throughput: " << throughput << " Mbit/s \n" << std::endl;
 
   params.testName = "g only with short slot time enabled";
@@ -399,12 +397,12 @@ main (int argc, char* argv[])
   params.enableShortSlotTime = true;
   params.enableShortPhyPreamble = false;
   params.nWifiB = 0;
-  throughput = experiment.Run (params);
+  throughput = experiment.Run(params);
   if (verifyResults && (throughput < 29 || throughput > 30))
-    {
-      NS_LOG_ERROR ("Obtained throughput " << throughput << " is not in the expected boundaries!");
-      exit (1);
-    }
+  {
+    NS_LOG_ERROR("Obtained throughput " << throughput << " is not in the expected boundaries!");
+    exit(1);
+  }
   std::cout << "Throughput: " << throughput << " Mbit/s \n" << std::endl;
 
   params.testName = "Mixed b/g with all g features disabled";
@@ -412,12 +410,12 @@ main (int argc, char* argv[])
   params.enableShortSlotTime = false;
   params.enableShortPhyPreamble = false;
   params.nWifiB = 1;
-  throughput = experiment.Run (params);
+  throughput = experiment.Run(params);
   if (verifyResults && (throughput < 22.5 || throughput > 23.5))
-    {
-      NS_LOG_ERROR ("Obtained throughput " << throughput << " is not in the expected boundaries!");
-      exit (1);
-    }
+  {
+    NS_LOG_ERROR("Obtained throughput " << throughput << " is not in the expected boundaries!");
+    exit(1);
+  }
   std::cout << "Throughput: " << throughput << " Mbit/s \n" << std::endl;
 
   params.testName = "Mixed b/g with short plcp preamble enabled";
@@ -425,12 +423,12 @@ main (int argc, char* argv[])
   params.enableShortSlotTime = false;
   params.enableShortPhyPreamble = true;
   params.nWifiB = 1;
-  throughput = experiment.Run (params);
+  throughput = experiment.Run(params);
   if (verifyResults && (throughput < 22.5 || throughput > 23.5))
-    {
-      NS_LOG_ERROR ("Obtained throughput " << throughput << " is not in the expected boundaries!");
-      exit (1);
-    }
+  {
+    NS_LOG_ERROR("Obtained throughput " << throughput << " is not in the expected boundaries!");
+    exit(1);
+  }
   std::cout << "Throughput: " << throughput << " Mbit/s \n" << std::endl;
 
   params.testName = "Mixed b/g with short slot time enabled using RTS-CTS protection";
@@ -439,12 +437,12 @@ main (int argc, char* argv[])
   params.enableShortSlotTime = false;
   params.enableShortPhyPreamble = false;
   params.nWifiB = 1;
-  throughput = experiment.Run (params);
+  throughput = experiment.Run(params);
   if (verifyResults && (throughput < 19 || throughput > 20))
-    {
-      NS_LOG_ERROR ("Obtained throughput " << throughput << " is not in the expected boundaries!");
-      exit (1);
-    }
+  {
+    NS_LOG_ERROR("Obtained throughput " << throughput << " is not in the expected boundaries!");
+    exit(1);
+  }
   std::cout << "Throughput: " << throughput << " Mbit/s \n" << std::endl;
 
   params.testName = "Mixed b/g with short plcp preamble enabled using RTS-CTS protection";
@@ -452,12 +450,12 @@ main (int argc, char* argv[])
   params.enableShortSlotTime = false;
   params.enableShortPhyPreamble = true;
   params.nWifiB = 1;
-  throughput = experiment.Run (params);
+  throughput = experiment.Run(params);
   if (verifyResults && (throughput < 19 || throughput > 20))
-    {
-      NS_LOG_ERROR ("Obtained throughput " << throughput << " is not in the expected boundaries!");
-      exit (1);
-    }
+  {
+    NS_LOG_ERROR("Obtained throughput " << throughput << " is not in the expected boundaries!");
+    exit(1);
+  }
   std::cout << "Throughput: " << throughput << " Mbit/s \n" << std::endl;
 
   params.testName = "Mixed b/g with short slot time enabled using CTS-TO-SELF protection";
@@ -466,12 +464,12 @@ main (int argc, char* argv[])
   params.enableShortSlotTime = false;
   params.enableShortPhyPreamble = false;
   params.nWifiB = 1;
-  throughput = experiment.Run (params);
+  throughput = experiment.Run(params);
   if (verifyResults && (throughput < 20.5 || throughput > 21.5))
-    {
-      NS_LOG_ERROR ("Obtained throughput " << throughput << " is not in the expected boundaries!");
-      exit (1);
-    }
+  {
+    NS_LOG_ERROR("Obtained throughput " << throughput << " is not in the expected boundaries!");
+    exit(1);
+  }
   std::cout << "Throughput: " << throughput << " Mbit/s \n" << std::endl;
 
   params.testName = "Mixed b/g with short plcp preamble enabled using CTS-TO-SELF protection";
@@ -479,12 +477,12 @@ main (int argc, char* argv[])
   params.enableShortSlotTime = false;
   params.enableShortPhyPreamble = true;
   params.nWifiB = 1;
-  throughput = experiment.Run (params);
+  throughput = experiment.Run(params);
   if (verifyResults && (throughput < 20.5 || throughput > 21.5))
-    {
-      NS_LOG_ERROR ("Obtained throughput " << throughput << " is not in the expected boundaries!");
-      exit (1);
-    }
+  {
+    NS_LOG_ERROR("Obtained throughput " << throughput << " is not in the expected boundaries!");
+    exit(1);
+  }
   std::cout << "Throughput: " << throughput << " Mbit/s \n" << std::endl;
 
   params.testName = "HT only";
@@ -498,12 +496,12 @@ main (int argc, char* argv[])
   params.gHasTraffic = false;
   params.nWifiN = 1;
   params.nHasTraffic = true;
-  throughput = experiment.Run (params);
+  throughput = experiment.Run(params);
   if (verifyResults && (throughput < 44 || throughput > 45))
-    {
-      NS_LOG_ERROR ("Obtained throughput " << throughput << " is not in the expected boundaries!");
-      exit (1);
-    }
+  {
+    NS_LOG_ERROR("Obtained throughput " << throughput << " is not in the expected boundaries!");
+    exit(1);
+  }
   std::cout << "Throughput: " << throughput << " Mbit/s \n" << std::endl;
 
   params.testName = "Mixed HT/non-HT";
@@ -517,12 +515,12 @@ main (int argc, char* argv[])
   params.gHasTraffic = false;
   params.nWifiN = 1;
   params.nHasTraffic = true;
-  throughput = experiment.Run (params);
+  throughput = experiment.Run(params);
   if (verifyResults && (throughput < 44 || throughput > 45))
-    {
-      NS_LOG_ERROR ("Obtained throughput " << throughput << " is not in the expected boundaries!");
-      exit (1);
-    }
+  {
+    NS_LOG_ERROR("Obtained throughput " << throughput << " is not in the expected boundaries!");
+    exit(1);
+  }
   std::cout << "Throughput: " << throughput << " Mbit/s \n" << std::endl;
 
   return 0;

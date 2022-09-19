@@ -27,89 +27,78 @@
 #include "ns3/net-device.h"
 #include "ns3/spectrum-value.h"
 
-NS_LOG_COMPONENT_DEFINE ("WifiSpectrumPhyInterface");
+NS_LOG_COMPONENT_DEFINE("WifiSpectrumPhyInterface");
 
 namespace ns3
 {
 
-NS_OBJECT_ENSURE_REGISTERED (WifiSpectrumPhyInterface);
+NS_OBJECT_ENSURE_REGISTERED(WifiSpectrumPhyInterface);
 
-TypeId
-WifiSpectrumPhyInterface::GetTypeId (void)
+TypeId WifiSpectrumPhyInterface::GetTypeId(void)
 {
-  static TypeId tid
-      = TypeId ("ns3::WifiSpectrumPhyInterface").SetParent<SpectrumPhy> ().SetGroupName ("Wifi");
+  static TypeId tid =
+      TypeId("ns3::WifiSpectrumPhyInterface").SetParent<SpectrumPhy>().SetGroupName("Wifi");
   return tid;
 }
 
-WifiSpectrumPhyInterface::WifiSpectrumPhyInterface ()
+WifiSpectrumPhyInterface::WifiSpectrumPhyInterface()
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
 }
 
-void
-WifiSpectrumPhyInterface::DoDispose (void)
+void WifiSpectrumPhyInterface::DoDispose(void)
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
   m_spectrumWifiPhy = 0;
   m_netDevice = 0;
   m_channel = 0;
 }
 
-void
-WifiSpectrumPhyInterface::SetSpectrumWifiPhy (const Ptr<SpectrumWifiPhy> spectrumWifiPhy)
+void WifiSpectrumPhyInterface::SetSpectrumWifiPhy(const Ptr<SpectrumWifiPhy> spectrumWifiPhy)
 {
   m_spectrumWifiPhy = spectrumWifiPhy;
 }
 
-Ptr<NetDevice>
-WifiSpectrumPhyInterface::GetDevice () const
+Ptr<NetDevice> WifiSpectrumPhyInterface::GetDevice() const
 {
   return m_netDevice;
 }
 
-Ptr<MobilityModel>
-WifiSpectrumPhyInterface::GetMobility () const
+Ptr<MobilityModel> WifiSpectrumPhyInterface::GetMobility() const
 {
-  return m_spectrumWifiPhy->GetMobility ();
+  return m_spectrumWifiPhy->GetMobility();
 }
 
-void
-WifiSpectrumPhyInterface::SetDevice (const Ptr<NetDevice> d)
+void WifiSpectrumPhyInterface::SetDevice(const Ptr<NetDevice> d)
 {
   m_netDevice = d;
 }
 
-void
-WifiSpectrumPhyInterface::SetMobility (const Ptr<MobilityModel> m)
+void WifiSpectrumPhyInterface::SetMobility(const Ptr<MobilityModel> m)
 {
-  m_spectrumWifiPhy->SetMobility (m);
+  m_spectrumWifiPhy->SetMobility(m);
 }
 
-void
-WifiSpectrumPhyInterface::SetChannel (const Ptr<SpectrumChannel> c)
+void WifiSpectrumPhyInterface::SetChannel(const Ptr<SpectrumChannel> c)
 {
-  NS_LOG_FUNCTION (this << c);
+  NS_LOG_FUNCTION(this << c);
   m_channel = c;
 }
 
-Ptr<const SpectrumModel>
-WifiSpectrumPhyInterface::GetRxSpectrumModel () const
+Ptr<const SpectrumModel> WifiSpectrumPhyInterface::GetRxSpectrumModel() const
 {
-  return m_spectrumWifiPhy->GetRxSpectrumModel ();
+  return m_spectrumWifiPhy->GetRxSpectrumModel();
 }
 
-Ptr<Object>
-WifiSpectrumPhyInterface::GetAntenna (void) const
+Ptr<Object> WifiSpectrumPhyInterface::GetAntenna(void) const
 {
-  NS_LOG_FUNCTION (this);
-  return m_spectrumWifiPhy->GetAntenna ();
+  NS_LOG_FUNCTION(this);
+  return m_spectrumWifiPhy->GetAntenna();
 }
 
-void
-WifiSpectrumPhyInterface::StartRx (Ptr<SpectrumSignalParameters> params)
+void WifiSpectrumPhyInterface::StartRx(Ptr<SpectrumSignalParameters> params)
 {
-  m_spectrumWifiPhy->StartRx (params);
+  m_spectrumWifiPhy->StartRx(params);
 }
 
 } // namespace ns3

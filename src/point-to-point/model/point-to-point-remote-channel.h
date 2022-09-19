@@ -47,17 +47,17 @@ public:
    *
    * \return The TypeId for this class
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
   /**
    * \brief Constructor
    */
-  PointToPointRemoteChannel ();
+  PointToPointRemoteChannel();
 
   /**
    * \brief Deconstructor
    */
-  ~PointToPointRemoteChannel ();
+  ~PointToPointRemoteChannel();
 
   /**
    * \brief Transmit the packet
@@ -67,7 +67,7 @@ public:
    * \param txTime Transmit time to apply
    * \returns true if successful (currently always true)
    */
-  virtual bool TransmitStart (Ptr<const Packet> p, Ptr<PointToPointNetDevice> src, Time txTime);
+  virtual bool TransmitStart(Ptr<const Packet> p, Ptr<PointToPointNetDevice> src, Time txTime);
 };
 
 } // namespace ns3

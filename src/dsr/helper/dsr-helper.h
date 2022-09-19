@@ -57,36 +57,36 @@ public:
    * Create an DsrHelper that makes life easier for people who want to install
    * Dsr routing to nodes.
    */
-  DsrHelper ();
-  ~DsrHelper ();
+  DsrHelper();
+  ~DsrHelper();
 
   // Delete assignment operator to avoid misuse
-  DsrHelper& operator= (const DsrHelper&) = delete;
+  DsrHelper& operator=(const DsrHelper&) = delete;
 
   /**
    * \brief Construct an DsrHelper from another previously initialized instance
    * (Copy Constructor).
    * \param o object to copy from
    */
-  DsrHelper (const DsrHelper& o);
+  DsrHelper(const DsrHelper& o);
   /**
    * \returns pointer to clone of this DsrHelper
    *
    * This method is mainly for internal use by the other helpers;
    * clients are expected to free the dynamic memory allocated by this method
    */
-  DsrHelper* Copy (void) const;
+  DsrHelper* Copy(void) const;
   /**
    * \param node the node on which the routing protocol will run
    * \returns a newly-created L4 protocol
    */
-  Ptr<ns3::dsr::DsrRouting> Create (Ptr<Node> node) const;
+  Ptr<ns3::dsr::DsrRouting> Create(Ptr<Node> node) const;
   /**
    * Set attribute values for future instances of DSR that this helper creates
    * \param name the node on which the routing protocol will run
    * \param value newly-created L4 protocol
    */
-  void Set (std::string name, const AttributeValue& value);
+  void Set(std::string name, const AttributeValue& value);
 
 private:
   ObjectFactory m_agentFactory; ///< DSR factory

@@ -73,82 +73,82 @@ public:
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
-  LteEnbMac (void);
-  virtual ~LteEnbMac (void);
-  virtual void DoDispose (void);
+  LteEnbMac(void);
+  virtual ~LteEnbMac(void);
+  virtual void DoDispose(void);
 
   /**
    * \brief Set the component carrier ID
    * \param index the component carrier ID
    */
-  void SetComponentCarrierId (uint8_t index);
+  void SetComponentCarrierId(uint8_t index);
   /**
    * \brief Set the scheduler SAP provider
    * \param s a pointer SAP provider of the FF packet scheduler
    */
-  void SetFfMacSchedSapProvider (FfMacSchedSapProvider* s);
+  void SetFfMacSchedSapProvider(FfMacSchedSapProvider* s);
   /**
    * \brief Get the scheduler SAP user
    * \return a pointer to the SAP user of the scheduler
    */
-  FfMacSchedSapUser* GetFfMacSchedSapUser (void);
+  FfMacSchedSapUser* GetFfMacSchedSapUser(void);
   /**
    * \brief Set the control scheduler SAP provider
    * \param s a pointer to the control scheduler SAP provider
    */
-  void SetFfMacCschedSapProvider (FfMacCschedSapProvider* s);
+  void SetFfMacCschedSapProvider(FfMacCschedSapProvider* s);
   /**
    * \brief Get the control scheduler SAP user
    * \return a pointer to the control scheduler SAP user
    */
-  FfMacCschedSapUser* GetFfMacCschedSapUser (void);
+  FfMacCschedSapUser* GetFfMacCschedSapUser(void);
 
   /**
    * \brief Set the MAC SAP user
    * \param s a pointer to the MAC SAP user
    */
-  void SetLteMacSapUser (LteMacSapUser* s);
+  void SetLteMacSapUser(LteMacSapUser* s);
   /**
    * \brief Get the MAC SAP provider
    * \return a pointer to the SAP provider of the MAC
    */
-  LteMacSapProvider* GetLteMacSapProvider (void);
+  LteMacSapProvider* GetLteMacSapProvider(void);
   /**
    * \brief Set the control MAC SAP user
    * \param s a pointer to the control MAC SAP user
    */
-  void SetLteEnbCmacSapUser (LteEnbCmacSapUser* s);
+  void SetLteEnbCmacSapUser(LteEnbCmacSapUser* s);
   /**
    * \brief Get the control MAC SAP provider
    * \return a pointer to the control MAC SAP provider
    */
-  LteEnbCmacSapProvider* GetLteEnbCmacSapProvider (void);
+  LteEnbCmacSapProvider* GetLteEnbCmacSapProvider(void);
 
   /**
    * \brief Get the eNB-PHY SAP User
    * \return a pointer to the SAP User of the PHY
    */
-  LteEnbPhySapUser* GetLteEnbPhySapUser ();
+  LteEnbPhySapUser* GetLteEnbPhySapUser();
 
   /**
    * \brief Set the PHY SAP Provider
    * \param s a pointer to the PHY SAP provider
    */
-  void SetLteEnbPhySapProvider (LteEnbPhySapProvider* s);
+  void SetLteEnbPhySapProvider(LteEnbPhySapProvider* s);
 
   /**
    * \brief Get the eNB-ComponentCarrierManager SAP User
    * \return a pointer to the SAP User of the ComponentCarrierManager
    */
-  LteCcmMacSapProvider* GetLteCcmMacSapProvider ();
+  LteCcmMacSapProvider* GetLteCcmMacSapProvider();
 
   /**
    * \brief Set the ComponentCarrierManager SAP user
    * \param s a pointer to the ComponentCarrierManager provider
    */
-  void SetLteCcmMacSapUser (LteCcmMacSapUser* s);
+  void SetLteCcmMacSapUser(LteCcmMacSapUser* s);
 
   /**
    * TracedCallback signature for DL scheduling events.
@@ -162,14 +162,14 @@ public:
    * \param [in] tbs1Size
    * \param [in] component carrier id
    */
-  typedef void (*DlSchedulingTracedCallback) (const uint32_t frame,
-                                              const uint32_t subframe,
-                                              const uint16_t rnti,
-                                              const uint8_t mcs0,
-                                              const uint16_t tbs0Size,
-                                              const uint8_t mcs1,
-                                              const uint16_t tbs1Size,
-                                              const uint8_t ccId);
+  typedef void (*DlSchedulingTracedCallback)(const uint32_t frame,
+                                             const uint32_t subframe,
+                                             const uint16_t rnti,
+                                             const uint8_t mcs0,
+                                             const uint16_t tbs0Size,
+                                             const uint8_t mcs1,
+                                             const uint16_t tbs1Size,
+                                             const uint8_t ccId);
 
   /**
    *  TracedCallback signature for UL scheduling events.
@@ -180,36 +180,36 @@ public:
    * \param [in] mcs  The MCS for transport block
    * \param [in] tbsSize
    */
-  typedef void (*UlSchedulingTracedCallback) (const uint32_t frame,
-                                              const uint32_t subframe,
-                                              const uint16_t rnti,
-                                              const uint8_t mcs,
-                                              const uint16_t tbsSize);
+  typedef void (*UlSchedulingTracedCallback)(const uint32_t frame,
+                                             const uint32_t subframe,
+                                             const uint16_t rnti,
+                                             const uint8_t mcs,
+                                             const uint16_t tbsSize);
 
 private:
   /**
    * \brief Receive a DL CQI ideal control message
    * \param msg the DL CQI message
    */
-  void ReceiveDlCqiLteControlMessage (Ptr<DlCqiLteControlMessage> msg);
+  void ReceiveDlCqiLteControlMessage(Ptr<DlCqiLteControlMessage> msg);
 
   /**
    * \brief Receive a DL CQI ideal control message
    * \param msg the DL CQI message
    */
-  void DoReceiveLteControlMessage (Ptr<LteControlMessage> msg);
+  void DoReceiveLteControlMessage(Ptr<LteControlMessage> msg);
 
   /**
    * \brief Receive a CE element containing the buffer status report
    * \param bsr the BSR message
    */
-  void ReceiveBsrMessage (MacCeListElement_s bsr);
+  void ReceiveBsrMessage(MacCeListElement_s bsr);
 
   /**
    * \brief UL CQI report
    * \param ulcqi FfMacSchedSapProvider::SchedUlCqiInfoReqParameters
    */
-  void DoUlCqiReport (FfMacSchedSapProvider::SchedUlCqiInfoReqParameters ulcqi);
+  void DoUlCqiReport(FfMacSchedSapProvider::SchedUlCqiInfoReqParameters ulcqi);
 
   // forwarded from LteEnbCmacSapProvider
   /**
@@ -217,111 +217,111 @@ private:
    * \param ulBandwidth the UL bandwidth
    * \param dlBandwidth the DL bandwidth
    */
-  void DoConfigureMac (uint16_t ulBandwidth, uint16_t dlBandwidth);
+  void DoConfigureMac(uint16_t ulBandwidth, uint16_t dlBandwidth);
   /**
    * \brief Add UE function
    * \param rnti the RNTI
    */
-  void DoAddUe (uint16_t rnti);
+  void DoAddUe(uint16_t rnti);
   /**
    * \brief Remove UE function
    * \param rnti the RNTI
    */
-  void DoRemoveUe (uint16_t rnti);
+  void DoRemoveUe(uint16_t rnti);
   /**
    * \brief Add LC function
    * \param lcinfo the LC info
    * \param msu the LTE MAC SAP user
    */
-  void DoAddLc (LteEnbCmacSapProvider::LcInfo lcinfo, LteMacSapUser* msu);
+  void DoAddLc(LteEnbCmacSapProvider::LcInfo lcinfo, LteMacSapUser* msu);
   /**
    * \brief Reconfigure LC function
    * \param lcinfo the LC info
    */
-  void DoReconfigureLc (LteEnbCmacSapProvider::LcInfo lcinfo);
+  void DoReconfigureLc(LteEnbCmacSapProvider::LcInfo lcinfo);
   /**
    * \brief Release LC function
    * \param rnti the RNTI
    * \param lcid the LCID
    */
-  void DoReleaseLc (uint16_t rnti, uint8_t lcid);
+  void DoReleaseLc(uint16_t rnti, uint8_t lcid);
   /**
    * \brief UE Update configuration request function
    * \param params LteEnbCmacSapProvider::UeConfig
    */
-  void DoUeUpdateConfigurationReq (LteEnbCmacSapProvider::UeConfig params);
+  void DoUeUpdateConfigurationReq(LteEnbCmacSapProvider::UeConfig params);
   /**
    * \brief Get RACH configuration function
    * \returns LteEnbCmacSapProvider::RachConfig
    */
-  LteEnbCmacSapProvider::RachConfig DoGetRachConfig ();
+  LteEnbCmacSapProvider::RachConfig DoGetRachConfig();
   /**
    * \brief Allocate NC RA preamble function
    * \param rnti the RNTI
    * \returns LteEnbCmacSapProvider::AllocateNcRaPreambleReturnValue
    */
-  LteEnbCmacSapProvider::AllocateNcRaPreambleReturnValue DoAllocateNcRaPreamble (uint16_t rnti);
+  LteEnbCmacSapProvider::AllocateNcRaPreambleReturnValue DoAllocateNcRaPreamble(uint16_t rnti);
 
   // forwarded from LteMacSapProvider
   /**
    * \brief Transmit PDU function
    * \param params LteMacSapProvider::TransmitPduParameters
    */
-  void DoTransmitPdu (LteMacSapProvider::TransmitPduParameters params);
+  void DoTransmitPdu(LteMacSapProvider::TransmitPduParameters params);
   /**
    * \brief Report Buffer Status function
    * \param params LteMacSapProvider::ReportBufferStatusParameters
    */
-  void DoReportBufferStatus (LteMacSapProvider::ReportBufferStatusParameters params);
+  void DoReportBufferStatus(LteMacSapProvider::ReportBufferStatusParameters params);
 
   // forwarded from FfMacCchedSapUser
   /**
    * \brief CSched Cell Config configure function
    * \param params FfMacCschedSapUser::CschedCellConfigCnfParameters
    */
-  void DoCschedCellConfigCnf (FfMacCschedSapUser::CschedCellConfigCnfParameters params);
+  void DoCschedCellConfigCnf(FfMacCschedSapUser::CschedCellConfigCnfParameters params);
   /**
    * \brief CSched UE Config configure function
    * \param params FfMacCschedSapUser::CschedUeConfigCnfParameters
    */
-  void DoCschedUeConfigCnf (FfMacCschedSapUser::CschedUeConfigCnfParameters params);
+  void DoCschedUeConfigCnf(FfMacCschedSapUser::CschedUeConfigCnfParameters params);
   /**
    * \brief CSched LC Config configure function
    * \param params FfMacCschedSapUser::CschedLcConfigCnfParameters
    */
-  void DoCschedLcConfigCnf (FfMacCschedSapUser::CschedLcConfigCnfParameters params);
+  void DoCschedLcConfigCnf(FfMacCschedSapUser::CschedLcConfigCnfParameters params);
   /**
    * \brief CSched LC Release configure function
    * \param params FfMacCschedSapUser::CschedLcReleaseCnfParameters
    */
-  void DoCschedLcReleaseCnf (FfMacCschedSapUser::CschedLcReleaseCnfParameters params);
+  void DoCschedLcReleaseCnf(FfMacCschedSapUser::CschedLcReleaseCnfParameters params);
   /**
    * \brief CSched UE Release configure function
    * \param params FfMacCschedSapUser::CschedUeReleaseCnfParameters
    */
-  void DoCschedUeReleaseCnf (FfMacCschedSapUser::CschedUeReleaseCnfParameters params);
+  void DoCschedUeReleaseCnf(FfMacCschedSapUser::CschedUeReleaseCnfParameters params);
   /**
    * \brief CSched UE Config Update Indication function
    * \param params FfMacCschedSapUser::CschedUeConfigUpdateIndParameters
    */
-  void DoCschedUeConfigUpdateInd (FfMacCschedSapUser::CschedUeConfigUpdateIndParameters params);
+  void DoCschedUeConfigUpdateInd(FfMacCschedSapUser::CschedUeConfigUpdateIndParameters params);
   /**
    * \brief CSched Cell Config Update Indication function
    * \param params FfMacCschedSapUser::CschedCellConfigUpdateIndParameters
    */
-  void DoCschedCellConfigUpdateInd (FfMacCschedSapUser::CschedCellConfigUpdateIndParameters params);
+  void DoCschedCellConfigUpdateInd(FfMacCschedSapUser::CschedCellConfigUpdateIndParameters params);
 
   // forwarded from FfMacSchedSapUser
   /**
    * \brief Sched DL Config Indication function
    * \param ind FfMacSchedSapUser::SchedDlConfigIndParameters
    */
-  void DoSchedDlConfigInd (FfMacSchedSapUser::SchedDlConfigIndParameters ind);
+  void DoSchedDlConfigInd(FfMacSchedSapUser::SchedDlConfigIndParameters ind);
   /**
    * \brief Sched UL Config Indication function
    * \param params FfMacSchedSapUser::SchedUlConfigIndParameters
    */
-  void DoSchedUlConfigInd (FfMacSchedSapUser::SchedUlConfigIndParameters params);
+  void DoSchedUlConfigInd(FfMacSchedSapUser::SchedUlConfigIndParameters params);
 
   // forwarded from LteEnbPhySapUser
   /**
@@ -329,19 +329,19 @@ private:
    * \param frameNo frame number
    * \param subframeNo subframe number
    */
-  void DoSubframeIndication (uint32_t frameNo, uint32_t subframeNo);
+  void DoSubframeIndication(uint32_t frameNo, uint32_t subframeNo);
   /**
    * \brief Receive RACH Preamble function
    * \param prachId PRACH ID number
    */
-  void DoReceiveRachPreamble (uint8_t prachId);
+  void DoReceiveRachPreamble(uint8_t prachId);
 
   // forwarded by LteCcmMacSapProvider
   /**
    * Report MAC CE to scheduler
    * \param bsr the BSR
    */
-  void DoReportMacCeToScheduler (MacCeListElement_s bsr);
+  void DoReportMacCeToScheduler(MacCeListElement_s bsr);
 
   /**
    * \brief Report SR to scheduler
@@ -349,8 +349,7 @@ private:
    *
    * Since SR is not implemented in LTE, this method does nothing.
    */
-  void
-  DoReportSrToScheduler ([[maybe_unused]] uint16_t rnti)
+  void DoReportSrToScheduler([[maybe_unused]] uint16_t rnti)
   {
   }
 
@@ -359,19 +358,19 @@ public:
    * legacy public for use the Phy callback
    * \param p packet
    */
-  void DoReceivePhyPdu (Ptr<Packet> p);
+  void DoReceivePhyPdu(Ptr<Packet> p);
 
 private:
   /**
    * \brief UL Info List ELements HARQ Feedback function
    * \param params UlInfoListElement_s
    */
-  void DoUlInfoListElementHarqFeeback (UlInfoListElement_s params);
+  void DoUlInfoListElementHarqFeeback(UlInfoListElement_s params);
   /**
    * \brief DL Info List ELements HARQ Feedback function
    * \param params DlInfoListElement_s
    */
-  void DoDlInfoListElementHarqFeeback (DlInfoListElement_s params);
+  void DoDlInfoListElementHarqFeeback(DlInfoListElement_s params);
 
   /// RNTI, LC ID, SAP of the RLC instance
   std::map<uint16_t, std::map<uint8_t, LteMacSapUser*>> m_rlcAttached;

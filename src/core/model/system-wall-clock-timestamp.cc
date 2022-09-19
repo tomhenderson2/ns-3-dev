@@ -29,37 +29,33 @@
 namespace ns3
 {
 
-SystemWallClockTimestamp::SystemWallClockTimestamp (void)
-    : m_last (0),
-      m_diff (0)
+SystemWallClockTimestamp::SystemWallClockTimestamp(void)
+    : m_last(0),
+      m_diff(0)
 {
-  Stamp ();
+  Stamp();
 }
 
-void
-SystemWallClockTimestamp::Stamp (void)
+void SystemWallClockTimestamp::Stamp(void)
 {
-  std::time_t seconds = std::time (NULL);
+  std::time_t seconds = std::time(NULL);
   m_diff = seconds - m_last;
   m_last = seconds;
 }
 
-std::string
-SystemWallClockTimestamp::ToString (void) const
+std::string SystemWallClockTimestamp::ToString(void) const
 {
-  std::string now = std::ctime (&m_last);
-  now.resize (now.length () - 1); // trim trailing newline
+  std::string now = std::ctime(&m_last);
+  now.resize(now.length() - 1); // trim trailing newline
   return now;
 }
 
-std::time_t
-SystemWallClockTimestamp::GetLast (void) const
+std::time_t SystemWallClockTimestamp::GetLast(void) const
 {
   return m_last;
 }
 
-std::time_t
-SystemWallClockTimestamp::GetInterval (void) const
+std::time_t SystemWallClockTimestamp::GetInterval(void) const
 {
   return m_diff;
 }

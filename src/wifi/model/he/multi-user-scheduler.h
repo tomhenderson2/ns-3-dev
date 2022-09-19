@@ -57,9 +57,9 @@ public:
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
-  MultiUserScheduler ();
-  virtual ~MultiUserScheduler ();
+  static TypeId GetTypeId(void);
+  MultiUserScheduler();
+  virtual ~MultiUserScheduler();
 
   /// Enumeration of the possible transmission formats
   enum TxFormat
@@ -98,10 +98,10 @@ public:
    * \param allowedWidth the allowed width in MHz for the next transmission
    * \return the format of the next transmission
    */
-  TxFormat NotifyAccessGranted (Ptr<QosTxop> edca,
-                                Time availableTime,
-                                bool initialFrame,
-                                uint16_t allowedWidth);
+  TxFormat NotifyAccessGranted(Ptr<QosTxop> edca,
+                               Time availableTime,
+                               bool initialFrame,
+                               uint16_t allowedWidth);
 
   /**
    * Get the information required to perform a DL MU transmission. Note
@@ -109,7 +109,7 @@ public:
    *
    * \return the information required to perform a DL MU transmission
    */
-  DlMuInfo& GetDlMuInfo (void);
+  DlMuInfo& GetDlMuInfo(void);
 
   /**
    * Get the information required to solicit an UL MU transmission. Note
@@ -117,7 +117,7 @@ public:
    *
    * \return the information required to solicit an UL MU transmission
    */
-  UlMuInfo& GetUlMuInfo (void);
+  UlMuInfo& GetUlMuInfo(void);
 
 protected:
   /**
@@ -125,7 +125,7 @@ protected:
    *
    * \return the station manager attached to the AP
    */
-  Ptr<WifiRemoteStationManager> GetWifiRemoteStationManager (void) const;
+  Ptr<WifiRemoteStationManager> GetWifiRemoteStationManager(void) const;
 
   /**
    * Get an MPDU containing the given Trigger Frame.
@@ -133,7 +133,7 @@ protected:
    * \param trigger the given Trigger Frame
    * \return an MPDU containing the given Trigger Frame
    */
-  Ptr<WifiMacQueueItem> GetTriggerFrame (const CtrlTriggerHeader& trigger) const;
+  Ptr<WifiMacQueueItem> GetTriggerFrame(const CtrlTriggerHeader& trigger) const;
 
   /**
    * Get the format of the last transmission, as determined by the last call
@@ -141,7 +141,7 @@ protected:
    *
    * \return the format of the last transmission
    */
-  TxFormat GetLastTxFormat (void) const;
+  TxFormat GetLastTxFormat(void) const;
 
   /**
    * Get the maximum size in bytes among the A-MPDUs containing QoS Null frames
@@ -154,11 +154,11 @@ protected:
    * \return the maximum size in bytes among the A-MPDUs containing QoS Null frames
    *         and solicited by the given Trigger Frame
    */
-  uint32_t GetMaxSizeOfQosNullAmpdu (const CtrlTriggerHeader& trigger) const;
+  uint32_t GetMaxSizeOfQosNullAmpdu(const CtrlTriggerHeader& trigger) const;
 
-  void DoDispose (void) override;
-  void NotifyNewAggregate (void) override;
-  void DoInitialize (void) override;
+  void DoDispose(void) override;
+  void NotifyNewAggregate(void) override;
+  void DoInitialize(void) override;
 
   Ptr<ApWifiMac> m_apMac;              //!< the AP wifi MAC
   Ptr<HeFrameExchangeManager> m_heFem; //!< HE Frame Exchange Manager
@@ -173,51 +173,51 @@ private:
    *
    * \param mac the AP wifi MAC
    */
-  void SetWifiMac (Ptr<ApWifiMac> mac);
+  void SetWifiMac(Ptr<ApWifiMac> mac);
 
   /**
    * Perform actions required on expiration of the channel access request timer,
    * such as requesting channel access (if not requested already) and restarting
    * the channel access request timer.
    */
-  void AccessReqTimeout (void);
+  void AccessReqTimeout(void);
 
   /**
    * Select the format of the next transmission.
    *
    * \return the format of the next transmission
    */
-  virtual TxFormat SelectTxFormat (void) = 0;
+  virtual TxFormat SelectTxFormat(void) = 0;
 
   /**
    * Compute the information required to perform a DL MU transmission.
    *
    * \return the information required to perform a DL MU transmission
    */
-  virtual DlMuInfo ComputeDlMuInfo (void) = 0;
+  virtual DlMuInfo ComputeDlMuInfo(void) = 0;
 
   /**
    * Prepare the information required to solicit an UL MU transmission.
    *
    * \return the information required to solicit an UL MU transmission
    */
-  virtual UlMuInfo ComputeUlMuInfo (void) = 0;
+  virtual UlMuInfo ComputeUlMuInfo(void) = 0;
 
   /**
    * Ensure that the Trigger Frame returned in case of UL MU transmission is
    * correct. Currently, this method sets the CS Required, the AP Tx Power and
    * the UL Target Receive Power subfields.
    */
-  void CheckTriggerFrame (void);
+  void CheckTriggerFrame(void);
 
-  TxFormat m_lastTxFormat{ NO_TX }; ///< the format of last transmission
-  DlMuInfo m_dlInfo;                ///< information required to perform a DL MU transmission
-  UlMuInfo m_ulInfo;                ///< information required to solicit an UL MU transmission
-  EventId m_accessReqTimer;         ///< the timer controlling additional channel access requests
-  Time m_accessReqInterval;         ///< duration of the interval between channel access requests
-  AcIndex m_accessReqAc;            ///< AC we request channel access for
-  bool m_restartTimerUponAccess;    ///< whether the channel access timer has to be restarted
-                                    ///< upon channel access
+  TxFormat m_lastTxFormat{NO_TX}; ///< the format of last transmission
+  DlMuInfo m_dlInfo;              ///< information required to perform a DL MU transmission
+  UlMuInfo m_ulInfo;              ///< information required to solicit an UL MU transmission
+  EventId m_accessReqTimer;       ///< the timer controlling additional channel access requests
+  Time m_accessReqInterval;       ///< duration of the interval between channel access requests
+  AcIndex m_accessReqAc;          ///< AC we request channel access for
+  bool m_restartTimerUponAccess;  ///< whether the channel access timer has to be restarted
+                                  ///< upon channel access
 };
 
 } // namespace ns3

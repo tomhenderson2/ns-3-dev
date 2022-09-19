@@ -96,7 +96,7 @@ enum QueueSizeUnit
 class QueueSize
 {
 public:
-  QueueSize ();
+  QueueSize();
   /**
    * \brief Integer constructor
    *
@@ -104,7 +104,7 @@ public:
    * \param unit whether the value is expressed in terms of packets or bytes
    * \param value the value
    */
-  QueueSize (QueueSizeUnit unit, uint32_t value);
+  QueueSize(QueueSizeUnit unit, uint32_t value);
   /**
    * \brief String constructor
    *
@@ -122,7 +122,7 @@ public:
    *
    * \param size string representing the size
    */
-  QueueSize (std::string size);
+  QueueSize(std::string size);
 
   /**
    * \return true if this size is less than rhs
@@ -136,47 +136,47 @@ public:
    *
    * \param rhs the queue size to compare to this queue size
    */
-  bool operator<= (const QueueSize& rhs) const;
+  bool operator<=(const QueueSize& rhs) const;
 
   /**
    * \return true if this size is greater than rhs
    *
    * \param rhs the queue size to compare to this queue size
    */
-  bool operator> (const QueueSize& rhs) const;
+  bool operator>(const QueueSize& rhs) const;
 
   /**
    * \return true if this size is greater than or equal to rhs
    *
    * \param rhs the queue size to compare to this queue size
    */
-  bool operator>= (const QueueSize& rhs) const;
+  bool operator>=(const QueueSize& rhs) const;
 
   /**
    * \return true if this size is equal to rhs
    *
    * \param rhs the queue size to compare to this queue size
    */
-  bool operator== (const QueueSize& rhs) const;
+  bool operator==(const QueueSize& rhs) const;
 
   /**
    * \return true if this size is not equal to rhs
    *
    * \param rhs the queue size to compare to this queue size
    */
-  bool operator!= (const QueueSize& rhs) const;
+  bool operator!=(const QueueSize& rhs) const;
 
   /**
    * Get the underlying unit
    * \return The underlying unit
    */
-  QueueSizeUnit GetUnit () const;
+  QueueSizeUnit GetUnit() const;
 
   /**
    * Get the underlying value
    * \return The underlying value
    */
-  uint32_t GetValue () const;
+  uint32_t GetValue() const;
 
 private:
   /**
@@ -192,10 +192,10 @@ private:
    * \param [in,out] value The location to put the value, in bytes or packets.
    * \return true if parsing was successful.
    */
-  static bool DoParse (const std::string s, QueueSizeUnit* unit, uint32_t* value);
+  static bool DoParse(const std::string s, QueueSizeUnit* unit, uint32_t* value);
 
   // Uses DoParse
-  friend std::istream& operator>> (std::istream& is, QueueSize& size);
+  friend std::istream& operator>>(std::istream& is, QueueSize& size);
 
   QueueSizeUnit m_unit; //!< unit
   uint32_t m_value;     //!< queue size [bytes or packets]
@@ -208,7 +208,7 @@ private:
  * \param size the queue size
  * \returns a reference to the stream
  */
-std::ostream& operator<< (std::ostream& os, const QueueSize& size);
+std::ostream& operator<<(std::ostream& os, const QueueSize& size);
 
 /**
  * \brief Stream extraction operator.
@@ -217,9 +217,9 @@ std::ostream& operator<< (std::ostream& os, const QueueSize& size);
  * \param size the queue size
  * \returns a reference to the stream
  */
-std::istream& operator>> (std::istream& is, QueueSize& size);
+std::istream& operator>>(std::istream& is, QueueSize& size);
 
-ATTRIBUTE_HELPER_HEADER (QueueSize);
+ATTRIBUTE_HELPER_HEADER(QueueSize);
 
 /**
  * \brief Increase the queue size by a packet size
@@ -229,7 +229,7 @@ ATTRIBUTE_HELPER_HEADER (QueueSize);
  * \return the queue size increased by the packet size
  */
 template <typename Item>
-QueueSize operator+ (const QueueSize& lhs, const Ptr<Item>& rhs);
+QueueSize operator+(const QueueSize& lhs, const Ptr<Item>& rhs);
 /**
  * \brief Increase the queue size by a packet size
  *
@@ -238,40 +238,38 @@ QueueSize operator+ (const QueueSize& lhs, const Ptr<Item>& rhs);
  * \return the queue size increased by the packet size
  */
 template <typename Item>
-QueueSize operator+ (const Ptr<Item>& lhs, const QueueSize& rhs);
+QueueSize operator+(const Ptr<Item>& lhs, const QueueSize& rhs);
 
 /**
  * Implementation of the templates declared above.
  */
 
 template <typename Item>
-QueueSize
-operator+ (const QueueSize& lhs, const Ptr<Item>& rhs)
+QueueSize operator+(const QueueSize& lhs, const Ptr<Item>& rhs)
 {
-  if (lhs.GetUnit () == QueueSizeUnit::PACKETS)
-    {
-      return QueueSize (lhs.GetUnit (), lhs.GetValue () + 1);
-    }
-  if (lhs.GetUnit () == QueueSizeUnit::BYTES)
-    {
-      return QueueSize (lhs.GetUnit (), lhs.GetValue () + rhs->GetSize ());
-    }
-  NS_FATAL_ERROR ("Unknown queue size mode");
+  if (lhs.GetUnit() == QueueSizeUnit::PACKETS)
+  {
+    return QueueSize(lhs.GetUnit(), lhs.GetValue() + 1);
+  }
+  if (lhs.GetUnit() == QueueSizeUnit::BYTES)
+  {
+    return QueueSize(lhs.GetUnit(), lhs.GetValue() + rhs->GetSize());
+  }
+  NS_FATAL_ERROR("Unknown queue size mode");
 }
 
 template <typename Item>
-QueueSize
-operator+ (const Ptr<Item>& lhs, const QueueSize& rhs)
+QueueSize operator+(const Ptr<Item>& lhs, const QueueSize& rhs)
 {
-  if (rhs.GetUnit () == QueueSizeUnit::PACKETS)
-    {
-      return QueueSize (rhs.GetUnit (), rhs.GetValue () + 1);
-    }
-  if (rhs.GetUnit () == QueueSizeUnit::BYTES)
-    {
-      return QueueSize (rhs.GetUnit (), rhs.GetValue () + lhs->GetSize ());
-    }
-  NS_FATAL_ERROR ("Unknown queue size mode");
+  if (rhs.GetUnit() == QueueSizeUnit::PACKETS)
+  {
+    return QueueSize(rhs.GetUnit(), rhs.GetValue() + 1);
+  }
+  if (rhs.GetUnit() == QueueSizeUnit::BYTES)
+  {
+    return QueueSize(rhs.GetUnit(), rhs.GetValue() + lhs->GetSize());
+  }
+  NS_FATAL_ERROR("Unknown queue size mode");
 }
 
 } // namespace ns3

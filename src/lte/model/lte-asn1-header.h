@@ -37,22 +37,22 @@ namespace ns3
 class Asn1Header : public Header
 {
 public:
-  Asn1Header ();
-  virtual ~Asn1Header ();
+  Asn1Header();
+  virtual ~Asn1Header();
 
   /**
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
-  virtual TypeId GetInstanceTypeId (void) const;
-  uint32_t GetSerializedSize (void) const;
-  void Serialize (Buffer::Iterator bIterator) const;
+  static TypeId GetTypeId(void);
+  virtual TypeId GetInstanceTypeId(void) const;
+  uint32_t GetSerializedSize(void) const;
+  void Serialize(Buffer::Iterator bIterator) const;
 
   // Inherited from ns3::Header base class
   // Pure virtual methods, to be implemented in child classes
-  virtual uint32_t Deserialize (Buffer::Iterator bIterator) = 0;
-  virtual void Print (std::ostream& os) const = 0;
+  virtual uint32_t Deserialize(Buffer::Iterator bIterator) = 0;
+  virtual void Print(std::ostream& os) const = 0;
 
   /**
    * This function serializes class attributes to m_serializationResult
@@ -63,7 +63,7 @@ public:
    * in child classes) as the meaningful information elements are in
    * the subclasses.
    */
-  virtual void PreSerialize (void) const = 0;
+  virtual void PreSerialize(void) const = 0;
 
 protected:
   mutable uint8_t m_serializationPendingBits;    //!< pending bits
@@ -75,7 +75,7 @@ protected:
    * Function to write in m_serializationResult, after resizing its size
    * \param octet bits to write
    */
-  void WriteOctet (uint8_t octet) const;
+  void WriteOctet(uint8_t octet) const;
 
   // Serialization functions
 
@@ -83,14 +83,14 @@ protected:
    * Serialize a bool
    * \param value value to serialize
    */
-  void SerializeBoolean (bool value) const;
+  void SerializeBoolean(bool value) const;
   /**
    * Serialize an Integer
    * \param n value to serialize
    * \param nmin min value to serialize
    * \param nmax max value to serialize
    */
-  void SerializeInteger (int n, int nmin, int nmax) const;
+  void SerializeInteger(int n, int nmin, int nmax) const;
   // void SerializeOctetstring (std::string s) const;
   /**
    * Serialize a Sequence
@@ -98,35 +98,35 @@ protected:
    * \param nMax max value to serialize
    * \param nMin min value to serialize
    */
-  void SerializeSequenceOf (int numElems, int nMax, int nMin) const;
+  void SerializeSequenceOf(int numElems, int nMax, int nMin) const;
   /**
    * Serialize a Choice (set of options)
    * \param numOptions number of options
    * \param selectedOption selected option
    * \param isExtensionMarkerPresent true if extension mark is present
    */
-  void SerializeChoice (int numOptions, int selectedOption, bool isExtensionMarkerPresent) const;
+  void SerializeChoice(int numOptions, int selectedOption, bool isExtensionMarkerPresent) const;
   /**
    * Serialize an Enum
    * \param numElems number of elements in the enum
    * \param selectedElem selected element
    */
-  void SerializeEnum (int numElems, int selectedElem) const;
+  void SerializeEnum(int numElems, int selectedElem) const;
   /**
    * Serialize nothing (null op)
    */
-  void SerializeNull () const;
+  void SerializeNull() const;
   /**
    * Finalizes an in progress serialization.
    */
-  void FinalizeSerialization () const;
+  void FinalizeSerialization() const;
 
   /**
    * Serialize a bitset
    * \param data data to serialize
    */
   template <int N>
-  void SerializeBitset (std::bitset<N> data) const;
+  void SerializeBitset(std::bitset<N> data) const;
 
   /**
    * Serialize a sequence
@@ -134,132 +134,122 @@ protected:
    * \param isExtensionMarkerPresent true if Extension Marker is present
    */
   template <int N>
-  void SerializeSequence (std::bitset<N> optionalOrDefaultMask,
-                          bool isExtensionMarkerPresent) const;
+  void SerializeSequence(std::bitset<N> optionalOrDefaultMask, bool isExtensionMarkerPresent) const;
   /**
    * Serialize a sequence
    * \param optionalOrDefaultMask Mask to serialize
    * \param isExtensionMarkerPresent true if Extension Marker is present
    */
-  void SerializeSequence (std::bitset<0> optionalOrDefaultMask,
-                          bool isExtensionMarkerPresent) const;
+  void SerializeSequence(std::bitset<0> optionalOrDefaultMask, bool isExtensionMarkerPresent) const;
   /**
    * Serialize a sequence
    * \param optionalOrDefaultMask Mask to serialize
    * \param isExtensionMarkerPresent true if Extension Marker is present
    */
-  void SerializeSequence (std::bitset<1> optionalOrDefaultMask,
-                          bool isExtensionMarkerPresent) const;
+  void SerializeSequence(std::bitset<1> optionalOrDefaultMask, bool isExtensionMarkerPresent) const;
   /**
    * Serialize a sequence
    * \param optionalOrDefaultMask Mask to serialize
    * \param isExtensionMarkerPresent true if Extension Marker is present
    */
-  void SerializeSequence (std::bitset<2> optionalOrDefaultMask,
-                          bool isExtensionMarkerPresent) const;
+  void SerializeSequence(std::bitset<2> optionalOrDefaultMask, bool isExtensionMarkerPresent) const;
   /**
    * Serialize a sequence
    * \param optionalOrDefaultMask Mask to serialize
    * \param isExtensionMarkerPresent true if Extension Marker is present
    */
-  void SerializeSequence (std::bitset<3> optionalOrDefaultMask,
-                          bool isExtensionMarkerPresent) const;
+  void SerializeSequence(std::bitset<3> optionalOrDefaultMask, bool isExtensionMarkerPresent) const;
   /**
    * Serialize a sequence
    * \param optionalOrDefaultMask Mask to serialize
    * \param isExtensionMarkerPresent true if Extension Marker is present
    */
-  void SerializeSequence (std::bitset<4> optionalOrDefaultMask,
-                          bool isExtensionMarkerPresent) const;
+  void SerializeSequence(std::bitset<4> optionalOrDefaultMask, bool isExtensionMarkerPresent) const;
   /**
    * Serialize a sequence
    * \param optionalOrDefaultMask Mask to serialize
    * \param isExtensionMarkerPresent true if Extension Marker is present
    */
-  void SerializeSequence (std::bitset<5> optionalOrDefaultMask,
-                          bool isExtensionMarkerPresent) const;
+  void SerializeSequence(std::bitset<5> optionalOrDefaultMask, bool isExtensionMarkerPresent) const;
   /**
    * Serialize a sequence
    * \param optionalOrDefaultMask Mask to serialize
    * \param isExtensionMarkerPresent true if Extension Marker is present
    */
-  void SerializeSequence (std::bitset<6> optionalOrDefaultMask,
-                          bool isExtensionMarkerPresent) const;
+  void SerializeSequence(std::bitset<6> optionalOrDefaultMask, bool isExtensionMarkerPresent) const;
   /**
    * Serialize a sequence
    * \param optionalOrDefaultMask Mask to serialize
    * \param isExtensionMarkerPresent true if Extension Marker is present
    */
-  void SerializeSequence (std::bitset<7> optionalOrDefaultMask,
-                          bool isExtensionMarkerPresent) const;
+  void SerializeSequence(std::bitset<7> optionalOrDefaultMask, bool isExtensionMarkerPresent) const;
   /**
    * Serialize a sequence
    * \param optionalOrDefaultMask Mask to serialize
    * \param isExtensionMarkerPresent true if Extension Marker is present
    */
-  void SerializeSequence (std::bitset<9> optionalOrDefaultMask,
-                          bool isExtensionMarkerPresent) const;
+  void SerializeSequence(std::bitset<9> optionalOrDefaultMask, bool isExtensionMarkerPresent) const;
   /**
    * Serialize a sequence
    * \param optionalOrDefaultMask Mask to serialize
    * \param isExtensionMarkerPresent true if Extension Marker is present
    */
-  void SerializeSequence (std::bitset<10> optionalOrDefaultMask,
-                          bool isExtensionMarkerPresent) const;
+  void SerializeSequence(std::bitset<10> optionalOrDefaultMask,
+                         bool isExtensionMarkerPresent) const;
   /**
    * Serialize a sequence
    * \param optionalOrDefaultMask Mask to serialize
    * \param isExtensionMarkerPresent true if Extension Marker is present
    */
-  void SerializeSequence (std::bitset<11> optionalOrDefaultMask,
-                          bool isExtensionMarkerPresent) const;
+  void SerializeSequence(std::bitset<11> optionalOrDefaultMask,
+                         bool isExtensionMarkerPresent) const;
 
   /**
    * Serialize a bitstring
    * \param bitstring bitstring to serialize
    */
   template <int N>
-  void SerializeBitstring (std::bitset<N> bitstring) const;
+  void SerializeBitstring(std::bitset<N> bitstring) const;
   /**
    * Serialize a bitstring
    * \param bitstring bitstring to serialize
    */
-  void SerializeBitstring (std::bitset<1> bitstring) const;
+  void SerializeBitstring(std::bitset<1> bitstring) const;
   /**
    * Serialize a bitstring
    * \param bitstring bitstring to serialize
    */
-  void SerializeBitstring (std::bitset<2> bitstring) const;
+  void SerializeBitstring(std::bitset<2> bitstring) const;
   /**
    * Serialize a bitstring
    * \param bitstring bitstring to serialize
    */
-  void SerializeBitstring (std::bitset<8> bitstring) const;
+  void SerializeBitstring(std::bitset<8> bitstring) const;
   /**
    * Serialize a bitstring
    * \param bitstring bitstring to serialize
    */
-  void SerializeBitstring (std::bitset<10> bitstring) const;
+  void SerializeBitstring(std::bitset<10> bitstring) const;
   /**
    * Serialize a bitstring
    * \param bitstring bitstring to serialize
    */
-  void SerializeBitstring (std::bitset<16> bitstring) const;
+  void SerializeBitstring(std::bitset<16> bitstring) const;
   /**
    * Serialize a bitstring
    * \param bitstring bitstring to serialize
    */
-  void SerializeBitstring (std::bitset<27> bitstring) const;
+  void SerializeBitstring(std::bitset<27> bitstring) const;
   /**
    * Serialize a bitstring
    * \param bitstring bitstring to serialize
    */
-  void SerializeBitstring (std::bitset<28> bitstring) const;
+  void SerializeBitstring(std::bitset<28> bitstring) const;
   /**
    * Serialize a bitstring
    * \param bitstring bitstring to serialize
    */
-  void SerializeBitstring (std::bitset<32> bitstring) const;
+  void SerializeBitstring(std::bitset<32> bitstring) const;
 
   // Deserialization functions
 
@@ -270,14 +260,14 @@ protected:
    * \returns the modified buffer iterator
    */
   template <int N>
-  Buffer::Iterator DeserializeBitset (std::bitset<N>* data, Buffer::Iterator bIterator);
+  Buffer::Iterator DeserializeBitset(std::bitset<N>* data, Buffer::Iterator bIterator);
   /**
    * Deserialize a bitset
    * \param data buffer to store the result
    * \param bIterator buffer iterator
    * \returns the modified buffer iterator
    */
-  Buffer::Iterator DeserializeBitset (std::bitset<8>* data, Buffer::Iterator bIterator);
+  Buffer::Iterator DeserializeBitset(std::bitset<8>* data, Buffer::Iterator bIterator);
 
   /**
    * Deserialize a boolean
@@ -285,7 +275,7 @@ protected:
    * \param bIterator buffer iterator
    * \returns the modified buffer iterator
    */
-  Buffer::Iterator DeserializeBoolean (bool* value, Buffer::Iterator bIterator);
+  Buffer::Iterator DeserializeBoolean(bool* value, Buffer::Iterator bIterator);
   /**
    * Deserialize an integer
    * \param n buffer to store the result
@@ -294,7 +284,7 @@ protected:
    * \param bIterator buffer iterator
    * \returns the modified buffer iterator
    */
-  Buffer::Iterator DeserializeInteger (int* n, int nmin, int nmax, Buffer::Iterator bIterator);
+  Buffer::Iterator DeserializeInteger(int* n, int nmin, int nmax, Buffer::Iterator bIterator);
   /**
    * Deserialize a Choice (set of options)
    * \param numOptions number of options
@@ -303,10 +293,10 @@ protected:
    * \param bIterator buffer iterator
    * \returns the modified buffer iterator
    */
-  Buffer::Iterator DeserializeChoice (int numOptions,
-                                      bool isExtensionMarkerPresent,
-                                      int* selectedOption,
-                                      Buffer::Iterator bIterator);
+  Buffer::Iterator DeserializeChoice(int numOptions,
+                                     bool isExtensionMarkerPresent,
+                                     int* selectedOption,
+                                     Buffer::Iterator bIterator);
   /**
    * Deserialize an Enum
    * \param numElems number of elements in the enum
@@ -314,7 +304,7 @@ protected:
    * \param bIterator buffer iterator
    * \returns the modified buffer iterator
    */
-  Buffer::Iterator DeserializeEnum (int numElems, int* selectedElem, Buffer::Iterator bIterator);
+  Buffer::Iterator DeserializeEnum(int numElems, int* selectedElem, Buffer::Iterator bIterator);
 
   /**
    * Deserialize a sequence
@@ -324,9 +314,9 @@ protected:
    * \returns the modified buffer iterator
    */
   template <int N>
-  Buffer::Iterator DeserializeSequence (std::bitset<N>* optionalOrDefaultMask,
-                                        bool isExtensionMarkerPresent,
-                                        Buffer::Iterator bIterator);
+  Buffer::Iterator DeserializeSequence(std::bitset<N>* optionalOrDefaultMask,
+                                       bool isExtensionMarkerPresent,
+                                       Buffer::Iterator bIterator);
   /**
    * Deserialize a sequence
    * \param optionalOrDefaultMask buffer to store the result
@@ -334,9 +324,9 @@ protected:
    * \param bIterator buffer iterator
    * \returns the modified buffer iterator
    */
-  Buffer::Iterator DeserializeSequence (std::bitset<0>* optionalOrDefaultMask,
-                                        bool isExtensionMarkerPresent,
-                                        Buffer::Iterator bIterator);
+  Buffer::Iterator DeserializeSequence(std::bitset<0>* optionalOrDefaultMask,
+                                       bool isExtensionMarkerPresent,
+                                       Buffer::Iterator bIterator);
   /**
    * Deserialize a sequence
    * \param optionalOrDefaultMask buffer to store the result
@@ -344,9 +334,9 @@ protected:
    * \param bIterator buffer iterator
    * \returns the modified buffer iterator
    */
-  Buffer::Iterator DeserializeSequence (std::bitset<1>* optionalOrDefaultMask,
-                                        bool isExtensionMarkerPresent,
-                                        Buffer::Iterator bIterator);
+  Buffer::Iterator DeserializeSequence(std::bitset<1>* optionalOrDefaultMask,
+                                       bool isExtensionMarkerPresent,
+                                       Buffer::Iterator bIterator);
   /**
    * Deserialize a sequence
    * \param optionalOrDefaultMask buffer to store the result
@@ -354,9 +344,9 @@ protected:
    * \param bIterator buffer iterator
    * \returns the modified buffer iterator
    */
-  Buffer::Iterator DeserializeSequence (std::bitset<2>* optionalOrDefaultMask,
-                                        bool isExtensionMarkerPresent,
-                                        Buffer::Iterator bIterator);
+  Buffer::Iterator DeserializeSequence(std::bitset<2>* optionalOrDefaultMask,
+                                       bool isExtensionMarkerPresent,
+                                       Buffer::Iterator bIterator);
   /**
    * Deserialize a sequence
    * \param optionalOrDefaultMask buffer to store the result
@@ -364,9 +354,9 @@ protected:
    * \param bIterator buffer iterator
    * \returns the modified buffer iterator
    */
-  Buffer::Iterator DeserializeSequence (std::bitset<3>* optionalOrDefaultMask,
-                                        bool isExtensionMarkerPresent,
-                                        Buffer::Iterator bIterator);
+  Buffer::Iterator DeserializeSequence(std::bitset<3>* optionalOrDefaultMask,
+                                       bool isExtensionMarkerPresent,
+                                       Buffer::Iterator bIterator);
   /**
    * Deserialize a sequence
    * \param optionalOrDefaultMask buffer to store the result
@@ -374,9 +364,9 @@ protected:
    * \param bIterator buffer iterator
    * \returns the modified buffer iterator
    */
-  Buffer::Iterator DeserializeSequence (std::bitset<4>* optionalOrDefaultMask,
-                                        bool isExtensionMarkerPresent,
-                                        Buffer::Iterator bIterator);
+  Buffer::Iterator DeserializeSequence(std::bitset<4>* optionalOrDefaultMask,
+                                       bool isExtensionMarkerPresent,
+                                       Buffer::Iterator bIterator);
   /**
    * Deserialize a sequence
    * \param optionalOrDefaultMask buffer to store the result
@@ -384,9 +374,9 @@ protected:
    * \param bIterator buffer iterator
    * \returns the modified buffer iterator
    */
-  Buffer::Iterator DeserializeSequence (std::bitset<5>* optionalOrDefaultMask,
-                                        bool isExtensionMarkerPresent,
-                                        Buffer::Iterator bIterator);
+  Buffer::Iterator DeserializeSequence(std::bitset<5>* optionalOrDefaultMask,
+                                       bool isExtensionMarkerPresent,
+                                       Buffer::Iterator bIterator);
   /**
    * Deserialize a sequence
    * \param optionalOrDefaultMask buffer to store the result
@@ -394,9 +384,9 @@ protected:
    * \param bIterator buffer iterator
    * \returns the modified buffer iterator
    */
-  Buffer::Iterator DeserializeSequence (std::bitset<6>* optionalOrDefaultMask,
-                                        bool isExtensionMarkerPresent,
-                                        Buffer::Iterator bIterator);
+  Buffer::Iterator DeserializeSequence(std::bitset<6>* optionalOrDefaultMask,
+                                       bool isExtensionMarkerPresent,
+                                       Buffer::Iterator bIterator);
 
   /**
    * Deserialize a sequence
@@ -405,9 +395,9 @@ protected:
    * \param bIterator buffer iterator
    * \returns the modified buffer iterator
    */
-  Buffer::Iterator DeserializeSequence (std::bitset<7>* optionalOrDefaultMask,
-                                        bool isExtensionMarkerPresent,
-                                        Buffer::Iterator bIterator);
+  Buffer::Iterator DeserializeSequence(std::bitset<7>* optionalOrDefaultMask,
+                                       bool isExtensionMarkerPresent,
+                                       Buffer::Iterator bIterator);
   /**
    * Deserialize a sequence
    * \param optionalOrDefaultMask buffer to store the result
@@ -415,9 +405,9 @@ protected:
    * \param bIterator buffer iterator
    * \returns the modified buffer iterator
    */
-  Buffer::Iterator DeserializeSequence (std::bitset<9>* optionalOrDefaultMask,
-                                        bool isExtensionMarkerPresent,
-                                        Buffer::Iterator bIterator);
+  Buffer::Iterator DeserializeSequence(std::bitset<9>* optionalOrDefaultMask,
+                                       bool isExtensionMarkerPresent,
+                                       Buffer::Iterator bIterator);
   /**
    * Deserialize a sequence
    * \param optionalOrDefaultMask buffer to store the result
@@ -425,9 +415,9 @@ protected:
    * \param bIterator buffer iterator
    * \returns the modified buffer iterator
    */
-  Buffer::Iterator DeserializeSequence (std::bitset<10>* optionalOrDefaultMask,
-                                        bool isExtensionMarkerPresent,
-                                        Buffer::Iterator bIterator);
+  Buffer::Iterator DeserializeSequence(std::bitset<10>* optionalOrDefaultMask,
+                                       bool isExtensionMarkerPresent,
+                                       Buffer::Iterator bIterator);
   /**
    * Deserialize a sequence
    * \param optionalOrDefaultMask buffer to store the result
@@ -435,9 +425,9 @@ protected:
    * \param bIterator buffer iterator
    * \returns the modified buffer iterator
    */
-  Buffer::Iterator DeserializeSequence (std::bitset<11>* optionalOrDefaultMask,
-                                        bool isExtensionMarkerPresent,
-                                        Buffer::Iterator bIterator);
+  Buffer::Iterator DeserializeSequence(std::bitset<11>* optionalOrDefaultMask,
+                                       bool isExtensionMarkerPresent,
+                                       Buffer::Iterator bIterator);
 
   /**
    * Deserialize a bitstring
@@ -446,70 +436,70 @@ protected:
    * \returns the modified buffer iterator
    */
   template <int N>
-  Buffer::Iterator DeserializeBitstring (std::bitset<N>* bitstring, Buffer::Iterator bIterator);
+  Buffer::Iterator DeserializeBitstring(std::bitset<N>* bitstring, Buffer::Iterator bIterator);
   /**
    * Deserialize a bitstring
    * \param bitstring buffer to store the result
    * \param bIterator buffer iterator
    * \returns the modified buffer iterator
    */
-  Buffer::Iterator DeserializeBitstring (std::bitset<1>* bitstring, Buffer::Iterator bIterator);
+  Buffer::Iterator DeserializeBitstring(std::bitset<1>* bitstring, Buffer::Iterator bIterator);
   /**
    * Deserialize a bitstring
    * \param bitstring buffer to store the result
    * \param bIterator buffer iterator
    * \returns the modified buffer iterator
    */
-  Buffer::Iterator DeserializeBitstring (std::bitset<2>* bitstring, Buffer::Iterator bIterator);
+  Buffer::Iterator DeserializeBitstring(std::bitset<2>* bitstring, Buffer::Iterator bIterator);
   /**
    * Deserialize a bitstring
    * \param bitstring buffer to store the result
    * \param bIterator buffer iterator
    * \returns the modified buffer iterator
    */
-  Buffer::Iterator DeserializeBitstring (std::bitset<8>* bitstring, Buffer::Iterator bIterator);
+  Buffer::Iterator DeserializeBitstring(std::bitset<8>* bitstring, Buffer::Iterator bIterator);
   /**
    * Deserialize a bitstring
    * \param bitstring buffer to store the result
    * \param bIterator buffer iterator
    * \returns the modified buffer iterator
    */
-  Buffer::Iterator DeserializeBitstring (std::bitset<10>* bitstring, Buffer::Iterator bIterator);
+  Buffer::Iterator DeserializeBitstring(std::bitset<10>* bitstring, Buffer::Iterator bIterator);
   /**
    * Deserialize a bitstring
    * \param bitstring buffer to store the result
    * \param bIterator buffer iterator
    * \returns the modified buffer iterator
    */
-  Buffer::Iterator DeserializeBitstring (std::bitset<16>* bitstring, Buffer::Iterator bIterator);
+  Buffer::Iterator DeserializeBitstring(std::bitset<16>* bitstring, Buffer::Iterator bIterator);
   /**
    * Deserialize a bitstring
    * \param bitstring buffer to store the result
    * \param bIterator buffer iterator
    * \returns the modified buffer iterator
    */
-  Buffer::Iterator DeserializeBitstring (std::bitset<27>* bitstring, Buffer::Iterator bIterator);
+  Buffer::Iterator DeserializeBitstring(std::bitset<27>* bitstring, Buffer::Iterator bIterator);
   /**
    * Deserialize a bitstring
    * \param bitstring buffer to store the result
    * \param bIterator buffer iterator
    * \returns the modified buffer iterator
    */
-  Buffer::Iterator DeserializeBitstring (std::bitset<28>* bitstring, Buffer::Iterator bIterator);
+  Buffer::Iterator DeserializeBitstring(std::bitset<28>* bitstring, Buffer::Iterator bIterator);
   /**
    * Deserialize a bitstring
    * \param bitstring buffer to store the result
    * \param bIterator buffer iterator
    * \returns the modified buffer iterator
    */
-  Buffer::Iterator DeserializeBitstring (std::bitset<32>* bitstring, Buffer::Iterator bIterator);
+  Buffer::Iterator DeserializeBitstring(std::bitset<32>* bitstring, Buffer::Iterator bIterator);
 
   /**
    * Deserialize nothing (null op)
    * \param bIterator buffer iterator
    * \returns the modified buffer iterator
    */
-  Buffer::Iterator DeserializeNull (Buffer::Iterator bIterator);
+  Buffer::Iterator DeserializeNull(Buffer::Iterator bIterator);
   /**
    * Deserialize a Sequence
    * \param numElems buffer to store the result
@@ -518,8 +508,10 @@ protected:
    * \param bIterator buffer iterator
    * \returns the modified buffer iterator
    */
-  Buffer::Iterator
-  DeserializeSequenceOf (int* numElems, int nMax, int nMin, Buffer::Iterator bIterator);
+  Buffer::Iterator DeserializeSequenceOf(int* numElems,
+                                         int nMax,
+                                         int nMin,
+                                         Buffer::Iterator bIterator);
 };
 
 } // namespace ns3

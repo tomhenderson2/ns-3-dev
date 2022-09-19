@@ -47,13 +47,13 @@ public:
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
   /**
    * create a pinger applications
    */
-  V4Ping ();
-  virtual ~V4Ping ();
+  V4Ping();
+  virtual ~V4Ping();
 
 private:
   /**
@@ -64,35 +64,35 @@ private:
    * \param buffer the buffer to write to
    * \param data the data to write
    */
-  void Write32 (uint8_t* buffer, const uint32_t data);
+  void Write32(uint8_t* buffer, const uint32_t data);
   /**
    * \brief Writes data from a little-endian formatted buffer to data.
    *
    * \param buffer the buffer to read from
    * \param data the read data
    */
-  void Read32 (const uint8_t* buffer, uint32_t& data);
+  void Read32(const uint8_t* buffer, uint32_t& data);
 
   // inherited from Application base class.
-  virtual void StartApplication (void);
-  virtual void StopApplication (void);
-  virtual void DoDispose (void);
+  virtual void StartApplication(void);
+  virtual void StopApplication(void);
+  virtual void DoDispose(void);
   /**
    * \brief Return the application ID in the node.
    * \returns the application id
    */
-  uint32_t GetApplicationId (void) const;
+  uint32_t GetApplicationId(void) const;
   /**
    * \brief Receive an ICMP Echo
    * \param socket the receiving socket
    *
    * This function is called by lower layers through a callback.
    */
-  void Receive (Ptr<Socket> socket);
+  void Receive(Ptr<Socket> socket);
   /**
    * \brief Send one Ping (ICMP ECHO) to the destination
    */
-  void Send ();
+  void Send();
 
   /// Remote address
   Ipv4Address m_remote;

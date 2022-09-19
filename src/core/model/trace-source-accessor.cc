@@ -30,13 +30,13 @@
 namespace ns3
 {
 
-NS_LOG_COMPONENT_DEFINE ("TraceSourceAccessor");
+NS_LOG_COMPONENT_DEFINE("TraceSourceAccessor");
 
-TraceSourceAccessor::TraceSourceAccessor ()
+TraceSourceAccessor::TraceSourceAccessor()
 {
 }
 
-TraceSourceAccessor::~TraceSourceAccessor ()
+TraceSourceAccessor::~TraceSourceAccessor()
 {
 }
 

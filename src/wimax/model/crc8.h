@@ -31,7 +31,7 @@ namespace ns3
  * \returns the computed crc.
  *
  */
-uint8_t CRC8Calculate (const uint8_t* data, int length);
+uint8_t CRC8Calculate(const uint8_t* data, int length);
 
 } // namespace ns3
 

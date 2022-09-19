@@ -49,17 +49,17 @@ namespace ns3
 class UanNoiseModelDefault : public UanNoiseModel
 {
 public:
-  UanNoiseModelDefault ();          //!< Default constructor.
-  virtual ~UanNoiseModelDefault (); //!< Dummy destructor, DoDispose.
+  UanNoiseModelDefault();          //!< Default constructor.
+  virtual ~UanNoiseModelDefault(); //!< Dummy destructor, DoDispose.
 
   /**
    * Register this type.
    * \return The TypeId.
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
   // Inherited methods
-  virtual double GetNoiseDbHz (double fKhz) const;
+  virtual double GetNoiseDbHz(double fKhz) const;
 
 private:
   double m_wind;     //!< Wind speed in m/s.

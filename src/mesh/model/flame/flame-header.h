@@ -40,72 +40,72 @@ namespace flame
 class FlameHeader : public Header
 {
 public:
-  FlameHeader ();
-  ~FlameHeader ();
+  FlameHeader();
+  ~FlameHeader();
 
   /**
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
   // Inherited from Header class:
-  virtual TypeId GetInstanceTypeId (void) const;
-  virtual void Print (std::ostream& os) const;
-  virtual uint32_t GetSerializedSize (void) const;
-  virtual void Serialize (Buffer::Iterator start) const;
-  virtual uint32_t Deserialize (Buffer::Iterator start);
+  virtual TypeId GetInstanceTypeId(void) const;
+  virtual void Print(std::ostream& os) const;
+  virtual uint32_t GetSerializedSize(void) const;
+  virtual void Serialize(Buffer::Iterator start) const;
+  virtual uint32_t Deserialize(Buffer::Iterator start);
 
   // Seeters/Getters for fields:
   /**
    * Add cost value
    * \param cost the cost
    */
-  void AddCost (uint8_t cost);
+  void AddCost(uint8_t cost);
   /**
    * Get cost value
    * \returns the cost
    */
-  uint8_t GetCost () const;
+  uint8_t GetCost() const;
   /**
    * Set sequence number value
    * \param seqno the sequence number
    */
-  void SetSeqno (uint16_t seqno);
+  void SetSeqno(uint16_t seqno);
   /**
    * Get sequence number value
    * \returns the sequence number
    */
-  uint16_t GetSeqno () const;
+  uint16_t GetSeqno() const;
   /**
    * Set origin destination address
    * \param dst the MAC address of the destination
    */
-  void SetOrigDst (Mac48Address dst);
+  void SetOrigDst(Mac48Address dst);
   /**
    * Get origin destination address
    * \returns the MAC address of the destination
    */
-  Mac48Address GetOrigDst () const;
+  Mac48Address GetOrigDst() const;
   /**
    * Set origin source function
    * \param OrigSrc the MAC address of the origina source
    */
-  void SetOrigSrc (Mac48Address OrigSrc);
+  void SetOrigSrc(Mac48Address OrigSrc);
   /**
    * Get origin source address
    * \returns the MAC address of the origin source
    */
-  Mac48Address GetOrigSrc () const;
+  Mac48Address GetOrigSrc() const;
   /**
    * Set protocol value
    * \param protocol the protocol
    */
-  void SetProtocol (uint16_t protocol);
+  void SetProtocol(uint16_t protocol);
   /**
    * Get protocol value
    * \returns the protocol
    */
-  uint16_t GetProtocol () const;
+  uint16_t GetProtocol() const;
 
 private:
   uint8_t m_cost;         ///< cost
@@ -120,10 +120,10 @@ private:
    * \param b rhs
    * \returns true if equal
    */
-  friend bool operator== (const FlameHeader& a, const FlameHeader& b);
+  friend bool operator==(const FlameHeader& a, const FlameHeader& b);
 };
 
-bool operator== (const FlameHeader& a, const FlameHeader& b);
+bool operator==(const FlameHeader& a, const FlameHeader& b);
 } // namespace flame
 } // namespace ns3
 #endif /* FLAME_HEADER_H */

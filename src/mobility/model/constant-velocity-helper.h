@@ -37,63 +37,63 @@ class Rectangle;
 class ConstantVelocityHelper
 {
 public:
-  ConstantVelocityHelper ();
+  ConstantVelocityHelper();
   /**
    * Create object and set position
    * \param position the position vector
    */
-  ConstantVelocityHelper (const Vector& position);
+  ConstantVelocityHelper(const Vector& position);
   /**
    * Create object and set position and velocity
    * \param position the position vector
    * \param vel the velocity vector
    */
-  ConstantVelocityHelper (const Vector& position, const Vector& vel);
+  ConstantVelocityHelper(const Vector& position, const Vector& vel);
 
   /**
    * Set position vector
    * \param position Position vector
    */
-  void SetPosition (const Vector& position);
+  void SetPosition(const Vector& position);
   /**
    * Get current position vector
    * \return Position vector
    */
-  Vector GetCurrentPosition (void) const;
+  Vector GetCurrentPosition(void) const;
   /**
    * Get velocity; if paused, will return a zero vector
    * \return Velocity vector
    */
-  Vector GetVelocity (void) const;
+  Vector GetVelocity(void) const;
   /**
    * Set new velocity vector
    * \param vel Velocity vector
    */
-  void SetVelocity (const Vector& vel);
+  void SetVelocity(const Vector& vel);
   /**
    * Pause mobility at current position
    */
-  void Pause (void);
+  void Pause(void);
   /**
    * Resume mobility from current position at current velocity
    */
-  void Unpause (void);
+  void Unpause(void);
 
   /**
    * Update position, if not paused, from last position and time of last update
    * \param rectangle 2D bounding rectangle for resulting position; object will not move outside the
    * rectangle
    */
-  void UpdateWithBounds (const Rectangle& rectangle) const;
+  void UpdateWithBounds(const Rectangle& rectangle) const;
   /**
    * Update position, if not paused, from last position and time of last update
    * \param bounds 3D bounding box for resulting position; object will not move outside the box
    */
-  void UpdateWithBounds (const Box& bounds) const;
+  void UpdateWithBounds(const Box& bounds) const;
   /**
    * Update position, if not paused, from last position and time of last update
    */
-  void Update (void) const;
+  void Update(void) const;
 
 private:
   mutable Time m_lastUpdate; //!< time of last update

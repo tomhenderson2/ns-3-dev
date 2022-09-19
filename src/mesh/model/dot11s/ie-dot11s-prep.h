@@ -35,114 +35,114 @@ namespace dot11s
 class IePrep : public WifiInformationElement
 {
 public:
-  IePrep ();
-  ~IePrep ();
+  IePrep();
+  ~IePrep();
   /**
    * Set flags function
    * \param flags the flags to set
    */
-  void SetFlags (uint8_t flags);
+  void SetFlags(uint8_t flags);
   /**
    * Set hop count function
    * \param hopcount the hop count
    */
-  void SetHopcount (uint8_t hopcount);
+  void SetHopcount(uint8_t hopcount);
   /**
    * Set TTL function
    * \param ttl the TTL
    */
-  void SetTtl (uint8_t ttl);
+  void SetTtl(uint8_t ttl);
   /**
    * Set destination address function
    * \param dest_address
    */
-  void SetDestinationAddress (Mac48Address dest_address);
+  void SetDestinationAddress(Mac48Address dest_address);
   /**
    * Set destination sequence number function
    * \param dest_seq_number the destination sequence number
    */
-  void SetDestinationSeqNumber (uint32_t dest_seq_number);
+  void SetDestinationSeqNumber(uint32_t dest_seq_number);
   /**
    * Set lifetime function
    * \param lifetime the lifetime
    */
-  void SetLifetime (uint32_t lifetime);
+  void SetLifetime(uint32_t lifetime);
   /**
    * Set metric function
    * \param metric the metric to set
    */
-  void SetMetric (uint32_t metric);
+  void SetMetric(uint32_t metric);
   /**
    * Set originator address function
    * \param originator_address the originator address
    */
-  void SetOriginatorAddress (Mac48Address originator_address);
+  void SetOriginatorAddress(Mac48Address originator_address);
   /**
    * Set originator sequence number function
    * \param originator_seq_number the originator sequence number
    */
-  void SetOriginatorSeqNumber (uint32_t originator_seq_number);
+  void SetOriginatorSeqNumber(uint32_t originator_seq_number);
 
   /**
    * Get flags function
    * \returns the flags
    */
-  uint8_t GetFlags () const;
+  uint8_t GetFlags() const;
   /**
    * Get hop count function
    * \returns the hop count
    */
-  uint8_t GetHopcount () const;
+  uint8_t GetHopcount() const;
   /**
    * Get TTL function
    * \returns the TTL
    */
-  uint32_t GetTtl () const;
+  uint32_t GetTtl() const;
   /**
    * Get destination address function
    * \returns the destination MAC address
    */
-  Mac48Address GetDestinationAddress () const;
+  Mac48Address GetDestinationAddress() const;
   /**
    * Get destination sequence number function
    * \returns the destination sequence number
    */
-  uint32_t GetDestinationSeqNumber () const;
+  uint32_t GetDestinationSeqNumber() const;
   /**
    * Get lifetime function
    * \returns the lifetime
    */
-  uint32_t GetLifetime () const;
+  uint32_t GetLifetime() const;
   /**
    * Get metric function
    * \returns the metric
    */
-  uint32_t GetMetric () const;
+  uint32_t GetMetric() const;
   /**
    * Get originator address function
    * \returns the MAC address of the originator
    */
-  Mac48Address GetOriginatorAddress () const;
+  Mac48Address GetOriginatorAddress() const;
   /**
    * Get originator sequence number
    * \returns the originator sequence number
    */
-  uint32_t GetOriginatorSeqNumber () const;
+  uint32_t GetOriginatorSeqNumber() const;
 
   /// Decrement TTL function
-  void DecrementTtl ();
+  void DecrementTtl();
   /**
    * Increment metric function
    * \param metric the metric to increment
    */
-  void IncrementMetric (uint32_t metric);
+  void IncrementMetric(uint32_t metric);
 
   // Inherited from WifiInformationElement
-  virtual WifiInformationElementId ElementId () const;
-  virtual void SerializeInformationField (Buffer::Iterator i) const;
-  virtual uint8_t DeserializeInformationField (Buffer::Iterator start, uint8_t length);
-  virtual uint8_t GetInformationFieldSize () const;
-  virtual void Print (std::ostream& os) const;
+  virtual WifiInformationElementId ElementId() const;
+  virtual void SerializeInformationField(Buffer::Iterator i) const;
+  virtual uint8_t DeserializeInformationField(Buffer::Iterator start, uint8_t length);
+  virtual uint8_t GetInformationFieldSize() const;
+  virtual void Print(std::ostream& os) const;
 
 private:
   uint8_t m_flags;                   ///< flags
@@ -161,11 +161,11 @@ private:
    * \param b rhs
    * \returns true if equal
    */
-  friend bool operator== (const IePrep& a, const IePrep& b);
+  friend bool operator==(const IePrep& a, const IePrep& b);
 };
 
-bool operator== (const IePrep& a, const IePrep& b);
-std::ostream& operator<< (std::ostream& os, const IePrep& prep);
+bool operator==(const IePrep& a, const IePrep& b);
+std::ostream& operator<<(std::ostream& os, const IePrep& prep);
 } // namespace dot11s
 } // namespace ns3
 #endif

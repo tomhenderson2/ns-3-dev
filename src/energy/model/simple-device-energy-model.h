@@ -43,9 +43,9 @@ public:
    * \brief Get the type ID.
    * \return The object TypeId.
    */
-  static TypeId GetTypeId (void);
-  SimpleDeviceEnergyModel ();
-  virtual ~SimpleDeviceEnergyModel ();
+  static TypeId GetTypeId(void);
+  SimpleDeviceEnergyModel();
+  virtual ~SimpleDeviceEnergyModel();
 
   /**
    * \brief Sets pointer to node.
@@ -54,7 +54,7 @@ public:
    *
    * Implements DeviceEnergyModel::SetNode.
    */
-  virtual void SetNode (Ptr<Node> node);
+  virtual void SetNode(Ptr<Node> node);
 
   /**
    * \brief Gets pointer to node.
@@ -63,7 +63,7 @@ public:
    *
    * Implements DeviceEnergyModel::GetNode.
    */
-  virtual Ptr<Node> GetNode (void) const;
+  virtual Ptr<Node> GetNode(void) const;
 
   /**
    * \brief Sets pointer to EnergySouce installed on node.
@@ -72,22 +72,21 @@ public:
    *
    * Implements DeviceEnergyModel::SetEnergySource.
    */
-  virtual void SetEnergySource (Ptr<EnergySource> source);
+  virtual void SetEnergySource(Ptr<EnergySource> source);
 
   /**
    * \returns Total energy consumption of the vehicle.
    *
    * Implements DeviceEnergyModel::GetTotalEnergyConsumption.
    */
-  virtual double GetTotalEnergyConsumption (void) const;
+  virtual double GetTotalEnergyConsumption(void) const;
 
   /**
    * \param newState New state the device is in.
    *
    * Not implemented
    */
-  virtual void
-  ChangeState (int newState)
+  virtual void ChangeState(int newState)
   {
   }
 
@@ -96,8 +95,7 @@ public:
    *
    * Not implemented
    */
-  virtual void
-  HandleEnergyDepletion (void)
+  virtual void HandleEnergyDepletion(void)
   {
   }
 
@@ -106,8 +104,7 @@ public:
    *
    * Not implemented
    */
-  virtual void
-  HandleEnergyRecharged (void)
+  virtual void HandleEnergyRecharged(void)
   {
   }
 
@@ -116,8 +113,7 @@ public:
    *
    * Not implemented
    */
-  virtual void
-  HandleEnergyChanged (void)
+  virtual void HandleEnergyChanged(void)
   {
   }
 
@@ -126,17 +122,17 @@ public:
    *
    * Set the actual current draw of the device.
    */
-  void SetCurrentA (double current);
+  void SetCurrentA(double current);
 
 private:
-  void DoDispose (void);
+  void DoDispose(void);
 
   /**
    * \returns Current draw of device, at current state.
    *
    * Implements DeviceEnergyModel::GetCurrentA.
    */
-  virtual double DoGetCurrentA (void) const;
+  virtual double DoGetCurrentA(void) const;
 
   Time m_lastUpdateTime;                        //!< Last update time
   double m_actualCurrentA;                      //!< actual curred (in Ampere)

@@ -24,77 +24,69 @@
 
 namespace ns3
 {
-CsParameters::CsParameters ()
+CsParameters::CsParameters()
 {
   m_classifierDscAction = CsParameters::ADD;
 }
 
-CsParameters::~CsParameters ()
+CsParameters::~CsParameters()
 {
 }
 
-CsParameters::CsParameters (Tlv tlv)
+CsParameters::CsParameters(Tlv tlv)
 {
-  NS_ASSERT_MSG (tlv.GetType () == SfVectorTlvValue::IPV4_CS_Parameters, "Invalid TLV");
-  CsParamVectorTlvValue* param = ((CsParamVectorTlvValue*)(tlv.PeekValue ()));
+  NS_ASSERT_MSG(tlv.GetType() == SfVectorTlvValue::IPV4_CS_Parameters, "Invalid TLV");
+  CsParamVectorTlvValue* param = ((CsParamVectorTlvValue*)(tlv.PeekValue()));
 
-  for (std::vector<Tlv*>::const_iterator iter = param->Begin (); iter != param->End (); ++iter)
+  for (std::vector<Tlv*>::const_iterator iter = param->Begin(); iter != param->End(); ++iter)
+  {
+    switch ((*iter)->GetType())
     {
-      switch ((*iter)->GetType ())
-        {
-        case CsParamVectorTlvValue::Classifier_DSC_Action:
-          {
-            m_classifierDscAction
-                = (enum CsParameters::Action) ((U8TlvValue*)((*iter)->PeekValue ()))->GetValue ();
-            break;
-          }
-        case CsParamVectorTlvValue::Packet_Classification_Rule:
-          {
-            m_packetClassifierRule = IpcsClassifierRecord (*(*iter));
-            break;
-          }
-        }
+    case CsParamVectorTlvValue::Classifier_DSC_Action: {
+      m_classifierDscAction =
+          (enum CsParameters::Action)((U8TlvValue*)((*iter)->PeekValue()))->GetValue();
+      break;
     }
+    case CsParamVectorTlvValue::Packet_Classification_Rule: {
+      m_packetClassifierRule = IpcsClassifierRecord(*(*iter));
+      break;
+    }
+    }
+  }
 }
 
-CsParameters::CsParameters (enum CsParameters::Action classifierDscAction,
-                            IpcsClassifierRecord classifier)
+CsParameters::CsParameters(enum CsParameters::Action classifierDscAction,
+                           IpcsClassifierRecord classifier)
 {
   m_classifierDscAction = classifierDscAction;
   m_packetClassifierRule = classifier;
 }
 
-void
-CsParameters::SetClassifierDscAction (enum CsParameters::Action action)
+void CsParameters::SetClassifierDscAction(enum CsParameters::Action action)
 {
   m_classifierDscAction = action;
 }
 
-void
-CsParameters::SetPacketClassifierRule (IpcsClassifierRecord packetClassifierRule)
+void CsParameters::SetPacketClassifierRule(IpcsClassifierRecord packetClassifierRule)
 {
   m_packetClassifierRule = packetClassifierRule;
 }
 
-enum CsParameters::Action
-CsParameters::GetClassifierDscAction (void) const
+enum CsParameters::Action CsParameters::GetClassifierDscAction(void) const
 {
   return m_classifierDscAction;
 }
 
-IpcsClassifierRecord
-CsParameters::GetPacketClassifierRule (void) const
+IpcsClassifierRecord CsParameters::GetPacketClassifierRule(void) const
 {
   return m_packetClassifierRule;
 }
 
-Tlv
-CsParameters::ToTlv (void) const
+Tlv CsParameters::ToTlv(void) const
 {
   CsParamVectorTlvValue tmp;
-  tmp.Add (
-      Tlv (CsParamVectorTlvValue::Classifier_DSC_Action, 1, U8TlvValue (m_classifierDscAction)));
-  tmp.Add (m_packetClassifierRule.ToTlv ());
-  return Tlv (SfVectorTlvValue::IPV4_CS_Parameters, tmp.GetSerializedSize (), tmp);
+  tmp.Add(Tlv(CsParamVectorTlvValue::Classifier_DSC_Action, 1, U8TlvValue(m_classifierDscAction)));
+  tmp.Add(m_packetClassifierRule.ToTlv());
+  return Tlv(SfVectorTlvValue::IPV4_CS_Parameters, tmp.GetSerializedSize(), tmp);
 }
 } // namespace ns3

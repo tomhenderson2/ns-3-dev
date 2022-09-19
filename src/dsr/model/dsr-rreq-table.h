@@ -68,10 +68,10 @@ struct BlackList
    * \param ip IPv4 address of the neighbor
    * \param t expire time for the black list entry
    */
-  BlackList (Ipv4Address ip, Time t)
-      : m_neighborAddress (ip),
-        m_expireTime (t),
-        m_linkStates (PROBABLE)
+  BlackList(Ipv4Address ip, Time t)
+      : m_neighborAddress(ip),
+        m_expireTime(t),
+        m_linkStates(PROBABLE)
   {
   }
 };
@@ -98,9 +98,9 @@ public:
    * \param d IPv4 address of the destination
    * \param i identification
    */
-  DsrReceivedRreqEntry (Ipv4Address d = Ipv4Address (), uint16_t i = 0)
-      : m_destination (d),
-        m_identification (i)
+  DsrReceivedRreqEntry(Ipv4Address d = Ipv4Address(), uint16_t i = 0)
+      : m_destination(d),
+        m_identification(i)
   {
   }
 
@@ -109,8 +109,7 @@ public:
    * \param o another DsrReceivedRreqEntry
    * \return true if equal
    */
-  bool
-  operator== (const DsrReceivedRreqEntry& o) const
+  bool operator==(const DsrReceivedRreqEntry& o) const
   {
     return ((m_destination == o.m_destination) && (m_identification == o.m_identification));
   }
@@ -120,8 +119,7 @@ public:
    *
    * \return IPv4 address of the destination
    */
-  Ipv4Address
-  GetDestination () const
+  Ipv4Address GetDestination() const
   {
     return m_destination;
   }
@@ -131,8 +129,7 @@ public:
    *
    * \param d IPv4 address of the destination
    */
-  void
-  SetDestination (Ipv4Address d)
+  void SetDestination(Ipv4Address d)
   {
     m_destination = d;
   }
@@ -142,8 +139,7 @@ public:
    *
    * \return IPv4 address of the source
    */
-  Ipv4Address
-  GetSource () const
+  Ipv4Address GetSource() const
   {
     return m_source;
   }
@@ -153,8 +149,7 @@ public:
    *
    * \param s IPv4 address of the source
    */
-  void
-  SetSource (Ipv4Address s)
+  void SetSource(Ipv4Address s)
   {
     m_source = s;
   }
@@ -164,8 +159,7 @@ public:
    *
    * \return identification
    */
-  uint16_t
-  GetIdentification () const
+  uint16_t GetIdentification() const
   {
     return m_identification;
   }
@@ -175,8 +169,7 @@ public:
    *
    * \param i identification
    */
-  void
-  SetIdentification (uint16_t i)
+  void SetIdentification(uint16_t i)
   {
     m_identification = i;
   }
@@ -188,10 +181,9 @@ public:
    *
    * \param exp duration before expire
    */
-  void
-  SetExpireTime (Time exp)
+  void SetExpireTime(Time exp)
   {
-    m_expire = exp + Simulator::Now ();
+    m_expire = exp + Simulator::Now();
   }
 
   /**
@@ -201,10 +193,9 @@ public:
    *
    * \return the remaining time before the RREQ entry expires
    */
-  Time
-  GetExpireTime () const
+  Time GetExpireTime() const
   {
-    return m_expire - Simulator::Now ();
+    return m_expire - Simulator::Now();
   }
 
   // \}
@@ -227,18 +218,17 @@ public:
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId ();
+  static TypeId GetTypeId();
 
-  DsrRreqTable ();
-  virtual ~DsrRreqTable ();
+  DsrRreqTable();
+  virtual ~DsrRreqTable();
 
   /**
    * Set the initial discovert hop limit
    *
    * \param hl the initial discovert hop limit
    */
-  void
-  SetInitHopLimit (uint32_t hl)
+  void SetInitHopLimit(uint32_t hl)
   {
     m_initHopLimit = hl;
   }
@@ -248,8 +238,7 @@ public:
    *
    * \return the initial discovert hop limit
    */
-  uint32_t
-  GetInitHopLimit () const
+  uint32_t GetInitHopLimit() const
   {
     return m_initHopLimit;
   }
@@ -260,8 +249,7 @@ public:
    *
    * \param rt the maximum number of request entries
    */
-  void
-  SetRreqTableSize (uint32_t rt)
+  void SetRreqTableSize(uint32_t rt)
   {
     m_requestTableSize = rt;
   }
@@ -272,8 +260,7 @@ public:
    *
    * \return the maximum number of request entries
    */
-  uint32_t
-  GetRreqTableSize () const
+  uint32_t GetRreqTableSize() const
   {
     return m_requestTableSize;
   }
@@ -284,8 +271,7 @@ public:
    *
    * \param id the maximum number of request source Ids
    */
-  void
-  SetRreqIdSize (uint32_t id)
+  void SetRreqIdSize(uint32_t id)
   {
     m_requestIdSize = id;
   }
@@ -296,8 +282,7 @@ public:
    *
    * \return the maximum number of request source Ids
    */
-  uint32_t
-  GetRreqIdSize () const
+  uint32_t GetRreqIdSize() const
   {
     return m_requestIdSize;
   }
@@ -308,8 +293,7 @@ public:
    *
    * \param uid the maximum number of request Ids
    */
-  void
-  SetUniqueRreqIdSize (uint32_t uid)
+  void SetUniqueRreqIdSize(uint32_t uid)
   {
     m_maxRreqId = uid;
   }
@@ -320,24 +304,23 @@ public:
    *
    * \return the maximum number of request Ids
    */
-  uint32_t
-  GetUniqueRreqIdSize () const
+  uint32_t GetUniqueRreqIdSize() const
   {
     return m_maxRreqId;
   }
 
   /// Remove the least used entry
-  void RemoveLeastExpire ();
+  void RemoveLeastExpire();
   /// Find the entry in the route request queue to see if already exists
   /// \param dst Destination IP
-  void FindAndUpdate (Ipv4Address dst);
+  void FindAndUpdate(Ipv4Address dst);
   /// Remove route request entry for dst
   /// \param dst Destination IP
-  void RemoveRreqEntry (Ipv4Address dst);
+  void RemoveRreqEntry(Ipv4Address dst);
   /// Get the request count number for one destination address
   /// \param dst Destination IP
   /// \return the route request counter
-  uint32_t GetRreqCnt (Ipv4Address dst);
+  uint32_t GetRreqCnt(Ipv4Address dst);
 
   /**
    * The following code generates new request id for each destination.
@@ -346,35 +329,35 @@ public:
    * \param dst IPv4 address of the destination
    * \return id
    */
-  uint32_t CheckUniqueRreqId (Ipv4Address dst);
+  uint32_t CheckUniqueRreqId(Ipv4Address dst);
   /**
    * Get the request id size
    *
    * \return the request id size
    */
-  uint32_t GetRreqSize ();
+  uint32_t GetRreqSize();
 
   /**
    * set the unidirectional entry as QUESTIONABLE state
    */
-  void Invalidate ();
+  void Invalidate();
   /**
    * \brief Verify if entry is unidirectional or not(e.g. add this neighbor to "blacklist" for
    * blacklistTimeout period) \param neighbor neighbor address link to which assumed to be
    * unidirectional \return true on success
    */
-  BlackList* FindUnidirectional (Ipv4Address neighbor);
+  BlackList* FindUnidirectional(Ipv4Address neighbor);
   /**
    * \brief Mark entry as unidirectional (e.g. add this neighbor to "blacklist" for blacklistTimeout
    * period) \param neighbor - neighbor address link to which assumed to be unidirectional \param
    * blacklistTimeout - time for which the neighboring node is put into the blacklist \return true
    * on success
    */
-  bool MarkLinkAsUnidirectional (Ipv4Address neighbor, Time blacklistTimeout);
+  bool MarkLinkAsUnidirectional(Ipv4Address neighbor, Time blacklistTimeout);
   /**
    * Remove all expired black list entries
    */
-  void PurgeNeighbor ();
+  void PurgeNeighbor();
 
   /**
    * Find the source request entry in the route request queue, return false if not found
@@ -383,7 +366,7 @@ public:
    * \param id the identification number for this request
    * \return true if found, false otherwise
    */
-  bool FindSourceEntry (Ipv4Address src, Ipv4Address dst, uint16_t id);
+  bool FindSourceEntry(Ipv4Address src, Ipv4Address dst, uint16_t id);
 
 private:
   /// The max request period among requests
@@ -425,10 +408,9 @@ private:
      * \param b BlackList entry
      * \return true if expired, false otherwise
      */
-    bool
-    operator() (const struct BlackList& b) const
+    bool operator()(const struct BlackList& b) const
     {
-      return (b.m_expireTime < Simulator::Now ());
+      return (b.m_expireTime < Simulator::Now());
     }
   };
 };

@@ -60,118 +60,116 @@
 
 using namespace ns3;
 
-NS_LOG_COMPONENT_DEFINE ("Test-block-ack");
+NS_LOG_COMPONENT_DEFINE("Test-block-ack");
 
-int
-main (int argc, char* argv[])
+int main(int argc, char* argv[])
 {
-  CommandLine cmd (__FILE__);
-  cmd.Parse (argc, argv);
+  CommandLine cmd(__FILE__);
+  cmd.Parse(argc, argv);
 
-  LogComponentEnable ("QosTxop", LOG_LEVEL_DEBUG);
-  LogComponentEnable ("BlockAckManager", LOG_LEVEL_INFO);
+  LogComponentEnable("QosTxop", LOG_LEVEL_DEBUG);
+  LogComponentEnable("BlockAckManager", LOG_LEVEL_INFO);
 
-  Ptr<Node> sta = CreateObject<Node> ();
-  Ptr<Node> ap = CreateObject<Node> ();
+  Ptr<Node> sta = CreateObject<Node>();
+  Ptr<Node> ap = CreateObject<Node>();
 
-  YansWifiChannelHelper channel = YansWifiChannelHelper::Default ();
+  YansWifiChannelHelper channel = YansWifiChannelHelper::Default();
   YansWifiPhyHelper phy;
-  phy.SetPcapDataLinkType (WifiPhyHelper::DLT_IEEE802_11_RADIO);
-  phy.SetChannel (channel.Create ());
+  phy.SetPcapDataLinkType(WifiPhyHelper::DLT_IEEE802_11_RADIO);
+  phy.SetChannel(channel.Create());
 
   WifiHelper wifi;
-  wifi.SetStandard (WIFI_STANDARD_80211n);
+  wifi.SetStandard(WIFI_STANDARD_80211n);
   WifiMacHelper mac;
   /* disable fragmentation */
-  wifi.SetRemoteStationManager ("ns3::IdealWifiManager",
-                                "FragmentationThreshold",
-                                UintegerValue (2500));
+  wifi.SetRemoteStationManager("ns3::IdealWifiManager",
+                               "FragmentationThreshold",
+                               UintegerValue(2500));
 
-  Ssid ssid ("My-network");
+  Ssid ssid("My-network");
 
-  mac.SetType ("ns3::StaWifiMac",
-               "QosSupported",
-               BooleanValue (true),
-               "Ssid",
-               SsidValue (ssid),
-               /* setting blockack threshold for sta's BE queue */
-               "BE_BlockAckThreshold",
-               UintegerValue (2),
-               /* setting block inactivity timeout to 3*1024 = 3072 microseconds */
-               "BE_BlockAckInactivityTimeout",
-               UintegerValue (3));
-  NetDeviceContainer staDevice = wifi.Install (phy, mac, sta);
+  mac.SetType("ns3::StaWifiMac",
+              "QosSupported",
+              BooleanValue(true),
+              "Ssid",
+              SsidValue(ssid),
+              /* setting blockack threshold for sta's BE queue */
+              "BE_BlockAckThreshold",
+              UintegerValue(2),
+              /* setting block inactivity timeout to 3*1024 = 3072 microseconds */
+              "BE_BlockAckInactivityTimeout",
+              UintegerValue(3));
+  NetDeviceContainer staDevice = wifi.Install(phy, mac, sta);
 
-  mac.SetType ("ns3::ApWifiMac",
-               "QosSupported",
-               BooleanValue (true),
-               "Ssid",
-               SsidValue (ssid),
-               "BE_BlockAckThreshold",
-               UintegerValue (0));
-  NetDeviceContainer apDevice = wifi.Install (phy, mac, ap);
+  mac.SetType("ns3::ApWifiMac",
+              "QosSupported",
+              BooleanValue(true),
+              "Ssid",
+              SsidValue(ssid),
+              "BE_BlockAckThreshold",
+              UintegerValue(0));
+  NetDeviceContainer apDevice = wifi.Install(phy, mac, ap);
 
   /* Setting mobility model */
   MobilityHelper mobility;
 
-  mobility.SetPositionAllocator ("ns3::GridPositionAllocator",
-                                 "MinX",
-                                 DoubleValue (0.0),
-                                 "MinY",
-                                 DoubleValue (0.0),
-                                 "DeltaX",
-                                 DoubleValue (5.0),
-                                 "DeltaY",
-                                 DoubleValue (10.0),
-                                 "GridWidth",
-                                 UintegerValue (3),
-                                 "LayoutType",
-                                 StringValue ("RowFirst"));
+  mobility.SetPositionAllocator("ns3::GridPositionAllocator",
+                                "MinX",
+                                DoubleValue(0.0),
+                                "MinY",
+                                DoubleValue(0.0),
+                                "DeltaX",
+                                DoubleValue(5.0),
+                                "DeltaY",
+                                DoubleValue(10.0),
+                                "GridWidth",
+                                UintegerValue(3),
+                                "LayoutType",
+                                StringValue("RowFirst"));
 
-  mobility.SetMobilityModel ("ns3::RandomWalk2dMobilityModel",
-                             "Bounds",
-                             RectangleValue (Rectangle (-50, 50, -50, 50)));
-  mobility.Install (sta);
+  mobility.SetMobilityModel("ns3::RandomWalk2dMobilityModel",
+                            "Bounds",
+                            RectangleValue(Rectangle(-50, 50, -50, 50)));
+  mobility.Install(sta);
 
-  mobility.SetMobilityModel ("ns3::ConstantPositionMobilityModel");
-  mobility.Install (ap);
+  mobility.SetMobilityModel("ns3::ConstantPositionMobilityModel");
+  mobility.Install(ap);
 
   /* Internet stack*/
   InternetStackHelper stack;
-  stack.Install (sta);
-  stack.Install (ap);
+  stack.Install(sta);
+  stack.Install(ap);
 
   Ipv4AddressHelper address;
 
-  address.SetBase ("192.168.1.0", "255.255.255.0");
+  address.SetBase("192.168.1.0", "255.255.255.0");
   Ipv4InterfaceContainer staIf;
   Ipv4InterfaceContainer apIf;
-  staIf = address.Assign (staDevice);
-  apIf = address.Assign (apDevice);
+  staIf = address.Assign(staDevice);
+  apIf = address.Assign(apDevice);
 
   /* Setting applications */
 
   uint16_t port = 9;
-  DataRate dataRate ("1Mb/s");
-  OnOffHelper onOff ("ns3::UdpSocketFactory",
-                     Address (InetSocketAddress (apIf.GetAddress (0), port)));
-  onOff.SetAttribute ("DataRate", DataRateValue (dataRate));
-  onOff.SetAttribute ("OnTime", StringValue ("ns3::ConstantRandomVariable[Constant=0.01]"));
-  onOff.SetAttribute ("OffTime", StringValue ("ns3::ConstantRandomVariable[Constant=8]"));
-  onOff.SetAttribute ("PacketSize", UintegerValue (50));
+  DataRate dataRate("1Mb/s");
+  OnOffHelper onOff("ns3::UdpSocketFactory", Address(InetSocketAddress(apIf.GetAddress(0), port)));
+  onOff.SetAttribute("DataRate", DataRateValue(dataRate));
+  onOff.SetAttribute("OnTime", StringValue("ns3::ConstantRandomVariable[Constant=0.01]"));
+  onOff.SetAttribute("OffTime", StringValue("ns3::ConstantRandomVariable[Constant=8]"));
+  onOff.SetAttribute("PacketSize", UintegerValue(50));
 
-  ApplicationContainer staApps = onOff.Install (sta);
+  ApplicationContainer staApps = onOff.Install(sta);
 
-  staApps.Start (Seconds (1.0));
-  staApps.Stop (Seconds (10.0));
+  staApps.Start(Seconds(1.0));
+  staApps.Stop(Seconds(10.0));
 
-  Ipv4GlobalRoutingHelper::PopulateRoutingTables ();
+  Ipv4GlobalRoutingHelper::PopulateRoutingTables();
 
-  Simulator::Stop (Seconds (10.0));
+  Simulator::Stop(Seconds(10.0));
 
-  phy.EnablePcap ("test-blockack", ap->GetId (), 0);
-  Simulator::Run ();
-  Simulator::Destroy ();
+  phy.EnablePcap("test-blockack", ap->GetId(), 0);
+  Simulator::Run();
+  Simulator::Destroy();
 
   return 0;
 }

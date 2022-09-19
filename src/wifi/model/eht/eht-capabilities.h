@@ -34,19 +34,19 @@ namespace ns3
 class EhtCapabilities : public WifiInformationElement
 {
 public:
-  EhtCapabilities ();
+  EhtCapabilities();
   /**
    * Set EHT supported
    * \param ehtSupported the EHT supported indicator
    */
-  void SetEhtSupported (uint8_t ehtSupported);
+  void SetEhtSupported(uint8_t ehtSupported);
 
   // Implementations of pure virtual methods, or overridden from base class.
-  WifiInformationElementId ElementId () const;
-  WifiInformationElementId ElementIdExt () const;
-  uint8_t GetInformationFieldSize () const;
-  void SerializeInformationField (Buffer::Iterator start) const;
-  uint8_t DeserializeInformationField (Buffer::Iterator start, uint8_t length);
+  WifiInformationElementId ElementId() const;
+  WifiInformationElementId ElementIdExt() const;
+  uint8_t GetInformationFieldSize() const;
+  void SerializeInformationField(Buffer::Iterator start) const;
+  uint8_t DeserializeInformationField(Buffer::Iterator start, uint8_t length);
 
   /*
    * This information element is a bit special in that it is only
@@ -54,8 +54,8 @@ public:
    * override the Serialize and GetSerializedSize methods of
    * WifiInformationElement.
    */
-  Buffer::Iterator Serialize (Buffer::Iterator start) const;
-  uint16_t GetSerializedSize () const;
+  Buffer::Iterator Serialize(Buffer::Iterator start) const;
+  uint16_t GetSerializedSize() const;
 
 private:
   // TODO: add fields
@@ -70,7 +70,7 @@ private:
  * \param ehtCapabilities the EHT capabilities
  * \returns the output stream
  */
-std::ostream& operator<< (std::ostream& os, const EhtCapabilities& ehtCapabilities);
+std::ostream& operator<<(std::ostream& os, const EhtCapabilities& ehtCapabilities);
 
 } // namespace ns3
 

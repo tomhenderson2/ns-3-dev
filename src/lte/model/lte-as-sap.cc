@@ -23,11 +23,11 @@
 namespace ns3
 {
 
-LteAsSapProvider::~LteAsSapProvider ()
+LteAsSapProvider::~LteAsSapProvider()
 {
 }
 
-LteAsSapUser::~LteAsSapUser ()
+LteAsSapUser::~LteAsSapUser()
 {
 }
 

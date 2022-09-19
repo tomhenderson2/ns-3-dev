@@ -36,11 +36,11 @@ template <class T>
 class PropagationCache
 {
 public:
-  PropagationCache ()
+  PropagationCache()
   {
   }
 
-  ~PropagationCache ()
+  ~PropagationCache()
   {
   }
 
@@ -51,15 +51,14 @@ public:
    * \param modelUid model UID
    * \return the model
    */
-  Ptr<T>
-  GetPathData (Ptr<const MobilityModel> a, Ptr<const MobilityModel> b, uint32_t modelUid)
+  Ptr<T> GetPathData(Ptr<const MobilityModel> a, Ptr<const MobilityModel> b, uint32_t modelUid)
   {
-    PropagationPathIdentifier key = PropagationPathIdentifier (a, b, modelUid);
-    typename PathCache::iterator it = m_pathCache.find (key);
-    if (it == m_pathCache.end ())
-      {
-        return 0;
-      }
+    PropagationPathIdentifier key = PropagationPathIdentifier(a, b, modelUid);
+    typename PathCache::iterator it = m_pathCache.find(key);
+    if (it == m_pathCache.end())
+    {
+      return 0;
+    }
     return it->second;
   }
 
@@ -70,28 +69,26 @@ public:
    * \param b 2nd node mobility model
    * \param modelUid model UID
    */
-  void
-  AddPathData (Ptr<T> data,
-               Ptr<const MobilityModel> a,
-               Ptr<const MobilityModel> b,
-               uint32_t modelUid)
+  void AddPathData(Ptr<T> data,
+                   Ptr<const MobilityModel> a,
+                   Ptr<const MobilityModel> b,
+                   uint32_t modelUid)
   {
-    PropagationPathIdentifier key = PropagationPathIdentifier (a, b, modelUid);
-    NS_ASSERT (m_pathCache.find (key) == m_pathCache.end ());
-    m_pathCache.insert (std::make_pair (key, data));
+    PropagationPathIdentifier key = PropagationPathIdentifier(a, b, modelUid);
+    NS_ASSERT(m_pathCache.find(key) == m_pathCache.end());
+    m_pathCache.insert(std::make_pair(key, data));
   }
 
   /**
    * Clean the cache
    */
-  void
-  Cleanup ()
+  void Cleanup()
   {
     for (auto i : m_pathCache)
-      {
-        i.second->Dispose ();
-      }
-    m_pathCache.clear ();
+    {
+      i.second->Dispose();
+    }
+    m_pathCache.clear();
   }
 
 private:
@@ -104,12 +101,12 @@ private:
      * @param b 2nd node mobility model
      * @param modelUid model UID
      */
-    PropagationPathIdentifier (Ptr<const MobilityModel> a,
-                               Ptr<const MobilityModel> b,
-                               uint32_t modelUid)
-        : m_srcMobility (a),
-          m_dstMobility (b),
-          m_spectrumModelUid (modelUid)
+    PropagationPathIdentifier(Ptr<const MobilityModel> a,
+                              Ptr<const MobilityModel> b,
+                              uint32_t modelUid)
+        : m_srcMobility(a),
+          m_dstMobility(b),
+          m_spectrumModelUid(modelUid)
     {
     }
 
@@ -129,26 +126,25 @@ private:
      * \param other Right value of the operator.
      * \returns True if the Left value is less than the Right value.
      */
-    bool
-    operator<(const PropagationPathIdentifier& other) const
+    bool operator<(const PropagationPathIdentifier& other) const
     {
       if (m_spectrumModelUid != other.m_spectrumModelUid)
-        {
-          return m_spectrumModelUid < other.m_spectrumModelUid;
-        }
+      {
+        return m_spectrumModelUid < other.m_spectrumModelUid;
+      }
       /// Links are supposed to be symmetrical!
-      if (std::min (m_dstMobility, m_srcMobility)
-          != std::min (other.m_dstMobility, other.m_srcMobility))
-        {
-          return std::min (m_dstMobility, m_srcMobility)
-                 < std::min (other.m_dstMobility, other.m_srcMobility);
-        }
-      if (std::max (m_dstMobility, m_srcMobility)
-          != std::max (other.m_dstMobility, other.m_srcMobility))
-        {
-          return std::max (m_dstMobility, m_srcMobility)
-                 < std::max (other.m_dstMobility, other.m_srcMobility);
-        }
+      if (std::min(m_dstMobility, m_srcMobility) !=
+          std::min(other.m_dstMobility, other.m_srcMobility))
+      {
+        return std::min(m_dstMobility, m_srcMobility) <
+               std::min(other.m_dstMobility, other.m_srcMobility);
+      }
+      if (std::max(m_dstMobility, m_srcMobility) !=
+          std::max(other.m_dstMobility, other.m_srcMobility))
+      {
+        return std::max(m_dstMobility, m_srcMobility) <
+               std::max(other.m_dstMobility, other.m_srcMobility);
+      }
       return false;
     }
   };

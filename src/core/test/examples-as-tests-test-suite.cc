@@ -53,12 +53,12 @@ public:
   /**
    * Default constructor
    */
-  CommandLineExampleTestCase ();
+  CommandLineExampleTestCase();
 
   /**
    * Destructor
    */
-  virtual ~CommandLineExampleTestCase ();
+  virtual ~CommandLineExampleTestCase();
 
   /**
    * Override this function to filter the version string from
@@ -68,23 +68,22 @@ public:
    *
    * \returns The string of post-processing commands.
    */
-  virtual std::string GetPostProcessingCommand (void) const;
+  virtual std::string GetPostProcessingCommand(void) const;
 };
 
-CommandLineExampleTestCase::CommandLineExampleTestCase ()
-    : ExampleAsTestCase ("core-example-command-line", "command-line-example", NS_TEST_SOURCEDIR)
+CommandLineExampleTestCase::CommandLineExampleTestCase()
+    : ExampleAsTestCase("core-example-command-line", "command-line-example", NS_TEST_SOURCEDIR)
 {
 }
 
-CommandLineExampleTestCase::~CommandLineExampleTestCase ()
+CommandLineExampleTestCase::~CommandLineExampleTestCase()
 {
 }
 
-std::string
-CommandLineExampleTestCase::GetPostProcessingCommand (void) const
+std::string CommandLineExampleTestCase::GetPostProcessingCommand(void) const
 {
   // Delete the line that starts with Program Version:
-  return std::string (R"__(| sed -e "/^Program Version:.*$/d")__");
+  return std::string(R"__(| sed -e "/^Program Version:.*$/d")__");
 }
 
 /**
@@ -94,20 +93,20 @@ CommandLineExampleTestCase::GetPostProcessingCommand (void) const
 class ExamplesAsTestsTestSuite : public TestSuite
 {
 public:
-  ExamplesAsTestsTestSuite ();
+  ExamplesAsTestsTestSuite();
 };
 
-ExamplesAsTestsTestSuite::ExamplesAsTestsTestSuite ()
-    : TestSuite ("examples-as-tests-test-suite", UNIT)
+ExamplesAsTestsTestSuite::ExamplesAsTestsTestSuite()
+    : TestSuite("examples-as-tests-test-suite", UNIT)
 {
-  AddTestCase (
-      new ExampleAsTestCase ("core-example-simulator", "sample-simulator", NS_TEST_SOURCEDIR));
+  AddTestCase(
+      new ExampleAsTestCase("core-example-simulator", "sample-simulator", NS_TEST_SOURCEDIR));
 
-  AddTestCase (new ExampleAsTestCase ("core-example-sample-random-variable",
-                                      "sample-random-variable",
-                                      NS_TEST_SOURCEDIR));
+  AddTestCase(new ExampleAsTestCase("core-example-sample-random-variable",
+                                    "sample-random-variable",
+                                    NS_TEST_SOURCEDIR));
 
-  AddTestCase (new CommandLineExampleTestCase ());
+  AddTestCase(new CommandLineExampleTestCase());
 }
 
 /**
@@ -125,8 +124,9 @@ static ExamplesAsTestsTestSuite g_examplesAsTestsTestSuite;
  * arguments.
  */
 
-static ExampleAsTestSuite
-    g_exampleCommandLineTest ("core-example-simulator", "sample-simulator", NS_TEST_SOURCEDIR);
+static ExampleAsTestSuite g_exampleCommandLineTest("core-example-simulator",
+                                                   "sample-simulator",
+                                                   NS_TEST_SOURCEDIR);
 
 } // namespace tests
 

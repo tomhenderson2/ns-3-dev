@@ -52,89 +52,89 @@ public:
   class VhtSigHeader : public Header
   {
   public:
-    VhtSigHeader ();
-    virtual ~VhtSigHeader ();
+    VhtSigHeader();
+    virtual ~VhtSigHeader();
 
     /**
      * \brief Get the type ID.
      * \return the object TypeId
      */
-    static TypeId GetTypeId (void);
+    static TypeId GetTypeId(void);
 
-    TypeId GetInstanceTypeId (void) const override;
-    void Print (std::ostream& os) const override;
-    uint32_t GetSerializedSize (void) const override;
-    void Serialize (Buffer::Iterator start) const override;
-    uint32_t Deserialize (Buffer::Iterator start) override;
+    TypeId GetInstanceTypeId(void) const override;
+    void Print(std::ostream& os) const override;
+    uint32_t GetSerializedSize(void) const override;
+    void Serialize(Buffer::Iterator start) const override;
+    uint32_t Deserialize(Buffer::Iterator start) override;
 
     /**
      * Set the Multi-User (MU) flag.
      *
      * \param mu the MU flag
      */
-    void SetMuFlag (bool mu);
+    void SetMuFlag(bool mu);
 
     /**
      * Fill the channel width field of VHT-SIG-A1 (in MHz).
      *
      * \param channelWidth the channel width (in MHz)
      */
-    void SetChannelWidth (uint16_t channelWidth);
+    void SetChannelWidth(uint16_t channelWidth);
     /**
      * Return the channel width (in MHz).
      *
      * \return the channel width (in MHz)
      */
-    uint16_t GetChannelWidth (void) const;
+    uint16_t GetChannelWidth(void) const;
     /**
      * Fill the number of streams field of VHT-SIG-A1.
      *
      * \param nStreams the number of streams
      */
-    void SetNStreams (uint8_t nStreams);
+    void SetNStreams(uint8_t nStreams);
     /**
      * Return the number of streams.
      *
      * \return the number of streams
      */
-    uint8_t GetNStreams (void) const;
+    uint8_t GetNStreams(void) const;
 
     /**
      * Fill the short guard interval field of VHT-SIG-A2.
      *
      * \param sgi whether short guard interval is used or not
      */
-    void SetShortGuardInterval (bool sgi);
+    void SetShortGuardInterval(bool sgi);
     /**
      * Return the short GI field of VHT-SIG-A2.
      *
      * \return the short GI field of VHT-SIG-A2
      */
-    bool GetShortGuardInterval (void) const;
+    bool GetShortGuardInterval(void) const;
     /**
      * Fill the short GI NSYM disambiguation field of VHT-SIG-A2.
      *
      * \param disambiguation whether short GI NSYM disambiguation is set or not
      */
-    void SetShortGuardIntervalDisambiguation (bool disambiguation);
+    void SetShortGuardIntervalDisambiguation(bool disambiguation);
     /**
      * Return the short GI NSYM disambiguation field of VHT-SIG-A2.
      *
      * \return the short GI NSYM disambiguation field of VHT-SIG-A2
      */
-    bool GetShortGuardIntervalDisambiguation (void) const;
+    bool GetShortGuardIntervalDisambiguation(void) const;
     /**
      * Fill the SU VHT MCS field of VHT-SIG-A2.
      *
      * \param mcs the SU VHT MCS field of VHT-SIG-A2
      */
-    void SetSuMcs (uint8_t mcs);
+    void SetSuMcs(uint8_t mcs);
     /**
      * Return the SU VHT MCS field of VHT-SIG-A2.
      *
      * \return the SU VHT MCS field of VHT-SIG-A2
      */
-    uint8_t GetSuMcs (void) const;
+    uint8_t GetSuMcs(void) const;
 
   private:
     // VHT-SIG-A1 fields
@@ -160,23 +160,23 @@ public:
    * \param band the WifiPhyBand used for the transmission of this PPDU
    * \param uid the unique ID of this PPDU
    */
-  VhtPpdu (Ptr<const WifiPsdu> psdu,
-           const WifiTxVector& txVector,
-           uint16_t txCenterFreq,
-           Time ppduDuration,
-           WifiPhyBand band,
-           uint64_t uid);
+  VhtPpdu(Ptr<const WifiPsdu> psdu,
+          const WifiTxVector& txVector,
+          uint16_t txCenterFreq,
+          Time ppduDuration,
+          WifiPhyBand band,
+          uint64_t uid);
   /**
    * Destructor for VhtPpdu.
    */
-  virtual ~VhtPpdu ();
+  virtual ~VhtPpdu();
 
-  Time GetTxDuration (void) const override;
-  Ptr<WifiPpdu> Copy (void) const override;
-  WifiPpduType GetType (void) const override;
+  Time GetTxDuration(void) const override;
+  Ptr<WifiPpdu> Copy(void) const override;
+  WifiPpduType GetType(void) const override;
 
 private:
-  WifiTxVector DoGetTxVector (void) const override;
+  WifiTxVector DoGetTxVector(void) const override;
 
   VhtSigHeader m_vhtSig; //!< the VHT-SIG PHY header
 };                       // class VhtPpdu

@@ -38,13 +38,13 @@ namespace ns3
 class XmlConfigSave : public FileConfig
 {
 public:
-  XmlConfigSave ();
-  virtual ~XmlConfigSave ();
+  XmlConfigSave();
+  virtual ~XmlConfigSave();
 
-  virtual void SetFilename (std::string filename);
-  virtual void Default (void);
-  virtual void Global (void);
-  virtual void Attributes (void);
+  virtual void SetFilename(std::string filename);
+  virtual void Default(void);
+  virtual void Global(void);
+  virtual void Attributes(void);
 
 private:
   xmlTextWriterPtr m_writer; ///< XML writer
@@ -57,13 +57,13 @@ private:
 class XmlConfigLoad : public FileConfig
 {
 public:
-  XmlConfigLoad ();
-  virtual ~XmlConfigLoad ();
+  XmlConfigLoad();
+  virtual ~XmlConfigLoad();
 
-  virtual void SetFilename (std::string filename);
-  virtual void Default (void);
-  virtual void Global (void);
-  virtual void Attributes (void);
+  virtual void SetFilename(std::string filename);
+  virtual void Default(void);
+  virtual void Global(void);
+  virtual void Attributes(void);
 
 private:
   std::string m_filename; ///< the file name

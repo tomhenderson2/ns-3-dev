@@ -57,21 +57,21 @@ const uint32_t MAX_MPI_MSG_SIZE = 2000;
 class SentBuffer
 {
 public:
-  SentBuffer ();
-  ~SentBuffer ();
+  SentBuffer();
+  ~SentBuffer();
 
   /**
    * \return pointer to sent buffer
    */
-  uint8_t* GetBuffer ();
+  uint8_t* GetBuffer();
   /**
    * \param buffer pointer to sent buffer
    */
-  void SetBuffer (uint8_t* buffer);
+  void SetBuffer(uint8_t* buffer);
   /**
    * \return MPI request
    */
-  MPI_Request* GetRequest ();
+  MPI_Request* GetRequest();
 
 private:
   uint8_t* m_buffer;     /**< The buffer. */
@@ -97,18 +97,18 @@ public:
    *  Register this type.
    *  \return The object TypeId.
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
   // Inherited
-  virtual void Destroy ();
-  virtual uint32_t GetSystemId ();
-  virtual uint32_t GetSize ();
-  virtual bool IsEnabled ();
-  virtual void Enable (int* pargc, char*** pargv);
-  virtual void Enable (MPI_Comm communicator);
-  virtual void Disable ();
-  virtual void SendPacket (Ptr<Packet> p, const Time& rxTime, uint32_t node, uint32_t dev);
-  virtual MPI_Comm GetCommunicator ();
+  virtual void Destroy();
+  virtual uint32_t GetSystemId();
+  virtual uint32_t GetSize();
+  virtual bool IsEnabled();
+  virtual void Enable(int* pargc, char*** pargv);
+  virtual void Enable(MPI_Comm communicator);
+  virtual void Disable();
+  virtual void SendPacket(Ptr<Packet> p, const Time& rxTime, uint32_t node, uint32_t dev);
+  virtual MPI_Comm GetCommunicator();
 
 private:
   /*
@@ -122,19 +122,19 @@ private:
   /**
    * Check for received messages complete
    */
-  static void ReceiveMessages ();
+  static void ReceiveMessages();
   /**
    * Check for completed sends
    */
-  static void TestSendComplete ();
+  static void TestSendComplete();
   /**
    * \return received count in packets
    */
-  static uint32_t GetRxCount ();
+  static uint32_t GetRxCount();
   /**
    * \return transmitted count in packets
    */
-  static uint32_t GetTxCount ();
+  static uint32_t GetTxCount();
 
   /** System ID (rank) for this task. */
   static uint32_t g_sid;

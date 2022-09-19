@@ -47,7 +47,7 @@ using namespace ns3;
 class LteRadioLinkFailureTestSuite : public TestSuite
 {
 public:
-  LteRadioLinkFailureTestSuite ();
+  LteRadioLinkFailureTestSuite();
 };
 
 /**
@@ -71,16 +71,16 @@ public:
    * \param ueJumpAwayPosition Vector holding the UE jump away coordinates
    * \param checkConnectedList the time at which UEs should have an active RRC connection
    */
-  LteRadioLinkFailureTestCase (uint32_t numEnbs,
-                               uint32_t numUes,
-                               Time simTime,
-                               bool isIdealRrc,
-                               std::vector<Vector> uePositionList,
-                               std::vector<Vector> enbPositionList,
-                               Vector ueJumpAwayPosition,
-                               std::vector<Time> checkConnectedList);
+  LteRadioLinkFailureTestCase(uint32_t numEnbs,
+                              uint32_t numUes,
+                              Time simTime,
+                              bool isIdealRrc,
+                              std::vector<Vector> uePositionList,
+                              std::vector<Vector> enbPositionList,
+                              Vector ueJumpAwayPosition,
+                              std::vector<Time> checkConnectedList);
 
-  virtual ~LteRadioLinkFailureTestCase ();
+  virtual ~LteRadioLinkFailureTestCase();
 
 private:
   /**
@@ -90,26 +90,26 @@ private:
    * \param isIdealRrc True if the Ideal RRC protocol is used
    * \returns the name string
    */
-  std::string BuildNameString (uint32_t numEnbs, uint32_t numUes, bool isIdealRrc);
+  std::string BuildNameString(uint32_t numEnbs, uint32_t numUes, bool isIdealRrc);
   /**
    * \brief Setup the simulation according to the configuration set by the
    *        class constructor, run it, and verify the result.
    */
-  virtual void DoRun ();
+  virtual void DoRun();
 
   /**
    * Check connected function
    * \param ueDevice the UE device
    * \param enbDevices the ENB devices
    */
-  void CheckConnected (Ptr<NetDevice> ueDevice, NetDeviceContainer enbDevices);
+  void CheckConnected(Ptr<NetDevice> ueDevice, NetDeviceContainer enbDevices);
 
   /**
    * Check if the UE is in idle state
    * \param ueDevice the UE device
    * \param enbDevices the ENB devices
    */
-  void CheckIdle (Ptr<NetDevice> ueDevice, NetDeviceContainer enbDevices);
+  void CheckIdle(Ptr<NetDevice> ueDevice, NetDeviceContainer enbDevices);
 
   /**
    * \brief Check if the UE exist at the eNB
@@ -117,7 +117,7 @@ private:
    * \param enbDevice the eNB device
    * \return true if the UE exist at the eNB, otherwise false
    */
-  bool CheckUeExistAtEnb (uint16_t rnti, Ptr<NetDevice> enbDevice);
+  bool CheckUeExistAtEnb(uint16_t rnti, Ptr<NetDevice> enbDevice);
 
   /**
    * \brief State transition callback function
@@ -128,12 +128,12 @@ private:
    * \param oldState the old state
    * \param newState the new state
    */
-  void UeStateTransitionCallback (std::string context,
-                                  uint64_t imsi,
-                                  uint16_t cellId,
-                                  uint16_t rnti,
-                                  LteUeRrc::State oldState,
-                                  LteUeRrc::State newState);
+  void UeStateTransitionCallback(std::string context,
+                                 uint64_t imsi,
+                                 uint16_t cellId,
+                                 uint16_t rnti,
+                                 LteUeRrc::State oldState,
+                                 LteUeRrc::State newState);
 
   /**
    * \brief Connection established at UE callback function
@@ -142,10 +142,10 @@ private:
    * \param cellId the cell ID
    * \param rnti the RNTI
    */
-  void ConnectionEstablishedUeCallback (std::string context,
-                                        uint64_t imsi,
-                                        uint16_t cellId,
-                                        uint16_t rnti);
+  void ConnectionEstablishedUeCallback(std::string context,
+                                       uint64_t imsi,
+                                       uint16_t cellId,
+                                       uint16_t rnti);
 
   /**
    * \brief Connection established at eNodeB callback function
@@ -154,10 +154,10 @@ private:
    * \param cellId the cell ID
    * \param rnti the RNTI
    */
-  void ConnectionEstablishedEnbCallback (std::string context,
-                                         uint64_t imsi,
-                                         uint16_t cellId,
-                                         uint16_t rnti);
+  void ConnectionEstablishedEnbCallback(std::string context,
+                                        uint64_t imsi,
+                                        uint16_t cellId,
+                                        uint16_t rnti);
 
   /**
    * \brief This callback function is executed when UE context is removed at eNodeB
@@ -166,10 +166,10 @@ private:
    * \param cellId the cell ID
    * \param rnti the RNTI
    */
-  void ConnectionReleaseAtEnbCallback (std::string context,
-                                       uint64_t imsi,
-                                       uint16_t cellId,
-                                       uint16_t rnti);
+  void ConnectionReleaseAtEnbCallback(std::string context,
+                                      uint64_t imsi,
+                                      uint16_t cellId,
+                                      uint16_t rnti);
 
   /**
    * \brief This callback function is executed when UE RRC receives an in-sync or out-of-sync
@@ -177,12 +177,12 @@ private:
    * cellId the cell ID \param type in-sync or out-of-sync indication \param count the number of
    * in-sync or out-of-sync indications
    */
-  void PhySyncDetectionCallback (std::string context,
-                                 uint64_t imsi,
-                                 uint16_t rnti,
-                                 uint16_t cellId,
-                                 std::string type,
-                                 uint8_t count);
+  void PhySyncDetectionCallback(std::string context,
+                                uint64_t imsi,
+                                uint16_t rnti,
+                                uint16_t cellId,
+                                std::string type,
+                                uint8_t count);
 
   /**
    * \brief This callback function is executed when radio link failure is detected
@@ -191,15 +191,14 @@ private:
    * \param rnti the RNTI
    * \param cellId the cell ID
    */
-  void
-  RadioLinkFailureCallback (std::string context, uint64_t imsi, uint16_t cellId, uint16_t rnti);
+  void RadioLinkFailureCallback(std::string context, uint64_t imsi, uint16_t cellId, uint16_t rnti);
 
   /**
    * \brief Jump away function
    *
    * \param UeJumpAwayPositionList A list of positions where UE would jump
    */
-  void JumpAway (Vector UeJumpAwayPositionList);
+  void JumpAway(Vector UeJumpAwayPositionList);
 
   uint32_t m_numEnbs;                    ///< number of eNodeBs
   uint32_t m_numUes;                     ///< number of UEs

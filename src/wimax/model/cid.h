@@ -50,59 +50,59 @@ public:
   };
 
   /// Create a cid of unknown type
-  Cid (void);
+  Cid(void);
   /**
    * Constructor
    *
    * \param cid
    */
-  Cid (uint16_t cid);
-  ~Cid (void);
+  Cid(uint16_t cid);
+  ~Cid(void);
   /**
    * \return the identifier of the cid
    */
-  uint16_t GetIdentifier (void) const;
+  uint16_t GetIdentifier(void) const;
   /**
    * \return true if the cid is a multicast cid, false otherwise
    */
-  bool IsMulticast (void) const;
+  bool IsMulticast(void) const;
   /**
    * \return true if the cid is a broadcast cid, false otherwise
    */
-  bool IsBroadcast (void) const;
+  bool IsBroadcast(void) const;
   /**
    * \return true if the cid is a padding cid, false otherwise
    */
-  bool IsPadding (void) const;
+  bool IsPadding(void) const;
   /**
    * \return true if the cid is an initial ranging cid, false otherwise
    */
-  bool IsInitialRanging (void) const;
+  bool IsInitialRanging(void) const;
   /**
    * \return the broadcast cid
    */
-  static Cid Broadcast (void);
+  static Cid Broadcast(void);
   /**
    * \return the padding cid
    */
-  static Cid Padding (void);
+  static Cid Padding(void);
   /**
    * \return the initial ranging cid
    */
-  static Cid InitialRanging (void);
+  static Cid InitialRanging(void);
 
 private:
   /// allow CidFactory class friend access
   friend class CidFactory;
   /// equality operator
-  friend bool operator== (const Cid& lhs, const Cid& rhs);
+  friend bool operator==(const Cid& lhs, const Cid& rhs);
   uint16_t m_identifier; ///< identiifier
 };
 
-bool operator== (const Cid& lhs, const Cid& rhs);
-bool operator!= (const Cid& lhs, const Cid& rhs);
+bool operator==(const Cid& lhs, const Cid& rhs);
+bool operator!=(const Cid& lhs, const Cid& rhs);
 
-std::ostream& operator<< (std::ostream& os, const Cid& cid);
+std::ostream& operator<<(std::ostream& os, const Cid& cid);
 
 } // namespace ns3
 

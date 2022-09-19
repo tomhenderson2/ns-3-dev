@@ -33,7 +33,7 @@
 namespace ns3
 {
 
-NS_LOG_COMPONENT_DEFINE ("SystemWallClockMs");
+NS_LOG_COMPONENT_DEFINE("SystemWallClockMs");
 
 /**
  * \ingroup system
@@ -43,15 +43,15 @@ class SystemWallClockMsPrivate
 {
 public:
   /** \copydoc SystemWallClockMs::Start() */
-  void Start (void);
+  void Start(void);
   /** \copydoc SystemWallClockMs::End() */
-  int64_t End (void);
+  int64_t End(void);
   /** \copydoc SystemWallClockMs::GetElapsedReal() */
-  int64_t GetElapsedReal (void) const;
+  int64_t GetElapsedReal(void) const;
   /** \copydoc SystemWallClockMs::GetElapsedUser() */
-  int64_t GetElapsedUser (void) const;
+  int64_t GetElapsedUser(void) const;
   /** \copydoc SystemWallClockMs::GetElapsedSystem() */
-  int64_t GetElapsedSystem (void) const;
+  int64_t GetElapsedSystem(void) const;
 
 private:
   std::chrono::system_clock::time_point m_startTime; //!< The wall clock start time.
@@ -60,15 +60,13 @@ private:
   int64_t m_elapsedSystem;                           //!< Elapsed system time, in ms.
 };
 
-void
-SystemWallClockMsPrivate::Start (void)
+void SystemWallClockMsPrivate::Start(void)
 {
-  NS_LOG_FUNCTION (this);
-  m_startTime = std::chrono::system_clock::now ();
+  NS_LOG_FUNCTION(this);
+  m_startTime = std::chrono::system_clock::now();
 }
 
-int64_t
-SystemWallClockMsPrivate::End (void)
+int64_t SystemWallClockMsPrivate::End(void)
 {
   //
   // We need to return the number of milliseconds that have elapsed in some
@@ -96,12 +94,12 @@ SystemWallClockMsPrivate::End (void)
   // time is measured that turns out to be less than a millisecond, we'll just
   // return zero which would, I think, also will be expected.
   //
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
 
-  auto endTime = std::chrono::system_clock::now ();
+  auto endTime = std::chrono::system_clock::now();
 
   std::chrono::duration<double> elapsed_seconds = endTime - m_startTime;
-  m_elapsedReal = std::chrono::duration_cast<std::chrono::milliseconds> (elapsed_seconds).count ();
+  m_elapsedReal = std::chrono::duration_cast<std::chrono::milliseconds>(elapsed_seconds).count();
 
   //
   // Nothing like this in MinGW, for example.
@@ -112,73 +110,65 @@ SystemWallClockMsPrivate::End (void)
   return m_elapsedReal;
 }
 
-int64_t
-SystemWallClockMsPrivate::GetElapsedReal (void) const
+int64_t SystemWallClockMsPrivate::GetElapsedReal(void) const
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
   return m_elapsedReal;
 }
 
-int64_t
-SystemWallClockMsPrivate::GetElapsedUser (void) const
+int64_t SystemWallClockMsPrivate::GetElapsedUser(void) const
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
   return m_elapsedUser;
 }
 
-int64_t
-SystemWallClockMsPrivate::GetElapsedSystem (void) const
+int64_t SystemWallClockMsPrivate::GetElapsedSystem(void) const
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
   return m_elapsedSystem;
 }
 
-SystemWallClockMs::SystemWallClockMs ()
-    : m_priv (new SystemWallClockMsPrivate ())
+SystemWallClockMs::SystemWallClockMs()
+    : m_priv(new SystemWallClockMsPrivate())
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
 }
 
-SystemWallClockMs::~SystemWallClockMs ()
+SystemWallClockMs::~SystemWallClockMs()
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
   delete m_priv;
   m_priv = 0;
 }
 
-void
-SystemWallClockMs::Start (void)
+void SystemWallClockMs::Start(void)
 {
-  NS_LOG_FUNCTION (this);
-  m_priv->Start ();
+  NS_LOG_FUNCTION(this);
+  m_priv->Start();
 }
 
-int64_t
-SystemWallClockMs::End (void)
+int64_t SystemWallClockMs::End(void)
 {
-  NS_LOG_FUNCTION (this);
-  return m_priv->End ();
+  NS_LOG_FUNCTION(this);
+  return m_priv->End();
 }
 
-int64_t
-SystemWallClockMs::GetElapsedReal (void) const
+int64_t SystemWallClockMs::GetElapsedReal(void) const
 {
-  NS_LOG_FUNCTION (this);
-  return m_priv->GetElapsedReal ();
+  NS_LOG_FUNCTION(this);
+  return m_priv->GetElapsedReal();
 }
 
-int64_t
-SystemWallClockMs::GetElapsedUser (void) const
+int64_t SystemWallClockMs::GetElapsedUser(void) const
 {
-  NS_LOG_FUNCTION (this);
-  return m_priv->GetElapsedUser ();
+  NS_LOG_FUNCTION(this);
+  return m_priv->GetElapsedUser();
 }
 
-int64_t
-SystemWallClockMs::GetElapsedSystem (void) const
+int64_t SystemWallClockMs::GetElapsedSystem(void) const
 {
-  NS_LOG_FUNCTION (this);
-  return m_priv->GetElapsedSystem ();
+  NS_LOG_FUNCTION(this);
+  return m_priv->GetElapsedSystem();
 }
 
 } // namespace ns3

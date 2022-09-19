@@ -54,149 +54,139 @@ class TrickleTimerTestCase : public TestCase
 {
 public:
   /** Constructor. */
-  TrickleTimerTestCase ();
-  virtual void DoRun (void);
+  TrickleTimerTestCase();
+  virtual void DoRun(void);
   /**
    * Function to invoke when TrickleTimer expires.
    */
-  void ExpireTimer (void);
+  void ExpireTimer(void);
   std::vector<Time> m_expiredTimes; //!< Time when TrickleTimer expired
 
   /**
    * Function to signal that the transient is over
    */
-  void TransientOver (void);
+  void TransientOver(void);
 
   /**
    * Test the steady-state
    * \param unit Minimum interval
    */
-  void TestSteadyState (Time unit);
+  void TestSteadyState(Time unit);
 
   /**
    * Test the redundancy suppression
    * \param unit Minimum interval
    */
-  void TestRedundancy (Time unit);
+  void TestRedundancy(Time unit);
 
   /**
    * Inject in the timer a consistent event
    * \param interval Interval
    * \param tricklePtr Pointer to the TrickleTimer
    */
-  void ConsistentEvent (Time interval, TrickleTimer* tricklePtr);
+  void ConsistentEvent(Time interval, TrickleTimer* tricklePtr);
 
   bool m_enableDataCollection; //!< Collect data if true
 };
 
-TrickleTimerTestCase::TrickleTimerTestCase ()
-    : TestCase ("Check the Trickle Timer algorithm")
+TrickleTimerTestCase::TrickleTimerTestCase()
+    : TestCase("Check the Trickle Timer algorithm")
 {
 }
 
-void
-TrickleTimerTestCase::ExpireTimer (void)
+void TrickleTimerTestCase::ExpireTimer(void)
 {
   if (m_enableDataCollection == false)
-    {
-      return;
-    }
+  {
+    return;
+  }
 
-  m_expiredTimes.push_back (Simulator::Now ());
+  m_expiredTimes.push_back(Simulator::Now());
 }
 
-void
-TrickleTimerTestCase::TransientOver (void)
+void TrickleTimerTestCase::TransientOver(void)
 {
   m_enableDataCollection = true;
 }
 
-void
-TrickleTimerTestCase::TestSteadyState (Time unit)
+void TrickleTimerTestCase::TestSteadyState(Time unit)
 {
-  m_expiredTimes.clear ();
+  m_expiredTimes.clear();
   m_enableDataCollection = false;
 
-  TrickleTimer trickle (unit, 4, 1);
-  trickle.SetFunction (&TrickleTimerTestCase::ExpireTimer, this);
-  trickle.Enable ();
+  TrickleTimer trickle(unit, 4, 1);
+  trickle.SetFunction(&TrickleTimerTestCase::ExpireTimer, this);
+  trickle.Enable();
   // We reset the timer to force the interval to the minimum
-  trickle.Reset ();
+  trickle.Reset();
 
-  NS_TEST_EXPECT_MSG_EQ (trickle.GetDoublings (),
-                         4,
-                         "The doublings re-compute mechanism is not working.");
+  NS_TEST_EXPECT_MSG_EQ(trickle.GetDoublings(),
+                        4,
+                        "The doublings re-compute mechanism is not working.");
 
   // The transient is over at (exp2(doublings +1) -1) * MinInterval (worst case).
-  Simulator::Schedule (unit * 31, &TrickleTimerTestCase::TransientOver, this);
+  Simulator::Schedule(unit * 31, &TrickleTimerTestCase::TransientOver, this);
 
-  Simulator::Stop (unit * 50000);
+  Simulator::Stop(unit * 50000);
 
-  Simulator::Run ();
-  Simulator::Destroy ();
+  Simulator::Run();
+  Simulator::Destroy();
 
   std::vector<Time> expirationFrequency;
 
-  expirationFrequency.resize (m_expiredTimes.size ());
-  std::adjacent_difference (m_expiredTimes.begin (),
-                            m_expiredTimes.end (),
-                            expirationFrequency.begin ());
-  expirationFrequency.erase (expirationFrequency.begin ());
+  expirationFrequency.resize(m_expiredTimes.size());
+  std::adjacent_difference(m_expiredTimes.begin(),
+                           m_expiredTimes.end(),
+                           expirationFrequency.begin());
+  expirationFrequency.erase(expirationFrequency.begin());
 
-  int64x64_t min
-      = (*std::min_element (expirationFrequency.begin (), expirationFrequency.end ())) / unit;
-  int64x64_t max
-      = (*std::max_element (expirationFrequency.begin (), expirationFrequency.end ())) / unit;
+  int64x64_t min =
+      (*std::min_element(expirationFrequency.begin(), expirationFrequency.end())) / unit;
+  int64x64_t max =
+      (*std::max_element(expirationFrequency.begin(), expirationFrequency.end())) / unit;
 
-  NS_TEST_EXPECT_MSG_GT_OR_EQ (min.GetDouble (), 8, "Timer did fire too fast ??");
-  NS_TEST_EXPECT_MSG_LT_OR_EQ (max.GetDouble (), 24, "Timer did fire too slow ??");
+  NS_TEST_EXPECT_MSG_GT_OR_EQ(min.GetDouble(), 8, "Timer did fire too fast ??");
+  NS_TEST_EXPECT_MSG_LT_OR_EQ(max.GetDouble(), 24, "Timer did fire too slow ??");
 }
 
-void
-TrickleTimerTestCase::TestRedundancy (Time unit)
+void TrickleTimerTestCase::TestRedundancy(Time unit)
 {
-  m_expiredTimes.clear ();
+  m_expiredTimes.clear();
   m_enableDataCollection = false;
 
-  TrickleTimer trickle (unit, 4, 1);
-  trickle.SetFunction (&TrickleTimerTestCase::ExpireTimer, this);
-  trickle.Enable ();
+  TrickleTimer trickle(unit, 4, 1);
+  trickle.SetFunction(&TrickleTimerTestCase::ExpireTimer, this);
+  trickle.Enable();
   // We reset the timer to force the interval to the minimum
-  trickle.Reset ();
+  trickle.Reset();
 
-  NS_TEST_EXPECT_MSG_EQ (trickle.GetDoublings (),
-                         4,
-                         "The doublings re-compute mechanism is not working.");
+  NS_TEST_EXPECT_MSG_EQ(trickle.GetDoublings(),
+                        4,
+                        "The doublings re-compute mechanism is not working.");
 
   // The transient is over at (exp2(doublings +1) -1) * MinInterval (worst case).
-  Simulator::Schedule (unit * 31, &TrickleTimerTestCase::TransientOver, this);
-  Simulator::Schedule (unit * 31, &TrickleTimerTestCase::ConsistentEvent, this, unit * 8, &trickle);
+  Simulator::Schedule(unit * 31, &TrickleTimerTestCase::TransientOver, this);
+  Simulator::Schedule(unit * 31, &TrickleTimerTestCase::ConsistentEvent, this, unit * 8, &trickle);
 
-  Simulator::Stop (unit * 50000);
+  Simulator::Stop(unit * 50000);
 
-  Simulator::Run ();
-  Simulator::Destroy ();
+  Simulator::Run();
+  Simulator::Destroy();
 
-  NS_TEST_EXPECT_MSG_EQ (m_expiredTimes.size (), 0, "Timer did fire while being suppressed ??");
+  NS_TEST_EXPECT_MSG_EQ(m_expiredTimes.size(), 0, "Timer did fire while being suppressed ??");
 }
 
-void
-TrickleTimerTestCase::ConsistentEvent (Time interval, TrickleTimer* tricklePtr)
+void TrickleTimerTestCase::ConsistentEvent(Time interval, TrickleTimer* tricklePtr)
 {
-  tricklePtr->ConsistentEvent ();
-  Simulator::Schedule (interval,
-                       &TrickleTimerTestCase::ConsistentEvent,
-                       this,
-                       interval,
-                       tricklePtr);
+  tricklePtr->ConsistentEvent();
+  Simulator::Schedule(interval, &TrickleTimerTestCase::ConsistentEvent, this, interval, tricklePtr);
 }
 
-void
-TrickleTimerTestCase::DoRun (void)
+void TrickleTimerTestCase::DoRun(void)
 {
-  TestSteadyState (Time (1));
-  TestSteadyState (Seconds (1));
-  TestRedundancy (Seconds (1));
+  TestSteadyState(Time(1));
+  TestSteadyState(Seconds(1));
+  TestRedundancy(Seconds(1));
 }
 
 /**
@@ -207,10 +197,10 @@ class TrickleTimerTestSuite : public TestSuite
 {
 public:
   /** Constructor. */
-  TrickleTimerTestSuite ()
-      : TestSuite ("trickle-timer")
+  TrickleTimerTestSuite()
+      : TestSuite("trickle-timer")
   {
-    AddTestCase (new TrickleTimerTestCase ());
+    AddTestCase(new TrickleTimerTestCase());
   }
 };
 

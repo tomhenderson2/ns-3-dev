@@ -34,29 +34,29 @@ namespace ns3
 class FileConfig
 {
 public:
-  virtual ~FileConfig ();
+  virtual ~FileConfig();
   /**
    * Set the file name
    * \param filename the filename
    */
-  virtual void SetFilename (std::string filename) = 0;
+  virtual void SetFilename(std::string filename) = 0;
   /**
    * Set if to save deprecated attributes
    * \param saveDeprecated the deprecated attributes save policy
    */
-  void SetSaveDeprecated (bool saveDeprecated);
+  void SetSaveDeprecated(bool saveDeprecated);
   /**
    * Load or save the default values
    */
-  virtual void Default (void) = 0;
+  virtual void Default(void) = 0;
   /**
    * Load or save the global values
    */
-  virtual void Global (void) = 0;
+  virtual void Global(void) = 0;
   /**
    * Load or save the attributes values
    */
-  virtual void Attributes (void) = 0;
+  virtual void Attributes(void) = 0;
 
 protected:
   bool m_saveDeprecated; ///< save deprecated attributes
@@ -69,12 +69,12 @@ protected:
 class NoneFileConfig : public FileConfig
 {
 public:
-  NoneFileConfig ();
-  virtual ~NoneFileConfig ();
-  virtual void SetFilename (std::string filename);
-  virtual void Default (void);
-  virtual void Global (void);
-  virtual void Attributes (void);
+  NoneFileConfig();
+  virtual ~NoneFileConfig();
+  virtual void SetFilename(std::string filename);
+  virtual void Default(void);
+  virtual void Global(void);
+  virtual void Attributes(void);
 };
 
 } // namespace ns3

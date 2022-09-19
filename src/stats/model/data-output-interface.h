@@ -40,34 +40,34 @@ s */
 class DataOutputInterface : public Object
 {
 public:
-  DataOutputInterface ();
-  virtual ~DataOutputInterface ();
+  DataOutputInterface();
+  virtual ~DataOutputInterface();
 
   /**
    * Register this type.
    * \return The TypeId.
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
   /**
    * Outputs information from the provided DataCollector
    * \param dc DataCollector object
    */
-  virtual void Output (DataCollector& dc) = 0;
+  virtual void Output(DataCollector& dc) = 0;
 
   /**
    * Sets the DataOutputInterface prefix to the provided prefix
    * \param prefix prefix as a string
    */
-  void SetFilePrefix (const std::string prefix);
+  void SetFilePrefix(const std::string prefix);
   /**
    * Gets the file prefix of the DataOutputInterface
    * \return File prefix as a string
    */
-  std::string GetFilePrefix () const;
+  std::string GetFilePrefix() const;
 
 protected:
-  virtual void DoDispose ();
+  virtual void DoDispose();
 
   std::string m_filePrefix; //!< File prefix for the DataOutputInterface
 
@@ -86,7 +86,7 @@ public:
   /**
    * Destructor
    */
-  virtual ~DataOutputCallback ()
+  virtual ~DataOutputCallback()
   {
   }
 
@@ -96,9 +96,9 @@ public:
    * \param variable Name of the variable for which statistics are being provided
    * \param statSum Pointer to a StatisticalSummary object
    */
-  virtual void
-  OutputStatistic (std::string key, std::string variable, const StatisticalSummary* statSum)
-      = 0;
+  virtual void OutputStatistic(std::string key,
+                               std::string variable,
+                               const StatisticalSummary* statSum) = 0;
 
   /**
    * Associates the integer value with the variable name for a specific output format
@@ -106,7 +106,7 @@ public:
    * \param variable Name of the variable for which statistics are being provided
    * \param val Value to be stored
    */
-  virtual void OutputSingleton (std::string key, std::string variable, int val) = 0;
+  virtual void OutputSingleton(std::string key, std::string variable, int val) = 0;
 
   /**
    * Associates the uint32_t value with the variable name for a specific output format
@@ -114,7 +114,7 @@ public:
    * \param variable Name of the variable for which statistics are being provided
    * \param val Value to be stored
    */
-  virtual void OutputSingleton (std::string key, std::string variable, uint32_t val) = 0;
+  virtual void OutputSingleton(std::string key, std::string variable, uint32_t val) = 0;
 
   /**
    * Associates the double value with the variable name for a specific output format
@@ -122,7 +122,7 @@ public:
    * \param variable Name of the variable for which statistics are being provided
    * \param val Value to be stored
    */
-  virtual void OutputSingleton (std::string key, std::string variable, double val) = 0;
+  virtual void OutputSingleton(std::string key, std::string variable, double val) = 0;
 
   /**
    * Associates the string value with the variable name for a specific output format
@@ -130,7 +130,7 @@ public:
    * \param variable Name of the variable for which statistics are being provided
    * \param val Value to be stored
    */
-  virtual void OutputSingleton (std::string key, std::string variable, std::string val) = 0;
+  virtual void OutputSingleton(std::string key, std::string variable, std::string val) = 0;
 
   /**
    * Associates the Time value with the variable name for a specific output format
@@ -138,7 +138,7 @@ public:
    * \param variable Name of the variable for which statistics are being provided
    * \param val Value to be stored
    */
-  virtual void OutputSingleton (std::string key, std::string variable, Time val) = 0;
+  virtual void OutputSingleton(std::string key, std::string variable, Time val) = 0;
   // end class DataOutputCallback
 };
 

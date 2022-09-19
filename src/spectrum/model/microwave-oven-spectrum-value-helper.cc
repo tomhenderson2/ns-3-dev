@@ -25,7 +25,7 @@
 namespace ns3
 {
 
-NS_LOG_COMPONENT_DEFINE ("MicrowaveOvenSpectrumValue");
+NS_LOG_COMPONENT_DEFINE("MicrowaveOvenSpectrumValue");
 
 /// Spectrum model for the 5MHz model (model #2)
 static Ptr<SpectrumModel> g_MicrowaveOvenSpectrumModel5Mhz;
@@ -39,20 +39,20 @@ static Ptr<SpectrumModel> g_MicrowaveOvenSpectrumModel6Mhz;
 static class MicrowaveOvenSpectrumModel5MhzInitializer
 {
 public:
-  MicrowaveOvenSpectrumModel5MhzInitializer ()
+  MicrowaveOvenSpectrumModel5MhzInitializer()
   {
-    NS_LOG_FUNCTION (this);
+    NS_LOG_FUNCTION(this);
     Bands bands;
     for (double fl = 2400e6; fl < 2499e6; fl += 5e6)
-      {
-        BandInfo bi;
-        bi.fl = fl;
-        bi.fc = fl + 5e6;
-        bi.fh = fl + 10e6;
-        bands.push_back (bi);
-      }
-    NS_LOG_LOGIC ("bands.size () :" << bands.size ());
-    g_MicrowaveOvenSpectrumModel5Mhz = Create<SpectrumModel> (bands);
+    {
+      BandInfo bi;
+      bi.fl = fl;
+      bi.fc = fl + 5e6;
+      bi.fh = fl + 10e6;
+      bands.push_back(bi);
+    }
+    NS_LOG_LOGIC("bands.size () :" << bands.size());
+    g_MicrowaveOvenSpectrumModel5Mhz = Create<SpectrumModel>(bands);
   }
 } g_MicrowaveOvenSpectrumModel5MhzInitializerInstance; //!< MWO model #2
 
@@ -63,27 +63,26 @@ public:
 static class MicrowaveOvenSpectrumModel6MhzInitializer
 {
 public:
-  MicrowaveOvenSpectrumModel6MhzInitializer ()
+  MicrowaveOvenSpectrumModel6MhzInitializer()
   {
-    NS_LOG_FUNCTION (this);
+    NS_LOG_FUNCTION(this);
     Bands bands;
     for (double fl = 2360e6; fl < 2479e6; fl += 6e6)
-      {
-        BandInfo bi;
-        bi.fl = fl;
-        bi.fc = fl + 6e6;
-        bi.fh = fl + 12e6;
-        bands.push_back (bi);
-      }
-    NS_LOG_LOGIC ("bands.size () :" << bands.size ());
-    g_MicrowaveOvenSpectrumModel6Mhz = Create<SpectrumModel> (bands);
+    {
+      BandInfo bi;
+      bi.fl = fl;
+      bi.fc = fl + 6e6;
+      bi.fh = fl + 12e6;
+      bands.push_back(bi);
+    }
+    NS_LOG_LOGIC("bands.size () :" << bands.size());
+    g_MicrowaveOvenSpectrumModel6Mhz = Create<SpectrumModel>(bands);
   }
 } g_MicrowaveOvenSpectrumModel6MhzInitializerInstance; //!< MWO model #1
 
-Ptr<SpectrumValue>
-MicrowaveOvenSpectrumValueHelper::CreatePowerSpectralDensityMwo1 ()
+Ptr<SpectrumValue> MicrowaveOvenSpectrumValueHelper::CreatePowerSpectralDensityMwo1()
 {
-  Ptr<SpectrumValue> psd = Create<SpectrumValue> (g_MicrowaveOvenSpectrumModel6Mhz);
+  Ptr<SpectrumValue> psd = Create<SpectrumValue>(g_MicrowaveOvenSpectrumModel6Mhz);
 
   // values from this paper:
   // Tanim M. Taher, Matthew J. Misurac, Joseph L. LoCicero, and Donald R. Ucci,
@@ -116,13 +115,12 @@ MicrowaveOvenSpectrumValueHelper::CreatePowerSpectralDensityMwo1 ()
   (*psd)[19] = -67.5;
 
   // convert to W/Hz
-  (*psd) = Pow (10.0, ((*psd) - 30) / 10.0);
+  (*psd) = Pow(10.0, ((*psd) - 30) / 10.0);
 
   return psd;
 }
 
-Ptr<SpectrumValue>
-MicrowaveOvenSpectrumValueHelper::CreatePowerSpectralDensityMwo2 ()
+Ptr<SpectrumValue> MicrowaveOvenSpectrumValueHelper::CreatePowerSpectralDensityMwo2()
 {
   // values from this paper:
   // Tanim M. Taher, Matthew J. Misurac, Joseph L. LoCicero, and Donald R. Ucci,
@@ -133,7 +131,7 @@ MicrowaveOvenSpectrumValueHelper::CreatePowerSpectralDensityMwo2 ()
   // two samples per division. The values used here are an approximation
   // of what appears in the figure.
 
-  Ptr<SpectrumValue> psd = Create<SpectrumValue> (g_MicrowaveOvenSpectrumModel5Mhz);
+  Ptr<SpectrumValue> psd = Create<SpectrumValue>(g_MicrowaveOvenSpectrumModel5Mhz);
 
   (*psd)[0] = -68;
   (*psd)[1] = -68;
@@ -157,7 +155,7 @@ MicrowaveOvenSpectrumValueHelper::CreatePowerSpectralDensityMwo2 ()
   (*psd)[19] = -68;
 
   // convert to W/Hz
-  (*psd) = Pow (10.0, ((*psd) - 30) / 10.0);
+  (*psd) = Pow(10.0, ((*psd) - 30) / 10.0);
 
   return psd;
 }

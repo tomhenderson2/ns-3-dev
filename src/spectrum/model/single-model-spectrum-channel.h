@@ -38,28 +38,28 @@ namespace ns3
 class SingleModelSpectrumChannel : public SpectrumChannel
 {
 public:
-  SingleModelSpectrumChannel ();
+  SingleModelSpectrumChannel();
 
   /**
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
   // inherited from SpectrumChannel
-  virtual void RemoveRx (Ptr<SpectrumPhy> phy);
-  virtual void AddRx (Ptr<SpectrumPhy> phy);
-  virtual void StartTx (Ptr<SpectrumSignalParameters> params);
+  virtual void RemoveRx(Ptr<SpectrumPhy> phy);
+  virtual void AddRx(Ptr<SpectrumPhy> phy);
+  virtual void StartTx(Ptr<SpectrumSignalParameters> params);
 
   // inherited from Channel
-  virtual std::size_t GetNDevices (void) const;
-  virtual Ptr<NetDevice> GetDevice (std::size_t i) const;
+  virtual std::size_t GetNDevices(void) const;
+  virtual Ptr<NetDevice> GetDevice(std::size_t i) const;
 
   /// Container: SpectrumPhy objects
   typedef std::vector<Ptr<SpectrumPhy>> PhyList;
 
 private:
-  virtual void DoDispose ();
+  virtual void DoDispose();
 
   /**
    * Used internally to reschedule transmission after the propagation delay.
@@ -67,7 +67,7 @@ private:
    * \param params
    * \param receiver
    */
-  void StartRx (Ptr<SpectrumSignalParameters> params, Ptr<SpectrumPhy> receiver);
+  void StartRx(Ptr<SpectrumSignalParameters> params, Ptr<SpectrumPhy> receiver);
 
   /**
    * List of SpectrumPhy instances attached to the channel.

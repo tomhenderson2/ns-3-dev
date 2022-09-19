@@ -53,19 +53,19 @@ public:
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId ();
-  TimeProbe ();
-  virtual ~TimeProbe ();
+  static TypeId GetTypeId();
+  TimeProbe();
+  virtual ~TimeProbe();
 
   /**
    * \return the most recent value (units of seconds)
    */
-  double GetValue (void) const;
+  double GetValue(void) const;
 
   /**
    * \param value set the traced Time to a new value
    */
-  void SetValue (Time value);
+  void SetValue(Time value);
 
   /**
    * \brief Set a probe value by its name in the Config system
@@ -73,7 +73,7 @@ public:
    * \param path Config path to access the probe
    * \param value set the traced Time to a new value
    */
-  static void SetValueByPath (std::string path, Time value);
+  static void SetValueByPath(std::string path, Time value);
 
   /**
    * \brief connect to a trace source attribute provided by a given object
@@ -82,7 +82,7 @@ public:
    * \param obj ns3::Object to connect to
    * \return true if the trace source was successfully connected
    */
-  virtual bool ConnectByObject (std::string traceSource, Ptr<Object> obj);
+  virtual bool ConnectByObject(std::string traceSource, Ptr<Object> obj);
 
   /**
    * \brief connect to a trace source provided by a config path
@@ -92,7 +92,7 @@ public:
    * Note, if an invalid path is provided, the probe will not be connected
    * to anything.
    */
-  virtual void ConnectByPath (std::string path);
+  virtual void ConnectByPath(std::string path);
 
 private:
   /**
@@ -101,7 +101,7 @@ private:
    * \param oldData previous value of the Time
    * \param newData new value of the Time
    */
-  void TraceSink (Time oldData, Time newData);
+  void TraceSink(Time oldData, Time newData);
 
   TracedValue<double> m_output; //!< Output trace source.
 };

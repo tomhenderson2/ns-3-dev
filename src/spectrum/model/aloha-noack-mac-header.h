@@ -40,34 +40,34 @@ public:
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
-  virtual TypeId GetInstanceTypeId (void) const;
-  virtual uint32_t GetSerializedSize (void) const;
-  virtual void Serialize (Buffer::Iterator start) const;
-  virtual uint32_t Deserialize (Buffer::Iterator start);
-  virtual void Print (std::ostream& os) const;
+  static TypeId GetTypeId(void);
+  virtual TypeId GetInstanceTypeId(void) const;
+  virtual uint32_t GetSerializedSize(void) const;
+  virtual void Serialize(Buffer::Iterator start) const;
+  virtual uint32_t Deserialize(Buffer::Iterator start);
+  virtual void Print(std::ostream& os) const;
 
   /**
    * Set the source address
    * \param source the source address
    */
-  void SetSource (Mac48Address source);
+  void SetSource(Mac48Address source);
   /**
    * Set the destination address
    * \param destination the destination address
    */
-  void SetDestination (Mac48Address destination);
+  void SetDestination(Mac48Address destination);
 
   /**
    * Get the source address
    * \returns the source address
    */
-  Mac48Address GetSource () const;
+  Mac48Address GetSource() const;
   /**
    * Get the destination address
    * \returns the destination address
    */
-  Mac48Address GetDestination () const;
+  Mac48Address GetDestination() const;
 
 private:
   Mac48Address m_source;      //!< source address

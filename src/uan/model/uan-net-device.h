@@ -59,111 +59,111 @@ public:
    * Register this type.
    * \return The TypeId.
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
   /** Default constructor */
-  UanNetDevice ();
+  UanNetDevice();
   /** Dummy destructor, DoDispose. */
-  virtual ~UanNetDevice ();
+  virtual ~UanNetDevice();
 
   /**
    * Set the MAC layer for this device.
    *
    * \param mac The MAC layer.
    */
-  void SetMac (Ptr<UanMac> mac);
+  void SetMac(Ptr<UanMac> mac);
 
   /**
    * Set the Phy layer for this device.
    *
    * \param phy The PHY layer.
    */
-  void SetPhy (Ptr<UanPhy> phy);
+  void SetPhy(Ptr<UanPhy> phy);
 
   /**
    * Attach a channel.
    *
    * \param channel The channel.
    */
-  void SetChannel (Ptr<UanChannel> channel);
+  void SetChannel(Ptr<UanChannel> channel);
 
   /**
    * Get the MAC used by this device.
    *
    * \return The MAC.
    */
-  Ptr<UanMac> GetMac (void) const;
+  Ptr<UanMac> GetMac(void) const;
 
   /**
    * Get the Phy used by this device.
    *
    * \return The Phy.
    */
-  Ptr<UanPhy> GetPhy (void) const;
+  Ptr<UanPhy> GetPhy(void) const;
 
   /**
    * Get the transducer associated with this device.
    *
    * \return The transducer.
    */
-  Ptr<UanTransducer> GetTransducer (void) const;
+  Ptr<UanTransducer> GetTransducer(void) const;
   /**
    * Set the transdcuer used by this device.
    *
    * \param trans The transducer.
    */
-  void SetTransducer (Ptr<UanTransducer> trans);
+  void SetTransducer(Ptr<UanTransducer> trans);
 
   /** Clear all pointer references. */
-  void Clear (void);
+  void Clear(void);
 
   /**
    * Set the Phy SLEEP mode.
    *
    * \param sleep SLEEP on or off.
    */
-  void SetSleepMode (bool sleep);
+  void SetSleepMode(bool sleep);
 
   // Inherited methods
-  virtual void SetIfIndex (const uint32_t index);
-  virtual uint32_t GetIfIndex (void) const;
-  virtual Ptr<Channel> GetChannel (void) const;
-  virtual Address GetAddress (void) const;
-  virtual bool SetMtu (const uint16_t mtu);
-  virtual uint16_t GetMtu (void) const;
-  virtual bool IsLinkUp (void) const;
-  virtual bool IsBroadcast (void) const;
-  virtual Address GetBroadcast (void) const;
-  virtual bool IsMulticast (void) const;
-  virtual Address GetMulticast (Ipv4Address multicastGroup) const;
-  virtual Address GetMulticast (Ipv6Address addr) const;
-  virtual bool IsBridge (void) const;
-  virtual bool IsPointToPoint (void) const;
-  virtual bool Send (Ptr<Packet> packet, const Address& dest, uint16_t protocolNumber);
-  virtual bool SendFrom (Ptr<Packet> packet,
-                         const Address& source,
-                         const Address& dest,
-                         uint16_t protocolNumber);
-  virtual Ptr<Node> GetNode (void) const;
-  virtual void SetNode (Ptr<Node> node);
-  virtual bool NeedsArp (void) const;
-  virtual void SetReceiveCallback (NetDevice::ReceiveCallback cb);
-  virtual void SetPromiscReceiveCallback (PromiscReceiveCallback cb);
-  virtual bool SupportsSendFrom (void) const;
-  virtual void AddLinkChangeCallback (Callback<void> callback);
-  virtual void SetAddress (Address address);
+  virtual void SetIfIndex(const uint32_t index);
+  virtual uint32_t GetIfIndex(void) const;
+  virtual Ptr<Channel> GetChannel(void) const;
+  virtual Address GetAddress(void) const;
+  virtual bool SetMtu(const uint16_t mtu);
+  virtual uint16_t GetMtu(void) const;
+  virtual bool IsLinkUp(void) const;
+  virtual bool IsBroadcast(void) const;
+  virtual Address GetBroadcast(void) const;
+  virtual bool IsMulticast(void) const;
+  virtual Address GetMulticast(Ipv4Address multicastGroup) const;
+  virtual Address GetMulticast(Ipv6Address addr) const;
+  virtual bool IsBridge(void) const;
+  virtual bool IsPointToPoint(void) const;
+  virtual bool Send(Ptr<Packet> packet, const Address& dest, uint16_t protocolNumber);
+  virtual bool SendFrom(Ptr<Packet> packet,
+                        const Address& source,
+                        const Address& dest,
+                        uint16_t protocolNumber);
+  virtual Ptr<Node> GetNode(void) const;
+  virtual void SetNode(Ptr<Node> node);
+  virtual bool NeedsArp(void) const;
+  virtual void SetReceiveCallback(NetDevice::ReceiveCallback cb);
+  virtual void SetPromiscReceiveCallback(PromiscReceiveCallback cb);
+  virtual bool SupportsSendFrom(void) const;
+  virtual void AddLinkChangeCallback(Callback<void> callback);
+  virtual void SetAddress(Address address);
 
   /**
    * Get the Tx mode index (Modulation type).
    * \return the Tx mode index
    */
-  uint32_t GetTxModeIndex ();
+  uint32_t GetTxModeIndex();
 
   /**
    * Set the Tx mode index (Modulation type).
    * \param txModeIndex the Tx mode index
    */
-  void SetTxModeIndex (uint32_t txModeIndex);
+  void SetTxModeIndex(uint32_t txModeIndex);
 
   /**
    * TracedCallback signature for MAC send/receive events.
@@ -171,7 +171,7 @@ public:
    * \param [in] packet The Packet.
    * \param [in] address The source address.
    */
-  typedef void (*RxTxTracedCallback) (Ptr<const Packet> packet, Mac8Address address);
+  typedef void (*RxTxTracedCallback)(Ptr<const Packet> packet, Mac8Address address);
 
 private:
   /**
@@ -181,10 +181,10 @@ private:
    * \param src The source address.
    * \param protocolNumber The layer 3 protocol number.
    */
-  virtual void ForwardUp (Ptr<Packet> pkt, uint16_t protocolNumber, const Mac8Address& src);
+  virtual void ForwardUp(Ptr<Packet> pkt, uint16_t protocolNumber, const Mac8Address& src);
 
   /** \return The channel attached to this device. */
-  Ptr<UanChannel> DoGetChannel (void) const;
+  Ptr<UanChannel> DoGetChannel(void) const;
 
   Ptr<UanTransducer> m_trans; //!< The Transducer attached to this device.
   Ptr<Node> m_node;           //!< The node hosting this device.
@@ -208,8 +208,8 @@ private:
   bool m_cleared;
 
 protected:
-  virtual void DoDispose (void);
-  virtual void DoInitialize (void);
+  virtual void DoDispose(void);
+  virtual void DoInitialize(void);
 }; // class UanNetDevice
 
 } // namespace ns3

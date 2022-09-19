@@ -51,16 +51,15 @@ int gVerbose = 0;
  * \param magic_number A verification number to verify the caller is talking to the
  * right process.
  */
-void
-SendSocket (const char* path, int fd, const int magic_number)
+void SendSocket(const char* path, int fd, const int magic_number)
 {
   //
   // Open a Unix (local interprocess) socket to call back to the emu net
   // device.
   //
-  LOG ("Create Unix socket");
-  int sock = socket (PF_UNIX, SOCK_DGRAM, 0);
-  ABORT_IF (sock == -1, "Unable to open socket", 1);
+  LOG("Create Unix socket");
+  int sock = socket(PF_UNIX, SOCK_DGRAM, 0);
+  ABORT_IF(sock == -1, "Unable to open socket", 1);
 
   //
   // We have this string called path, which is really a hex representation
@@ -72,15 +71,15 @@ SendSocket (const char* path, int fd, const int magic_number)
   socklen_t clientAddrLen;
   struct sockaddr_un clientAddr;
 
-  LOG ("Decode address " << path);
-  bool rc = ns3::StringToBuffer (path, (uint8_t*)&clientAddr, &clientAddrLen);
-  ABORT_IF (rc == false, "Unable to decode path", 0);
+  LOG("Decode address " << path);
+  bool rc = ns3::StringToBuffer(path, (uint8_t*)&clientAddr, &clientAddrLen);
+  ABORT_IF(rc == false, "Unable to decode path", 0);
 
-  LOG ("Connect");
-  int status = connect (sock, (struct sockaddr*)&clientAddr, clientAddrLen);
-  ABORT_IF (status == -1, "Unable to connect to emu device", 1);
+  LOG("Connect");
+  int status = connect(sock, (struct sockaddr*)&clientAddr, clientAddrLen);
+  ABORT_IF(status == -1, "Unable to connect to emu device", 1);
 
-  LOG ("Connected");
+  LOG("Connected");
 
   //
   // This is arcane enough that a few words are worthwhile to explain what's
@@ -101,7 +100,7 @@ SendSocket (const char* path, int fd, const int magic_number)
   struct iovec iov;
   uint32_t magic = magic_number;
   iov.iov_base = &magic;
-  iov.iov_len = sizeof (magic);
+  iov.iov_len = sizeof(magic);
 
   //
   // The CMSG macros you'll see below are used to create and access control
@@ -114,8 +113,8 @@ SendSocket (const char* path, int fd, const int magic_number)
   // an "ancillary element" but the msghdr uses the control message termimology
   // so we call it "control."
   //
-  size_t msg_size = sizeof (int);
-  char control[CMSG_SPACE (msg_size)];
+  size_t msg_size = sizeof(int);
+  char control[CMSG_SPACE(msg_size)];
 
   //
   // There is a msghdr that is used to minimize the number of parameters
@@ -134,7 +133,7 @@ SendSocket (const char* path, int fd, const int magic_number)
   msg.msg_iov = &iov;
   msg.msg_iovlen = 1;
   msg.msg_control = control;
-  msg.msg_controllen = sizeof (control);
+  msg.msg_controllen = sizeof(control);
   msg.msg_flags = 0;
 
   //
@@ -149,10 +148,10 @@ SendSocket (const char* path, int fd, const int magic_number)
   // the whole package we're sending.
   //
   struct cmsghdr* cmsg;
-  cmsg = CMSG_FIRSTHDR (&msg);
+  cmsg = CMSG_FIRSTHDR(&msg);
   cmsg->cmsg_level = SOL_SOCKET;
   cmsg->cmsg_type = SCM_RIGHTS;
-  cmsg->cmsg_len = CMSG_LEN (msg_size);
+  cmsg->cmsg_len = CMSG_LEN(msg_size);
   //
   // We also have to update the controllen in case other stuff is actually
   // in there we may not be aware of (due to macros).
@@ -163,16 +162,16 @@ SendSocket (const char* path, int fd, const int magic_number)
   // Finally, we get a pointer to the start of the ancillary data array and
   // put our file descriptor in.
   //
-  int* fdptr = (int*)(CMSG_DATA (cmsg));
+  int* fdptr = (int*)(CMSG_DATA(cmsg));
   *fdptr = fd; //
 
   //
   // Actually send the file descriptor back to the emulated net device.
   //
-  ssize_t len = sendmsg (sock, &msg, 0);
-  ABORT_IF (len == -1, "Could not send socket back to emu net device", 1);
+  ssize_t len = sendmsg(sock, &msg, 0);
+  ABORT_IF(len == -1, "Could not send socket back to emu net device", 1);
 
-  LOG ("sendmsg complete");
+  LOG("sendmsg complete");
 }
 
 } // namespace ns3

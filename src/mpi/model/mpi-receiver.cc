@@ -28,37 +28,33 @@
 namespace ns3
 {
 
-TypeId
-MpiReceiver::GetTypeId (void)
+TypeId MpiReceiver::GetTypeId(void)
 {
-  static TypeId tid = TypeId ("ns3::MpiReceiver")
-                          .SetParent<Object> ()
-                          .SetGroupName ("Mpi")
-                          .AddConstructor<MpiReceiver> ();
+  static TypeId tid = TypeId("ns3::MpiReceiver")
+                          .SetParent<Object>()
+                          .SetGroupName("Mpi")
+                          .AddConstructor<MpiReceiver>();
   return tid;
 }
 
-MpiReceiver::~MpiReceiver ()
+MpiReceiver::~MpiReceiver()
 {
 }
 
-void
-MpiReceiver::SetReceiveCallback (Callback<void, Ptr<Packet>> callback)
+void MpiReceiver::SetReceiveCallback(Callback<void, Ptr<Packet>> callback)
 {
   m_rxCallback = callback;
 }
 
-void
-MpiReceiver::Receive (Ptr<Packet> p)
+void MpiReceiver::Receive(Ptr<Packet> p)
 {
-  NS_ASSERT (!m_rxCallback.IsNull ());
-  m_rxCallback (p);
+  NS_ASSERT(!m_rxCallback.IsNull());
+  m_rxCallback(p);
 }
 
-void
-MpiReceiver::DoDispose (void)
+void MpiReceiver::DoDispose(void)
 {
-  m_rxCallback = MakeNullCallback<void, Ptr<Packet>> ();
+  m_rxCallback = MakeNullCallback<void, Ptr<Packet>>();
 }
 
 } // namespace ns3

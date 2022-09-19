@@ -56,19 +56,19 @@ public:
     GLOBAL
   };
 
-  Ipv4InterfaceAddress ();
+  Ipv4InterfaceAddress();
 
   /**
    * \brief Configure local address, mask and broadcast address
    * \param local the local address
    * \param mask the network mask
    */
-  Ipv4InterfaceAddress (Ipv4Address local, Ipv4Mask mask);
+  Ipv4InterfaceAddress(Ipv4Address local, Ipv4Mask mask);
   /**
    * Copy constructor
    * \param o the object to copy
    */
-  Ipv4InterfaceAddress (const Ipv4InterfaceAddress& o);
+  Ipv4InterfaceAddress(const Ipv4InterfaceAddress& o);
 
   /**
    * \brief Set local address
@@ -78,7 +78,7 @@ public:
    *       The method corresponds to the linux variable in_ifaddr.ifa_local
    *       `Ipv4InterfaceAddress::SetAddress` is to be preferred.
    */
-  void SetLocal (Ipv4Address local);
+  void SetLocal(Ipv4Address local);
 
   /**
    * \brief Set local address
@@ -87,7 +87,7 @@ public:
    * \note Functially identical to `Ipv4InterfaceAddress::SetLocal`.
    *       This function is consistent with `Ipv6InterfaceAddress::SetAddress`.
    */
-  void SetAddress (Ipv4Address address);
+  void SetAddress(Ipv4Address address);
 
   /**
    * \brief Get the local address
@@ -97,7 +97,7 @@ public:
    *       The method corresponds to the linux variable in_ifaddr.ifa_local
    *       `Ipv4InterfaceAddress::GetAddress` is to be preferred.
    */
-  Ipv4Address GetLocal (void) const;
+  Ipv4Address GetLocal(void) const;
 
   /**
    * \brief Get the local address
@@ -106,47 +106,47 @@ public:
    * \note Functially identical to `Ipv4InterfaceAddress::GetLocal`.
    *       This function is consistent with `Ipv6InterfaceAddress::GetAddress`.
    */
-  Ipv4Address GetAddress (void) const;
+  Ipv4Address GetAddress(void) const;
 
   /**
    * \brief Set the network mask
    * \param mask the network mask
    */
-  void SetMask (Ipv4Mask mask);
+  void SetMask(Ipv4Mask mask);
   /**
    * \brief Get the network mask
    * \returns the network mask
    */
-  Ipv4Mask GetMask (void) const;
+  Ipv4Mask GetMask(void) const;
   /**
    * \brief Set the broadcast address
    * \param broadcast the broadcast address
    */
-  void SetBroadcast (Ipv4Address broadcast);
+  void SetBroadcast(Ipv4Address broadcast);
   /**
    * \brief Get the broadcast address
    * \returns the broadcast address
    */
-  Ipv4Address GetBroadcast (void) const;
+  Ipv4Address GetBroadcast(void) const;
 
   /**
    * \brief Set the scope.
    * \param scope the scope of address
    */
-  void SetScope (Ipv4InterfaceAddress::InterfaceAddressScope_e scope);
+  void SetScope(Ipv4InterfaceAddress::InterfaceAddressScope_e scope);
 
   /**
    * \brief Get address scope.
    * \return scope
    */
-  Ipv4InterfaceAddress::InterfaceAddressScope_e GetScope (void) const;
+  Ipv4InterfaceAddress::InterfaceAddressScope_e GetScope(void) const;
 
   /**
    * \brief Checks if the address is in the same subnet.
    * \param b the address to check
    * \return true if the address is in the same subnet.
    */
-  bool IsInSameSubnet (const Ipv4Address b) const;
+  bool IsInSameSubnet(const Ipv4Address b) const;
 
   /**
    * \brief Check if the address is a secondary address
@@ -154,16 +154,16 @@ public:
    * Secondary address is used for multihoming
    * \returns true if the address is secondary
    */
-  bool IsSecondary (void) const;
+  bool IsSecondary(void) const;
 
   /**
    * \brief Make the address secondary (used for multihoming)
    */
-  void SetSecondary (void);
+  void SetSecondary(void);
   /**
    * \brief Make the address primary
    */
-  void SetPrimary (void);
+  void SetPrimary(void);
 
 private:
   Ipv4Address m_local; //!< Interface address
@@ -182,7 +182,7 @@ private:
    * \param b the first operand
    * \returns true if the operands are equal
    */
-  friend bool operator== (const Ipv4InterfaceAddress& a, const Ipv4InterfaceAddress& b);
+  friend bool operator==(const Ipv4InterfaceAddress& a, const Ipv4InterfaceAddress& b);
 
   /**
    * \brief Not equal to operator.
@@ -191,7 +191,7 @@ private:
    * \param b the first operand
    * \returns true if the operands are not equal
    */
-  friend bool operator!= (const Ipv4InterfaceAddress& a, const Ipv4InterfaceAddress& b);
+  friend bool operator!=(const Ipv4InterfaceAddress& a, const Ipv4InterfaceAddress& b);
 };
 
 /**
@@ -201,20 +201,18 @@ private:
  * \param addr the Ipv4InterfaceAddress
  * \returns the reference to the output stream
  */
-std::ostream& operator<< (std::ostream& os, const Ipv4InterfaceAddress& addr);
+std::ostream& operator<<(std::ostream& os, const Ipv4InterfaceAddress& addr);
 
-inline bool
-operator== (const Ipv4InterfaceAddress& a, const Ipv4InterfaceAddress& b)
+inline bool operator==(const Ipv4InterfaceAddress& a, const Ipv4InterfaceAddress& b)
 {
-  return (a.m_local == b.m_local && a.m_mask == b.m_mask && a.m_broadcast == b.m_broadcast
-          && a.m_scope == b.m_scope && a.m_secondary == b.m_secondary);
+  return (a.m_local == b.m_local && a.m_mask == b.m_mask && a.m_broadcast == b.m_broadcast &&
+          a.m_scope == b.m_scope && a.m_secondary == b.m_secondary);
 }
 
-inline bool
-operator!= (const Ipv4InterfaceAddress& a, const Ipv4InterfaceAddress& b)
+inline bool operator!=(const Ipv4InterfaceAddress& a, const Ipv4InterfaceAddress& b)
 {
-  return (a.m_local != b.m_local || a.m_mask != b.m_mask || a.m_broadcast != b.m_broadcast
-          || a.m_scope != b.m_scope || a.m_secondary != b.m_secondary);
+  return (a.m_local != b.m_local || a.m_mask != b.m_mask || a.m_broadcast != b.m_broadcast ||
+          a.m_scope != b.m_scope || a.m_secondary != b.m_secondary);
 }
 
 } // namespace ns3

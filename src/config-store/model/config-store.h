@@ -87,41 +87,41 @@ public:
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
-  virtual TypeId GetInstanceTypeId (void) const;
+  static TypeId GetTypeId(void);
+  virtual TypeId GetInstanceTypeId(void) const;
 
-  ConfigStore ();
-  ~ConfigStore ();
+  ConfigStore();
+  ~ConfigStore();
 
   /**
    * Set the mode of operation
    * \param mode mode of operation
    */
-  void SetMode (enum Mode mode);
+  void SetMode(enum Mode mode);
   /**
    * Set the file format
    * \param format the file format
    */
-  void SetFileFormat (enum FileFormat format);
+  void SetFileFormat(enum FileFormat format);
   /**
    * Set the filename
    * \param filename the file name
    */
-  void SetFilename (std::string filename);
+  void SetFilename(std::string filename);
   /**
    * Set if to save deprecated attributes
    * \param saveDeprecated the deprecated attributes save policy
    */
-  void SetSaveDeprecated (bool saveDeprecated);
+  void SetSaveDeprecated(bool saveDeprecated);
 
   /**
    * Configure the default values
    */
-  void ConfigureDefaults (void);
+  void ConfigureDefaults(void);
   /**
    * Configure the attribute values
    */
-  void ConfigureAttributes (void);
+  void ConfigureAttributes(void);
 
 private:
   enum Mode m_mode;             ///< store mode
@@ -138,7 +138,7 @@ private:
  * \param [in] mode The configStore mode.
  * \returns The reference to the output stream.
  */
-std::ostream& operator<< (std::ostream& os, ConfigStore::Mode& mode);
+std::ostream& operator<<(std::ostream& os, ConfigStore::Mode& mode);
 /**
  * \brief Stream insertion operator.
  *
@@ -146,7 +146,7 @@ std::ostream& operator<< (std::ostream& os, ConfigStore::Mode& mode);
  * \param [in] format The configStore file format.
  * \returns The reference to the output stream.
  */
-std::ostream& operator<< (std::ostream& os, ConfigStore::FileFormat& format);
+std::ostream& operator<<(std::ostream& os, ConfigStore::FileFormat& format);
 
 } // namespace ns3
 

@@ -39,16 +39,16 @@ class UniformRandomVariable;
 class RandomBuildingPositionAllocator : public PositionAllocator
 {
 public:
-  RandomBuildingPositionAllocator ();
+  RandomBuildingPositionAllocator();
 
   /**
    * \brief Get the type ID.
    * \return The object TypeId.
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
   // inherited from PositionAllocator
-  virtual Vector GetNext (void) const;
+  virtual Vector GetNext(void) const;
 
   /**
    * Assign a fixed random variable stream number to the random variables
@@ -58,7 +58,7 @@ public:
    * \param stream first stream index to use
    * \return the number of stream indices assigned by this model
    */
-  int64_t AssignStreams (int64_t stream);
+  int64_t AssignStreams(int64_t stream);
 
 private:
   bool m_withReplacement; //!< If true, the building will be randomly selected with replacement
@@ -86,32 +86,32 @@ private:
 class OutdoorPositionAllocator : public PositionAllocator
 {
 public:
-  OutdoorPositionAllocator ();
+  OutdoorPositionAllocator();
 
   /**
    * \brief Get the type ID.
    * \return The object TypeId.
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
   // inherited from PositionAllocator
-  virtual Vector GetNext (void) const;
+  virtual Vector GetNext(void) const;
 
   /**
    * \brief Set the random variable stream object that generates x-positions
    * \param x pointer to a RandomVariableStream object
    */
-  void SetX (Ptr<RandomVariableStream> x);
+  void SetX(Ptr<RandomVariableStream> x);
   /**
    * \brief Set the random variable stream object that generates y-positions
    * \param y pointer to a RandomVariableStream object
    */
-  void SetY (Ptr<RandomVariableStream> y);
+  void SetY(Ptr<RandomVariableStream> y);
   /**
    * \brief Set the random variable stream object that generates z-positions
    * \param z pointer to a RandomVariableStream object
    */
-  void SetZ (Ptr<RandomVariableStream> z);
+  void SetZ(Ptr<RandomVariableStream> z);
 
   /**
    * Assign a fixed random variable stream number to the random variables
@@ -121,7 +121,7 @@ public:
    * \param stream first stream index to use
    * \return the number of stream indices assigned by this model
    */
-  int64_t AssignStreams (int64_t stream);
+  int64_t AssignStreams(int64_t stream);
 
 private:
   Ptr<RandomVariableStream> m_x; //!< pointer to x's random variable stream
@@ -140,16 +140,16 @@ private:
 class RandomRoomPositionAllocator : public PositionAllocator
 {
 public:
-  RandomRoomPositionAllocator ();
+  RandomRoomPositionAllocator();
 
   /**
    * \brief Get the type ID.
    * \return The object TypeId.
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
   // inherited from PositionAllocator
-  virtual Vector GetNext (void) const;
+  virtual Vector GetNext(void) const;
 
   /**
    * Assign a fixed random variable stream number to the random variables
@@ -159,7 +159,7 @@ public:
    * \param stream first stream index to use
    * \return the number of stream indices assigned by this model
    */
-  int64_t AssignStreams (int64_t stream);
+  int64_t AssignStreams(int64_t stream);
 
 private:
   /**
@@ -187,22 +187,22 @@ private:
 class SameRoomPositionAllocator : public PositionAllocator
 {
 public:
-  SameRoomPositionAllocator ();
+  SameRoomPositionAllocator();
 
   /**
    * Constructor
    * \param c Node container
    */
-  SameRoomPositionAllocator (NodeContainer c);
+  SameRoomPositionAllocator(NodeContainer c);
 
   /**
    * \brief Get the type ID.
    * \return The object TypeId.
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
   // inherited from PositionAllocator
-  virtual Vector GetNext (void) const;
+  virtual Vector GetNext(void) const;
 
   /**
    * Assign a fixed random variable stream number to the random variables
@@ -212,7 +212,7 @@ public:
    * \param stream first stream index to use
    * \return the number of stream indices assigned by this model
    */
-  int64_t AssignStreams (int64_t);
+  int64_t AssignStreams(int64_t);
 
 private:
   NodeContainer m_nodes;                    //!< Nodes container
@@ -238,14 +238,14 @@ public:
    * \param b pointer to the chosen building
    *
    */
-  FixedRoomPositionAllocator (uint32_t x, uint32_t y, uint32_t z, Ptr<Building> b);
+  FixedRoomPositionAllocator(uint32_t x, uint32_t y, uint32_t z, Ptr<Building> b);
   /**
    * \brief Get the type ID.
    * \return The object TypeId.
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
   // inherited from PositionAllocator
-  virtual Vector GetNext (void) const;
+  virtual Vector GetNext(void) const;
 
   /**
    * Assign a fixed random variable stream number to the random variables
@@ -255,7 +255,7 @@ public:
    * \param stream first stream index to use
    * \return the number of stream indices assigned by this model
    */
-  int64_t AssignStreams (int64_t);
+  int64_t AssignStreams(int64_t);
 
 private:
   uint32_t roomx; //!< Index of the room on the x-axis

@@ -42,52 +42,50 @@ class WatchdogTestCase : public TestCase
 {
 public:
   /** Constructor. */
-  WatchdogTestCase ();
-  virtual void DoRun (void);
+  WatchdogTestCase();
+  virtual void DoRun(void);
   /**
    * Function to invoke when Watchdog expires.
    * \param arg The argument passed.
    */
-  void Expire (int arg);
+  void Expire(int arg);
   bool m_expired;        //!< Flag for expired Watchdog
   Time m_expiredTime;    //!< Time when Watchdog expired
   int m_expiredArgument; //!< Argument supplied to expired Watchdog
 };
 
-WatchdogTestCase::WatchdogTestCase ()
-    : TestCase ("Check that we can keepalive a watchdog")
+WatchdogTestCase::WatchdogTestCase()
+    : TestCase("Check that we can keepalive a watchdog")
 {
 }
 
-void
-WatchdogTestCase::Expire (int arg)
+void WatchdogTestCase::Expire(int arg)
 {
   m_expired = true;
-  m_expiredTime = Simulator::Now ();
+  m_expiredTime = Simulator::Now();
   m_expiredArgument = arg;
 }
 
-void
-WatchdogTestCase::DoRun (void)
+void WatchdogTestCase::DoRun(void)
 {
   m_expired = false;
   m_expiredArgument = 0;
-  m_expiredTime = Seconds (0);
+  m_expiredTime = Seconds(0);
 
   Watchdog watchdog;
-  watchdog.SetFunction (&WatchdogTestCase::Expire, this);
-  watchdog.SetArguments (1);
-  watchdog.Ping (MicroSeconds (10));
-  Simulator::Schedule (MicroSeconds (5), &Watchdog::Ping, &watchdog, MicroSeconds (20));
-  Simulator::Schedule (MicroSeconds (20), &Watchdog::Ping, &watchdog, MicroSeconds (2));
-  Simulator::Schedule (MicroSeconds (23), &Watchdog::Ping, &watchdog, MicroSeconds (17));
-  Simulator::Run ();
-  Simulator::Destroy ();
-  NS_TEST_ASSERT_MSG_EQ (m_expired, true, "The timer did not expire ??");
-  NS_TEST_ASSERT_MSG_EQ (m_expiredTime,
-                         MicroSeconds (40),
-                         "The timer did not expire at the expected time ?");
-  NS_TEST_ASSERT_MSG_EQ (m_expiredArgument, 1, "We did not get the right argument");
+  watchdog.SetFunction(&WatchdogTestCase::Expire, this);
+  watchdog.SetArguments(1);
+  watchdog.Ping(MicroSeconds(10));
+  Simulator::Schedule(MicroSeconds(5), &Watchdog::Ping, &watchdog, MicroSeconds(20));
+  Simulator::Schedule(MicroSeconds(20), &Watchdog::Ping, &watchdog, MicroSeconds(2));
+  Simulator::Schedule(MicroSeconds(23), &Watchdog::Ping, &watchdog, MicroSeconds(17));
+  Simulator::Run();
+  Simulator::Destroy();
+  NS_TEST_ASSERT_MSG_EQ(m_expired, true, "The timer did not expire ??");
+  NS_TEST_ASSERT_MSG_EQ(m_expiredTime,
+                        MicroSeconds(40),
+                        "The timer did not expire at the expected time ?");
+  NS_TEST_ASSERT_MSG_EQ(m_expiredArgument, 1, "We did not get the right argument");
 }
 
 /**
@@ -98,10 +96,10 @@ class WatchdogTestSuite : public TestSuite
 {
 public:
   /** Constructor. */
-  WatchdogTestSuite ()
-      : TestSuite ("watchdog")
+  WatchdogTestSuite()
+      : TestSuite("watchdog")
   {
-    AddTestCase (new WatchdogTestCase ());
+    AddTestCase(new WatchdogTestCase());
   }
 };
 

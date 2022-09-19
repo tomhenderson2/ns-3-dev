@@ -95,7 +95,7 @@ private:
   {
   public:
     // Delete operator delete to avoid misuse
-    void operator delete (void*) = delete;
+    void operator delete(void*) = delete;
   };
 
   /** Interoperate with const instances. */
@@ -113,7 +113,7 @@ private:
    * \return The pointer managed by this smart pointer.
    */
   template <typename U>
-  friend U* GetPointer (const Ptr<U>& p);
+  friend U* GetPointer(const Ptr<U>& p);
   /**
    * Get a temporary pointer to the underlying object.
    *
@@ -126,14 +126,14 @@ private:
    * \return The pointer managed by this smart pointer.
    */
   template <typename U>
-  friend U* PeekPointer (const Ptr<U>& p);
+  friend U* PeekPointer(const Ptr<U>& p);
 
   /** Mark this as a a reference by incrementing the reference count. */
-  inline void Acquire (void) const;
+  inline void Acquire(void) const;
 
 public:
   /** Create an empty smart pointer */
-  Ptr ();
+  Ptr();
   /**
    * Create a smart pointer which points to the object pointed to by
    * the input raw pointer ptr. This method creates its own reference
@@ -144,7 +144,7 @@ public:
    *
    * \param [in] ptr Raw pointer to manage
    */
-  Ptr (T* ptr);
+  Ptr(T* ptr);
   /**
    * Create a smart pointer which points to the object pointed to by
    * the input raw pointer ptr.
@@ -153,13 +153,13 @@ public:
    * \param [in] ref if set to true, this method calls Ref, otherwise,
    *        it does not call Ref.
    */
-  Ptr (T* ptr, bool ref);
+  Ptr(T* ptr, bool ref);
   /**
    * Copy by referencing the same underlying object.
    *
    * \param [in] o The other Ptr instance.
    */
-  Ptr (const Ptr& o);
+  Ptr(const Ptr& o);
   /**
    * Copy, removing \c const qualifier.
    *
@@ -167,16 +167,16 @@ public:
    * \param [in] o The Ptr to copy.
    */
   template <typename U>
-  Ptr (const Ptr<U>& o);
+  Ptr(const Ptr<U>& o);
   /** Destructor. */
-  ~Ptr ();
+  ~Ptr();
   /**
    * Assignment operator by referencing the same underlying object.
    *
    * \param [in] o The other Ptr instance.
    * \return A reference to self.
    */
-  Ptr<T>& operator= (const Ptr& o);
+  Ptr<T>& operator=(const Ptr& o);
   /**
    * An rvalue member access.
    * \returns A pointer to the underlying object.
@@ -191,12 +191,12 @@ public:
    * A \c const dereference.
    * \returns A pointer to the underlying object.
    */
-  T& operator* () const;
+  T& operator*() const;
   /**
    * A  dereference.
    * \returns A pointer to the underlying object.
    */
-  T& operator* ();
+  T& operator*();
 
   /**
    * Test for non-NULL Ptr.
@@ -213,8 +213,8 @@ public:
    * This supports the "safe-bool" idiom; see [More C++ Idioms/Safe
    * bool](https://en.wikibooks.org/wiki/More_C%2B%2B_Idioms/Safe_bool)
    */
-  NS_DEPRECATED_3_37 ("see operator bool")
-  operator Tester* () const;
+  NS_DEPRECATED_3_37("see operator bool")
+  operator Tester*() const;
   /**
    * Test for non-NULL pointer.
    *
@@ -261,7 +261,7 @@ public:
    *
    * \returns \c true if the underlying pointer is non-NULL.
    */
-  explicit operator bool () const;
+  explicit operator bool() const;
 };
 
 /**
@@ -281,7 +281,7 @@ public:
  * \return A Ptr to the newly created \c T.
  */
 template <typename T, typename... Ts>
-Ptr<T> Create (Ts&&... args);
+Ptr<T> Create(Ts&&... args);
 
 /** @}*/
 
@@ -294,7 +294,7 @@ Ptr<T> Create (Ts&&... args);
  * \returns The stream.
  */
 template <typename T>
-std::ostream& operator<< (std::ostream& os, const Ptr<T>& p);
+std::ostream& operator<<(std::ostream& os, const Ptr<T>& p);
 
 /**
  * \ingroup ptr
@@ -318,18 +318,19 @@ std::ostream& operator<< (std::ostream& os, const Ptr<T>& p);
  */
 /** @{ */
 template <typename T1, typename T2>
-bool operator== (const Ptr<T1>& lhs, T2 const* rhs);
+bool operator==(const Ptr<T1>& lhs, T2 const* rhs);
 
 template <typename T1, typename T2>
-bool operator== (T1 const* lhs, Ptr<T2>& rhs);
+bool operator==(T1 const* lhs, Ptr<T2>& rhs);
 
 template <typename T1, typename T2>
-bool operator== (const Ptr<T1>& lhs, const Ptr<T2>& rhs);
+bool operator==(const Ptr<T1>& lhs, const Ptr<T2>& rhs);
 
 /** Specialization for comparison to nullptr */
 template <typename T1, typename T2>
-typename std::enable_if<std::is_same<T2, std::nullptr_t>::value, bool>::type
-operator== (const Ptr<T1>& lhs, T2 nullPtr);
+typename std::enable_if<std::is_same<T2, std::nullptr_t>::value, bool>::type operator==(
+    const Ptr<T1>& lhs,
+    T2 nullPtr);
 /**@}*/
 
 /**
@@ -354,18 +355,19 @@ operator== (const Ptr<T1>& lhs, T2 nullPtr);
  */
 /** @{ */
 template <typename T1, typename T2>
-bool operator!= (const Ptr<T1>& lhs, T2 const* rhs);
+bool operator!=(const Ptr<T1>& lhs, T2 const* rhs);
 
 template <typename T1, typename T2>
-bool operator!= (T1 const* lhs, Ptr<T2>& rhs);
+bool operator!=(T1 const* lhs, Ptr<T2>& rhs);
 
 template <typename T1, typename T2>
-bool operator!= (const Ptr<T1>& lhs, const Ptr<T2>& rhs);
+bool operator!=(const Ptr<T1>& lhs, const Ptr<T2>& rhs);
 
 /** Specialization for comparison to nullptr */
 template <typename T1, typename T2>
-typename std::enable_if<std::is_same<T2, std::nullptr_t>::value, bool>::type
-operator!= (const Ptr<T1>& lhs, T2 nullPtr);
+typename std::enable_if<std::is_same<T2, std::nullptr_t>::value, bool>::type operator!=(
+    const Ptr<T1>& lhs,
+    T2 nullPtr);
 /**@}*/
 
 /**
@@ -385,11 +387,11 @@ bool operator<(const Ptr<T>& lhs, const Ptr<const T>& rhs);
 template <typename T>
 bool operator<(const Ptr<const T>& lhs, const Ptr<T>& rhs);
 template <typename T>
-bool operator<= (const Ptr<T>& lhs, const Ptr<T>& rhs);
+bool operator<=(const Ptr<T>& lhs, const Ptr<T>& rhs);
 template <typename T>
-bool operator> (const Ptr<T>& lhs, const Ptr<T>& rhs);
+bool operator>(const Ptr<T>& lhs, const Ptr<T>& rhs);
 template <typename T>
-bool operator>= (const Ptr<T>& lhs, const Ptr<T>& rhs);
+bool operator>=(const Ptr<T>& lhs, const Ptr<T>& rhs);
 /** @} */
 
 /**
@@ -402,7 +404,7 @@ bool operator>= (const Ptr<T>& lhs, const Ptr<T>& rhs);
  * \return A non-const Ptr.
  */
 template <typename T1, typename T2>
-Ptr<T1> const_pointer_cast (const Ptr<T2>& p);
+Ptr<T1> const_pointer_cast(const Ptr<T2>& p);
 
 // Duplicate of struct CallbackTraits<T> as defined in callback.h
 template <typename T>
@@ -425,10 +427,9 @@ struct CallbackTraits<Ptr<T>>
    * \param [in] p Object pointer
    * \return A reference to the object pointed to by p
    */
-  static T&
-  GetReference (const Ptr<T> p)
+  static T& GetReference(const Ptr<T> p)
   {
-    return *PeekPointer (p);
+    return *PeekPointer(p);
   }
 };
 
@@ -453,10 +454,9 @@ struct EventMemberImplObjTraits<Ptr<T>>
    * \param [in] p Object pointer
    * \return A reference to the object pointed to by p
    */
-  static T&
-  GetReference (Ptr<T> p)
+  static T& GetReference(Ptr<T> p)
   {
-    return *PeekPointer (p);
+    return *PeekPointer(p);
   }
 };
 
@@ -470,131 +470,117 @@ namespace ns3
  ************************************************/
 
 template <typename T, typename... Ts>
-Ptr<T>
-Create (Ts&&... args)
+Ptr<T> Create(Ts&&... args)
 {
-  return Ptr<T> (new T (std::forward<Ts> (args)...), false);
+  return Ptr<T>(new T(std::forward<Ts>(args)...), false);
 }
 
 template <typename U>
-U*
-PeekPointer (const Ptr<U>& p)
+U* PeekPointer(const Ptr<U>& p)
 {
   return p.m_ptr;
 }
 
 template <typename U>
-U*
-GetPointer (const Ptr<U>& p)
+U* GetPointer(const Ptr<U>& p)
 {
-  p.Acquire ();
+  p.Acquire();
   return p.m_ptr;
 }
 
 template <typename T>
-std::ostream&
-operator<< (std::ostream& os, const Ptr<T>& p)
+std::ostream& operator<<(std::ostream& os, const Ptr<T>& p)
 {
-  os << PeekPointer (p);
+  os << PeekPointer(p);
   return os;
 }
 
 template <typename T1, typename T2>
-bool
-operator== (const Ptr<T1>& lhs, T2 const* rhs)
+bool operator==(const Ptr<T1>& lhs, T2 const* rhs)
 {
-  return PeekPointer (lhs) == rhs;
+  return PeekPointer(lhs) == rhs;
 }
 
 template <typename T1, typename T2>
-bool
-operator== (T1 const* lhs, Ptr<T2>& rhs)
+bool operator==(T1 const* lhs, Ptr<T2>& rhs)
 {
-  return lhs == PeekPointer (rhs);
+  return lhs == PeekPointer(rhs);
 }
 
 template <typename T1, typename T2>
-bool
-operator!= (const Ptr<T1>& lhs, T2 const* rhs)
+bool operator!=(const Ptr<T1>& lhs, T2 const* rhs)
 {
-  return PeekPointer (lhs) != rhs;
+  return PeekPointer(lhs) != rhs;
 }
 
 template <typename T1, typename T2>
-bool
-operator!= (T1 const* lhs, Ptr<T2>& rhs)
+bool operator!=(T1 const* lhs, Ptr<T2>& rhs)
 {
-  return lhs != PeekPointer (rhs);
+  return lhs != PeekPointer(rhs);
 }
 
 template <typename T1, typename T2>
-bool
-operator== (const Ptr<T1>& lhs, const Ptr<T2>& rhs)
+bool operator==(const Ptr<T1>& lhs, const Ptr<T2>& rhs)
 {
-  return PeekPointer (lhs) == PeekPointer (rhs);
+  return PeekPointer(lhs) == PeekPointer(rhs);
 }
 
 template <typename T1, typename T2>
-bool
-operator!= (const Ptr<T1>& lhs, const Ptr<T2>& rhs)
+bool operator!=(const Ptr<T1>& lhs, const Ptr<T2>& rhs)
 {
-  return PeekPointer (lhs) != PeekPointer (rhs);
+  return PeekPointer(lhs) != PeekPointer(rhs);
 }
 
 template <typename T1, typename T2>
-typename std::enable_if<std::is_same<T2, std::nullptr_t>::value, bool>::type
-operator== (const Ptr<T1>& lhs, T2 nullPtr)
+typename std::enable_if<std::is_same<T2, std::nullptr_t>::value, bool>::type operator==(
+    const Ptr<T1>& lhs,
+    T2 nullPtr)
 {
-  return PeekPointer (lhs) == nullptr;
+  return PeekPointer(lhs) == nullptr;
 }
 
 template <typename T1, typename T2>
-typename std::enable_if<std::is_same<T2, std::nullptr_t>::value, bool>::type
-operator!= (const Ptr<T1>& lhs, T2 nullPtr)
+typename std::enable_if<std::is_same<T2, std::nullptr_t>::value, bool>::type operator!=(
+    const Ptr<T1>& lhs,
+    T2 nullPtr)
 {
-  return PeekPointer (lhs) != nullptr;
+  return PeekPointer(lhs) != nullptr;
 }
 
 template <typename T>
-bool
-operator<(const Ptr<T>& lhs, const Ptr<T>& rhs)
+bool operator<(const Ptr<T>& lhs, const Ptr<T>& rhs)
 {
-  return PeekPointer<T> (lhs) < PeekPointer<T> (rhs);
+  return PeekPointer<T>(lhs) < PeekPointer<T>(rhs);
 }
 
 template <typename T>
-bool
-operator<(const Ptr<T>& lhs, const Ptr<const T>& rhs)
+bool operator<(const Ptr<T>& lhs, const Ptr<const T>& rhs)
 {
-  return PeekPointer<T> (lhs) < PeekPointer<const T> (rhs);
+  return PeekPointer<T>(lhs) < PeekPointer<const T>(rhs);
 }
 
 template <typename T>
-bool
-operator<(const Ptr<const T>& lhs, const Ptr<T>& rhs)
+bool operator<(const Ptr<const T>& lhs, const Ptr<T>& rhs)
 {
-  return PeekPointer<const T> (lhs) < PeekPointer<T> (rhs);
+  return PeekPointer<const T>(lhs) < PeekPointer<T>(rhs);
 }
 
 template <typename T>
-bool
-operator<= (const Ptr<T>& lhs, const Ptr<T>& rhs)
+bool operator<=(const Ptr<T>& lhs, const Ptr<T>& rhs)
 {
-  return PeekPointer<T> (lhs) <= PeekPointer<T> (rhs);
+  return PeekPointer<T>(lhs) <= PeekPointer<T>(rhs);
 }
 
 template <typename T>
-bool
-operator> (const Ptr<T>& lhs, const Ptr<T>& rhs)
+bool operator>(const Ptr<T>& lhs, const Ptr<T>& rhs)
 {
-  return PeekPointer<T> (lhs) > PeekPointer<T> (rhs);
+  return PeekPointer<T>(lhs) > PeekPointer<T>(rhs);
 }
 
 template <typename T>
-bool
-operator>= (const Ptr<T>& lhs, const Ptr<T>& rhs)
+bool operator>=(const Ptr<T>& lhs, const Ptr<T>& rhs)
 {
-  return PeekPointer<T> (lhs) >= PeekPointer<T> (rhs);
+  return PeekPointer<T>(lhs) >= PeekPointer<T>(rhs);
 }
 
 /**
@@ -607,24 +593,21 @@ operator>= (const Ptr<T>& lhs, const Ptr<T>& rhs)
  */
 /** @{ */
 template <typename T1, typename T2>
-Ptr<T1>
-ConstCast (const Ptr<T2>& p)
+Ptr<T1> ConstCast(const Ptr<T2>& p)
 {
-  return Ptr<T1> (const_cast<T1*> (PeekPointer (p)));
+  return Ptr<T1>(const_cast<T1*>(PeekPointer(p)));
 }
 
 template <typename T1, typename T2>
-Ptr<T1>
-DynamicCast (const Ptr<T2>& p)
+Ptr<T1> DynamicCast(const Ptr<T2>& p)
 {
-  return Ptr<T1> (dynamic_cast<T1*> (PeekPointer (p)));
+  return Ptr<T1>(dynamic_cast<T1*>(PeekPointer(p)));
 }
 
 template <typename T1, typename T2>
-Ptr<T1>
-StaticCast (const Ptr<T2>& p)
+Ptr<T1> StaticCast(const Ptr<T2>& p)
 {
-  return Ptr<T1> (static_cast<T1*> (PeekPointer (p)));
+  return Ptr<T1>(static_cast<T1*>(PeekPointer(p)));
 }
 
 /** @} */
@@ -638,18 +621,16 @@ StaticCast (const Ptr<T2>& p)
  */
 /** @{ */
 template <typename T>
-Ptr<T>
-Copy (Ptr<T> object)
+Ptr<T> Copy(Ptr<T> object)
 {
-  Ptr<T> p = Ptr<T> (new T (*PeekPointer (object)), false);
+  Ptr<T> p = Ptr<T>(new T(*PeekPointer(object)), false);
   return p;
 }
 
 template <typename T>
-Ptr<T>
-Copy (Ptr<const T> object)
+Ptr<T> Copy(Ptr<const T> object)
 {
-  Ptr<T> p = Ptr<T> (new T (*PeekPointer (object)), false);
+  Ptr<T> p = Ptr<T>(new T(*PeekPointer(object)), false);
   return p;
 }
 
@@ -660,129 +641,123 @@ Copy (Ptr<const T> object)
  ***************************************************/
 
 template <typename T>
-void
-Ptr<T>::Acquire (void) const
+void Ptr<T>::Acquire(void) const
 {
   if (m_ptr != 0)
-    {
-      m_ptr->Ref ();
-    }
+  {
+    m_ptr->Ref();
+  }
 }
 
 template <typename T>
-Ptr<T>::Ptr ()
-    : m_ptr (0)
+Ptr<T>::Ptr()
+    : m_ptr(0)
 {
 }
 
 template <typename T>
-Ptr<T>::Ptr (T* ptr)
-    : m_ptr (ptr)
+Ptr<T>::Ptr(T* ptr)
+    : m_ptr(ptr)
 {
-  Acquire ();
+  Acquire();
 }
 
 template <typename T>
-Ptr<T>::Ptr (T* ptr, bool ref)
-    : m_ptr (ptr)
+Ptr<T>::Ptr(T* ptr, bool ref)
+    : m_ptr(ptr)
 {
   if (ref)
-    {
-      Acquire ();
-    }
+  {
+    Acquire();
+  }
 }
 
 template <typename T>
-Ptr<T>::Ptr (const Ptr& o)
-    : m_ptr (nullptr)
+Ptr<T>::Ptr(const Ptr& o)
+    : m_ptr(nullptr)
 {
-  T* ptr = PeekPointer (o);
+  T* ptr = PeekPointer(o);
   if (ptr != 0)
-    {
-      m_ptr = ptr;
-      Acquire ();
-    }
+  {
+    m_ptr = ptr;
+    Acquire();
+  }
 }
 
 template <typename T>
 template <typename U>
-Ptr<T>::Ptr (const Ptr<U>& o)
-    : m_ptr (PeekPointer (o))
+Ptr<T>::Ptr(const Ptr<U>& o)
+    : m_ptr(PeekPointer(o))
 {
-  Acquire ();
+  Acquire();
 }
 
 template <typename T>
-Ptr<T>::~Ptr ()
+Ptr<T>::~Ptr()
 {
   if (m_ptr != 0)
-    {
-      m_ptr->Unref ();
-    }
+  {
+    m_ptr->Unref();
+  }
 }
 
 template <typename T>
-Ptr<T>&
-Ptr<T>::operator= (const Ptr& o)
+Ptr<T>& Ptr<T>::operator=(const Ptr& o)
 {
   if (&o == this)
-    {
-      return *this;
-    }
+  {
+    return *this;
+  }
   if (m_ptr != 0)
-    {
-      m_ptr->Unref ();
-    }
+  {
+    m_ptr->Unref();
+  }
   m_ptr = o.m_ptr;
-  Acquire ();
+  Acquire();
   return *this;
 }
 
 template <typename T>
-T*
-Ptr<T>::operator->()
+T* Ptr<T>::operator->()
 {
-  NS_ASSERT_MSG (m_ptr, "Attempted to dereference zero pointer");
+  NS_ASSERT_MSG(m_ptr, "Attempted to dereference zero pointer");
   return m_ptr;
 }
 
 template <typename T>
-T*
-Ptr<T>::operator->() const
+T* Ptr<T>::operator->() const
 {
-  NS_ASSERT_MSG (m_ptr, "Attempted to dereference zero pointer");
+  NS_ASSERT_MSG(m_ptr, "Attempted to dereference zero pointer");
   return m_ptr;
 }
 
 template <typename T>
-T&
-Ptr<T>::operator* () const
+T& Ptr<T>::operator*() const
 {
-  NS_ASSERT_MSG (m_ptr, "Attempted to dereference zero pointer");
+  NS_ASSERT_MSG(m_ptr, "Attempted to dereference zero pointer");
   return *m_ptr;
 }
 
 template <typename T>
-T&
-Ptr<T>::operator* ()
+T& Ptr<T>::operator*()
 {
-  NS_ASSERT_MSG (m_ptr, "Attempted to dereference zero pointer");
+  NS_ASSERT_MSG(m_ptr, "Attempted to dereference zero pointer");
   return *m_ptr;
 }
 
 template <typename T>
-Ptr<T>::operator Tester* () const // NS_DEPRECATED_3_37
+Ptr<T>::operator Tester*() const // NS_DEPRECATED_3_37
 {
   if (m_ptr == 0)
-    {
-      return 0;
-    }
+  {
+    return 0;
+  }
   static Tester test;
   return &test;
 }
 
 template <typename T>
-Ptr<T>::operator bool () const
+Ptr<T>::operator bool() const
 {
   return m_ptr != 0;
 }
@@ -814,10 +789,9 @@ struct std::hash<ns3::Ptr<T>>
    * \param p The `Ptr` value to hash.
    * \return the hash
    */
-  std::size_t
-  operator() (ns3::Ptr<T> p) const
+  std::size_t operator()(ns3::Ptr<T> p) const
   {
-    return std::hash<const T*> () (ns3::PeekPointer (p));
+    return std::hash<const T*>()(ns3::PeekPointer(p));
   }
 };
 

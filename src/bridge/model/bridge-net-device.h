@@ -77,13 +77,13 @@ public:
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
-  BridgeNetDevice ();
-  virtual ~BridgeNetDevice ();
+  static TypeId GetTypeId(void);
+  BridgeNetDevice();
+  virtual ~BridgeNetDevice();
 
   // Delete copy constructor and assignment operator to avoid misuse
-  BridgeNetDevice (const BridgeNetDevice&) = delete;
-  BridgeNetDevice& operator= (const BridgeNetDevice&) = delete;
+  BridgeNetDevice(const BridgeNetDevice&) = delete;
+  BridgeNetDevice& operator=(const BridgeNetDevice&) = delete;
 
   /**
    * \brief Add a 'port' to a bridge device
@@ -98,53 +98,53 @@ public:
    * bridging node you must enable IP on the BridgeNetDevice itself,
    * never on its port netdevices.
    */
-  void AddBridgePort (Ptr<NetDevice> bridgePort);
+  void AddBridgePort(Ptr<NetDevice> bridgePort);
 
   /**
    * \brief Gets the number of bridged 'ports', i.e., the NetDevices currently bridged.
    *
    * \return the number of bridged ports.
    */
-  uint32_t GetNBridgePorts (void) const;
+  uint32_t GetNBridgePorts(void) const;
 
   /**
    * \brief Gets the n-th bridged port.
    * \param n the port index
    * \return the n-th bridged NetDevice
    */
-  Ptr<NetDevice> GetBridgePort (uint32_t n) const;
+  Ptr<NetDevice> GetBridgePort(uint32_t n) const;
 
   // inherited from NetDevice base class.
-  virtual void SetIfIndex (const uint32_t index);
-  virtual uint32_t GetIfIndex (void) const;
-  virtual Ptr<Channel> GetChannel (void) const;
-  virtual void SetAddress (Address address);
-  virtual Address GetAddress (void) const;
-  virtual bool SetMtu (const uint16_t mtu);
-  virtual uint16_t GetMtu (void) const;
-  virtual bool IsLinkUp (void) const;
-  virtual void AddLinkChangeCallback (Callback<void> callback);
-  virtual bool IsBroadcast (void) const;
-  virtual Address GetBroadcast (void) const;
-  virtual bool IsMulticast (void) const;
-  virtual Address GetMulticast (Ipv4Address multicastGroup) const;
-  virtual bool IsPointToPoint (void) const;
-  virtual bool IsBridge (void) const;
-  virtual bool Send (Ptr<Packet> packet, const Address& dest, uint16_t protocolNumber);
-  virtual bool SendFrom (Ptr<Packet> packet,
-                         const Address& source,
-                         const Address& dest,
-                         uint16_t protocolNumber);
-  virtual Ptr<Node> GetNode (void) const;
-  virtual void SetNode (Ptr<Node> node);
-  virtual bool NeedsArp (void) const;
-  virtual void SetReceiveCallback (NetDevice::ReceiveCallback cb);
-  virtual void SetPromiscReceiveCallback (NetDevice::PromiscReceiveCallback cb);
-  virtual bool SupportsSendFrom () const;
-  virtual Address GetMulticast (Ipv6Address addr) const;
+  virtual void SetIfIndex(const uint32_t index);
+  virtual uint32_t GetIfIndex(void) const;
+  virtual Ptr<Channel> GetChannel(void) const;
+  virtual void SetAddress(Address address);
+  virtual Address GetAddress(void) const;
+  virtual bool SetMtu(const uint16_t mtu);
+  virtual uint16_t GetMtu(void) const;
+  virtual bool IsLinkUp(void) const;
+  virtual void AddLinkChangeCallback(Callback<void> callback);
+  virtual bool IsBroadcast(void) const;
+  virtual Address GetBroadcast(void) const;
+  virtual bool IsMulticast(void) const;
+  virtual Address GetMulticast(Ipv4Address multicastGroup) const;
+  virtual bool IsPointToPoint(void) const;
+  virtual bool IsBridge(void) const;
+  virtual bool Send(Ptr<Packet> packet, const Address& dest, uint16_t protocolNumber);
+  virtual bool SendFrom(Ptr<Packet> packet,
+                        const Address& source,
+                        const Address& dest,
+                        uint16_t protocolNumber);
+  virtual Ptr<Node> GetNode(void) const;
+  virtual void SetNode(Ptr<Node> node);
+  virtual bool NeedsArp(void) const;
+  virtual void SetReceiveCallback(NetDevice::ReceiveCallback cb);
+  virtual void SetPromiscReceiveCallback(NetDevice::PromiscReceiveCallback cb);
+  virtual bool SupportsSendFrom() const;
+  virtual Address GetMulticast(Ipv6Address addr) const;
 
 protected:
-  virtual void DoDispose (void);
+  virtual void DoDispose(void);
 
   /**
    * \brief Receives a packet from one bridged port.
@@ -155,12 +155,12 @@ protected:
    * \param destination the packet destination
    * \param packetType the packet type (e.g., host, broadcast, etc.)
    */
-  void ReceiveFromDevice (Ptr<NetDevice> device,
-                          Ptr<const Packet> packet,
-                          uint16_t protocol,
-                          const Address& source,
-                          const Address& destination,
-                          PacketType packetType);
+  void ReceiveFromDevice(Ptr<NetDevice> device,
+                         Ptr<const Packet> packet,
+                         uint16_t protocol,
+                         const Address& source,
+                         const Address& destination,
+                         PacketType packetType);
 
   /**
    * \brief Forwards a unicast packet
@@ -170,11 +170,11 @@ protected:
    * \param src the packet source
    * \param dst the packet destination
    */
-  void ForwardUnicast (Ptr<NetDevice> incomingPort,
-                       Ptr<const Packet> packet,
-                       uint16_t protocol,
-                       Mac48Address src,
-                       Mac48Address dst);
+  void ForwardUnicast(Ptr<NetDevice> incomingPort,
+                      Ptr<const Packet> packet,
+                      uint16_t protocol,
+                      Mac48Address src,
+                      Mac48Address dst);
 
   /**
    * \brief Forwards a broadcast or a multicast packet
@@ -184,25 +184,25 @@ protected:
    * \param src the packet source
    * \param dst the packet destination
    */
-  void ForwardBroadcast (Ptr<NetDevice> incomingPort,
-                         Ptr<const Packet> packet,
-                         uint16_t protocol,
-                         Mac48Address src,
-                         Mac48Address dst);
+  void ForwardBroadcast(Ptr<NetDevice> incomingPort,
+                        Ptr<const Packet> packet,
+                        uint16_t protocol,
+                        Mac48Address src,
+                        Mac48Address dst);
 
   /**
    * \brief Learns the port a MAC address is sending from
    * \param source source address
    * \param port the port the source is sending from
    */
-  void Learn (Mac48Address source, Ptr<NetDevice> port);
+  void Learn(Mac48Address source, Ptr<NetDevice> port);
 
   /**
    * \brief Gets the port associated to a source address
    * \param source the source address
    * \returns the port the source is associated to, or NULL if no association is known.
    */
-  Ptr<NetDevice> GetLearnedState (Mac48Address source);
+  Ptr<NetDevice> GetLearnedState(Mac48Address source);
 
 private:
   NetDevice::ReceiveCallback m_rxCallback;               //!< receive callback

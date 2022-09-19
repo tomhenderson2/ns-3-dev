@@ -23,12 +23,11 @@
 namespace ns3
 {
 
-NS_OBJECT_ENSURE_REGISTERED (UanTransducer);
+NS_OBJECT_ENSURE_REGISTERED(UanTransducer);
 
-TypeId
-UanTransducer::GetTypeId (void)
+TypeId UanTransducer::GetTypeId(void)
 {
-  static TypeId tid = TypeId ("ns3::UanTransducer").SetParent<Object> ().SetGroupName ("Uan");
+  static TypeId tid = TypeId("ns3::UanTransducer").SetParent<Object>().SetGroupName("Uan");
   return tid;
 }
 

@@ -52,10 +52,10 @@ public:
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
-  DhcpServer ();
-  virtual ~DhcpServer ();
+  DhcpServer();
+  virtual ~DhcpServer();
 
   /**
    * \brief Add a static entry to the pool.
@@ -63,10 +63,10 @@ public:
    * \param chaddr The client chaddr.
    * \param addr The address to handle to the client.
    */
-  void AddStaticDhcpEntry (Address chaddr, Ipv4Address addr);
+  void AddStaticDhcpEntry(Address chaddr, Ipv4Address addr);
 
 protected:
-  virtual void DoDispose (void);
+  virtual void DoDispose(void);
 
 private:
   static const int PORT = 67; //!< Port number of DHCP server
@@ -75,7 +75,7 @@ private:
    * \brief Handles incoming packets from the network
    * \param socket Socket bound to port 67 of the DHCP server
    */
-  void NetHandler (Ptr<Socket> socket);
+  void NetHandler(Ptr<Socket> socket);
 
   /**
    * \brief Sends DHCP offer after receiving DHCP Discover
@@ -83,7 +83,7 @@ private:
    * \param header DHCP header of the received message
    * \param from Address of the DHCP client
    */
-  void SendOffer (Ptr<NetDevice> iDev, DhcpHeader header, InetSocketAddress from);
+  void SendOffer(Ptr<NetDevice> iDev, DhcpHeader header, InetSocketAddress from);
 
   /**
    * \brief Sends DHCP ACK (or NACK) after receiving Request
@@ -91,22 +91,22 @@ private:
    * \param header DHCP header of the received message
    * \param from Address of the DHCP client
    */
-  void SendAck (Ptr<NetDevice> iDev, DhcpHeader header, InetSocketAddress from);
+  void SendAck(Ptr<NetDevice> iDev, DhcpHeader header, InetSocketAddress from);
 
   /**
    * \brief Modifies the remaining lease time of addresses
    */
-  void TimerHandler (void);
+  void TimerHandler(void);
 
   /**
    * \brief Starts the DHCP Server application
    */
-  virtual void StartApplication (void);
+  virtual void StartApplication(void);
 
   /**
    * \brief Stops the DHCP client application
    */
-  virtual void StopApplication (void);
+  virtual void StopApplication(void);
 
   Ptr<Socket> m_socket;      //!< The socket bound to port 67
   Ipv4Address m_poolAddress; //!< The network address available to the server

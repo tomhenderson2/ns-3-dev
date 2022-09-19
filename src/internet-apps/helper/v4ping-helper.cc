@@ -26,48 +26,43 @@
 namespace ns3
 {
 
-V4PingHelper::V4PingHelper (Ipv4Address remote)
+V4PingHelper::V4PingHelper(Ipv4Address remote)
 {
-  m_factory.SetTypeId ("ns3::V4Ping");
-  m_factory.Set ("Remote", Ipv4AddressValue (remote));
+  m_factory.SetTypeId("ns3::V4Ping");
+  m_factory.Set("Remote", Ipv4AddressValue(remote));
 }
 
-void
-V4PingHelper::SetAttribute (std::string name, const AttributeValue& value)
+void V4PingHelper::SetAttribute(std::string name, const AttributeValue& value)
 {
-  m_factory.Set (name, value);
+  m_factory.Set(name, value);
 }
 
-ApplicationContainer
-V4PingHelper::Install (Ptr<Node> node) const
+ApplicationContainer V4PingHelper::Install(Ptr<Node> node) const
 {
-  return ApplicationContainer (InstallPriv (node));
+  return ApplicationContainer(InstallPriv(node));
 }
 
-ApplicationContainer
-V4PingHelper::Install (std::string nodeName) const
+ApplicationContainer V4PingHelper::Install(std::string nodeName) const
 {
-  Ptr<Node> node = Names::Find<Node> (nodeName);
-  return ApplicationContainer (InstallPriv (node));
+  Ptr<Node> node = Names::Find<Node>(nodeName);
+  return ApplicationContainer(InstallPriv(node));
 }
 
-ApplicationContainer
-V4PingHelper::Install (NodeContainer c) const
+ApplicationContainer V4PingHelper::Install(NodeContainer c) const
 {
   ApplicationContainer apps;
-  for (NodeContainer::Iterator i = c.Begin (); i != c.End (); ++i)
-    {
-      apps.Add (InstallPriv (*i));
-    }
+  for (NodeContainer::Iterator i = c.Begin(); i != c.End(); ++i)
+  {
+    apps.Add(InstallPriv(*i));
+  }
 
   return apps;
 }
 
-Ptr<Application>
-V4PingHelper::InstallPriv (Ptr<Node> node) const
+Ptr<Application> V4PingHelper::InstallPriv(Ptr<Node> node) const
 {
-  Ptr<V4Ping> app = m_factory.Create<V4Ping> ();
-  node->AddApplication (app);
+  Ptr<V4Ping> app = m_factory.Create<V4Ping>();
+  node->AddApplication(app);
 
   return app;
 }

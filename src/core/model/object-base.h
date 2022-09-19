@@ -46,11 +46,11 @@
 #define NS_OBJECT_ENSURE_REGISTERED(type)                                                          \
   static struct Object##type##RegistrationClass                                                    \
   {                                                                                                \
-    Object##type##RegistrationClass ()                                                             \
+    Object##type##RegistrationClass()                                                              \
     {                                                                                              \
-      ns3::TypeId tid = type::GetTypeId ();                                                        \
-      tid.SetSize (sizeof (type));                                                                 \
-      tid.GetParent ();                                                                            \
+      ns3::TypeId tid = type::GetTypeId();                                                         \
+      tid.SetSize(sizeof(type));                                                                   \
+      tid.GetParent();                                                                             \
     }                                                                                              \
   } Object##type##RegistrationVariable
 
@@ -76,18 +76,18 @@
 #define NS_OBJECT_TEMPLATE_CLASS_DEFINE(type, param)                                               \
   template class type<param>;                                                                      \
   template <>                                                                                      \
-  std::string DoGetTemplateClassName<type<param>> ()                                               \
+  std::string DoGetTemplateClassName<type<param>>()                                                \
   {                                                                                                \
-    return std::string ("ns3::") + std::string (#type) + std::string ("<") + std::string (#param)  \
-           + std::string (">");                                                                    \
+    return std::string("ns3::") + std::string(#type) + std::string("<") + std::string(#param) +    \
+           std::string(">");                                                                       \
   }                                                                                                \
   static struct Object##type##param##RegistrationClass                                             \
   {                                                                                                \
-    Object##type##param##RegistrationClass ()                                                      \
+    Object##type##param##RegistrationClass()                                                       \
     {                                                                                              \
-      ns3::TypeId tid = type<param>::GetTypeId ();                                                 \
-      tid.SetSize (sizeof (type<param>));                                                          \
-      tid.GetParent ();                                                                            \
+      ns3::TypeId tid = type<param>::GetTypeId();                                                  \
+      tid.SetSize(sizeof(type<param>));                                                            \
+      tid.GetParent();                                                                             \
     }                                                                                              \
   } Object##type##param##RegistrationVariable
 
@@ -114,18 +114,18 @@
 #define NS_OBJECT_TEMPLATE_CLASS_TWO_DEFINE(type, param1, param2)                                  \
   template class type<param1, param2>;                                                             \
   template <>                                                                                      \
-  std::string DoGetTemplateClassName<type<param1, param2>> ()                                      \
+  std::string DoGetTemplateClassName<type<param1, param2>>()                                       \
   {                                                                                                \
-    return std::string ("ns3::") + std::string (#type) + std::string ("<") + std::string (#param1) \
-           + std::string (",") + std::string (#param2) + std::string (">");                        \
+    return std::string("ns3::") + std::string(#type) + std::string("<") + std::string(#param1) +   \
+           std::string(",") + std::string(#param2) + std::string(">");                             \
   }                                                                                                \
   static struct Object##type##param1##param2##RegistrationClass                                    \
   {                                                                                                \
-    Object##type##param1##param2##RegistrationClass ()                                             \
+    Object##type##param1##param2##RegistrationClass()                                              \
     {                                                                                              \
-      ns3::TypeId tid = type<param1, param2>::GetTypeId ();                                        \
-      tid.SetSize (sizeof (type<param1, param2>));                                                 \
-      tid.GetParent ();                                                                            \
+      ns3::TypeId tid = type<param1, param2>::GetTypeId();                                         \
+      tid.SetSize(sizeof(type<param1, param2>));                                                   \
+      tid.GetParent();                                                                             \
     }                                                                                              \
   } Object##type##param1##param2##RegistrationVariable
 
@@ -141,7 +141,7 @@ namespace ns3
  * NS_OBJECT_TEMPLATE_CLASS_DEFINE macro.
  */
 template <typename T>
-std::string DoGetTemplateClassName (void);
+std::string DoGetTemplateClassName(void);
 
 /**
  * \brief Helper function to get the name (as a string) of the type
@@ -149,10 +149,9 @@ std::string DoGetTemplateClassName (void);
  * \return the name of the type of a template class as a string
  */
 template <typename T>
-std::string
-GetTemplateClassName (void)
+std::string GetTemplateClassName(void)
 {
-  return DoGetTemplateClassName<T> ();
+  return DoGetTemplateClassName<T>();
 }
 
 class AttributeConstructionList;
@@ -174,12 +173,12 @@ public:
    * Get the type ID.
    * \return The object TypeId.
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
   /**
    * Virtual destructor.
    */
-  virtual ~ObjectBase ();
+  virtual ~ObjectBase();
 
   /**
    * Get the most derived TypeId for this Object.
@@ -191,7 +190,7 @@ public:
    * \return The TypeId associated to the most-derived type
    *          of this instance.
    */
-  virtual TypeId GetInstanceTypeId (void) const = 0;
+  virtual TypeId GetInstanceTypeId(void) const = 0;
 
   /**
    *
@@ -207,7 +206,7 @@ public:
    * \param [in] name The name of the attribute to set.
    * \param [in] value The name of the attribute to set.
    */
-  void SetAttribute (std::string name, const AttributeValue& value);
+  void SetAttribute(std::string name, const AttributeValue& value);
   /**
    * Set a single attribute without raising errors.
    *
@@ -219,7 +218,7 @@ public:
    * \return \c true if the requested attribute exists and could be set,
    *         \c false otherwise.
    */
-  bool SetAttributeFailSafe (std::string name, const AttributeValue& value);
+  bool SetAttributeFailSafe(std::string name, const AttributeValue& value);
   /**
    * Get the value of an attribute, raising fatal errors if unsuccessful.
    *
@@ -234,7 +233,7 @@ public:
    * \param [in]  name The name of the attribute to read.
    * \param [out] value Where the result should be stored.
    */
-  void GetAttribute (std::string name, AttributeValue& value) const;
+  void GetAttribute(std::string name, AttributeValue& value) const;
   /**
    * Get the value of an attribute without raising erros.
    *
@@ -245,7 +244,7 @@ public:
    * \param [out] value Where the result value should be stored.
    * \return \c true if the requested attribute was found, \c false otherwise.
    */
-  bool GetAttributeFailSafe (std::string name, AttributeValue& value) const;
+  bool GetAttributeFailSafe(std::string name, AttributeValue& value) const;
 
   /**
    * Connect a TraceSource to a Callback with a context.
@@ -257,7 +256,7 @@ public:
    * \param [in] cb The callback to connect to the trace source.
    * \returns \c true on success, \c false if TraceSource was not found.
    */
-  bool TraceConnect (std::string name, std::string context, const CallbackBase& cb);
+  bool TraceConnect(std::string name, std::string context, const CallbackBase& cb);
   /**
    * Connect a TraceSource to a Callback without a context.
    *
@@ -267,7 +266,7 @@ public:
    * \param [in] cb The callback to connect to the trace source.
    * \returns \c true on success, \c false if TraceSource was not found.
    */
-  bool TraceConnectWithoutContext (std::string name, const CallbackBase& cb);
+  bool TraceConnectWithoutContext(std::string name, const CallbackBase& cb);
   /**
    * Disconnect from a TraceSource a Callback previously connected
    * with a context.
@@ -279,7 +278,7 @@ public:
    * \param [in] cb The callback to disconnect from the trace source.
    * \returns \c true on success, \c false if TraceSource was not found.
    */
-  bool TraceDisconnect (std::string name, std::string context, const CallbackBase& cb);
+  bool TraceDisconnect(std::string name, std::string context, const CallbackBase& cb);
   /**
    * Disconnect from a TraceSource a Callback previously connected
    * without a context.
@@ -290,7 +289,7 @@ public:
    * \param [in] cb The callback to disconnect from the trace source.
    * \returns \c true on success, \c false if TraceSource was not found.
    */
-  bool TraceDisconnectWithoutContext (std::string name, const CallbackBase& cb);
+  bool TraceDisconnectWithoutContext(std::string name, const CallbackBase& cb);
 
 protected:
   /**
@@ -301,7 +300,7 @@ protected:
    * of this event but if they do this, they must chain up to their
    * parent's NotifyConstructionCompleted method.
    */
-  virtual void NotifyConstructionCompleted (void);
+  virtual void NotifyConstructionCompleted(void);
   /**
    * Complete construction of ObjectBase; invoked by derived classes.
    *
@@ -315,7 +314,7 @@ protected:
    * \param [in] attributes The attribute values used to initialize
    *        the member variables of this object's instance.
    */
-  void ConstructSelf (const AttributeConstructionList& attributes);
+  void ConstructSelf(const AttributeConstructionList& attributes);
 
 private:
   /**
@@ -328,9 +327,9 @@ private:
    * \returns \c true if the \c value could be validated by the \pname{checker}
    *          and written to the storage location.
    */
-  bool DoSet (Ptr<const AttributeAccessor> spec,
-              Ptr<const AttributeChecker> checker,
-              const AttributeValue& value);
+  bool DoSet(Ptr<const AttributeAccessor> spec,
+             Ptr<const AttributeChecker> checker,
+             const AttributeValue& value);
 };
 
 } // namespace ns3

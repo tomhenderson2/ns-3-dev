@@ -53,58 +53,58 @@ public:
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
-  ComponentCarrierEnb ();
+  ComponentCarrierEnb();
 
-  virtual ~ComponentCarrierEnb (void);
-  virtual void DoDispose (void);
+  virtual ~ComponentCarrierEnb(void);
+  virtual void DoDispose(void);
 
   /**
    * \return a pointer to the physical layer.
    */
-  Ptr<LteEnbPhy> GetPhy (void);
+  Ptr<LteEnbPhy> GetPhy(void);
 
   /**
    * \return a pointer to the MAC layer.
    */
-  Ptr<LteEnbMac> GetMac (void);
+  Ptr<LteEnbMac> GetMac(void);
 
   /**
    * \return a pointer to the Ffr Algorithm.
    */
-  Ptr<LteFfrAlgorithm> GetFfrAlgorithm ();
+  Ptr<LteFfrAlgorithm> GetFfrAlgorithm();
 
   /**
    * \return a pointer to the Mac Scheduler.
    */
-  Ptr<FfMacScheduler> GetFfMacScheduler ();
+  Ptr<FfMacScheduler> GetFfMacScheduler();
 
   /**
    * Set the LteEnbPhy
    * \param s a pointer to the LteEnbPhy
    */
-  void SetPhy (Ptr<LteEnbPhy> s);
+  void SetPhy(Ptr<LteEnbPhy> s);
   /**
    * Set the LteEnbMac
    * \param s a pointer to the LteEnbMac
    */
-  void SetMac (Ptr<LteEnbMac> s);
+  void SetMac(Ptr<LteEnbMac> s);
 
   /**
    * Set the FfMacScheduler Algorithm
    * \param s a pointer to the FfMacScheduler
    */
-  void SetFfMacScheduler (Ptr<FfMacScheduler> s);
+  void SetFfMacScheduler(Ptr<FfMacScheduler> s);
 
   /**
    * Set the LteFfrAlgorithm
    * \param s a pointer to the LteFfrAlgorithm
    */
-  void SetFfrAlgorithm (Ptr<LteFfrAlgorithm> s);
+  void SetFfrAlgorithm(Ptr<LteFfrAlgorithm> s);
 
 protected:
-  virtual void DoInitialize (void);
+  virtual void DoInitialize(void);
 
 private:
   Ptr<LteEnbPhy> m_phy;            ///< the Phy instance of this eNodeB component carrier

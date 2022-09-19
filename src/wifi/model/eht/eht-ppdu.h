@@ -55,26 +55,26 @@ public:
    * \param flag the flag indicating the type of Tx PSD to build
    * \param p20Index the index of the primary 20 MHz channel
    */
-  EhtPpdu (const WifiConstPsduMap& psdus,
-           const WifiTxVector& txVector,
-           uint16_t txCenterFreq,
-           Time ppduDuration,
-           WifiPhyBand band,
-           uint64_t uid,
-           TxPsdFlag flag,
-           uint8_t p20Index);
+  EhtPpdu(const WifiConstPsduMap& psdus,
+          const WifiTxVector& txVector,
+          uint16_t txCenterFreq,
+          Time ppduDuration,
+          WifiPhyBand band,
+          uint64_t uid,
+          TxPsdFlag flag,
+          uint8_t p20Index);
   /**
    * Destructor for EhtPpdu.
    */
-  virtual ~EhtPpdu ();
+  virtual ~EhtPpdu();
 
-  WifiPpduType GetType (void) const override;
-  Ptr<WifiPpdu> Copy (void) const override;
+  WifiPpduType GetType(void) const override;
+  Ptr<WifiPpdu> Copy(void) const override;
 
 protected:
-  bool IsDlMu (void) const override;
-  bool IsUlMu (void) const override;
-  WifiTxVector DoGetTxVector (void) const override;
+  bool IsDlMu(void) const override;
+  bool IsUlMu(void) const override;
+  WifiTxVector DoGetTxVector(void) const override;
 }; // class EhtPpdu
 
 } // namespace ns3

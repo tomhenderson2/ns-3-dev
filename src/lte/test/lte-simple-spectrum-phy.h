@@ -48,38 +48,38 @@ namespace ns3
 class LteSimpleSpectrumPhy : public SpectrumPhy
 {
 public:
-  LteSimpleSpectrumPhy ();
-  virtual ~LteSimpleSpectrumPhy ();
+  LteSimpleSpectrumPhy();
+  virtual ~LteSimpleSpectrumPhy();
 
   /**
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
   // inherited from Object
-  virtual void DoDispose ();
+  virtual void DoDispose();
 
   // inherited from SpectrumPhy
-  void SetChannel (Ptr<SpectrumChannel> c);
-  void SetMobility (Ptr<MobilityModel> m);
-  void SetDevice (Ptr<NetDevice> d);
-  Ptr<MobilityModel> GetMobility () const;
-  Ptr<NetDevice> GetDevice () const;
-  Ptr<const SpectrumModel> GetRxSpectrumModel () const;
-  Ptr<Object> GetAntenna () const;
-  void StartRx (Ptr<SpectrumSignalParameters> params);
+  void SetChannel(Ptr<SpectrumChannel> c);
+  void SetMobility(Ptr<MobilityModel> m);
+  void SetDevice(Ptr<NetDevice> d);
+  Ptr<MobilityModel> GetMobility() const;
+  Ptr<NetDevice> GetDevice() const;
+  Ptr<const SpectrumModel> GetRxSpectrumModel() const;
+  Ptr<Object> GetAntenna() const;
+  void StartRx(Ptr<SpectrumSignalParameters> params);
 
   /**
    * \brief Set receive spectrum model.
    * \param model the spectrum model
    */
-  void SetRxSpectrumModel (Ptr<const SpectrumModel> model);
+  void SetRxSpectrumModel(Ptr<const SpectrumModel> model);
 
   /**
    * \brief Set cell ID.
    * \param cellId the cell ID
    */
-  void SetCellId (uint16_t cellId);
+  void SetCellId(uint16_t cellId);
 
 private:
   Ptr<MobilityModel> m_mobility;              ///< the mobility model

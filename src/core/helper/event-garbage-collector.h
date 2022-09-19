@@ -48,15 +48,15 @@ namespace ns3
 class EventGarbageCollector
 {
 public:
-  EventGarbageCollector ();
+  EventGarbageCollector();
 
   /**
    * \brief Tracks a new event
    * \param [in] event the Event to track
    */
-  void Track (EventId event);
+  void Track(EventId event);
 
-  ~EventGarbageCollector ();
+  ~EventGarbageCollector();
 
 private:
   /** Event list container */
@@ -77,20 +77,20 @@ private:
    * \brief Called when a new event was added and the cleanup limit was
    * exceeded in consequence.
    */
-  void Cleanup ();
+  void Cleanup();
   /**
    * \brief Grow the cleanup limit.
    * Increase the cleanup size by the smaller of
    * the current cleanup size (exponential growth),
    * or the CHUNK_MAX_SIZE (linear growth).
    */
-  void Grow ();
+  void Grow();
   /**
    * \brief Shrink the cleanup limit
    * Reduce the cleanup size by factors of two until less than the
    * current event list, then Grow one step.
    */
-  void Shrink ();
+  void Shrink();
 };
 
 } // namespace ns3

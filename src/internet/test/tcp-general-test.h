@@ -57,10 +57,10 @@ public:
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
-  TcpSocketMsgBase ()
-      : TcpSocketBase ()
+  TcpSocketMsgBase()
+      : TcpSocketBase()
   {
   }
 
@@ -68,8 +68,8 @@ public:
    * \brief Constructor.
    * \param other The object to copy from.
    */
-  TcpSocketMsgBase (const TcpSocketMsgBase& other)
-      : TcpSocketBase (other)
+  TcpSocketMsgBase(const TcpSocketMsgBase& other)
+      : TcpSocketBase(other)
   {
     m_rcvAckCb = other.m_rcvAckCb;
     m_processedAckCb = other.m_processedAckCb;
@@ -94,7 +94,7 @@ public:
    *
    * \param cb callback
    */
-  void SetRcvAckCb (AckManagementCb cb);
+  void SetRcvAckCb(AckManagementCb cb);
 
   /**
    * \brief Set the callback invoked when an ACK is received and processed
@@ -102,44 +102,44 @@ public:
    *
    * \param cb callback
    */
-  void SetProcessedAckCb (AckManagementCb cb);
+  void SetProcessedAckCb(AckManagementCb cb);
 
   /**
    * \brief Set the callback invoked after the processing of a retransmit timeout
    *
    * \param cb callback
    */
-  void SetAfterRetransmitCb (RetrCb cb);
+  void SetAfterRetransmitCb(RetrCb cb);
 
   /**
    * \brief Set the callback invoked before the processing of a retransmit timeout
    *
    * \param cb callback
    */
-  void SetBeforeRetransmitCb (RetrCb cb);
+  void SetBeforeRetransmitCb(RetrCb cb);
 
   /**
    * \brief Set the callback invoked after the forking
    * \param cb callback
    */
-  void SetForkCb (Callback<void, Ptr<TcpSocketMsgBase>> cb);
+  void SetForkCb(Callback<void, Ptr<TcpSocketMsgBase>> cb);
 
   /**
    * \brief Set the callback invoked when we update rtt history
    *
    * \param cb callback
    */
-  void SetUpdateRttHistoryCb (UpdateRttCallback cb);
+  void SetUpdateRttHistoryCb(UpdateRttCallback cb);
 
 protected:
-  virtual void ReceivedAck (Ptr<Packet> packet, const TcpHeader& tcpHeader);
-  virtual void ReTxTimeout (void);
-  virtual Ptr<TcpSocketBase> Fork (void);
-  virtual void CompleteFork (Ptr<Packet> p,
-                             const TcpHeader& tcpHeader,
-                             const Address& fromAddress,
-                             const Address& toAddress);
-  virtual void UpdateRttHistory (const SequenceNumber32& seq, uint32_t sz, bool isRetransmission);
+  virtual void ReceivedAck(Ptr<Packet> packet, const TcpHeader& tcpHeader);
+  virtual void ReTxTimeout(void);
+  virtual Ptr<TcpSocketBase> Fork(void);
+  virtual void CompleteFork(Ptr<Packet> p,
+                            const TcpHeader& tcpHeader,
+                            const Address& fromAddress,
+                            const Address& toAddress);
+  virtual void UpdateRttHistory(const SequenceNumber32& seq, uint32_t sz, bool isRetransmission);
 
 private:
   AckManagementCb m_rcvAckCb;                     //!< Receive ACK callback.
@@ -174,13 +174,13 @@ public:
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
-  TcpSocketSmallAcks ()
-      : TcpSocketMsgBase (),
-        m_bytesToAck (125),
-        m_bytesLeftToBeAcked (0),
-        m_lastAckedSeq (1)
+  TcpSocketSmallAcks()
+      : TcpSocketMsgBase(),
+        m_bytesToAck(125),
+        m_bytesLeftToBeAcked(0),
+        m_lastAckedSeq(1)
   {
   }
 
@@ -188,11 +188,11 @@ public:
    * \brief Constructor.
    * \param other The object to copy from.
    */
-  TcpSocketSmallAcks (const TcpSocketSmallAcks& other)
-      : TcpSocketMsgBase (other),
-        m_bytesToAck (other.m_bytesToAck),
-        m_bytesLeftToBeAcked (other.m_bytesLeftToBeAcked),
-        m_lastAckedSeq (other.m_lastAckedSeq)
+  TcpSocketSmallAcks(const TcpSocketSmallAcks& other)
+      : TcpSocketMsgBase(other),
+        m_bytesToAck(other.m_bytesToAck),
+        m_bytesLeftToBeAcked(other.m_bytesLeftToBeAcked),
+        m_lastAckedSeq(other.m_lastAckedSeq)
   {
   }
 
@@ -200,15 +200,14 @@ public:
    * \brief Set the bytes to be ACKed.
    * \param bytes The number of bytes.
    */
-  void
-  SetBytesToAck (uint32_t bytes)
+  void SetBytesToAck(uint32_t bytes)
   {
     m_bytesToAck = bytes;
   }
 
 protected:
-  virtual void SendEmptyPacket (uint8_t flags);
-  Ptr<TcpSocketBase> Fork (void);
+  virtual void SendEmptyPacket(uint8_t flags);
+  Ptr<TcpSocketBase> Fork(void);
 
   uint32_t m_bytesToAck;           //!< Number of bytes to be ACKed.
   uint32_t m_bytesLeftToBeAcked;   //!< Number of bytes to be ACKed left.
@@ -267,8 +266,8 @@ public:
    *
    * \param desc description of the test
    */
-  TcpGeneralTest (const std::string& desc);
-  ~TcpGeneralTest ();
+  TcpGeneralTest(const std::string& desc);
+  ~TcpGeneralTest();
 
   /**
    * \brief Used as parameter of methods, specifies on what node
@@ -286,35 +285,35 @@ protected:
    *
    * \return A SimpleChannel subclass
    */
-  virtual Ptr<SimpleChannel> CreateChannel ();
+  virtual Ptr<SimpleChannel> CreateChannel();
 
   /**
    * \brief Create and return the error model to install in the sender node
    *
    * \return sender error model
    */
-  virtual Ptr<ErrorModel> CreateSenderErrorModel ();
+  virtual Ptr<ErrorModel> CreateSenderErrorModel();
 
   /**
    * \brief Create and return the error model to install in the receiver node
    *
    * \return receiver error model
    */
-  virtual Ptr<ErrorModel> CreateReceiverErrorModel ();
+  virtual Ptr<ErrorModel> CreateReceiverErrorModel();
 
   /**
    * \brief Create and install the socket to install on the receiver
    * \param node receiver node pointer
    * \return the socket to be installed in the receiver
    */
-  virtual Ptr<TcpSocketMsgBase> CreateReceiverSocket (Ptr<Node> node);
+  virtual Ptr<TcpSocketMsgBase> CreateReceiverSocket(Ptr<Node> node);
 
   /**
    * \brief Create and install the socket to install on the sender
    * \param node sender node pointer
    * \return the socket to be installed in the sender
    */
-  virtual Ptr<TcpSocketMsgBase> CreateSenderSocket (Ptr<Node> node);
+  virtual Ptr<TcpSocketMsgBase> CreateSenderSocket(Ptr<Node> node);
 
   /**
    * \brief Create a socket
@@ -324,8 +323,7 @@ protected:
    * \param congControl congestion control
    * \return a pointer to the newer created socket
    */
-  virtual Ptr<TcpSocketMsgBase>
-  CreateSocket (Ptr<Node> node, TypeId socketType, TypeId congControl);
+  virtual Ptr<TcpSocketMsgBase> CreateSocket(Ptr<Node> node, TypeId socketType, TypeId congControl);
 
   /**
    * \brief Create a socket
@@ -336,15 +334,16 @@ protected:
    * \param recoveryAlgorithm recovery algorithm
    * \return a pointer to the newer created socket
    */
-  virtual Ptr<TcpSocketMsgBase>
-  CreateSocket (Ptr<Node> node, TypeId socketType, TypeId congControl, TypeId recoveryAlgorithm);
+  virtual Ptr<TcpSocketMsgBase> CreateSocket(Ptr<Node> node,
+                                             TypeId socketType,
+                                             TypeId congControl,
+                                             TypeId recoveryAlgorithm);
 
   /**
    * \brief Get the pointer to a previously created sender socket
    * \return ptr to sender socket or 0
    */
-  Ptr<TcpSocketMsgBase>
-  GetSenderSocket ()
+  Ptr<TcpSocketMsgBase> GetSenderSocket()
   {
     return m_senderSocket;
   }
@@ -353,8 +352,7 @@ protected:
    * \brief Get the pointer to a previously created receiver socket
    * \return ptr to receiver socket or 0
    */
-  Ptr<TcpSocketMsgBase>
-  GetReceiverSocket ()
+  Ptr<TcpSocketMsgBase> GetReceiverSocket()
   {
     return m_receiverSocket;
   }
@@ -375,27 +373,27 @@ protected:
    *
    * \see ConfigureEnvironment
    */
-  virtual void DoRun (void);
+  virtual void DoRun(void);
 
   /**
    * \brief Change the configuration of the environment
    */
-  virtual void ConfigureEnvironment (void);
+  virtual void ConfigureEnvironment(void);
 
   /**
    * \brief Change the configuration of the socket properties
    */
-  virtual void ConfigureProperties (void);
+  virtual void ConfigureProperties(void);
 
   /**
    * \brief Teardown the TCP test
    */
-  virtual void DoTeardown (void);
+  virtual void DoTeardown(void);
 
   /**
    * \brief Scheduled at 0.0, SENDER starts the connection to RECEIVER
    */
-  void DoConnect ();
+  void DoConnect();
 
   /**
    * \brief Packet received
@@ -403,7 +401,7 @@ protected:
    * The method processes the packet (application-layer)
    * \param socket socket which has received the packet
    */
-  virtual void ReceivePacket (Ptr<Socket> socket);
+  virtual void ReceivePacket(Ptr<Socket> socket);
 
   /**
    * \brief Send packets to other endpoint
@@ -413,7 +411,7 @@ protected:
    * \param pktCount number of packets to send
    * \param pktInterval interval between packet (application-level)
    */
-  void SendPacket (Ptr<Socket> socket, uint32_t pktSize, uint32_t pktCount, Time pktInterval);
+  void SendPacket(Ptr<Socket> socket, uint32_t pktSize, uint32_t pktCount, Time pktInterval);
 
   /**
    * \brief Get the segment size of the node specified
@@ -422,7 +420,7 @@ protected:
    *
    * \return segment size of the specified node
    */
-  uint32_t GetSegSize (SocketWho who);
+  uint32_t GetSegSize(SocketWho who);
 
   /**
    * \brief Get the highest tx mark of the node specified
@@ -431,49 +429,49 @@ protected:
    *
    * \return mark of the specified node
    */
-  SequenceNumber32 GetHighestTxMark (SocketWho who);
+  SequenceNumber32 GetHighestTxMark(SocketWho who);
 
   /**
    * \brief Get the retransmission threshold
    * \param who node to get the parameter from
    * \return retransmission threshold
    */
-  uint32_t GetReTxThreshold (SocketWho who);
+  uint32_t GetReTxThreshold(SocketWho who);
 
   /**
    * \brief Get the initial slow start threshold
    * \param who node to get the parameter from
    * \return initial slow start threshold
    */
-  uint32_t GetInitialSsThresh (SocketWho who);
+  uint32_t GetInitialSsThresh(SocketWho who);
 
   /**
    * \brief Get the initial congestion window
    * \param who node to get the parameter from
    * \return initial cwnd
    */
-  uint32_t GetInitialCwnd (SocketWho who);
+  uint32_t GetInitialCwnd(SocketWho who);
 
   /**
    * \brief Get the number of dupack received
    * \param who node to get the parameter from
    * \return number of dupack
    */
-  uint32_t GetDupAckCount (SocketWho who);
+  uint32_t GetDupAckCount(SocketWho who);
 
   /**
    * \brief Get the number of delayed ack (if present)
    * \param who node to get the parameter from
    * \return number of ack we will wait before sending an ACK
    */
-  uint32_t GetDelAckCount (SocketWho who);
+  uint32_t GetDelAckCount(SocketWho who);
 
   /**
    * \brief Get the timeout of delayed ack (if present)
    * \param who node to get the parameter from
    * \return time we will wait before sending an ACK
    */
-  Time GetDelAckTimeout (SocketWho who);
+  Time GetDelAckTimeout(SocketWho who);
 
   /**
    * \brief Get the retransmission time
@@ -481,7 +479,7 @@ protected:
    * \param who node to get the parameter from
    * \return calculated RTO time
    */
-  Time GetRto (SocketWho who);
+  Time GetRto(SocketWho who);
 
   /**
    * \brief Get the minimum RTO attribute
@@ -489,7 +487,7 @@ protected:
    * \param who node to get the parameter from
    * \return minimum RTO time
    */
-  Time GetMinRto (SocketWho who);
+  Time GetMinRto(SocketWho who);
 
   /**
    * \brief Get the retransmission time for the SYN segments
@@ -497,7 +495,7 @@ protected:
    * \param who node to get the parameter from
    * \return SYN segments RTO time
    */
-  Time GetConnTimeout (SocketWho who);
+  Time GetConnTimeout(SocketWho who);
 
   /**
    * \brief Get the Rtt estimator of the socket
@@ -505,7 +503,7 @@ protected:
    * \param who node to get the parameter from
    * \return Rtt estimator
    */
-  Ptr<RttEstimator> GetRttEstimator (SocketWho who);
+  Ptr<RttEstimator> GetRttEstimator(SocketWho who);
 
   /**
    * \brief Get the clock granularity attribute
@@ -513,7 +511,7 @@ protected:
    * \param who node to get the parameter from
    * \return clock granularity
    */
-  Time GetClockGranularity (SocketWho who);
+  Time GetClockGranularity(SocketWho who);
 
   /**
    * \brief Get the state of the TCP state machine
@@ -521,7 +519,7 @@ protected:
    * \param who socket where check the parameter
    * \return the state of the socket
    */
-  TcpSocket::TcpStates_t GetTcpState (SocketWho who);
+  TcpSocket::TcpStates_t GetTcpState(SocketWho who);
 
   /**
    * \brief Get the TCB from selected socket
@@ -529,7 +527,7 @@ protected:
    * \param who socket where get the TCB
    * \return the transmission control block
    */
-  Ptr<TcpSocketState> GetTcb (SocketWho who);
+  Ptr<TcpSocketState> GetTcb(SocketWho who);
 
   /**
    * \brief Get the Rx buffer from selected socket
@@ -537,7 +535,7 @@ protected:
    * \param who socket where get the TCB
    * \return the rx buffer
    */
-  Ptr<TcpRxBuffer> GetRxBuffer (SocketWho who);
+  Ptr<TcpRxBuffer> GetRxBuffer(SocketWho who);
 
   /**
    * \brief Get the Tx buffer from selected socket
@@ -545,7 +543,7 @@ protected:
    * \param who socket where get the TCB
    * \return the tx buffer
    */
-  Ptr<TcpTxBuffer> GetTxBuffer (SocketWho who);
+  Ptr<TcpTxBuffer> GetTxBuffer(SocketWho who);
 
   /**
    * \brief Get the rWnd of the selected socket
@@ -553,7 +551,7 @@ protected:
    * \param who socket where check the parameter
    * \return the received advertised window
    */
-  uint32_t GetRWnd (SocketWho who);
+  uint32_t GetRWnd(SocketWho who);
 
   /**
    * \brief Get the persistent event of the selected socket
@@ -561,7 +559,7 @@ protected:
    * \param who socket where check the parameter
    * \return the persistent event in the selected socket
    */
-  EventId GetPersistentEvent (SocketWho who);
+  EventId GetPersistentEvent(SocketWho who);
 
   /**
    * \brief Get the persistent timeout of the selected socket
@@ -569,7 +567,7 @@ protected:
    * \param who socket where check the parameter
    * \return the persistent timeout in the selected socket
    */
-  Time GetPersistentTimeout (SocketWho who);
+  Time GetPersistentTimeout(SocketWho who);
 
   /**
    * \brief Forcefully set a defined size for rx buffer
@@ -577,7 +575,7 @@ protected:
    * \param who socket to force
    * \param size size of the rx buffer
    */
-  void SetRcvBufSize (SocketWho who, uint32_t size);
+  void SetRcvBufSize(SocketWho who, uint32_t size);
 
   /**
    * \brief Forcefully set the segment size
@@ -585,7 +583,7 @@ protected:
    * \param who socket to force
    * \param segmentSize segmentSize
    */
-  void SetSegmentSize (SocketWho who, uint32_t segmentSize);
+  void SetSegmentSize(SocketWho who, uint32_t segmentSize);
 
   /**
    * \brief Forcefully set the initial cwnd
@@ -593,7 +591,7 @@ protected:
    * \param who socket to force
    * \param initialCwnd size of the initial cwnd (segments)
    */
-  void SetInitialCwnd (SocketWho who, uint32_t initialCwnd);
+  void SetInitialCwnd(SocketWho who, uint32_t initialCwnd);
 
   /**
    * \brief Forcefully set the delayed acknowledgement count
@@ -601,7 +599,7 @@ protected:
    * \param who socket to force
    * \param count value of delayed ACKs
    */
-  void SetDelAckMaxCount (SocketWho who, uint32_t count);
+  void SetDelAckMaxCount(SocketWho who, uint32_t count);
 
   /**
    * \brief Forcefully set the ECN mode of use
@@ -609,7 +607,7 @@ protected:
    * \param who socket to force
    * \param useEcn Value representing the mode of ECN usage requested
    */
-  void SetUseEcn (SocketWho who, TcpSocketState::UseEcn_t useEcn);
+  void SetUseEcn(SocketWho who, TcpSocketState::UseEcn_t useEcn);
 
   /**
    * \brief Enable or disable pacing in the TCP socket
@@ -617,7 +615,7 @@ protected:
    * \param who socket
    * \param pacing Boolean to enable or disable pacing
    */
-  void SetPacingStatus (SocketWho who, bool pacing);
+  void SetPacingStatus(SocketWho who, bool pacing);
 
   /**
    * \brief Enable or disable pacing of the initial window
@@ -625,7 +623,7 @@ protected:
    * \param who socket
    * \param paceWindow Boolean to enable or disable pacing of initial window
    */
-  void SetPaceInitialWindow (SocketWho who, bool paceWindow);
+  void SetPaceInitialWindow(SocketWho who, bool paceWindow);
 
   /**
    * \brief Forcefully set the initial ssthresh
@@ -633,7 +631,7 @@ protected:
    * \param who socket to force
    * \param initialSsThresh Initial slow start threshold (bytes)
    */
-  void SetInitialSsThresh (SocketWho who, uint32_t initialSsThresh);
+  void SetInitialSsThresh(SocketWho who, uint32_t initialSsThresh);
 
   /**
    * \brief Set app packet size
@@ -642,8 +640,7 @@ protected:
    *
    * \param pktSize size of the packet
    */
-  void
-  SetAppPktSize (uint32_t pktSize)
+  void SetAppPktSize(uint32_t pktSize)
   {
     m_pktSize = pktSize;
   }
@@ -655,8 +652,7 @@ protected:
    *
    * \param pktCount count of packets to generate
    */
-  void
-  SetAppPktCount (uint32_t pktCount)
+  void SetAppPktCount(uint32_t pktCount)
   {
     m_pktCount = pktCount;
   }
@@ -666,8 +662,7 @@ protected:
    *
    * \param pktInterval interval
    */
-  void
-  SetAppPktInterval (Time pktInterval)
+  void SetAppPktInterval(Time pktInterval)
   {
     m_interPacketInterval = pktInterval;
   }
@@ -677,8 +672,7 @@ protected:
    *
    * \param propDelay propagation delay
    */
-  void
-  SetPropagationDelay (Time propDelay)
+  void SetPropagationDelay(Time propDelay)
   {
     m_propagationDelay = propDelay;
   }
@@ -688,8 +682,7 @@ protected:
    *
    * \param startTime start time
    */
-  void
-  SetTransmitStart (Time startTime)
+  void SetTransmitStart(Time startTime)
   {
     m_startTime = startTime;
   }
@@ -699,8 +692,7 @@ protected:
    *
    * \param congControl typeid of the congestion control algorithm
    */
-  void
-  SetCongestionControl (TypeId congControl)
+  void SetCongestionControl(TypeId congControl)
   {
     m_congControlTypeId = congControl;
   }
@@ -710,8 +702,7 @@ protected:
    *
    * \param recovery typeid of the recovery algorithm
    */
-  void
-  SetRecoveryAlgorithm (TypeId recovery)
+  void SetRecoveryAlgorithm(TypeId recovery)
   {
     m_recoveryTypeId = recovery;
   }
@@ -721,8 +712,7 @@ protected:
    *
    * \param mtu MTU
    */
-  void
-  SetMTU (uint32_t mtu)
+  void SetMTU(uint32_t mtu)
   {
     m_mtu = mtu;
   }
@@ -732,9 +722,8 @@ protected:
    * \param oldValue old value
    * \param newValue new value
    */
-  virtual void
-  CongStateTrace ([[maybe_unused]] const TcpSocketState::TcpCongState_t oldValue,
-                  [[maybe_unused]] const TcpSocketState::TcpCongState_t newValue)
+  virtual void CongStateTrace([[maybe_unused]] const TcpSocketState::TcpCongState_t oldValue,
+                              [[maybe_unused]] const TcpSocketState::TcpCongState_t newValue)
   {
   }
 
@@ -744,8 +733,7 @@ protected:
    * \param oldValue old value
    * \param newValue new value
    */
-  virtual void
-  CWndTrace ([[maybe_unused]] uint32_t oldValue, [[maybe_unused]] uint32_t newValue)
+  virtual void CWndTrace([[maybe_unused]] uint32_t oldValue, [[maybe_unused]] uint32_t newValue)
   {
   }
 
@@ -755,8 +743,7 @@ protected:
    * \param oldValue old value
    * \param newValue new value
    */
-  virtual void
-  CWndInflTrace ([[maybe_unused]] uint32_t oldValue, [[maybe_unused]] uint32_t newValue)
+  virtual void CWndInflTrace([[maybe_unused]] uint32_t oldValue, [[maybe_unused]] uint32_t newValue)
   {
   }
 
@@ -768,8 +755,7 @@ protected:
    * \param oldTime old value
    * \param newTime new value
    */
-  virtual void
-  RttTrace ([[maybe_unused]] Time oldTime, [[maybe_unused]] Time newTime)
+  virtual void RttTrace([[maybe_unused]] Time oldTime, [[maybe_unused]] Time newTime)
   {
   }
 
@@ -781,8 +767,7 @@ protected:
    * \param oldValue old value
    * \param newValue new value
    */
-  virtual void
-  SsThreshTrace ([[maybe_unused]] uint32_t oldValue, [[maybe_unused]] uint32_t newValue)
+  virtual void SsThreshTrace([[maybe_unused]] uint32_t oldValue, [[maybe_unused]] uint32_t newValue)
   {
   }
 
@@ -794,8 +779,8 @@ protected:
    * \param oldValue old value
    * \param newValue new value
    */
-  virtual void
-  BytesInFlightTrace ([[maybe_unused]] uint32_t oldValue, [[maybe_unused]] uint32_t newValue)
+  virtual void BytesInFlightTrace([[maybe_unused]] uint32_t oldValue,
+                                  [[maybe_unused]] uint32_t newValue)
   {
   }
 
@@ -807,8 +792,7 @@ protected:
    * \param oldValue old value
    * \param newValue new value
    */
-  virtual void
-  RtoTrace ([[maybe_unused]] Time oldValue, [[maybe_unused]] Time newValue)
+  virtual void RtoTrace([[maybe_unused]] Time oldValue, [[maybe_unused]] Time newValue)
   {
   }
 
@@ -820,9 +804,8 @@ protected:
    * \param oldValue old value
    * \param newValue new value
    */
-  virtual void
-  NextTxSeqTrace ([[maybe_unused]] SequenceNumber32 oldValue,
-                  [[maybe_unused]] SequenceNumber32 newValue)
+  virtual void NextTxSeqTrace([[maybe_unused]] SequenceNumber32 oldValue,
+                              [[maybe_unused]] SequenceNumber32 newValue)
   {
   }
 
@@ -834,9 +817,8 @@ protected:
    * \param oldValue old value
    * \param newValue new value
    */
-  virtual void
-  HighestTxSeqTrace ([[maybe_unused]] SequenceNumber32 oldValue,
-                     [[maybe_unused]] SequenceNumber32 newValue)
+  virtual void HighestTxSeqTrace([[maybe_unused]] SequenceNumber32 oldValue,
+                                 [[maybe_unused]] SequenceNumber32 newValue)
   {
   }
 
@@ -844,8 +826,7 @@ protected:
    * \brief Track the rate value of TcpRateLinux.
    * \param rate updated value of TcpRate.
    */
-  virtual void
-  RateUpdatedTrace ([[maybe_unused]] const TcpRateLinux::TcpRateConnection& rate)
+  virtual void RateUpdatedTrace([[maybe_unused]] const TcpRateLinux::TcpRateConnection& rate)
   {
   }
 
@@ -853,8 +834,7 @@ protected:
    * \brief Track the rate sample value of TcpRateLinux.
    * \param sample updated value of TcpRateSample.
    */
-  virtual void
-  RateSampleUpdatedTrace ([[maybe_unused]] const TcpRateLinux::TcpRateSample& sample)
+  virtual void RateSampleUpdatedTrace([[maybe_unused]] const TcpRateLinux::TcpRateSample& sample)
   {
   }
 
@@ -862,8 +842,7 @@ protected:
    * \brief Socket closed normally
    * \param who the socket closed (SENDER or RECEIVER)
    */
-  virtual void
-  NormalClose ([[maybe_unused]] SocketWho who)
+  virtual void NormalClose([[maybe_unused]] SocketWho who)
   {
   }
 
@@ -872,8 +851,7 @@ protected:
    *
    * \param who the socket closed (SENDER or RECEIVER)
    */
-  virtual void
-  ErrorClose ([[maybe_unused]] SocketWho who)
+  virtual void ErrorClose([[maybe_unused]] SocketWho who)
   {
     /** \todo indicate the error */
   }
@@ -882,8 +860,7 @@ protected:
    * \brief Drop on the queue
    * \param who where the drop occurred (SENDER or RECEIVER)
    */
-  virtual void
-  QueueDrop ([[maybe_unused]] SocketWho who)
+  virtual void QueueDrop([[maybe_unused]] SocketWho who)
   {
   }
 
@@ -891,8 +868,7 @@ protected:
    * \brief Link drop
    * \param who where the drop occurred (SENDER or RECEIVER)
    */
-  virtual void
-  PhyDrop ([[maybe_unused]] SocketWho who)
+  virtual void PhyDrop([[maybe_unused]] SocketWho who)
   {
   }
 
@@ -905,10 +881,9 @@ protected:
    * \param h the header of segment
    * \param who the socket which has received the ACK (SENDER or RECEIVER)
    */
-  virtual void
-  RcvAck ([[maybe_unused]] const Ptr<const TcpSocketState> tcb,
-          [[maybe_unused]] const TcpHeader& h,
-          [[maybe_unused]] SocketWho who)
+  virtual void RcvAck([[maybe_unused]] const Ptr<const TcpSocketState> tcb,
+                      [[maybe_unused]] const TcpHeader& h,
+                      [[maybe_unused]] SocketWho who)
   {
   }
 
@@ -921,10 +896,9 @@ protected:
    * \param h the header of segment
    * \param who the socket which has processed the ACK (SENDER or RECEIVER)
    */
-  virtual void
-  ProcessedAck ([[maybe_unused]] const Ptr<const TcpSocketState> tcb,
-                [[maybe_unused]] const TcpHeader& h,
-                [[maybe_unused]] SocketWho who)
+  virtual void ProcessedAck([[maybe_unused]] const Ptr<const TcpSocketState> tcb,
+                            [[maybe_unused]] const TcpHeader& h,
+                            [[maybe_unused]] SocketWho who)
   {
   }
 
@@ -935,7 +909,7 @@ protected:
    * \param h header
    * \param who the socket which has received the packet (SENDER or RECEIVER)
    */
-  virtual void Tx (const Ptr<const Packet> p, const TcpHeader& h, SocketWho who);
+  virtual void Tx(const Ptr<const Packet> p, const TcpHeader& h, SocketWho who);
 
   /**
    * \brief Packet received from IP layer
@@ -944,7 +918,7 @@ protected:
    * \param h header
    * \param who  the socket which has received the packet (SENDER or RECEIVER)
    */
-  virtual void Rx (const Ptr<const Packet> p, const TcpHeader& h, SocketWho who);
+  virtual void Rx(const Ptr<const Packet> p, const TcpHeader& h, SocketWho who);
 
   /**
    * \brief Rto has expired
@@ -952,9 +926,8 @@ protected:
    * \param tcb Transmission control block
    * \param who where the RTO has expired (SENDER or RECEIVER)
    */
-  virtual void
-  AfterRTOExpired ([[maybe_unused]] const Ptr<const TcpSocketState> tcb,
-                   [[maybe_unused]] SocketWho who)
+  virtual void AfterRTOExpired([[maybe_unused]] const Ptr<const TcpSocketState> tcb,
+                               [[maybe_unused]] SocketWho who)
   {
   }
 
@@ -964,9 +937,8 @@ protected:
    * \param tcb Transmission control block
    * \param who where the RTO has expired (SENDER or RECEIVER)
    */
-  virtual void
-  BeforeRTOExpired ([[maybe_unused]] const Ptr<const TcpSocketState> tcb,
-                    [[maybe_unused]] SocketWho who)
+  virtual void BeforeRTOExpired([[maybe_unused]] const Ptr<const TcpSocketState> tcb,
+                                [[maybe_unused]] SocketWho who)
   {
   }
 
@@ -977,11 +949,10 @@ protected:
    * \param isRetransmission self-explanatory
    * \param who where the rtt history was updated
    */
-  virtual void
-  UpdatedRttHistory ([[maybe_unused]] const SequenceNumber32& seq,
-                     [[maybe_unused]] uint32_t sz,
-                     [[maybe_unused]] bool isRetransmission,
-                     [[maybe_unused]] SocketWho who)
+  virtual void UpdatedRttHistory([[maybe_unused]] const SequenceNumber32& seq,
+                                 [[maybe_unused]] uint32_t sz,
+                                 [[maybe_unused]] bool isRetransmission,
+                                 [[maybe_unused]] SocketWho who)
   {
   }
 
@@ -991,16 +962,14 @@ protected:
    * \param size the amount of bytes transmitted
    * \param who where the RTO has expired (SENDER or RECEIVER)
    */
-  virtual void
-  DataSent ([[maybe_unused]] uint32_t size, [[maybe_unused]] SocketWho who)
+  virtual void DataSent([[maybe_unused]] uint32_t size, [[maybe_unused]] SocketWho who)
   {
   }
 
   /**
    * \brief Performs the (eventual) final checks through test asserts
    */
-  virtual void
-  FinalChecks ()
+  virtual void FinalChecks()
   {
   }
 
@@ -1008,8 +977,7 @@ protected:
    * \brief Get the channel Propagation Delay
    * \return propagation delay of the channel
    */
-  Time
-  GetPropagationDelay () const
+  Time GetPropagationDelay() const
   {
     return m_propagationDelay;
   }
@@ -1018,8 +986,7 @@ protected:
    * \brief Get the data start time
    * \return start time of data packets
    */
-  Time
-  GetStartTime () const
+  Time GetStartTime() const
   {
     return m_startTime;
   }
@@ -1028,8 +995,7 @@ protected:
    * \brief Get the MTU of the environment
    * \return MTU of the environment
    */
-  uint32_t
-  GetMtu () const
+  uint32_t GetMtu() const
   {
     return m_mtu;
   }
@@ -1038,8 +1004,7 @@ protected:
    * \brief Get the application packet size
    * \return application packet size
    */
-  uint32_t
-  GetPktSize () const
+  uint32_t GetPktSize() const
   {
     return m_pktSize;
   }
@@ -1048,8 +1013,7 @@ protected:
    * \brief Get the number of application packets
    * \return count of application packets to be generated
    */
-  uint32_t
-  GetPktCount () const
+  uint32_t GetPktCount() const
   {
     return m_pktCount;
   }
@@ -1059,8 +1023,7 @@ protected:
    * to TCP
    * \return interval between packet
    */
-  Time
-  GetPktInterval () const
+  Time GetPktInterval() const
   {
     return m_interPacketInterval;
   }
@@ -1090,60 +1053,62 @@ private:
    * \brief Normal Close Callback.
    * \param socket The socket.
    */
-  void NormalCloseCb (Ptr<Socket> socket);
+  void NormalCloseCb(Ptr<Socket> socket);
   /**
    * \brief Error Close Callback.
    * \param socket The socket.
    */
-  void ErrorCloseCb (Ptr<Socket> socket);
+  void ErrorCloseCb(Ptr<Socket> socket);
   /**
    * \brief Queue Drop Callback.
    * \param context The context.
    * \param p The packet.
    */
-  void QueueDropCb (std::string context, Ptr<const Packet> p);
+  void QueueDropCb(std::string context, Ptr<const Packet> p);
   /**
    * \brief Drop at Phy layer Callback.
    * \param context The context.
    * \param p The packet.
    */
-  void PhyDropCb (std::string context, Ptr<const Packet> p);
+  void PhyDropCb(std::string context, Ptr<const Packet> p);
   /**
    * \brief Receive ACK Callback.
    * \param p The packet.
    * \param h TCP header.
    * \param tcp The TCP socket.
    */
-  void RcvAckCb (Ptr<const Packet> p, const TcpHeader& h, Ptr<const TcpSocketBase> tcp);
+  void RcvAckCb(Ptr<const Packet> p, const TcpHeader& h, Ptr<const TcpSocketBase> tcp);
   /**
    * \brief ACK processed Callback.
    * \param p The packet.
    * \param h TCP header.
    * \param tcp The TCP socket.
    */
-  void ProcessedAckCb (Ptr<const Packet> p, const TcpHeader& h, Ptr<const TcpSocketBase> tcp);
+  void ProcessedAckCb(Ptr<const Packet> p, const TcpHeader& h, Ptr<const TcpSocketBase> tcp);
   /**
    * \brief Tx packet Callback.
    * \param p The packet.
    * \param h TCP header.
    * \param tcp The TCP socket.
    */
-  void
-  TxPacketCb (const Ptr<const Packet> p, const TcpHeader& h, const Ptr<const TcpSocketBase> tcp);
+  void TxPacketCb(const Ptr<const Packet> p,
+                  const TcpHeader& h,
+                  const Ptr<const TcpSocketBase> tcp);
   /**
    * \brief Rx packet Callback.
    * \param p The packet.
    * \param h TCP header.
    * \param tcp The TCP socket.
    */
-  void
-  RxPacketCb (const Ptr<const Packet> p, const TcpHeader& h, const Ptr<const TcpSocketBase> tcp);
+  void RxPacketCb(const Ptr<const Packet> p,
+                  const TcpHeader& h,
+                  const Ptr<const TcpSocketBase> tcp);
   /**
    * \brief RTO expired Callback.
    * \param tcb Transmission control block.
    * \param tcp The TCP socket.
    */
-  void RtoExpiredCb (const Ptr<const TcpSocketState> tcb, const Ptr<const TcpSocketBase> tcp);
+  void RtoExpiredCb(const Ptr<const TcpSocketState> tcb, const Ptr<const TcpSocketBase> tcp);
   /**
    * \brief Update RTT with new data.
    * \param tcp The TCP socket.
@@ -1151,42 +1116,42 @@ private:
    * \param sz The segment size.
    * \param isRetransmission True if packet is a retransmission.
    */
-  void UpdateRttHistoryCb (Ptr<const TcpSocketBase> tcp,
-                           const SequenceNumber32& seq,
-                           uint32_t sz,
-                           bool isRetransmission);
+  void UpdateRttHistoryCb(Ptr<const TcpSocketBase> tcp,
+                          const SequenceNumber32& seq,
+                          uint32_t sz,
+                          bool isRetransmission);
 
   /**
    * \brief Invoked after a retransmit event.
    * \param tcb Transmission control block.
    * \param tcp The TCP socket.
    */
-  void AfterRetransmitCb (const Ptr<const TcpSocketState> tcb, const Ptr<const TcpSocketBase> tcp);
+  void AfterRetransmitCb(const Ptr<const TcpSocketState> tcb, const Ptr<const TcpSocketBase> tcp);
 
   /**
    * \brief Invoked before a retransmit event.
    * \param tcb Transmission control block.
    * \param tcp The TCP socket.
    */
-  void BeforeRetransmitCb (const Ptr<const TcpSocketState> tcb, const Ptr<const TcpSocketBase> tcp);
+  void BeforeRetransmitCb(const Ptr<const TcpSocketState> tcb, const Ptr<const TcpSocketBase> tcp);
 
   /**
    * \brief Data sent Callback.
    * \param socket The socket.
    * \param size The data size.
    */
-  void DataSentCb (Ptr<Socket> socket, uint32_t size);
+  void DataSentCb(Ptr<Socket> socket, uint32_t size);
   /**
    * \brief Fork Callback.
    * \param tcp The TCP socket.
    */
-  void ForkCb (Ptr<TcpSocketMsgBase> tcp);
+  void ForkCb(Ptr<TcpSocketMsgBase> tcp);
   /**
    * \brief Handle an accept connection.
    * \param socket The socket.
    * \param from The sender.
    */
-  void HandleAccept (Ptr<Socket> socket, const Address& from);
+  void HandleAccept(Ptr<Socket> socket, const Address& from);
 
   InetSocketAddress m_remoteAddr; //!< Remote peer address.
 };
@@ -1200,10 +1165,9 @@ private:
  * \param tcb Transmission control block
  * \return the state of the ACK state machine
  */
-static inline TcpSocketState::TcpCongState_t
-GetCongStateFrom (Ptr<const TcpSocketState> tcb)
+static inline TcpSocketState::TcpCongState_t GetCongStateFrom(Ptr<const TcpSocketState> tcb)
 {
-  return tcb->m_congState.Get ();
+  return tcb->m_congState.Get();
 }
 
 } // namespace ns3

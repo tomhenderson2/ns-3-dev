@@ -55,20 +55,20 @@ struct WifiProtection
    * Constructor.
    * \param m the protection method for this object
    */
-  WifiProtection (Method m);
-  virtual ~WifiProtection ();
+  WifiProtection(Method m);
+  virtual ~WifiProtection();
 
   /**
    * Clone this object.
    * \return a pointer to the cloned object
    */
-  virtual std::unique_ptr<WifiProtection> Copy (void) const = 0;
+  virtual std::unique_ptr<WifiProtection> Copy(void) const = 0;
 
   /**
    * \brief Print the object contents.
    * \param os output stream in which the data should be printed.
    */
-  virtual void Print (std::ostream& os) const = 0;
+  virtual void Print(std::ostream& os) const = 0;
 
   const Method method; //!< protection method
   Time protectionTime; //!< time required by the protection method
@@ -81,10 +81,10 @@ struct WifiProtection
  */
 struct WifiNoProtection : public WifiProtection
 {
-  WifiNoProtection ();
+  WifiNoProtection();
 
-  std::unique_ptr<WifiProtection> Copy (void) const override;
-  void Print (std::ostream& os) const override;
+  std::unique_ptr<WifiProtection> Copy(void) const override;
+  void Print(std::ostream& os) const override;
 };
 
 /**
@@ -94,10 +94,10 @@ struct WifiNoProtection : public WifiProtection
  */
 struct WifiRtsCtsProtection : public WifiProtection
 {
-  WifiRtsCtsProtection ();
+  WifiRtsCtsProtection();
 
-  std::unique_ptr<WifiProtection> Copy (void) const override;
-  void Print (std::ostream& os) const override;
+  std::unique_ptr<WifiProtection> Copy(void) const override;
+  void Print(std::ostream& os) const override;
 
   WifiTxVector rtsTxVector; //!< RTS TXVECTOR
   WifiTxVector ctsTxVector; //!< CTS TXVECTOR
@@ -110,10 +110,10 @@ struct WifiRtsCtsProtection : public WifiProtection
  */
 struct WifiCtsToSelfProtection : public WifiProtection
 {
-  WifiCtsToSelfProtection ();
+  WifiCtsToSelfProtection();
 
-  std::unique_ptr<WifiProtection> Copy (void) const override;
-  void Print (std::ostream& os) const override;
+  std::unique_ptr<WifiProtection> Copy(void) const override;
+  void Print(std::ostream& os) const override;
 
   WifiTxVector ctsTxVector; //!< CTS TXVECTOR
 };
@@ -125,7 +125,7 @@ struct WifiCtsToSelfProtection : public WifiProtection
  * \param protection the protection method
  * \returns a reference to the stream
  */
-std::ostream& operator<< (std::ostream& os, const WifiProtection* protection);
+std::ostream& operator<<(std::ostream& os, const WifiProtection* protection);
 
 } // namespace ns3
 

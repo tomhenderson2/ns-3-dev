@@ -52,31 +52,31 @@ class AntennaModel;
 class WaveformGenerator : public SpectrumPhy
 {
 public:
-  WaveformGenerator ();
-  virtual ~WaveformGenerator ();
+  WaveformGenerator();
+  virtual ~WaveformGenerator();
 
   /**
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
   // inherited from SpectrumPhy
-  void SetChannel (Ptr<SpectrumChannel> c);
-  void SetMobility (Ptr<MobilityModel> m);
-  void SetDevice (Ptr<NetDevice> d);
-  Ptr<MobilityModel> GetMobility () const;
-  Ptr<NetDevice> GetDevice () const;
-  Ptr<const SpectrumModel> GetRxSpectrumModel () const;
-  Ptr<Object> GetAntenna () const;
-  void StartRx (Ptr<SpectrumSignalParameters> params);
+  void SetChannel(Ptr<SpectrumChannel> c);
+  void SetMobility(Ptr<MobilityModel> m);
+  void SetDevice(Ptr<NetDevice> d);
+  Ptr<MobilityModel> GetMobility() const;
+  Ptr<NetDevice> GetDevice() const;
+  Ptr<const SpectrumModel> GetRxSpectrumModel() const;
+  Ptr<Object> GetAntenna() const;
+  void StartRx(Ptr<SpectrumSignalParameters> params);
 
   /**
    * Set the Power Spectral Density used for outgoing waveforms
    *
    * @param txs the Power Spectral Density
    */
-  void SetTxPowerSpectralDensity (Ptr<SpectrumValue> txs);
+  void SetTxPowerSpectralDensity(Ptr<SpectrumValue> txs);
 
   /**
    * Set the period according to which the WaveformGenerator switches
@@ -84,48 +84,48 @@ public:
    *
    * @param period
    */
-  void SetPeriod (Time period);
+  void SetPeriod(Time period);
 
   /**
    *
    * @return the value of the period according to which the WaveformGenerator switches
    * on and off
    */
-  Time GetPeriod () const;
+  Time GetPeriod() const;
 
   /**
    *
    * @param value the value of the duty cycle
    */
-  void SetDutyCycle (double value);
+  void SetDutyCycle(double value);
 
   /**
    *
    * @return the value of the duty cycle
    */
-  double GetDutyCycle () const;
+  double GetDutyCycle() const;
 
   /**
    * set the AntennaModel to be used
    *
    * \param a the Antenna Model
    */
-  void SetAntenna (Ptr<AntennaModel> a);
+  void SetAntenna(Ptr<AntennaModel> a);
 
   /**
    * Start the waveform generator
    *
    */
-  virtual void Start ();
+  virtual void Start();
 
   /**
    * Stop the waveform generator
    *
    */
-  virtual void Stop ();
+  virtual void Stop();
 
 private:
-  virtual void DoDispose (void);
+  virtual void DoDispose(void);
 
   Ptr<MobilityModel> m_mobility;  //!< Mobility model
   Ptr<AntennaModel> m_antenna;    //!< Antenna model
@@ -135,7 +135,7 @@ private:
   /**
    * Generates a waveform
    */
-  virtual void GenerateWaveform ();
+  virtual void GenerateWaveform();
 
   Ptr<SpectrumValue> m_txPowerSpectralDensity; //!< Tx PSD
   Time m_period;                               //!< Period

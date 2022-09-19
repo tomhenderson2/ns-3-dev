@@ -46,19 +46,19 @@ public:
   /**
    * Construct a MeshHelper used to make life easier when creating 802.11s networks.
    */
-  MeshHelper ();
+  MeshHelper();
 
   /**
    * Destroy a MeshHelper.
    */
-  ~MeshHelper ();
+  ~MeshHelper();
 
   /**
    * \brief Set the helper to the default values for the MAC type,  remote
    * station manager and channel policy.
    * \returns the default MeshHelper
    */
-  static MeshHelper Default ();
+  static MeshHelper Default();
 
   /**
    * \param n0 the name of the attribute to set
@@ -81,22 +81,22 @@ public:
    * All the attributes specified in this method should exist
    * in the requested mac.
    */
-  void SetMacType (std::string n0 = "",
-                   const AttributeValue& v0 = EmptyAttributeValue (),
-                   std::string n1 = "",
-                   const AttributeValue& v1 = EmptyAttributeValue (),
-                   std::string n2 = "",
-                   const AttributeValue& v2 = EmptyAttributeValue (),
-                   std::string n3 = "",
-                   const AttributeValue& v3 = EmptyAttributeValue (),
-                   std::string n4 = "",
-                   const AttributeValue& v4 = EmptyAttributeValue (),
-                   std::string n5 = "",
-                   const AttributeValue& v5 = EmptyAttributeValue (),
-                   std::string n6 = "",
-                   const AttributeValue& v6 = EmptyAttributeValue (),
-                   std::string n7 = "",
-                   const AttributeValue& v7 = EmptyAttributeValue ());
+  void SetMacType(std::string n0 = "",
+                  const AttributeValue& v0 = EmptyAttributeValue(),
+                  std::string n1 = "",
+                  const AttributeValue& v1 = EmptyAttributeValue(),
+                  std::string n2 = "",
+                  const AttributeValue& v2 = EmptyAttributeValue(),
+                  std::string n3 = "",
+                  const AttributeValue& v3 = EmptyAttributeValue(),
+                  std::string n4 = "",
+                  const AttributeValue& v4 = EmptyAttributeValue(),
+                  std::string n5 = "",
+                  const AttributeValue& v5 = EmptyAttributeValue(),
+                  std::string n6 = "",
+                  const AttributeValue& v6 = EmptyAttributeValue(),
+                  std::string n7 = "",
+                  const AttributeValue& v7 = EmptyAttributeValue());
   /**
    * \param type the type of ns3::WifiRemoteStationManager to create.
    * \param n0 the name of the attribute to set
@@ -119,28 +119,28 @@ public:
    * All the attributes specified in this method should exist
    * in the requested station manager.
    */
-  void SetRemoteStationManager (std::string type,
-                                std::string n0 = "",
-                                const AttributeValue& v0 = EmptyAttributeValue (),
-                                std::string n1 = "",
-                                const AttributeValue& v1 = EmptyAttributeValue (),
-                                std::string n2 = "",
-                                const AttributeValue& v2 = EmptyAttributeValue (),
-                                std::string n3 = "",
-                                const AttributeValue& v3 = EmptyAttributeValue (),
-                                std::string n4 = "",
-                                const AttributeValue& v4 = EmptyAttributeValue (),
-                                std::string n5 = "",
-                                const AttributeValue& v5 = EmptyAttributeValue (),
-                                std::string n6 = "",
-                                const AttributeValue& v6 = EmptyAttributeValue (),
-                                std::string n7 = "",
-                                const AttributeValue& v7 = EmptyAttributeValue ());
+  void SetRemoteStationManager(std::string type,
+                               std::string n0 = "",
+                               const AttributeValue& v0 = EmptyAttributeValue(),
+                               std::string n1 = "",
+                               const AttributeValue& v1 = EmptyAttributeValue(),
+                               std::string n2 = "",
+                               const AttributeValue& v2 = EmptyAttributeValue(),
+                               std::string n3 = "",
+                               const AttributeValue& v3 = EmptyAttributeValue(),
+                               std::string n4 = "",
+                               const AttributeValue& v4 = EmptyAttributeValue(),
+                               std::string n5 = "",
+                               const AttributeValue& v5 = EmptyAttributeValue(),
+                               std::string n6 = "",
+                               const AttributeValue& v6 = EmptyAttributeValue(),
+                               std::string n7 = "",
+                               const AttributeValue& v7 = EmptyAttributeValue());
   /**
    * Set standard
    * \param standard the wifi phy standard
    */
-  void SetStandard (enum WifiStandard standard);
+  void SetStandard(enum WifiStandard standard);
 
   /// \todo SetMeshId
   // void SetMeshId (std::string s);
@@ -160,12 +160,12 @@ public:
    * \brief set the channel policy
    * \param policy the channel policy
    */
-  void SetSpreadInterfaceChannels (ChannelPolicy policy);
+  void SetSpreadInterfaceChannels(ChannelPolicy policy);
   /**
    * \brief Set a number of interfaces in a mesh network
    * \param nInterfaces is the number of interfaces
    */
-  void SetNumberOfInterfaces (uint32_t nInterfaces);
+  void SetNumberOfInterfaces(uint32_t nInterfaces);
 
   /**
    * \brief Install 802.11s mesh device & protocols on given node list
@@ -175,7 +175,7 @@ public:
    *
    * \return list of created mesh point devices, see MeshPointDevice
    */
-  NetDeviceContainer Install (const WifiPhyHelper& phyHelper, NodeContainer c) const;
+  NetDeviceContainer Install(const WifiPhyHelper& phyHelper, NodeContainer c) const;
   /**
    * \param type the type of ns3::MeshStack.
    * \param n0 the name of the attribute to set
@@ -195,23 +195,23 @@ public:
    * \param n7 the name of the attribute to set
    * \param v7 the value of the attribute to set
    */
-  void SetStackInstaller (std::string type,
-                          std::string n0 = "",
-                          const AttributeValue& v0 = EmptyAttributeValue (),
-                          std::string n1 = "",
-                          const AttributeValue& v1 = EmptyAttributeValue (),
-                          std::string n2 = "",
-                          const AttributeValue& v2 = EmptyAttributeValue (),
-                          std::string n3 = "",
-                          const AttributeValue& v3 = EmptyAttributeValue (),
-                          std::string n4 = "",
-                          const AttributeValue& v4 = EmptyAttributeValue (),
-                          std::string n5 = "",
-                          const AttributeValue& v5 = EmptyAttributeValue (),
-                          std::string n6 = "",
-                          const AttributeValue& v6 = EmptyAttributeValue (),
-                          std::string n7 = "",
-                          const AttributeValue& v7 = EmptyAttributeValue ());
+  void SetStackInstaller(std::string type,
+                         std::string n0 = "",
+                         const AttributeValue& v0 = EmptyAttributeValue(),
+                         std::string n1 = "",
+                         const AttributeValue& v1 = EmptyAttributeValue(),
+                         std::string n2 = "",
+                         const AttributeValue& v2 = EmptyAttributeValue(),
+                         std::string n3 = "",
+                         const AttributeValue& v3 = EmptyAttributeValue(),
+                         std::string n4 = "",
+                         const AttributeValue& v4 = EmptyAttributeValue(),
+                         std::string n5 = "",
+                         const AttributeValue& v5 = EmptyAttributeValue(),
+                         std::string n6 = "",
+                         const AttributeValue& v6 = EmptyAttributeValue(),
+                         std::string n7 = "",
+                         const AttributeValue& v7 = EmptyAttributeValue());
 
   /**
    * \brief Print statistics.
@@ -219,13 +219,13 @@ public:
    * \param device the net device
    * \param os the output stream
    */
-  void Report (const ns3::Ptr<ns3::NetDevice>& device, std::ostream& os);
+  void Report(const ns3::Ptr<ns3::NetDevice>& device, std::ostream& os);
 
   /**
    * \brief Reset statistics.
    * \param device the net device
    */
-  void ResetStats (const ns3::Ptr<ns3::NetDevice>& device);
+  void ResetStats(const ns3::Ptr<ns3::NetDevice>& device);
   /**
    * Assign a fixed random variable stream number to the random variables
    * used by this model.  Return the number of streams (possibly zero) that
@@ -237,12 +237,12 @@ public:
    *          should be modified to use a fixed stream
    * \return the number of stream indices assigned by this helper
    */
-  int64_t AssignStreams (NetDeviceContainer c, int64_t stream);
+  int64_t AssignStreams(NetDeviceContainer c, int64_t stream);
 
   /**
    * Helper to enable all MeshPointDevice log components with one statement
    */
-  static void EnableLogComponents (void);
+  static void EnableLogComponents(void);
 
 private:
   /**
@@ -251,8 +251,9 @@ private:
    * \param channelId
    * \returns a WifiNetDevice with ready-to-use interface
    */
-  Ptr<WifiNetDevice>
-  CreateInterface (const WifiPhyHelper& phyHelper, Ptr<Node> node, uint16_t channelId) const;
+  Ptr<WifiNetDevice> CreateInterface(const WifiPhyHelper& phyHelper,
+                                     Ptr<Node> node,
+                                     uint16_t channelId) const;
   uint32_t m_nInterfaces;              ///< number of interfaces
   ChannelPolicy m_spreadChannelPolicy; ///< spread channel policy
   Ptr<MeshStack> m_stack;              ///< stack

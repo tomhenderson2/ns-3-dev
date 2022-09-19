@@ -51,27 +51,27 @@ public:
    * \brief Constructor
    * \param binWidth width of the histogram "bin".
    */
-  Histogram (double binWidth);
-  Histogram ();
+  Histogram(double binWidth);
+  Histogram();
 
   // Methods for Getting the Histogram Results
   /**
    * \brief Returns the number of bins in the histogram.
    * \return the number of bins in the histogram
    */
-  uint32_t GetNBins () const;
+  uint32_t GetNBins() const;
   /**
    * \brief Returns the bin start, i.e., index*binWidth
    * \param index the bin index
    * \return the bin start
    */
-  double GetBinStart (uint32_t index);
+  double GetBinStart(uint32_t index);
   /**
    * \brief Returns the bin end, i.e., (index+1)*binWidth
    * \param index the bin index
    * \return the bin start
    */
-  double GetBinEnd (uint32_t index);
+  double GetBinEnd(uint32_t index);
   /**
    * \brief Returns the bin width.
    *
@@ -80,7 +80,7 @@ public:
    * \param index the bin index
    * \return the bin width
    */
-  double GetBinWidth (uint32_t index) const;
+  double GetBinWidth(uint32_t index) const;
   /**
    * \brief Set the bin width.
    *
@@ -88,20 +88,20 @@ public:
    *
    * \param binWidth the bin width
    */
-  void SetDefaultBinWidth (double binWidth);
+  void SetDefaultBinWidth(double binWidth);
   /**
    * \brief Get the number of data added to the bin.
    * \param index the bin index
    * \return the number of data added to the bin
    */
-  uint32_t GetBinCount (uint32_t index);
+  uint32_t GetBinCount(uint32_t index);
 
   // Method for adding values
   /**
    * \brief Add a value to the histogram
    * \param value the value to add
    */
-  void AddValue (double value);
+  void AddValue(double value);
 
   /**
    * \brief Serializes the results to an std::ostream in XML format.
@@ -109,7 +109,7 @@ public:
    * \param indent number of spaces to use as base indentation level
    * \param elementName name of the element to serialize.
    */
-  void SerializeToXmlStream (std::ostream& os, uint16_t indent, std::string elementName) const;
+  void SerializeToXmlStream(std::ostream& os, uint16_t indent, std::string elementName) const;
 
 private:
   std::vector<uint32_t> m_histogram; //!< Histogram data

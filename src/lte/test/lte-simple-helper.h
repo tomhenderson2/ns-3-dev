@@ -48,15 +48,15 @@ class LteTestMac;
 class LteSimpleHelper : public Object
 {
 public:
-  LteSimpleHelper (void);
-  virtual ~LteSimpleHelper (void);
+  LteSimpleHelper(void);
+  virtual ~LteSimpleHelper(void);
 
   /**
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
-  virtual void DoDispose (void);
+  static TypeId GetTypeId(void);
+  virtual void DoDispose(void);
 
   /**
    * create a set of eNB devices
@@ -65,7 +65,7 @@ public:
    *
    * \return the NetDeviceContainer with the newly created devices
    */
-  NetDeviceContainer InstallEnbDevice (NodeContainer c);
+  NetDeviceContainer InstallEnbDevice(NodeContainer c);
 
   /**
    * create a set of UE devices
@@ -74,52 +74,52 @@ public:
    *
    * \return the NetDeviceContainer with the newly created devices
    */
-  NetDeviceContainer InstallUeDevice (NodeContainer c);
+  NetDeviceContainer InstallUeDevice(NodeContainer c);
 
   /**
    * Enables logging for all components of the LENA architecture
    *
    */
-  void EnableLogComponents (void);
+  void EnableLogComponents(void);
 
   /**
    * Enables trace sinks for MAC, RLC and PDCP
    */
-  void EnableTraces (void);
+  void EnableTraces(void);
 
   /**
    * Enable trace sinks for RLC layer
    */
-  void EnableRlcTraces (void);
+  void EnableRlcTraces(void);
 
   /**
    * Enable trace sinks for DL RLC layer
    */
-  void EnableDlRlcTraces (void);
+  void EnableDlRlcTraces(void);
 
   /**
    * Enable trace sinks for UL RLC layer
    */
-  void EnableUlRlcTraces (void);
+  void EnableUlRlcTraces(void);
 
   /**
    * Enable trace sinks for PDCP layer
    */
-  void EnablePdcpTraces (void);
+  void EnablePdcpTraces(void);
 
   /**
    * Enable trace sinks for DL PDCP layer
    */
-  void EnableDlPdcpTraces (void);
+  void EnableDlPdcpTraces(void);
 
   /**
    * Enable trace sinks for UL PDCP layer
    */
-  void EnableUlPdcpTraces (void);
+  void EnableUlPdcpTraces(void);
 
 protected:
   // inherited from Object
-  virtual void DoInitialize (void);
+  virtual void DoInitialize(void);
 
 private:
   /**
@@ -128,14 +128,14 @@ private:
    * \param n the node
    * \returns the device
    */
-  Ptr<NetDevice> InstallSingleEnbDevice (Ptr<Node> n);
+  Ptr<NetDevice> InstallSingleEnbDevice(Ptr<Node> n);
   /**
    * Install single UE device
    *
    * \param n the node
    * \returns the device
    */
-  Ptr<NetDevice> InstallSingleUeDevice (Ptr<Node> n);
+  Ptr<NetDevice> InstallSingleUeDevice(Ptr<Node> n);
 
   Ptr<SimpleChannel> m_phyChannel; ///< the physical channel
 

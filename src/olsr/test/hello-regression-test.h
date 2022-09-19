@@ -54,21 +54,21 @@ namespace olsr
 class HelloRegressionTest : public TestCase
 {
 public:
-  HelloRegressionTest ();
-  ~HelloRegressionTest ();
+  HelloRegressionTest();
+  ~HelloRegressionTest();
 
 private:
   /// Total simulation time
   const Time m_time;
   /// Create & configure test network
-  void CreateNodes ();
-  void DoRun ();
+  void CreateNodes();
+  void DoRun();
 
   /**
    * Receive raw data on node A
    * \param socket receiving socket
    */
-  void ReceivePktProbeA (Ptr<Socket> socket);
+  void ReceivePktProbeA(Ptr<Socket> socket);
   /// Packet counter on node A
   uint8_t m_countA;
   /// Receiving socket on node A
@@ -77,7 +77,7 @@ private:
    * Receive raw data on node B
    * \param socket receiving socket
    */
-  void ReceivePktProbeB (Ptr<Socket> socket);
+  void ReceivePktProbeB(Ptr<Socket> socket);
   /// Packet counter on node B
   uint8_t m_countB;
   /// Receiving socket on node B

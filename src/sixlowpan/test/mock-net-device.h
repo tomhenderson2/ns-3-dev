@@ -52,8 +52,8 @@ public:
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
-  MockNetDevice ();
+  static TypeId GetTypeId(void);
+  MockNetDevice();
 
   /**
    * Pretend that a packet has been received from a connected Channel.
@@ -68,40 +68,40 @@ public:
    * \param packetType type of the packet (e.g., NetDevice::PACKET_HOST,
    * NetDevice::PACKET_OTHERHOST, etc.)
    */
-  void Receive (Ptr<Packet> packet,
-                uint16_t protocol,
-                Address to,
-                Address from,
-                NetDevice::PacketType packetType);
+  void Receive(Ptr<Packet> packet,
+               uint16_t protocol,
+               Address to,
+               Address from,
+               NetDevice::PacketType packetType);
 
   // inherited from NetDevice base class.
-  virtual void SetIfIndex (const uint32_t index);
-  virtual uint32_t GetIfIndex (void) const;
-  virtual Ptr<Channel> GetChannel (void) const;
-  virtual void SetAddress (Address address);
-  virtual Address GetAddress (void) const;
-  virtual bool SetMtu (const uint16_t mtu);
-  virtual uint16_t GetMtu (void) const;
-  virtual bool IsLinkUp (void) const;
-  virtual void AddLinkChangeCallback (Callback<void> callback);
-  virtual bool IsBroadcast (void) const;
-  virtual Address GetBroadcast (void) const;
-  virtual bool IsMulticast (void) const;
-  virtual Address GetMulticast (Ipv4Address multicastGroup) const;
-  virtual Address GetMulticast (Ipv6Address addr) const;
-  virtual bool IsPointToPoint (void) const;
-  virtual bool IsBridge (void) const;
-  virtual bool Send (Ptr<Packet> packet, const Address& dest, uint16_t protocolNumber);
-  virtual bool SendFrom (Ptr<Packet> packet,
-                         const Address& source,
-                         const Address& dest,
-                         uint16_t protocolNumber);
-  virtual Ptr<Node> GetNode (void) const;
-  virtual void SetNode (Ptr<Node> node);
-  virtual bool NeedsArp (void) const;
-  virtual void SetReceiveCallback (NetDevice::ReceiveCallback cb);
-  virtual void SetPromiscReceiveCallback (PromiscReceiveCallback cb);
-  virtual bool SupportsSendFrom (void) const;
+  virtual void SetIfIndex(const uint32_t index);
+  virtual uint32_t GetIfIndex(void) const;
+  virtual Ptr<Channel> GetChannel(void) const;
+  virtual void SetAddress(Address address);
+  virtual Address GetAddress(void) const;
+  virtual bool SetMtu(const uint16_t mtu);
+  virtual uint16_t GetMtu(void) const;
+  virtual bool IsLinkUp(void) const;
+  virtual void AddLinkChangeCallback(Callback<void> callback);
+  virtual bool IsBroadcast(void) const;
+  virtual Address GetBroadcast(void) const;
+  virtual bool IsMulticast(void) const;
+  virtual Address GetMulticast(Ipv4Address multicastGroup) const;
+  virtual Address GetMulticast(Ipv6Address addr) const;
+  virtual bool IsPointToPoint(void) const;
+  virtual bool IsBridge(void) const;
+  virtual bool Send(Ptr<Packet> packet, const Address& dest, uint16_t protocolNumber);
+  virtual bool SendFrom(Ptr<Packet> packet,
+                        const Address& source,
+                        const Address& dest,
+                        uint16_t protocolNumber);
+  virtual Ptr<Node> GetNode(void) const;
+  virtual void SetNode(Ptr<Node> node);
+  virtual bool NeedsArp(void) const;
+  virtual void SetReceiveCallback(NetDevice::ReceiveCallback cb);
+  virtual void SetPromiscReceiveCallback(PromiscReceiveCallback cb);
+  virtual bool SupportsSendFrom(void) const;
 
   /**
    *
@@ -112,10 +112,10 @@ public:
    * \param cb callback to invoke whenever the MockNetDevice has one packet to "send".
    *
    */
-  void SetSendCallback (PromiscReceiveCallback cb);
+  void SetSendCallback(PromiscReceiveCallback cb);
 
 protected:
-  virtual void DoDispose (void);
+  virtual void DoDispose(void);
 
 private:
   NetDevice::ReceiveCallback m_rxCallback;             //!< Receive callback

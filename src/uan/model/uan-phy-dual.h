@@ -41,23 +41,23 @@ class UanPhyCalcSinrDual : public UanPhyCalcSinr
 {
 public:
   /** Constructor */
-  UanPhyCalcSinrDual ();
+  UanPhyCalcSinrDual();
   /** Destructor */
-  virtual ~UanPhyCalcSinrDual ();
+  virtual ~UanPhyCalcSinrDual();
 
   /**
    * Register this type.
    * \return The TypeId.
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
-  virtual double CalcSinrDb (Ptr<Packet> pkt,
-                             Time arrTime,
-                             double rxPowerDb,
-                             double ambNoiseDb,
-                             UanTxMode mode,
-                             UanPdp pdp,
-                             const UanTransducer::ArrivalList& arrivalList) const;
+  virtual double CalcSinrDb(Ptr<Packet> pkt,
+                            Time arrTime,
+                            double rxPowerDb,
+                            double ambNoiseDb,
+                            UanTxMode mode,
+                            UanPdp pdp,
+                            const UanTransducer::ArrivalList& arrivalList) const;
 
 }; // class UanPhyCalcSinrDual
 
@@ -80,21 +80,21 @@ class UanPhyDual : public UanPhy
 {
 public:
   /** Constructor */
-  UanPhyDual ();
+  UanPhyDual();
   /** Dummy destructor \see DoDispose */
-  virtual ~UanPhyDual ();
+  virtual ~UanPhyDual();
 
   /**
    * Register this type.
    * \return The TypeId.
    */
-  static TypeId GetTypeId ();
+  static TypeId GetTypeId();
 
   // Inherited methods:
-  virtual void SetEnergyModelCallback (DeviceEnergyModel::ChangeStateCallback callback);
-  virtual void EnergyDepletionHandler (void);
-  virtual void EnergyRechargeHandler (void);
-  virtual void SendPacket (Ptr<Packet> pkt, uint32_t modeNum);
+  virtual void SetEnergyModelCallback(DeviceEnergyModel::ChangeStateCallback callback);
+  virtual void EnergyDepletionHandler(void);
+  virtual void EnergyRechargeHandler(void);
+  virtual void SendPacket(Ptr<Packet> pkt, uint32_t modeNum);
 
   /**
    * Register a UanPhyListener to be notified of common UanPhy events.
@@ -105,134 +105,133 @@ public:
    * messages as underneath there are two generic phys here.
    * Each will notify of state changes independently.
    */
-  virtual void RegisterListener (UanPhyListener* listener);
-  virtual void StartRxPacket (Ptr<Packet> pkt, double rxPowerDb, UanTxMode txMode, UanPdp pdp);
-  virtual void SetReceiveOkCallback (RxOkCallback cb);
-  virtual void SetReceiveErrorCallback (RxErrCallback cb);
-  virtual void SetTxPowerDb (double txpwr);
-  virtual void SetRxThresholdDb (double thresh);
-  virtual void SetCcaThresholdDb (double thresh);
-  virtual double GetTxPowerDb (void);
-  virtual double GetRxThresholdDb (void);
-  virtual double GetCcaThresholdDb (void);
-  virtual bool IsStateSleep (void);
-  virtual bool IsStateIdle (void);
-  virtual bool IsStateBusy (void);
-  virtual bool IsStateRx (void);
-  virtual bool IsStateTx (void);
-  virtual bool IsStateCcaBusy (void);
-  virtual Ptr<UanChannel> GetChannel (void) const;
-  virtual Ptr<UanNetDevice> GetDevice (void) const;
-  virtual void SetChannel (Ptr<UanChannel> channel);
-  virtual void SetDevice (Ptr<UanNetDevice> device);
-  virtual void SetMac (Ptr<UanMac> mac);
-  virtual void NotifyTransStartTx (Ptr<Packet> packet, double txPowerDb, UanTxMode txMode);
-  virtual void NotifyIntChange (void);
-  virtual void SetTransducer (Ptr<UanTransducer> trans);
-  virtual Ptr<UanTransducer> GetTransducer (void);
-  virtual uint32_t GetNModes (void);
-  virtual UanTxMode GetMode (uint32_t n);
-  virtual void Clear (void);
+  virtual void RegisterListener(UanPhyListener* listener);
+  virtual void StartRxPacket(Ptr<Packet> pkt, double rxPowerDb, UanTxMode txMode, UanPdp pdp);
+  virtual void SetReceiveOkCallback(RxOkCallback cb);
+  virtual void SetReceiveErrorCallback(RxErrCallback cb);
+  virtual void SetTxPowerDb(double txpwr);
+  virtual void SetRxThresholdDb(double thresh);
+  virtual void SetCcaThresholdDb(double thresh);
+  virtual double GetTxPowerDb(void);
+  virtual double GetRxThresholdDb(void);
+  virtual double GetCcaThresholdDb(void);
+  virtual bool IsStateSleep(void);
+  virtual bool IsStateIdle(void);
+  virtual bool IsStateBusy(void);
+  virtual bool IsStateRx(void);
+  virtual bool IsStateTx(void);
+  virtual bool IsStateCcaBusy(void);
+  virtual Ptr<UanChannel> GetChannel(void) const;
+  virtual Ptr<UanNetDevice> GetDevice(void) const;
+  virtual void SetChannel(Ptr<UanChannel> channel);
+  virtual void SetDevice(Ptr<UanNetDevice> device);
+  virtual void SetMac(Ptr<UanMac> mac);
+  virtual void NotifyTransStartTx(Ptr<Packet> packet, double txPowerDb, UanTxMode txMode);
+  virtual void NotifyIntChange(void);
+  virtual void SetTransducer(Ptr<UanTransducer> trans);
+  virtual Ptr<UanTransducer> GetTransducer(void);
+  virtual uint32_t GetNModes(void);
+  virtual UanTxMode GetMode(uint32_t n);
+  virtual void Clear(void);
 
-  virtual void
-  SetSleepMode ([[maybe_unused]] bool sleep)
+  virtual void SetSleepMode([[maybe_unused]] bool sleep)
   {
     /// \todo This method has to be implemented
   }
 
-  int64_t AssignStreams (int64_t stream);
-  Ptr<Packet> GetPacketRx (void) const;
+  int64_t AssignStreams(int64_t stream);
+  Ptr<Packet> GetPacketRx(void) const;
 
   /** \copydoc UanPhy::IsStateIdle */
-  bool IsPhy1Idle (void);
+  bool IsPhy1Idle(void);
   /** \copydoc UanPhy::IsStateIdle */
-  bool IsPhy2Idle (void);
+  bool IsPhy2Idle(void);
   /** \copydoc UanPhy::IsStateRx */
-  bool IsPhy1Rx (void);
+  bool IsPhy1Rx(void);
   /** \copydoc UanPhy::IsStateRx */
-  bool IsPhy2Rx (void);
+  bool IsPhy2Rx(void);
   /** \copydoc UanPhy::IsStateTx */
-  bool IsPhy1Tx (void);
+  bool IsPhy1Tx(void);
   /** \copydoc UanPhy::IsStateTx */
-  bool IsPhy2Tx (void);
+  bool IsPhy2Tx(void);
 
   // Attribute getters and setters
   /** \copydoc ns3::UanPhy::GetCcaThresholdDb() */
-  double GetCcaThresholdPhy1 (void) const;
+  double GetCcaThresholdPhy1(void) const;
   /** \copydoc UanPhy::GetCcaThresholdDb() */
-  double GetCcaThresholdPhy2 (void) const;
+  double GetCcaThresholdPhy2(void) const;
   /** \copydoc UanPhy::SetCcaThresholdDb */
-  void SetCcaThresholdPhy1 (double thresh);
+  void SetCcaThresholdPhy1(double thresh);
   /** \copydoc UanPhy::SetCcaThresholdDb */
-  void SetCcaThresholdPhy2 (double thresh);
+  void SetCcaThresholdPhy2(double thresh);
 
   /** \copydoc UanPhy::GetTxPowerDb */
-  double GetTxPowerDbPhy1 (void) const;
+  double GetTxPowerDbPhy1(void) const;
   /** \copydoc UanPhy::GetTxPowerDb */
-  double GetTxPowerDbPhy2 (void) const;
+  double GetTxPowerDbPhy2(void) const;
   /** \copydoc UanPhy::SetTxPowerDb */
-  void SetTxPowerDbPhy1 (double txpwr);
+  void SetTxPowerDbPhy1(double txpwr);
   /** \copydoc UanPhy::SetTxPowerDb */
-  void SetTxPowerDbPhy2 (double txpwr);
+  void SetTxPowerDbPhy2(double txpwr);
 
   /**
    * Get the list of available modes.
    *
    * \return The mode list.
    */
-  UanModesList GetModesPhy1 (void) const;
+  UanModesList GetModesPhy1(void) const;
   /** \copydoc GetModesPhy1 */
-  UanModesList GetModesPhy2 (void) const;
+  UanModesList GetModesPhy2(void) const;
 
   /**
    * Set the available modes.
    *
    * \param modes List of modes.
    */
-  void SetModesPhy1 (UanModesList modes);
+  void SetModesPhy1(UanModesList modes);
   /** \copydoc SetModesPhy1 */
-  void SetModesPhy2 (UanModesList modes);
+  void SetModesPhy2(UanModesList modes);
 
   /**
    * Get the error probability model.
    *
    * \return The error model.
    */
-  Ptr<UanPhyPer> GetPerModelPhy1 (void) const;
+  Ptr<UanPhyPer> GetPerModelPhy1(void) const;
   /** \copydoc GetPerModelPhy1() */
-  Ptr<UanPhyPer> GetPerModelPhy2 (void) const;
+  Ptr<UanPhyPer> GetPerModelPhy2(void) const;
 
   /**
    * Set the error probability model.
    *
    * \param per The error model.
    */
-  void SetPerModelPhy1 (Ptr<UanPhyPer> per);
+  void SetPerModelPhy1(Ptr<UanPhyPer> per);
   /** \copydoc SetPerModelPhy1 */
-  void SetPerModelPhy2 (Ptr<UanPhyPer> per);
+  void SetPerModelPhy2(Ptr<UanPhyPer> per);
 
   /**
    * Get the SINR calculator.
    *
    * \return The SINR calculator.
    */
-  Ptr<UanPhyCalcSinr> GetSinrModelPhy1 (void) const;
+  Ptr<UanPhyCalcSinr> GetSinrModelPhy1(void) const;
   /** \copydoc GetSinrModelPhy1 */
-  Ptr<UanPhyCalcSinr> GetSinrModelPhy2 (void) const;
+  Ptr<UanPhyCalcSinr> GetSinrModelPhy2(void) const;
 
   /**
    * Set the SINR calculator.
    *
    * \param calcSinr The SINR calculator.
    */
-  void SetSinrModelPhy1 (Ptr<UanPhyCalcSinr> calcSinr);
+  void SetSinrModelPhy1(Ptr<UanPhyCalcSinr> calcSinr);
   /** \copydoc SetSinrModelPhy1 */
-  void SetSinrModelPhy2 (Ptr<UanPhyCalcSinr> calcSinr);
+  void SetSinrModelPhy2(Ptr<UanPhyCalcSinr> calcSinr);
 
   /** \copydoc UanPhy::GetPacketRx */
-  Ptr<Packet> GetPhy1PacketRx (void) const;
+  Ptr<Packet> GetPhy1PacketRx(void) const;
   /** \copydoc UanPhy::GetPacketRx */
-  Ptr<Packet> GetPhy2PacketRx (void) const;
+  Ptr<Packet> GetPhy2PacketRx(void) const;
 
 private:
   /** First Phy layer. */
@@ -258,17 +257,17 @@ private:
    * \param sinr The SINR.
    * \param mode The channel mode.
    */
-  void RxOkFromSubPhy (Ptr<Packet> pkt, double sinr, UanTxMode mode);
+  void RxOkFromSubPhy(Ptr<Packet> pkt, double sinr, UanTxMode mode);
   /**
    * Handle callback and logger for packets received with error.
    *
    * \param pkt The packet.
    * \param sinr The SINR.
    */
-  void RxErrFromSubPhy (Ptr<Packet> pkt, double sinr);
+  void RxErrFromSubPhy(Ptr<Packet> pkt, double sinr);
 
 protected:
-  virtual void DoDispose ();
+  virtual void DoDispose();
 
 }; // class UanPhyDual
 

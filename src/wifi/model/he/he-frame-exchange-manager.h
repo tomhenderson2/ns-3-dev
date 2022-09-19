@@ -58,22 +58,22 @@ public:
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
-  HeFrameExchangeManager ();
-  virtual ~HeFrameExchangeManager ();
+  static TypeId GetTypeId(void);
+  HeFrameExchangeManager();
+  virtual ~HeFrameExchangeManager();
 
-  uint16_t GetSupportedBaBufferSize (void) const override;
-  bool StartFrameExchange (Ptr<QosTxop> edca, Time availableTime, bool initialFrame) override;
-  void SetWifiMac (const Ptr<WifiMac> mac) override;
-  void CalculateAcknowledgmentTime (WifiAcknowledgment* acknowledgment) const override;
-  void SetTxopHolder (Ptr<const WifiPsdu> psdu, const WifiTxVector& txVector) override;
+  uint16_t GetSupportedBaBufferSize(void) const override;
+  bool StartFrameExchange(Ptr<QosTxop> edca, Time availableTime, bool initialFrame) override;
+  void SetWifiMac(const Ptr<WifiMac> mac) override;
+  void CalculateAcknowledgmentTime(WifiAcknowledgment* acknowledgment) const override;
+  void SetTxopHolder(Ptr<const WifiPsdu> psdu, const WifiTxVector& txVector) override;
 
   /**
    * Set the Multi-user Scheduler associated with this Frame Exchange Manager.
    *
    * \param muScheduler the Multi-user Scheduler associated with this Frame Exchange Manager
    */
-  void SetMultiUserScheduler (const Ptr<MultiUserScheduler> muScheduler);
+  void SetMultiUserScheduler(const Ptr<MultiUserScheduler> muScheduler);
 
   /**
    * Get the PSDU in the given PSDU map that is addressed to the given MAC address,
@@ -83,7 +83,7 @@ public:
    * \param psduMap the PSDU map
    * \return the PSDU, if any, or a null pointer, otherwise
    */
-  static Ptr<WifiPsdu> GetPsduTo (Mac48Address to, const WifiPsduMap& psduMap);
+  static Ptr<WifiPsdu> GetPsduTo(Mac48Address to, const WifiPsduMap& psduMap);
 
   /**
    * Set the UL Target RSSI subfield of every User Info fields of the given
@@ -92,26 +92,26 @@ public:
    *
    * \param trigger the given Trigger Frame
    */
-  virtual void SetTargetRssi (CtrlTriggerHeader& trigger) const;
+  virtual void SetTargetRssi(CtrlTriggerHeader& trigger) const;
 
 protected:
-  void DoDispose () override;
+  void DoDispose() override;
 
-  void ReceiveMpdu (Ptr<WifiMacQueueItem> mpdu,
-                    RxSignalInfo rxSignalInfo,
-                    const WifiTxVector& txVector,
-                    bool inAmpdu) override;
-  void EndReceiveAmpdu (Ptr<const WifiPsdu> psdu,
-                        const RxSignalInfo& rxSignalInfo,
-                        const WifiTxVector& txVector,
-                        const std::vector<bool>& perMpduStatus) override;
-  Time GetTxDuration (uint32_t ppduPayloadSize,
-                      Mac48Address receiver,
-                      const WifiTxParameters& txParams) const override;
-  bool SendMpduFromBaManager (Ptr<QosTxop> edca, Time availableTime, bool initialFrame) override;
-  void NormalAckTimeout (Ptr<WifiMacQueueItem> mpdu, const WifiTxVector& txVector) override;
-  void BlockAckTimeout (Ptr<WifiPsdu> psdu, const WifiTxVector& txVector) override;
-  void CtsTimeout (Ptr<WifiMacQueueItem> rts, const WifiTxVector& txVector) override;
+  void ReceiveMpdu(Ptr<WifiMacQueueItem> mpdu,
+                   RxSignalInfo rxSignalInfo,
+                   const WifiTxVector& txVector,
+                   bool inAmpdu) override;
+  void EndReceiveAmpdu(Ptr<const WifiPsdu> psdu,
+                       const RxSignalInfo& rxSignalInfo,
+                       const WifiTxVector& txVector,
+                       const std::vector<bool>& perMpduStatus) override;
+  Time GetTxDuration(uint32_t ppduPayloadSize,
+                     Mac48Address receiver,
+                     const WifiTxParameters& txParams) const override;
+  bool SendMpduFromBaManager(Ptr<QosTxop> edca, Time availableTime, bool initialFrame) override;
+  void NormalAckTimeout(Ptr<WifiMacQueueItem> mpdu, const WifiTxVector& txVector) override;
+  void BlockAckTimeout(Ptr<WifiPsdu> psdu, const WifiTxVector& txVector) override;
+  void CtsTimeout(Ptr<WifiMacQueueItem> rts, const WifiTxVector& txVector) override;
 
   /**
    * Send a map of PSDUs as a DL MU PPDU.
@@ -121,7 +121,7 @@ protected:
    * \param psduMap the map of PSDUs to send
    * \param txParams the TX parameters to use to transmit the PSDUs
    */
-  void SendPsduMapWithProtection (WifiPsduMap psduMap, WifiTxParameters& txParams);
+  void SendPsduMapWithProtection(WifiPsduMap psduMap, WifiTxParameters& txParams);
 
   /**
    * Forward a map of PSDUs down to the PHY layer.
@@ -129,7 +129,7 @@ protected:
    * \param psduMap the map of PSDUs to transmit
    * \param txVector the TXVECTOR used to transmit the MU PPDU
    */
-  void ForwardPsduMapDown (WifiConstPsduMap psduMap, WifiTxVector& txVector);
+  void ForwardPsduMapDown(WifiConstPsduMap psduMap, WifiTxVector& txVector);
 
   /**
    * Take the necessary actions after that some BlockAck frames are missing
@@ -140,9 +140,9 @@ protected:
    * \param staMissedBlockAckFrom set of stations we missed a BlockAck frame from
    * \param nSolicitedStations the number of stations solicited to send a TB PPDU
    */
-  virtual void BlockAcksInTbPpduTimeout (WifiPsduMap* psduMap,
-                                         const std::set<Mac48Address>* staMissedBlockAckFrom,
-                                         std::size_t nSolicitedStations);
+  virtual void BlockAcksInTbPpduTimeout(WifiPsduMap* psduMap,
+                                        const std::set<Mac48Address>* staMissedBlockAckFrom,
+                                        std::size_t nSolicitedStations);
 
   /**
    * Take the necessary actions after that some TB PPDUs are missing in
@@ -153,9 +153,9 @@ protected:
    * \param staMissedTbPpduFrom set of stations we missed a TB PPDU from
    * \param nSolicitedStations the number of stations solicited to send a TB PPDU
    */
-  virtual void TbPpduTimeout (WifiPsduMap* psduMap,
-                              const std::set<Mac48Address>* staMissedTbPpduFrom,
-                              std::size_t nSolicitedStations);
+  virtual void TbPpduTimeout(WifiPsduMap* psduMap,
+                             const std::set<Mac48Address>* staMissedTbPpduFrom,
+                             std::size_t nSolicitedStations);
 
   /**
    * Take the necessary actions after that a Block Ack is missing after a
@@ -164,7 +164,7 @@ protected:
    * \param psdu the PSDU in the TB PPDU
    * \param txVector the TXVECTOR used to transmit the TB PPDU
    */
-  virtual void BlockAckAfterTbPpduTimeout (Ptr<WifiPsdu> psdu, const WifiTxVector& txVector);
+  virtual void BlockAckAfterTbPpduTimeout(Ptr<WifiPsdu> psdu, const WifiTxVector& txVector);
 
   /**
    * Get the TRIGVECTOR that the MAC has to pass to the PHY when transmitting
@@ -173,7 +173,7 @@ protected:
    * \param trigger the given Trigger Frame
    * \return the TRIGVECTOR
    */
-  WifiTxVector GetTrigVector (const CtrlTriggerHeader& trigger) const;
+  WifiTxVector GetTrigVector(const CtrlTriggerHeader& trigger) const;
 
   /**
    * Return a TXVECTOR for the UL frame that the station will send in response to
@@ -185,7 +185,7 @@ protected:
    * \param triggerSender the MAC address of the AP sending the Trigger frame
    * \return TXVECTOR for the HE TB PPDU frame
    */
-  WifiTxVector GetHeTbTxVector (CtrlTriggerHeader trigger, Mac48Address triggerSender) const;
+  WifiTxVector GetHeTbTxVector(CtrlTriggerHeader trigger, Mac48Address triggerSender) const;
 
   /**
    * Build a MU-BAR Trigger Frame starting from the TXVECTOR used to respond to
@@ -199,15 +199,15 @@ protected:
    * \param recipients the list of BlockAckReq headers indexed by the station's AID
    * \return the MPDU containing the built MU-BAR
    */
-  Ptr<WifiMacQueueItem> PrepareMuBar (const WifiTxVector& responseTxVector,
-                                      std::map<uint16_t, CtrlBAckRequestHeader> recipients) const;
+  Ptr<WifiMacQueueItem> PrepareMuBar(const WifiTxVector& responseTxVector,
+                                     std::map<uint16_t, CtrlBAckRequestHeader> recipients) const;
 
   /**
    * Send a Multi-STA Block Ack frame after the reception of some TB PPDUs.
    *
    * \param txParams the TX parameters for the Trigger Frame that solicited the TB PPDUs
    */
-  void SendMultiStaBlockAck (const WifiTxParameters& txParams);
+  void SendMultiStaBlockAck(const WifiTxParameters& txParams);
 
   /**
    * Send QoS Null frames in response to a Basic or BSRP Trigger Frame. The number
@@ -217,7 +217,7 @@ protected:
    * \param trigger the Basic or BSRP Trigger Frame content
    * \param hdr the MAC header of the Basic or BSRP Trigger Frame
    */
-  void SendQosNullFramesInTbPpdu (const CtrlTriggerHeader& trigger, const WifiMacHeader& hdr);
+  void SendQosNullFramesInTbPpdu(const CtrlTriggerHeader& trigger, const WifiMacHeader& hdr);
 
   Ptr<ApWifiMac> m_apMac;    //!< MAC pointer (null if not an AP)
   Ptr<StaWifiMac> m_staMac;  //!< MAC pointer (null if not a STA)
@@ -227,7 +227,7 @@ private:
   /**
    * Send the current PSDU map as a DL MU PPDU.
    */
-  void SendPsduMap (void);
+  void SendPsduMap(void);
 
   /**
    * Take the necessary actions when receiveing a Basic Trigger Frame.
@@ -235,7 +235,7 @@ private:
    * \param trigger the Basic Trigger Frame content
    * \param hdr the MAC header of the Basic Trigger Frame
    */
-  void ReceiveBasicTrigger (const CtrlTriggerHeader& trigger, const WifiMacHeader& hdr);
+  void ReceiveBasicTrigger(const CtrlTriggerHeader& trigger, const WifiMacHeader& hdr);
 
   WifiPsduMap m_psduMap;                        //!< the A-MPDU being transmitted
   WifiTxParameters m_txParams;                  //!< the TX parameters for the current PPDU

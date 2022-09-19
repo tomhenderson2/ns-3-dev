@@ -50,29 +50,29 @@ public:
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
-  YansWifiChannel ();
-  virtual ~YansWifiChannel ();
+  YansWifiChannel();
+  virtual ~YansWifiChannel();
 
-  std::size_t GetNDevices (void) const override;
-  Ptr<NetDevice> GetDevice (std::size_t i) const override;
+  std::size_t GetNDevices(void) const override;
+  Ptr<NetDevice> GetDevice(std::size_t i) const override;
 
   /**
    * Adds the given YansWifiPhy to the PHY list
    *
    * \param phy the YansWifiPhy to be added to the PHY list
    */
-  void Add (Ptr<YansWifiPhy> phy);
+  void Add(Ptr<YansWifiPhy> phy);
 
   /**
    * \param loss the new propagation loss model.
    */
-  void SetPropagationLossModel (const Ptr<PropagationLossModel> loss);
+  void SetPropagationLossModel(const Ptr<PropagationLossModel> loss);
   /**
    * \param delay the new propagation delay model.
    */
-  void SetPropagationDelayModel (const Ptr<PropagationDelayModel> delay);
+  void SetPropagationDelayModel(const Ptr<PropagationDelayModel> delay);
 
   /**
    * \param sender the PHY object from which the packet is originating.
@@ -84,7 +84,7 @@ public:
    * attempts to deliver the PPDU to all other YansWifiPhy objects
    * on the channel (except for the sender).
    */
-  void Send (Ptr<YansWifiPhy> sender, Ptr<const WifiPpdu> ppdu, double txPowerDbm) const;
+  void Send(Ptr<YansWifiPhy> sender, Ptr<const WifiPpdu> ppdu, double txPowerDbm) const;
 
   /**
    * Assign a fixed random variable stream number to the random variables
@@ -95,7 +95,7 @@ public:
    *
    * \return the number of stream indices assigned by this model
    */
-  int64_t AssignStreams (int64_t stream);
+  int64_t AssignStreams(int64_t stream);
 
 private:
   /**
@@ -112,7 +112,7 @@ private:
    * \param ppdu the PPDU being sent
    * \param txPowerDbm the TX power associated to the packet being sent (dBm)
    */
-  static void Receive (Ptr<YansWifiPhy> receiver, Ptr<const WifiPpdu> ppdu, double txPowerDbm);
+  static void Receive(Ptr<YansWifiPhy> receiver, Ptr<const WifiPpdu> ppdu, double txPowerDbm);
 
   PhyList m_phyList;                  //!< List of YansWifiPhys connected to this YansWifiChannel
   Ptr<PropagationLossModel> m_loss;   //!< Propagation loss model

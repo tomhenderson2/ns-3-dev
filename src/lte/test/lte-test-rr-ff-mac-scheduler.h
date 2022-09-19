@@ -51,22 +51,22 @@ public:
    * \param thrRefUl the UL throughput reference
    * \param errorModelEnabled if true the error model is enabled
    */
-  LenaRrFfMacSchedulerTestCase (uint16_t nUser,
-                                double dist,
-                                double thrRefDl,
-                                double thrRefUl,
-                                bool errorModelEnabled);
-  virtual ~LenaRrFfMacSchedulerTestCase ();
+  LenaRrFfMacSchedulerTestCase(uint16_t nUser,
+                               double dist,
+                               double thrRefDl,
+                               double thrRefUl,
+                               bool errorModelEnabled);
+  virtual ~LenaRrFfMacSchedulerTestCase();
 
 private:
-  virtual void DoRun (void);
+  virtual void DoRun(void);
   /**
    * Builds the test name string based on provided parameter values
    * \param nUser the number of UE nodes
    * \param dist the distance between UE nodes and eNodeB
    * \returns the name string
    */
-  static std::string BuildNameString (uint16_t nUser, double dist);
+  static std::string BuildNameString(uint16_t nUser, double dist);
   uint16_t m_nUser;         ///< number of UE nodes
   double m_dist;            ///< the distance between nodes
   double m_thrRefDl;        ///< the DL throughput reference
@@ -83,7 +83,7 @@ private:
 class LenaTestRrFfMacSchedulerSuite : public TestSuite
 {
 public:
-  LenaTestRrFfMacSchedulerSuite ();
+  LenaTestRrFfMacSchedulerSuite();
 };
 
 #endif /* LENA_TEST_RR_FF_MAC_SCHEDULER_H */

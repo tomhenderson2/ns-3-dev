@@ -28,7 +28,7 @@
 
 using namespace ns3;
 
-NS_LOG_COMPONENT_DEFINE ("BuildingsChannelConditionModelsTest");
+NS_LOG_COMPONENT_DEFINE("BuildingsChannelConditionModelsTest");
 
 /**
  * \ingroup building-test
@@ -44,18 +44,18 @@ public:
   /**
    * Constructor
    */
-  BuildingsChannelConditionModelTestCase ();
+  BuildingsChannelConditionModelTestCase();
 
   /**
    * Destructor
    */
-  virtual ~BuildingsChannelConditionModelTestCase ();
+  virtual ~BuildingsChannelConditionModelTestCase();
 
 private:
   /**
    * Builds the simulation scenario and perform the tests
    */
-  virtual void DoRun (void);
+  virtual void DoRun(void);
 
   /**
    * Struct containing the parameters for each test
@@ -70,80 +70,79 @@ private:
   TestVectors<TestVector> m_testVectors; //!< array containg all the test vectors
 };
 
-BuildingsChannelConditionModelTestCase::BuildingsChannelConditionModelTestCase ()
-    : TestCase ("Test case for the BuildingsChannelConditionModel"),
-      m_testVectors ()
+BuildingsChannelConditionModelTestCase::BuildingsChannelConditionModelTestCase()
+    : TestCase("Test case for the BuildingsChannelConditionModel"),
+      m_testVectors()
 {
 }
 
-BuildingsChannelConditionModelTestCase::~BuildingsChannelConditionModelTestCase ()
+BuildingsChannelConditionModelTestCase::~BuildingsChannelConditionModelTestCase()
 {
 }
 
-void
-BuildingsChannelConditionModelTestCase::DoRun (void)
+void BuildingsChannelConditionModelTestCase::DoRun(void)
 {
   TestVector testVector;
 
-  testVector.m_positionA = Vector (0.0, 5.0, 1.5);
-  testVector.m_positionB = Vector (20.0, 5.0, 1.5);
+  testVector.m_positionA = Vector(0.0, 5.0, 1.5);
+  testVector.m_positionB = Vector(20.0, 5.0, 1.5);
   testVector.m_losCond = ChannelCondition::LosConditionValue::NLOS;
-  m_testVectors.Add (testVector);
+  m_testVectors.Add(testVector);
 
-  testVector.m_positionA = Vector (0.0, 11.0, 1.5);
-  testVector.m_positionB = Vector (20.0, 11.0, 1.5);
+  testVector.m_positionA = Vector(0.0, 11.0, 1.5);
+  testVector.m_positionB = Vector(20.0, 11.0, 1.5);
   testVector.m_losCond = ChannelCondition::LosConditionValue::LOS;
-  m_testVectors.Add (testVector);
+  m_testVectors.Add(testVector);
 
-  testVector.m_positionA = Vector (5.0, 5.0, 1.5);
-  testVector.m_positionB = Vector (20.0, 5.0, 1.5);
+  testVector.m_positionA = Vector(5.0, 5.0, 1.5);
+  testVector.m_positionB = Vector(20.0, 5.0, 1.5);
   testVector.m_losCond = ChannelCondition::LosConditionValue::NLOS;
-  m_testVectors.Add (testVector);
+  m_testVectors.Add(testVector);
 
-  testVector.m_positionA = Vector (4.0, 5.0, 1.5);
-  testVector.m_positionB = Vector (5.0, 5.0, 1.5);
+  testVector.m_positionA = Vector(4.0, 5.0, 1.5);
+  testVector.m_positionB = Vector(5.0, 5.0, 1.5);
   testVector.m_losCond = ChannelCondition::LosConditionValue::LOS;
-  m_testVectors.Add (testVector);
+  m_testVectors.Add(testVector);
 
   // Deploy nodes and building and get the channel condition
   NodeContainer nodes;
-  nodes.Create (2);
+  nodes.Create(2);
 
-  Ptr<MobilityModel> a = CreateObject<ConstantPositionMobilityModel> ();
-  nodes.Get (0)->AggregateObject (a);
+  Ptr<MobilityModel> a = CreateObject<ConstantPositionMobilityModel>();
+  nodes.Get(0)->AggregateObject(a);
 
-  Ptr<MobilityModel> b = CreateObject<ConstantPositionMobilityModel> ();
-  nodes.Get (1)->AggregateObject (b);
+  Ptr<MobilityModel> b = CreateObject<ConstantPositionMobilityModel>();
+  nodes.Get(1)->AggregateObject(b);
 
-  Ptr<BuildingsChannelConditionModel> condModel = CreateObject<BuildingsChannelConditionModel> ();
+  Ptr<BuildingsChannelConditionModel> condModel = CreateObject<BuildingsChannelConditionModel>();
 
-  Ptr<Building> building = Create<Building> ();
-  building->SetNRoomsX (1);
-  building->SetNRoomsY (1);
-  building->SetNFloors (1);
-  building->SetBoundaries (Box (0.0, 10.0, 0.0, 10.0, 0.0, 5.0));
+  Ptr<Building> building = Create<Building>();
+  building->SetNRoomsX(1);
+  building->SetNRoomsY(1);
+  building->SetNFloors(1);
+  building->SetBoundaries(Box(0.0, 10.0, 0.0, 10.0, 0.0, 5.0));
 
-  BuildingsHelper::Install (nodes);
+  BuildingsHelper::Install(nodes);
 
-  for (uint32_t i = 0; i < m_testVectors.GetN (); ++i)
-    {
-      testVector = m_testVectors.Get (i);
-      a->SetPosition (testVector.m_positionA);
-      b->SetPosition (testVector.m_positionB);
-      Ptr<MobilityBuildingInfo> buildingInfoA = a->GetObject<MobilityBuildingInfo> ();
-      buildingInfoA->MakeConsistent (a);
-      Ptr<MobilityBuildingInfo> buildingInfoB = b->GetObject<MobilityBuildingInfo> ();
-      buildingInfoA->MakeConsistent (b);
-      Ptr<ChannelCondition> cond = condModel->GetChannelCondition (a, b);
+  for (uint32_t i = 0; i < m_testVectors.GetN(); ++i)
+  {
+    testVector = m_testVectors.Get(i);
+    a->SetPosition(testVector.m_positionA);
+    b->SetPosition(testVector.m_positionB);
+    Ptr<MobilityBuildingInfo> buildingInfoA = a->GetObject<MobilityBuildingInfo>();
+    buildingInfoA->MakeConsistent(a);
+    Ptr<MobilityBuildingInfo> buildingInfoB = b->GetObject<MobilityBuildingInfo>();
+    buildingInfoA->MakeConsistent(b);
+    Ptr<ChannelCondition> cond = condModel->GetChannelCondition(a, b);
 
-      NS_LOG_DEBUG ("Got " << cond->GetLosCondition () << " expected condition "
-                           << testVector.m_losCond);
-      NS_TEST_ASSERT_MSG_EQ (cond->GetLosCondition (),
-                             testVector.m_losCond,
-                             " Got unexpected channel condition");
-    }
+    NS_LOG_DEBUG("Got " << cond->GetLosCondition() << " expected condition "
+                        << testVector.m_losCond);
+    NS_TEST_ASSERT_MSG_EQ(cond->GetLosCondition(),
+                          testVector.m_losCond,
+                          " Got unexpected channel condition");
+  }
 
-  Simulator::Destroy ();
+  Simulator::Destroy();
 }
 
 /**
@@ -154,13 +153,13 @@ BuildingsChannelConditionModelTestCase::DoRun (void)
 class BuildingsChannelConditionModelsTestSuite : public TestSuite
 {
 public:
-  BuildingsChannelConditionModelsTestSuite ();
+  BuildingsChannelConditionModelsTestSuite();
 };
 
-BuildingsChannelConditionModelsTestSuite::BuildingsChannelConditionModelsTestSuite ()
-    : TestSuite ("buildings-channel-condition-model", UNIT)
+BuildingsChannelConditionModelsTestSuite::BuildingsChannelConditionModelsTestSuite()
+    : TestSuite("buildings-channel-condition-model", UNIT)
 {
-  AddTestCase (new BuildingsChannelConditionModelTestCase, TestCase::QUICK);
+  AddTestCase(new BuildingsChannelConditionModelTestCase, TestCase::QUICK);
 }
 
 /// Static variable for test initialization

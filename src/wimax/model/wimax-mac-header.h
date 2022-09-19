@@ -48,40 +48,40 @@ public:
   /**
    * Constructor
    */
-  MacHeaderType (void);
+  MacHeaderType(void);
   /**
    * Constructor
    *
    * \param type MAC header type
    */
-  MacHeaderType (uint8_t type);
-  virtual ~MacHeaderType (void);
+  MacHeaderType(uint8_t type);
+  virtual ~MacHeaderType(void);
   /**
    * Set type field
    * \param type the type
    */
-  void SetType (uint8_t type);
+  void SetType(uint8_t type);
   /**
    * Get type field
    * \returns the type
    */
-  uint8_t GetType (void) const;
+  uint8_t GetType(void) const;
 
   /**
    * Get name field
    * \returns the name
    */
-  std::string GetName (void) const;
+  std::string GetName(void) const;
   /**
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
-  virtual TypeId GetInstanceTypeId (void) const;
-  void Print (std::ostream& os) const;
-  uint32_t GetSerializedSize (void) const;
-  void Serialize (Buffer::Iterator start) const;
-  uint32_t Deserialize (Buffer::Iterator start);
+  static TypeId GetTypeId(void);
+  virtual TypeId GetInstanceTypeId(void) const;
+  void Print(std::ostream& os) const;
+  uint32_t GetSerializedSize(void) const;
+  void Serialize(Buffer::Iterator start) const;
+  uint32_t Deserialize(Buffer::Iterator start);
 
 private:
   uint8_t m_type; ///< MAC header type
@@ -114,110 +114,110 @@ namespace ns3
 class GenericMacHeader : public Header
 {
 public:
-  GenericMacHeader (void);
-  ~GenericMacHeader (void);
+  GenericMacHeader(void);
+  ~GenericMacHeader(void);
 
   /**
    * Set EC field
    * \param ec the EC
    */
-  void SetEc (uint8_t ec);
+  void SetEc(uint8_t ec);
   /**
    * Set type field
    * \param type the type
    */
-  void SetType (uint8_t type);
+  void SetType(uint8_t type);
   /**
    * Set CI field
    * \param ci the CI
    */
-  void SetCi (uint8_t ci);
+  void SetCi(uint8_t ci);
   /**
    * Set EKS field
    * \param eks the EKS
    */
-  void SetEks (uint8_t eks);
+  void SetEks(uint8_t eks);
   /**
    * Set length field
    * \param len the length
    */
-  void SetLen (uint16_t len);
+  void SetLen(uint16_t len);
   /**
    * Set CID field
    * \param cid the CID
    */
-  void SetCid (Cid cid);
+  void SetCid(Cid cid);
   /**
    * Set HCS field
    * \param hcs the HCS
    */
-  void SetHcs (uint8_t hcs);
+  void SetHcs(uint8_t hcs);
   /**
    * Set HT field
    * \param ht the HT
    */
-  void SetHt (uint8_t ht);
+  void SetHt(uint8_t ht);
 
   /**
    * Get EC field
    * \returns the EC
    */
-  uint8_t GetEc (void) const;
+  uint8_t GetEc(void) const;
   /**
    * Get type field
    * \returns the type
    */
-  uint8_t GetType (void) const;
+  uint8_t GetType(void) const;
   /**
    * Get CI field
    * \returns the CI
    */
-  uint8_t GetCi (void) const;
+  uint8_t GetCi(void) const;
   /**
    * Get EKS field
    * \returns the EKS
    */
-  uint8_t GetEks (void) const;
+  uint8_t GetEks(void) const;
   /**
    * Get length field
    * \returns the length
    */
-  uint16_t GetLen (void) const;
+  uint16_t GetLen(void) const;
   /**
    * Get CID field
    * \returns the CID
    */
-  Cid GetCid (void) const;
+  Cid GetCid(void) const;
   /**
    * Get HCS field
    * \returns the HCS
    */
-  uint8_t GetHcs (void) const;
+  uint8_t GetHcs(void) const;
   /**
    * Get HT field
    * \returns the HT
    */
-  uint8_t GetHt (void) const;
+  uint8_t GetHt(void) const;
   /**
    * Get name field
    * \returns the name
    */
-  std::string GetName (void) const;
+  std::string GetName(void) const;
   /**
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
-  virtual TypeId GetInstanceTypeId (void) const;
-  void Print (std::ostream& os) const;
-  uint32_t GetSerializedSize (void) const;
-  void Serialize (Buffer::Iterator start) const;
-  uint32_t Deserialize (Buffer::Iterator start);
+  static TypeId GetTypeId(void);
+  virtual TypeId GetInstanceTypeId(void) const;
+  void Print(std::ostream& os) const;
+  uint32_t GetSerializedSize(void) const;
+  void Serialize(Buffer::Iterator start) const;
+  uint32_t Deserialize(Buffer::Iterator start);
   /**
    * Check HCS
    * \returns true if HCS is validated
    */
-  bool check_hcs (void) const;
+  bool check_hcs(void) const;
 
 private:
   uint8_t m_ht;   ///< Header type
@@ -267,91 +267,91 @@ public:
     HEADER_TYPE_AGGREGATE
   };
 
-  BandwidthRequestHeader (void);
-  ~BandwidthRequestHeader (void);
+  BandwidthRequestHeader(void);
+  ~BandwidthRequestHeader(void);
 
   /**
    * Set HT field
    * \param ht the HT
    */
-  void SetHt (uint8_t ht);
+  void SetHt(uint8_t ht);
   /**
    * Set EC field
    * \param ec the EC
    */
-  void SetEc (uint8_t ec);
+  void SetEc(uint8_t ec);
   /**
    * Set type field
    * \param type the type
    */
-  void SetType (uint8_t type);
+  void SetType(uint8_t type);
   /**
    * Set BR field
    * \param br the BR
    */
-  void SetBr (uint32_t br);
+  void SetBr(uint32_t br);
   /**
    * Set CID field
    * \param cid the CID
    */
-  void SetCid (Cid cid);
+  void SetCid(Cid cid);
   /**
    * Set HCS field
    * \param hcs the HCS
    */
-  void SetHcs (uint8_t hcs);
+  void SetHcs(uint8_t hcs);
 
   /**
    * Get HT field
    * \returns the HT
    */
-  uint8_t GetHt (void) const;
+  uint8_t GetHt(void) const;
   /**
    * Get EC field
    * \returns the EC
    */
-  uint8_t GetEc (void) const;
+  uint8_t GetEc(void) const;
   /**
    * Get type field
    * \returns the type
    */
-  uint8_t GetType (void) const;
+  uint8_t GetType(void) const;
   /**
    * Get BR field
    * \returns the BR
    */
-  uint32_t GetBr (void) const;
+  uint32_t GetBr(void) const;
   /**
    * Get CID field
    * \returns the CID
    */
-  Cid GetCid (void) const;
+  Cid GetCid(void) const;
   /**
    * Get HCS field
    * \returns the HCS
    */
-  uint8_t GetHcs (void) const;
+  uint8_t GetHcs(void) const;
 
   /**
    * Get name field
    * \returns the name
    */
-  std::string GetName (void) const;
+  std::string GetName(void) const;
   /**
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
-  virtual TypeId GetInstanceTypeId (void) const;
-  void Print (std::ostream& os) const;
-  uint32_t GetSerializedSize (void) const;
-  void Serialize (Buffer::Iterator start) const;
-  uint32_t Deserialize (Buffer::Iterator start);
+  static TypeId GetTypeId(void);
+  virtual TypeId GetInstanceTypeId(void) const;
+  void Print(std::ostream& os) const;
+  uint32_t GetSerializedSize(void) const;
+  void Serialize(Buffer::Iterator start) const;
+  uint32_t Deserialize(Buffer::Iterator start);
   /**
    * Check HCS
    * \returns true if HCS is validated
    */
-  bool check_hcs (void) const;
+  bool check_hcs(void) const;
 
 private:
   uint8_t m_ht;   ///< Header type
@@ -389,56 +389,56 @@ namespace ns3
 class GrantManagementSubheader : public Header
 {
 public:
-  GrantManagementSubheader (void);
-  ~GrantManagementSubheader (void);
+  GrantManagementSubheader(void);
+  ~GrantManagementSubheader(void);
 
   /**
    * Set SI field
    * \param si the SI
    */
-  void SetSi (uint8_t si);
+  void SetSi(uint8_t si);
   /**
    * Set PM field
    * \param pm the PM
    */
-  void SetPm (uint8_t pm);
+  void SetPm(uint8_t pm);
   /**
    * Set PRR field
    * \param pbr the PBR
    */
-  void SetPbr (uint16_t pbr);
+  void SetPbr(uint16_t pbr);
 
   /**
    * Get SI field
    * \returns the SI
    */
-  uint8_t GetSi (void) const;
+  uint8_t GetSi(void) const;
   /**
    * Get PM field
    * \returns the PM
    */
-  uint8_t GetPm (void) const;
+  uint8_t GetPm(void) const;
   /**
    * Get PBR field
    * \returns the PBR
    */
-  uint16_t GetPbr (void) const;
+  uint16_t GetPbr(void) const;
 
   /**
    * Get name field
    * \returns the name
    */
-  std::string GetName (void) const;
+  std::string GetName(void) const;
   /**
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
-  virtual TypeId GetInstanceTypeId (void) const;
-  void Print (std::ostream& os) const;
-  uint32_t GetSerializedSize (void) const;
-  void Serialize (Buffer::Iterator start) const;
-  uint32_t Deserialize (Buffer::Iterator start);
+  static TypeId GetTypeId(void);
+  virtual TypeId GetInstanceTypeId(void) const;
+  void Print(std::ostream& os) const;
+  uint32_t GetSerializedSize(void) const;
+  void Serialize(Buffer::Iterator start) const;
+  uint32_t Deserialize(Buffer::Iterator start);
 
 private:
   // size of the Grant Management Subheader shall actually be 2 bytes
@@ -472,46 +472,46 @@ namespace ns3
 class FragmentationSubheader : public Header
 {
 public:
-  FragmentationSubheader (void);
-  ~FragmentationSubheader (void);
+  FragmentationSubheader(void);
+  ~FragmentationSubheader(void);
 
   /**
    * Set FC field
    * \param fc the FC
    */
-  void SetFc (uint8_t fc);
+  void SetFc(uint8_t fc);
   /**
    * Set FSN field
    * \param fsn the FSN
    */
-  void SetFsn (uint8_t fsn);
+  void SetFsn(uint8_t fsn);
 
   /**
    * Get FC field
    * \returns the FC
    */
-  uint8_t GetFc (void) const;
+  uint8_t GetFc(void) const;
   /**
    * Get FSN field
    * \returns the FSN
    */
-  uint8_t GetFsn (void) const;
+  uint8_t GetFsn(void) const;
 
   /**
    * Get name field
    * \returns the name
    */
-  std::string GetName (void) const;
+  std::string GetName(void) const;
   /**
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
-  virtual TypeId GetInstanceTypeId (void) const;
-  void Print (std::ostream& os) const;
-  uint32_t GetSerializedSize (void) const;
-  void Serialize (Buffer::Iterator start) const;
-  uint32_t Deserialize (Buffer::Iterator start);
+  static TypeId GetTypeId(void);
+  virtual TypeId GetInstanceTypeId(void) const;
+  void Print(std::ostream& os) const;
+  uint32_t GetSerializedSize(void) const;
+  void Serialize(Buffer::Iterator start) const;
+  uint32_t Deserialize(Buffer::Iterator start);
 
 private:
   uint8_t m_fc;  ///< Fragment Control

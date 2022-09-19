@@ -56,13 +56,13 @@ public:
    * \param channelWidth the considered channel width in MHz
    * \param nss the considered number of streams
    */
-  bool IsAllowed (uint16_t channelWidth, uint8_t nss) const;
+  bool IsAllowed(uint16_t channelWidth, uint8_t nss) const;
   /**
    * \returns true if this TXVECTOR combination is allowed, false otherwise.
    *
    * \param txVector the const WifiTxVector& of the signal
    */
-  bool IsAllowed (const WifiTxVector& txVector) const;
+  bool IsAllowed(const WifiTxVector& txVector) const;
   /**
    *
    * \param channelWidth the considered channel width in MHz
@@ -74,7 +74,7 @@ public:
    * If a transmission mode uses 1/2 FEC, and if its
    * data rate is 3.25Mbps, the PHY rate is 6.5Mbps
    */
-  uint64_t GetPhyRate (uint16_t channelWidth, uint16_t guardInterval, uint8_t nss) const;
+  uint64_t GetPhyRate(uint16_t channelWidth, uint16_t guardInterval, uint8_t nss) const;
   /**
    * \param txVector the const WifiTxVector& of the signal
    * \param staId the station ID for MU (unused if SU)
@@ -84,13 +84,13 @@ public:
    * If a transmission mode uses 1/2 FEC, and if its
    * data rate is 3.25Mbps, the PHY rate is 6.5Mbps
    */
-  uint64_t GetPhyRate (const WifiTxVector& txVector, uint16_t staId = SU_STA_ID) const;
+  uint64_t GetPhyRate(const WifiTxVector& txVector, uint16_t staId = SU_STA_ID) const;
   /**
    * \param channelWidth the considered channel width in MHz
    *
    * \returns the physical bit rate of this non-HT signal.
    */
-  uint64_t GetPhyRate (uint16_t channelWidth) const;
+  uint64_t GetPhyRate(uint16_t channelWidth) const;
   /**
    *
    * \param channelWidth the considered channel width in MHz
@@ -99,43 +99,43 @@ public:
    *
    * \returns the data bit rate of this signal in bps.
    */
-  uint64_t GetDataRate (uint16_t channelWidth, uint16_t guardInterval, uint8_t nss) const;
+  uint64_t GetDataRate(uint16_t channelWidth, uint16_t guardInterval, uint8_t nss) const;
   /**
    * \param txVector the const WifiTxVector& of the signal
    * \param staId the station ID for MU (unused if SU)
    *
    * \returns the data bit rate of this signal.
    */
-  uint64_t GetDataRate (const WifiTxVector& txVector, uint16_t staId = SU_STA_ID) const;
+  uint64_t GetDataRate(const WifiTxVector& txVector, uint16_t staId = SU_STA_ID) const;
   /**
    * \param channelWidth the considered channel width in MHz
    *
    * \returns the data bit rate of this non-HT.
    */
-  uint64_t GetDataRate (uint16_t channelWidth) const;
+  uint64_t GetDataRate(uint16_t channelWidth) const;
 
   /**
    * \returns the coding rate of this transmission mode
    */
-  WifiCodeRate GetCodeRate (void) const;
+  WifiCodeRate GetCodeRate(void) const;
   /**
    * \returns the size of the modulation constellation.
    */
-  uint16_t GetConstellationSize (void) const;
+  uint16_t GetConstellationSize(void) const;
   /**
    * \returns the MCS value.
    */
-  uint8_t GetMcsValue (void) const;
+  uint8_t GetMcsValue(void) const;
   /**
    * \returns a human-readable representation of this WifiMode
    * instance.
    */
-  std::string GetUniqueName (void) const;
+  std::string GetUniqueName(void) const;
   /**
    * \returns true if this mode is a mandatory mode, false
    *          otherwise.
    */
-  bool IsMandatory (void) const;
+  bool IsMandatory(void) const;
   /**
    * \returns the UID associated to this wireless mode.
    *
@@ -143,13 +143,13 @@ public:
    * For example, the 802.11b 1Mbps and the 802.11b 2Mbps modes
    * should have different UIDs.
    */
-  uint32_t GetUid (void) const;
+  uint32_t GetUid(void) const;
   /**
    *
    * \returns the Modulation Class (Section 9.7.8 "Modulation classes"; IEEE 802.11-2012)
    * to which this WifiMode belongs.
    */
-  WifiModulationClass GetModulationClass () const;
+  WifiModulationClass GetModulationClass() const;
   /**
    * \returns the rate (in bps) of the non-HT Reference Rate
    * which corresponds to the HT MCS of this WifiMode.
@@ -158,19 +158,19 @@ public:
    * use the modulation and coding rate of the HT MCS
    * and lookup in Table 9-5 of IEEE 802.11-2012.
    */
-  uint64_t GetNonHtReferenceRate (void) const;
+  uint64_t GetNonHtReferenceRate(void) const;
   /**
    * \param mode the WifiMode
    * \returns true if this WifiMode has a
    * a code rate strictly higher than mode.
    */
-  bool IsHigherCodeRate (WifiMode mode) const;
+  bool IsHigherCodeRate(WifiMode mode) const;
   /**
    * \param mode the WifiMode
    * \returns true if this WifiMode has a
    * a rate strictly higher than mode.
    */
-  bool IsHigherDataRate (WifiMode mode) const;
+  bool IsHigherDataRate(WifiMode mode) const;
 
   /**
    * Create an invalid WifiMode. Calling any method on the
@@ -178,14 +178,14 @@ public:
    * to separate the declaration of a WifiMode variable from
    * its initialization.
    */
-  WifiMode ();
+  WifiMode();
   /**
    * Create a WifiMode if the given string represents a valid
    * WifiMode name.
    *
    * \param name std::string of a valid WifiMode name
    */
-  WifiMode (std::string name);
+  WifiMode(std::string name);
 
 private:
   /// allow WifiModeFactory class access
@@ -195,7 +195,7 @@ private:
    *
    * \param uid unique ID
    */
-  WifiMode (uint32_t uid);
+  WifiMode(uint32_t uid);
   uint32_t m_uid; ///< UID
 };
 
@@ -208,7 +208,7 @@ private:
  * \return true if the two WifiModes are identical,
  *         false otherwise
  */
-bool operator== (const WifiMode& a, const WifiMode& b);
+bool operator==(const WifiMode& a, const WifiMode& b);
 
 /**
  * Check if the two WifiModes are different.
@@ -219,7 +219,7 @@ bool operator== (const WifiMode& a, const WifiMode& b);
  * \return true if the two WifiModes are different,
  *         false otherwise
  */
-bool operator!= (const WifiMode& a, const WifiMode& b);
+bool operator!=(const WifiMode& a, const WifiMode& b);
 
 /**
  * Compare two WifiModes
@@ -240,7 +240,7 @@ bool operator<(const WifiMode& a, const WifiMode& b);
  *
  * \return std::ostream
  */
-std::ostream& operator<< (std::ostream& os, const WifiMode& mode);
+std::ostream& operator<<(std::ostream& os, const WifiMode& mode);
 /**
  * Serialize WifiMode from istream (human-readable).
  *
@@ -249,9 +249,9 @@ std::ostream& operator<< (std::ostream& os, const WifiMode& mode);
  *
  * \return std::istream
  */
-std::istream& operator>> (std::istream& is, WifiMode& mode);
+std::istream& operator>>(std::istream& is, WifiMode& mode);
 
-ATTRIBUTE_HELPER_HEADER (WifiMode);
+ATTRIBUTE_HELPER_HEADER(WifiMode);
 
 /**
  * In various parts of the code, folk are interested in maintaining a
@@ -344,14 +344,14 @@ public:
    *
    * Create a non-HT WifiMode.
    */
-  static WifiMode CreateWifiMode (std::string uniqueName,
-                                  WifiModulationClass modClass,
-                                  bool isMandatory,
-                                  CodeRateCallback codeRateCallback,
-                                  ConstellationSizeCallback constellationSizeCallback,
-                                  PhyRateCallback phyRateCallback,
-                                  DataRateCallback dataRateCallback,
-                                  AllowedCallback isAllowedCallback);
+  static WifiMode CreateWifiMode(std::string uniqueName,
+                                 WifiModulationClass modClass,
+                                 bool isMandatory,
+                                 CodeRateCallback codeRateCallback,
+                                 ConstellationSizeCallback constellationSizeCallback,
+                                 PhyRateCallback phyRateCallback,
+                                 DataRateCallback dataRateCallback,
+                                 AllowedCallback isAllowedCallback);
 
   /**
    * \param uniqueName the name of the associated WifiMode. This name
@@ -376,29 +376,29 @@ public:
    *
    * Create a HT or later WifiMode.
    */
-  static WifiMode CreateWifiMcs (std::string uniqueName,
-                                 uint8_t mcsValue,
-                                 WifiModulationClass modClass,
-                                 bool isMandatory,
-                                 CodeRateCallback codeRateCallback,
-                                 ConstellationSizeCallback constellationSizeCallback,
-                                 PhyRateCallback phyRateCallback,
-                                 DataRateCallback dataRateCallback,
-                                 NonHtReferenceRateCallback nonHtReferenceRateCallback,
-                                 AllowedCallback isAllowedCallback);
+  static WifiMode CreateWifiMcs(std::string uniqueName,
+                                uint8_t mcsValue,
+                                WifiModulationClass modClass,
+                                bool isMandatory,
+                                CodeRateCallback codeRateCallback,
+                                ConstellationSizeCallback constellationSizeCallback,
+                                PhyRateCallback phyRateCallback,
+                                DataRateCallback dataRateCallback,
+                                NonHtReferenceRateCallback nonHtReferenceRateCallback,
+                                AllowedCallback isAllowedCallback);
 
 private:
   /// allow WifiMode class access
   friend class WifiMode;
-  friend std::istream& operator>> (std::istream& is, WifiMode& mode);
+  friend std::istream& operator>>(std::istream& is, WifiMode& mode);
 
   /**
    * Return a WifiModeFactory
    *
    * \return a WifiModeFactory
    */
-  static WifiModeFactory* GetFactory ();
-  WifiModeFactory ();
+  static WifiModeFactory* GetFactory();
+  WifiModeFactory();
 
   /**
    * This is the data associated to a unique WifiMode.
@@ -432,7 +432,7 @@ private:
    *
    * \return the WifiMode
    */
-  WifiMode Search (std::string name) const;
+  WifiMode Search(std::string name) const;
   /**
    * Allocate a WifiModeItem from a given uniqueUid.
    *
@@ -440,7 +440,7 @@ private:
    *
    * \return the allocated UID index
    */
-  uint32_t AllocateUid (std::string uniqueUid);
+  uint32_t AllocateUid(std::string uniqueUid);
   /**
    * Return a WifiModeItem at the given UID index.
    *
@@ -448,7 +448,7 @@ private:
    *
    * \return WifiModeItem at the given UID
    */
-  WifiModeItem* Get (uint32_t uid);
+  WifiModeItem* Get(uint32_t uid);
 
   /**
    * typedef for a vector of WifiModeItem.

@@ -52,7 +52,7 @@ public:
   /**
    * Create an empty QueueDiscContainer.
    */
-  QueueDiscContainer ();
+  QueueDiscContainer();
 
   /**
    * \param qDisc a queue disc to add to the container
@@ -60,7 +60,7 @@ public:
    * Create a QueueDiscContainer with exactly one queue disc that has previously
    * been instantiated
    */
-  QueueDiscContainer (Ptr<QueueDisc> qDisc);
+  QueueDiscContainer(Ptr<QueueDisc> qDisc);
 
   /**
    * \brief Get a const iterator which refers to the first QueueDisc in the
@@ -81,7 +81,7 @@ public:
    *
    * \returns a const iterator which refers to the first QueueDisc in the container.
    */
-  ConstIterator Begin (void) const;
+  ConstIterator Begin(void) const;
 
   /**
    * \brief Get a const iterator which indicates past-the-last QueueDisc in the
@@ -102,7 +102,7 @@ public:
    *
    * \returns a const iterator which indicates an ending condition for a loop.
    */
-  ConstIterator End (void) const;
+  ConstIterator End(void) const;
 
   /**
    * \brief Get the number of Ptr<QueueDisc> stored in this container.
@@ -124,7 +124,7 @@ public:
    *
    * \returns the number of Ptr<QueueDisc> stored in this container.
    */
-  std::size_t GetN (void) const;
+  std::size_t GetN(void) const;
 
   /**
    * \brief Get the Ptr<QueueDisc> stored in this container at a given
@@ -147,7 +147,7 @@ public:
    * \param i the index of the requested queue disc pointer.
    * \returns the requested queue disc pointer.
    */
-  Ptr<QueueDisc> Get (std::size_t i) const;
+  Ptr<QueueDisc> Get(std::size_t i) const;
 
   /**
    * \brief Append the contents of another QueueDiscContainer to the end of
@@ -155,14 +155,14 @@ public:
    *
    * \param other The QueueDiscContainer to append.
    */
-  void Add (QueueDiscContainer other);
+  void Add(QueueDiscContainer other);
 
   /**
    * \brief Append a single Ptr<QueueDisc> to this container.
    *
    * \param qDisc The Ptr<QueueDisc> to append.
    */
-  void Add (Ptr<QueueDisc> qDisc);
+  void Add(Ptr<QueueDisc> qDisc);
 
 private:
   std::vector<Ptr<QueueDisc>> m_queueDiscs; //!< QueueDiscs smart pointers

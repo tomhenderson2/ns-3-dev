@@ -61,11 +61,11 @@ public:
    * Register this type with the TypeId system.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
-  SteadyStateRandomWaypointMobilityModel ();
+  static TypeId GetTypeId(void);
+  SteadyStateRandomWaypointMobilityModel();
 
 protected:
-  virtual void DoInitialize (void);
+  virtual void DoInitialize(void);
 
 private:
   /**
@@ -73,25 +73,25 @@ private:
    * state probability that node is initially paused; schedule either end
    * of pause time or initial motion of the node.
    */
-  void DoInitializePrivate (void);
+  void DoInitializePrivate(void);
   /**
    * Use provided destination to calculate travel delay, and schedule a
    * Start() event at that time.
    * \param destination the destination to move to
    */
-  void SteadyStateBeginWalk (const Vector& destination);
+  void SteadyStateBeginWalk(const Vector& destination);
   /**
    * Start a pause period and schedule the ending of the pause
    */
-  void Start (void);
+  void Start(void);
   /**
    * Start a motion period and schedule the ending of the motion
    */
-  void BeginWalk (void);
-  virtual Vector DoGetPosition (void) const;
-  virtual void DoSetPosition (const Vector& position);
-  virtual Vector DoGetVelocity (void) const;
-  virtual int64_t DoAssignStreams (int64_t);
+  void BeginWalk(void);
+  virtual Vector DoGetPosition(void) const;
+  virtual void DoSetPosition(const Vector& position);
+  virtual Vector DoGetVelocity(void) const;
+  virtual int64_t DoAssignStreams(int64_t);
 
   ConstantVelocityHelper m_helper;            //!< helper for velocity computations
   double m_maxSpeed;                          //!< maximum speed value (m/s)

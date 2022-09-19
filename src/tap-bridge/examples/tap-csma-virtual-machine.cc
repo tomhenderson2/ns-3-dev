@@ -68,21 +68,20 @@
 
 using namespace ns3;
 
-NS_LOG_COMPONENT_DEFINE ("TapCsmaVirtualMachineExample");
+NS_LOG_COMPONENT_DEFINE("TapCsmaVirtualMachineExample");
 
-int
-main (int argc, char* argv[])
+int main(int argc, char* argv[])
 {
-  CommandLine cmd (__FILE__);
-  cmd.Parse (argc, argv);
+  CommandLine cmd(__FILE__);
+  cmd.Parse(argc, argv);
 
   //
   // We are interacting with the outside, real, world.  This means we have to
   // interact in real-time and therefore means we have to use the real-time
   // simulator and take the time to calculate checksums.
   //
-  GlobalValue::Bind ("SimulatorImplementationType", StringValue ("ns3::RealtimeSimulatorImpl"));
-  GlobalValue::Bind ("ChecksumEnabled", BooleanValue (true));
+  GlobalValue::Bind("SimulatorImplementationType", StringValue("ns3::RealtimeSimulatorImpl"));
+  GlobalValue::Bind("ChecksumEnabled", BooleanValue(true));
 
   //
   // Create two ghost nodes.  The first will represent the virtual machine host
@@ -90,7 +89,7 @@ main (int argc, char* argv[])
   // the right side.
   //
   NodeContainer nodes;
-  nodes.Create (2);
+  nodes.Create(2);
 
   //
   // Use a CsmaHelper to get a CSMA channel created, and the needed net
@@ -100,7 +99,7 @@ main (int argc, char* argv[])
   // ./ns3 run "tap-csma-virtual-machine --ns3::CsmaChannel::DataRate=10000000"
   //
   CsmaHelper csma;
-  NetDeviceContainer devices = csma.Install (nodes);
+  NetDeviceContainer devices = csma.Install(nodes);
 
   //
   // Use the TapBridgeHelper to connect to the pre-configured tap devices for
@@ -110,21 +109,21 @@ main (int argc, char* argv[])
   // tap to the specified CSMA device.
   //
   TapBridgeHelper tapBridge;
-  tapBridge.SetAttribute ("Mode", StringValue ("UseBridge"));
-  tapBridge.SetAttribute ("DeviceName", StringValue ("tap-left"));
-  tapBridge.Install (nodes.Get (0), devices.Get (0));
+  tapBridge.SetAttribute("Mode", StringValue("UseBridge"));
+  tapBridge.SetAttribute("DeviceName", StringValue("tap-left"));
+  tapBridge.Install(nodes.Get(0), devices.Get(0));
 
   //
   // Connect the right side tap to the right side CSMA device on the right-side
   // ghost node.
   //
-  tapBridge.SetAttribute ("DeviceName", StringValue ("tap-right"));
-  tapBridge.Install (nodes.Get (1), devices.Get (1));
+  tapBridge.SetAttribute("DeviceName", StringValue("tap-right"));
+  tapBridge.Install(nodes.Get(1), devices.Get(1));
 
   //
   // Run the simulation for ten minutes to give the user time to play around
   //
-  Simulator::Stop (Seconds (600.));
-  Simulator::Run ();
-  Simulator::Destroy ();
+  Simulator::Stop(Seconds(600.));
+  Simulator::Run();
+  Simulator::Destroy();
 }

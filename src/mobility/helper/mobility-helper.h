@@ -48,12 +48,12 @@ public:
    * Construct a Mobility Helper which is used to make life easier when working
    * with mobility models.
    */
-  MobilityHelper ();
+  MobilityHelper();
 
   /**
    * Destroy a Mobility Helper
    */
-  ~MobilityHelper ();
+  ~MobilityHelper();
 
   /**
    * Set the position allocator which will be used to allocate the initial
@@ -61,7 +61,7 @@ public:
    *
    * \param allocator allocate initial node positions
    */
-  void SetPositionAllocator (Ptr<PositionAllocator> allocator);
+  void SetPositionAllocator(Ptr<PositionAllocator> allocator);
 
   /**
    * \param type the type of mobility model to use.
@@ -84,25 +84,25 @@ public:
    * \param n9 the name of the attribute to set in the mobility model.
    * \param v9 the value of the attribute to set in the mobility model.
    */
-  void SetPositionAllocator (std::string type,
-                             std::string n1 = "",
-                             const AttributeValue& v1 = EmptyAttributeValue (),
-                             std::string n2 = "",
-                             const AttributeValue& v2 = EmptyAttributeValue (),
-                             std::string n3 = "",
-                             const AttributeValue& v3 = EmptyAttributeValue (),
-                             std::string n4 = "",
-                             const AttributeValue& v4 = EmptyAttributeValue (),
-                             std::string n5 = "",
-                             const AttributeValue& v5 = EmptyAttributeValue (),
-                             std::string n6 = "",
-                             const AttributeValue& v6 = EmptyAttributeValue (),
-                             std::string n7 = "",
-                             const AttributeValue& v7 = EmptyAttributeValue (),
-                             std::string n8 = "",
-                             const AttributeValue& v8 = EmptyAttributeValue (),
-                             std::string n9 = "",
-                             const AttributeValue& v9 = EmptyAttributeValue ());
+  void SetPositionAllocator(std::string type,
+                            std::string n1 = "",
+                            const AttributeValue& v1 = EmptyAttributeValue(),
+                            std::string n2 = "",
+                            const AttributeValue& v2 = EmptyAttributeValue(),
+                            std::string n3 = "",
+                            const AttributeValue& v3 = EmptyAttributeValue(),
+                            std::string n4 = "",
+                            const AttributeValue& v4 = EmptyAttributeValue(),
+                            std::string n5 = "",
+                            const AttributeValue& v5 = EmptyAttributeValue(),
+                            std::string n6 = "",
+                            const AttributeValue& v6 = EmptyAttributeValue(),
+                            std::string n7 = "",
+                            const AttributeValue& v7 = EmptyAttributeValue(),
+                            std::string n8 = "",
+                            const AttributeValue& v8 = EmptyAttributeValue(),
+                            std::string n9 = "",
+                            const AttributeValue& v9 = EmptyAttributeValue());
 
   /**
    * \param type the type of mobility model to use.
@@ -128,25 +128,25 @@ public:
    * Calls to MobilityHelper::Install will create an instance of a matching
    * mobility model for each node.
    */
-  void SetMobilityModel (std::string type,
-                         std::string n1 = "",
-                         const AttributeValue& v1 = EmptyAttributeValue (),
-                         std::string n2 = "",
-                         const AttributeValue& v2 = EmptyAttributeValue (),
-                         std::string n3 = "",
-                         const AttributeValue& v3 = EmptyAttributeValue (),
-                         std::string n4 = "",
-                         const AttributeValue& v4 = EmptyAttributeValue (),
-                         std::string n5 = "",
-                         const AttributeValue& v5 = EmptyAttributeValue (),
-                         std::string n6 = "",
-                         const AttributeValue& v6 = EmptyAttributeValue (),
-                         std::string n7 = "",
-                         const AttributeValue& v7 = EmptyAttributeValue (),
-                         std::string n8 = "",
-                         const AttributeValue& v8 = EmptyAttributeValue (),
-                         std::string n9 = "",
-                         const AttributeValue& v9 = EmptyAttributeValue ());
+  void SetMobilityModel(std::string type,
+                        std::string n1 = "",
+                        const AttributeValue& v1 = EmptyAttributeValue(),
+                        std::string n2 = "",
+                        const AttributeValue& v2 = EmptyAttributeValue(),
+                        std::string n3 = "",
+                        const AttributeValue& v3 = EmptyAttributeValue(),
+                        std::string n4 = "",
+                        const AttributeValue& v4 = EmptyAttributeValue(),
+                        std::string n5 = "",
+                        const AttributeValue& v5 = EmptyAttributeValue(),
+                        std::string n6 = "",
+                        const AttributeValue& v6 = EmptyAttributeValue(),
+                        std::string n7 = "",
+                        const AttributeValue& v7 = EmptyAttributeValue(),
+                        std::string n8 = "",
+                        const AttributeValue& v8 = EmptyAttributeValue(),
+                        std::string n9 = "",
+                        const AttributeValue& v9 = EmptyAttributeValue());
 
   /**
    * \param reference item to push.
@@ -166,7 +166,7 @@ public:
    * features, and, then, defining the smaller-scale movements relative
    * to a few reference points in the large-scale model.
    */
-  void PushReferenceMobilityModel (Ptr<Object> reference);
+  void PushReferenceMobilityModel(Ptr<Object> reference);
   /**
    * \param referenceName named item to push.
    *
@@ -185,18 +185,18 @@ public:
    * features, and, then, defining the smaller-scale movements relative
    * to a few reference points in the large-scale model.
    */
-  void PushReferenceMobilityModel (std::string referenceName);
+  void PushReferenceMobilityModel(std::string referenceName);
   /**
    * Remove the top item from the top of the stack of
    * "reference mobility models".
    */
-  void PopReferenceMobilityModel (void);
+  void PopReferenceMobilityModel(void);
 
   /**
    * \return a string which contains the TypeId of the currently-selected
    *          mobility model.
    */
-  std::string GetMobilityModelType (void) const;
+  std::string GetMobilityModelType(void) const;
 
   /**
    * \brief "Layout" a single node according to the current position allocator type.
@@ -208,7 +208,7 @@ public:
    *
    * \param node The node to "layout."
    */
-  void Install (Ptr<Node> node) const;
+  void Install(Ptr<Node> node) const;
   /**
    * \brief "Layout" a single node according to the current position allocator type.
    *
@@ -219,7 +219,7 @@ public:
    *
    * \param nodeName The name of the node to "layout."
    */
-  void Install (std::string nodeName) const;
+  void Install(std::string nodeName) const;
 
   /**
    * \brief Layout a collection of nodes according to the current position allocator type.
@@ -232,13 +232,13 @@ public:
    *
    * \param container The set of nodes to layout.
    */
-  void Install (NodeContainer container) const;
+  void Install(NodeContainer container) const;
 
   /**
    * Perform the work of MobilityHelper::Install on _all_ nodes which
    * exist in the simulation.
    */
-  void InstallAll (void);
+  void InstallAll(void);
 
   /**
    * \param stream an output stream wrapper
@@ -249,7 +249,7 @@ public:
    * stream.  If the Node does not have a MobilityModel aggregated,
    * this method will not produce any output.
    */
-  static void EnableAscii (Ptr<OutputStreamWrapper> stream, uint32_t nodeid);
+  static void EnableAscii(Ptr<OutputStreamWrapper> stream, uint32_t nodeid);
   /**
    * \param stream an output stream wrapper
    * \param n node container
@@ -259,7 +259,7 @@ public:
    * specified output stream.  Nodes that do not have a MobilityModel
    * aggregated will not result in any output.
    */
-  static void EnableAscii (Ptr<OutputStreamWrapper> stream, NodeContainer n);
+  static void EnableAscii(Ptr<OutputStreamWrapper> stream, NodeContainer n);
   /**
    * \param stream an output stream wrapper
    *
@@ -268,7 +268,7 @@ public:
    * output stream.  Nodes that do not have a MobilityModel aggregated
    * will not result in any output.
    */
-  static void EnableAsciiAll (Ptr<OutputStreamWrapper> stream);
+  static void EnableAsciiAll(Ptr<OutputStreamWrapper> stream);
   /**
    * Assign a fixed random variable stream number to the random variables
    * used by the mobility models on these nodes. Return the number of
@@ -287,14 +287,14 @@ public:
    * \param stream first stream index to use
    * \return the number of stream indices assigned by this helper
    */
-  int64_t AssignStreams (NodeContainer c, int64_t stream);
+  int64_t AssignStreams(NodeContainer c, int64_t stream);
 
   /**
    * \param n1 node 1
    * \param n2 node 2
    * \return the distance (squared), in meters, between two nodes
    */
-  static double GetDistanceSquaredBetween (Ptr<Node> n1, Ptr<Node> n2);
+  static double GetDistanceSquaredBetween(Ptr<Node> n1, Ptr<Node> n2);
 
 private:
   /**
@@ -302,7 +302,7 @@ private:
    * \param stream output stream
    * \param mobility mobility model
    */
-  static void CourseChanged (Ptr<OutputStreamWrapper> stream, Ptr<const MobilityModel> mobility);
+  static void CourseChanged(Ptr<OutputStreamWrapper> stream, Ptr<const MobilityModel> mobility);
   std::vector<Ptr<MobilityModel>> m_mobilityStack; //!< Internal stack of mobility models
   ObjectFactory m_mobility;                        //!< Object factory to create mobility objects
   Ptr<PositionAllocator> m_position; //!< Position allocator for use in hierarchical mobility model

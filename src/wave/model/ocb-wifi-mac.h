@@ -55,9 +55,9 @@ public:
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
-  OcbWifiMac (void);
-  virtual ~OcbWifiMac (void);
+  static TypeId GetTypeId(void);
+  OcbWifiMac(void);
+  virtual ~OcbWifiMac(void);
   /**
    * \param vsc management packet to send.
    * \param peer the address to which the packet should be sent.
@@ -67,18 +67,18 @@ public:
    * management information can be transmitted over vender specific action frame.
    * This will be mainly called by IEEE Std 1609.4 to send WSA from IEEE Std 1609.3
    */
-  void SendVsc (Ptr<Packet> vsc, Mac48Address peer, OrganizationIdentifier oi);
+  void SendVsc(Ptr<Packet> vsc, Mac48Address peer, OrganizationIdentifier oi);
   /**
    * \param oi Organization Identifier
    * \param cb callback to invoke whenever a vender specific action frame has been received and must
    *        be forwarded to the higher layers.
    * every node shall register first if it wants to receive specific vendor specific content.
    */
-  void AddReceiveVscCallback (OrganizationIdentifier oi, VscCallback cb);
+  void AddReceiveVscCallback(OrganizationIdentifier oi, VscCallback cb);
   /**
    * \param oi Organization Identifier
    */
-  void RemoveReceiveVscCallback (OrganizationIdentifier oi);
+  void RemoveReceiveVscCallback(OrganizationIdentifier oi);
 
   /**
    * \returns the ssid which this MAC layer is going to try to stay in.
@@ -86,26 +86,26 @@ public:
    * This method shall not be used in WAVE environment and
    * here it will overloaded to log warn message
    */
-  virtual Ssid GetSsid (void) const;
+  virtual Ssid GetSsid(void) const;
   /**
    * \param ssid the current ssid of this MAC layer.
    *
    * This method shall not be used in WAVE environment and
    * here it will overloaded to log warn message
    */
-  virtual void SetSsid (Ssid ssid);
+  virtual void SetSsid(Ssid ssid);
   /**
    * \param bssid the BSSID of the network that this device belongs to.
    * This method shall not be used in WAVE environment and
    * here it will overloaded to log warn message
    */
-  virtual void SetBssid (Mac48Address bssid);
+  virtual void SetBssid(Mac48Address bssid);
   /**
    * This method shall not be used in WAVE environment and
    * here it will overloaded to log warn message
    * \return An invalid BSSID.
    */
-  virtual Mac48Address GetBssid (void) const;
+  virtual Mac48Address GetBssid(void) const;
   /**
    * SetLinkUpCallback and SetLinkDownCallback will be overloaded
    * In OCB mode, stations can send packets directly whenever they want
@@ -114,11 +114,11 @@ public:
   /**
    * \param linkUp the callback to invoke when the link becomes up.
    */
-  virtual void SetLinkUpCallback (Callback<void> linkUp);
+  virtual void SetLinkUpCallback(Callback<void> linkUp);
   /**
    * \param linkDown the callback to invoke when the link becomes down.
    */
-  virtual void SetLinkDownCallback (Callback<void> linkDown);
+  virtual void SetLinkDownCallback(Callback<void> linkDown);
   /**
    * \param packet the packet to send.
    * \param to the address to which the packet should be sent.
@@ -127,8 +127,8 @@ public:
    * dequeued as soon as the channel access function determines that
    * access is granted to this MAC.
    */
-  virtual void Enqueue (Ptr<Packet> packet, Mac48Address to);
-  virtual bool CanForwardPacketsTo (Mac48Address to) const;
+  virtual void Enqueue(Ptr<Packet> packet, Mac48Address to);
+  virtual bool CanForwardPacketsTo(Mac48Address to) const;
   /**
    * \param cwmin the min contention window
    * \param cwmax the max contention window
@@ -137,7 +137,7 @@ public:
    *
    * configure EDCA queue parameters
    */
-  void ConfigureEdca (uint32_t cwmin, uint32_t cwmax, uint32_t aifsn, enum AcIndex ac);
+  void ConfigureEdca(uint32_t cwmin, uint32_t cwmax, uint32_t aifsn, enum AcIndex ac);
 
   // below six public methods are used for MAC extension defined in IEEE 1609.4
   /**
@@ -146,52 +146,52 @@ public:
    * To support MAC extension for multiple channel operation,
    *  WaveMacLow object will be used to replace original MacLow object.
    */
-  void EnableForWave (Ptr<WaveNetDevice> device);
+  void EnableForWave(Ptr<WaveNetDevice> device);
   /**
    * To support MAC extension for multiple channel operation,
    * Suspend the activity in current MAC entity
    */
-  void Suspend (void);
+  void Suspend(void);
   /**
    * To support MAC extension for multiple channel operation,
    * Resume the activity of suspended MAC entity
    */
-  void Resume (void);
+  void Resume(void);
   /**
    * \param duration the virtual busy time for MAC entity
    *
    * To support MAC extension for multiple channel operation,
    * Notify MAC entity busy for some time to prevent transmission
    */
-  void MakeVirtualBusy (Time duration);
+  void MakeVirtualBusy(Time duration);
   /**
    * \param ac the specified access category
    *
    * To support MAC extension for multiple channel operation,
    * Cancel transmit operation for internal queue associated with a specified Access Category.
    */
-  void CancleTx (enum AcIndex ac);
+  void CancleTx(enum AcIndex ac);
   /**
    * To support MAC extension for multiple channel operation,
    * Reset current MAC entity and flush its internal queues.
    */
-  void Reset (void);
+  void Reset(void);
   /**
    * Set the PHY.
    *
    * \param phy the PHY object
    */
-  void SetWifiPhy (Ptr<WifiPhy> phy);
+  void SetWifiPhy(Ptr<WifiPhy> phy);
 
   // Inherited from base class
-  virtual void ConfigureStandard (enum WifiStandard standard);
+  virtual void ConfigureStandard(enum WifiStandard standard);
 
 protected:
-  virtual void DoDispose (void);
+  virtual void DoDispose(void);
 
 private:
-  virtual void Receive (Ptr<WifiMacQueueItem> mpdu, uint8_t linkId);
-  virtual std::optional<uint8_t> GetLinkIdByAddress (const Mac48Address& address) const;
+  virtual void Receive(Ptr<WifiMacQueueItem> mpdu, uint8_t linkId);
+  virtual std::optional<uint8_t> GetLinkIdByAddress(const Mac48Address& address) const;
 
   VendorSpecificContentManager m_vscManager; ///< VSC manager
 };

@@ -49,38 +49,38 @@ public:
    * Register this type.
    * \return The object TypeId.
    */
-  static TypeId GetTypeId (void);
-  ParfWifiManager ();
-  virtual ~ParfWifiManager ();
+  static TypeId GetTypeId(void);
+  ParfWifiManager();
+  virtual ~ParfWifiManager();
 
-  void SetupPhy (const Ptr<WifiPhy> phy) override;
+  void SetupPhy(const Ptr<WifiPhy> phy) override;
 
 private:
-  void DoInitialize (void) override;
-  WifiRemoteStation* DoCreateStation (void) const override;
-  void DoReportRxOk (WifiRemoteStation* station, double rxSnr, WifiMode txMode) override;
-  void DoReportRtsFailed (WifiRemoteStation* station) override;
-  void DoReportDataFailed (WifiRemoteStation* station) override;
-  void DoReportRtsOk (WifiRemoteStation* station,
-                      double ctsSnr,
-                      WifiMode ctsMode,
-                      double rtsSnr) override;
-  void DoReportDataOk (WifiRemoteStation* station,
-                       double ackSnr,
-                       WifiMode ackMode,
-                       double dataSnr,
-                       uint16_t dataChannelWidth,
-                       uint8_t dataNss) override;
-  void DoReportFinalRtsFailed (WifiRemoteStation* station) override;
-  void DoReportFinalDataFailed (WifiRemoteStation* station) override;
-  WifiTxVector DoGetDataTxVector (WifiRemoteStation* station, uint16_t allowedWidth) override;
-  WifiTxVector DoGetRtsTxVector (WifiRemoteStation* station) override;
+  void DoInitialize(void) override;
+  WifiRemoteStation* DoCreateStation(void) const override;
+  void DoReportRxOk(WifiRemoteStation* station, double rxSnr, WifiMode txMode) override;
+  void DoReportRtsFailed(WifiRemoteStation* station) override;
+  void DoReportDataFailed(WifiRemoteStation* station) override;
+  void DoReportRtsOk(WifiRemoteStation* station,
+                     double ctsSnr,
+                     WifiMode ctsMode,
+                     double rtsSnr) override;
+  void DoReportDataOk(WifiRemoteStation* station,
+                      double ackSnr,
+                      WifiMode ackMode,
+                      double dataSnr,
+                      uint16_t dataChannelWidth,
+                      uint8_t dataNss) override;
+  void DoReportFinalRtsFailed(WifiRemoteStation* station) override;
+  void DoReportFinalDataFailed(WifiRemoteStation* station) override;
+  WifiTxVector DoGetDataTxVector(WifiRemoteStation* station, uint16_t allowedWidth) override;
+  WifiTxVector DoGetRtsTxVector(WifiRemoteStation* station) override;
 
   /** Check for initializations.
    *
    * \param station The remote station.
    */
-  void CheckInit (ParfWifiRemoteStation* station);
+  void CheckInit(ParfWifiRemoteStation* station);
 
   uint32_t m_attemptThreshold; //!< The minimum number of transmission attempts to try a new power
                                //!< or rate. The 'timer' threshold in the ARF algorithm.

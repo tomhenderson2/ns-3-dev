@@ -42,27 +42,27 @@ class FlowProbe : public Object
 protected:
   /// Constructor
   /// \param flowMonitor the FlowMonitor this probe is associated with
-  FlowProbe (Ptr<FlowMonitor> flowMonitor);
-  virtual void DoDispose (void);
+  FlowProbe(Ptr<FlowMonitor> flowMonitor);
+  virtual void DoDispose(void);
 
 public:
-  virtual ~FlowProbe ();
+  virtual ~FlowProbe();
 
   // Delete copy constructor and assignment operator to avoid misuse
-  FlowProbe (const FlowProbe&) = delete;
-  FlowProbe& operator= (const FlowProbe&) = delete;
+  FlowProbe(const FlowProbe&) = delete;
+  FlowProbe& operator=(const FlowProbe&) = delete;
 
   /// Register this type.
   /// \return The TypeId.
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
   /// Structure to hold the statistics of a flow
   struct FlowStats
   {
-    FlowStats ()
-        : delayFromFirstProbeSum (Seconds (0)),
-          bytes (0),
-          packets (0)
+    FlowStats()
+        : delayFromFirstProbeSum(Seconds(0)),
+          bytes(0),
+          packets(0)
     {
     }
 
@@ -86,24 +86,24 @@ public:
   /// \param flowId the flow Identifier
   /// \param packetSize the packet size
   /// \param delayFromFirstProbe packet delay
-  void AddPacketStats (FlowId flowId, uint32_t packetSize, Time delayFromFirstProbe);
+  void AddPacketStats(FlowId flowId, uint32_t packetSize, Time delayFromFirstProbe);
   /// Add a packet drop data to the flow stats
   /// \param flowId the flow Identifier
   /// \param packetSize the packet size
   /// \param reasonCode reason code for the drop
-  void AddPacketDropStats (FlowId flowId, uint32_t packetSize, uint32_t reasonCode);
+  void AddPacketDropStats(FlowId flowId, uint32_t packetSize, uint32_t reasonCode);
 
   /// Get the partial flow statistics stored in this probe.  With this
   /// information you can, for example, find out what is the delay
   /// from the first probe to this one.
   /// \returns the partial flow statistics
-  Stats GetStats () const;
+  Stats GetStats() const;
 
   /// Serializes the results to an std::ostream in XML format
   /// \param os the output stream
   /// \param indent number of spaces to use as base indentation level
   /// \param index FlowProbe index
-  void SerializeToXmlStream (std::ostream& os, uint16_t indent, uint32_t index) const;
+  void SerializeToXmlStream(std::ostream& os, uint16_t indent, uint32_t index) const;
 
 protected:
   Ptr<FlowMonitor> m_flowMonitor; //!< the FlowMonitor instance

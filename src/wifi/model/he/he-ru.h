@@ -69,7 +69,7 @@ public:
     /**
      * Default constructor
      */
-    RuSpec ();
+    RuSpec();
     /**
      * Constructor
      *
@@ -77,45 +77,45 @@ public:
      * \param index the RU index (starting at 1)
      * \param primary80MHz whether the RU is allocated in the primary 80MHz channel
      */
-    RuSpec (RuType ruType, std::size_t index, bool primary80MHz);
+    RuSpec(RuType ruType, std::size_t index, bool primary80MHz);
 
     /**
      * Get the RU type
      *
      * \return the RU type
      */
-    RuType GetRuType (void) const;
+    RuType GetRuType(void) const;
     /**
      * Get the RU index
      *
      * \return the RU index
      */
-    std::size_t GetIndex (void) const;
+    std::size_t GetIndex(void) const;
     /**
      * Get the primary 80 MHz flag
      *
      * \return true if the RU is in the primary 80 MHz channel and false otherwise
      */
-    bool GetPrimary80MHz (void) const;
+    bool GetPrimary80MHz(void) const;
     /**
      * Set the RU PHY index
      *
      * \param bw the width of the channel of which the RU is part (in MHz)
      * \param p20Index the index of the primary20 channel
      */
-    void SetPhyIndex (uint16_t bw, uint8_t p20Index);
+    void SetPhyIndex(uint16_t bw, uint8_t p20Index);
     /**
      * Return true if the RU PHY index has been set, false otherwise
      *
      * \return true if the RU PHY index has been set, false otherwise
      */
-    bool IsPhyIndexSet (void) const;
+    bool IsPhyIndexSet(void) const;
     /**
      * Get the RU PHY index
      *
      * \return the RU PHY index
      */
-    std::size_t GetPhyIndex (void) const;
+    std::size_t GetPhyIndex(void) const;
 
     /**
      * Compare this RU to the given RU.
@@ -123,14 +123,14 @@ public:
      * \param other the given RU
      * \return true if this RU compares equal to the given RU, false otherwise
      */
-    bool operator== (const RuSpec& other) const;
+    bool operator==(const RuSpec& other) const;
     /**
      * Compare this RU to the given RU.
      *
      * \param other the given RU
      * \return true if this RU differs from the given RU, false otherwise
      */
-    bool operator!= (const RuSpec& other) const;
+    bool operator!=(const RuSpec& other) const;
 
   private:
     RuType m_ruType;        //!< RU type
@@ -151,7 +151,7 @@ public:
    * \param ruType the RU type (number of tones)
    * \return the number of distinct RUs available
    */
-  static std::size_t GetNRus (uint16_t bw, RuType ruType);
+  static std::size_t GetNRus(uint16_t bw, RuType ruType);
 
   /**
    * Get the set of distinct RUs of the given type (number of tones)
@@ -161,7 +161,7 @@ public:
    * \param ruType the RU type (number of tones)
    * \return the set of distinct RUs available
    */
-  static std::vector<HeRu::RuSpec> GetRusOfType (uint16_t bw, HeRu::RuType ruType);
+  static std::vector<HeRu::RuSpec> GetRusOfType(uint16_t bw, HeRu::RuType ruType);
 
   /**
    * Get the set of 26-tone RUs that can be additionally allocated if the given
@@ -171,7 +171,7 @@ public:
    * \param ruType the RU type (number of tones)
    * \return the set of 26-tone RUs that can be additionally allocated
    */
-  static std::vector<HeRu::RuSpec> GetCentral26TonesRus (uint16_t bw, HeRu::RuType ruType);
+  static std::vector<HeRu::RuSpec> GetCentral26TonesRus(uint16_t bw, HeRu::RuType ruType);
 
   /**
    * Get the subcarrier group of the RU having the given PHY index among all the
@@ -187,7 +187,7 @@ public:
    * \param phyIndex the PHY index (starting at 1) of the RU
    * \return the subcarrier range of the specified RU
    */
-  static SubcarrierGroup GetSubcarrierGroup (uint16_t bw, RuType ruType, std::size_t phyIndex);
+  static SubcarrierGroup GetSubcarrierGroup(uint16_t bw, RuType ruType, std::size_t phyIndex);
 
   /**
    * Check whether the given RU overlaps with the given set of RUs.
@@ -199,7 +199,7 @@ public:
    * \param v the given set of RUs
    * \return true if the given RU overlaps with the given set of RUs.
    */
-  static bool DoesOverlap (uint16_t bw, RuSpec ru, const std::vector<RuSpec>& v);
+  static bool DoesOverlap(uint16_t bw, RuSpec ru, const std::vector<RuSpec>& v);
 
   /**
    * Check whether the given RU overlaps with the given tone ranges.
@@ -211,7 +211,7 @@ public:
    * \param toneRanges the given set of tone ranges
    * \return true if the given RU overlaps with the given set of tone ranges.
    */
-  static bool DoesOverlap (uint16_t bw, RuSpec ru, const SubcarrierGroup& toneRanges);
+  static bool DoesOverlap(uint16_t bw, RuSpec ru, const SubcarrierGroup& toneRanges);
 
   /**
    * Find the RU allocation of the given RU type overlapping the given
@@ -223,7 +223,7 @@ public:
    * \param searchedRuType the searched RU type
    * \return the searched RU allocation.
    */
-  static RuSpec FindOverlappingRu (uint16_t bw, RuSpec referenceRu, RuType searchedRuType);
+  static RuSpec FindOverlappingRu(uint16_t bw, RuSpec referenceRu, RuType searchedRuType);
 
   /**
    * Get the approximate bandwidth occupied by a RU.
@@ -231,7 +231,7 @@ public:
    * \param ruType the RU type
    * \return the approximate bandwidth (in MHz) occupied by the RU
    */
-  static uint16_t GetBandwidth (RuType ruType);
+  static uint16_t GetBandwidth(RuType ruType);
 
   /**
    * Get the RU corresponding to the approximate bandwidth.
@@ -239,7 +239,7 @@ public:
    * \param bandwidth the approximate bandwidth (in MHz) occupied by the RU
    * \return the RU type
    */
-  static RuType GetRuType (uint16_t bandwidth);
+  static RuType GetRuType(uint16_t bandwidth);
 
   /**
    * Given the channel bandwidth and the number of stations candidate for being
@@ -254,9 +254,9 @@ public:
    *                                allocated if the returned RU size is greater than 26 tones
    * \return the RU type
    */
-  static RuType GetEqualSizedRusForStations (uint16_t bandwidth,
-                                             std::size_t& nStations,
-                                             std::size_t& nCentral26TonesRus);
+  static RuType GetEqualSizedRusForStations(uint16_t bandwidth,
+                                            std::size_t& nStations,
+                                            std::size_t& nCentral26TonesRus);
 
   /// (bandwidth, number of tones) pair
   typedef std::pair<uint8_t, RuType> BwTonesPair;
@@ -275,7 +275,7 @@ public:
  * \param ruType the RU type
  * \returns a reference to the stream
  */
-std::ostream& operator<< (std::ostream& os, const HeRu::RuType& ruType);
+std::ostream& operator<<(std::ostream& os, const HeRu::RuType& ruType);
 
 /**
  * \brief Stream insertion operator.
@@ -284,7 +284,7 @@ std::ostream& operator<< (std::ostream& os, const HeRu::RuType& ruType);
  * \param ru the RU
  * \returns a reference to the stream
  */
-std::ostream& operator<< (std::ostream& os, const HeRu::RuSpec& ru);
+std::ostream& operator<<(std::ostream& os, const HeRu::RuSpec& ru);
 
 } // namespace ns3
 

@@ -63,37 +63,37 @@ public:
    * \brief Get the type ID.
    * \return The object TypeId.
    */
-  static TypeId GetTypeId (void);
-  HybridBuildingsPropagationLossModel ();
-  ~HybridBuildingsPropagationLossModel ();
+  static TypeId GetTypeId(void);
+  HybridBuildingsPropagationLossModel();
+  ~HybridBuildingsPropagationLossModel();
 
   /**
    * set the environment type
    *
    * \param env
    */
-  void SetEnvironment (EnvironmentType env);
+  void SetEnvironment(EnvironmentType env);
 
   /**
    * set the size of the city
    *
    * \param size
    */
-  void SetCitySize (CitySize size);
+  void SetCitySize(CitySize size);
 
   /**
    * set the propagation frequency
    *
    * \param freq
    */
-  void SetFrequency (double freq);
+  void SetFrequency(double freq);
 
   /**
    * set the rooftop height
    *
    * \param rooftopHeight
    */
-  void SetRooftopHeight (double rooftopHeight);
+  void SetRooftopHeight(double rooftopHeight);
 
   /**
    * \brief Compute the path loss according to the nodes position
@@ -103,7 +103,7 @@ public:
    * \param b the mobility model of the destination
    * \returns the propagation loss (in dBm)
    */
-  virtual double GetLoss (Ptr<MobilityModel> a, Ptr<MobilityModel> b) const;
+  virtual double GetLoss(Ptr<MobilityModel> a, Ptr<MobilityModel> b) const;
 
 private:
   /**
@@ -114,7 +114,7 @@ private:
    * \param b The mobility model of the destination.
    * \returns the propagation loss (in dBm).
    */
-  double OkumuraHata (Ptr<MobilityModel> a, Ptr<MobilityModel> b) const;
+  double OkumuraHata(Ptr<MobilityModel> a, Ptr<MobilityModel> b) const;
   /**
    * Compute the path loss using either ItuR1411LosPropagationLossModel or
    * ItuR1411NlosOverRooftopPropagationLossModel.
@@ -123,7 +123,7 @@ private:
    * \param b The mobility model of the destination.
    * \returns the propagation loss (in dBm).
    */
-  double ItuR1411 (Ptr<MobilityModel> a, Ptr<MobilityModel> b) const;
+  double ItuR1411(Ptr<MobilityModel> a, Ptr<MobilityModel> b) const;
   /**
    * Compute the path loss using ItuR1238PropagationLossModel.
    *
@@ -131,7 +131,7 @@ private:
    * \param b The mobility model of the destination.
    * \returns the propagation loss (in dBm).
    */
-  double ItuR1238 (Ptr<MobilityModel> a, Ptr<MobilityModel> b) const;
+  double ItuR1238(Ptr<MobilityModel> a, Ptr<MobilityModel> b) const;
 
   /// OkumuraHataPropagationLossModel
   Ptr<OkumuraHataPropagationLossModel> m_okumuraHata;

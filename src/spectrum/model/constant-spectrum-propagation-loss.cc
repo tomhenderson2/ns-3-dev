@@ -30,73 +30,69 @@
 namespace ns3
 {
 
-NS_LOG_COMPONENT_DEFINE ("ConstantSpectrumPropagationLossModel");
+NS_LOG_COMPONENT_DEFINE("ConstantSpectrumPropagationLossModel");
 
-NS_OBJECT_ENSURE_REGISTERED (ConstantSpectrumPropagationLossModel);
+NS_OBJECT_ENSURE_REGISTERED(ConstantSpectrumPropagationLossModel);
 
-ConstantSpectrumPropagationLossModel::ConstantSpectrumPropagationLossModel ()
+ConstantSpectrumPropagationLossModel::ConstantSpectrumPropagationLossModel()
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
 }
 
-ConstantSpectrumPropagationLossModel::~ConstantSpectrumPropagationLossModel ()
+ConstantSpectrumPropagationLossModel::~ConstantSpectrumPropagationLossModel()
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
 }
 
-TypeId
-ConstantSpectrumPropagationLossModel::GetTypeId (void)
+TypeId ConstantSpectrumPropagationLossModel::GetTypeId(void)
 {
-  static TypeId tid
-      = TypeId ("ns3::ConstantSpectrumPropagationLossModel")
-            .SetParent<SpectrumPropagationLossModel> ()
-            .SetGroupName ("Spectrum")
-            .AddConstructor<ConstantSpectrumPropagationLossModel> ()
-            .AddAttribute ("Loss",
-                           "Path loss (dB) between transmitter and receiver",
-                           DoubleValue (1.0),
-                           MakeDoubleAccessor (&ConstantSpectrumPropagationLossModel::SetLossDb,
-                                               &ConstantSpectrumPropagationLossModel::GetLossDb),
-                           MakeDoubleChecker<double> ());
+  static TypeId tid =
+      TypeId("ns3::ConstantSpectrumPropagationLossModel")
+          .SetParent<SpectrumPropagationLossModel>()
+          .SetGroupName("Spectrum")
+          .AddConstructor<ConstantSpectrumPropagationLossModel>()
+          .AddAttribute("Loss",
+                        "Path loss (dB) between transmitter and receiver",
+                        DoubleValue(1.0),
+                        MakeDoubleAccessor(&ConstantSpectrumPropagationLossModel::SetLossDb,
+                                           &ConstantSpectrumPropagationLossModel::GetLossDb),
+                        MakeDoubleChecker<double>());
   return tid;
 }
 
-void
-ConstantSpectrumPropagationLossModel::SetLossDb (double lossDb)
+void ConstantSpectrumPropagationLossModel::SetLossDb(double lossDb)
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
   m_lossDb = lossDb;
-  m_lossLinear = std::pow (10, m_lossDb / 10);
+  m_lossLinear = std::pow(10, m_lossDb / 10);
 }
 
-double
-ConstantSpectrumPropagationLossModel::GetLossDb () const
+double ConstantSpectrumPropagationLossModel::GetLossDb() const
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
   return m_lossDb;
 }
 
-Ptr<SpectrumValue>
-ConstantSpectrumPropagationLossModel::DoCalcRxPowerSpectralDensity (
+Ptr<SpectrumValue> ConstantSpectrumPropagationLossModel::DoCalcRxPowerSpectralDensity(
     Ptr<const SpectrumSignalParameters> params,
     Ptr<const MobilityModel> a,
     Ptr<const MobilityModel> b) const
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
 
-  Ptr<SpectrumValue> rxPsd = Copy<SpectrumValue> (params->psd);
-  Values::iterator vit = rxPsd->ValuesBegin ();
-  Bands::const_iterator fit = rxPsd->ConstBandsBegin ();
+  Ptr<SpectrumValue> rxPsd = Copy<SpectrumValue>(params->psd);
+  Values::iterator vit = rxPsd->ValuesBegin();
+  Bands::const_iterator fit = rxPsd->ConstBandsBegin();
 
-  while (vit != rxPsd->ValuesEnd ())
-    {
-      NS_ASSERT (fit != rxPsd->ConstBandsEnd ());
-      NS_LOG_LOGIC ("Ptx = " << *vit);
-      *vit /= m_lossLinear; // Prx = Ptx / loss
-      NS_LOG_LOGIC ("Prx = " << *vit);
-      ++vit;
-      ++fit;
-    }
+  while (vit != rxPsd->ValuesEnd())
+  {
+    NS_ASSERT(fit != rxPsd->ConstBandsEnd());
+    NS_LOG_LOGIC("Ptx = " << *vit);
+    *vit /= m_lossLinear; // Prx = Ptx / loss
+    NS_LOG_LOGIC("Prx = " << *vit);
+    ++vit;
+    ++fit;
+  }
   return rxPsd;
 }
 

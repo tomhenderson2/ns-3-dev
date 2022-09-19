@@ -43,33 +43,33 @@ public:
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId ();
+  static TypeId GetTypeId();
 
-  DataCollectionObject ();
-  virtual ~DataCollectionObject ();
+  DataCollectionObject();
+  virtual ~DataCollectionObject();
 
   /// Set the status of an individual object.
-  void Enable (void);
+  void Enable(void);
   /// Unset the status of an individual object.
-  void Disable (void);
+  void Disable(void);
 
   /**
    * Check the status of an individual object.
    * \return true if the object is enabled
    */
-  virtual bool IsEnabled (void) const;
+  virtual bool IsEnabled(void) const;
 
   /**
    * Get the object's name.
    * \return the object's name
    */
-  std::string GetName (void) const;
+  std::string GetName(void) const;
 
   /**
    * Set the object's name.
    * \param name the object's name
    */
-  void SetName (std::string name);
+  void SetName(std::string name);
 
 protected:
   /// Object's activation state.

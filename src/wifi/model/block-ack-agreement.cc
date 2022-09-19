@@ -27,177 +27,156 @@
 namespace ns3
 {
 
-NS_LOG_COMPONENT_DEFINE ("BlockAckAgreement");
+NS_LOG_COMPONENT_DEFINE("BlockAckAgreement");
 
-BlockAckAgreement::BlockAckAgreement (Mac48Address peer, uint8_t tid)
-    : m_peer (peer),
-      m_amsduSupported (0),
-      m_blockAckPolicy (1),
-      m_tid (tid),
-      m_htSupported (0),
-      m_inactivityEvent ()
+BlockAckAgreement::BlockAckAgreement(Mac48Address peer, uint8_t tid)
+    : m_peer(peer),
+      m_amsduSupported(0),
+      m_blockAckPolicy(1),
+      m_tid(tid),
+      m_htSupported(0),
+      m_inactivityEvent()
 {
-  NS_LOG_FUNCTION (this << peer << +tid);
+  NS_LOG_FUNCTION(this << peer << +tid);
 }
 
-BlockAckAgreement::~BlockAckAgreement ()
+BlockAckAgreement::~BlockAckAgreement()
 {
-  NS_LOG_FUNCTION (this);
-  m_inactivityEvent.Cancel ();
+  NS_LOG_FUNCTION(this);
+  m_inactivityEvent.Cancel();
 }
 
-void
-BlockAckAgreement::SetBufferSize (uint16_t bufferSize)
+void BlockAckAgreement::SetBufferSize(uint16_t bufferSize)
 {
-  NS_LOG_FUNCTION (this << bufferSize);
-  NS_ASSERT (bufferSize <= 256);
-  NS_ASSERT (bufferSize % 16 == 0);
+  NS_LOG_FUNCTION(this << bufferSize);
+  NS_ASSERT(bufferSize <= 256);
+  NS_ASSERT(bufferSize % 16 == 0);
   m_bufferSize = bufferSize;
 }
 
-void
-BlockAckAgreement::SetTimeout (uint16_t timeout)
+void BlockAckAgreement::SetTimeout(uint16_t timeout)
 {
-  NS_LOG_FUNCTION (this << timeout);
+  NS_LOG_FUNCTION(this << timeout);
   m_timeout = timeout;
 }
 
-void
-BlockAckAgreement::SetStartingSequence (uint16_t seq)
+void BlockAckAgreement::SetStartingSequence(uint16_t seq)
 {
-  NS_LOG_FUNCTION (this << seq);
-  NS_ASSERT (seq < 4096);
+  NS_LOG_FUNCTION(this << seq);
+  NS_ASSERT(seq < 4096);
   m_startingSeq = seq;
 }
 
-void
-BlockAckAgreement::SetStartingSequenceControl (uint16_t seq)
+void BlockAckAgreement::SetStartingSequenceControl(uint16_t seq)
 {
-  NS_LOG_FUNCTION (this << seq);
-  NS_ASSERT (((seq >> 4) & 0x0fff) < 4096);
+  NS_LOG_FUNCTION(this << seq);
+  NS_ASSERT(((seq >> 4) & 0x0fff) < 4096);
   m_startingSeq = (seq >> 4) & 0x0fff;
 }
 
-void
-BlockAckAgreement::SetImmediateBlockAck (void)
+void BlockAckAgreement::SetImmediateBlockAck(void)
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
   m_blockAckPolicy = 1;
 }
 
-void
-BlockAckAgreement::SetDelayedBlockAck (void)
+void BlockAckAgreement::SetDelayedBlockAck(void)
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
   m_blockAckPolicy = 0;
 }
 
-void
-BlockAckAgreement::SetAmsduSupport (bool supported)
+void BlockAckAgreement::SetAmsduSupport(bool supported)
 {
-  NS_LOG_FUNCTION (this << supported);
+  NS_LOG_FUNCTION(this << supported);
   m_amsduSupported = supported;
 }
 
-uint8_t
-BlockAckAgreement::GetTid (void) const
+uint8_t BlockAckAgreement::GetTid(void) const
 {
   return m_tid;
 }
 
-Mac48Address
-BlockAckAgreement::GetPeer (void) const
+Mac48Address BlockAckAgreement::GetPeer(void) const
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
   return m_peer;
 }
 
-uint16_t
-BlockAckAgreement::GetBufferSize (void) const
+uint16_t BlockAckAgreement::GetBufferSize(void) const
 {
   return m_bufferSize;
 }
 
-uint16_t
-BlockAckAgreement::GetTimeout (void) const
+uint16_t BlockAckAgreement::GetTimeout(void) const
 {
   return m_timeout;
 }
 
-uint16_t
-BlockAckAgreement::GetStartingSequence (void) const
+uint16_t BlockAckAgreement::GetStartingSequence(void) const
 {
   return m_startingSeq;
 }
 
-uint16_t
-BlockAckAgreement::GetStartingSequenceControl (void) const
+uint16_t BlockAckAgreement::GetStartingSequenceControl(void) const
 {
   uint16_t seqControl = (m_startingSeq << 4) & 0xfff0;
   return seqControl;
 }
 
-bool
-BlockAckAgreement::IsImmediateBlockAck (void) const
+bool BlockAckAgreement::IsImmediateBlockAck(void) const
 {
   return m_blockAckPolicy == 1;
 }
 
-bool
-BlockAckAgreement::IsAmsduSupported (void) const
+bool BlockAckAgreement::IsAmsduSupported(void) const
 {
   return m_amsduSupported == 1;
 }
 
-uint16_t
-BlockAckAgreement::GetWinEnd (void) const
+uint16_t BlockAckAgreement::GetWinEnd(void) const
 {
-  return (GetStartingSequence () + GetBufferSize () - 1) % SEQNO_SPACE_SIZE;
+  return (GetStartingSequence() + GetBufferSize() - 1) % SEQNO_SPACE_SIZE;
 }
 
-void
-BlockAckAgreement::SetHtSupported (bool htSupported)
+void BlockAckAgreement::SetHtSupported(bool htSupported)
 {
-  NS_LOG_FUNCTION (this << htSupported);
+  NS_LOG_FUNCTION(this << htSupported);
   m_htSupported = htSupported;
 }
 
-bool
-BlockAckAgreement::IsHtSupported (void) const
+bool BlockAckAgreement::IsHtSupported(void) const
 {
   return m_htSupported == 1;
 }
 
-BlockAckType
-BlockAckAgreement::GetBlockAckType (void) const
+BlockAckType BlockAckAgreement::GetBlockAckType(void) const
 {
   if (!m_htSupported)
-    {
-      return BlockAckType::BASIC;
-    }
+  {
+    return BlockAckType::BASIC;
+  }
   // Multi-TID Block Ack is not currently supported
   if (m_bufferSize > 64)
-    {
-      return { BlockAckType::COMPRESSED, { 32 } };
-    }
-  return { BlockAckType::COMPRESSED, { 8 } };
+  {
+    return {BlockAckType::COMPRESSED, {32}};
+  }
+  return {BlockAckType::COMPRESSED, {8}};
 }
 
-BlockAckReqType
-BlockAckAgreement::GetBlockAckReqType (void) const
+BlockAckReqType BlockAckAgreement::GetBlockAckReqType(void) const
 {
   if (!m_htSupported)
-    {
-      return BlockAckReqType::BASIC;
-    }
+  {
+    return BlockAckReqType::BASIC;
+  }
   // Multi-TID Block Ack Request is not currently supported
   return BlockAckReqType::COMPRESSED;
 }
 
-std::size_t
-BlockAckAgreement::GetDistance (uint16_t seqNumber, uint16_t startingSeqNumber)
+std::size_t BlockAckAgreement::GetDistance(uint16_t seqNumber, uint16_t startingSeqNumber)
 {
-  NS_ASSERT (seqNumber < SEQNO_SPACE_SIZE && startingSeqNumber < SEQNO_SPACE_SIZE);
+  NS_ASSERT(seqNumber < SEQNO_SPACE_SIZE && startingSeqNumber < SEQNO_SPACE_SIZE);
   return (seqNumber - startingSeqNumber + SEQNO_SPACE_SIZE) % SEQNO_SPACE_SIZE;
 }
 

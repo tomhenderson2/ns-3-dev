@@ -44,7 +44,7 @@ public:
   /**
    * \brief Constructor.
    */
-  RadvdHelper ();
+  RadvdHelper();
 
   /**
    * \brief Add a new prefix to be announced through an interface.
@@ -52,21 +52,21 @@ public:
    * \param prefix announced IPv6 prefix
    * \param prefixLength announced IPv6 prefix length
    */
-  void AddAnnouncedPrefix (uint32_t interface, Ipv6Address prefix, uint32_t prefixLength);
+  void AddAnnouncedPrefix(uint32_t interface, Ipv6Address prefix, uint32_t prefixLength);
 
   /**
    * \brief Enable the router as default router for the interface.
    * The effect is to set the Router Lifetime to the default value (30 minutes)
    * \param interface outgoing interface
    */
-  void EnableDefaultRouterForInterface (uint32_t interface);
+  void EnableDefaultRouterForInterface(uint32_t interface);
 
   /**
    * \brief Disable the router as default router for the interface.
    * The effect is to set the Router Lifetime to zero
    * \param interface outgoing interface
    */
-  void DisableDefaultRouterForInterface (uint32_t interface);
+  void DisableDefaultRouterForInterface(uint32_t interface);
 
   /**
    * \brief Get the low-level RadvdInterface specification for an interface.
@@ -74,26 +74,26 @@ public:
    * \param interface outgoing interface
    * \returns the RadvdInterface
    */
-  Ptr<RadvdInterface> GetRadvdInterface (uint32_t interface);
+  Ptr<RadvdInterface> GetRadvdInterface(uint32_t interface);
 
   /**
    * \brief Clear the stored Prefixes
    */
-  void ClearPrefixes ();
+  void ClearPrefixes();
 
   /**
    * \brief Set some attributes.
    * \param name attribute name
    * \param value attribute value
    */
-  void SetAttribute (std::string name, const AttributeValue& value);
+  void SetAttribute(std::string name, const AttributeValue& value);
 
   /**
    * \brief Install the application in a Node.
    * \param node the Node
    * \return application container
    */
-  ApplicationContainer Install (Ptr<Node> node);
+  ApplicationContainer Install(Ptr<Node> node);
 
 private:
   /**

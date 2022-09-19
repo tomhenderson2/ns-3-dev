@@ -65,12 +65,12 @@ using namespace ns3;
 class FlameRegressionTest : public TestCase
 {
 public:
-  FlameRegressionTest ();
-  virtual ~FlameRegressionTest ();
+  FlameRegressionTest();
+  virtual ~FlameRegressionTest();
 
-  virtual void DoRun ();
+  virtual void DoRun();
   /// Check results function
-  void CheckResults ();
+  void CheckResults();
 
 private:
   /// \internal It is important to have pointers here
@@ -81,11 +81,11 @@ private:
   Ipv4InterfaceContainer m_interfaces;
 
   /// Create nodes function
-  void CreateNodes ();
+  void CreateNodes();
   /// Create devices function
-  void CreateDevices ();
+  void CreateDevices();
   /// Install application function
-  void InstallApplications ();
+  void InstallApplications();
 
   /// Server-side socket
   Ptr<Socket> m_serverSocket;
@@ -99,7 +99,7 @@ private:
    * Send data
    * \param socket the sending socket
    */
-  void SendData (Ptr<Socket> socket);
+  void SendData(Ptr<Socket> socket);
 
   /**
    * \brief Handle a packet reception.
@@ -108,7 +108,7 @@ private:
    *
    * \param socket the socket the packet was received to.
    */
-  void HandleReadServer (Ptr<Socket> socket);
+  void HandleReadServer(Ptr<Socket> socket);
 
   /**
    * \brief Handle a packet reception.
@@ -117,5 +117,5 @@ private:
    *
    * \param socket the socket the packet was received to.
    */
-  void HandleReadClient (Ptr<Socket> socket);
+  void HandleReadClient(Ptr<Socket> socket);
 };

@@ -47,29 +47,29 @@ public:
    * \brief Get the type ID.
    * \return type ID
    */
-  static TypeId GetTypeId ();
+  static TypeId GetTypeId();
 
   /**
    * \brief Constructor.
    */
-  Ping6 ();
+  Ping6();
 
   /**
    * \brief Destructor.
    */
-  virtual ~Ping6 ();
+  virtual ~Ping6();
 
   /**
    * \brief Set the local address.
    * \param ipv6 the local IPv6 address
    */
-  void SetLocal (Ipv6Address ipv6);
+  void SetLocal(Ipv6Address ipv6);
 
   /**
    * \brief Set the remote peer.
    * \param ipv6 IPv6 address of the peer
    */
-  void SetRemote (Ipv6Address ipv6);
+  void SetRemote(Ipv6Address ipv6);
 
   /**
    * \brief Set the out interface index.
@@ -77,47 +77,47 @@ public:
    * when a node has multiple interfaces.
    * \param ifIndex interface index
    */
-  void SetIfIndex (uint32_t ifIndex);
+  void SetIfIndex(uint32_t ifIndex);
 
   /**
    * \brief Set routers for routing type 0 (loose routing).
    * \param routers routers addresses
    */
-  void SetRouters (std::vector<Ipv6Address> routers);
+  void SetRouters(std::vector<Ipv6Address> routers);
 
 protected:
   /**
    * \brief Dispose this object;
    */
-  virtual void DoDispose ();
+  virtual void DoDispose();
 
 private:
   /**
    * \brief Start the application.
    */
-  virtual void StartApplication ();
+  virtual void StartApplication();
 
   /**
    * \brief Stop the application.
    */
-  virtual void StopApplication ();
+  virtual void StopApplication();
 
   /**
    * \brief Schedule sending a packet.
    * \param dt interval between packet
    */
-  void ScheduleTransmit (Time dt);
+  void ScheduleTransmit(Time dt);
 
   /**
    * \brief Send a packet.
    */
-  void Send ();
+  void Send();
 
   /**
    * \brief Receive method.
    * \param socket socket that receive a packet
    */
-  void HandleRead (Ptr<Socket> socket);
+  void HandleRead(Ptr<Socket> socket);
 
   /**
    * \brief Peer IPv6 address.

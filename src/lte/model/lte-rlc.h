@@ -53,56 +53,56 @@ class LteRlc : public Object // SimpleRefCount<LteRlc>
   friend class LteRlcSpecificLteRlcSapProvider<LteRlc>;
 
 public:
-  LteRlc ();
-  virtual ~LteRlc ();
+  LteRlc();
+  virtual ~LteRlc();
   /**
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
-  virtual void DoDispose ();
+  static TypeId GetTypeId(void);
+  virtual void DoDispose();
 
   /**
    *
    *
    * \param rnti
    */
-  void SetRnti (uint16_t rnti);
+  void SetRnti(uint16_t rnti);
 
   /**
    *
    *
    * \param lcId
    */
-  void SetLcId (uint8_t lcId);
+  void SetLcId(uint8_t lcId);
 
   /**
    *
    *
    * \param s the RLC SAP user to be used by this LTE_RLC
    */
-  void SetLteRlcSapUser (LteRlcSapUser* s);
+  void SetLteRlcSapUser(LteRlcSapUser* s);
 
   /**
    *
    *
    * \return the RLC SAP Provider interface offered to the PDCP by this LTE_RLC
    */
-  LteRlcSapProvider* GetLteRlcSapProvider ();
+  LteRlcSapProvider* GetLteRlcSapProvider();
 
   /**
    *
    *
    * \param s the MAC SAP Provider to be used by this LTE_RLC
    */
-  void SetLteMacSapProvider (LteMacSapProvider* s);
+  void SetLteMacSapProvider(LteMacSapProvider* s);
 
   /**
    *
    *
    * \return the MAC SAP User interface offered to the MAC by this LTE_RLC
    */
-  LteMacSapUser* GetLteMacSapUser ();
+  LteMacSapUser* GetLteMacSapUser();
 
   /**
    * TracedCallback signature for NotifyTxOpportunity events.
@@ -112,7 +112,7 @@ public:
    *             the sending RLC instance.
    * \param [in] bytes The number of bytes to transmit
    */
-  typedef void (*NotifyTxTracedCallback) (uint16_t rnti, uint8_t lcid, uint32_t bytes);
+  typedef void (*NotifyTxTracedCallback)(uint16_t rnti, uint8_t lcid, uint32_t bytes);
 
   /**
    * TracedCallback signature for
@@ -123,10 +123,10 @@ public:
    * \param [in] bytes The packet size.
    * \param [in] delay Delay since sender timestamp, in ns.
    */
-  typedef void (*ReceiveTracedCallback) (uint16_t rnti,
-                                         uint8_t lcid,
-                                         uint32_t bytes,
-                                         uint64_t delay);
+  typedef void (*ReceiveTracedCallback)(uint16_t rnti,
+                                        uint8_t lcid,
+                                        uint32_t bytes,
+                                        uint64_t delay);
 
   /// \todo MRE What is the sense to duplicate all the interfaces here???
   // NB to avoid the use of multiple inheritance
@@ -138,7 +138,7 @@ protected:
    *
    * \param p packet
    */
-  virtual void DoTransmitPdcpPdu (Ptr<Packet> p) = 0;
+  virtual void DoTransmitPdcpPdu(Ptr<Packet> p) = 0;
 
   LteRlcSapUser* m_rlcSapUser;         ///< RLC SAP user
   LteRlcSapProvider* m_rlcSapProvider; ///< RLC SAP provider
@@ -149,17 +149,17 @@ protected:
    *
    * \param params LteMacSapUser::TxOpportunityParameters
    */
-  virtual void DoNotifyTxOpportunity (LteMacSapUser::TxOpportunityParameters params) = 0;
+  virtual void DoNotifyTxOpportunity(LteMacSapUser::TxOpportunityParameters params) = 0;
   /**
    * Notify HARQ delivery failure
    */
-  virtual void DoNotifyHarqDeliveryFailure () = 0;
+  virtual void DoNotifyHarqDeliveryFailure() = 0;
   /**
    * Receive PDU function
    *
    * \param params the LteMacSapUser::ReceivePduParameters
    */
-  virtual void DoReceivePdu (LteMacSapUser::ReceivePduParameters params) = 0;
+  virtual void DoReceivePdu(LteMacSapUser::ReceivePduParameters params) = 0;
 
   LteMacSapUser* m_macSapUser;         ///< MAC SAP user
   LteMacSapProvider* m_macSapProvider; ///< MAC SAP provider
@@ -193,24 +193,24 @@ protected:
 class LteRlcSm : public LteRlc
 {
 public:
-  LteRlcSm ();
-  virtual ~LteRlcSm ();
+  LteRlcSm();
+  virtual ~LteRlcSm();
   /**
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
-  virtual void DoInitialize ();
-  virtual void DoDispose ();
+  static TypeId GetTypeId(void);
+  virtual void DoInitialize();
+  virtual void DoDispose();
 
-  virtual void DoTransmitPdcpPdu (Ptr<Packet> p);
-  virtual void DoNotifyTxOpportunity (LteMacSapUser::TxOpportunityParameters txOpParams);
-  virtual void DoNotifyHarqDeliveryFailure ();
-  virtual void DoReceivePdu (LteMacSapUser::ReceivePduParameters rxPduParams);
+  virtual void DoTransmitPdcpPdu(Ptr<Packet> p);
+  virtual void DoNotifyTxOpportunity(LteMacSapUser::TxOpportunityParameters txOpParams);
+  virtual void DoNotifyHarqDeliveryFailure();
+  virtual void DoReceivePdu(LteMacSapUser::ReceivePduParameters rxPduParams);
 
 private:
   /// Report buffer status
-  void ReportBufferStatus ();
+  void ReportBufferStatus();
 };
 
 // /**

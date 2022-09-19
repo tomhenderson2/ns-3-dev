@@ -37,21 +37,21 @@ class LteControlMessage;
 class LteUePhySapProvider
 {
 public:
-  virtual ~LteUePhySapProvider ();
+  virtual ~LteUePhySapProvider();
 
   /**
    * \brief Send the MAC PDU to the channel
    *
    * \param p the MAC PDU to send
    */
-  virtual void SendMacPdu (Ptr<Packet> p) = 0;
+  virtual void SendMacPdu(Ptr<Packet> p) = 0;
 
   /**
    * \brief Send SendLteControlMessage (PDCCH map, CQI feedbacks) using the ideal control channel
    *
    * \param msg the Ideal Control Message to send
    */
-  virtual void SendLteControlMessage (Ptr<LteControlMessage> msg) = 0;
+  virtual void SendLteControlMessage(Ptr<LteControlMessage> msg) = 0;
 
   /**
    * \brief Send a preamble on the PRACH
@@ -59,13 +59,13 @@ public:
    * \param prachId the ID of the preamble
    * \param raRnti the RA RNTI
    */
-  virtual void SendRachPreamble (uint32_t prachId, uint32_t raRnti) = 0;
+  virtual void SendRachPreamble(uint32_t prachId, uint32_t raRnti) = 0;
 
   /**
    * \brief Notify PHY about the successful RRC connection
    * establishment.
    */
-  virtual void NotifyConnectionSuccessful () = 0;
+  virtual void NotifyConnectionSuccessful() = 0;
 };
 
 /**
@@ -77,7 +77,7 @@ public:
 class LteUePhySapUser
 {
 public:
-  virtual ~LteUePhySapUser ();
+  virtual ~LteUePhySapUser();
 
   /**
    * \brief Receive Phy Pdu funtion.
@@ -86,7 +86,7 @@ public:
    *
    * \param p
    */
-  virtual void ReceivePhyPdu (Ptr<Packet> p) = 0;
+  virtual void ReceivePhyPdu(Ptr<Packet> p) = 0;
 
   /**
    * \brief Trigger the start from a new frame (input from Phy layer)
@@ -94,14 +94,14 @@ public:
    * \param frameNo frame number
    * \param subframeNo subframe number
    */
-  virtual void SubframeIndication (uint32_t frameNo, uint32_t subframeNo) = 0;
+  virtual void SubframeIndication(uint32_t frameNo, uint32_t subframeNo) = 0;
 
   /**
    * \brief Receive SendLteControlMessage (PDCCH map, CQI feedbacks) using the ideal control channel
    *
    * \param msg the Ideal Control Message to receive
    */
-  virtual void ReceiveLteControlMessage (Ptr<LteControlMessage> msg) = 0;
+  virtual void ReceiveLteControlMessage(Ptr<LteControlMessage> msg) = 0;
 };
 
 } // namespace ns3

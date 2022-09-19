@@ -44,42 +44,42 @@ public:
     DELETE = 2
   };
 
-  CsParameters ();
-  ~CsParameters ();
+  CsParameters();
+  ~CsParameters();
   /**
    * \brief creates a convergence sub-layer parameters from a tlv
    * \param tlv the TLV
    */
-  CsParameters (Tlv tlv);
+  CsParameters(Tlv tlv);
   /**
    * \brief creates a convergence sub-layer parameters from an ipcs classifier record
    * \param classifierDscAction the DCS action type
    * \param classifier the IPCS classifier record
    */
-  CsParameters (enum Action classifierDscAction, IpcsClassifierRecord classifier);
+  CsParameters(enum Action classifierDscAction, IpcsClassifierRecord classifier);
   /**
    * \brief sets the dynamic service classifier action to ADD, Change or delete. Only ADD is
    * supported \param action the action enumeration
    */
-  void SetClassifierDscAction (enum Action action);
+  void SetClassifierDscAction(enum Action action);
   /**
    * \brief sets the packet classifier rules
    * \param packetClassifierRule the IPCS classifier record
    */
-  void SetPacketClassifierRule (IpcsClassifierRecord packetClassifierRule);
+  void SetPacketClassifierRule(IpcsClassifierRecord packetClassifierRule);
   /**
    * \return the  dynamic service classifier action
    */
-  enum Action GetClassifierDscAction (void) const;
+  enum Action GetClassifierDscAction(void) const;
   /**
    * \return the  the packet classifier rules
    */
-  IpcsClassifierRecord GetPacketClassifierRule (void) const;
+  IpcsClassifierRecord GetPacketClassifierRule(void) const;
   /**
    * \brief creates a tlv from the classifier record
    * \return the created tlv
    */
-  Tlv ToTlv (void) const;
+  Tlv ToTlv(void) const;
 
 private:
   enum Action m_classifierDscAction;           ///< classifier DSC action

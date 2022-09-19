@@ -54,19 +54,19 @@ public:
   /**
    * Create a new ClickInternetStackHelper which uses Ipv4ClickRouting for routing
    */
-  ClickInternetStackHelper (void);
+  ClickInternetStackHelper(void);
 
   /**
    * Destroy the ClickInternetStackHelper
    */
-  virtual ~ClickInternetStackHelper (void);
-  ClickInternetStackHelper (const ClickInternetStackHelper&);
-  ClickInternetStackHelper& operator= (const ClickInternetStackHelper& o);
+  virtual ~ClickInternetStackHelper(void);
+  ClickInternetStackHelper(const ClickInternetStackHelper&);
+  ClickInternetStackHelper& operator=(const ClickInternetStackHelper& o);
 
   /**
    * Return helper internal state to that of a newly constructed one
    */
-  void Reset (void);
+  void Reset(void);
 
   /**
    * Aggregate implementations of the ns3::Ipv4L3ClickProtocol, ns3::ArpL3Protocol,
@@ -75,7 +75,7 @@ public:
    *
    * \param nodeName The name of the node on which to install the stack.
    */
-  void Install (std::string nodeName) const;
+  void Install(std::string nodeName) const;
 
   /**
    * Aggregate implementations of the ns3::Ipv4L3ClickProtocol, ns3::ArpL3Protocol,
@@ -84,7 +84,7 @@ public:
    *
    * \param node The node on which to install the stack.
    */
-  void Install (Ptr<Node> node) const;
+  void Install(Ptr<Node> node) const;
 
   /**
    * For each node in the input container, aggregate implementations of the
@@ -95,12 +95,12 @@ public:
    * \param c NodeContainer that holds the set of nodes on which to install the
    * new stacks.
    */
-  void Install (NodeContainer c) const;
+  void Install(NodeContainer c) const;
 
   /**
    * Aggregate IPv4, UDP, and TCP stacks to all nodes in the simulation
    */
-  void InstallAll (void) const;
+  void InstallAll(void) const;
 
   /**
    * \brief set the Tcp stack which will not need any other parameter.
@@ -113,7 +113,7 @@ public:
    *
    * \param tid the type id, typically it is set to  "ns3::TcpL4Protocol"
    */
-  void SetTcp (std::string tid);
+  void SetTcp(std::string tid);
 
   /**
    * \brief This function is used to setup the Network Simulation Cradle stack with library value.
@@ -128,49 +128,49 @@ public:
    * \param val The attribute value, which will be in fact the shared library name
    * (example:"liblinux2.6.26.so")
    */
-  void SetTcp (std::string tid, std::string attr, const AttributeValue& val);
+  void SetTcp(std::string tid, std::string attr, const AttributeValue& val);
 
   /**
    * \brief Set a Click file to be used for a group of nodes.
    * \param c NodeContainer of nodes
    * \param clickfile Click file to be used
    */
-  void SetClickFile (NodeContainer c, std::string clickfile);
+  void SetClickFile(NodeContainer c, std::string clickfile);
 
   /**
    * \brief Set a Click file to be used for a node.
    * \param node Node for which Click file is to be set
    * \param clickfile Click file to be used
    */
-  void SetClickFile (Ptr<Node> node, std::string clickfile);
+  void SetClickFile(Ptr<Node> node, std::string clickfile);
 
   /**
    * \brief Set defines to be used for a group of nodes.
    * \param c NodeContainer of nodes
    * \param defines Defines mapping to be used
    */
-  void SetDefines (NodeContainer c, std::map<std::string, std::string> defines);
+  void SetDefines(NodeContainer c, std::map<std::string, std::string> defines);
 
   /**
    * \brief Set defines to be used for a node.
    * \param node Node for which the defines are to be set
    * \param defines Defines mapping to be used
    */
-  void SetDefines (Ptr<Node> node, std::map<std::string, std::string> defines);
+  void SetDefines(Ptr<Node> node, std::map<std::string, std::string> defines);
 
   /**
    * \brief Set a Click routing table element for a group of nodes.
    * \param c NodeContainer of nodes
    * \param rt Click Routing Table element name
    */
-  void SetRoutingTableElement (NodeContainer c, std::string rt);
+  void SetRoutingTableElement(NodeContainer c, std::string rt);
 
   /**
    * \brief Set a Click routing table element for a node.
    * \param node Node for which Click file is to be set
    * \param rt Click Routing Table element name
    */
-  void SetRoutingTableElement (Ptr<Node> node, std::string rt);
+  void SetRoutingTableElement(Ptr<Node> node, std::string rt);
 
 private:
   /**
@@ -180,10 +180,10 @@ private:
    * @param ipv4 Ptr to the Ipv4 interface on which you want to enable tracing.
    * @param interface Interface ID on the Ipv4 on which you want to enable tracing.
    */
-  virtual void EnablePcapIpv4Internal (std::string prefix,
-                                       Ptr<Ipv4> ipv4,
-                                       uint32_t interface,
-                                       bool explicitFilename);
+  virtual void EnablePcapIpv4Internal(std::string prefix,
+                                      Ptr<Ipv4> ipv4,
+                                      uint32_t interface,
+                                      bool explicitFilename);
 
   /**
    * @brief Enable ascii trace output on the indicated Ipv4 and interface pair.
@@ -194,22 +194,22 @@ private:
    * @param ipv4 Ptr to the Ipv4 interface on which you want to enable tracing.
    * @param interface Interface ID on the Ipv4 on which you want to enable tracing.
    */
-  virtual void EnableAsciiIpv4Internal (Ptr<OutputStreamWrapper> stream,
-                                        std::string prefix,
-                                        Ptr<Ipv4> ipv4,
-                                        uint32_t interface,
-                                        bool explicitFilename);
+  virtual void EnableAsciiIpv4Internal(Ptr<OutputStreamWrapper> stream,
+                                       std::string prefix,
+                                       Ptr<Ipv4> ipv4,
+                                       uint32_t interface,
+                                       bool explicitFilename);
 
-  void Initialize (void);
+  void Initialize(void);
   ObjectFactory m_tcpFactory;
 
-  static void CreateAndAggregateObjectFromTypeId (Ptr<Node> node, const std::string typeId);
+  static void CreateAndAggregateObjectFromTypeId(Ptr<Node> node, const std::string typeId);
 
-  static void Cleanup (void);
+  static void Cleanup(void);
 
-  bool PcapHooked (Ptr<Ipv4> ipv4);
+  bool PcapHooked(Ptr<Ipv4> ipv4);
 
-  bool AsciiHooked (Ptr<Ipv4> ipv4);
+  bool AsciiHooked(Ptr<Ipv4> ipv4);
 
   /**
    * \brief IPv4 install state (enabled/disabled) ?

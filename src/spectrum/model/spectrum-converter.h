@@ -50,10 +50,10 @@ public:
    * @param fromSpectrumModel the SpectrumModel to convert from
    * @param toSpectrumModel the SpectrumModel to convert to
    */
-  SpectrumConverter (Ptr<const SpectrumModel> fromSpectrumModel,
-                     Ptr<const SpectrumModel> toSpectrumModel);
+  SpectrumConverter(Ptr<const SpectrumModel> fromSpectrumModel,
+                    Ptr<const SpectrumModel> toSpectrumModel);
 
-  SpectrumConverter ();
+  SpectrumConverter();
 
   /**
    * Convert a particular ValueVsFreq instance to
@@ -62,7 +62,7 @@ public:
    *
    * @return the converted version of the provided ValueVsFreq
    */
-  Ptr<SpectrumValue> Convert (Ptr<const SpectrumValue> vvf) const;
+  Ptr<SpectrumValue> Convert(Ptr<const SpectrumValue> vvf) const;
 
 private:
   /**
@@ -74,7 +74,7 @@ private:
    * @return the fraction of the value of the "from" BandInfos that is
    * mapped to the "to" BandInfo
    */
-  double GetCoefficient (const BandInfo& from, const BandInfo& to) const;
+  double GetCoefficient(const BandInfo& from, const BandInfo& to) const;
 
   std::vector<double> m_conversionMatrix; //!< matrix of conversion coefficients stored in
                                           //!< Compressed Row Storage format

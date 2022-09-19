@@ -46,26 +46,26 @@ public:
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
-  TableBasedErrorRateModel ();
-  ~TableBasedErrorRateModel ();
+  TableBasedErrorRateModel();
+  ~TableBasedErrorRateModel();
 
   /**
    * \brief Utility function to convert WifiMode to an MCS value
    * \param mode the WifiMode
    * \return the equivalent MCS value, if found
    */
-  static std::optional<uint8_t> GetMcsForMode (WifiMode mode);
+  static std::optional<uint8_t> GetMcsForMode(WifiMode mode);
 
 private:
-  double DoGetChunkSuccessRate (WifiMode mode,
-                                const WifiTxVector& txVector,
-                                double snr,
-                                uint64_t nbits,
-                                uint8_t numRxAntennas,
-                                WifiPpduField field,
-                                uint16_t staId) const override;
+  double DoGetChunkSuccessRate(WifiMode mode,
+                               const WifiTxVector& txVector,
+                               double snr,
+                               uint64_t nbits,
+                               uint8_t numRxAntennas,
+                               WifiPpduField field,
+                               uint16_t staId) const override;
 
   /**
    * Round SNR (in dB) to the specified precision
@@ -74,7 +74,7 @@ private:
    * \param precision the precision to use
    * \return the rounded SNR (in dB) to the specified precision
    */
-  double RoundSnr (double snr, double precision) const;
+  double RoundSnr(double snr, double precision) const;
 
   /**
    * Fetch the frame success rate for a given Wi-Fi mode, TXVECTOR, SNR and frame size.
@@ -84,7 +84,7 @@ private:
    * \param nbits the number of bits
    * \return the frame success rate for a given Wi-Fi mode, TXVECTOR, SNR and frame size
    */
-  double FetchFsr (WifiMode mode, const WifiTxVector& txVector, double snr, uint64_t nbits) const;
+  double FetchFsr(WifiMode mode, const WifiTxVector& txVector, double snr, uint64_t nbits) const;
 
   Ptr<ErrorRateModel>
       m_fallbackErrorModel; //!< Error rate model to fallback to if no value is found in the table

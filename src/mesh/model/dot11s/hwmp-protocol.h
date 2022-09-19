@@ -72,16 +72,16 @@ public:
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId ();
+  static TypeId GetTypeId();
 
-  HwmpProtocol ();
-  ~HwmpProtocol ();
+  HwmpProtocol();
+  ~HwmpProtocol();
 
   // Delete copy constructor and assignment operator to avoid misuse
-  HwmpProtocol (const HwmpProtocol&) = delete;
-  HwmpProtocol& operator= (const HwmpProtocol&) = delete;
+  HwmpProtocol(const HwmpProtocol&) = delete;
+  HwmpProtocol& operator=(const HwmpProtocol&) = delete;
 
-  void DoDispose ();
+  void DoDispose();
 
   /**
    * \brief structure of unreachable destination - address and sequence number
@@ -103,12 +103,12 @@ public:
    * \param routeReply the route reply
    * \returns true if route exists
    */
-  bool RequestRoute (uint32_t sourceIface,
-                     const Mac48Address source,
-                     const Mac48Address destination,
-                     Ptr<const Packet> packet,
-                     uint16_t protocolType,
-                     RouteReplyCallback routeReply);
+  bool RequestRoute(uint32_t sourceIface,
+                    const Mac48Address source,
+                    const Mac48Address destination,
+                    Ptr<const Packet> packet,
+                    uint16_t protocolType,
+                    RouteReplyCallback routeReply);
   /**
    * Clean HWMP packet tag from packet; only the packet parameter is used
    *
@@ -119,11 +119,11 @@ public:
    * \param protocolType the protocol type
    * \returns true if successful
    */
-  bool RemoveRoutingStuff (uint32_t fromIface,
-                           const Mac48Address source,
-                           const Mac48Address destination,
-                           Ptr<Packet> packet,
-                           uint16_t& protocolType);
+  bool RemoveRoutingStuff(uint32_t fromIface,
+                          const Mac48Address source,
+                          const Mac48Address destination,
+                          Ptr<Packet> packet,
+                          uint16_t& protocolType);
   /**
    * \brief Install HWMP on given mesh point.
    * \param mp the MeshPointDevice
@@ -134,7 +134,7 @@ public:
    * Also MP aggregates all installed protocols, HWMP protocol can be accessed
    * via MeshPointDevice::GetObject<dot11s::HwmpProtocol>();
    */
-  bool Install (Ptr<MeshPointDevice> mp);
+  bool Install(Ptr<MeshPointDevice> mp);
   /**
    * Peer link status function
    * \param meshPontAddress The MAC address of the mesh point
@@ -142,21 +142,21 @@ public:
    * \param interface The interface number
    * \param status The status of the peer link
    */
-  void PeerLinkStatus (Mac48Address meshPontAddress,
-                       Mac48Address peerAddress,
-                       uint32_t interface,
-                       bool status);
+  void PeerLinkStatus(Mac48Address meshPontAddress,
+                      Mac48Address peerAddress,
+                      uint32_t interface,
+                      bool status);
   /**
    * \brief This callback is used to obtain active neighbours on a given interface
    * \param cb is a callback, which returns a list of addresses on given interface (uint32_t)
    */
-  void SetNeighboursCallback (Callback<std::vector<Mac48Address>, uint32_t> cb);
+  void SetNeighboursCallback(Callback<std::vector<Mac48Address>, uint32_t> cb);
   /// \name Proactive PREQ mechanism:
   ///@{
   /// Set the current node as root
-  void SetRoot ();
+  void SetRoot();
   /// Unset the current node as root
-  void UnsetRoot ();
+  void UnsetRoot();
   ///@}
 
   /// \brief Statistics:
@@ -165,9 +165,9 @@ public:
    *  Print statistics counters
    *  \param os the output stream
    */
-  void Report (std::ostream& os) const;
+  void Report(std::ostream& os) const;
   ///\brief Reset Statistics:
-  void ResetStats ();
+  void ResetStats();
   ///@}
 
   /**
@@ -178,19 +178,19 @@ public:
    * \param stream first stream index to use
    * \return the number of stream indices assigned by this model
    */
-  int64_t AssignStreams (int64_t stream);
+  int64_t AssignStreams(int64_t stream);
 
   /**
    * \brief Get pointer to HWMP routing table
    * \return pointer to routing table
    */
-  Ptr<HwmpRtable> GetRoutingTable (void) const;
+  Ptr<HwmpRtable> GetRoutingTable(void) const;
 
 private:
   /// allow HwmpProtocolMac class friend access
   friend class HwmpProtocolMac;
 
-  virtual void DoInitialize ();
+  virtual void DoInitialize();
 
   /**
    * \brief Structure of path error: IePerr and list of receivers:
@@ -215,7 +215,7 @@ private:
                           ///< this is Mesh point ID)
     RouteReplyCallback reply; ///< how to reply
 
-    QueuedPacket ();
+    QueuedPacket();
   };
 
   typedef std::map<uint32_t, Ptr<HwmpProtocolMac>>
@@ -232,13 +232,13 @@ private:
    * \param ttl the TTL
    * \returns true if forwarded
    */
-  bool ForwardUnicast (uint32_t sourceIface,
-                       const Mac48Address source,
-                       const Mac48Address destination,
-                       Ptr<Packet> packet,
-                       uint16_t protocolType,
-                       RouteReplyCallback routeReply,
-                       uint32_t ttl);
+  bool ForwardUnicast(uint32_t sourceIface,
+                      const Mac48Address source,
+                      const Mac48Address destination,
+                      Ptr<Packet> packet,
+                      uint16_t protocolType,
+                      RouteReplyCallback routeReply,
+                      uint32_t ttl);
 
   /// \name Interaction with HWMP MAC plugin
   ///@{
@@ -251,11 +251,11 @@ private:
    * \param fromMp the 'from MP' address
    * \param metric the metric
    */
-  void ReceivePreq (IePreq preq,
-                    Mac48Address from,
-                    uint32_t interface,
-                    Mac48Address fromMp,
-                    uint32_t metric);
+  void ReceivePreq(IePreq preq,
+                   Mac48Address from,
+                   uint32_t interface,
+                   Mac48Address fromMp,
+                   uint32_t metric);
   /**
    * \brief Handler for receiving Path Reply
    *
@@ -265,11 +265,11 @@ private:
    * \param fromMp the 'from MP' address
    * \param metric the metric
    */
-  void ReceivePrep (IePrep prep,
-                    Mac48Address from,
-                    uint32_t interface,
-                    Mac48Address fromMp,
-                    uint32_t metric);
+  void ReceivePrep(IePrep prep,
+                   Mac48Address from,
+                   uint32_t interface,
+                   Mac48Address fromMp,
+                   uint32_t metric);
   /**
    * \brief Handler for receiving Path Error
    *
@@ -278,10 +278,10 @@ private:
    * \param interface the interface
    * \param fromMp the from MP address
    */
-  void ReceivePerr (std::vector<FailedDestination> destinations,
-                    Mac48Address from,
-                    uint32_t interface,
-                    Mac48Address fromMp);
+  void ReceivePerr(std::vector<FailedDestination> destinations,
+                   Mac48Address from,
+                   uint32_t interface,
+                   Mac48Address fromMp);
   /**
    * \brief Send Path Reply
    * \param src the source address
@@ -293,14 +293,14 @@ private:
    * \param lifetime the lifetime
    * \param interface the interface
    */
-  void SendPrep (Mac48Address src,
-                 Mac48Address dst,
-                 Mac48Address retransmitter,
-                 uint32_t initMetric,
-                 uint32_t originatorDsn,
-                 uint32_t destinationSN,
-                 uint32_t lifetime,
-                 uint32_t interface);
+  void SendPrep(Mac48Address src,
+                Mac48Address dst,
+                Mac48Address retransmitter,
+                uint32_t initMetric,
+                uint32_t originatorDsn,
+                uint32_t destinationSN,
+                uint32_t lifetime,
+                uint32_t interface);
   /**
    * \brief forms a path error information element when list of destination fails on a given
    * interface \attention removes all entries from routing table!
@@ -308,25 +308,25 @@ private:
    * \param destinations vector of failed destinations
    * \return PathError
    */
-  PathError MakePathError (std::vector<FailedDestination> destinations);
+  PathError MakePathError(std::vector<FailedDestination> destinations);
   /**
    * \brief Forwards a received path error
    * \param perr the path error
    */
-  void ForwardPathError (PathError perr);
+  void ForwardPathError(PathError perr);
   /**
    * \brief Passes a self-generated PERR to interface-plugin
    * \param perr the path error
    */
-  void InitiatePathError (PathError perr);
+  void InitiatePathError(PathError perr);
   /**
    * Get PERR receivers
    *
    * \param failedDest
    * \return list of addresses where a PERR should be sent to
    */
-  std::vector<std::pair<uint32_t, Mac48Address>>
-  GetPerrReceivers (std::vector<FailedDestination> failedDest);
+  std::vector<std::pair<uint32_t, Mac48Address>> GetPerrReceivers(
+      std::vector<FailedDestination> failedDest);
 
   /**
    * Get PREQ receivers
@@ -334,14 +334,14 @@ private:
    * \param interface
    * \return list of addresses where a PREQ should be sent to
    */
-  std::vector<Mac48Address> GetPreqReceivers (uint32_t interface);
+  std::vector<Mac48Address> GetPreqReceivers(uint32_t interface);
   /**
    * Get broadcast receivers
    *
    * \param interface
    * \return list of addresses where a broadcast should be retransmitted
    */
-  std::vector<Mac48Address> GetBroadcastReceivers (uint32_t interface);
+  std::vector<Mac48Address> GetBroadcastReceivers(uint32_t interface);
   /**
    * \brief MAC-plugin asks whether the frame can be dropped. Protocol automatically updates seqno.
    *
@@ -349,7 +349,7 @@ private:
    * \param seqno is the sequence number of source
    * \param source is the source address
    */
-  bool DropDataFrame (uint32_t seqno, Mac48Address source);
+  bool DropDataFrame(uint32_t seqno, Mac48Address source);
   ///@}
 
   /// Route discovery time:
@@ -366,27 +366,27 @@ private:
    * \param packet the packet to be queued
    * \return true on success
    */
-  bool QueuePacket (QueuedPacket packet);
+  bool QueuePacket(QueuedPacket packet);
   /**
    * Dequeue the first packet for a given destination
    * \param dst the destination
    * \return the dequeued packet
    */
-  QueuedPacket DequeueFirstPacketByDst (Mac48Address dst);
+  QueuedPacket DequeueFirstPacketByDst(Mac48Address dst);
   /**
    * Dequeue the first packet in the queue
    * \return the dequeued packet
    */
-  QueuedPacket DequeueFirstPacket ();
+  QueuedPacket DequeueFirstPacket();
   /**
    * Signal the protocol that the reactive path toward a destination is now available
    * \param dst the destination
    */
-  void ReactivePathResolved (Mac48Address dst);
+  void ReactivePathResolved(Mac48Address dst);
   /**
    * Signal the protocol that the proactive path is now available
    */
-  void ProactivePathResolved ();
+  void ProactivePathResolved();
   ///@}
 
   /// \name Methods responsible for path discovery retry procedure:
@@ -398,7 +398,7 @@ private:
    *
    * If the retry counter has not achieved the maximum level - preq should not be sent
    */
-  bool ShouldSendPreq (Mac48Address dst);
+  bool ShouldSendPreq(Mac48Address dst);
 
   /**
    * \brief Generates PREQ retry when retry timeout has expired and route is still unresolved.
@@ -407,60 +407,60 @@ private:
    *
    * When PREQ retry has achieved the maximum level - retry mechanism should be canceled
    */
-  void RetryPathDiscovery (Mac48Address dst, uint8_t numOfRetry);
+  void RetryPathDiscovery(Mac48Address dst, uint8_t numOfRetry);
   /// Proactive Preq routines:
-  void SendProactivePreq ();
+  void SendProactivePreq();
   ///@}
 
   ///\return address of MeshPointDevice
-  Mac48Address GetAddress ();
+  Mac48Address GetAddress();
   /// \name Methods needed by HwmpMacLugin to access protocol parameters:
   ///@{
   /**
    * Get do flag function
    * \returns DO flag
    */
-  bool GetDoFlag ();
+  bool GetDoFlag();
   /**
    * Get rf flag function
    * \returns the RF flag
    */
-  bool GetRfFlag ();
+  bool GetRfFlag();
   /**
    * Get PREQ minimum interval function
    * \returns the PREQ
    */
-  Time GetPreqMinInterval ();
+  Time GetPreqMinInterval();
   /**
    * Get PERR minimum interval function
    * \returns the PERR minimum interval
    */
-  Time GetPerrMinInterval ();
+  Time GetPerrMinInterval();
   /**
    * Get maximum TTL function
    * \returns the maximum TTL
    */
-  uint8_t GetMaxTtl ();
+  uint8_t GetMaxTtl();
   /**
    * Get next period function
    * \returns the next period
    */
-  uint32_t GetNextPreqId ();
+  uint32_t GetNextPreqId();
   /**
    * Get next HWMP sequence no function
    * \returns the next HWMP sequence number
    */
-  uint32_t GetNextHwmpSeqno ();
+  uint32_t GetNextHwmpSeqno();
   /**
    * Get active path lifetime function
    * \returns the active path lifetime
    */
-  uint32_t GetActivePathLifetime ();
+  uint32_t GetActivePathLifetime();
   /**
    * Get unicast PERR threshold function
    * \returns the unicast PERR threshold
    */
-  uint8_t GetUnicastPerrThreshold ();
+  uint8_t GetUnicastPerrThreshold();
   ///@}
 
 private:
@@ -481,9 +481,9 @@ private:
      * Print function
      * \param os The output stream
      */
-    void Print (std::ostream& os) const;
+    void Print(std::ostream& os) const;
     /// constructor
-    Statistics ();
+    Statistics();
   };
 
   Statistics m_stats; ///< statistics

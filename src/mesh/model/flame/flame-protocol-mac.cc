@@ -29,101 +29,96 @@
 namespace ns3
 {
 
-NS_LOG_COMPONENT_DEFINE ("FlameProtocolMac");
+NS_LOG_COMPONENT_DEFINE("FlameProtocolMac");
 
 namespace flame
 {
 
-FlameProtocolMac::FlameProtocolMac (Ptr<FlameProtocol> protocol)
-    : m_protocol (protocol)
+FlameProtocolMac::FlameProtocolMac(Ptr<FlameProtocol> protocol)
+    : m_protocol(protocol)
 {
 }
 
-FlameProtocolMac::~FlameProtocolMac ()
+FlameProtocolMac::~FlameProtocolMac()
 {
   m_protocol = 0;
   m_parent = 0;
 }
 
-void
-FlameProtocolMac::SetParent (Ptr<MeshWifiInterfaceMac> parent)
+void FlameProtocolMac::SetParent(Ptr<MeshWifiInterfaceMac> parent)
 {
   m_parent = parent;
 }
 
-bool
-FlameProtocolMac::Receive (Ptr<Packet> packet, const WifiMacHeader& header)
+bool FlameProtocolMac::Receive(Ptr<Packet> packet, const WifiMacHeader& header)
 {
-  if (!header.IsData ())
-    {
-      return true;
-    }
+  if (!header.IsData())
+  {
+    return true;
+  }
   FlameTag tag;
-  if (packet->PeekPacketTag (tag))
-    {
-      NS_FATAL_ERROR ("FLAME tag is not supposed to be received by network");
-    }
-  tag.receiver = header.GetAddr1 ();
-  tag.transmitter = header.GetAddr2 ();
-  if (tag.receiver == Mac48Address::GetBroadcast ())
-    {
-      m_stats.rxBroadcast++;
-    }
+  if (packet->PeekPacketTag(tag))
+  {
+    NS_FATAL_ERROR("FLAME tag is not supposed to be received by network");
+  }
+  tag.receiver = header.GetAddr1();
+  tag.transmitter = header.GetAddr2();
+  if (tag.receiver == Mac48Address::GetBroadcast())
+  {
+    m_stats.rxBroadcast++;
+  }
   else
-    {
-      m_stats.rxUnicast++;
-    }
-  m_stats.rxBytes += packet->GetSize ();
-  packet->AddPacketTag (tag);
+  {
+    m_stats.rxUnicast++;
+  }
+  m_stats.rxBytes += packet->GetSize();
+  packet->AddPacketTag(tag);
   return true;
 }
 
-bool
-FlameProtocolMac::UpdateOutcomingFrame (Ptr<Packet> packet,
-                                        WifiMacHeader& header,
-                                        Mac48Address from,
-                                        Mac48Address to)
+bool FlameProtocolMac::UpdateOutcomingFrame(Ptr<Packet> packet,
+                                            WifiMacHeader& header,
+                                            Mac48Address from,
+                                            Mac48Address to)
 {
-  if (!header.IsData ())
-    {
-      return true;
-    }
+  if (!header.IsData())
+  {
+    return true;
+  }
   FlameTag tag;
-  if (!packet->RemovePacketTag (tag))
-    {
-      NS_FATAL_ERROR ("FLAME tag must exist here");
-    }
-  header.SetAddr1 (tag.receiver);
-  if (tag.receiver == Mac48Address::GetBroadcast ())
-    {
-      m_stats.txBroadcast++;
-    }
+  if (!packet->RemovePacketTag(tag))
+  {
+    NS_FATAL_ERROR("FLAME tag must exist here");
+  }
+  header.SetAddr1(tag.receiver);
+  if (tag.receiver == Mac48Address::GetBroadcast())
+  {
+    m_stats.txBroadcast++;
+  }
   else
-    {
-      m_stats.txUnicast++;
-    }
-  m_stats.txBytes += packet->GetSize ();
+  {
+    m_stats.txUnicast++;
+  }
+  m_stats.txBytes += packet->GetSize();
   return true;
 }
 
-uint16_t
-FlameProtocolMac::GetChannelId () const
+uint16_t FlameProtocolMac::GetChannelId() const
 {
-  return m_parent->GetFrequencyChannel ();
+  return m_parent->GetFrequencyChannel();
 }
 
-FlameProtocolMac::Statistics::Statistics ()
-    : txUnicast (0),
-      txBroadcast (0),
-      txBytes (0),
-      rxUnicast (0),
-      rxBroadcast (0),
-      rxBytes (0)
+FlameProtocolMac::Statistics::Statistics()
+    : txUnicast(0),
+      txBroadcast(0),
+      txBytes(0),
+      rxUnicast(0),
+      rxBroadcast(0),
+      rxBytes(0)
 {
 }
 
-void
-FlameProtocolMac::Statistics::Print (std::ostream& os) const
+void FlameProtocolMac::Statistics::Print(std::ostream& os) const
 {
   os << "<Statistics "
         "txUnicast=\""
@@ -145,19 +140,17 @@ FlameProtocolMac::Statistics::Print (std::ostream& os) const
      << rxBytes << "\"/>" << std::endl;
 }
 
-void
-FlameProtocolMac::Report (std::ostream& os) const
+void FlameProtocolMac::Report(std::ostream& os) const
 {
   os << "<FlameProtocolMac" << std::endl
-     << "address =\"" << m_parent->GetAddress () << "\">" << std::endl;
-  m_stats.Print (os);
+     << "address =\"" << m_parent->GetAddress() << "\">" << std::endl;
+  m_stats.Print(os);
   os << "</FlameProtocolMac>" << std::endl;
 }
 
-void
-FlameProtocolMac::ResetStats ()
+void FlameProtocolMac::ResetStats()
 {
-  m_stats = Statistics ();
+  m_stats = Statistics();
 }
 
 } // namespace flame

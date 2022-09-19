@@ -30,49 +30,44 @@
 namespace ns3
 {
 
-BulkSendHelper::BulkSendHelper (std::string protocol, Address address)
+BulkSendHelper::BulkSendHelper(std::string protocol, Address address)
 {
-  m_factory.SetTypeId ("ns3::BulkSendApplication");
-  m_factory.Set ("Protocol", StringValue (protocol));
-  m_factory.Set ("Remote", AddressValue (address));
+  m_factory.SetTypeId("ns3::BulkSendApplication");
+  m_factory.Set("Protocol", StringValue(protocol));
+  m_factory.Set("Remote", AddressValue(address));
 }
 
-void
-BulkSendHelper::SetAttribute (std::string name, const AttributeValue& value)
+void BulkSendHelper::SetAttribute(std::string name, const AttributeValue& value)
 {
-  m_factory.Set (name, value);
+  m_factory.Set(name, value);
 }
 
-ApplicationContainer
-BulkSendHelper::Install (Ptr<Node> node) const
+ApplicationContainer BulkSendHelper::Install(Ptr<Node> node) const
 {
-  return ApplicationContainer (InstallPriv (node));
+  return ApplicationContainer(InstallPriv(node));
 }
 
-ApplicationContainer
-BulkSendHelper::Install (std::string nodeName) const
+ApplicationContainer BulkSendHelper::Install(std::string nodeName) const
 {
-  Ptr<Node> node = Names::Find<Node> (nodeName);
-  return ApplicationContainer (InstallPriv (node));
+  Ptr<Node> node = Names::Find<Node>(nodeName);
+  return ApplicationContainer(InstallPriv(node));
 }
 
-ApplicationContainer
-BulkSendHelper::Install (NodeContainer c) const
+ApplicationContainer BulkSendHelper::Install(NodeContainer c) const
 {
   ApplicationContainer apps;
-  for (NodeContainer::Iterator i = c.Begin (); i != c.End (); ++i)
-    {
-      apps.Add (InstallPriv (*i));
-    }
+  for (NodeContainer::Iterator i = c.Begin(); i != c.End(); ++i)
+  {
+    apps.Add(InstallPriv(*i));
+  }
 
   return apps;
 }
 
-Ptr<Application>
-BulkSendHelper::InstallPriv (Ptr<Node> node) const
+Ptr<Application> BulkSendHelper::InstallPriv(Ptr<Node> node) const
 {
-  Ptr<Application> app = m_factory.Create<Application> ();
-  node->AddApplication (app);
+  Ptr<Application> app = m_factory.Create<Application>();
+  node->AddApplication(app);
 
   return app;
 }

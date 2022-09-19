@@ -69,142 +69,142 @@ public:
   /**
    * @warning the default constructor should not be used
    */
-  LteUePhy ();
+  LteUePhy();
 
   /**
    *
    * \param dlPhy the downlink LteSpectrumPhy instance
    * \param ulPhy the uplink LteSpectrumPhy instance
    */
-  LteUePhy (Ptr<LteSpectrumPhy> dlPhy, Ptr<LteSpectrumPhy> ulPhy);
+  LteUePhy(Ptr<LteSpectrumPhy> dlPhy, Ptr<LteSpectrumPhy> ulPhy);
 
-  virtual ~LteUePhy ();
+  virtual ~LteUePhy();
 
   /**
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
   // inherited from Object
-  virtual void DoInitialize (void);
-  virtual void DoDispose (void);
+  virtual void DoInitialize(void);
+  virtual void DoDispose(void);
 
   /**
    * \brief Get the PHY SAP provider
    *
    * \return a pointer to the SAP Provider
    */
-  LteUePhySapProvider* GetLteUePhySapProvider ();
+  LteUePhySapProvider* GetLteUePhySapProvider();
 
   /**
    * \brief Set the PHY SAP User
    *
    * \param s a pointer to the SAP user
    */
-  void SetLteUePhySapUser (LteUePhySapUser* s);
+  void SetLteUePhySapUser(LteUePhySapUser* s);
 
   /**
    * \brief Get the CPHY SAP provider
    *
    * \return a pointer to the SAP Provider
    */
-  LteUeCphySapProvider* GetLteUeCphySapProvider ();
+  LteUeCphySapProvider* GetLteUeCphySapProvider();
 
   /**
    * \brief Set the CPHY SAP User
    *
    * \param s a pointer to the SAP user
    */
-  void SetLteUeCphySapUser (LteUeCphySapUser* s);
+  void SetLteUeCphySapUser(LteUeCphySapUser* s);
 
   /**
    * \brief Set transmit power
    *
    * \param pow the transmission power in dBm
    */
-  void SetTxPower (double pow);
+  void SetTxPower(double pow);
 
   /**
    * \brief Get transmit power
    *
    * \return the transmission power in dBm
    */
-  double GetTxPower () const;
+  double GetTxPower() const;
 
   /**
    * \brief Get Uplink power control
    *
    * \return ptr to UE Uplink Power Control entity
    */
-  Ptr<LteUePowerControl> GetUplinkPowerControl () const;
+  Ptr<LteUePowerControl> GetUplinkPowerControl() const;
 
   /**
    * \brief Set noise figure
    *
    * \param nf the noise figure in dB
    */
-  void SetNoiseFigure (double nf);
+  void SetNoiseFigure(double nf);
 
   /**
    * \brief Get noise figure
    *
    * \return the noise figure in dB
    */
-  double GetNoiseFigure () const;
+  double GetNoiseFigure() const;
 
   /**
    * \brief Get MAC to Channel delay
    *
    * \returns the TTI delay between MAC and channel
    */
-  uint8_t GetMacChDelay (void) const;
+  uint8_t GetMacChDelay(void) const;
 
   /**
    * \brief Get Downlink spectrum phy
    *
    * \return a pointer to the LteSpectrumPhy instance relative to the downlink
    */
-  Ptr<LteSpectrumPhy> GetDlSpectrumPhy () const;
+  Ptr<LteSpectrumPhy> GetDlSpectrumPhy() const;
 
   /**
    * \brief Get Uplink spectrum phy
    *
    * \return a pointer to the LteSpectrumPhy instance relative to the uplink
    */
-  Ptr<LteSpectrumPhy> GetUlSpectrumPhy () const;
+  Ptr<LteSpectrumPhy> GetUlSpectrumPhy() const;
 
   /**
    * \brief Create the PSD for the TX
    *
    * \return the pointer to the PSD
    */
-  virtual Ptr<SpectrumValue> CreateTxPowerSpectralDensity ();
+  virtual Ptr<SpectrumValue> CreateTxPowerSpectralDensity();
 
   /**
    * \brief Set a list of sub channels to use in TX
    *
    * \param mask a list of sub channels
    */
-  void SetSubChannelsForTransmission (std::vector<int> mask);
+  void SetSubChannelsForTransmission(std::vector<int> mask);
   /**
    * \brief Get a list of sub channels to use in RX
    *
    * \return a list of sub channels
    */
-  std::vector<int> GetSubChannelsForTransmission (void);
+  std::vector<int> GetSubChannelsForTransmission(void);
 
   /**
    * \brief Get a list of sub channels to use in RX
    *
    * \param mask list of sub channels
    */
-  void SetSubChannelsForReception (std::vector<int> mask);
+  void SetSubChannelsForReception(std::vector<int> mask);
   /**
    * \brief Get a list of sub channels to use in RX
    *
    * \return a list of sub channels
    */
-  std::vector<int> GetSubChannelsForReception (void);
+  std::vector<int> GetSubChannelsForReception(void);
 
   /**
    * \brief Create the DL CQI feedback from SINR values perceived at
@@ -213,25 +213,25 @@ public:
    * \param sinr SINR values vector
    * \return a DL CQI control message containing the CQI feedback
    */
-  Ptr<DlCqiLteControlMessage> CreateDlCqiFeedbackMessage (const SpectrumValue& sinr);
+  Ptr<DlCqiLteControlMessage> CreateDlCqiFeedbackMessage(const SpectrumValue& sinr);
 
   // inherited from LtePhy
-  virtual void GenerateCtrlCqiReport (const SpectrumValue& sinr);
-  virtual void GenerateDataCqiReport (const SpectrumValue& sinr);
+  virtual void GenerateCtrlCqiReport(const SpectrumValue& sinr);
+  virtual void GenerateDataCqiReport(const SpectrumValue& sinr);
   /**
    * \brief Create the mixed CQI report
    *
    * \param sinr SINR values vector
    */
-  virtual void GenerateMixedCqiReport (const SpectrumValue& sinr);
-  virtual void ReportInterference (const SpectrumValue& interf);
+  virtual void GenerateMixedCqiReport(const SpectrumValue& sinr);
+  virtual void ReportInterference(const SpectrumValue& interf);
   /**
    * \brief Create the mixed CQI report
    *
    * \param interf interference values vector
    */
-  virtual void ReportDataInterference (const SpectrumValue& interf);
-  virtual void ReportRsReceivedPower (const SpectrumValue& power);
+  virtual void ReportDataInterference(const SpectrumValue& interf);
+  virtual void ReportRsReceivedPower(const SpectrumValue& power);
 
   // callbacks for LteSpectrumPhy
   /**
@@ -239,21 +239,21 @@ public:
    *
    * \param msgList LTE control message list
    */
-  virtual void ReceiveLteControlMessageList (std::list<Ptr<LteControlMessage>> msgList);
+  virtual void ReceiveLteControlMessageList(std::list<Ptr<LteControlMessage>> msgList);
   /**
    * \brief Receive PSS function
    *
    * \param cellId the cell ID
    * \param p PSS list
    */
-  virtual void ReceivePss (uint16_t cellId, Ptr<SpectrumValue> p);
+  virtual void ReceivePss(uint16_t cellId, Ptr<SpectrumValue> p);
 
   /**
    * \brief PhySpectrum received a new PHY-PDU
    *
    * \param p the packet received
    */
-  void PhyPduReceived (Ptr<Packet> p);
+  void PhyPduReceived(Ptr<Packet> p);
 
   /**
    * \brief trigger from eNB the start from a new frame
@@ -261,33 +261,33 @@ public:
    * \param frameNo frame number
    * \param subframeNo subframe number
    */
-  void SubframeIndication (uint32_t frameNo, uint32_t subframeNo);
+  void SubframeIndication(uint32_t frameNo, uint32_t subframeNo);
 
   /**
    * \brief Send the SRS signal in the last symbols of the frame
    */
-  void SendSrs ();
+  void SendSrs();
 
   /**
    * \brief Enqueue the downlink HARQ feedback generated by LteSpectrumPhy
    *
    * \param mes the DlInfoListElement_s
    */
-  virtual void EnqueueDlHarqFeedback (DlInfoListElement_s mes);
+  virtual void EnqueueDlHarqFeedback(DlInfoListElement_s mes);
 
   /**
    * \brief Set the HARQ PHY module
    *
    * \param harq the HARQ PHY module
    */
-  void SetHarqPhyModule (Ptr<LteHarqPhy> harq);
+  void SetHarqPhyModule(Ptr<LteHarqPhy> harq);
 
   /**
    * \brief Get state of the UE physical layer
    *
    * \return The current state
    */
-  State GetState () const;
+  State GetState() const;
 
   /**
    * TracedCallback signature for state transition events.
@@ -297,10 +297,10 @@ public:
    * \param [in] oldState
    * \param [in] newState
    */
-  typedef void (*StateTracedCallback) (uint16_t cellId,
-                                       uint16_t rnti,
-                                       State oldState,
-                                       State newState);
+  typedef void (*StateTracedCallback)(uint16_t cellId,
+                                      uint16_t rnti,
+                                      State oldState,
+                                      State newState);
 
   /**
    * TracedCallback signature for cell RSRP and SINR report.
@@ -311,11 +311,11 @@ public:
    * \param [in] sinr
    * \param [in] componentCarrierId
    */
-  typedef void (*RsrpSinrTracedCallback) (uint16_t cellId,
-                                          uint16_t rnti,
-                                          double rsrp,
-                                          double sinr,
-                                          uint8_t componentCarrierId);
+  typedef void (*RsrpSinrTracedCallback)(uint16_t cellId,
+                                         uint16_t rnti,
+                                         double rsrp,
+                                         double sinr,
+                                         uint8_t componentCarrierId);
 
   /**
    * TracedCallback signature for cell RSRP and RSRQ.
@@ -327,12 +327,12 @@ public:
    * \param [in] isServingCell
    * \param [in] componentCarrierId
    */
-  typedef void (*RsrpRsrqTracedCallback) (uint16_t rnti,
-                                          uint16_t cellId,
-                                          double rsrp,
-                                          double rsrq,
-                                          bool isServingCell,
-                                          uint8_t componentCarrierId);
+  typedef void (*RsrpRsrqTracedCallback)(uint16_t rnti,
+                                         uint16_t cellId,
+                                         double rsrp,
+                                         double rsrq,
+                                         bool isServingCell,
+                                         uint8_t componentCarrierId);
 
   /**
    * TracedCallback signature for UL Phy resource blocks.
@@ -340,7 +340,7 @@ public:
    * \param [in] rnti
    * \param [in] rbs Vector of resource blocks allocated for UL.
    */
-  typedef void (*UlPhyResourceBlocksTracedCallback) (uint16_t rnti, const std::vector<int>& rbs);
+  typedef void (*UlPhyResourceBlocksTracedCallback)(uint16_t rnti, const std::vector<int>& rbs);
 
   /**
    * TracedCallback signature for spectral value.
@@ -348,7 +348,7 @@ public:
    * \param [in] rnti
    * \param [in] psd The spectral power density.
    */
-  typedef void (*PowerSpectralDensityTracedCallback) (uint16_t rnti, Ptr<SpectrumValue> psd);
+  typedef void (*PowerSpectralDensityTracedCallback)(uint16_t rnti, Ptr<SpectrumValue> psd);
 
 private:
   /**
@@ -356,56 +356,56 @@ private:
    *
    * \param [in] gain
    */
-  void SetTxMode1Gain (double gain);
+  void SetTxMode1Gain(double gain);
   /**
    * Set transmit mode 2 gain function
    *
    * \param [in] gain
    */
-  void SetTxMode2Gain (double gain);
+  void SetTxMode2Gain(double gain);
   /**
    * \brief Set transmit mode 3 gain function
    *
    * \param [in] gain
    */
-  void SetTxMode3Gain (double gain);
+  void SetTxMode3Gain(double gain);
   /**
    * \brief Set transmit mode 4 gain function
    *
    * \param [in] gain
    */
-  void SetTxMode4Gain (double gain);
+  void SetTxMode4Gain(double gain);
   /**
    * \brief Set transmit mode 5 gain function
    *
    * \param [in] gain
    */
-  void SetTxMode5Gain (double gain);
+  void SetTxMode5Gain(double gain);
   /**
    * \brief Set transmit mode 6 gain function
    *
    * \param [in] gain
    */
-  void SetTxMode6Gain (double gain);
+  void SetTxMode6Gain(double gain);
   /**
    * \brief Set transmit mode 7 gain function
    *
    * \param [in] gain
    */
-  void SetTxMode7Gain (double gain);
+  void SetTxMode7Gain(double gain);
   /**
    * \brief Set transmit mode gain function
    *
    * \param [in] txMode
    * \param [in] gain
    */
-  void SetTxModeGain (uint8_t txMode, double gain);
+  void SetTxModeGain(uint8_t txMode, double gain);
   /**
    * \brief Queue subchannels for transmission function
    *
    * \param [in] rbMap
    */
-  void QueueSubChannelsForTransmission (std::vector<int> rbMap);
+  void QueueSubChannelsForTransmission(std::vector<int> rbMap);
   /**
    * \brief Get CQI, RSRP, and RSRQ
    *
@@ -414,7 +414,7 @@ private:
    *
    * \param sinr
    */
-  void GenerateCqiRsrpRsrq (const SpectrumValue& sinr);
+  void GenerateCqiRsrpRsrq(const SpectrumValue& sinr);
   /**
    * \brief Layer-1 filtering of RSRP and RSRQ measurements and reporting to
    *        the RRC entity.
@@ -422,19 +422,19 @@ private:
    * Initially executed at +0.200s, and then repeatedly executed with
    * periodicity as indicated by the *UeMeasurementsFilterPeriod* attribute.
    */
-  void ReportUeMeasurements ();
+  void ReportUeMeasurements();
   /**
    * \brief Set the periodicty for the downlink periodic
    * wideband and aperiodic subband CQI reporting.
    *
    * \param cqiPeriodicity The downlink CQI reporting periodicity in milliseconds
    */
-  void SetDownlinkCqiPeriodicity (Time cqiPeriodicity);
+  void SetDownlinkCqiPeriodicity(Time cqiPeriodicity);
   /**
    * \brief Switch the UE PHY to the given state.
    * \param s the destination state
    */
-  void SwitchToState (State s);
+  void SwitchToState(State s);
   /**
    * \brief Set number of Qout evaluation subframes
    *
@@ -444,7 +444,7 @@ private:
    *
    * \param numSubframes the number of subframes
    */
-  void SetNumQoutEvalSf (uint16_t numSubframes);
+  void SetNumQoutEvalSf(uint16_t numSubframes);
   /**
    * \brief Set number of Qin evaluation subframes
    *
@@ -454,7 +454,7 @@ private:
    *
    * \param numSubframes the number of subframes
    */
-  void SetNumQinEvalSf (uint16_t numSubframes);
+  void SetNumQinEvalSf(uint16_t numSubframes);
   /**
    * \brief Get number of Qout evaluation subframes
    *
@@ -464,7 +464,7 @@ private:
    *
    * \return the number of consecutive subframes used for Qout evaluation
    */
-  uint16_t GetNumQoutEvalSf () const;
+  uint16_t GetNumQoutEvalSf() const;
   /**
    * \brief Get number of Qin evaluation subframes
    *
@@ -474,86 +474,86 @@ private:
    *
    * \return the number of consecutive subframes used for Qin evaluation
    */
-  uint16_t GetNumQinEvalSf () const;
+  uint16_t GetNumQinEvalSf() const;
 
   // UE CPHY SAP methods
   /**
    * \brief Do Reset function
    */
-  void DoReset ();
+  void DoReset();
   /**
    * \brief Start the cell search function
    *
    * \param dlEarfcn the DL EARFCN
    */
-  void DoStartCellSearch (uint32_t dlEarfcn);
+  void DoStartCellSearch(uint32_t dlEarfcn);
   /**
    * \brief Synchronize with ENB function
    *
    * \param cellId the cell ID
    */
-  void DoSynchronizeWithEnb (uint16_t cellId);
+  void DoSynchronizeWithEnb(uint16_t cellId);
   /**
    * \brief Synchronize with ENB function
    *
    * \param cellId the cell ID
    * \param dlEarfcn the DL EARFCN
    */
-  void DoSynchronizeWithEnb (uint16_t cellId, uint32_t dlEarfcn);
+  void DoSynchronizeWithEnb(uint16_t cellId, uint32_t dlEarfcn);
   /**
    *
    * Get cell ID
    * \returns cell ID
    */
-  uint16_t DoGetCellId ();
+  uint16_t DoGetCellId();
   /**
    * Get DL EARFCN
    * \returns DL EARFCN
    */
-  uint32_t DoGetDlEarfcn ();
+  uint32_t DoGetDlEarfcn();
   /**
    * Set DL bandwidth function
    *
    * \param dlBandwidth the DL bandwidth
    */
-  void DoSetDlBandwidth (uint16_t dlBandwidth);
+  void DoSetDlBandwidth(uint16_t dlBandwidth);
   /**
    * \brief Configure UL uplink function
    *
    * \param ulEarfcn UL EARFCN
    * \param ulBandwidth the UL bandwidth
    */
-  void DoConfigureUplink (uint32_t ulEarfcn, uint16_t ulBandwidth);
+  void DoConfigureUplink(uint32_t ulEarfcn, uint16_t ulBandwidth);
   /**
    * \brief Configure reference signal power function
    *
    * \param referenceSignalPower reference signal power in dBm
    */
-  void DoConfigureReferenceSignalPower (int8_t referenceSignalPower);
+  void DoConfigureReferenceSignalPower(int8_t referenceSignalPower);
   /**
    * \brief Set RNTI function
    *
    * \param rnti the RNTI
    */
-  void DoSetRnti (uint16_t rnti);
+  void DoSetRnti(uint16_t rnti);
   /**
    * \brief Set transmission mode function
    *
    * \param txMode the transmission mode
    */
-  void DoSetTransmissionMode (uint8_t txMode);
+  void DoSetTransmissionMode(uint8_t txMode);
   /**
    * \brief Set SRS configuration index function
    *
    * \param srcCi the SRS configuration index
    */
-  void DoSetSrsConfigurationIndex (uint16_t srcCi);
+  void DoSetSrsConfigurationIndex(uint16_t srcCi);
   /**
    * \brief Set PA function
    *
    * \param pa the PA value
    */
-  void DoSetPa (double pa);
+  void DoSetPa(double pa);
   /**
    * \brief Reset Phy after radio link failure function
    *
@@ -561,7 +561,7 @@ private:
    * UE after RLF.
    *
    */
-  void DoResetPhyAfterRlf ();
+  void DoResetPhyAfterRlf();
   /**
    * \brief Reset radio link failure parameters
    *
@@ -570,7 +570,7 @@ private:
    * RLF parameters so, it can start RLF detection again.
    *
    */
-  void DoResetRlfParams ();
+  void DoResetRlfParams();
 
   /**
    * \brief Start in Snyc detection function
@@ -581,7 +581,7 @@ private:
    * consecutive times.
    *
    */
-  void DoStartInSnycDetection ();
+  void DoStartInSnycDetection();
 
   /**
    * \brief Radio link failure detection function
@@ -601,7 +601,7 @@ private:
    * all resource blocks
    *
    */
-  void RlfDetection (double sinrdB);
+  void RlfDetection(double sinrdB);
   /**
    * \brief Initialize radio link failure parameters
    *
@@ -610,13 +610,13 @@ private:
    * ready for RLF detection.
    *
    */
-  void InitializeRlfParams ();
+  void InitializeRlfParams();
   /**
    * Set IMSI
    *
    * \param imsi the IMSI of the UE
    */
-  void DoSetImsi (uint64_t imsi);
+  void DoSetImsi(uint64_t imsi);
   /**
    * \brief Do set RSRP filter coefficient
    *
@@ -625,35 +625,35 @@ private:
    * used for uplink power control in all attached UE.
    * If equals to 0, no layer 3 filtering is applicable.
    */
-  void DoSetRsrpFilterCoefficient (uint8_t rsrpFilterCoefficient);
+  void DoSetRsrpFilterCoefficient(uint8_t rsrpFilterCoefficient);
   /**
    * \brief Compute average SINR among the RBs
    *
    * \param sinr
    * \return the average SINR value
    */
-  double ComputeAvgSinr (const SpectrumValue& sinr);
+  double ComputeAvgSinr(const SpectrumValue& sinr);
 
   // UE PHY SAP methods
-  virtual void DoSendMacPdu (Ptr<Packet> p);
+  virtual void DoSendMacPdu(Ptr<Packet> p);
   /**
    * \brief Send LTE control message function
    *
    * \param msg the LTE control message
    */
-  virtual void DoSendLteControlMessage (Ptr<LteControlMessage> msg);
+  virtual void DoSendLteControlMessage(Ptr<LteControlMessage> msg);
   /**
    * \brief Send RACH preamble function
    *
    * \param prachId the RACH preamble ID
    * \param raRnti the rnti
    */
-  virtual void DoSendRachPreamble (uint32_t prachId, uint32_t raRnti);
+  virtual void DoSendRachPreamble(uint32_t prachId, uint32_t raRnti);
   /**
    * \brief Notify PHY about the successful RRC connection
    * establishment.
    */
-  virtual void DoNotifyConnectionSuccessful ();
+  virtual void DoNotifyConnectionSuccessful();
 
   /// A list of sub channels to use in TX.
   std::vector<int> m_subChannelsForTransmission;

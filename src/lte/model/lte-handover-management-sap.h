@@ -38,7 +38,7 @@ namespace ns3
 class LteHandoverManagementSapProvider
 {
 public:
-  virtual ~LteHandoverManagementSapProvider ();
+  virtual ~LteHandoverManagementSapProvider();
 
   /**
    * \brief Send a UE measurement report to handover algorithm.
@@ -51,7 +51,7 @@ public:
    * LteHandoverManagementSapUser::AddUeMeasReportConfigForHandover. The report
    * may be stored and utilised for the purpose of making handover decision.
    */
-  virtual void ReportUeMeas (uint16_t rnti, LteRrcSap::MeasResults measResults) = 0;
+  virtual void ReportUeMeas(uint16_t rnti, LteRrcSap::MeasResults measResults) = 0;
 
 }; // end of class LteHandoverManagementSapProvider
 
@@ -65,7 +65,7 @@ public:
 class LteHandoverManagementSapUser
 {
 public:
-  virtual ~LteHandoverManagementSapUser ();
+  virtual ~LteHandoverManagementSapUser();
 
   /**
    * \brief Request a certain reporting configuration to be fulfilled by the UEs
@@ -83,8 +83,8 @@ public:
    *
    * \note This function is only valid before the simulation begins.
    */
-  virtual std::vector<uint8_t>
-  AddUeMeasReportConfigForHandover (LteRrcSap::ReportConfigEutra reportConfig) = 0;
+  virtual std::vector<uint8_t> AddUeMeasReportConfigForHandover(
+      LteRrcSap::ReportConfigEutra reportConfig) = 0;
 
   /**
    * \brief Instruct the eNodeB RRC entity to prepare a handover.
@@ -99,7 +99,7 @@ public:
    * algorithm. It is typically based on the reported UE measurements, which are
    * received through the LteHandoverManagementSapProvider::ReportUeMeas function.
    */
-  virtual void TriggerHandover (uint16_t rnti, uint16_t targetCellId) = 0;
+  virtual void TriggerHandover(uint16_t rnti, uint16_t targetCellId) = 0;
 
 }; // end of class LteHandoverManagementSapUser
 
@@ -117,13 +117,13 @@ public:
    *
    * \param owner the owner class
    */
-  MemberLteHandoverManagementSapProvider (C* owner);
+  MemberLteHandoverManagementSapProvider(C* owner);
 
   // Delete default constructor to avoid misuse
-  MemberLteHandoverManagementSapProvider () = delete;
+  MemberLteHandoverManagementSapProvider() = delete;
 
   // inherited from LteHandoverManagementSapProvider
-  virtual void ReportUeMeas (uint16_t rnti, LteRrcSap::MeasResults measResults);
+  virtual void ReportUeMeas(uint16_t rnti, LteRrcSap::MeasResults measResults);
 
 private:
   C* m_owner; ///< the owner class
@@ -131,17 +131,16 @@ private:
 }; // end of class MemberLteHandoverManagementSapProvider
 
 template <class C>
-MemberLteHandoverManagementSapProvider<C>::MemberLteHandoverManagementSapProvider (C* owner)
-    : m_owner (owner)
+MemberLteHandoverManagementSapProvider<C>::MemberLteHandoverManagementSapProvider(C* owner)
+    : m_owner(owner)
 {
 }
 
 template <class C>
-void
-MemberLteHandoverManagementSapProvider<C>::ReportUeMeas (uint16_t rnti,
-                                                         LteRrcSap::MeasResults measResults)
+void MemberLteHandoverManagementSapProvider<C>::ReportUeMeas(uint16_t rnti,
+                                                             LteRrcSap::MeasResults measResults)
 {
-  m_owner->DoReportUeMeas (rnti, measResults);
+  m_owner->DoReportUeMeas(rnti, measResults);
 }
 
 /**
@@ -158,15 +157,15 @@ public:
    *
    * \param owner the owner class
    */
-  MemberLteHandoverManagementSapUser (C* owner);
+  MemberLteHandoverManagementSapUser(C* owner);
 
   // Delete default constructor to avoid misuse
-  MemberLteHandoverManagementSapUser () = delete;
+  MemberLteHandoverManagementSapUser() = delete;
 
   // inherited from LteHandoverManagementSapUser
-  virtual std::vector<uint8_t>
-  AddUeMeasReportConfigForHandover (LteRrcSap::ReportConfigEutra reportConfig);
-  virtual void TriggerHandover (uint16_t rnti, uint16_t targetCellId);
+  virtual std::vector<uint8_t> AddUeMeasReportConfigForHandover(
+      LteRrcSap::ReportConfigEutra reportConfig);
+  virtual void TriggerHandover(uint16_t rnti, uint16_t targetCellId);
 
 private:
   C* m_owner; ///< the owner class
@@ -174,24 +173,22 @@ private:
 }; // end of class MemberLteAnrSapUser
 
 template <class C>
-MemberLteHandoverManagementSapUser<C>::MemberLteHandoverManagementSapUser (C* owner)
-    : m_owner (owner)
+MemberLteHandoverManagementSapUser<C>::MemberLteHandoverManagementSapUser(C* owner)
+    : m_owner(owner)
 {
 }
 
 template <class C>
-std::vector<uint8_t>
-MemberLteHandoverManagementSapUser<C>::AddUeMeasReportConfigForHandover (
+std::vector<uint8_t> MemberLteHandoverManagementSapUser<C>::AddUeMeasReportConfigForHandover(
     LteRrcSap::ReportConfigEutra reportConfig)
 {
-  return m_owner->DoAddUeMeasReportConfigForHandover (reportConfig);
+  return m_owner->DoAddUeMeasReportConfigForHandover(reportConfig);
 }
 
 template <class C>
-void
-MemberLteHandoverManagementSapUser<C>::TriggerHandover (uint16_t rnti, uint16_t targetCellId)
+void MemberLteHandoverManagementSapUser<C>::TriggerHandover(uint16_t rnti, uint16_t targetCellId)
 {
-  return m_owner->DoTriggerHandover (rnti, targetCellId);
+  return m_owner->DoTriggerHandover(rnti, targetCellId);
 }
 
 } // end of namespace ns3

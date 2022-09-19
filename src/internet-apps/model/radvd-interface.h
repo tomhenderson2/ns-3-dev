@@ -49,7 +49,7 @@ public:
    * \brief Constructor.
    * \param interface interface index
    */
-  RadvdInterface (uint32_t interface);
+  RadvdInterface(uint32_t interface);
 
   /**
    * \brief Constructor.
@@ -57,276 +57,276 @@ public:
    * \param maxRtrAdvInterval maximum RA interval (ms)
    * \param minRtrAdvInterval minimum RA interval (ms)
    */
-  RadvdInterface (uint32_t interface, uint32_t maxRtrAdvInterval, uint32_t minRtrAdvInterval);
+  RadvdInterface(uint32_t interface, uint32_t maxRtrAdvInterval, uint32_t minRtrAdvInterval);
 
   /**
    * \brief Destructor.
    */
-  ~RadvdInterface ();
+  ~RadvdInterface();
 
   /**
    * \brief Get interface index for this configuration.
    * \return interface index
    */
-  uint32_t GetInterface () const;
+  uint32_t GetInterface() const;
 
   /**
    * \brief Get list of prefixes advertised for this interface.
    * \return list of IPv6 prefixes
    */
-  RadvdPrefixList GetPrefixes () const;
+  RadvdPrefixList GetPrefixes() const;
 
   /**
    * \brief Add a prefix to advertise on interface.
    * \param routerPrefix prefix to advertise
    */
-  void AddPrefix (Ptr<RadvdPrefix> routerPrefix);
+  void AddPrefix(Ptr<RadvdPrefix> routerPrefix);
 
   /**
    * \brief Is send advert enabled (periodic RA and reply to RS) ?
    * \return send advert flag
    */
-  bool IsSendAdvert () const;
+  bool IsSendAdvert() const;
 
   /**
    * \brief Set send advert flag.
    * \param sendAdvert value
    */
-  void SetSendAdvert (bool sendAdvert);
+  void SetSendAdvert(bool sendAdvert);
 
   /**
    * \brief Get maximum RA interval.
    * \return RA interval (ms)
    */
-  uint32_t GetMaxRtrAdvInterval () const;
+  uint32_t GetMaxRtrAdvInterval() const;
 
   /**
    * \brief Get maximum RA interval.
    * \param maxRtrAdvInterval RA interval (ms)
    */
-  void SetMaxRtrAdvInterval (uint32_t maxRtrAdvInterval);
+  void SetMaxRtrAdvInterval(uint32_t maxRtrAdvInterval);
 
   /**
    * \brief Get minimum RA interval
    * \return RA interval (ms)
    */
-  uint32_t GetMinRtrAdvInterval () const;
+  uint32_t GetMinRtrAdvInterval() const;
 
   /**
    * \brief Get minimum RA interval
    * \param minRtrAdvInterval RA interval (ms).
    */
-  void SetMinRtrAdvInterval (uint32_t minRtrAdvInterval);
+  void SetMinRtrAdvInterval(uint32_t minRtrAdvInterval);
 
   /**
    * \brief Get minimum delay between RAs.
    * \return minimum delay (ms)
    */
-  uint32_t GetMinDelayBetweenRAs () const;
+  uint32_t GetMinDelayBetweenRAs() const;
 
   /**
    * \brief Set minimum delay between RAs.
    * \param minDelayBetweenRAs minimum delay (ms)
    */
-  void SetMinDelayBetweenRAs (uint32_t minDelayBetweenRAs);
+  void SetMinDelayBetweenRAs(uint32_t minDelayBetweenRAs);
 
   /**
    * \brief Is managed flag enabled ?
    * \return managed flag
    */
-  bool IsManagedFlag () const;
+  bool IsManagedFlag() const;
 
   /**
    * \brief Set managed flag
    * \param managedFlag value
    */
-  void SetManagedFlag (bool managedFlag);
+  void SetManagedFlag(bool managedFlag);
 
   /**
    * \brief Is "other config" flag enabled ?
    * \return other config flag
    */
-  bool IsOtherConfigFlag () const;
+  bool IsOtherConfigFlag() const;
 
   /**
    * \brief Set "other config" flag
    * \param otherConfigFlag value
    */
-  void SetOtherConfigFlag (bool otherConfigFlag);
+  void SetOtherConfigFlag(bool otherConfigFlag);
 
   /**
    * \brief Get link MTU.
    * \return link MTU
    */
-  uint32_t GetLinkMtu () const;
+  uint32_t GetLinkMtu() const;
 
   /**
    * \brief Set link MTU.
    * \param linkMtu link MTU
    */
-  void SetLinkMtu (uint32_t linkMtu);
+  void SetLinkMtu(uint32_t linkMtu);
 
   /**
    * \brief Get reachable time.
    * \return reachable time
    */
-  uint32_t GetReachableTime () const;
+  uint32_t GetReachableTime() const;
 
   /**
    * \brief Set reachable time.
    * \param reachableTime reachable time
    */
-  void SetReachableTime (uint32_t reachableTime);
+  void SetReachableTime(uint32_t reachableTime);
 
   /**
    * \brief Get default lifetime.
    * \return default lifetime
    */
-  uint32_t GetDefaultLifeTime () const;
+  uint32_t GetDefaultLifeTime() const;
 
   /**
    * \brief Set default lifetime.
    * \param defaultLifeTime default lifetime
    */
-  void SetDefaultLifeTime (uint32_t defaultLifeTime);
+  void SetDefaultLifeTime(uint32_t defaultLifeTime);
 
   /**
    * \brief Get retransmission timer.
    * \return retransmission timer
    */
-  uint32_t GetRetransTimer () const;
+  uint32_t GetRetransTimer() const;
 
   /**
    * \brief Set retransmission timer.
    * \param retransTimer retransmission timer
    */
-  void SetRetransTimer (uint32_t retransTimer);
+  void SetRetransTimer(uint32_t retransTimer);
 
   /**
    * \brief Get current hop limit.
    * \return current hop limit for the link
    */
-  uint8_t GetCurHopLimit () const;
+  uint8_t GetCurHopLimit() const;
 
   /**
    * \brief Set current hop limit.
    * \param curHopLimit current hop limit for the link
    */
-  void SetCurHopLimit (uint8_t curHopLimit);
+  void SetCurHopLimit(uint8_t curHopLimit);
 
   /**
    * \brief Get default preference.
    * \return default preference
    */
-  uint8_t GetDefaultPreference () const;
+  uint8_t GetDefaultPreference() const;
 
   /**
    * \brief Set default preference.
    * \param defaultPreference default preference
    */
-  void SetDefaultPreference (uint8_t defaultPreference);
+  void SetDefaultPreference(uint8_t defaultPreference);
 
   /**
    * \brief Is source LLA option should be included in RA ?
    * \return true if source address is added in RA, false otherwise
    */
-  bool IsSourceLLAddress () const;
+  bool IsSourceLLAddress() const;
 
   /**
    * \brief Set flag to add or not LLA to RA.
    * \param sourceLLAddress value
    */
-  void SetSourceLLAddress (bool sourceLLAddress);
+  void SetSourceLLAddress(bool sourceLLAddress);
 
   /**
    * \brief Is "home agent" flag enabled ?
    * \return "home agent" flag
    */
-  bool IsHomeAgentFlag () const;
+  bool IsHomeAgentFlag() const;
 
   /**
    * \brief Set "home agent" flag.
    * \param homeAgentFlag value
    */
-  void SetHomeAgentFlag (bool homeAgentFlag);
+  void SetHomeAgentFlag(bool homeAgentFlag);
 
   /**
    * \brief Is Home Agent Information option should be included in RA ?
    * \return true if HA information option is added in RA, false otherwise
    */
-  bool IsHomeAgentInfo () const;
+  bool IsHomeAgentInfo() const;
 
   /**
    * \brief Set flag to add or not HA information option to RA.
    * \param homeAgentFlag value
    */
-  void SetHomeAgentInfo (bool homeAgentFlag);
+  void SetHomeAgentInfo(bool homeAgentFlag);
 
   /**
    * \brief Get home agent lifetime.
    * \return home agent lifetime
    */
-  uint32_t GetHomeAgentLifeTime () const;
+  uint32_t GetHomeAgentLifeTime() const;
 
   /**
    * \brief Set home agent lifetime.
    * \param homeAgentLifeTime home agent lifetime
    */
-  void SetHomeAgentLifeTime (uint32_t homeAgentLifeTime);
+  void SetHomeAgentLifeTime(uint32_t homeAgentLifeTime);
 
   /**
    * \brief Get home agent preference.
    * \return home agent preference
    */
-  uint32_t GetHomeAgentPreference () const;
+  uint32_t GetHomeAgentPreference() const;
 
   /**
    * \brief Set home agent preference.
    * \param homeAgentPreference home agent preference
    */
-  void SetHomeAgentPreference (uint32_t homeAgentPreference);
+  void SetHomeAgentPreference(uint32_t homeAgentPreference);
 
   /**
    * \brief Is "mobile router support" flag enabled ?
    * \return "mobile router support" flag
    */
-  bool IsMobRtrSupportFlag () const;
+  bool IsMobRtrSupportFlag() const;
 
   /**
    * \brief Set "mobile router support" flag.
    * \param mobRtrSupportFlag value
    */
-  void SetMobRtrSupportFlag (bool mobRtrSupportFlag);
+  void SetMobRtrSupportFlag(bool mobRtrSupportFlag);
 
   /**
    * \brief Is advertisement interval option should be included in RA ?
    * \return true if advertisement interval option is added in RA, false otherwise
    */
-  bool IsIntervalOpt () const;
+  bool IsIntervalOpt() const;
 
   /**
    * \brief Set flag to add or not advertisement interval to RA.
    * \param intervalOpt value
    */
-  void SetIntervalOpt (bool intervalOpt);
+  void SetIntervalOpt(bool intervalOpt);
 
   /**
    * \brief Get the last time a RA has been sent.
    * \returns the last RA send time
    */
-  Time GetLastRaTxTime ();
+  Time GetLastRaTxTime();
 
   /**
    * \brief Set the last RA send time. It also decrements the initial Rtr Advertisements counter.
    * \param now the last RA send time
    */
-  void SetLastRaTxTime (Time now);
+  void SetLastRaTxTime(Time now);
 
   /**
    * \brief Checks if the interface is subject to the initial Rtr Advertisements rule.
    * \returns true if the initial Rtr Advertisements counter is greater than zero.
    */
-  bool IsInitialRtrAdv ();
+  bool IsInitialRtrAdv();
 
 private:
   /**

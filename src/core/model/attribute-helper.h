@@ -96,8 +96,7 @@ namespace ns3
  * \return Ptr to AttributeChecker.
  */
 template <typename T, typename BASE>
-Ptr<AttributeChecker>
-MakeSimpleAttributeChecker (std::string name, std::string underlying)
+Ptr<AttributeChecker> MakeSimpleAttributeChecker(std::string name, std::string underlying)
 {
   /**
    * String-based AttributeChecker implementation.
@@ -105,56 +104,50 @@ MakeSimpleAttributeChecker (std::string name, std::string underlying)
    */
   struct SimpleAttributeChecker : public BASE
   {
-    virtual bool
-    Check (const AttributeValue& value) const
+    virtual bool Check(const AttributeValue& value) const
     {
-      return dynamic_cast<const T*> (&value) != 0;
+      return dynamic_cast<const T*>(&value) != 0;
     }
 
-    virtual std::string
-    GetValueTypeName (void) const
+    virtual std::string GetValueTypeName(void) const
     {
       return m_type;
     }
 
-    virtual bool
-    HasUnderlyingTypeInformation (void) const
+    virtual bool HasUnderlyingTypeInformation(void) const
     {
       return true;
     }
 
-    virtual std::string
-    GetUnderlyingTypeInformation (void) const
+    virtual std::string GetUnderlyingTypeInformation(void) const
     {
       return m_underlying;
     }
 
-    virtual Ptr<AttributeValue>
-    Create (void) const
+    virtual Ptr<AttributeValue> Create(void) const
     {
-      return ns3::Create<T> ();
+      return ns3::Create<T>();
     }
 
-    virtual bool
-    Copy (const AttributeValue& source, AttributeValue& destination) const
+    virtual bool Copy(const AttributeValue& source, AttributeValue& destination) const
     {
-      const T* src = dynamic_cast<const T*> (&source);
-      T* dst = dynamic_cast<T*> (&destination);
+      const T* src = dynamic_cast<const T*>(&source);
+      T* dst = dynamic_cast<T*>(&destination);
       if (src == 0 || dst == 0)
-        {
-          return false;
-        }
+      {
+        return false;
+      }
       *dst = *src;
       return true;
     }
 
     std::string m_type;       // The name of the AttributeValue type.
     std::string m_underlying; // The underlying attribute type name.
-  }* checker = new SimpleAttributeChecker ();
+  }* checker = new SimpleAttributeChecker();
 
   checker->m_type = name;
   checker->m_underlying = underlying;
-  return Ptr<AttributeChecker> (checker, false);
+  return Ptr<AttributeChecker>(checker, false);
 }
 
 } // namespace ns3
@@ -175,14 +168,14 @@ MakeSimpleAttributeChecker (std::string name, std::string underlying)
  */
 #define ATTRIBUTE_ACCESSOR_DEFINE(type)                                                            \
   template <typename T1>                                                                           \
-  Ptr<const AttributeAccessor> Make##type##Accessor (T1 a1)                                        \
+  Ptr<const AttributeAccessor> Make##type##Accessor(T1 a1)                                         \
   {                                                                                                \
-    return MakeAccessorHelper<type##Value> (a1);                                                   \
+    return MakeAccessorHelper<type##Value>(a1);                                                    \
   }                                                                                                \
   template <typename T1, typename T2>                                                              \
-  Ptr<const AttributeAccessor> Make##type##Accessor (T1 a1, T2 a2)                                 \
+  Ptr<const AttributeAccessor> Make##type##Accessor(T1 a1, T2 a2)                                  \
   {                                                                                                \
-    return MakeAccessorHelper<type##Value> (a1, a2);                                               \
+    return MakeAccessorHelper<type##Value>(a1, a2);                                                \
   }
 
 /**
@@ -206,20 +199,19 @@ MakeSimpleAttributeChecker (std::string name, std::string underlying)
   class name##Value : public AttributeValue                                                        \
   {                                                                                                \
   public:                                                                                          \
-    name##Value ();                                                                                \
-    name##Value (const type& value);                                                               \
-    void Set (const type& value);                                                                  \
-    type Get (void) const;                                                                         \
+    name##Value();                                                                                 \
+    name##Value(const type& value);                                                                \
+    void Set(const type& value);                                                                   \
+    type Get(void) const;                                                                          \
     template <typename T>                                                                          \
-    bool                                                                                           \
-    GetAccessor (T& value) const                                                                   \
+    bool GetAccessor(T& value) const                                                               \
     {                                                                                              \
-      value = T (m_value);                                                                         \
+      value = T(m_value);                                                                          \
       return true;                                                                                 \
     }                                                                                              \
-    virtual Ptr<AttributeValue> Copy (void) const;                                                 \
-    virtual std::string SerializeToString (Ptr<const AttributeChecker> checker) const;             \
-    virtual bool DeserializeFromString (std::string value, Ptr<const AttributeChecker> checker);   \
+    virtual Ptr<AttributeValue> Copy(void) const;                                                  \
+    virtual std::string SerializeToString(Ptr<const AttributeChecker> checker) const;              \
+    virtual bool DeserializeFromString(std::string value, Ptr<const AttributeChecker> checker);    \
                                                                                                    \
   private:                                                                                         \
     type m_value;                                                                                  \
@@ -236,7 +228,7 @@ MakeSimpleAttributeChecker (std::string name, std::string underlying)
  * This macro declares the class \c nameValue associated to class \c name.
  * This macro is typically invoked in the class header file.
  */
-#define ATTRIBUTE_VALUE_DEFINE(name) ATTRIBUTE_VALUE_DEFINE_WITH_NAME (name, name)
+#define ATTRIBUTE_VALUE_DEFINE(name) ATTRIBUTE_VALUE_DEFINE_WITH_NAME(name, name)
 
 /**
  * \ingroup attributehelper
@@ -275,7 +267,7 @@ MakeSimpleAttributeChecker (std::string name, std::string underlying)
   class type##Checker : public AttributeChecker                                                    \
   {                                                                                                \
   };                                                                                               \
-  Ptr<const AttributeChecker> Make##type##Checker (void)
+  Ptr<const AttributeChecker> Make##type##Checker(void)
 
 /**
  * \ingroup attributehelper
@@ -294,42 +286,42 @@ MakeSimpleAttributeChecker (std::string name, std::string underlying)
  * Typically invoked in the source file
  */
 #define ATTRIBUTE_VALUE_IMPLEMENT_WITH_NAME(type, name)                                            \
-  name##Value::name##Value ()                                                                      \
-      : m_value ()                                                                                 \
+  name##Value::name##Value()                                                                       \
+      : m_value()                                                                                  \
   {                                                                                                \
   }                                                                                                \
-  name##Value::name##Value (const type& value)                                                     \
-      : m_value (value)                                                                            \
+  name##Value::name##Value(const type& value)                                                      \
+      : m_value(value)                                                                             \
   {                                                                                                \
   }                                                                                                \
-  void name##Value::Set (const type& v)                                                            \
+  void name##Value::Set(const type& v)                                                             \
   {                                                                                                \
     m_value = v;                                                                                   \
   }                                                                                                \
-  type name##Value::Get (void) const                                                               \
+  type name##Value::Get(void) const                                                                \
   {                                                                                                \
     return m_value;                                                                                \
   }                                                                                                \
-  Ptr<AttributeValue> name##Value::Copy (void) const                                               \
+  Ptr<AttributeValue> name##Value::Copy(void) const                                                \
   {                                                                                                \
-    return ns3::Create<name##Value> (*this);                                                       \
+    return ns3::Create<name##Value>(*this);                                                        \
   }                                                                                                \
-  std::string name##Value::SerializeToString (Ptr<const AttributeChecker> checker) const           \
+  std::string name##Value::SerializeToString(Ptr<const AttributeChecker> checker) const            \
   {                                                                                                \
     std::ostringstream oss;                                                                        \
     oss << m_value;                                                                                \
-    return oss.str ();                                                                             \
+    return oss.str();                                                                              \
   }                                                                                                \
-  bool name##Value::DeserializeFromString (std::string value, Ptr<const AttributeChecker> checker) \
+  bool name##Value::DeserializeFromString(std::string value, Ptr<const AttributeChecker> checker)  \
   {                                                                                                \
     std::istringstream iss;                                                                        \
-    iss.str (value);                                                                               \
+    iss.str(value);                                                                                \
     iss >> m_value;                                                                                \
-    NS_ABORT_MSG_UNLESS (iss.eof (),                                                               \
-                         "Attribute value "                                                        \
-                             << "\"" << value << "\""                                              \
-                             << " is not properly formatted");                                     \
-    return !iss.bad () && !iss.fail ();                                                            \
+    NS_ABORT_MSG_UNLESS(iss.eof(),                                                                 \
+                        "Attribute value "                                                         \
+                            << "\"" << value << "\""                                               \
+                            << " is not properly formatted");                                      \
+    return !iss.bad() && !iss.fail();                                                              \
   }
 
 /**
@@ -346,7 +338,7 @@ MakeSimpleAttributeChecker (std::string name, std::string underlying)
  *
  * Typically invoked in the source file.
  */
-#define ATTRIBUTE_VALUE_IMPLEMENT(type) ATTRIBUTE_VALUE_IMPLEMENT_WITH_NAME (type, type)
+#define ATTRIBUTE_VALUE_IMPLEMENT(type) ATTRIBUTE_VALUE_IMPLEMENT_WITH_NAME(type, type)
 
 /**
  * \ingroup attributehelper
@@ -360,9 +352,9 @@ MakeSimpleAttributeChecker (std::string name, std::string underlying)
  * Typically invoked in the source file..
  */
 #define ATTRIBUTE_CHECKER_IMPLEMENT(type)                                                          \
-  Ptr<const AttributeChecker> Make##type##Checker (void)                                           \
+  Ptr<const AttributeChecker> Make##type##Checker(void)                                            \
   {                                                                                                \
-    return MakeSimpleAttributeChecker<type##Value, type##Checker> (#type "Value", #type);          \
+    return MakeSimpleAttributeChecker<type##Value, type##Checker>(#type "Value", #type);           \
   }
 
 /**
@@ -379,9 +371,9 @@ MakeSimpleAttributeChecker (std::string name, std::string underlying)
  * Typically invoked in the source file..
  */
 #define ATTRIBUTE_CHECKER_IMPLEMENT_WITH_NAME(type, name)                                          \
-  Ptr<const AttributeChecker> Make##type##Checker (void)                                           \
+  Ptr<const AttributeChecker> Make##type##Checker(void)                                            \
   {                                                                                                \
-    return MakeSimpleAttributeChecker<type##Value, type##Checker> (#type "Value", name);           \
+    return MakeSimpleAttributeChecker<type##Value, type##Checker>(#type "Value", name);            \
   }
 
 /**
@@ -406,9 +398,9 @@ MakeSimpleAttributeChecker (std::string name, std::string underlying)
  * declaration in its public header.
  */
 #define ATTRIBUTE_HELPER_HEADER(type)                                                              \
-  ATTRIBUTE_VALUE_DEFINE (type);                                                                   \
-  ATTRIBUTE_ACCESSOR_DEFINE (type);                                                                \
-  ATTRIBUTE_CHECKER_DEFINE (type)
+  ATTRIBUTE_VALUE_DEFINE(type);                                                                    \
+  ATTRIBUTE_ACCESSOR_DEFINE(type);                                                                 \
+  ATTRIBUTE_CHECKER_DEFINE(type)
 
 /**
  * \ingroup attributehelper
@@ -428,7 +420,7 @@ MakeSimpleAttributeChecker (std::string name, std::string underlying)
  * This macro should be invoked from the class implementation file.
  */
 #define ATTRIBUTE_HELPER_CPP(type)                                                                 \
-  ATTRIBUTE_CHECKER_IMPLEMENT (type);                                                              \
-  ATTRIBUTE_VALUE_IMPLEMENT (type)
+  ATTRIBUTE_CHECKER_IMPLEMENT(type);                                                               \
+  ATTRIBUTE_VALUE_IMPLEMENT(type)
 
 #endif /* ATTRIBUTE_HELPER_H */

@@ -82,40 +82,40 @@ public:
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
-  SllHeader ();
-  virtual ~SllHeader ();
+  SllHeader();
+  virtual ~SllHeader();
 
   /**
    * \return ARP header type field in network byte order
    *  The ARPHRD_ type field is in network byte order; it contains a Linux ARPHRD_ value for the
    * link-layer device type.
    */
-  uint16_t GetArpType () const;
+  uint16_t GetArpType() const;
 
   /**
    * \param arphdType ARP protocol hardware identifier
    */
-  void SetArpType (uint16_t arphdType);
+  void SetArpType(uint16_t arphdType);
 
   /**
    * \return Packet type
    */
-  enum PacketType GetPacketType () const;
+  enum PacketType GetPacketType() const;
 
   /**
    * \param type Depends on source and address of the packet
    */
-  void SetPacketType (PacketType type);
+  void SetPacketType(PacketType type);
 
   // Inherited from ObjectBase
-  virtual TypeId GetInstanceTypeId (void) const;
+  virtual TypeId GetInstanceTypeId(void) const;
   // Inherited from Header
-  virtual uint32_t GetSerializedSize (void) const;
-  virtual void Serialize (Buffer::Iterator start) const;
-  virtual uint32_t Deserialize (Buffer::Iterator start);
-  virtual void Print (std::ostream& os) const;
+  virtual uint32_t GetSerializedSize(void) const;
+  virtual void Serialize(Buffer::Iterator start) const;
+  virtual uint32_t Deserialize(Buffer::Iterator start);
+  virtual void Print(std::ostream& os) const;
 
 protected:
   // declared in packet order

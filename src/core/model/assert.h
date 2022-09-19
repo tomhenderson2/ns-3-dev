@@ -66,14 +66,13 @@
  */
 #define NS_ASSERT(condition)                                                                       \
   do                                                                                               \
+  {                                                                                                \
+    if (!(condition))                                                                              \
     {                                                                                              \
-      if (!(condition))                                                                            \
-        {                                                                                          \
-          std::cerr << "assert failed. cond=\"" << #condition << "\", ";                           \
-          NS_FATAL_ERROR_NO_MSG ();                                                                \
-        }                                                                                          \
+      std::cerr << "assert failed. cond=\"" << #condition << "\", ";                               \
+      NS_FATAL_ERROR_NO_MSG();                                                                     \
     }                                                                                              \
-  while (false)
+  } while (false)
 
 /**
  * \ingroup assert
@@ -87,30 +86,27 @@
  */
 #define NS_ASSERT_MSG(condition, message)                                                          \
   do                                                                                               \
+  {                                                                                                \
+    if (!(condition))                                                                              \
     {                                                                                              \
-      if (!(condition))                                                                            \
-        {                                                                                          \
-          std::cerr << "assert failed. cond=\"" << #condition << "\", ";                           \
-          NS_FATAL_ERROR (message);                                                                \
-        }                                                                                          \
+      std::cerr << "assert failed. cond=\"" << #condition << "\", ";                               \
+      NS_FATAL_ERROR(message);                                                                     \
     }                                                                                              \
-  while (false)
+  } while (false)
 
 #else /* NS3_ASSERT_ENABLE */
 
 #define NS_ASSERT(condition)                                                                       \
   do                                                                                               \
-    {                                                                                              \
-      (void)sizeof (condition);                                                                    \
-    }                                                                                              \
-  while (false)
+  {                                                                                                \
+    (void)sizeof(condition);                                                                       \
+  } while (false)
 
 #define NS_ASSERT_MSG(condition, message)                                                          \
   do                                                                                               \
-    {                                                                                              \
-      (void)sizeof (condition);                                                                    \
-    }                                                                                              \
-  while (false)
+  {                                                                                                \
+    (void)sizeof(condition);                                                                       \
+  } while (false)
 
 #endif /* NS3_ASSERT_ENABLE */
 

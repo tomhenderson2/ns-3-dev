@@ -35,18 +35,18 @@ class PacketBurst;
  */
 struct LrWpanSpectrumSignalParameters : public SpectrumSignalParameters
 {
-  Ptr<SpectrumSignalParameters> Copy (void) const override;
+  Ptr<SpectrumSignalParameters> Copy(void) const override;
 
   /**
    * default constructor
    */
-  LrWpanSpectrumSignalParameters (void);
+  LrWpanSpectrumSignalParameters(void);
 
   /**
    * copy constructor
    * \param p the object to copy from.
    */
-  LrWpanSpectrumSignalParameters (const LrWpanSpectrumSignalParameters& p);
+  LrWpanSpectrumSignalParameters(const LrWpanSpectrumSignalParameters& p);
 
   /**
    * The packet burst being transmitted with this signal

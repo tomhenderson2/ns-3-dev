@@ -20,40 +20,38 @@
 
 using namespace ns3;
 
-TutorialApp::TutorialApp ()
-    : m_socket (0),
-      m_peer (),
-      m_packetSize (0),
-      m_nPackets (0),
-      m_dataRate (0),
-      m_sendEvent (),
-      m_running (false),
-      m_packetsSent (0)
+TutorialApp::TutorialApp()
+    : m_socket(0),
+      m_peer(),
+      m_packetSize(0),
+      m_nPackets(0),
+      m_dataRate(0),
+      m_sendEvent(),
+      m_running(false),
+      m_packetsSent(0)
 {
 }
 
-TutorialApp::~TutorialApp ()
+TutorialApp::~TutorialApp()
 {
   m_socket = 0;
 }
 
 /* static */
-TypeId
-TutorialApp::GetTypeId (void)
+TypeId TutorialApp::GetTypeId(void)
 {
-  static TypeId tid = TypeId ("TutorialApp")
-                          .SetParent<Application> ()
-                          .SetGroupName ("Tutorial")
-                          .AddConstructor<TutorialApp> ();
+  static TypeId tid = TypeId("TutorialApp")
+                          .SetParent<Application>()
+                          .SetGroupName("Tutorial")
+                          .AddConstructor<TutorialApp>();
   return tid;
 }
 
-void
-TutorialApp::Setup (Ptr<Socket> socket,
-                    Address address,
-                    uint32_t packetSize,
-                    uint32_t nPackets,
-                    DataRate dataRate)
+void TutorialApp::Setup(Ptr<Socket> socket,
+                        Address address,
+                        uint32_t packetSize,
+                        uint32_t nPackets,
+                        DataRate dataRate)
 {
   m_socket = socket;
   m_peer = address;
@@ -62,50 +60,46 @@ TutorialApp::Setup (Ptr<Socket> socket,
   m_dataRate = dataRate;
 }
 
-void
-TutorialApp::StartApplication (void)
+void TutorialApp::StartApplication(void)
 {
   m_running = true;
   m_packetsSent = 0;
-  m_socket->Bind ();
-  m_socket->Connect (m_peer);
-  SendPacket ();
+  m_socket->Bind();
+  m_socket->Connect(m_peer);
+  SendPacket();
 }
 
-void
-TutorialApp::StopApplication (void)
+void TutorialApp::StopApplication(void)
 {
   m_running = false;
 
-  if (m_sendEvent.IsRunning ())
-    {
-      Simulator::Cancel (m_sendEvent);
-    }
+  if (m_sendEvent.IsRunning())
+  {
+    Simulator::Cancel(m_sendEvent);
+  }
 
   if (m_socket)
-    {
-      m_socket->Close ();
-    }
+  {
+    m_socket->Close();
+  }
 }
 
-void
-TutorialApp::SendPacket (void)
+void TutorialApp::SendPacket(void)
 {
-  Ptr<Packet> packet = Create<Packet> (m_packetSize);
-  m_socket->Send (packet);
+  Ptr<Packet> packet = Create<Packet>(m_packetSize);
+  m_socket->Send(packet);
 
   if (++m_packetsSent < m_nPackets)
-    {
-      ScheduleTx ();
-    }
+  {
+    ScheduleTx();
+  }
 }
 
-void
-TutorialApp::ScheduleTx (void)
+void TutorialApp::ScheduleTx(void)
 {
   if (m_running)
-    {
-      Time tNext (Seconds (m_packetSize * 8 / static_cast<double> (m_dataRate.GetBitRate ())));
-      m_sendEvent = Simulator::Schedule (tNext, &TutorialApp::SendPacket, this);
-    }
+  {
+    Time tNext(Seconds(m_packetSize * 8 / static_cast<double>(m_dataRate.GetBitRate())));
+    m_sendEvent = Simulator::Schedule(tNext, &TutorialApp::SendPacket, this);
+  }
 }

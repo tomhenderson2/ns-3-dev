@@ -90,24 +90,24 @@ public:
    * \brief Get the type ID.
    * \return The object TypeId.
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
   /**
    * Constructor for the SixLowPanNetDevice.
    */
-  SixLowPanNetDevice ();
+  SixLowPanNetDevice();
 
   // Delete copy constructor and assignment operator to avoid misuse
-  SixLowPanNetDevice (const SixLowPanNetDevice&) = delete;
-  SixLowPanNetDevice& operator= (const SixLowPanNetDevice&) = delete;
+  SixLowPanNetDevice(const SixLowPanNetDevice&) = delete;
+  SixLowPanNetDevice& operator=(const SixLowPanNetDevice&) = delete;
 
   // inherited from NetDevice base class
-  virtual void SetIfIndex (const uint32_t index);
-  virtual uint32_t GetIfIndex (void) const;
-  virtual Ptr<Channel> GetChannel (void) const;
-  virtual void SetAddress (Address address);
-  virtual Address GetAddress (void) const;
-  virtual bool SetMtu (const uint16_t mtu);
+  virtual void SetIfIndex(const uint32_t index);
+  virtual uint32_t GetIfIndex(void) const;
+  virtual Ptr<Channel> GetChannel(void) const;
+  virtual void SetAddress(Address address);
+  virtual Address GetAddress(void) const;
+  virtual bool SetMtu(const uint16_t mtu);
 
   /**
    * \brief Returns the link-layer MTU for this interface.
@@ -116,34 +116,34 @@ public:
    *
    * \return The link-level MTU in bytes for this interface.
    */
-  virtual uint16_t GetMtu (void) const;
-  virtual bool IsLinkUp (void) const;
-  virtual void AddLinkChangeCallback (Callback<void> callback);
-  virtual bool IsBroadcast (void) const;
-  virtual Address GetBroadcast (void) const;
-  virtual bool IsMulticast (void) const;
-  virtual Address GetMulticast (Ipv4Address multicastGroup) const;
-  virtual bool IsPointToPoint (void) const;
-  virtual bool IsBridge (void) const;
-  virtual bool Send (Ptr<Packet> packet, const Address& dest, uint16_t protocolNumber);
-  virtual bool SendFrom (Ptr<Packet> packet,
-                         const Address& source,
-                         const Address& dest,
-                         uint16_t protocolNumber);
-  virtual Ptr<Node> GetNode (void) const;
-  virtual void SetNode (Ptr<Node> node);
-  virtual bool NeedsArp (void) const;
-  virtual void SetReceiveCallback (NetDevice::ReceiveCallback cb);
-  virtual void SetPromiscReceiveCallback (NetDevice::PromiscReceiveCallback cb);
-  virtual bool SupportsSendFrom () const;
-  virtual Address GetMulticast (Ipv6Address addr) const;
+  virtual uint16_t GetMtu(void) const;
+  virtual bool IsLinkUp(void) const;
+  virtual void AddLinkChangeCallback(Callback<void> callback);
+  virtual bool IsBroadcast(void) const;
+  virtual Address GetBroadcast(void) const;
+  virtual bool IsMulticast(void) const;
+  virtual Address GetMulticast(Ipv4Address multicastGroup) const;
+  virtual bool IsPointToPoint(void) const;
+  virtual bool IsBridge(void) const;
+  virtual bool Send(Ptr<Packet> packet, const Address& dest, uint16_t protocolNumber);
+  virtual bool SendFrom(Ptr<Packet> packet,
+                        const Address& source,
+                        const Address& dest,
+                        uint16_t protocolNumber);
+  virtual Ptr<Node> GetNode(void) const;
+  virtual void SetNode(Ptr<Node> node);
+  virtual bool NeedsArp(void) const;
+  virtual void SetReceiveCallback(NetDevice::ReceiveCallback cb);
+  virtual void SetPromiscReceiveCallback(NetDevice::PromiscReceiveCallback cb);
+  virtual bool SupportsSendFrom() const;
+  virtual Address GetMulticast(Ipv6Address addr) const;
 
   /**
    * \brief Returns a smart pointer to the underlying NetDevice.
    *
    * \return A smart pointer to the underlying NetDevice.
    */
-  Ptr<NetDevice> GetNetDevice () const;
+  Ptr<NetDevice> GetNetDevice() const;
 
   /**
    * \brief Setup SixLowPan to be a proxy for the specified NetDevice.
@@ -152,7 +152,7 @@ public:
    *
    * \param [in] device A smart pointer to the NetDevice to be proxied.
    */
-  void SetNetDevice (Ptr<NetDevice> device);
+  void SetNetDevice(Ptr<NetDevice> device);
 
   /**
    * Assign a fixed random variable stream number to the random variables
@@ -162,7 +162,7 @@ public:
    * \param [in] stream First stream index to use.
    * \return the number of stream indices assigned by this model.
    */
-  int64_t AssignStreams (int64_t stream);
+  int64_t AssignStreams(int64_t stream);
 
   /**
    * TracedCallback signature for packet send/receive events.
@@ -174,9 +174,9 @@ public:
    * is deprecated and will be changed to \c Ptr<const SixLowPanNetDevice>
    * in a future release.
    */
-  typedef void (*RxTxTracedCallback) (Ptr<const Packet> packet,
-                                      Ptr<SixLowPanNetDevice> sixNetDevice,
-                                      uint32_t ifindex);
+  typedef void (*RxTxTracedCallback)(Ptr<const Packet> packet,
+                                     Ptr<SixLowPanNetDevice> sixNetDevice,
+                                     uint32_t ifindex);
 
   /**
    * TracedCallback signature fo packet drop events
@@ -189,10 +189,10 @@ public:
    * is deprecated and will be changed to \c Ptr<const SixLowPanNetDevice>
    * in a future release.
    */
-  typedef void (*DropTracedCallback) (DropReason reason,
-                                      Ptr<const Packet> packet,
-                                      Ptr<SixLowPanNetDevice> sixNetDevice,
-                                      uint32_t ifindex);
+  typedef void (*DropTracedCallback)(DropReason reason,
+                                     Ptr<const Packet> packet,
+                                     Ptr<SixLowPanNetDevice> sixNetDevice,
+                                     uint32_t ifindex);
 
   /**
    * Add, remove, or update a context used in IPHC stateful compression.
@@ -205,10 +205,10 @@ public:
    * (false). \param [in] validLifetime validity time (relative to the actual time).
    *
    */
-  void AddContext (uint8_t contextId,
-                   Ipv6Prefix contextPrefix,
-                   bool compressionAllowed,
-                   Time validLifetime);
+  void AddContext(uint8_t contextId,
+                  Ipv6Prefix contextPrefix,
+                  bool compressionAllowed,
+                  Time validLifetime);
 
   /**
    * Get a context used in IPHC stateful compression.
@@ -221,10 +221,10 @@ public:
    * \return false if the context has not been found.
    *
    */
-  bool GetContext (uint8_t contextId,
-                   Ipv6Prefix& contextPrefix,
-                   bool& compressionAllowed,
-                   Time& validLifetime);
+  bool GetContext(uint8_t contextId,
+                  Ipv6Prefix& contextPrefix,
+                  bool& compressionAllowed,
+                  Time& validLifetime);
 
   /**
    * Renew a context used in IPHC stateful compression.
@@ -234,7 +234,7 @@ public:
    * \param [in] contextId context id (most be between 0 and 15 included).
    * \param [in] validLifetime validity time (relative to the actual time).
    */
-  void RenewContext (uint8_t contextId, Time validLifetime);
+  void RenewContext(uint8_t contextId, Time validLifetime);
 
   /**
    * Invalidate a context used in IPHC stateful compression.
@@ -243,17 +243,17 @@ public:
    *
    * \param [in] contextId context id (most be between 0 and 15 included).
    */
-  void InvalidateContext (uint8_t contextId);
+  void InvalidateContext(uint8_t contextId);
 
   /**
    * Remove a context used in IPHC stateful compression.
    *
    * \param [in] contextId context id (most be between 0 and 15 included).
    */
-  void RemoveContext (uint8_t contextId);
+  void RemoveContext(uint8_t contextId);
 
 protected:
-  virtual void DoDispose (void);
+  virtual void DoDispose(void);
 
 private:
   /**
@@ -265,12 +265,12 @@ private:
    * \param [in] destination The destination address.
    * \param [in] packetType The packet kind (e.g., HOST, BROADCAST, etc.).
    */
-  void ReceiveFromDevice (Ptr<NetDevice> device,
-                          Ptr<const Packet> packet,
-                          uint16_t protocol,
-                          const Address& source,
-                          const Address& destination,
-                          PacketType packetType);
+  void ReceiveFromDevice(Ptr<NetDevice> device,
+                         Ptr<const Packet> packet,
+                         uint16_t protocol,
+                         const Address& source,
+                         const Address& destination,
+                         PacketType packetType);
 
   /**
    * \param [in] packet Packet sent from above down to Network Device.
@@ -286,11 +286,11 @@ private:
    *
    * \return Whether the Send operation succeeded.
    */
-  bool DoSend (Ptr<Packet> packet,
-               const Address& source,
-               const Address& dest,
-               uint16_t protocolNumber,
-               bool doSendFrom);
+  bool DoSend(Ptr<Packet> packet,
+              const Address& source,
+              const Address& dest,
+              uint16_t protocolNumber,
+              bool doSendFrom);
 
   /**
    * The callback used to notify higher layers that a packet has been received.
@@ -349,7 +349,7 @@ private:
    * \param [in] dst The MAC destination address.
    * \return The size of the removed headers.
    */
-  uint32_t CompressLowPanHc1 (Ptr<Packet> packet, const Address& src, const Address& dst);
+  uint32_t CompressLowPanHc1(Ptr<Packet> packet, const Address& src, const Address& dst);
 
   /**
    * \brief Decompress the headers according to HC1 compression.
@@ -357,7 +357,7 @@ private:
    * \param [in] src the MAC source address.
    * \param [in] dst the MAC destination address.
    */
-  void DecompressLowPanHc1 (Ptr<Packet> packet, const Address& src, const Address& dst);
+  void DecompressLowPanHc1(Ptr<Packet> packet, const Address& src, const Address& dst);
 
   /**
    * \brief Compress the headers according to IPHC compression.
@@ -366,14 +366,14 @@ private:
    * \param [in] dst The MAC destination address.
    * \return The size of the removed headers.
    */
-  uint32_t CompressLowPanIphc (Ptr<Packet> packet, const Address& src, const Address& dst);
+  uint32_t CompressLowPanIphc(Ptr<Packet> packet, const Address& src, const Address& dst);
 
   /**
    * \brief Checks if the next header can be compressed using NHC.
    * \param [in] headerType The header kind to be compressed.
    * \return True if the header can be compressed.
    */
-  bool CanCompressLowPanNhc (uint8_t headerType);
+  bool CanCompressLowPanNhc(uint8_t headerType);
 
   /**
    * \brief Decompress the headers according to IPHC compression.
@@ -382,7 +382,7 @@ private:
    * \param [in] dst The MAC destination address.
    * \return true if the packet can not be decompressed due to wrong context informations.
    */
-  bool DecompressLowPanIphc (Ptr<Packet> packet, const Address& src, const Address& dst);
+  bool DecompressLowPanIphc(Ptr<Packet> packet, const Address& src, const Address& dst);
 
   /**
    * \brief Compress the headers according to NHC compression.
@@ -392,10 +392,10 @@ private:
    * \param [in] dst The MAC destination address.
    * \return The size of the removed headers.
    */
-  uint32_t CompressLowPanNhc (Ptr<Packet> packet,
-                              uint8_t headerType,
-                              const Address& src,
-                              const Address& dst);
+  uint32_t CompressLowPanNhc(Ptr<Packet> packet,
+                             uint8_t headerType,
+                             const Address& src,
+                             const Address& dst);
 
   /**
    * \brief Decompress the headers according to NHC compression.
@@ -407,11 +407,11 @@ private:
    * \return A std::pair containing the decompressed header type and a flag - true if the packet can
    * not be decompressed due to wrong context informations.
    */
-  std::pair<uint8_t, bool> DecompressLowPanNhc (Ptr<Packet> packet,
-                                                const Address& src,
-                                                const Address& dst,
-                                                Ipv6Address srcAddress,
-                                                Ipv6Address dstAddress);
+  std::pair<uint8_t, bool> DecompressLowPanNhc(Ptr<Packet> packet,
+                                               const Address& src,
+                                               const Address& dst,
+                                               Ipv6Address srcAddress,
+                                               Ipv6Address dstAddress);
 
   /**
    * \brief Compress the headers according to NHC compression.
@@ -419,7 +419,7 @@ private:
    * \param [in] omitChecksum Omit UDP checksum (if true).
    * \return The size of the removed headers.
    */
-  uint32_t CompressLowPanUdpNhc (Ptr<Packet> packet, bool omitChecksum);
+  uint32_t CompressLowPanUdpNhc(Ptr<Packet> packet, bool omitChecksum);
 
   /**
    * \brief Decompress the headers according to NHC compression.
@@ -427,7 +427,7 @@ private:
    * \param [in] saddr The IPv6 source address.
    * \param [in] daddr The IPv6 destination address.
    */
-  void DecompressLowPanUdpNhc (Ptr<Packet> packet, Ipv6Address saddr, Ipv6Address daddr);
+  void DecompressLowPanUdpNhc(Ptr<Packet> packet, Ipv6Address saddr, Ipv6Address daddr);
 
   /**
    * Fragment identifier type: src/dst address src/dst port.
@@ -445,12 +445,12 @@ private:
    * \param iif input interface of the packet
    * \return an iterator to the inserted "event"
    */
-  FragmentsTimeoutsListI_t SetTimeout (FragmentKey_t key, uint32_t iif);
+  FragmentsTimeoutsListI_t SetTimeout(FragmentKey_t key, uint32_t iif);
 
   /**
    * \brief Handles a fragmented packet timeout
    */
-  void HandleTimeout (void);
+  void HandleTimeout(void);
 
   FragmentsTimeoutsList_t m_timeoutEventList; //!< Timeout "events" container
 
@@ -465,62 +465,62 @@ private:
     /**
      * \brief Constructor.
      */
-    Fragments ();
+    Fragments();
 
     /**
      * \brief Destructor.
      */
-    ~Fragments ();
+    ~Fragments();
 
     /**
      * \brief Add a fragment to the pool.
      * \param [in] fragment the fragment.
      * \param [in] fragmentOffset the offset of the fragment.
      */
-    void AddFragment (Ptr<Packet> fragment, uint16_t fragmentOffset);
+    void AddFragment(Ptr<Packet> fragment, uint16_t fragmentOffset);
 
     /**
      * \brief Add the first packet fragment. The first fragment is needed to
      * allow the post-defragmentation decompression.
      * \param [in] fragment The fragment.
      */
-    void AddFirstFragment (Ptr<Packet> fragment);
+    void AddFirstFragment(Ptr<Packet> fragment);
 
     /**
      * \brief If all fragments have been added.
      * \returns True if the packet is entire.
      */
-    bool IsEntire () const;
+    bool IsEntire() const;
 
     /**
      * \brief Get the entire packet.
      * \return The entire packet.
      */
-    Ptr<Packet> GetPacket () const;
+    Ptr<Packet> GetPacket() const;
 
     /**
      * \brief Set the packet-to-be-defragmented size.
      * \param [in] packetSize The packet size (bytes).
      */
-    void SetPacketSize (uint32_t packetSize);
+    void SetPacketSize(uint32_t packetSize);
 
     /**
      * \brief Get a list of the current stored fragments.
      * \returns The current stored fragments.
      */
-    std::list<Ptr<Packet>> GetFraments () const;
+    std::list<Ptr<Packet>> GetFraments() const;
 
     /**
      * \brief Set the Timeout iterator.
      * \param iter The iterator.
      */
-    void SetTimeoutIter (FragmentsTimeoutsListI_t iter);
+    void SetTimeoutIter(FragmentsTimeoutsListI_t iter);
 
     /**
      * \brief Get the Timeout iterator.
      * \returns The iterator.
      */
-    FragmentsTimeoutsListI_t GetTimeoutIter ();
+    FragmentsTimeoutsListI_t GetTimeoutIter();
 
   private:
     /**
@@ -553,11 +553,11 @@ private:
    * MESH header if mesh routing is used or 0. \param [out] listFragments A reference to the list of
    * the resulting packets, all with the proper headers in place.
    */
-  void DoFragmentation (Ptr<Packet> packet,
-                        uint32_t origPacketSize,
-                        uint32_t origHdrSize,
-                        uint32_t extraHdrSize,
-                        std::list<Ptr<Packet>>& listFragments);
+  void DoFragmentation(Ptr<Packet> packet,
+                       uint32_t origPacketSize,
+                       uint32_t origHdrSize,
+                       uint32_t extraHdrSize,
+                       std::list<Ptr<Packet>>& listFragments);
 
   /**
    * \brief Process a packet fragment.
@@ -567,26 +567,26 @@ private:
    * \param [in] isFirst True if it is the first fragment, false otherwise.
    * \return True is the fragment completed the packet.
    */
-  bool ProcessFragment (Ptr<Packet>& packet, const Address& src, const Address& dst, bool isFirst);
+  bool ProcessFragment(Ptr<Packet>& packet, const Address& src, const Address& dst, bool isFirst);
 
   /**
    * \brief Process the timeout for packet fragments.
    * \param [in] key A key representing the packet fragments.
    * \param [in] iif Input Interface.
    */
-  void HandleFragmentsTimeout (FragmentKey_t key, uint32_t iif);
+  void HandleFragmentsTimeout(FragmentKey_t key, uint32_t iif);
 
   /**
    * \brief Drops the oldest fragment set.
    */
-  void DropOldestFragmentSet ();
+  void DropOldestFragmentSet();
 
   /**
    * Get a Mac16 from its Mac48 pseudo-MAC
    * \param addr the PseudoMac address
    * \return the Mac16Address
    */
-  Address Get16MacFrom48Mac (Address addr);
+  Address Get16MacFrom48Mac(Address addr);
 
   /**
    * Container for fragment key -> fragments.
@@ -656,7 +656,7 @@ private:
    * \param[out] contextId the context found
    * \return true if a valid context has been found
    */
-  bool FindUnicastCompressionContext (Ipv6Address address, uint8_t& contextId);
+  bool FindUnicastCompressionContext(Ipv6Address address, uint8_t& contextId);
 
   /**
    * \brief Finds if the given multicast address matches a context for compression
@@ -665,7 +665,7 @@ private:
    * \param[out] contextId the context found
    * \return true if a valid context has been found
    */
-  bool FindMulticastCompressionContext (Ipv6Address address, uint8_t& contextId);
+  bool FindMulticastCompressionContext(Ipv6Address address, uint8_t& contextId);
 
   /**
    * \brief Clean an address from its prefix.
@@ -677,7 +677,7 @@ private:
    * \param prefix the prefix to remove
    * \return An address with the prefix zeroed.
    */
-  Ipv6Address CleanPrefix (Ipv6Address address, Ipv6Prefix prefix);
+  Ipv6Address CleanPrefix(Ipv6Address address, Ipv6Prefix prefix);
 };
 
 } // namespace ns3

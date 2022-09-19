@@ -59,7 +59,7 @@ public:
    * Get the registered TypeId for this class.
    * \returns The TypeId.
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
   /**
    * What to do when we can't maintain real time synchrony.
@@ -84,70 +84,70 @@ public:
   };
 
   /** Constructor. */
-  RealtimeSimulatorImpl ();
+  RealtimeSimulatorImpl();
   /** Destructor. */
-  ~RealtimeSimulatorImpl ();
+  ~RealtimeSimulatorImpl();
 
   // Inherited from SimulatorImpl
-  virtual void Destroy ();
-  virtual bool IsFinished (void) const;
-  virtual void Stop (void);
-  virtual void Stop (const Time& delay);
-  virtual EventId Schedule (const Time& delay, EventImpl* event);
-  virtual void ScheduleWithContext (uint32_t context, const Time& delay, EventImpl* event);
-  virtual EventId ScheduleNow (EventImpl* event);
-  virtual EventId ScheduleDestroy (EventImpl* event);
-  virtual void Remove (const EventId& ev);
-  virtual void Cancel (const EventId& ev);
-  virtual bool IsExpired (const EventId& ev) const;
-  virtual void Run (void);
-  virtual Time Now (void) const;
-  virtual Time GetDelayLeft (const EventId& id) const;
-  virtual Time GetMaximumSimulationTime (void) const;
-  virtual void SetScheduler (ObjectFactory schedulerFactory);
-  virtual uint32_t GetSystemId (void) const;
-  virtual uint32_t GetContext (void) const;
-  virtual uint64_t GetEventCount (void) const;
+  virtual void Destroy();
+  virtual bool IsFinished(void) const;
+  virtual void Stop(void);
+  virtual void Stop(const Time& delay);
+  virtual EventId Schedule(const Time& delay, EventImpl* event);
+  virtual void ScheduleWithContext(uint32_t context, const Time& delay, EventImpl* event);
+  virtual EventId ScheduleNow(EventImpl* event);
+  virtual EventId ScheduleDestroy(EventImpl* event);
+  virtual void Remove(const EventId& ev);
+  virtual void Cancel(const EventId& ev);
+  virtual bool IsExpired(const EventId& ev) const;
+  virtual void Run(void);
+  virtual Time Now(void) const;
+  virtual Time GetDelayLeft(const EventId& id) const;
+  virtual Time GetMaximumSimulationTime(void) const;
+  virtual void SetScheduler(ObjectFactory schedulerFactory);
+  virtual uint32_t GetSystemId(void) const;
+  virtual uint32_t GetContext(void) const;
+  virtual uint64_t GetEventCount(void) const;
 
   /** \copydoc ScheduleWithContext(uint32_t,const Time&,EventImpl*) */
-  void ScheduleRealtimeWithContext (uint32_t context, const Time& delay, EventImpl* event);
+  void ScheduleRealtimeWithContext(uint32_t context, const Time& delay, EventImpl* event);
   /**
    * Schedule a future event execution (in the same context).
    *
    * @param [in] delay Delay until the event expires.
    * @param [in] event The event to schedule.
    */
-  void ScheduleRealtime (const Time& delay, EventImpl* event);
+  void ScheduleRealtime(const Time& delay, EventImpl* event);
   /**
    * Schedule an event to run at the current virtual time.
    *
    * \param [in] context Event context.
    * \param [in] event The event to schedule.
    */
-  void ScheduleRealtimeNowWithContext (uint32_t context, EventImpl* event);
+  void ScheduleRealtimeNowWithContext(uint32_t context, EventImpl* event);
   /**
    * Schedule an event to run at the current virtual time.
    *
    * @param [in] event The event to schedule.
    */
-  void ScheduleRealtimeNow (EventImpl* event);
+  void ScheduleRealtimeNow(EventImpl* event);
   /**
    * Get the current real time from the synchronizer.
    * \returns The current real time.
    */
-  Time RealtimeNow (void) const;
+  Time RealtimeNow(void) const;
 
   /**
    * Set the SynchronizationMode.
    *
    * \param [in] mode The new SynchronizationMode.
    */
-  void SetSynchronizationMode (RealtimeSimulatorImpl::SynchronizationMode mode);
+  void SetSynchronizationMode(RealtimeSimulatorImpl::SynchronizationMode mode);
   /**
    * Get the SynchronizationMode.
    * \returns The current SynchronizationMode.
    */
-  RealtimeSimulatorImpl::SynchronizationMode GetSynchronizationMode (void) const;
+  RealtimeSimulatorImpl::SynchronizationMode GetSynchronizationMode(void) const;
 
   /**
    * Set the fatal error threshold for SynchronizationMode SYNC_HARD_LIMIT.
@@ -155,35 +155,35 @@ public:
    * \param [in] limit The maximum amount of real time we are allowed to fall
    *     behind before we trigger a fatal error.
    */
-  void SetHardLimit (Time limit);
+  void SetHardLimit(Time limit);
   /**
    * Get the current fatal error threshold for SynchronizationMode
    * SYNC_HARD_LIMIT.
    *
    * \returns The hard limit threshold.
    */
-  Time GetHardLimit (void) const;
+  Time GetHardLimit(void) const;
 
 private:
   /**
    * Is the simulator running?
    * \returns \c true if we are running.
    */
-  bool Running (void) const;
+  bool Running(void) const;
   /**
    * Check that the Synchronizer is locked to the real time clock.
    * \return \c true if the Synchronizer is locked.
    */
-  bool Realtime (void) const;
+  bool Realtime(void) const;
   /**
    * Get the timestep of the next event.
    * \returns The timestep of the next event.
    */
-  uint64_t NextTs (void) const;
+  uint64_t NextTs(void) const;
   /** Process the next event. */
-  void ProcessOneEvent (void);
+  void ProcessOneEvent(void);
   /** Destructor implementation. */
-  virtual void DoDispose (void);
+  virtual void DoDispose(void);
 
   /** Container type for events to be run at destroy time. */
   typedef std::list<EventId> DestroyEvents;

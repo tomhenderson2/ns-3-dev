@@ -54,7 +54,7 @@ using namespace ns3;
 class LteUeMeasurementsTestSuite : public TestSuite
 {
 public:
-  LteUeMeasurementsTestSuite ();
+  LteUeMeasurementsTestSuite();
 };
 
 /**
@@ -79,14 +79,14 @@ public:
    * \param rsrqDbUe1 RSRQ in dBm UE 1
    * \param rsrqDbUe2 RSRQ in dBm UE 2
    */
-  LteUeMeasurementsTestCase (std::string name,
-                             double d1,
-                             double d2,
-                             double rsrpDbmUe1,
-                             double rsrpDbmUe2,
-                             double rsrqDbUe1,
-                             double rsrqDbUe2);
-  virtual ~LteUeMeasurementsTestCase ();
+  LteUeMeasurementsTestCase(std::string name,
+                            double d1,
+                            double d2,
+                            double rsrpDbmUe1,
+                            double rsrpDbmUe2,
+                            double rsrqDbUe1,
+                            double rsrqDbUe2);
+  virtual ~LteUeMeasurementsTestCase();
 
   /**
    * Report UE measurements function
@@ -96,8 +96,11 @@ public:
    * \param rsrq the RSRQ
    * \param servingCell the serving cell
    */
-  void
-  ReportUeMeasurements (uint16_t rnti, uint16_t cellId, double rsrp, double rsrq, bool servingCell);
+  void ReportUeMeasurements(uint16_t rnti,
+                            uint16_t cellId,
+                            double rsrp,
+                            double rsrq,
+                            bool servingCell);
 
   /**
    * Reeive measurement report function
@@ -106,13 +109,13 @@ public:
    * \param rnti the RNTI
    * \param meas LteRrcSap::MeasurementReport
    */
-  void RecvMeasurementReport (uint64_t imsi,
-                              uint16_t cellId,
-                              uint16_t rnti,
-                              LteRrcSap::MeasurementReport meas);
+  void RecvMeasurementReport(uint64_t imsi,
+                             uint16_t cellId,
+                             uint16_t rnti,
+                             LteRrcSap::MeasurementReport meas);
 
 private:
-  virtual void DoRun (void);
+  virtual void DoRun(void);
 
   double m_d1;                    ///< distance between UE and ENB node pair
   double m_d2;                    ///< distance between UE and other ENB node
@@ -134,7 +137,7 @@ private:
 class LteUeMeasurementsPiecewiseTestSuite1 : public TestSuite
 {
 public:
-  LteUeMeasurementsPiecewiseTestSuite1 ();
+  LteUeMeasurementsPiecewiseTestSuite1();
 };
 
 /**
@@ -166,12 +169,12 @@ public:
    * \param expectedTime the expected time
    * \param expectedRsrp the expected RSRP
    */
-  LteUeMeasurementsPiecewiseTestCase1 (std::string name,
-                                       LteRrcSap::ReportConfigEutra config,
-                                       std::vector<Time> expectedTime,
-                                       std::vector<uint8_t> expectedRsrp);
+  LteUeMeasurementsPiecewiseTestCase1(std::string name,
+                                      LteRrcSap::ReportConfigEutra config,
+                                      std::vector<Time> expectedTime,
+                                      std::vector<uint8_t> expectedRsrp);
 
-  virtual ~LteUeMeasurementsPiecewiseTestCase1 ();
+  virtual ~LteUeMeasurementsPiecewiseTestCase1();
 
   /**
    * \brief Triggers when eNodeB receives measurement report from UE, then
@@ -189,11 +192,11 @@ public:
    * \param rnti  the RNTI
    * \param report LteRrcSap::MeasurementReport
    */
-  void RecvMeasurementReportCallback (std::string context,
-                                      uint64_t imsi,
-                                      uint16_t cellId,
-                                      uint16_t rnti,
-                                      LteRrcSap::MeasurementReport report);
+  void RecvMeasurementReportCallback(std::string context,
+                                     uint64_t imsi,
+                                     uint16_t cellId,
+                                     uint16_t rnti,
+                                     LteRrcSap::MeasurementReport report);
 
 private:
   /**
@@ -202,22 +205,22 @@ private:
    *        `RecvMeasurementReportCallback` function to the
    *        `LteUeRrc::RecvMeasurementReport` trace source.
    */
-  virtual void DoRun ();
+  virtual void DoRun();
 
   /**
    * \brief Runs at the end of the simulation, verifying that all expected
    *        measurement reports have been examined.
    */
-  virtual void DoTeardown ();
+  virtual void DoTeardown();
 
   /// Teleport very near function
-  void TeleportVeryNear ();
+  void TeleportVeryNear();
   /// Teleport near function
-  void TeleportNear ();
+  void TeleportNear();
   /// Teleport far function
-  void TeleportFar ();
+  void TeleportFar();
   /// Teleport far function
-  void TeleportVeryFar ();
+  void TeleportVeryFar();
 
   /**
    * \brief The active report triggering configuration.
@@ -271,7 +274,7 @@ private:
 class LteUeMeasurementsPiecewiseTestSuite2 : public TestSuite
 {
 public:
-  LteUeMeasurementsPiecewiseTestSuite2 ();
+  LteUeMeasurementsPiecewiseTestSuite2();
 };
 
 /**
@@ -303,12 +306,12 @@ public:
    * \param expectedTime the expected time
    * \param expectedRsrp the expected RSRP
    */
-  LteUeMeasurementsPiecewiseTestCase2 (std::string name,
-                                       LteRrcSap::ReportConfigEutra config,
-                                       std::vector<Time> expectedTime,
-                                       std::vector<uint8_t> expectedRsrp);
+  LteUeMeasurementsPiecewiseTestCase2(std::string name,
+                                      LteRrcSap::ReportConfigEutra config,
+                                      std::vector<Time> expectedTime,
+                                      std::vector<uint8_t> expectedRsrp);
 
-  virtual ~LteUeMeasurementsPiecewiseTestCase2 ();
+  virtual ~LteUeMeasurementsPiecewiseTestCase2();
 
   /**
    * \brief Triggers when eNodeB receives measurement report from UE, then
@@ -326,11 +329,11 @@ public:
    * \param rnti  the RNTI
    * \param report LteRrcSap::MeasurementReport
    */
-  void RecvMeasurementReportCallback (std::string context,
-                                      uint64_t imsi,
-                                      uint16_t cellId,
-                                      uint16_t rnti,
-                                      LteRrcSap::MeasurementReport report);
+  void RecvMeasurementReportCallback(std::string context,
+                                     uint64_t imsi,
+                                     uint16_t cellId,
+                                     uint16_t rnti,
+                                     LteRrcSap::MeasurementReport report);
 
 private:
   /**
@@ -339,22 +342,22 @@ private:
    *        `RecvMeasurementReportCallback` function to the
    *        `LteUeRrc::RecvMeasurementReport` trace source.
    */
-  virtual void DoRun ();
+  virtual void DoRun();
 
   /**
    * \brief Runs at the end of the simulation, verifying that all expected
    *        measurement reports have been examined.
    */
-  virtual void DoTeardown ();
+  virtual void DoTeardown();
 
   /// Teleport very near function
-  void TeleportVeryNear ();
+  void TeleportVeryNear();
   /// Teleport near function
-  void TeleportNear ();
+  void TeleportNear();
   /// Teleport far function
-  void TeleportFar ();
+  void TeleportFar();
   /// Teleport very far function
-  void TeleportVeryFar ();
+  void TeleportVeryFar();
 
   /**
    * \brief The active report triggering configuration.
@@ -408,7 +411,7 @@ private:
 class LteUeMeasurementsPiecewiseTestSuite3 : public TestSuite
 {
 public:
-  LteUeMeasurementsPiecewiseTestSuite3 ();
+  LteUeMeasurementsPiecewiseTestSuite3();
 };
 
 /**
@@ -457,11 +460,11 @@ public:
    * \param config LteRrcSap::ReportConfigEutra
    * \param expectedTime the expected time
    */
-  LteUeMeasurementsPiecewiseTestCase3 (std::string name,
-                                       LteRrcSap::ReportConfigEutra config,
-                                       std::vector<Time> expectedTime);
+  LteUeMeasurementsPiecewiseTestCase3(std::string name,
+                                      LteRrcSap::ReportConfigEutra config,
+                                      std::vector<Time> expectedTime);
 
-  virtual ~LteUeMeasurementsPiecewiseTestCase3 ();
+  virtual ~LteUeMeasurementsPiecewiseTestCase3();
 
   /**
    * \brief Triggers when eNodeB receives measurement report from UE, then
@@ -479,11 +482,11 @@ public:
    * \param rnti  the RNTI
    * \param report LteRrcSap::MeasurementReport
    */
-  void RecvMeasurementReportCallback (std::string context,
-                                      uint64_t imsi,
-                                      uint16_t cellId,
-                                      uint16_t rnti,
-                                      LteRrcSap::MeasurementReport report);
+  void RecvMeasurementReportCallback(std::string context,
+                                     uint64_t imsi,
+                                     uint16_t cellId,
+                                     uint16_t rnti,
+                                     LteRrcSap::MeasurementReport report);
 
 private:
   /**
@@ -492,16 +495,16 @@ private:
    *        `RecvMeasurementReportCallback` function to the
    *        `LteUeRrc::RecvMeasurementReport` trace source.
    */
-  virtual void DoRun ();
+  virtual void DoRun();
 
   /**
    * \brief Runs at the end of the simulation, verifying that all expected
    *        measurement reports have been examined.
    */
-  virtual void DoTeardown ();
+  virtual void DoTeardown();
 
   /// Teleport the eNb near function
-  void TeleportEnbNear ();
+  void TeleportEnbNear();
 
   /**
    * \brief The active report triggering configuration.
@@ -543,7 +546,7 @@ private:
 class LteUeMeasurementsHandoverTestSuite : public TestSuite
 {
 public:
-  LteUeMeasurementsHandoverTestSuite ();
+  LteUeMeasurementsHandoverTestSuite();
 };
 
 /**
@@ -577,14 +580,14 @@ public:
    * \param expectedRsrp the expected RSRP
    * \param duration the duration
    */
-  LteUeMeasurementsHandoverTestCase (std::string name,
-                                     std::list<LteRrcSap::ReportConfigEutra> sourceConfigList,
-                                     std::list<LteRrcSap::ReportConfigEutra> targetConfigList,
-                                     std::vector<Time> expectedTime,
-                                     std::vector<uint8_t> expectedRsrp,
-                                     Time duration);
+  LteUeMeasurementsHandoverTestCase(std::string name,
+                                    std::list<LteRrcSap::ReportConfigEutra> sourceConfigList,
+                                    std::list<LteRrcSap::ReportConfigEutra> targetConfigList,
+                                    std::vector<Time> expectedTime,
+                                    std::vector<uint8_t> expectedRsrp,
+                                    Time duration);
 
-  virtual ~LteUeMeasurementsHandoverTestCase ();
+  virtual ~LteUeMeasurementsHandoverTestCase();
 
   /**
    * \brief Triggers when either one of the eNodeBs receives measurement report
@@ -602,11 +605,11 @@ public:
    * \param rnti  the RNTI
    * \param report LteRrcSap::MeasurementReport
    */
-  void RecvMeasurementReportCallback (std::string context,
-                                      uint64_t imsi,
-                                      uint16_t cellId,
-                                      uint16_t rnti,
-                                      LteRrcSap::MeasurementReport report);
+  void RecvMeasurementReportCallback(std::string context,
+                                     uint64_t imsi,
+                                     uint16_t cellId,
+                                     uint16_t rnti,
+                                     LteRrcSap::MeasurementReport report);
 
 private:
   /**
@@ -615,13 +618,13 @@ private:
    *        `RecvMeasurementReportCallback` function to the
    *        `LteUeRrc::RecvMeasurementReport` trace source.
    */
-  virtual void DoRun ();
+  virtual void DoRun();
 
   /**
    * \brief Runs at the end of the simulation, verifying that all expected
    *        measurement reports have been examined.
    */
-  virtual void DoTeardown ();
+  virtual void DoTeardown();
 
   /**
    * \brief The list of active report triggering configuration for the source

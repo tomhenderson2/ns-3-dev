@@ -51,7 +51,7 @@ public:
    * Constructor.
    * \param txSpectrumModel the Tx Spectrum model.
    */
-  TxSpectrumModelInfo (Ptr<const SpectrumModel> txSpectrumModel);
+  TxSpectrumModelInfo(Ptr<const SpectrumModel> txSpectrumModel);
 
   Ptr<const SpectrumModel> m_txSpectrumModel;    //!< Tx Spectrum model.
   SpectrumConverterMap_t m_spectrumConverterMap; //!< Spectrum converter.
@@ -75,7 +75,7 @@ public:
    * Constructor.
    * \param rxSpectrumModel the Rx Spectrum model.
    */
-  RxSpectrumModelInfo (Ptr<const SpectrumModel> rxSpectrumModel);
+  RxSpectrumModelInfo(Ptr<const SpectrumModel> rxSpectrumModel);
 
   Ptr<const SpectrumModel> m_rxSpectrumModel; //!< Rx Spectrum model.
   std::vector<Ptr<SpectrumPhy>> m_rxPhys;     //!< Container of the Rx Spectrum phy objects.
@@ -103,25 +103,25 @@ typedef std::map<SpectrumModelUid_t, RxSpectrumModelInfo> RxSpectrumModelInfoMap
 class MultiModelSpectrumChannel : public SpectrumChannel
 {
 public:
-  MultiModelSpectrumChannel ();
+  MultiModelSpectrumChannel();
 
   /**
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
   // inherited from SpectrumChannel
-  virtual void RemoveRx (Ptr<SpectrumPhy> phy);
-  virtual void AddRx (Ptr<SpectrumPhy> phy);
-  virtual void StartTx (Ptr<SpectrumSignalParameters> params);
+  virtual void RemoveRx(Ptr<SpectrumPhy> phy);
+  virtual void AddRx(Ptr<SpectrumPhy> phy);
+  virtual void StartTx(Ptr<SpectrumSignalParameters> params);
 
   // inherited from Channel
-  virtual std::size_t GetNDevices (void) const;
-  virtual Ptr<NetDevice> GetDevice (std::size_t i) const;
+  virtual std::size_t GetNDevices(void) const;
+  virtual Ptr<NetDevice> GetDevice(std::size_t i) const;
 
 protected:
-  void DoDispose ();
+  void DoDispose();
 
 private:
   /**
@@ -134,8 +134,8 @@ private:
    *
    * \return An iterator pointing to the corresponding entry in m_txSpectrumModelInfoMap
    */
-  TxSpectrumModelInfoMap_t::const_iterator
-  FindAndEventuallyAddTxSpectrumModel (Ptr<const SpectrumModel> txSpectrumModel);
+  TxSpectrumModelInfoMap_t::const_iterator FindAndEventuallyAddTxSpectrumModel(
+      Ptr<const SpectrumModel> txSpectrumModel);
 
   /**
    * Used internally to reschedule transmission after the propagation delay.
@@ -143,7 +143,7 @@ private:
    * \param params The signal parameters.
    * \param receiver A pointer to the receiver SpectrumPhy.
    */
-  virtual void StartRx (Ptr<SpectrumSignalParameters> params, Ptr<SpectrumPhy> receiver);
+  virtual void StartRx(Ptr<SpectrumSignalParameters> params, Ptr<SpectrumPhy> receiver);
 
   /**
    * Data structure holding, for each TX SpectrumModel,  all the

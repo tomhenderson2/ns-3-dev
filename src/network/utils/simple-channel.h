@@ -53,8 +53,8 @@ public:
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
-  SimpleChannel ();
+  static TypeId GetTypeId(void);
+  SimpleChannel();
 
   /**
    * A packet is sent by a net device.  A receive event will be
@@ -68,18 +68,18 @@ public:
    * \param sender netdevice who sent the packet
    *
    */
-  virtual void Send (Ptr<Packet> p,
-                     uint16_t protocol,
-                     Mac48Address to,
-                     Mac48Address from,
-                     Ptr<SimpleNetDevice> sender);
+  virtual void Send(Ptr<Packet> p,
+                    uint16_t protocol,
+                    Mac48Address to,
+                    Mac48Address from,
+                    Ptr<SimpleNetDevice> sender);
 
   /**
    * Attached a net device to the channel.
    *
    * \param device the device to attach to the channel
    */
-  virtual void Add (Ptr<SimpleNetDevice> device);
+  virtual void Add(Ptr<SimpleNetDevice> device);
 
   /**
    * Blocks the communications from a NetDevice to another NetDevice.
@@ -88,7 +88,7 @@ public:
    * \param from the device to BlackList
    * \param to the device wanting to block the other one
    */
-  virtual void BlackList (Ptr<SimpleNetDevice> from, Ptr<SimpleNetDevice> to);
+  virtual void BlackList(Ptr<SimpleNetDevice> from, Ptr<SimpleNetDevice> to);
 
   /**
    * Un-Blocks the communications from a NetDevice to another NetDevice.
@@ -97,11 +97,11 @@ public:
    * \param from the device to BlackList
    * \param to the device wanting to block the other one
    */
-  virtual void UnBlackList (Ptr<SimpleNetDevice> from, Ptr<SimpleNetDevice> to);
+  virtual void UnBlackList(Ptr<SimpleNetDevice> from, Ptr<SimpleNetDevice> to);
 
   // inherited from ns3::Channel
-  virtual std::size_t GetNDevices (void) const;
-  virtual Ptr<NetDevice> GetDevice (std::size_t i) const;
+  virtual std::size_t GetNDevices(void) const;
+  virtual Ptr<NetDevice> GetDevice(std::size_t i) const;
 
 private:
   Time m_delay;                                //!< The assigned speed-of-light delay of the channel

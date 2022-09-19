@@ -60,15 +60,15 @@ public:
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
-  Node ();
+  Node();
   /**
    * \param systemId a unique integer used for parallel simulations.
    */
-  Node (uint32_t systemId);
+  Node(uint32_t systemId);
 
-  virtual ~Node ();
+  virtual ~Node();
 
   /**
    * \returns the unique id of this node.
@@ -76,7 +76,7 @@ public:
    * This unique id happens to be also the index of the Node into
    * the NodeList.
    */
-  uint32_t GetId (void) const;
+  uint32_t GetId(void) const;
 
   /**
    * In the future, ns3 nodes may have clock that returned a local time
@@ -86,13 +86,13 @@ public:
    *
    * \return The time as seen by this node
    */
-  Time GetLocalTime (void) const;
+  Time GetLocalTime(void) const;
 
   /**
    * \returns the system id for parallel simulations associated
    *          to this node.
    */
-  uint32_t GetSystemId (void) const;
+  uint32_t GetSystemId(void) const;
 
   /**
    * \brief Associate a NetDevice to this node.
@@ -101,19 +101,19 @@ public:
    * \returns the index of the NetDevice into the Node's list of
    *          NetDevice.
    */
-  uint32_t AddDevice (Ptr<NetDevice> device);
+  uint32_t AddDevice(Ptr<NetDevice> device);
   /**
    * \brief Retrieve the index-th NetDevice associated to this node.
    *
    * \param index the index of the requested NetDevice
    * \returns the requested NetDevice.
    */
-  Ptr<NetDevice> GetDevice (uint32_t index) const;
+  Ptr<NetDevice> GetDevice(uint32_t index) const;
   /**
    * \returns the number of NetDevice instances associated
    *          to this Node.
    */
-  uint32_t GetNDevices (void) const;
+  uint32_t GetNDevices(void) const;
 
   /**
    * \brief Associate an Application to this Node.
@@ -122,19 +122,19 @@ public:
    * \returns the index of the Application within the Node's list
    *          of Application.
    */
-  uint32_t AddApplication (Ptr<Application> application);
+  uint32_t AddApplication(Ptr<Application> application);
   /**
    * \brief Retrieve the index-th Application associated to this node.
    *
    * \param index the index of the requested Application
    * \returns the requested Application.
    */
-  Ptr<Application> GetApplication (uint32_t index) const;
+  Ptr<Application> GetApplication(uint32_t index) const;
 
   /**
    * \returns the number of Application instances associated to this Node.
    */
-  uint32_t GetNApplications (void) const;
+  uint32_t GetNApplications(void) const;
 
   /**
    * A protocol handler
@@ -176,17 +176,17 @@ public:
    *        devices on this node.
    * \param promiscuous whether to register a promiscuous mode handler
    */
-  void RegisterProtocolHandler (ProtocolHandler handler,
-                                uint16_t protocolType,
-                                Ptr<NetDevice> device,
-                                bool promiscuous = false);
+  void RegisterProtocolHandler(ProtocolHandler handler,
+                               uint16_t protocolType,
+                               Ptr<NetDevice> device,
+                               bool promiscuous = false);
   /**
    * \param handler the handler to unregister
    *
    * After this call returns, the input handler will never
    * be invoked anymore.
    */
-  void UnregisterProtocolHandler (ProtocolHandler handler);
+  void UnregisterProtocolHandler(ProtocolHandler handler);
 
   /**
    * A callback invoked whenever a device is added to a node.
@@ -199,19 +199,19 @@ public:
    * event. When a new listener is added, it is notified of the existence
    * of all already-added devices to make discovery of devices easier.
    */
-  void RegisterDeviceAdditionListener (DeviceAdditionListener listener);
+  void RegisterDeviceAdditionListener(DeviceAdditionListener listener);
   /**
    * \param listener the listener to remove
    *
    * Remove an existing listener from the list of listeners for the
    * device-added event.
    */
-  void UnregisterDeviceAdditionListener (DeviceAdditionListener listener);
+  void UnregisterDeviceAdditionListener(DeviceAdditionListener listener);
 
   /**
    * \returns true if checksums are enabled, false otherwise.
    */
-  static bool ChecksumEnabled (void);
+  static bool ChecksumEnabled(void);
 
 protected:
   /**
@@ -219,15 +219,15 @@ protected:
    * and must chain up to it by calling Node::DoDispose at the
    * end of their own DoDispose method.
    */
-  virtual void DoDispose (void);
-  virtual void DoInitialize (void);
+  virtual void DoDispose(void);
+  virtual void DoInitialize(void);
 
 private:
   /**
    * \brief Notifies all the DeviceAdditionListener about the new device added.
    * \param device the added device to notify.
    */
-  void NotifyDeviceAdded (Ptr<NetDevice> device);
+  void NotifyDeviceAdded(Ptr<NetDevice> device);
 
   /**
    * \brief Receive a packet from a device in non-promiscuous mode.
@@ -237,10 +237,10 @@ private:
    * \param from the sender
    * \returns true if the packet has been delivered to a protocol handler.
    */
-  bool NonPromiscReceiveFromDevice (Ptr<NetDevice> device,
-                                    Ptr<const Packet> packet,
-                                    uint16_t protocol,
-                                    const Address& from);
+  bool NonPromiscReceiveFromDevice(Ptr<NetDevice> device,
+                                   Ptr<const Packet> packet,
+                                   uint16_t protocol,
+                                   const Address& from);
   /**
    * \brief Receive a packet from a device in promiscuous mode.
    * \param device the device
@@ -251,12 +251,12 @@ private:
    * \param packetType the packet type
    * \returns true if the packet has been delivered to a protocol handler.
    */
-  bool PromiscReceiveFromDevice (Ptr<NetDevice> device,
-                                 Ptr<const Packet> packet,
-                                 uint16_t protocol,
-                                 const Address& from,
-                                 const Address& to,
-                                 NetDevice::PacketType packetType);
+  bool PromiscReceiveFromDevice(Ptr<NetDevice> device,
+                                Ptr<const Packet> packet,
+                                uint16_t protocol,
+                                const Address& from,
+                                const Address& to,
+                                NetDevice::PacketType packetType);
   /**
    * \brief Receive a packet from a device.
    * \param device the device
@@ -268,18 +268,18 @@ private:
    * \param promisc true if received in promiscuous mode
    * \returns true if the packet has been delivered to a protocol handler.
    */
-  bool ReceiveFromDevice (Ptr<NetDevice> device,
-                          Ptr<const Packet>,
-                          uint16_t protocol,
-                          const Address& from,
-                          const Address& to,
-                          NetDevice::PacketType packetType,
-                          bool promisc);
+  bool ReceiveFromDevice(Ptr<NetDevice> device,
+                         Ptr<const Packet>,
+                         uint16_t protocol,
+                         const Address& from,
+                         const Address& to,
+                         NetDevice::PacketType packetType,
+                         bool promisc);
 
   /**
    * \brief Finish node's construction by setting the correct node ID.
    */
-  void Construct (void);
+  void Construct(void);
 
   /**
    * \brief Protocol handler entry.

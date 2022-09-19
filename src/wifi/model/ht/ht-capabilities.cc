@@ -24,265 +24,239 @@
 namespace ns3
 {
 
-HtCapabilities::HtCapabilities ()
-    : m_ldpc (0),
-      m_supportedChannelWidth (0),
-      m_smPowerSave (0),
-      m_greenField (0),
-      m_shortGuardInterval20 (0),
-      m_shortGuardInterval40 (0),
-      m_txStbc (0),
-      m_rxStbc (0),
-      m_htDelayedBlockAck (0),
-      m_maxAmsduLength (0),
-      m_dssMode40 (0),
-      m_psmpSupport (0),
-      m_fortyMhzIntolerant (0),
-      m_lsigProtectionSupport (0),
-      m_maxAmpduLengthExponent (0),
-      m_minMpduStartSpace (0),
-      m_ampduReserved (0),
-      m_reservedMcsSet1 (0),
-      m_rxHighestSupportedDataRate (0),
-      m_reservedMcsSet2 (0),
-      m_txMcsSetDefined (0),
-      m_txRxMcsSetUnequal (0),
-      m_txMaxNSpatialStreams (0),
-      m_txUnequalModulation (0),
-      m_reservedMcsSet3 (0),
-      m_pco (0),
-      m_pcoTransitionTime (0),
-      m_reservedExtendedCapabilities (0),
-      m_mcsFeedback (0),
-      m_htcSupport (0),
-      m_reverseDirectionResponder (0),
-      m_reservedExtendedCapabilities2 (0),
-      m_implicitRxBfCapable (0),
-      m_rxStaggeredSoundingCapable (0),
-      m_txStaggeredSoundingCapable (0),
-      m_rxNdpCapable (0),
-      m_txNdpCapable (0),
-      m_implicitTxBfCapable (0),
-      m_calibration (0),
-      m_explicitCsiTxBfCapable (0),
-      m_explicitNoncompressedSteeringCapable (0),
-      m_explicitCompressedSteeringCapable (0),
-      m_explicitTxBfCsiFeedback (0),
-      m_explicitNoncompressedBfFeedbackCapable (0),
-      m_explicitCompressedBfFeedbackCapable (0),
-      m_minimalGrouping (0),
-      m_csiNBfAntennasSupported (0),
-      m_noncompressedSteeringNBfAntennasSupported (0),
-      m_compressedSteeringNBfAntennasSupported (0),
-      m_csiMaxNRowsBfSupported (0),
-      m_channelEstimationCapability (0),
-      m_reservedTxBf (0),
-      m_antennaSelectionCapability (0),
-      m_explicitCsiFeedbackBasedTxASelCapable (0),
-      m_antennaIndicesFeedbackBasedTxASelCapable (0),
-      m_explicitCsiFeedbackCapable (0),
-      m_antennaIndicesFeedbackCapable (0),
-      m_rxASelCapable (0),
-      m_txSoundingPpdusCapable (0),
-      m_reservedASel (0),
-      m_htSupported (0)
+HtCapabilities::HtCapabilities()
+    : m_ldpc(0),
+      m_supportedChannelWidth(0),
+      m_smPowerSave(0),
+      m_greenField(0),
+      m_shortGuardInterval20(0),
+      m_shortGuardInterval40(0),
+      m_txStbc(0),
+      m_rxStbc(0),
+      m_htDelayedBlockAck(0),
+      m_maxAmsduLength(0),
+      m_dssMode40(0),
+      m_psmpSupport(0),
+      m_fortyMhzIntolerant(0),
+      m_lsigProtectionSupport(0),
+      m_maxAmpduLengthExponent(0),
+      m_minMpduStartSpace(0),
+      m_ampduReserved(0),
+      m_reservedMcsSet1(0),
+      m_rxHighestSupportedDataRate(0),
+      m_reservedMcsSet2(0),
+      m_txMcsSetDefined(0),
+      m_txRxMcsSetUnequal(0),
+      m_txMaxNSpatialStreams(0),
+      m_txUnequalModulation(0),
+      m_reservedMcsSet3(0),
+      m_pco(0),
+      m_pcoTransitionTime(0),
+      m_reservedExtendedCapabilities(0),
+      m_mcsFeedback(0),
+      m_htcSupport(0),
+      m_reverseDirectionResponder(0),
+      m_reservedExtendedCapabilities2(0),
+      m_implicitRxBfCapable(0),
+      m_rxStaggeredSoundingCapable(0),
+      m_txStaggeredSoundingCapable(0),
+      m_rxNdpCapable(0),
+      m_txNdpCapable(0),
+      m_implicitTxBfCapable(0),
+      m_calibration(0),
+      m_explicitCsiTxBfCapable(0),
+      m_explicitNoncompressedSteeringCapable(0),
+      m_explicitCompressedSteeringCapable(0),
+      m_explicitTxBfCsiFeedback(0),
+      m_explicitNoncompressedBfFeedbackCapable(0),
+      m_explicitCompressedBfFeedbackCapable(0),
+      m_minimalGrouping(0),
+      m_csiNBfAntennasSupported(0),
+      m_noncompressedSteeringNBfAntennasSupported(0),
+      m_compressedSteeringNBfAntennasSupported(0),
+      m_csiMaxNRowsBfSupported(0),
+      m_channelEstimationCapability(0),
+      m_reservedTxBf(0),
+      m_antennaSelectionCapability(0),
+      m_explicitCsiFeedbackBasedTxASelCapable(0),
+      m_antennaIndicesFeedbackBasedTxASelCapable(0),
+      m_explicitCsiFeedbackCapable(0),
+      m_antennaIndicesFeedbackCapable(0),
+      m_rxASelCapable(0),
+      m_txSoundingPpdusCapable(0),
+      m_reservedASel(0),
+      m_htSupported(0)
 {
   for (uint8_t i = 0; i < MAX_SUPPORTED_MCS; i++)
-    {
-      m_rxMcsBitmask[i] = 0;
-    }
+  {
+    m_rxMcsBitmask[i] = 0;
+  }
 }
 
-WifiInformationElementId
-HtCapabilities::ElementId () const
+WifiInformationElementId HtCapabilities::ElementId() const
 {
   return IE_HT_CAPABILITIES;
 }
 
-void
-HtCapabilities::SetHtSupported (uint8_t htSupported)
+void HtCapabilities::SetHtSupported(uint8_t htSupported)
 {
   m_htSupported = htSupported;
 }
 
-void
-HtCapabilities::SetLdpc (uint8_t ldpc)
+void HtCapabilities::SetLdpc(uint8_t ldpc)
 {
   m_ldpc = ldpc;
 }
 
-void
-HtCapabilities::SetSupportedChannelWidth (uint8_t supportedChannelWidth)
+void HtCapabilities::SetSupportedChannelWidth(uint8_t supportedChannelWidth)
 {
   m_supportedChannelWidth = supportedChannelWidth;
 }
 
-void
-HtCapabilities::SetShortGuardInterval20 (uint8_t shortGuardInterval)
+void HtCapabilities::SetShortGuardInterval20(uint8_t shortGuardInterval)
 {
   m_shortGuardInterval20 = shortGuardInterval;
 }
 
-void
-HtCapabilities::SetShortGuardInterval40 (uint8_t shortGuardInterval)
+void HtCapabilities::SetShortGuardInterval40(uint8_t shortGuardInterval)
 {
   m_shortGuardInterval40 = shortGuardInterval;
 }
 
-void
-HtCapabilities::SetMaxAmsduLength (uint16_t maxAmsduLength)
+void HtCapabilities::SetMaxAmsduLength(uint16_t maxAmsduLength)
 {
-  NS_ABORT_MSG_IF (maxAmsduLength != 3839 && maxAmsduLength != 7935,
-                   "Invalid A-MSDU Max Length value");
+  NS_ABORT_MSG_IF(maxAmsduLength != 3839 && maxAmsduLength != 7935,
+                  "Invalid A-MSDU Max Length value");
   m_maxAmsduLength = (maxAmsduLength == 3839 ? 0 : 1);
 }
 
-void
-HtCapabilities::SetLSigProtectionSupport (uint8_t lSigProtection)
+void HtCapabilities::SetLSigProtectionSupport(uint8_t lSigProtection)
 {
   m_lsigProtectionSupport = lSigProtection;
 }
 
-void
-HtCapabilities::SetMaxAmpduLength (uint32_t maxAmpduLength)
+void HtCapabilities::SetMaxAmpduLength(uint32_t maxAmpduLength)
 {
   for (uint8_t i = 0; i <= 3; i++)
+  {
+    if ((1ul << (13 + i)) - 1 == maxAmpduLength)
     {
-      if ((1ul << (13 + i)) - 1 == maxAmpduLength)
-        {
-          m_maxAmpduLengthExponent = i;
-          return;
-        }
+      m_maxAmpduLengthExponent = i;
+      return;
     }
-  NS_ABORT_MSG ("Invalid A-MPDU Max Length value");
+  }
+  NS_ABORT_MSG("Invalid A-MPDU Max Length value");
 }
 
-void
-HtCapabilities::SetRxMcsBitmask (uint8_t index)
+void HtCapabilities::SetRxMcsBitmask(uint8_t index)
 {
   m_rxMcsBitmask[index] = 1;
 }
 
-void
-HtCapabilities::SetRxHighestSupportedDataRate (uint16_t maxSupportedRate)
+void HtCapabilities::SetRxHighestSupportedDataRate(uint16_t maxSupportedRate)
 {
   m_rxHighestSupportedDataRate = maxSupportedRate;
 }
 
-void
-HtCapabilities::SetTxMcsSetDefined (uint8_t txMcsSetDefined)
+void HtCapabilities::SetTxMcsSetDefined(uint8_t txMcsSetDefined)
 {
   m_txMcsSetDefined = txMcsSetDefined;
 }
 
-void
-HtCapabilities::SetTxRxMcsSetUnequal (uint8_t txRxMcsSetUnequal)
+void HtCapabilities::SetTxRxMcsSetUnequal(uint8_t txRxMcsSetUnequal)
 {
   m_txRxMcsSetUnequal = txRxMcsSetUnequal;
 }
 
-void
-HtCapabilities::SetTxMaxNSpatialStreams (uint8_t maxTxSpatialStreams)
+void HtCapabilities::SetTxMaxNSpatialStreams(uint8_t maxTxSpatialStreams)
 {
   m_txMaxNSpatialStreams = maxTxSpatialStreams - 1; // 0 for 1 SS, 1 for 2 SSs, etc
 }
 
-void
-HtCapabilities::SetTxUnequalModulation (uint8_t txUnequalModulation)
+void HtCapabilities::SetTxUnequalModulation(uint8_t txUnequalModulation)
 {
   m_txUnequalModulation = txUnequalModulation;
 }
 
-uint8_t
-HtCapabilities::GetLdpc (void) const
+uint8_t HtCapabilities::GetLdpc(void) const
 {
   return m_ldpc;
 }
 
-uint8_t
-HtCapabilities::GetSupportedChannelWidth (void) const
+uint8_t HtCapabilities::GetSupportedChannelWidth(void) const
 {
   return m_supportedChannelWidth;
 }
 
-uint8_t
-HtCapabilities::GetShortGuardInterval20 (void) const
+uint8_t HtCapabilities::GetShortGuardInterval20(void) const
 {
   return m_shortGuardInterval20;
 }
 
-uint16_t
-HtCapabilities::GetMaxAmsduLength (void) const
+uint16_t HtCapabilities::GetMaxAmsduLength(void) const
 {
   if (m_maxAmsduLength == 0)
-    {
-      return 3839;
-    }
+  {
+    return 3839;
+  }
   return 7935;
 }
 
-uint32_t
-HtCapabilities::GetMaxAmpduLength (void) const
+uint32_t HtCapabilities::GetMaxAmpduLength(void) const
 {
   return (1ul << (13 + m_maxAmpduLengthExponent)) - 1;
 }
 
-bool
-HtCapabilities::IsSupportedMcs (uint8_t mcs) const
+bool HtCapabilities::IsSupportedMcs(uint8_t mcs) const
 {
   if (m_rxMcsBitmask[mcs] == 1)
-    {
-      return true;
-    }
+  {
+    return true;
+  }
   return false;
 }
 
-uint8_t
-HtCapabilities::GetRxHighestSupportedAntennas (void) const
+uint8_t HtCapabilities::GetRxHighestSupportedAntennas(void) const
 {
   for (uint8_t nRx = 2; nRx <= 4; nRx++)
+  {
+    for (uint8_t mcs = (nRx - 1) * 8; mcs <= ((7 * nRx) + (nRx - 1)); mcs++)
     {
-      for (uint8_t mcs = (nRx - 1) * 8; mcs <= ((7 * nRx) + (nRx - 1)); mcs++)
-        {
-          if (IsSupportedMcs (mcs) == false)
-            {
-              return (nRx - 1);
-            }
-        }
+      if (IsSupportedMcs(mcs) == false)
+      {
+        return (nRx - 1);
+      }
     }
+  }
   return 4;
 }
 
-uint8_t
-HtCapabilities::GetInformationFieldSize () const
+uint8_t HtCapabilities::GetInformationFieldSize() const
 {
   // we should not be here if HT is not supported
-  NS_ASSERT (m_htSupported > 0);
+  NS_ASSERT(m_htSupported > 0);
   return 26;
 }
 
-Buffer::Iterator
-HtCapabilities::Serialize (Buffer::Iterator i) const
+Buffer::Iterator HtCapabilities::Serialize(Buffer::Iterator i) const
 {
   if (m_htSupported < 1)
-    {
-      return i;
-    }
-  return WifiInformationElement::Serialize (i);
+  {
+    return i;
+  }
+  return WifiInformationElement::Serialize(i);
 }
 
-uint16_t
-HtCapabilities::GetSerializedSize () const
+uint16_t HtCapabilities::GetSerializedSize() const
 {
   if (m_htSupported < 1)
-    {
-      return 0;
-    }
-  return WifiInformationElement::GetSerializedSize ();
+  {
+    return 0;
+  }
+  return WifiInformationElement::GetSerializedSize();
 }
 
-uint16_t
-HtCapabilities::GetHtCapabilitiesInfo (void) const
+uint16_t HtCapabilities::GetHtCapabilitiesInfo(void) const
 {
   uint16_t val = 0;
   val |= m_ldpc & 0x01;
@@ -302,8 +276,7 @@ HtCapabilities::GetHtCapabilitiesInfo (void) const
   return val;
 }
 
-void
-HtCapabilities::SetHtCapabilitiesInfo (uint16_t ctrl)
+void HtCapabilities::SetHtCapabilitiesInfo(uint16_t ctrl)
 {
   m_ldpc = ctrl & 0x01;
   m_supportedChannelWidth = (ctrl >> 1) & 0x01;
@@ -321,16 +294,14 @@ HtCapabilities::SetHtCapabilitiesInfo (uint16_t ctrl)
   m_lsigProtectionSupport = (ctrl >> 15) & 0x01;
 }
 
-void
-HtCapabilities::SetAmpduParameters (uint8_t ctrl)
+void HtCapabilities::SetAmpduParameters(uint8_t ctrl)
 {
   m_maxAmpduLengthExponent = ctrl & 0x03;
   m_minMpduStartSpace = (ctrl >> 2) & 0x1b;
   m_ampduReserved = (ctrl >> 5) & 0xe0;
 }
 
-uint8_t
-HtCapabilities::GetAmpduParameters (void) const
+uint8_t HtCapabilities::GetAmpduParameters(void) const
 {
   uint8_t val = 0;
   val |= m_maxAmpduLengthExponent & 0x03;
@@ -339,20 +310,19 @@ HtCapabilities::GetAmpduParameters (void) const
   return val;
 }
 
-void
-HtCapabilities::SetSupportedMcsSet (uint64_t ctrl1, uint64_t ctrl2)
+void HtCapabilities::SetSupportedMcsSet(uint64_t ctrl1, uint64_t ctrl2)
 {
   for (uint64_t i = 0; i < 77; i++)
+  {
+    if (i < 64)
     {
-      if (i < 64)
-        {
-          m_rxMcsBitmask[i] = (ctrl1 >> i) & 0x01;
-        }
-      else
-        {
-          m_rxMcsBitmask[i] = (ctrl2 >> (i - 64)) & 0x01;
-        }
+      m_rxMcsBitmask[i] = (ctrl1 >> i) & 0x01;
     }
+    else
+    {
+      m_rxMcsBitmask[i] = (ctrl2 >> (i - 64)) & 0x01;
+    }
+  }
   m_reservedMcsSet1 = (ctrl2 >> 13) & 0x07;
   m_rxHighestSupportedDataRate = (ctrl2 >> 16) & 0x03ff;
   m_reservedMcsSet2 = (ctrl2 >> 26) & 0x3f;
@@ -363,20 +333,18 @@ HtCapabilities::SetSupportedMcsSet (uint64_t ctrl1, uint64_t ctrl2)
   m_reservedMcsSet3 = (ctrl2 >> 37) & 0x07ffffff;
 }
 
-uint64_t
-HtCapabilities::GetSupportedMcsSet1 (void) const
+uint64_t HtCapabilities::GetSupportedMcsSet1(void) const
 {
   uint64_t val = 0;
   for (uint64_t i = 63; i > 0; i--)
-    {
-      val = (val << 1) | (m_rxMcsBitmask[i] & 0x01);
-    }
+  {
+    val = (val << 1) | (m_rxMcsBitmask[i] & 0x01);
+  }
   val = (val << 1) | (m_rxMcsBitmask[0] & 0x01);
   return val;
 }
 
-uint64_t
-HtCapabilities::GetSupportedMcsSet2 (void) const
+uint64_t HtCapabilities::GetSupportedMcsSet2(void) const
 {
   uint64_t val = 0;
   val = val | (m_reservedMcsSet3 & 0x07ffffff);
@@ -389,14 +357,13 @@ HtCapabilities::GetSupportedMcsSet2 (void) const
   val = (val << 3) | (m_reservedMcsSet1 & 0x07);
 
   for (uint64_t i = 13; i > 0; i--)
-    {
-      val = (val << 1) | (m_rxMcsBitmask[i + 63] & 0x01);
-    }
+  {
+    val = (val << 1) | (m_rxMcsBitmask[i + 63] & 0x01);
+  }
   return val;
 }
 
-uint16_t
-HtCapabilities::GetExtendedHtCapabilities (void) const
+uint16_t HtCapabilities::GetExtendedHtCapabilities(void) const
 {
   uint16_t val = 0;
   val |= m_pco & 0x01;
@@ -409,8 +376,7 @@ HtCapabilities::GetExtendedHtCapabilities (void) const
   return val;
 }
 
-void
-HtCapabilities::SetExtendedHtCapabilities (uint16_t ctrl)
+void HtCapabilities::SetExtendedHtCapabilities(uint16_t ctrl)
 {
   m_pco = ctrl & 0x01;
   m_pcoTransitionTime = (ctrl >> 1) & 0x03;
@@ -421,8 +387,7 @@ HtCapabilities::SetExtendedHtCapabilities (uint16_t ctrl)
   m_reservedExtendedCapabilities2 = (ctrl >> 12) & 0x0f;
 }
 
-uint32_t
-HtCapabilities::GetTxBfCapabilities (void) const
+uint32_t HtCapabilities::GetTxBfCapabilities(void) const
 {
   uint32_t val = 0;
   val |= m_implicitRxBfCapable & 0x01;
@@ -448,8 +413,7 @@ HtCapabilities::GetTxBfCapabilities (void) const
   return val;
 }
 
-void
-HtCapabilities::SetTxBfCapabilities (uint32_t ctrl)
+void HtCapabilities::SetTxBfCapabilities(uint32_t ctrl)
 {
   m_implicitRxBfCapable = ctrl & 0x01;
   m_rxStaggeredSoundingCapable = (ctrl >> 1) & 0x01;
@@ -473,8 +437,7 @@ HtCapabilities::SetTxBfCapabilities (uint32_t ctrl)
   m_reservedTxBf = (ctrl >> 29) & 0x07;
 }
 
-uint8_t
-HtCapabilities::GetAntennaSelectionCapabilities (void) const
+uint8_t HtCapabilities::GetAntennaSelectionCapabilities(void) const
 {
   uint8_t val = 0;
   val |= m_antennaSelectionCapability & 0x01;
@@ -488,8 +451,7 @@ HtCapabilities::GetAntennaSelectionCapabilities (void) const
   return val;
 }
 
-void
-HtCapabilities::SetAntennaSelectionCapabilities (uint8_t ctrl)
+void HtCapabilities::SetAntennaSelectionCapabilities(uint8_t ctrl)
 {
   m_antennaSelectionCapability = ctrl & 0x01;
   m_explicitCsiFeedbackBasedTxASelCapable = (ctrl >> 1) & 0x01;
@@ -501,51 +463,48 @@ HtCapabilities::SetAntennaSelectionCapabilities (uint8_t ctrl)
   m_reservedASel = (ctrl >> 7) & 0x01;
 }
 
-void
-HtCapabilities::SerializeInformationField (Buffer::Iterator start) const
+void HtCapabilities::SerializeInformationField(Buffer::Iterator start) const
 {
   if (m_htSupported == 1)
-    {
-      // write the corresponding value for each bit
-      start.WriteHtolsbU16 (GetHtCapabilitiesInfo ());
-      start.WriteU8 (GetAmpduParameters ());
-      start.WriteHtolsbU64 (GetSupportedMcsSet1 ());
-      start.WriteHtolsbU64 (GetSupportedMcsSet2 ());
-      start.WriteU16 (GetExtendedHtCapabilities ());
-      start.WriteU32 (GetTxBfCapabilities ());
-      start.WriteU8 (GetAntennaSelectionCapabilities ());
-    }
+  {
+    // write the corresponding value for each bit
+    start.WriteHtolsbU16(GetHtCapabilitiesInfo());
+    start.WriteU8(GetAmpduParameters());
+    start.WriteHtolsbU64(GetSupportedMcsSet1());
+    start.WriteHtolsbU64(GetSupportedMcsSet2());
+    start.WriteU16(GetExtendedHtCapabilities());
+    start.WriteU32(GetTxBfCapabilities());
+    start.WriteU8(GetAntennaSelectionCapabilities());
+  }
 }
 
-uint8_t
-HtCapabilities::DeserializeInformationField (Buffer::Iterator start, uint8_t length)
+uint8_t HtCapabilities::DeserializeInformationField(Buffer::Iterator start, uint8_t length)
 {
   Buffer::Iterator i = start;
-  uint16_t htinfo = i.ReadLsbtohU16 ();
-  uint8_t ampduparam = i.ReadU8 ();
-  uint64_t mcsset1 = i.ReadLsbtohU64 ();
-  uint64_t mcsset2 = i.ReadLsbtohU64 ();
-  uint16_t extendedcapabilities = i.ReadU16 ();
-  uint32_t txbfcapabilities = i.ReadU32 ();
-  uint8_t aselcapabilities = i.ReadU8 ();
-  SetHtCapabilitiesInfo (htinfo);
-  SetAmpduParameters (ampduparam);
-  SetSupportedMcsSet (mcsset1, mcsset2);
-  SetExtendedHtCapabilities (extendedcapabilities);
-  SetTxBfCapabilities (txbfcapabilities);
-  SetAntennaSelectionCapabilities (aselcapabilities);
+  uint16_t htinfo = i.ReadLsbtohU16();
+  uint8_t ampduparam = i.ReadU8();
+  uint64_t mcsset1 = i.ReadLsbtohU64();
+  uint64_t mcsset2 = i.ReadLsbtohU64();
+  uint16_t extendedcapabilities = i.ReadU16();
+  uint32_t txbfcapabilities = i.ReadU32();
+  uint8_t aselcapabilities = i.ReadU8();
+  SetHtCapabilitiesInfo(htinfo);
+  SetAmpduParameters(ampduparam);
+  SetSupportedMcsSet(mcsset1, mcsset2);
+  SetExtendedHtCapabilities(extendedcapabilities);
+  SetTxBfCapabilities(txbfcapabilities);
+  SetAntennaSelectionCapabilities(aselcapabilities);
   return length;
 }
 
-std::ostream&
-operator<< (std::ostream& os, const HtCapabilities& htcapabilities)
+std::ostream& operator<<(std::ostream& os, const HtCapabilities& htcapabilities)
 {
-  os << bool (htcapabilities.GetLdpc ()) << "|" << bool (htcapabilities.GetSupportedChannelWidth ())
-     << "|" << bool (htcapabilities.GetShortGuardInterval20 ()) << "|";
+  os << bool(htcapabilities.GetLdpc()) << "|" << bool(htcapabilities.GetSupportedChannelWidth())
+     << "|" << bool(htcapabilities.GetShortGuardInterval20()) << "|";
   for (uint8_t i = 0; i < MAX_SUPPORTED_MCS; i++)
-    {
-      os << htcapabilities.IsSupportedMcs (i) << " ";
-    }
+  {
+    os << htcapabilities.IsSupportedMcs(i) << " ";
+  }
   return os;
 }
 

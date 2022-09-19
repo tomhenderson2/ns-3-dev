@@ -45,7 +45,7 @@ public:
    * to set up simulations with udp-client-server application.
    *
    */
-  UdpServerHelper ();
+  UdpServerHelper();
 
   /**
    * Create UdpServerHelper which will make life easier for people trying
@@ -53,7 +53,7 @@ public:
    *
    * \param port The port the server will wait on for incoming packets
    */
-  UdpServerHelper (uint16_t port);
+  UdpServerHelper(uint16_t port);
 
   /**
    * Record an attribute to be set in each Application after it is is created.
@@ -61,7 +61,7 @@ public:
    * \param name the name of the attribute to set
    * \param value the value of the attribute to set
    */
-  void SetAttribute (std::string name, const AttributeValue& value);
+  void SetAttribute(std::string name, const AttributeValue& value);
 
   /**
    * Create one UDP server application on each of the Nodes in the
@@ -72,7 +72,7 @@ public:
    * \returns The applications created, one Application per Node in the
    *          NodeContainer.
    */
-  ApplicationContainer Install (NodeContainer c);
+  ApplicationContainer Install(NodeContainer c);
 
   /**
    * \brief Return the last created server.
@@ -81,7 +81,7 @@ public:
    *
    * \returns a Ptr to the last created server application
    */
-  Ptr<UdpServer> GetServer (void);
+  Ptr<UdpServer> GetServer(void);
 
 private:
   ObjectFactory m_factory; //!< Object factory.
@@ -102,7 +102,7 @@ public:
    * to set up simulations with udp-client-server.
    *
    */
-  UdpClientHelper ();
+  UdpClientHelper();
 
   /**
    *  Create UdpClientHelper which will make life easier for people trying
@@ -114,7 +114,7 @@ public:
    * \param port The port number of the remote UDP server
    */
 
-  UdpClientHelper (Address ip, uint16_t port);
+  UdpClientHelper(Address ip, uint16_t port);
   /**
    *  Create UdpClientHelper which will make life easier for people trying
    * to set up simulations with udp-client-server. Use this variant with
@@ -124,7 +124,7 @@ public:
    * \param addr The address of the remote UDP server
    */
 
-  UdpClientHelper (Address addr);
+  UdpClientHelper(Address addr);
 
   /**
    * Record an attribute to be set in each Application after it is is created.
@@ -132,7 +132,7 @@ public:
    * \param name the name of the attribute to set
    * \param value the value of the attribute to set
    */
-  void SetAttribute (std::string name, const AttributeValue& value);
+  void SetAttribute(std::string name, const AttributeValue& value);
 
   /**
    * \param c the nodes
@@ -141,7 +141,7 @@ public:
    *
    * \returns the applications created, one application per input node.
    */
-  ApplicationContainer Install (NodeContainer c);
+  ApplicationContainer Install(NodeContainer c);
 
 private:
   ObjectFactory m_factory; //!< Object factory.
@@ -167,7 +167,7 @@ public:
    * to set up simulations with udp-client-server.
    *
    */
-  UdpTraceClientHelper ();
+  UdpTraceClientHelper();
 
   /**
    * Create UdpTraceClientHelper which will make life easier for people trying
@@ -179,7 +179,7 @@ public:
    * \param port The port number of the remote UDP server
    * \param filename the file from which packet traces will be loaded
    */
-  UdpTraceClientHelper (Address ip, uint16_t port, std::string filename);
+  UdpTraceClientHelper(Address ip, uint16_t port, std::string filename);
   /**
    * Create UdpTraceClientHelper which will make life easier for people trying
    * to set up simulations with udp-client-server. Use this variant with
@@ -189,7 +189,7 @@ public:
    * \param addr The address of the remote UDP server
    * \param filename the file from which packet traces will be loaded
    */
-  UdpTraceClientHelper (Address addr, std::string filename);
+  UdpTraceClientHelper(Address addr, std::string filename);
 
   /**
    * Record an attribute to be set in each Application after it is is created.
@@ -197,7 +197,7 @@ public:
    * \param name the name of the attribute to set
    * \param value the value of the attribute to set
    */
-  void SetAttribute (std::string name, const AttributeValue& value);
+  void SetAttribute(std::string name, const AttributeValue& value);
 
   /**
    * \param c the nodes
@@ -206,7 +206,7 @@ public:
    *
    * \returns the applications created, one application per input node.
    */
-  ApplicationContainer Install (NodeContainer c);
+  ApplicationContainer Install(NodeContainer c);
 
 private:
   ObjectFactory m_factory; //!< Object factory.

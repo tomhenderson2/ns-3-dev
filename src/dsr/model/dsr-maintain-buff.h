@@ -61,41 +61,40 @@ struct LinkKey
    * \param o object to compare
    * \return true if equal
    */
-  bool
-  operator<(const LinkKey& o) const
+  bool operator<(const LinkKey& o) const
   {
     if (m_source < o.m_source)
-      {
-        return true;
-      }
+    {
+      return true;
+    }
     if (o.m_source < m_source)
-      {
-        return false;
-      }
+    {
+      return false;
+    }
     if (m_destination < o.m_destination)
-      {
-        return true;
-      }
+    {
+      return true;
+    }
     if (o.m_destination < m_destination)
-      {
-        return false;
-      }
+    {
+      return false;
+    }
     if (m_ourAdd < o.m_ourAdd)
-      {
-        return true;
-      }
+    {
+      return true;
+    }
     if (o.m_ourAdd < m_ourAdd)
-      {
-        return false;
-      }
+    {
+      return false;
+    }
     if (m_nextHop < o.m_nextHop)
-      {
-        return true;
-      }
+    {
+      return true;
+    }
     if (o.m_nextHop < m_nextHop)
-      {
-        return false;
-      }
+    {
+      return false;
+    }
     return false;
   }
 };
@@ -114,49 +113,48 @@ struct NetworkKey
    * \param o object to compare
    * \return true if equal
    */
-  bool
-  operator<(const NetworkKey& o) const
+  bool operator<(const NetworkKey& o) const
   {
     if (m_ackId < o.m_ackId)
-      {
-        return true;
-      }
+    {
+      return true;
+    }
     if (o.m_ackId < m_ackId)
-      {
-        return false;
-      }
+    {
+      return false;
+    }
     if (m_source < o.m_source)
-      {
-        return true;
-      }
+    {
+      return true;
+    }
     if (o.m_source < m_source)
-      {
-        return false;
-      }
+    {
+      return false;
+    }
     if (m_destination < o.m_destination)
-      {
-        return true;
-      }
+    {
+      return true;
+    }
     if (o.m_destination < m_destination)
-      {
-        return false;
-      }
+    {
+      return false;
+    }
     if (m_ourAdd < o.m_ourAdd)
-      {
-        return true;
-      }
+    {
+      return true;
+    }
     if (o.m_ourAdd < m_ourAdd)
-      {
-        return false;
-      }
+    {
+      return false;
+    }
     if (m_nextHop < o.m_nextHop)
-      {
-        return true;
-      }
+    {
+      return true;
+    }
     if (o.m_nextHop < m_nextHop)
-      {
-        return false;
-      }
+    {
+      return false;
+    }
     return false;
   }
 };
@@ -174,41 +172,40 @@ struct PassiveKey
    * \param o is the object to compare
    * \return true if equal
    */
-  bool
-  operator<(const PassiveKey& o) const
+  bool operator<(const PassiveKey& o) const
   {
     if (m_ackId < o.m_ackId)
-      {
-        return true;
-      }
+    {
+      return true;
+    }
     if (o.m_ackId < m_ackId)
-      {
-        return false;
-      }
+    {
+      return false;
+    }
     if (m_source < o.m_source)
-      {
-        return true;
-      }
+    {
+      return true;
+    }
     if (o.m_source < m_source)
-      {
-        return false;
-      }
+    {
+      return false;
+    }
     if (m_destination < o.m_destination)
-      {
-        return true;
-      }
+    {
+      return true;
+    }
     if (o.m_destination < m_destination)
-      {
-        return false;
-      }
+    {
+      return false;
+    }
     if (m_segsLeft < o.m_segsLeft)
-      {
-        return true;
-      }
+    {
+      return true;
+    }
     if (o.m_segsLeft < m_segsLeft)
-      {
-        return false;
-      }
+    {
+      return false;
+    }
     return false;
   }
 };
@@ -232,22 +229,22 @@ public:
    * \param segs number of segments left
    * \param exp expiration time
    */
-  DsrMaintainBuffEntry (Ptr<const Packet> pa = 0,
-                        Ipv4Address us = Ipv4Address (),
-                        Ipv4Address n = Ipv4Address (),
-                        Ipv4Address s = Ipv4Address (),
-                        Ipv4Address dst = Ipv4Address (),
-                        uint16_t ackId = 0,
-                        uint8_t segs = 0,
-                        Time exp = Simulator::Now ())
-      : m_packet (pa),
-        m_ourAdd (us),
-        m_nextHop (n),
-        m_src (s),
-        m_dst (dst),
-        m_ackId (ackId),
-        m_segsLeft (segs),
-        m_expire (exp + Simulator::Now ())
+  DsrMaintainBuffEntry(Ptr<const Packet> pa = 0,
+                       Ipv4Address us = Ipv4Address(),
+                       Ipv4Address n = Ipv4Address(),
+                       Ipv4Address s = Ipv4Address(),
+                       Ipv4Address dst = Ipv4Address(),
+                       uint16_t ackId = 0,
+                       uint8_t segs = 0,
+                       Time exp = Simulator::Now())
+      : m_packet(pa),
+        m_ourAdd(us),
+        m_nextHop(n),
+        m_src(s),
+        m_dst(dst),
+        m_ackId(ackId),
+        m_segsLeft(segs),
+        m_expire(exp + Simulator::Now())
   {
   }
 
@@ -256,8 +253,7 @@ public:
    * Get packet
    * \returns the current packet
    */
-  Ptr<const Packet>
-  GetPacket () const
+  Ptr<const Packet> GetPacket() const
   {
     return m_packet;
   }
@@ -266,8 +262,7 @@ public:
    * Set packet
    * \param p the current packet
    */
-  void
-  SetPacket (Ptr<const Packet> p)
+  void SetPacket(Ptr<const Packet> p)
   {
     m_packet = p;
   }
@@ -276,8 +271,7 @@ public:
    * Get local address of entry
    * \returns the local IP address
    */
-  Ipv4Address
-  GetOurAdd () const
+  Ipv4Address GetOurAdd() const
   {
     return m_ourAdd;
   }
@@ -286,8 +280,7 @@ public:
    * Set local address of entry
    * \param us the local IP address
    */
-  void
-  SetOurAdd (Ipv4Address us)
+  void SetOurAdd(Ipv4Address us)
   {
     m_ourAdd = us;
   }
@@ -296,8 +289,7 @@ public:
    * Get next hop of entry
    * \returns the IP address for the next hop
    */
-  Ipv4Address
-  GetNextHop () const
+  Ipv4Address GetNextHop() const
   {
     return m_nextHop;
   }
@@ -306,8 +298,7 @@ public:
    * Set next hop of entry
    * \param n the next hop IP address
    */
-  void
-  SetNextHop (Ipv4Address n)
+  void SetNextHop(Ipv4Address n)
   {
     m_nextHop = n;
   }
@@ -316,8 +307,7 @@ public:
    * Get destination address
    * \returns the destination IP address
    */
-  Ipv4Address
-  GetDst () const
+  Ipv4Address GetDst() const
   {
     return m_dst;
   }
@@ -326,8 +316,7 @@ public:
    * Set destination address
    * \param n the destination IP address
    */
-  void
-  SetDst (Ipv4Address n)
+  void SetDst(Ipv4Address n)
   {
     m_dst = n;
   }
@@ -336,8 +325,7 @@ public:
    * Get source address
    * \returns the source IP address
    */
-  Ipv4Address
-  GetSrc () const
+  Ipv4Address GetSrc() const
   {
     return m_src;
   }
@@ -346,8 +334,7 @@ public:
    * Set source address
    * \param s the source IP address
    */
-  void
-  SetSrc (Ipv4Address s)
+  void SetSrc(Ipv4Address s)
   {
     m_src = s;
   }
@@ -356,8 +343,7 @@ public:
    * Get acknowledge ID
    * \returns the acknowledge ID
    */
-  uint16_t
-  GetAckId () const
+  uint16_t GetAckId() const
   {
     return m_ackId;
   }
@@ -366,8 +352,7 @@ public:
    * Set acknowledge ID
    * \param ackId the acknowledge ID
    */
-  void
-  SetAckId (uint16_t ackId)
+  void SetAckId(uint16_t ackId)
   {
     m_ackId = ackId;
   }
@@ -376,8 +361,7 @@ public:
    * Get segments left
    * \returns the number of segments left
    */
-  uint8_t
-  GetSegsLeft () const
+  uint8_t GetSegsLeft() const
   {
     return m_segsLeft;
   }
@@ -386,8 +370,7 @@ public:
    * Set segments left
    * \param segs the number of segments left
    */
-  void
-  SetSegsLeft (uint8_t segs)
+  void SetSegsLeft(uint8_t segs)
   {
     m_segsLeft = segs;
   }
@@ -396,20 +379,18 @@ public:
    * Set expiration time
    * \param exp the expire time
    */
-  void
-  SetExpireTime (Time exp)
+  void SetExpireTime(Time exp)
   {
-    m_expire = exp + Simulator::Now ();
+    m_expire = exp + Simulator::Now();
   }
 
   /**
    * Get expiration time
    * \returns the expiration time
    */
-  Time
-  GetExpireTime () const
+  Time GetExpireTime() const
   {
-    return m_expire - Simulator::Now ();
+    return m_expire - Simulator::Now();
   }
 
 private:
@@ -442,36 +423,35 @@ public:
   /**
    * Default constructor
    */
-  DsrMaintainBuffer ()
+  DsrMaintainBuffer()
   {
   }
 
   /// Push entry in queue, if there is no entry with the same packet and destination address in
   /// queue. \param entry Maintain Buffer Entry \return true on success adding the Entry.
-  bool Enqueue (DsrMaintainBuffEntry& entry);
+  bool Enqueue(DsrMaintainBuffEntry& entry);
   /// Return first found (the earliest) entry for given destination
   /// \param [in] dst Entry destination
   /// \param [out] entry The Entry found (if any).
   /// \return true on success
-  bool Dequeue (Ipv4Address dst, DsrMaintainBuffEntry& entry);
+  bool Dequeue(Ipv4Address dst, DsrMaintainBuffEntry& entry);
   /// Remove all packets with next hop IP address dst
   /// \param nextHop Next hop in the route.
-  void DropPacketWithNextHop (Ipv4Address nextHop);
+  void DropPacketWithNextHop(Ipv4Address nextHop);
   /// Finds whether a packet with next hop dst exists in the queue
   /// \param nextHop Next hop in the route.
   /// \return true if there is a packet directed to the next hop.
-  bool Find (Ipv4Address nextHop);
+  bool Find(Ipv4Address nextHop);
   /// Number of entries
   /// \return The number of entries.
-  uint32_t GetSize ();
+  uint32_t GetSize();
 
   // Fields
   /**
    * Get maximum queue length
    * \returns the maximum queue length
    */
-  uint32_t
-  GetMaxQueueLen () const
+  uint32_t GetMaxQueueLen() const
   {
     return m_maxLen;
   }
@@ -480,8 +460,7 @@ public:
    * Set maximum queue length
    * \param len the maximum queue length
    */
-  void
-  SetMaxQueueLen (uint32_t len)
+  void SetMaxQueueLen(uint32_t len)
   {
     m_maxLen = len;
   }
@@ -490,8 +469,7 @@ public:
    * Get maintain buffer timeout
    * \returns the maintain buffer timeout
    */
-  Time
-  GetMaintainBufferTimeout () const
+  Time GetMaintainBufferTimeout() const
   {
     return m_maintainBufferTimeout;
   }
@@ -500,8 +478,7 @@ public:
    * Set maintain buffer timeout
    * \param t the maintain buffer timeoout
    */
-  void
-  SetMaintainBufferTimeout (Time t)
+  void SetMaintainBufferTimeout(Time t)
   {
     m_maintainBufferTimeout = t;
   }
@@ -511,19 +488,19 @@ public:
   /// that entry is removed. Further entries are NOT checked. This could be a bug.
   /// \param entry The Entry to check
   /// \return true if an Entry was found and removed.
-  bool AllEqual (DsrMaintainBuffEntry& entry);
+  bool AllEqual(DsrMaintainBuffEntry& entry);
   /// Verify if the maintain buffer entry is the same in every field for link ack
   /// \param entry The Entry to check
   /// \return true if an Entry was found and removed.
-  bool LinkEqual (DsrMaintainBuffEntry& entry);
+  bool LinkEqual(DsrMaintainBuffEntry& entry);
   /// Verify if the maintain buffer entry is the same in every field for network ack
   /// \param entry The Entry to check
   /// \return true if an Entry was found and removed.
-  bool NetworkEqual (DsrMaintainBuffEntry& entry);
+  bool NetworkEqual(DsrMaintainBuffEntry& entry);
   /// Verify if the maintain buffer entry is the same in every field for promiscuous ack
   /// \param entry The Entry to check
   /// \return true if an Entry was found and removed.
-  bool PromiscEqual (DsrMaintainBuffEntry& entry);
+  bool PromiscEqual(DsrMaintainBuffEntry& entry);
 
 private:
   /// The vector of maintain buffer entries
@@ -531,7 +508,7 @@ private:
   /// The vector of network keys
   std::vector<NetworkKey> m_allNetworkKey;
   /// Remove all expired entries
-  void Purge ();
+  void Purge();
   /// The maximum number of packets that we allow a routing protocol to buffer.
   uint32_t m_maxLen;
   /// The maximum period of time that a routing protocol is allowed to buffer a packet for, seconds.

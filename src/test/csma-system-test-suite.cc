@@ -59,34 +59,33 @@ using namespace ns3;
 class CsmaBridgeTestCase : public TestCase
 {
 public:
-  CsmaBridgeTestCase ();
-  virtual ~CsmaBridgeTestCase ();
+  CsmaBridgeTestCase();
+  virtual ~CsmaBridgeTestCase();
 
 private:
-  virtual void DoRun (void);
+  virtual void DoRun(void);
 
   /**
    * Sink called when a packet is received.
    * \param p Received packet (unused).
    * \param ad Sender's address (uused).
    */
-  void SinkRx (Ptr<const Packet> p, const Address& ad);
+  void SinkRx(Ptr<const Packet> p, const Address& ad);
   uint32_t m_count; //!< Counter of received packets.
 };
 
 // Add some help text to this case to describe what it is intended to test
-CsmaBridgeTestCase::CsmaBridgeTestCase ()
-    : TestCase ("Bridge example for Carrier Sense Multiple Access (CSMA) networks"),
-      m_count (0)
+CsmaBridgeTestCase::CsmaBridgeTestCase()
+    : TestCase("Bridge example for Carrier Sense Multiple Access (CSMA) networks"),
+      m_count(0)
 {
 }
 
-CsmaBridgeTestCase::~CsmaBridgeTestCase ()
+CsmaBridgeTestCase::~CsmaBridgeTestCase()
 {
 }
 
-void
-CsmaBridgeTestCase::SinkRx (Ptr<const Packet> p, const Address& ad)
+void CsmaBridgeTestCase::SinkRx(Ptr<const Packet> p, const Address& ad)
 {
   m_count++;
 }
@@ -103,40 +102,39 @@ CsmaBridgeTestCase::SinkRx (Ptr<const Packet> p, const Address& ad)
 //
 // - CBR/UDP test flow from n0 to n1; test that packets received on n1
 //
-void
-CsmaBridgeTestCase::DoRun (void)
+void CsmaBridgeTestCase::DoRun(void)
 {
   NodeContainer terminals;
-  terminals.Create (4);
+  terminals.Create(4);
 
   NodeContainer csmaSwitch;
-  csmaSwitch.Create (1);
+  csmaSwitch.Create(1);
 
   CsmaHelper csma;
-  csma.SetChannelAttribute ("DataRate", DataRateValue (5000000));
-  csma.SetChannelAttribute ("Delay", TimeValue (MilliSeconds (2)));
+  csma.SetChannelAttribute("DataRate", DataRateValue(5000000));
+  csma.SetChannelAttribute("Delay", TimeValue(MilliSeconds(2)));
 
   NetDeviceContainer terminalDevices;
   NetDeviceContainer switchDevices;
 
   for (int i = 0; i < 4; i++)
-    {
-      NetDeviceContainer link = csma.Install (NodeContainer (terminals.Get (i), csmaSwitch));
-      terminalDevices.Add (link.Get (0));
-      switchDevices.Add (link.Get (1));
-    }
+  {
+    NetDeviceContainer link = csma.Install(NodeContainer(terminals.Get(i), csmaSwitch));
+    terminalDevices.Add(link.Get(0));
+    switchDevices.Add(link.Get(1));
+  }
 
   // Create the bridge netdevice, which will do the packet switching
-  Ptr<Node> switchNode = csmaSwitch.Get (0);
+  Ptr<Node> switchNode = csmaSwitch.Get(0);
   BridgeHelper bridge;
-  bridge.Install (switchNode, switchDevices);
+  bridge.Install(switchNode, switchDevices);
 
   InternetStackHelper internet;
-  internet.Install (terminals);
+  internet.Install(terminals);
 
   Ipv4AddressHelper ipv4;
-  ipv4.SetBase ("10.1.1.0", "255.255.255.0");
-  ipv4.Assign (terminalDevices);
+  ipv4.SetBase("10.1.1.0", "255.255.255.0");
+  ipv4.Assign(terminalDevices);
 
   uint16_t port = 9; // Discard port (RFC 863)
 
@@ -144,28 +142,28 @@ CsmaBridgeTestCase::DoRun (void)
   //
   // Make packets be sent about every DefaultPacketSize / DataRate =
   // 4096 bits / (5000 bits/second) = 0.82 second.
-  OnOffHelper onoff ("ns3::UdpSocketFactory",
-                     Address (InetSocketAddress (Ipv4Address ("10.1.1.2"), port)));
-  onoff.SetConstantRate (DataRate (5000));
+  OnOffHelper onoff("ns3::UdpSocketFactory",
+                    Address(InetSocketAddress(Ipv4Address("10.1.1.2"), port)));
+  onoff.SetConstantRate(DataRate(5000));
 
-  ApplicationContainer app = onoff.Install (terminals.Get (0));
-  app.Start (Seconds (1.0));
-  app.Stop (Seconds (10.0));
+  ApplicationContainer app = onoff.Install(terminals.Get(0));
+  app.Start(Seconds(1.0));
+  app.Stop(Seconds(10.0));
 
-  PacketSinkHelper sink ("ns3::UdpSocketFactory",
-                         Address (InetSocketAddress (Ipv4Address::GetAny (), port)));
-  app = sink.Install (terminals.Get (1));
-  app.Start (Seconds (0.0));
+  PacketSinkHelper sink("ns3::UdpSocketFactory",
+                        Address(InetSocketAddress(Ipv4Address::GetAny(), port)));
+  app = sink.Install(terminals.Get(1));
+  app.Start(Seconds(0.0));
 
   // Trace receptions
-  Config::ConnectWithoutContext ("/NodeList/1/ApplicationList/0/$ns3::PacketSink/Rx",
-                                 MakeCallback (&CsmaBridgeTestCase::SinkRx, this));
+  Config::ConnectWithoutContext("/NodeList/1/ApplicationList/0/$ns3::PacketSink/Rx",
+                                MakeCallback(&CsmaBridgeTestCase::SinkRx, this));
 
-  Simulator::Run ();
-  Simulator::Destroy ();
+  Simulator::Run();
+  Simulator::Destroy();
 
   // We should have sent and received 10 packets
-  NS_TEST_ASSERT_MSG_EQ (m_count, 10, "Bridge should have passed 10 packets");
+  NS_TEST_ASSERT_MSG_EQ(m_count, 10, "Bridge should have passed 10 packets");
 }
 
 /**
@@ -176,11 +174,11 @@ CsmaBridgeTestCase::DoRun (void)
 class CsmaBroadcastTestCase : public TestCase
 {
 public:
-  CsmaBroadcastTestCase ();
-  virtual ~CsmaBroadcastTestCase ();
+  CsmaBroadcastTestCase();
+  virtual ~CsmaBroadcastTestCase();
 
 private:
-  virtual void DoRun (void);
+  virtual void DoRun(void);
 
   /**
    * Sink called when a packet is received by a node.
@@ -188,15 +186,15 @@ private:
    * \param ad Sender's address (uused).
    * @{
    */
-  void SinkRxNode1 (Ptr<const Packet> p, const Address& ad);
-  void SinkRxNode2 (Ptr<const Packet> p, const Address& ad);
+  void SinkRxNode1(Ptr<const Packet> p, const Address& ad);
+  void SinkRxNode2(Ptr<const Packet> p, const Address& ad);
   /** @} */
 
   /**
    * Sink called when a packet is dropped.
    * \param p Received packet (unused).
    */
-  void DropEvent (Ptr<const Packet> p);
+  void DropEvent(Ptr<const Packet> p);
 
   uint32_t m_countNode1; //!< Counter of received packets on node 1.
   uint32_t m_countNode2; //!< Counter of received packets on node 2.
@@ -204,32 +202,29 @@ private:
 };
 
 // Add some help text to this case to describe what it is intended to test
-CsmaBroadcastTestCase::CsmaBroadcastTestCase ()
-    : TestCase ("Broadcast example for Carrier Sense Multiple Access (CSMA) networks"),
-      m_countNode1 (0),
-      m_countNode2 (0),
-      m_drops (0)
+CsmaBroadcastTestCase::CsmaBroadcastTestCase()
+    : TestCase("Broadcast example for Carrier Sense Multiple Access (CSMA) networks"),
+      m_countNode1(0),
+      m_countNode2(0),
+      m_drops(0)
 {
 }
 
-CsmaBroadcastTestCase::~CsmaBroadcastTestCase ()
+CsmaBroadcastTestCase::~CsmaBroadcastTestCase()
 {
 }
 
-void
-CsmaBroadcastTestCase::SinkRxNode1 (Ptr<const Packet> p, const Address& ad)
+void CsmaBroadcastTestCase::SinkRxNode1(Ptr<const Packet> p, const Address& ad)
 {
   m_countNode1++;
 }
 
-void
-CsmaBroadcastTestCase::SinkRxNode2 (Ptr<const Packet> p, const Address& ad)
+void CsmaBroadcastTestCase::SinkRxNode2(Ptr<const Packet> p, const Address& ad)
 {
   m_countNode2++;
 }
 
-void
-CsmaBroadcastTestCase::DropEvent (Ptr<const Packet> p)
+void CsmaBroadcastTestCase::DropEvent(Ptr<const Packet> p)
 {
   m_drops++;
 }
@@ -247,29 +242,28 @@ CsmaBroadcastTestCase::DropEvent (Ptr<const Packet> p)
 //   n0 originates UDP broadcast to 255.255.255.255/discard port, which
 //   is replicated and received on both n1 and n2
 //
-void
-CsmaBroadcastTestCase::DoRun (void)
+void CsmaBroadcastTestCase::DoRun(void)
 {
   NodeContainer c;
-  c.Create (3);
-  NodeContainer c0 = NodeContainer (c.Get (0), c.Get (1));
-  NodeContainer c1 = NodeContainer (c.Get (0), c.Get (2));
+  c.Create(3);
+  NodeContainer c0 = NodeContainer(c.Get(0), c.Get(1));
+  NodeContainer c1 = NodeContainer(c.Get(0), c.Get(2));
 
   CsmaHelper csma;
-  csma.SetChannelAttribute ("DataRate", DataRateValue (DataRate (5000000)));
-  csma.SetChannelAttribute ("Delay", TimeValue (MilliSeconds (2)));
+  csma.SetChannelAttribute("DataRate", DataRateValue(DataRate(5000000)));
+  csma.SetChannelAttribute("Delay", TimeValue(MilliSeconds(2)));
 
-  NetDeviceContainer n0 = csma.Install (c0);
-  NetDeviceContainer n1 = csma.Install (c1);
+  NetDeviceContainer n0 = csma.Install(c0);
+  NetDeviceContainer n1 = csma.Install(c1);
 
   InternetStackHelper internet;
-  internet.Install (c);
+  internet.Install(c);
 
   Ipv4AddressHelper ipv4;
-  ipv4.SetBase ("10.1.0.0", "255.255.255.0");
-  ipv4.Assign (n0);
-  ipv4.SetBase ("192.168.1.0", "255.255.255.0");
-  ipv4.Assign (n1);
+  ipv4.SetBase("10.1.0.0", "255.255.255.0");
+  ipv4.Assign(n0);
+  ipv4.SetBase("192.168.1.0", "255.255.255.0");
+  ipv4.Assign(n1);
 
   // RFC 863 discard port ("9") indicates packet should be thrown away
   // by the system.  We allow this silent discard to be overridden
@@ -280,35 +274,35 @@ CsmaBroadcastTestCase::DoRun (void)
   //
   // Make packets be sent about every DefaultPacketSize / DataRate =
   // 4096 bits / (5000 bits/second) = 0.82 second.
-  OnOffHelper onoff ("ns3::UdpSocketFactory",
-                     Address (InetSocketAddress (Ipv4Address ("255.255.255.255"), port)));
-  onoff.SetConstantRate (DataRate (5000));
+  OnOffHelper onoff("ns3::UdpSocketFactory",
+                    Address(InetSocketAddress(Ipv4Address("255.255.255.255"), port)));
+  onoff.SetConstantRate(DataRate(5000));
 
-  ApplicationContainer app = onoff.Install (c0.Get (0));
+  ApplicationContainer app = onoff.Install(c0.Get(0));
   // Start the application
-  app.Start (Seconds (1.0));
-  app.Stop (Seconds (10.0));
+  app.Start(Seconds(1.0));
+  app.Stop(Seconds(10.0));
 
   // Create an optional packet sink to receive these packets
-  PacketSinkHelper sink ("ns3::UdpSocketFactory",
-                         Address (InetSocketAddress (Ipv4Address::GetAny (), port)));
-  app = sink.Install (c0.Get (1));
-  app.Add (sink.Install (c1.Get (1)));
-  app.Start (Seconds (1.0));
-  app.Stop (Seconds (10.0));
+  PacketSinkHelper sink("ns3::UdpSocketFactory",
+                        Address(InetSocketAddress(Ipv4Address::GetAny(), port)));
+  app = sink.Install(c0.Get(1));
+  app.Add(sink.Install(c1.Get(1)));
+  app.Start(Seconds(1.0));
+  app.Stop(Seconds(10.0));
 
   // Trace receptions
-  Config::ConnectWithoutContext ("/NodeList/1/ApplicationList/0/$ns3::PacketSink/Rx",
-                                 MakeCallback (&CsmaBroadcastTestCase::SinkRxNode1, this));
-  Config::ConnectWithoutContext ("/NodeList/2/ApplicationList/0/$ns3::PacketSink/Rx",
-                                 MakeCallback (&CsmaBroadcastTestCase::SinkRxNode2, this));
+  Config::ConnectWithoutContext("/NodeList/1/ApplicationList/0/$ns3::PacketSink/Rx",
+                                MakeCallback(&CsmaBroadcastTestCase::SinkRxNode1, this));
+  Config::ConnectWithoutContext("/NodeList/2/ApplicationList/0/$ns3::PacketSink/Rx",
+                                MakeCallback(&CsmaBroadcastTestCase::SinkRxNode2, this));
 
-  Simulator::Run ();
-  Simulator::Destroy ();
+  Simulator::Run();
+  Simulator::Destroy();
 
   // We should have sent and received 10 packets
-  NS_TEST_ASSERT_MSG_EQ (m_countNode1, 10, "Node 1 should have received 10 packets");
-  NS_TEST_ASSERT_MSG_EQ (m_countNode2, 10, "Node 2 should have received 10 packets");
+  NS_TEST_ASSERT_MSG_EQ(m_countNode1, 10, "Node 1 should have received 10 packets");
+  NS_TEST_ASSERT_MSG_EQ(m_countNode2, 10, "Node 2 should have received 10 packets");
 }
 
 /**
@@ -319,49 +313,47 @@ CsmaBroadcastTestCase::DoRun (void)
 class CsmaMulticastTestCase : public TestCase
 {
 public:
-  CsmaMulticastTestCase ();
-  virtual ~CsmaMulticastTestCase ();
+  CsmaMulticastTestCase();
+  virtual ~CsmaMulticastTestCase();
 
 private:
-  virtual void DoRun (void);
+  virtual void DoRun(void);
 
   /**
    * Sink called when a packet is received by a node.
    * \param p Received packet (unused).
    * \param ad Sender's address (uused).
    */
-  void SinkRx (Ptr<const Packet> p, const Address& ad);
+  void SinkRx(Ptr<const Packet> p, const Address& ad);
 
   /**
    * Sink called when a packet is dropped.
    * \param p Received packet (unused).
    */
-  void DropEvent (Ptr<const Packet> p);
+  void DropEvent(Ptr<const Packet> p);
 
   uint32_t m_count; //!< Counter of received packets.
   uint32_t m_drops; //!< Counter of dropped packets.
 };
 
 // Add some help text to this case to describe what it is intended to test
-CsmaMulticastTestCase::CsmaMulticastTestCase ()
-    : TestCase ("Multicast example for Carrier Sense Multiple Access (CSMA) networks"),
-      m_count (0),
-      m_drops (0)
+CsmaMulticastTestCase::CsmaMulticastTestCase()
+    : TestCase("Multicast example for Carrier Sense Multiple Access (CSMA) networks"),
+      m_count(0),
+      m_drops(0)
 {
 }
 
-CsmaMulticastTestCase::~CsmaMulticastTestCase ()
+CsmaMulticastTestCase::~CsmaMulticastTestCase()
 {
 }
 
-void
-CsmaMulticastTestCase::SinkRx (Ptr<const Packet> p, const Address& ad)
+void CsmaMulticastTestCase::SinkRx(Ptr<const Packet> p, const Address& ad)
 {
   m_count++;
 }
 
-void
-CsmaMulticastTestCase::DropEvent (Ptr<const Packet> p)
+void CsmaMulticastTestCase::DropEvent(Ptr<const Packet> p)
 {
   m_drops++;
 }
@@ -381,37 +373,36 @@ CsmaMulticastTestCase::DropEvent (Ptr<const Packet> p)
 // - Nodes n0, n1, n2, n3, and n4 receive the multicast frame.
 // - Node n4 listens for the data
 //
-void
-CsmaMulticastTestCase::DoRun (void)
+void CsmaMulticastTestCase::DoRun(void)
 {
   //
   // Set up default values for the simulation.
   //
   // Select DIX/Ethernet II-style encapsulation (no LLC/Snap header)
-  Config::SetDefault ("ns3::CsmaNetDevice::EncapsulationMode", StringValue ("Dix"));
+  Config::SetDefault("ns3::CsmaNetDevice::EncapsulationMode", StringValue("Dix"));
 
   NodeContainer c;
-  c.Create (5);
+  c.Create(5);
   // We will later want two subcontainers of these nodes, for the two LANs
-  NodeContainer c0 = NodeContainer (c.Get (0), c.Get (1), c.Get (2));
-  NodeContainer c1 = NodeContainer (c.Get (2), c.Get (3), c.Get (4));
+  NodeContainer c0 = NodeContainer(c.Get(0), c.Get(1), c.Get(2));
+  NodeContainer c1 = NodeContainer(c.Get(2), c.Get(3), c.Get(4));
 
   CsmaHelper csma;
-  csma.SetChannelAttribute ("DataRate", DataRateValue (DataRate (5000000)));
-  csma.SetChannelAttribute ("Delay", TimeValue (MilliSeconds (2)));
+  csma.SetChannelAttribute("DataRate", DataRateValue(DataRate(5000000)));
+  csma.SetChannelAttribute("Delay", TimeValue(MilliSeconds(2)));
 
   // We will use these NetDevice containers later, for IP addressing
-  NetDeviceContainer nd0 = csma.Install (c0); // First LAN
-  NetDeviceContainer nd1 = csma.Install (c1); // Second LAN
+  NetDeviceContainer nd0 = csma.Install(c0); // First LAN
+  NetDeviceContainer nd1 = csma.Install(c1); // Second LAN
 
   InternetStackHelper internet;
-  internet.Install (c);
+  internet.Install(c);
 
   Ipv4AddressHelper ipv4Addr;
-  ipv4Addr.SetBase ("10.1.1.0", "255.255.255.0");
-  ipv4Addr.Assign (nd0);
-  ipv4Addr.SetBase ("10.1.2.0", "255.255.255.0");
-  ipv4Addr.Assign (nd1);
+  ipv4Addr.SetBase("10.1.1.0", "255.255.255.0");
+  ipv4Addr.Assign(nd0);
+  ipv4Addr.SetBase("10.1.2.0", "255.255.255.0");
+  ipv4Addr.Assign(nd1);
 
   //
   // Now we can configure multicasting.  As described above, the multicast
@@ -421,8 +412,8 @@ CsmaMulticastTestCase::DoRun (void)
   // (avoiding the reserved routing protocol addresses).
   //
 
-  Ipv4Address multicastSource ("10.1.1.1");
-  Ipv4Address multicastGroup ("225.1.2.4");
+  Ipv4Address multicastSource("10.1.1.1");
+  Ipv4Address multicastGroup("225.1.2.4");
 
   // Now, we will set up multicast routing.  We need to do three things:
   // 1) Configure a (static) multicast route on node n2
@@ -432,21 +423,21 @@ CsmaMulticastTestCase::DoRun (void)
   Ipv4StaticRoutingHelper multicast;
 
   // 1) Configure a (static) multicast route on node n2 (multicastRouter)
-  Ptr<Node> multicastRouter = c.Get (2); // The node in question
-  Ptr<NetDevice> inputIf = nd0.Get (2);  // The input NetDevice
-  NetDeviceContainer outputDevices;      // A container of output NetDevices
-  outputDevices.Add (nd1.Get (0));       // (we only need one NetDevice here)
+  Ptr<Node> multicastRouter = c.Get(2); // The node in question
+  Ptr<NetDevice> inputIf = nd0.Get(2);  // The input NetDevice
+  NetDeviceContainer outputDevices;     // A container of output NetDevices
+  outputDevices.Add(nd1.Get(0));        // (we only need one NetDevice here)
 
-  multicast.AddMulticastRoute (multicastRouter,
-                               multicastSource,
-                               multicastGroup,
-                               inputIf,
-                               outputDevices);
+  multicast.AddMulticastRoute(multicastRouter,
+                              multicastSource,
+                              multicastGroup,
+                              inputIf,
+                              outputDevices);
 
   // 2) Set up a default multicast route on the sender n0
-  Ptr<Node> sender = c.Get (0);
-  Ptr<NetDevice> senderIf = nd0.Get (0);
-  multicast.SetDefaultMulticastRoute (sender, senderIf);
+  Ptr<Node> sender = c.Get(0);
+  Ptr<NetDevice> senderIf = nd0.Get(0);
+  multicast.SetDefaultMulticastRoute(sender, senderIf);
 
   //
   // Create an OnOff application to send UDP datagrams from node zero to the
@@ -459,39 +450,39 @@ CsmaMulticastTestCase::DoRun (void)
   //
   // Make packets be sent about every defaultPacketSize / dataRate =
   // 4096 bits / (5000 bits/second) = 0.82 second.
-  OnOffHelper onoff ("ns3::UdpSocketFactory",
-                     Address (InetSocketAddress (multicastGroup, multicastPort)));
-  onoff.SetConstantRate (DataRate (5000));
+  OnOffHelper onoff("ns3::UdpSocketFactory",
+                    Address(InetSocketAddress(multicastGroup, multicastPort)));
+  onoff.SetConstantRate(DataRate(5000));
 
-  ApplicationContainer srcC = onoff.Install (c0.Get (0));
+  ApplicationContainer srcC = onoff.Install(c0.Get(0));
 
   //
   // Tell the application when to start and stop.
   //
-  srcC.Start (Seconds (1.));
-  srcC.Stop (Seconds (10.));
+  srcC.Start(Seconds(1.));
+  srcC.Stop(Seconds(10.));
 
   // Create an optional packet sink to receive these packets
-  PacketSinkHelper sink ("ns3::UdpSocketFactory",
-                         InetSocketAddress (Ipv4Address::GetAny (), multicastPort));
+  PacketSinkHelper sink("ns3::UdpSocketFactory",
+                        InetSocketAddress(Ipv4Address::GetAny(), multicastPort));
 
-  ApplicationContainer sinkC = sink.Install (c1.Get (2)); // Node n4
+  ApplicationContainer sinkC = sink.Install(c1.Get(2)); // Node n4
   // Start the sink
-  sinkC.Start (Seconds (1.0));
-  sinkC.Stop (Seconds (10.0));
+  sinkC.Start(Seconds(1.0));
+  sinkC.Stop(Seconds(10.0));
 
   // Trace receptions
-  Config::ConnectWithoutContext ("/NodeList/4/ApplicationList/0/$ns3::PacketSink/Rx",
-                                 MakeCallback (&CsmaMulticastTestCase::SinkRx, this));
+  Config::ConnectWithoutContext("/NodeList/4/ApplicationList/0/$ns3::PacketSink/Rx",
+                                MakeCallback(&CsmaMulticastTestCase::SinkRx, this));
 
   //
   // Now, do the actual simulation.
   //
-  Simulator::Run ();
-  Simulator::Destroy ();
+  Simulator::Run();
+  Simulator::Destroy();
 
   // We should have sent and received 10 packets
-  NS_TEST_ASSERT_MSG_EQ (m_count, 10, "Node 4 should have received 10 packets");
+  NS_TEST_ASSERT_MSG_EQ(m_count, 10, "Node 4 should have received 10 packets");
 }
 
 /**
@@ -502,11 +493,11 @@ CsmaMulticastTestCase::DoRun (void)
 class CsmaOneSubnetTestCase : public TestCase
 {
 public:
-  CsmaOneSubnetTestCase ();
-  virtual ~CsmaOneSubnetTestCase ();
+  CsmaOneSubnetTestCase();
+  virtual ~CsmaOneSubnetTestCase();
 
 private:
-  virtual void DoRun (void);
+  virtual void DoRun(void);
 
   /**
    * Sink called when a packet is received by a node.
@@ -514,47 +505,44 @@ private:
    * \param ad Sender's address (uused).
    * @{
    */
-  void SinkRxNode0 (Ptr<const Packet> p, const Address& ad);
-  void SinkRxNode1 (Ptr<const Packet> p, const Address& ad);
+  void SinkRxNode0(Ptr<const Packet> p, const Address& ad);
+  void SinkRxNode1(Ptr<const Packet> p, const Address& ad);
   /** @} */
 
   /**
    * Sink called when a packet is dropped.
    * \param p Received packet (unused).
    */
-  void DropEvent (Ptr<const Packet> p);
+  void DropEvent(Ptr<const Packet> p);
   uint32_t m_countNode0; //!< Counter of received packets on node 0.
   uint32_t m_countNode1; //!< Counter of received packets on node 1.
   uint32_t m_drops;      //!< Counter of dropped packets.
 };
 
 // Add some help text to this case to describe what it is intended to test
-CsmaOneSubnetTestCase::CsmaOneSubnetTestCase ()
-    : TestCase ("One subnet example for Carrier Sense Multiple Access (CSMA) networks"),
-      m_countNode0 (0),
-      m_countNode1 (0),
-      m_drops (0)
+CsmaOneSubnetTestCase::CsmaOneSubnetTestCase()
+    : TestCase("One subnet example for Carrier Sense Multiple Access (CSMA) networks"),
+      m_countNode0(0),
+      m_countNode1(0),
+      m_drops(0)
 {
 }
 
-CsmaOneSubnetTestCase::~CsmaOneSubnetTestCase ()
+CsmaOneSubnetTestCase::~CsmaOneSubnetTestCase()
 {
 }
 
-void
-CsmaOneSubnetTestCase::SinkRxNode0 (Ptr<const Packet> p, const Address& ad)
+void CsmaOneSubnetTestCase::SinkRxNode0(Ptr<const Packet> p, const Address& ad)
 {
   m_countNode0++;
 }
 
-void
-CsmaOneSubnetTestCase::SinkRxNode1 (Ptr<const Packet> p, const Address& ad)
+void CsmaOneSubnetTestCase::SinkRxNode1(Ptr<const Packet> p, const Address& ad)
 {
   m_countNode1++;
 }
 
-void
-CsmaOneSubnetTestCase::DropEvent (Ptr<const Packet> p)
+void CsmaOneSubnetTestCase::DropEvent(Ptr<const Packet> p)
 {
   m_drops++;
 }
@@ -569,29 +557,28 @@ CsmaOneSubnetTestCase::DropEvent (Ptr<const Packet> p)
 // - CBR/UDP flows from n0 to n1 and from n3 to n0
 // - DropTail queues
 //
-void
-CsmaOneSubnetTestCase::DoRun (void)
+void CsmaOneSubnetTestCase::DoRun(void)
 {
   NodeContainer nodes;
-  nodes.Create (4);
+  nodes.Create(4);
 
   CsmaHelper csma;
-  csma.SetChannelAttribute ("DataRate", DataRateValue (5000000));
-  csma.SetChannelAttribute ("Delay", TimeValue (MilliSeconds (2)));
+  csma.SetChannelAttribute("DataRate", DataRateValue(5000000));
+  csma.SetChannelAttribute("Delay", TimeValue(MilliSeconds(2)));
   //
   // Now fill out the topology by creating the net devices required to connect
   // the nodes to the channels and hooking them up.
   //
-  NetDeviceContainer devices = csma.Install (nodes);
+  NetDeviceContainer devices = csma.Install(nodes);
 
   InternetStackHelper internet;
-  internet.Install (nodes);
+  internet.Install(nodes);
 
   // We've got the "hardware" in place.  Now we need to add IP addresses.
   //
   Ipv4AddressHelper ipv4;
-  ipv4.SetBase ("10.1.1.0", "255.255.255.0");
-  Ipv4InterfaceContainer interfaces = ipv4.Assign (devices);
+  ipv4.SetBase("10.1.1.0", "255.255.255.0");
+  Ipv4InterfaceContainer interfaces = ipv4.Assign(devices);
 
   uint16_t port = 9; // Discard port (RFC 863)
 
@@ -601,47 +588,47 @@ CsmaOneSubnetTestCase::DoRun (void)
   //
   // Make packets be sent about every defaultPacketSize / dataRate =
   // 4096 bits / (5000 bits/second) = 0.82 second.
-  OnOffHelper onoff ("ns3::UdpSocketFactory",
-                     Address (InetSocketAddress (interfaces.GetAddress (1), port)));
-  onoff.SetConstantRate (DataRate (5000));
+  OnOffHelper onoff("ns3::UdpSocketFactory",
+                    Address(InetSocketAddress(interfaces.GetAddress(1), port)));
+  onoff.SetConstantRate(DataRate(5000));
 
-  ApplicationContainer app = onoff.Install (nodes.Get (0));
+  ApplicationContainer app = onoff.Install(nodes.Get(0));
   // Start the application
-  app.Start (Seconds (1.0));
-  app.Stop (Seconds (10.0));
+  app.Start(Seconds(1.0));
+  app.Stop(Seconds(10.0));
 
   // Create an optional packet sink to receive these packets
-  PacketSinkHelper sink ("ns3::UdpSocketFactory",
-                         Address (InetSocketAddress (Ipv4Address::GetAny (), port)));
-  app = sink.Install (nodes.Get (1));
-  app.Start (Seconds (0.0));
+  PacketSinkHelper sink("ns3::UdpSocketFactory",
+                        Address(InetSocketAddress(Ipv4Address::GetAny(), port)));
+  app = sink.Install(nodes.Get(1));
+  app.Start(Seconds(0.0));
 
   //
   // Create a similar flow from n3 to n0, starting at time 1.1 seconds
   //
-  onoff.SetAttribute ("Remote", AddressValue (InetSocketAddress (interfaces.GetAddress (0), port)));
-  app = onoff.Install (nodes.Get (3));
-  app.Start (Seconds (1.1));
-  app.Stop (Seconds (10.0));
+  onoff.SetAttribute("Remote", AddressValue(InetSocketAddress(interfaces.GetAddress(0), port)));
+  app = onoff.Install(nodes.Get(3));
+  app.Start(Seconds(1.1));
+  app.Stop(Seconds(10.0));
 
-  app = sink.Install (nodes.Get (0));
-  app.Start (Seconds (0.0));
+  app = sink.Install(nodes.Get(0));
+  app.Start(Seconds(0.0));
 
   // Trace receptions
-  Config::ConnectWithoutContext ("/NodeList/0/ApplicationList/1/$ns3::PacketSink/Rx",
-                                 MakeCallback (&CsmaOneSubnetTestCase::SinkRxNode0, this));
-  Config::ConnectWithoutContext ("/NodeList/1/ApplicationList/0/$ns3::PacketSink/Rx",
-                                 MakeCallback (&CsmaOneSubnetTestCase::SinkRxNode1, this));
+  Config::ConnectWithoutContext("/NodeList/0/ApplicationList/1/$ns3::PacketSink/Rx",
+                                MakeCallback(&CsmaOneSubnetTestCase::SinkRxNode0, this));
+  Config::ConnectWithoutContext("/NodeList/1/ApplicationList/0/$ns3::PacketSink/Rx",
+                                MakeCallback(&CsmaOneSubnetTestCase::SinkRxNode1, this));
 
   //
   // Now, do the actual simulation.
   //
-  Simulator::Run ();
-  Simulator::Destroy ();
+  Simulator::Run();
+  Simulator::Destroy();
 
   // We should have sent and received 10 packets
-  NS_TEST_ASSERT_MSG_EQ (m_countNode0, 10, "Node 0 should have received 10 packets");
-  NS_TEST_ASSERT_MSG_EQ (m_countNode1, 10, "Node 1 should have received 10 packets");
+  NS_TEST_ASSERT_MSG_EQ(m_countNode0, 10, "Node 0 should have received 10 packets");
+  NS_TEST_ASSERT_MSG_EQ(m_countNode1, 10, "Node 1 should have received 10 packets");
 }
 
 /**
@@ -652,49 +639,47 @@ CsmaOneSubnetTestCase::DoRun (void)
 class CsmaPacketSocketTestCase : public TestCase
 {
 public:
-  CsmaPacketSocketTestCase ();
-  virtual ~CsmaPacketSocketTestCase ();
+  CsmaPacketSocketTestCase();
+  virtual ~CsmaPacketSocketTestCase();
 
 private:
-  virtual void DoRun (void);
+  virtual void DoRun(void);
   /**
    * Sink called when a packet is received by a node.
    * \param path Sink path.
    * \param p Received packet (unused).
    * \param ad Sender's address (uused).
    */
-  void SinkRx (std::string path, Ptr<const Packet> p, const Address& ad);
+  void SinkRx(std::string path, Ptr<const Packet> p, const Address& ad);
 
   /**
    * Sink called when a packet is dropped.
    * \param p Received packet (unused).
    */
-  void DropEvent (Ptr<const Packet> p);
+  void DropEvent(Ptr<const Packet> p);
 
   uint32_t m_count; //!< Counter of received packets.
   uint32_t m_drops; //!< Counter of dropped packets.
 };
 
 // Add some help text to this case to describe what it is intended to test
-CsmaPacketSocketTestCase::CsmaPacketSocketTestCase ()
-    : TestCase ("Packet socket example for Carrier Sense Multiple Access (CSMA) networks"),
-      m_count (0),
-      m_drops (0)
+CsmaPacketSocketTestCase::CsmaPacketSocketTestCase()
+    : TestCase("Packet socket example for Carrier Sense Multiple Access (CSMA) networks"),
+      m_count(0),
+      m_drops(0)
 {
 }
 
-CsmaPacketSocketTestCase::~CsmaPacketSocketTestCase ()
+CsmaPacketSocketTestCase::~CsmaPacketSocketTestCase()
 {
 }
 
-void
-CsmaPacketSocketTestCase::SinkRx (std::string path, Ptr<const Packet> p, const Address& address)
+void CsmaPacketSocketTestCase::SinkRx(std::string path, Ptr<const Packet> p, const Address& address)
 {
   m_count++;
 }
 
-void
-CsmaPacketSocketTestCase::DropEvent (Ptr<const Packet> p)
+void CsmaPacketSocketTestCase::DropEvent(Ptr<const Packet> p)
 {
   m_drops++;
 }
@@ -710,64 +695,63 @@ CsmaPacketSocketTestCase::DropEvent (Ptr<const Packet> p)
 // -- We will test reception at node n0
 // - Default 512 byte packets generated by traffic generator
 //
-void
-CsmaPacketSocketTestCase::DoRun (void)
+void CsmaPacketSocketTestCase::DoRun(void)
 {
   // Here, we will explicitly create four nodes.
   NodeContainer nodes;
-  nodes.Create (4);
+  nodes.Create(4);
 
   PacketSocketHelper packetSocket;
-  packetSocket.Install (nodes);
+  packetSocket.Install(nodes);
 
   // create the shared medium used by all csma devices.
-  Ptr<CsmaChannel> channel
-      = CreateObjectWithAttributes<CsmaChannel> ("DataRate",
-                                                 DataRateValue (DataRate (5000000)),
-                                                 "Delay",
-                                                 TimeValue (MilliSeconds (2)));
+  Ptr<CsmaChannel> channel =
+      CreateObjectWithAttributes<CsmaChannel>("DataRate",
+                                              DataRateValue(DataRate(5000000)),
+                                              "Delay",
+                                              TimeValue(MilliSeconds(2)));
 
   // use a helper function to connect our nodes to the shared channel.
   CsmaHelper csma;
-  csma.SetDeviceAttribute ("EncapsulationMode", StringValue ("Llc"));
-  NetDeviceContainer devs = csma.Install (nodes, channel);
+  csma.SetDeviceAttribute("EncapsulationMode", StringValue("Llc"));
+  NetDeviceContainer devs = csma.Install(nodes, channel);
 
   // Create the OnOff application to send raw datagrams
   //
   // Make packets be sent about every DefaultPacketSize / DataRate =
   // 4096 bits / (5000 bits/second) = 0.82 second.
   PacketSocketAddress socket;
-  socket.SetSingleDevice (devs.Get (0)->GetIfIndex ());
-  socket.SetPhysicalAddress (devs.Get (1)->GetAddress ());
-  socket.SetProtocol (2);
-  OnOffHelper onoff ("ns3::PacketSocketFactory", Address (socket));
-  onoff.SetConstantRate (DataRate (5000));
-  ApplicationContainer apps = onoff.Install (nodes.Get (0));
-  apps.Start (Seconds (1.0));
-  apps.Stop (Seconds (10.0));
+  socket.SetSingleDevice(devs.Get(0)->GetIfIndex());
+  socket.SetPhysicalAddress(devs.Get(1)->GetAddress());
+  socket.SetProtocol(2);
+  OnOffHelper onoff("ns3::PacketSocketFactory", Address(socket));
+  onoff.SetConstantRate(DataRate(5000));
+  ApplicationContainer apps = onoff.Install(nodes.Get(0));
+  apps.Start(Seconds(1.0));
+  apps.Stop(Seconds(10.0));
 
-  socket.SetSingleDevice (devs.Get (3)->GetIfIndex ());
-  socket.SetPhysicalAddress (devs.Get (0)->GetAddress ());
-  socket.SetProtocol (3);
-  onoff.SetAttribute ("Remote", AddressValue (socket));
-  apps = onoff.Install (nodes.Get (3));
-  apps.Start (Seconds (1.0));
-  apps.Stop (Seconds (10.0));
+  socket.SetSingleDevice(devs.Get(3)->GetIfIndex());
+  socket.SetPhysicalAddress(devs.Get(0)->GetAddress());
+  socket.SetProtocol(3);
+  onoff.SetAttribute("Remote", AddressValue(socket));
+  apps = onoff.Install(nodes.Get(3));
+  apps.Start(Seconds(1.0));
+  apps.Stop(Seconds(10.0));
 
-  PacketSinkHelper sink = PacketSinkHelper ("ns3::PacketSocketFactory", socket);
-  apps = sink.Install (nodes.Get (0));
-  apps.Start (Seconds (0.0));
-  apps.Stop (Seconds (20.0));
+  PacketSinkHelper sink = PacketSinkHelper("ns3::PacketSocketFactory", socket);
+  apps = sink.Install(nodes.Get(0));
+  apps.Start(Seconds(0.0));
+  apps.Stop(Seconds(20.0));
 
   // Trace receptions
-  Config::Connect ("/NodeList/0/ApplicationList/*/$ns3::PacketSink/Rx",
-                   MakeCallback (&CsmaPacketSocketTestCase::SinkRx, this));
+  Config::Connect("/NodeList/0/ApplicationList/*/$ns3::PacketSink/Rx",
+                  MakeCallback(&CsmaPacketSocketTestCase::SinkRx, this));
 
-  Simulator::Run ();
-  Simulator::Destroy ();
+  Simulator::Run();
+  Simulator::Destroy();
 
   // We should have received 10 packets on node 0
-  NS_TEST_ASSERT_MSG_EQ (m_count, 10, "Node 0 should have received 10 packets");
+  NS_TEST_ASSERT_MSG_EQ(m_count, 10, "Node 0 should have received 10 packets");
 }
 
 /**
@@ -778,30 +762,30 @@ CsmaPacketSocketTestCase::DoRun (void)
 class CsmaPingTestCase : public TestCase
 {
 public:
-  CsmaPingTestCase ();
-  virtual ~CsmaPingTestCase ();
+  CsmaPingTestCase();
+  virtual ~CsmaPingTestCase();
 
 private:
-  virtual void DoRun (void);
+  virtual void DoRun(void);
   /**
    * Sink called when a packet is received by a node.
    * \param p Received packet (unused).
    * \param ad Sender's address (uused).
    */
-  void SinkRx (Ptr<const Packet> p, const Address& ad);
+  void SinkRx(Ptr<const Packet> p, const Address& ad);
 
   /**
    * Sink called when a PING ois received.
    * \param context Context path (unused).
    * \param rtt Round Trip Time (unused).
    */
-  void PingRtt (std::string context, Time rtt);
+  void PingRtt(std::string context, Time rtt);
 
   /**
    * Sink called when a packet is dropped.
    * \param p Received packet (unused).
    */
-  void DropEvent (Ptr<const Packet> p);
+  void DropEvent(Ptr<const Packet> p);
 
   uint32_t m_countSinkRx;  //!< Counter of received packets.
   uint32_t m_countPingRtt; //!< Counter of PING received.
@@ -809,32 +793,29 @@ private:
 };
 
 // Add some help text to this case to describe what it is intended to test
-CsmaPingTestCase::CsmaPingTestCase ()
-    : TestCase ("Ping example for Carrier Sense Multiple Access (CSMA) networks"),
-      m_countSinkRx (0),
-      m_countPingRtt (0),
-      m_drops (0)
+CsmaPingTestCase::CsmaPingTestCase()
+    : TestCase("Ping example for Carrier Sense Multiple Access (CSMA) networks"),
+      m_countSinkRx(0),
+      m_countPingRtt(0),
+      m_drops(0)
 {
 }
 
-CsmaPingTestCase::~CsmaPingTestCase ()
+CsmaPingTestCase::~CsmaPingTestCase()
 {
 }
 
-void
-CsmaPingTestCase::SinkRx (Ptr<const Packet> p, const Address& ad)
+void CsmaPingTestCase::SinkRx(Ptr<const Packet> p, const Address& ad)
 {
   m_countSinkRx++;
 }
 
-void
-CsmaPingTestCase::PingRtt (std::string context, Time rtt)
+void CsmaPingTestCase::PingRtt(std::string context, Time rtt)
 {
   m_countPingRtt++;
 }
 
-void
-CsmaPingTestCase::DropEvent (Ptr<const Packet> p)
+void CsmaPingTestCase::DropEvent(Ptr<const Packet> p)
 {
   m_drops++;
 }
@@ -848,72 +829,71 @@ CsmaPingTestCase::DropEvent (Ptr<const Packet> p)
 //  node n0,n1,n3 pings to node n2
 //  node n0 generates protocol 2 (IGMP) to node n3
 //
-void
-CsmaPingTestCase::DoRun (void)
+void CsmaPingTestCase::DoRun(void)
 {
   // Here, we will explicitly create four nodes.
   NodeContainer c;
-  c.Create (4);
+  c.Create(4);
 
   // connect all our nodes to a shared channel.
   CsmaHelper csma;
-  csma.SetChannelAttribute ("DataRate", DataRateValue (DataRate (5000000)));
-  csma.SetChannelAttribute ("Delay", TimeValue (MilliSeconds (2)));
-  csma.SetDeviceAttribute ("EncapsulationMode", StringValue ("Llc"));
-  NetDeviceContainer devs = csma.Install (c);
+  csma.SetChannelAttribute("DataRate", DataRateValue(DataRate(5000000)));
+  csma.SetChannelAttribute("Delay", TimeValue(MilliSeconds(2)));
+  csma.SetDeviceAttribute("EncapsulationMode", StringValue("Llc"));
+  NetDeviceContainer devs = csma.Install(c);
 
   // add an ip stack to all nodes.
   InternetStackHelper ipStack;
-  ipStack.Install (c);
+  ipStack.Install(c);
 
   // assign ip addresses
   Ipv4AddressHelper ip;
-  ip.SetBase ("192.168.1.0", "255.255.255.0");
-  Ipv4InterfaceContainer addresses = ip.Assign (devs);
+  ip.SetBase("192.168.1.0", "255.255.255.0");
+  Ipv4InterfaceContainer addresses = ip.Assign(devs);
 
   // Create the OnOff application to send UDP datagrams from n0 to n1.
   //
   // Make packets be sent about every DefaultPacketSize / DataRate =
   // 4096 bits / (5000 bits/second) = 0.82 second.
-  Config::SetDefault ("ns3::Ipv4RawSocketImpl::Protocol", StringValue ("2"));
-  InetSocketAddress dst = InetSocketAddress (addresses.GetAddress (3));
-  OnOffHelper onoff = OnOffHelper ("ns3::Ipv4RawSocketFactory", dst);
-  onoff.SetConstantRate (DataRate (5000));
+  Config::SetDefault("ns3::Ipv4RawSocketImpl::Protocol", StringValue("2"));
+  InetSocketAddress dst = InetSocketAddress(addresses.GetAddress(3));
+  OnOffHelper onoff = OnOffHelper("ns3::Ipv4RawSocketFactory", dst);
+  onoff.SetConstantRate(DataRate(5000));
 
-  ApplicationContainer apps = onoff.Install (c.Get (0));
-  apps.Start (Seconds (1.0));
-  apps.Stop (Seconds (10.0));
+  ApplicationContainer apps = onoff.Install(c.Get(0));
+  apps.Start(Seconds(1.0));
+  apps.Stop(Seconds(10.0));
 
-  PacketSinkHelper sink = PacketSinkHelper ("ns3::Ipv4RawSocketFactory", dst);
-  apps = sink.Install (c.Get (3));
-  apps.Start (Seconds (0.0));
-  apps.Stop (Seconds (11.0));
+  PacketSinkHelper sink = PacketSinkHelper("ns3::Ipv4RawSocketFactory", dst);
+  apps = sink.Install(c.Get(3));
+  apps.Start(Seconds(0.0));
+  apps.Stop(Seconds(11.0));
 
-  V4PingHelper ping = V4PingHelper (addresses.GetAddress (2));
+  V4PingHelper ping = V4PingHelper(addresses.GetAddress(2));
   NodeContainer pingers;
-  pingers.Add (c.Get (0));
-  pingers.Add (c.Get (1));
-  pingers.Add (c.Get (3));
-  apps = ping.Install (pingers);
-  apps.Start (Seconds (2.0));
-  apps.Stop (Seconds (5.0));
+  pingers.Add(c.Get(0));
+  pingers.Add(c.Get(1));
+  pingers.Add(c.Get(3));
+  apps = ping.Install(pingers);
+  apps.Start(Seconds(2.0));
+  apps.Stop(Seconds(5.0));
 
   // Trace receptions
-  Config::ConnectWithoutContext ("/NodeList/3/ApplicationList/0/$ns3::PacketSink/Rx",
-                                 MakeCallback (&CsmaPingTestCase::SinkRx, this));
+  Config::ConnectWithoutContext("/NodeList/3/ApplicationList/0/$ns3::PacketSink/Rx",
+                                MakeCallback(&CsmaPingTestCase::SinkRx, this));
 
   // Trace pings
-  Config::Connect ("/NodeList/*/ApplicationList/*/$ns3::V4Ping/Rtt",
-                   MakeCallback (&CsmaPingTestCase::PingRtt, this));
+  Config::Connect("/NodeList/*/ApplicationList/*/$ns3::V4Ping/Rtt",
+                  MakeCallback(&CsmaPingTestCase::PingRtt, this));
 
-  Simulator::Run ();
-  Simulator::Destroy ();
+  Simulator::Run();
+  Simulator::Destroy();
 
   // We should have sent and received 10 packets
-  NS_TEST_ASSERT_MSG_EQ (m_countSinkRx, 10, "Node 3 should have received 10 packets");
+  NS_TEST_ASSERT_MSG_EQ(m_countSinkRx, 10, "Node 3 should have received 10 packets");
 
   // We should have 3 pingers that ping every second for 3 seconds.
-  NS_TEST_ASSERT_MSG_EQ (m_countPingRtt, 9, "Node 2 should have been pinged 9 times");
+  NS_TEST_ASSERT_MSG_EQ(m_countPingRtt, 9, "Node 2 should have been pinged 9 times");
 }
 
 /**
@@ -924,50 +904,48 @@ CsmaPingTestCase::DoRun (void)
 class CsmaRawIpSocketTestCase : public TestCase
 {
 public:
-  CsmaRawIpSocketTestCase ();
-  virtual ~CsmaRawIpSocketTestCase ();
+  CsmaRawIpSocketTestCase();
+  virtual ~CsmaRawIpSocketTestCase();
 
 private:
-  virtual void DoRun (void);
+  virtual void DoRun(void);
 
   /**
    * Sink called when a packet is received by a node.
    * \param p Received packet (unused).
    * \param ad Sender's address (uused).
    */
-  void SinkRx (Ptr<const Packet> p, const Address& ad);
+  void SinkRx(Ptr<const Packet> p, const Address& ad);
 
   /**
    * Sink called when a packet is dropped.
    * \param p Received packet (unused).
    */
-  void DropEvent (Ptr<const Packet> p);
+  void DropEvent(Ptr<const Packet> p);
 
   uint32_t m_count; //!< Counter of received packets.
   uint32_t m_drops; //!< Counter of dropped packets.
 };
 
 // Add some help text to this case to describe what it is intended to test
-CsmaRawIpSocketTestCase::CsmaRawIpSocketTestCase ()
-    : TestCase (
-        "Raw internet protocol socket example for Carrier Sense Multiple Access (CSMA) networks"),
-      m_count (0),
-      m_drops (0)
+CsmaRawIpSocketTestCase::CsmaRawIpSocketTestCase()
+    : TestCase(
+          "Raw internet protocol socket example for Carrier Sense Multiple Access (CSMA) networks"),
+      m_count(0),
+      m_drops(0)
 {
 }
 
-CsmaRawIpSocketTestCase::~CsmaRawIpSocketTestCase ()
+CsmaRawIpSocketTestCase::~CsmaRawIpSocketTestCase()
 {
 }
 
-void
-CsmaRawIpSocketTestCase::SinkRx (Ptr<const Packet> p, const Address& ad)
+void CsmaRawIpSocketTestCase::SinkRx(Ptr<const Packet> p, const Address& ad)
 {
   m_count++;
 }
 
-void
-CsmaRawIpSocketTestCase::DropEvent (Ptr<const Packet> p)
+void CsmaRawIpSocketTestCase::DropEvent(Ptr<const Packet> p)
 {
   m_drops++;
 }
@@ -982,56 +960,55 @@ CsmaRawIpSocketTestCase::DropEvent (Ptr<const Packet> p)
 // Node n0 sends data to node n3 over a raw IP socket.  The protocol
 // number used is 2.
 //
-void
-CsmaRawIpSocketTestCase::DoRun (void)
+void CsmaRawIpSocketTestCase::DoRun(void)
 {
   // Here, we will explicitly create four nodes.
   NodeContainer c;
-  c.Create (4);
+  c.Create(4);
 
   // connect all our nodes to a shared channel.
   CsmaHelper csma;
-  csma.SetChannelAttribute ("DataRate", DataRateValue (DataRate (5000000)));
-  csma.SetChannelAttribute ("Delay", TimeValue (MilliSeconds (2)));
-  csma.SetDeviceAttribute ("EncapsulationMode", StringValue ("Llc"));
-  NetDeviceContainer devs = csma.Install (c);
+  csma.SetChannelAttribute("DataRate", DataRateValue(DataRate(5000000)));
+  csma.SetChannelAttribute("Delay", TimeValue(MilliSeconds(2)));
+  csma.SetDeviceAttribute("EncapsulationMode", StringValue("Llc"));
+  NetDeviceContainer devs = csma.Install(c);
 
   // add an ip stack to all nodes.
   InternetStackHelper ipStack;
-  ipStack.Install (c);
+  ipStack.Install(c);
 
   // assign ip addresses
   Ipv4AddressHelper ip;
-  ip.SetBase ("192.168.1.0", "255.255.255.0");
-  Ipv4InterfaceContainer addresses = ip.Assign (devs);
+  ip.SetBase("192.168.1.0", "255.255.255.0");
+  Ipv4InterfaceContainer addresses = ip.Assign(devs);
 
   // IP protocol configuration
   //
   // Make packets be sent about every DefaultPacketSize / DataRate =
   // 4096 bits / (5000 bits/second) = 0.82 second.
-  Config::SetDefault ("ns3::Ipv4RawSocketImpl::Protocol", StringValue ("2"));
-  InetSocketAddress dst = InetSocketAddress (addresses.GetAddress (3));
-  OnOffHelper onoff = OnOffHelper ("ns3::Ipv4RawSocketFactory", dst);
-  onoff.SetConstantRate (DataRate (5000));
+  Config::SetDefault("ns3::Ipv4RawSocketImpl::Protocol", StringValue("2"));
+  InetSocketAddress dst = InetSocketAddress(addresses.GetAddress(3));
+  OnOffHelper onoff = OnOffHelper("ns3::Ipv4RawSocketFactory", dst);
+  onoff.SetConstantRate(DataRate(5000));
 
-  ApplicationContainer apps = onoff.Install (c.Get (0));
-  apps.Start (Seconds (1.0));
-  apps.Stop (Seconds (10.0));
+  ApplicationContainer apps = onoff.Install(c.Get(0));
+  apps.Start(Seconds(1.0));
+  apps.Stop(Seconds(10.0));
 
-  PacketSinkHelper sink = PacketSinkHelper ("ns3::Ipv4RawSocketFactory", dst);
-  apps = sink.Install (c.Get (3));
-  apps.Start (Seconds (0.0));
-  apps.Stop (Seconds (12.0));
+  PacketSinkHelper sink = PacketSinkHelper("ns3::Ipv4RawSocketFactory", dst);
+  apps = sink.Install(c.Get(3));
+  apps.Start(Seconds(0.0));
+  apps.Stop(Seconds(12.0));
 
   // Trace receptions
-  Config::ConnectWithoutContext ("/NodeList/3/ApplicationList/0/$ns3::PacketSink/Rx",
-                                 MakeCallback (&CsmaRawIpSocketTestCase::SinkRx, this));
+  Config::ConnectWithoutContext("/NodeList/3/ApplicationList/0/$ns3::PacketSink/Rx",
+                                MakeCallback(&CsmaRawIpSocketTestCase::SinkRx, this));
 
-  Simulator::Run ();
-  Simulator::Destroy ();
+  Simulator::Run();
+  Simulator::Destroy();
 
   // We should have sent and received 10 packets
-  NS_TEST_ASSERT_MSG_EQ (m_count, 10, "Node 3 should have received 10 packets");
+  NS_TEST_ASSERT_MSG_EQ(m_count, 10, "Node 3 should have received 10 packets");
 }
 
 /**
@@ -1042,49 +1019,47 @@ CsmaRawIpSocketTestCase::DoRun (void)
 class CsmaStarTestCase : public TestCase
 {
 public:
-  CsmaStarTestCase ();
-  virtual ~CsmaStarTestCase ();
+  CsmaStarTestCase();
+  virtual ~CsmaStarTestCase();
 
 private:
-  virtual void DoRun (void);
+  virtual void DoRun(void);
 
   /**
    * Sink called when a packet is received by a node.
    * \param p Received packet (unused).
    * \param ad Sender's address (uused).
    */
-  void SinkRx (Ptr<const Packet> p, const Address& ad);
+  void SinkRx(Ptr<const Packet> p, const Address& ad);
 
   /**
    * Sink called when a packet is dropped.
    * \param p Received packet (unused).
    */
-  void DropEvent (Ptr<const Packet> p);
+  void DropEvent(Ptr<const Packet> p);
 
   uint32_t m_count; //!< Counter of received packets.
   uint32_t m_drops; //!< Counter of dropped packets.
 };
 
 // Add some help text to this case to describe what it is intended to test
-CsmaStarTestCase::CsmaStarTestCase ()
-    : TestCase ("Star example for Carrier Sense Multiple Access (CSMA) networks"),
-      m_count (0),
-      m_drops (0)
+CsmaStarTestCase::CsmaStarTestCase()
+    : TestCase("Star example for Carrier Sense Multiple Access (CSMA) networks"),
+      m_count(0),
+      m_drops(0)
 {
 }
 
-CsmaStarTestCase::~CsmaStarTestCase ()
+CsmaStarTestCase::~CsmaStarTestCase()
 {
 }
 
-void
-CsmaStarTestCase::SinkRx (Ptr<const Packet> p, const Address& ad)
+void CsmaStarTestCase::SinkRx(Ptr<const Packet> p, const Address& ad)
 {
   m_count++;
 }
 
-void
-CsmaStarTestCase::DropEvent (Ptr<const Packet> p)
+void CsmaStarTestCase::DropEvent(Ptr<const Packet> p)
 {
   m_drops++;
 }
@@ -1106,8 +1081,7 @@ CsmaStarTestCase::DropEvent (Ptr<const Packet> p)
 //             =======          =======           .
 //              CSMA             CSMA             .
 //
-void
-CsmaStarTestCase::DoRun (void)
+void CsmaStarTestCase::DoRun(void)
 {
   //
   // Default number of nodes in the star.
@@ -1115,9 +1089,9 @@ CsmaStarTestCase::DoRun (void)
   uint32_t nSpokes = 7;
 
   CsmaHelper csma;
-  csma.SetChannelAttribute ("DataRate", StringValue ("100Mbps"));
-  csma.SetChannelAttribute ("Delay", StringValue ("1ms"));
-  CsmaStarHelper star (nSpokes, csma);
+  csma.SetChannelAttribute("DataRate", StringValue("100Mbps"));
+  csma.SetChannelAttribute("Delay", StringValue("1ms"));
+  CsmaStarHelper star(nSpokes, csma);
 
   NodeContainer fillNodes;
 
@@ -1129,21 +1103,21 @@ CsmaStarTestCase::DoRun (void)
   NetDeviceContainer fillDevices;
 
   uint32_t nFill = 14;
-  for (uint32_t i = 0; i < star.GetSpokeDevices ().GetN (); ++i)
-    {
-      Ptr<Channel> channel = star.GetSpokeDevices ().Get (i)->GetChannel ();
-      Ptr<CsmaChannel> csmaChannel = channel->GetObject<CsmaChannel> ();
-      NodeContainer newNodes;
-      newNodes.Create (nFill);
-      fillNodes.Add (newNodes);
-      fillDevices.Add (csma.Install (newNodes, csmaChannel));
-    }
+  for (uint32_t i = 0; i < star.GetSpokeDevices().GetN(); ++i)
+  {
+    Ptr<Channel> channel = star.GetSpokeDevices().Get(i)->GetChannel();
+    Ptr<CsmaChannel> csmaChannel = channel->GetObject<CsmaChannel>();
+    NodeContainer newNodes;
+    newNodes.Create(nFill);
+    fillNodes.Add(newNodes);
+    fillDevices.Add(csma.Install(newNodes, csmaChannel));
+  }
 
   InternetStackHelper internet;
-  star.InstallStack (internet);
-  internet.Install (fillNodes);
+  star.InstallStack(internet);
+  internet.Install(fillNodes);
 
-  star.AssignIpv4Addresses (Ipv4AddressHelper ("10.1.0.0", "255.255.255.0"));
+  star.AssignIpv4Addresses(Ipv4AddressHelper("10.1.0.0", "255.255.255.0"));
 
   //
   // We assigned addresses to the logical hub and the first "drop" of the
@@ -1156,47 +1130,47 @@ CsmaStarTestCase::DoRun (void)
   // etc.
   //
   Ipv4AddressHelper address;
-  for (uint32_t i = 0; i < star.SpokeCount (); ++i)
-    {
-      std::ostringstream subnet;
-      subnet << "10.1." << i << ".0";
-      address.SetBase (subnet.str ().c_str (), "255.255.255.0", "0.0.0.3");
+  for (uint32_t i = 0; i < star.SpokeCount(); ++i)
+  {
+    std::ostringstream subnet;
+    subnet << "10.1." << i << ".0";
+    address.SetBase(subnet.str().c_str(), "255.255.255.0", "0.0.0.3");
 
-      for (uint32_t j = 0; j < nFill; ++j)
-        {
-          address.Assign (fillDevices.Get (i * nFill + j));
-        }
+    for (uint32_t j = 0; j < nFill; ++j)
+    {
+      address.Assign(fillDevices.Get(i * nFill + j));
     }
+  }
 
   //
   // Create a packet sink on the star "hub" to receive packets.
   //
   uint16_t port = 50000;
-  Address hubLocalAddress (InetSocketAddress (Ipv4Address::GetAny (), port));
-  PacketSinkHelper packetSinkHelper ("ns3::TcpSocketFactory", hubLocalAddress);
-  ApplicationContainer hubApp = packetSinkHelper.Install (star.GetHub ());
-  hubApp.Start (Seconds (1.0));
-  hubApp.Stop (Seconds (10.0));
+  Address hubLocalAddress(InetSocketAddress(Ipv4Address::GetAny(), port));
+  PacketSinkHelper packetSinkHelper("ns3::TcpSocketFactory", hubLocalAddress);
+  ApplicationContainer hubApp = packetSinkHelper.Install(star.GetHub());
+  hubApp.Start(Seconds(1.0));
+  hubApp.Stop(Seconds(10.0));
 
   //
   // Create OnOff applications to send TCP to the hub, one on each spoke node.
   //
   // Make packets be sent about every DefaultPacketSize / DataRate =
   // 4096 bits / (5000 bits/second) = 0.82 second.
-  OnOffHelper onOffHelper ("ns3::TcpSocketFactory", Address ());
-  onOffHelper.SetConstantRate (DataRate (5000));
+  OnOffHelper onOffHelper("ns3::TcpSocketFactory", Address());
+  onOffHelper.SetConstantRate(DataRate(5000));
 
   ApplicationContainer spokeApps;
 
-  for (uint32_t i = 0; i < star.SpokeCount (); ++i)
-    {
-      AddressValue remoteAddress (InetSocketAddress (star.GetHubIpv4Address (i), port));
-      onOffHelper.SetAttribute ("Remote", remoteAddress);
-      spokeApps.Add (onOffHelper.Install (star.GetSpokeNode (i)));
-    }
+  for (uint32_t i = 0; i < star.SpokeCount(); ++i)
+  {
+    AddressValue remoteAddress(InetSocketAddress(star.GetHubIpv4Address(i), port));
+    onOffHelper.SetAttribute("Remote", remoteAddress);
+    spokeApps.Add(onOffHelper.Install(star.GetSpokeNode(i)));
+  }
 
-  spokeApps.Start (Seconds (1.0));
-  spokeApps.Stop (Seconds (10.0));
+  spokeApps.Start(Seconds(1.0));
+  spokeApps.Stop(Seconds(10.0));
 
   //
   // Because we are evil, we also add OnOff applications to send TCP to the hub
@@ -1208,33 +1182,33 @@ CsmaStarTestCase::DoRun (void)
   //
   ApplicationContainer fillApps;
 
-  for (uint32_t i = 0; i < fillNodes.GetN (); ++i)
-    {
-      AddressValue remoteAddress (InetSocketAddress (star.GetHubIpv4Address (i / nFill), port));
-      onOffHelper.SetAttribute ("Remote", remoteAddress);
-      fillApps.Add (onOffHelper.Install (fillNodes.Get (i)));
-    }
+  for (uint32_t i = 0; i < fillNodes.GetN(); ++i)
+  {
+    AddressValue remoteAddress(InetSocketAddress(star.GetHubIpv4Address(i / nFill), port));
+    onOffHelper.SetAttribute("Remote", remoteAddress);
+    fillApps.Add(onOffHelper.Install(fillNodes.Get(i)));
+  }
 
-  fillApps.Start (Seconds (1.0));
-  fillApps.Stop (Seconds (10.0));
+  fillApps.Start(Seconds(1.0));
+  fillApps.Stop(Seconds(10.0));
 
   //
   // Turn on global static routing so we can actually be routed across the star.
   //
-  Ipv4GlobalRoutingHelper::PopulateRoutingTables ();
+  Ipv4GlobalRoutingHelper::PopulateRoutingTables();
 
   // Trace receptions
-  Config::ConnectWithoutContext ("/NodeList/0/ApplicationList/*/$ns3::PacketSink/Rx",
-                                 MakeCallback (&CsmaStarTestCase::SinkRx, this));
+  Config::ConnectWithoutContext("/NodeList/0/ApplicationList/*/$ns3::PacketSink/Rx",
+                                MakeCallback(&CsmaStarTestCase::SinkRx, this));
 
-  Simulator::Run ();
-  Simulator::Destroy ();
+  Simulator::Run();
+  Simulator::Destroy();
 
   // The hub node should have received 10 packets from the nFill + 1
   // nodes on each spoke.
-  NS_TEST_ASSERT_MSG_EQ (m_count,
-                         10 * (nSpokes * (nFill + 1)),
-                         "Hub node did not receive the proper number of packets");
+  NS_TEST_ASSERT_MSG_EQ(m_count,
+                        10 * (nSpokes * (nFill + 1)),
+                        "Hub node did not receive the proper number of packets");
 }
 
 /**
@@ -1245,20 +1219,20 @@ CsmaStarTestCase::DoRun (void)
 class CsmaSystemTestSuite : public TestSuite
 {
 public:
-  CsmaSystemTestSuite ();
+  CsmaSystemTestSuite();
 };
 
-CsmaSystemTestSuite::CsmaSystemTestSuite ()
-    : TestSuite ("csma-system", UNIT)
+CsmaSystemTestSuite::CsmaSystemTestSuite()
+    : TestSuite("csma-system", UNIT)
 {
-  AddTestCase (new CsmaBridgeTestCase, TestCase::QUICK);
-  AddTestCase (new CsmaBroadcastTestCase, TestCase::QUICK);
-  AddTestCase (new CsmaMulticastTestCase, TestCase::QUICK);
-  AddTestCase (new CsmaOneSubnetTestCase, TestCase::QUICK);
-  AddTestCase (new CsmaPacketSocketTestCase, TestCase::QUICK);
-  AddTestCase (new CsmaPingTestCase, TestCase::QUICK);
-  AddTestCase (new CsmaRawIpSocketTestCase, TestCase::QUICK);
-  AddTestCase (new CsmaStarTestCase, TestCase::QUICK);
+  AddTestCase(new CsmaBridgeTestCase, TestCase::QUICK);
+  AddTestCase(new CsmaBroadcastTestCase, TestCase::QUICK);
+  AddTestCase(new CsmaMulticastTestCase, TestCase::QUICK);
+  AddTestCase(new CsmaOneSubnetTestCase, TestCase::QUICK);
+  AddTestCase(new CsmaPacketSocketTestCase, TestCase::QUICK);
+  AddTestCase(new CsmaPingTestCase, TestCase::QUICK);
+  AddTestCase(new CsmaRawIpSocketTestCase, TestCase::QUICK);
+  AddTestCase(new CsmaStarTestCase, TestCase::QUICK);
 }
 
 /// Do not forget to allocate an instance of this TestSuite

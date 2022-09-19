@@ -25,13 +25,12 @@
 namespace ns3
 {
 
-NS_OBJECT_ENSURE_REGISTERED (TcpSocketFactory);
+NS_OBJECT_ENSURE_REGISTERED(TcpSocketFactory);
 
-TypeId
-TcpSocketFactory::GetTypeId (void)
+TypeId TcpSocketFactory::GetTypeId(void)
 {
-  static TypeId tid
-      = TypeId ("ns3::TcpSocketFactory").SetParent<SocketFactory> ().SetGroupName ("Internet");
+  static TypeId tid =
+      TypeId("ns3::TcpSocketFactory").SetParent<SocketFactory>().SetGroupName("Internet");
   return tid;
 }
 

@@ -43,59 +43,59 @@ public:
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
-  ComponentCarrier ();
+  ComponentCarrier();
 
-  virtual ~ComponentCarrier (void);
-  virtual void DoDispose (void);
+  virtual ~ComponentCarrier(void);
+  virtual void DoDispose(void);
 
   /**
    * \return the uplink bandwidth in RBs
    */
-  uint16_t GetUlBandwidth () const;
+  uint16_t GetUlBandwidth() const;
 
   /**
    * \param bw the uplink bandwidth in RBs
    */
-  virtual void SetUlBandwidth (uint16_t bw);
+  virtual void SetUlBandwidth(uint16_t bw);
 
   /**
    * \return the downlink bandwidth in RBs
    */
-  uint16_t GetDlBandwidth () const;
+  uint16_t GetDlBandwidth() const;
 
   /**
    * \param bw the downlink bandwidth in RBs
    */
-  virtual void SetDlBandwidth (uint16_t bw);
+  virtual void SetDlBandwidth(uint16_t bw);
 
   /**
    * \return the downlink carrier frequency (EARFCN)
    */
-  uint32_t GetDlEarfcn () const;
+  uint32_t GetDlEarfcn() const;
 
   /**
    * \param earfcn the downlink carrier frequency (EARFCN)
    */
-  void SetDlEarfcn (uint32_t earfcn);
+  void SetDlEarfcn(uint32_t earfcn);
 
   /**
    * \return the uplink carrier frequency (EARFCN)
    */
-  uint32_t GetUlEarfcn () const;
+  uint32_t GetUlEarfcn() const;
 
   /**
    * \param earfcn the uplink carrier frequency (EARFCN)
    */
-  void SetUlEarfcn (uint32_t earfcn);
+  void SetUlEarfcn(uint32_t earfcn);
 
   /**
    * \brief Returns the CSG ID of the eNodeB.
    * \return the Closed Subscriber Group identity
    * \sa LteEnbNetDevice::SetCsgId
    */
-  uint32_t GetCsgId () const;
+  uint32_t GetCsgId() const;
 
   /**
    * \brief Associate the eNodeB device with a particular CSG.
@@ -109,14 +109,14 @@ public:
    *
    * \sa LteEnbNetDevice::SetCsgIndication
    */
-  void SetCsgId (uint32_t csgId);
+  void SetCsgId(uint32_t csgId);
 
   /**
    * \brief Returns the CSG indication flag of the eNodeB.
    * \return the CSG indication flag
    * \sa LteEnbNetDevice::SetCsgIndication
    */
-  bool GetCsgIndication () const;
+  bool GetCsgIndication() const;
 
   /**
    * \brief Enable or disable the CSG indication flag.
@@ -133,31 +133,31 @@ public:
    *
    * \sa LteEnbNetDevice::SetCsgIndication
    */
-  void SetCsgIndication (bool csgIndication);
+  void SetCsgIndication(bool csgIndication);
 
   /**
    * \brief Set as primary carrier
    * \param primaryCarrier true to set as primary carrier
    */
-  void SetAsPrimary (bool primaryCarrier);
+  void SetAsPrimary(bool primaryCarrier);
 
   /**
    * \brief Checks if the carrier is the primary carrier
    * \returns true if the carrier is primary
    */
-  bool IsPrimary () const;
+  bool IsPrimary() const;
 
 protected:
-  uint32_t m_csgId{ 0 };         ///< CSG ID
-  bool m_csgIndication{ false }; ///< CSG indication
+  uint32_t m_csgId{0};         ///< CSG ID
+  bool m_csgIndication{false}; ///< CSG indication
 
-  bool m_primaryCarrier{ false }; ///< whether the carrier is primary
+  bool m_primaryCarrier{false}; ///< whether the carrier is primary
 
-  uint16_t m_dlBandwidth{ 0 }; ///< downlink bandwidth in RBs */
-  uint16_t m_ulBandwidth{ 0 }; ///< uplink bandwidth in RBs */
+  uint16_t m_dlBandwidth{0}; ///< downlink bandwidth in RBs */
+  uint16_t m_ulBandwidth{0}; ///< uplink bandwidth in RBs */
 
-  uint32_t m_dlEarfcn{ 0 }; ///< downlink carrier frequency */
-  uint32_t m_ulEarfcn{ 0 }; ///< uplink carrier frequency */
+  uint32_t m_dlEarfcn{0}; ///< downlink carrier frequency */
+  uint32_t m_ulEarfcn{0}; ///< uplink carrier frequency */
 };
 
 /**
@@ -173,32 +173,32 @@ public:
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
   /**
    * \brief Constructor
    */
-  ComponentCarrierBaseStation ();
+  ComponentCarrierBaseStation();
 
   /**
    * \brief ~ComponentCarrierBaseStation
    */
-  virtual ~ComponentCarrierBaseStation (void) override;
+  virtual ~ComponentCarrierBaseStation(void) override;
 
   /**
    * Get cell identifier
    * \return cell identifier
    */
-  uint16_t GetCellId ();
+  uint16_t GetCellId();
 
   /**
    * Set physical cell identifier
    * \param cellId cell identifier
    */
-  void SetCellId (uint16_t cellId);
+  void SetCellId(uint16_t cellId);
 
 protected:
-  uint16_t m_cellId{ 0 }; ///< Cell identifier
+  uint16_t m_cellId{0}; ///< Cell identifier
 };
 
 } // namespace ns3

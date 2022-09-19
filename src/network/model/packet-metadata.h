@@ -137,17 +137,17 @@ public:
      * \param metadata a pointer to the metadata
      * \param buffer the buffer the metadata refers to
      */
-    ItemIterator (const PacketMetadata* metadata, Buffer buffer);
+    ItemIterator(const PacketMetadata* metadata, Buffer buffer);
     /**
      * \brief Checks if there is another metadata item
      * \returns true if there is another item
      */
-    bool HasNext (void) const;
+    bool HasNext(void) const;
     /**
      * \brief Retrieve the next metadata item
      * \returns the next metadata item
      */
-    Item Next (void);
+    Item Next(void);
 
   private:
     const PacketMetadata* m_metadata; //!< pointer to the metadata
@@ -160,59 +160,59 @@ public:
   /**
    * \brief Enable the packet metadata
    */
-  static void Enable (void);
+  static void Enable(void);
   /**
    * \brief Enable the packet metadata checking
    */
-  static void EnableChecking (void);
+  static void EnableChecking(void);
 
   /**
    * \brief Constructor
    * \param uid packet uid
    * \param size size of the header
    */
-  inline PacketMetadata (uint64_t uid, uint32_t size);
+  inline PacketMetadata(uint64_t uid, uint32_t size);
   /**
    * \brief Copy constructor
    * \param o the object to copy
    */
-  inline PacketMetadata (const PacketMetadata& o);
+  inline PacketMetadata(const PacketMetadata& o);
   /**
    * \brief Basic assignment
    * \param o the object to copy
    * \return a copied object
    */
-  inline PacketMetadata& operator= (const PacketMetadata& o);
-  inline ~PacketMetadata ();
+  inline PacketMetadata& operator=(const PacketMetadata& o);
+  inline ~PacketMetadata();
 
   // Delete default constructor to avoid misuse
-  PacketMetadata () = delete;
+  PacketMetadata() = delete;
 
   /**
    * \brief Add an header
    * \param header header to add
    * \param size header serialized size
    */
-  void AddHeader (const Header& header, uint32_t size);
+  void AddHeader(const Header& header, uint32_t size);
   /**
    * \brief Remove an header
    * \param header header to remove
    * \param size header serialized size
    */
-  void RemoveHeader (const Header& header, uint32_t size);
+  void RemoveHeader(const Header& header, uint32_t size);
 
   /**
    * Add a trailer
    * \param trailer trailer to add
    * \param size trailer serialized size
    */
-  void AddTrailer (const Trailer& trailer, uint32_t size);
+  void AddTrailer(const Trailer& trailer, uint32_t size);
   /**
    * Remove a trailer
    * \param trailer trailer to remove
    * \param size trailer serialized size
    */
-  void RemoveTrailer (const Trailer& trailer, uint32_t size);
+  void RemoveTrailer(const Trailer& trailer, uint32_t size);
 
   /**
    * \brief Creates a fragment.
@@ -224,47 +224,47 @@ public:
    * Calling this method is equivalent to calling RemoveAtStart (start)
    * and then, RemoveAtEnd (end).
    */
-  PacketMetadata CreateFragment (uint32_t start, uint32_t end) const;
+  PacketMetadata CreateFragment(uint32_t start, uint32_t end) const;
 
   /**
    * \brief Add a metadata at the metadata start
    * \param o the metadata to add
    */
-  void AddAtEnd (const PacketMetadata& o);
+  void AddAtEnd(const PacketMetadata& o);
   /**
    * \brief Add some padding at the end
    * \param end size of padding
    */
-  void AddPaddingAtEnd (uint32_t end);
+  void AddPaddingAtEnd(uint32_t end);
   /**
    * \brief Remove a chunk of metadata at the metadata start
    * \param start the size of metadata to remove
    */
-  void RemoveAtStart (uint32_t start);
+  void RemoveAtStart(uint32_t start);
   /**
    * \brief Remove a chunk of metadata at the metadata end
    * \param end the size of metadata to remove
    */
-  void RemoveAtEnd (uint32_t end);
+  void RemoveAtEnd(uint32_t end);
 
   /**
    * \brief Get the packet Uid
    * \return the packet Uid
    */
-  uint64_t GetUid (void) const;
+  uint64_t GetUid(void) const;
 
   /**
    * \brief Get the metadata serialized size
    * \return the seralized size
    */
-  uint32_t GetSerializedSize (void) const;
+  uint32_t GetSerializedSize(void) const;
 
   /**
    * \brief Initialize the item iterator to the buffer begin
    * \param buffer buffer to initialize.
    * \return the buffer iterator.
    */
-  ItemIterator BeginItem (Buffer buffer) const;
+  ItemIterator BeginItem(Buffer buffer) const;
 
   /**
    *  \brief Serialization to raw uint8_t*
@@ -272,14 +272,14 @@ public:
    *  \param maxSize the maximum serialization size
    *  \return 1 on success, 0 on failure
    */
-  uint32_t Serialize (uint8_t* buffer, uint32_t maxSize) const;
+  uint32_t Serialize(uint8_t* buffer, uint32_t maxSize) const;
   /**
    *  \brief Deserialization from raw uint8_t*
    *  \param buffer the buffer to deserialize from
    *  \param size the size
    *  \return 1 on success, 0 on failure
    */
-  uint32_t Deserialize (const uint8_t* buffer, uint32_t size);
+  uint32_t Deserialize(const uint8_t* buffer, uint32_t size);
 
 private:
   /**
@@ -291,8 +291,10 @@ private:
    * \param maxSize maximum size
    * \return updated current index
    */
-  static uint8_t*
-  AddToRawU8 (const uint8_t& data, uint8_t* start, uint8_t* current, uint32_t maxSize);
+  static uint8_t* AddToRawU8(const uint8_t& data,
+                             uint8_t* start,
+                             uint8_t* current,
+                             uint32_t maxSize);
 
   /**
    * \brief Helper for the raw serialization.
@@ -303,8 +305,10 @@ private:
    * \param maxSize maximum size
    * \return updated current index
    */
-  static uint8_t*
-  AddToRawU16 (const uint16_t& data, uint8_t* start, uint8_t* current, uint32_t maxSize);
+  static uint8_t* AddToRawU16(const uint16_t& data,
+                              uint8_t* start,
+                              uint8_t* current,
+                              uint32_t maxSize);
 
   /**
    * \brief Helper for the raw serialization.
@@ -315,8 +319,10 @@ private:
    * \param maxSize maximum size
    * \return updated current index
    */
-  static uint8_t*
-  AddToRawU32 (const uint32_t& data, uint8_t* start, uint8_t* current, uint32_t maxSize);
+  static uint8_t* AddToRawU32(const uint32_t& data,
+                              uint8_t* start,
+                              uint8_t* current,
+                              uint32_t maxSize);
 
   /**
    * \brief Helper for the raw serialization.
@@ -327,8 +333,10 @@ private:
    * \param maxSize maximum size
    * \return updated current index
    */
-  static uint8_t*
-  AddToRawU64 (const uint64_t& data, uint8_t* start, uint8_t* current, uint32_t maxSize);
+  static uint8_t* AddToRawU64(const uint64_t& data,
+                              uint8_t* start,
+                              uint8_t* current,
+                              uint32_t maxSize);
 
   /**
    * \brief Helper for the raw serialization.
@@ -340,11 +348,11 @@ private:
    * \param maxSize maximum size
    * \return updated current index
    */
-  static uint8_t* AddToRaw (const uint8_t* data,
-                            uint32_t dataSize,
-                            uint8_t* start,
-                            uint8_t* current,
-                            uint32_t maxSize);
+  static uint8_t* AddToRaw(const uint8_t* data,
+                           uint32_t dataSize,
+                           uint8_t* start,
+                           uint8_t* current,
+                           uint32_t maxSize);
 
   /**
    * \brief Helper for the raw deserialization.
@@ -355,8 +363,10 @@ private:
    * \param maxSize maximum size
    * \return updated current index
    */
-  static uint8_t*
-  ReadFromRawU8 (uint8_t& data, const uint8_t* start, const uint8_t* current, uint32_t maxSize);
+  static uint8_t* ReadFromRawU8(uint8_t& data,
+                                const uint8_t* start,
+                                const uint8_t* current,
+                                uint32_t maxSize);
 
   /**
    * \brief Helper for the raw deserialization.
@@ -367,8 +377,10 @@ private:
    * \param maxSize maximum size
    * \return updated current index
    */
-  static uint8_t*
-  ReadFromRawU16 (uint16_t& data, const uint8_t* start, const uint8_t* current, uint32_t maxSize);
+  static uint8_t* ReadFromRawU16(uint16_t& data,
+                                 const uint8_t* start,
+                                 const uint8_t* current,
+                                 uint32_t maxSize);
 
   /**
    * \brief Helper for the raw deserialization.
@@ -379,8 +391,10 @@ private:
    * \param maxSize maximum size
    * \return updated current index
    */
-  static uint8_t*
-  ReadFromRawU32 (uint32_t& data, const uint8_t* start, const uint8_t* current, uint32_t maxSize);
+  static uint8_t* ReadFromRawU32(uint32_t& data,
+                                 const uint8_t* start,
+                                 const uint8_t* current,
+                                 uint32_t maxSize);
 
   /**
    * \brief Helper for the raw deserialization.
@@ -391,8 +405,10 @@ private:
    * \param maxSize maximum size
    * \return updated current index
    */
-  static uint8_t*
-  ReadFromRawU64 (uint64_t& data, const uint8_t* start, const uint8_t* current, uint32_t maxSize);
+  static uint8_t* ReadFromRawU64(uint64_t& data,
+                                 const uint8_t* start,
+                                 const uint8_t* current,
+                                 uint32_t maxSize);
 
   /**
    * the size of PacketMetadata::Data::m_data such that the total size
@@ -496,10 +512,10 @@ private:
   class DataFreeList : public std::vector<struct Data*>
   {
   public:
-    ~DataFreeList ();
+    ~DataFreeList();
   };
 
-  friend DataFreeList::~DataFreeList ();
+  friend DataFreeList::~DataFreeList();
   /// Friend class
   friend class ItemIterator;
 
@@ -508,7 +524,7 @@ private:
    * \param item the SmallItem to add
    * \return added size
    */
-  inline uint16_t AddSmall (const PacketMetadata::SmallItem* item);
+  inline uint16_t AddSmall(const PacketMetadata::SmallItem* item);
   /**
    * \brief Add a "Big" Item (a SmallItem plus an ExtraItem)
    * \param head the head
@@ -517,10 +533,10 @@ private:
    * \param extraItem the ExtraItem to add
    * \return added size
    */
-  uint16_t AddBig (uint32_t head,
-                   uint32_t tail,
-                   const PacketMetadata::SmallItem* item,
-                   const PacketMetadata::ExtraItem* extraItem);
+  uint16_t AddBig(uint32_t head,
+                  uint32_t tail,
+                  const PacketMetadata::SmallItem* item,
+                  const PacketMetadata::ExtraItem* extraItem);
   /**
    * \brief Replace the tail
    * \param item the item data to write
@@ -528,50 +544,50 @@ private:
    * \param available the number of bytes which can
    *        be written without having to rewrite the buffer entirely.
    */
-  void ReplaceTail (PacketMetadata::SmallItem* item,
-                    PacketMetadata::ExtraItem* extraItem,
-                    uint32_t available);
+  void ReplaceTail(PacketMetadata::SmallItem* item,
+                   PacketMetadata::ExtraItem* extraItem,
+                   uint32_t available);
   /**
    * \brief Update the head
    * \param written the used bytes
    */
-  inline void UpdateHead (uint16_t written);
+  inline void UpdateHead(uint16_t written);
   /**
    * \brief Update the tail
    * \param written the used bytes
    */
-  inline void UpdateTail (uint16_t written);
+  inline void UpdateTail(uint16_t written);
 
   /**
    * \brief Get the ULEB128 (Unsigned Little Endian Base 128) size
    * \param value the value
    * \returns the value's ULEB128 size
    */
-  inline uint32_t GetUleb128Size (uint32_t value) const;
+  inline uint32_t GetUleb128Size(uint32_t value) const;
   /**
    * \brief Read a ULEB128 (Unsigned Little Endian Base 128) coded number
    * \param pBuffer the buffer to read from
    * \returns the value
    */
-  uint32_t ReadUleb128 (const uint8_t** pBuffer) const;
+  uint32_t ReadUleb128(const uint8_t** pBuffer) const;
   /**
    * \brief Append a 16-bit value to the buffer
    * \param value the value to add
    * \param buffer the buffer to write to
    */
-  inline void Append16 (uint16_t value, uint8_t* buffer);
+  inline void Append16(uint16_t value, uint8_t* buffer);
   /**
    * \brief Append a 32-bit value to the buffer
    * \param value the value to add
    * \param buffer the buffer to write to
    */
-  inline void Append32 (uint32_t value, uint8_t* buffer);
+  inline void Append32(uint32_t value, uint8_t* buffer);
   /**
    * \brief Append a value to the buffer
    * \param value the value to add
    * \param buffer the buffer to write to
    */
-  inline void AppendValue (uint32_t value, uint8_t* buffer);
+  inline void AppendValue(uint32_t value, uint8_t* buffer);
   /**
    * \brief Append a value to the buffer - extra
    *
@@ -580,24 +596,24 @@ private:
    * \param value the value to add
    * \param buffer the buffer to write to
    */
-  void AppendValueExtra (uint32_t value, uint8_t* buffer);
+  void AppendValueExtra(uint32_t value, uint8_t* buffer);
 
   /**
    * \brief Reserve space
    * \param n space to reserve
    */
-  inline void Reserve (uint32_t n);
+  inline void Reserve(uint32_t n);
   /**
    * \brief Reserve space and make a metadata copy
    * \param n space to reserve
    */
-  void ReserveCopy (uint32_t n);
+  void ReserveCopy(uint32_t n);
 
   /**
    * \brief Get the total size used by the metadata
    * \return the metadata used size
    */
-  uint32_t GetTotalSize (void) const;
+  uint32_t GetTotalSize(void) const;
 
   /**
    * \brief Read items
@@ -606,55 +622,55 @@ private:
    * \param extraItem pointer to where we should store the data to return to the caller
    * \returns the number of bytes read.
    */
-  uint32_t ReadItems (uint16_t current,
-                      struct PacketMetadata::SmallItem* item,
-                      struct PacketMetadata::ExtraItem* extraItem) const;
+  uint32_t ReadItems(uint16_t current,
+                     struct PacketMetadata::SmallItem* item,
+                     struct PacketMetadata::ExtraItem* extraItem) const;
   /**
    * \brief Add an header
    * \param uid header's uid to add
    * \param size header serialized size
    */
-  void DoAddHeader (uint32_t uid, uint32_t size);
+  void DoAddHeader(uint32_t uid, uint32_t size);
   /**
    * \brief Check if the metadata state is ok
    * \returns true if the internal state is ok
    */
-  bool IsStateOk (void) const;
+  bool IsStateOk(void) const;
   /**
    * \brief Check if the position is valid
    * \param pointer the position to check
    * \returns true if the position is valid
    */
-  bool IsPointerOk (uint16_t pointer) const;
+  bool IsPointerOk(uint16_t pointer) const;
   /**
    * \brief Check if the position is valid
    * \param pointer the position to check
    * \returns true if the position is valid
    */
-  bool IsSharedPointerOk (uint16_t pointer) const;
+  bool IsSharedPointerOk(uint16_t pointer) const;
 
   /**
    * \brief Recycle the buffer memory
    * \param data the buffer data storage
    */
-  static void Recycle (struct PacketMetadata::Data* data);
+  static void Recycle(struct PacketMetadata::Data* data);
   /**
    * \brief Create a buffer data storage
    * \param size the storage size to create
    * \returns a pointer to the created buffer storage
    */
-  static struct PacketMetadata::Data* Create (uint32_t size);
+  static struct PacketMetadata::Data* Create(uint32_t size);
   /**
    * \brief Allocate a buffer data storage
    * \param n the storage size to create
    * \returns a pointer to the allocated buffer storage
    */
-  static struct PacketMetadata::Data* Allocate (uint32_t n);
+  static struct PacketMetadata::Data* Allocate(uint32_t n);
   /**
    * \brief Deallocate the buffer memory
    * \param data the buffer data storage
    */
-  static void Deallocate (struct PacketMetadata::Data* data);
+  static void Deallocate(struct PacketMetadata::Data* data);
 
   static DataFreeList m_freeList; //!< the metadata data storage
   static bool m_enable;           //!< Enable the packet metadata
@@ -687,48 +703,47 @@ private:
 namespace ns3
 {
 
-PacketMetadata::PacketMetadata (uint64_t uid, uint32_t size)
-    : m_data (PacketMetadata::Create (10)),
-      m_head (0xffff),
-      m_tail (0xffff),
-      m_used (0),
-      m_packetUid (uid)
+PacketMetadata::PacketMetadata(uint64_t uid, uint32_t size)
+    : m_data(PacketMetadata::Create(10)),
+      m_head(0xffff),
+      m_tail(0xffff),
+      m_used(0),
+      m_packetUid(uid)
 {
-  memset (m_data->m_data, 0xff, 4);
+  memset(m_data->m_data, 0xff, 4);
   if (size > 0)
-    {
-      DoAddHeader (0, size);
-    }
+  {
+    DoAddHeader(0, size);
+  }
 }
 
-PacketMetadata::PacketMetadata (const PacketMetadata& o)
-    : m_data (o.m_data),
-      m_head (o.m_head),
-      m_tail (o.m_tail),
-      m_used (o.m_used),
-      m_packetUid (o.m_packetUid)
+PacketMetadata::PacketMetadata(const PacketMetadata& o)
+    : m_data(o.m_data),
+      m_head(o.m_head),
+      m_tail(o.m_tail),
+      m_used(o.m_used),
+      m_packetUid(o.m_packetUid)
 {
-  NS_ASSERT (m_data != 0);
-  NS_ASSERT (m_data->m_count < std::numeric_limits<uint32_t>::max ());
+  NS_ASSERT(m_data != 0);
+  NS_ASSERT(m_data->m_count < std::numeric_limits<uint32_t>::max());
   m_data->m_count++;
 }
 
-PacketMetadata&
-PacketMetadata::operator= (const PacketMetadata& o)
+PacketMetadata& PacketMetadata::operator=(const PacketMetadata& o)
 {
   if (m_data != o.m_data)
+  {
+    // not self assignment
+    NS_ASSERT(m_data != 0);
+    m_data->m_count--;
+    if (m_data->m_count == 0)
     {
-      // not self assignment
-      NS_ASSERT (m_data != 0);
-      m_data->m_count--;
-      if (m_data->m_count == 0)
-        {
-          PacketMetadata::Recycle (m_data);
-        }
-      m_data = o.m_data;
-      NS_ASSERT (m_data != 0);
-      m_data->m_count++;
+      PacketMetadata::Recycle(m_data);
     }
+    m_data = o.m_data;
+    NS_ASSERT(m_data != 0);
+    m_data->m_count++;
+  }
   m_head = o.m_head;
   m_tail = o.m_tail;
   m_used = o.m_used;
@@ -736,14 +751,14 @@ PacketMetadata::operator= (const PacketMetadata& o)
   return *this;
 }
 
-PacketMetadata::~PacketMetadata ()
+PacketMetadata::~PacketMetadata()
 {
-  NS_ASSERT (m_data != 0);
+  NS_ASSERT(m_data != 0);
   m_data->m_count--;
   if (m_data->m_count == 0)
-    {
-      PacketMetadata::Recycle (m_data);
-    }
+  {
+    PacketMetadata::Recycle(m_data);
+  }
 }
 
 } // namespace ns3

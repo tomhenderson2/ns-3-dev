@@ -38,13 +38,13 @@ namespace ns3
 class RadiotapHeader : public Header
 {
 public:
-  RadiotapHeader ();
+  RadiotapHeader();
   /**
    * @brief Get the type ID.
    * @returns the object TypeId
    */
-  static TypeId GetTypeId (void);
-  virtual TypeId GetInstanceTypeId (void) const;
+  static TypeId GetTypeId(void);
+  virtual TypeId GetInstanceTypeId(void) const;
 
   /**
    * This method is used by Packet::AddHeader to store the header into the byte
@@ -53,7 +53,7 @@ public:
    *
    * @returns The expected size of the header.
    */
-  virtual uint32_t GetSerializedSize (void) const;
+  virtual uint32_t GetSerializedSize(void) const;
 
   /**
    * This method is used by Packet::AddHeader to store the header into the byte
@@ -63,7 +63,7 @@ public:
    * @param start An iterator which points to where the header should
    *              be written.
    */
-  virtual void Serialize (Buffer::Iterator start) const;
+  virtual void Serialize(Buffer::Iterator start) const;
 
   /**
    * This method is used by Packet::RemoveHeader to re-create a header from the
@@ -74,7 +74,7 @@ public:
    *              written.
    * @returns The number of bytes read.
    */
-  virtual uint32_t Deserialize (Buffer::Iterator start);
+  virtual uint32_t Deserialize(Buffer::Iterator start);
 
   /**
    * This method is used by Packet::Print to print the content of the header as
@@ -89,7 +89,7 @@ public:
    *
    * @param os The output stream
    */
-  virtual void Print (std::ostream& os) const;
+  virtual void Print(std::ostream& os) const;
 
   /**
    * @brief Set the Time Synchronization Function Timer (TSFT) value.  Valid for
@@ -99,7 +99,7 @@ public:
    *             Synchronization Function timer when the first bit of the MPDU
    *             arrived at the MAC.
    */
-  void SetTsft (uint64_t tsft);
+  void SetTsft(uint64_t tsft);
 
   /**
    * @brief Frame flags.
@@ -112,8 +112,8 @@ public:
     FRAME_FLAG_WEP = 0x04,            /**< Frame sent/received with WEP encryption */
     FRAME_FLAG_FRAGMENTED = 0x08,     /**< Frame sent/received with fragmentation */
     FRAME_FLAG_FCS_INCLUDED = 0x10,   /**< Frame includes FCS */
-    FRAME_FLAG_DATA_PADDING
-    = 0x20, /**< Frame has padding between 802.11 header and payload (to 32-bit boundary) */
+    FRAME_FLAG_DATA_PADDING =
+        0x20, /**< Frame has padding between 802.11 header and payload (to 32-bit boundary) */
     FRAME_FLAG_BAD_FCS = 0x40,    /**< Frame failed FCS check */
     FRAME_FLAG_SHORT_GUARD = 0x80 /**< Frame used short guard interval (HT) */
   };
@@ -122,13 +122,13 @@ public:
    * @brief Set the frame flags of the transmitted or received frame.
    * @param flags flags to set.
    */
-  void SetFrameFlags (uint8_t flags);
+  void SetFrameFlags(uint8_t flags);
 
   /**
    * @brief Set the transmit/receive channel frequency in units of megahertz
    * @param rate the transmit/receive channel frequency in units of megahertz.
    */
-  void SetRate (uint8_t rate);
+  void SetRate(uint8_t rate);
 
   /**
    * @brief Channel flags.
@@ -152,7 +152,7 @@ public:
    * @param flags The flags to set.
    * @see ChannelFlags
    */
-  void SetChannelFrequencyAndFlags (uint16_t frequency, uint16_t flags);
+  void SetChannelFrequencyAndFlags(uint16_t frequency, uint16_t flags);
 
   /**
    * @brief Set the RF signal power at the antenna as a decibel difference
@@ -161,7 +161,7 @@ public:
    * @param signal The RF signal power at the antenna as a decibel difference
    *               from an arbitrary, fixed reference;
    */
-  void SetAntennaSignalPower (double signal);
+  void SetAntennaSignalPower(double signal);
 
   /**
    * @brief Set the RF noise power at the antenna as a decibel difference
@@ -170,7 +170,7 @@ public:
    * @param noise The RF noise power at the antenna as a decibel difference
    *              from an arbitrary, fixed reference.
    */
-  void SetAntennaNoisePower (double noise);
+  void SetAntennaNoisePower(double noise);
 
   /**
    * @brief MCS known bits.
@@ -185,8 +185,8 @@ public:
     MCS_KNOWN_FEC_TYPE = 0x10,       /**< FEC type */
     MCS_KNOWN_STBC = 0x20,           /**< STBC known */
     MCS_KNOWN_NESS = 0x40,           /**< Ness known (Number of extension spatial streams) */
-    MCS_KNOWN_NESS_BIT_1
-    = 0x80, /**< Ness data - bit 1 (MSB) of Number of extension spatial streams */
+    MCS_KNOWN_NESS_BIT_1 =
+        0x80, /**< Ness data - bit 1 (MSB) of Number of extension spatial streams */
   };
 
   /**
@@ -194,8 +194,8 @@ public:
    */
   enum McsFlags
   {
-    MCS_FLAGS_NONE
-    = 0x00, /**< Default: 20 MHz, long guard interval, mixed HT format and BCC FEC type */
+    MCS_FLAGS_NONE =
+        0x00, /**< Default: 20 MHz, long guard interval, mixed HT format and BCC FEC type */
     MCS_FLAGS_BANDWIDTH_40 = 0x01,   /**< 40 MHz */
     MCS_FLAGS_BANDWIDTH_20L = 0x02,  /**< 20L (20 MHz in lower half of 40 MHz channel) */
     MCS_FLAGS_BANDWIDTH_20U = 0x03,  /**< 20U (20 MHz in upper half of 40 MHz channel) */
@@ -213,7 +213,7 @@ public:
    * @param flags The flags to set.
    * @param mcs The MCS index value.
    */
-  void SetMcsFields (uint8_t known, uint8_t flags, uint8_t mcs);
+  void SetMcsFields(uint8_t known, uint8_t flags, uint8_t mcs);
 
   /**
    * @brief A-MPDU status flags.
@@ -222,14 +222,14 @@ public:
   {
     A_MPDU_STATUS_NONE = 0x00,               /**< No flags set */
     A_MPDU_STATUS_REPORT_ZERO_LENGTH = 0x01, /**< Driver reports 0-length subframes */
-    A_MPDU_STATUS_IS_ZERO_LENGTH
-    = 0x02, /**< Frame is 0-length subframe (valid only if 0x0001 is set) */
-    A_MPDU_STATUS_LAST_KNOWN
-    = 0x04, /**< Last subframe is known (should be set for all subframes in an A-MPDU) */
+    A_MPDU_STATUS_IS_ZERO_LENGTH =
+        0x02, /**< Frame is 0-length subframe (valid only if 0x0001 is set) */
+    A_MPDU_STATUS_LAST_KNOWN =
+        0x04, /**< Last subframe is known (should be set for all subframes in an A-MPDU) */
     A_MPDU_STATUS_LAST = 0x08,                /**< This frame is the last subframe */
     A_MPDU_STATUS_DELIMITER_CRC_ERROR = 0x10, /**< Delimiter CRC error */
-    A_MPDU_STATUS_DELIMITER_CRC_KNOWN
-    = 0x20 /**< Delimiter CRC value known: the delimiter CRC value field is valid */
+    A_MPDU_STATUS_DELIMITER_CRC_KNOWN =
+        0x20 /**< Delimiter CRC value known: the delimiter CRC value field is valid */
   };
 
   /**
@@ -240,7 +240,7 @@ public:
    * @param flags The flags to set.
    * @param crc The CRC value value.
    */
-  void SetAmpduStatus (uint32_t referenceNumber, uint16_t flags, uint8_t crc);
+  void SetAmpduStatus(uint32_t referenceNumber, uint16_t flags, uint8_t crc);
 
   /**
    * @brief VHT known bits.
@@ -254,8 +254,8 @@ public:
     VHT_KNOWN_GUARD_INTERVAL = 0x0004,               /**< Guard interval */
     VHT_KNOWN_SHORT_GI_NSYM_DISAMBIGUATION = 0x0008, /**< Short GI NSYM disambiguation known */
     VHT_KNOWN_LDPC_EXTRA_OFDM_SYMBOL = 0x0010,       /**< LDPC extra OFDM symbol known */
-    VHT_KNOWN_BEAMFORMED
-    = 0x0020, /**< Beamformed known/applicable (this flag should be set to zero for MU PPDUs). */
+    VHT_KNOWN_BEAMFORMED =
+        0x0020, /**< Beamformed known/applicable (this flag should be set to zero for MU PPDUs). */
     VHT_KNOWN_BANDWIDTH = 0x0040,   /**< Bandwidth known */
     VHT_KNOWN_GROUP_ID = 0x0080,    /**< Group ID known */
     VHT_KNOWN_PARTIAL_AID = 0x0100, /**< Partial AID known/applicable */
@@ -267,13 +267,13 @@ public:
   enum VhtFlags
   {
     VHT_FLAGS_NONE = 0x00, /**< No flags set */
-    VHT_FLAGS_STBC
-    = 0x01, /**< Set if all spatial streams of all users have space-time block coding */
-    VHT_FLAGS_TXOP_PS_NOT_ALLOWED
-    = 0x02, /**< Set if STAs may not doze during TXOP (valid only for AP transmitters). */
+    VHT_FLAGS_STBC =
+        0x01, /**< Set if all spatial streams of all users have space-time block coding */
+    VHT_FLAGS_TXOP_PS_NOT_ALLOWED =
+        0x02, /**< Set if STAs may not doze during TXOP (valid only for AP transmitters). */
     VHT_FLAGS_GUARD_INTERVAL = 0x04, /**< Short guard interval */
-    VHT_FLAGS_SHORT_GI_NSYM_DISAMBIGUATION
-    = 0x08, /**< Set if NSYM mod 10 = 9 (valid only if short GI is used).*/
+    VHT_FLAGS_SHORT_GI_NSYM_DISAMBIGUATION =
+        0x08, /**< Set if NSYM mod 10 = 9 (valid only if short GI is used).*/
     VHT_FLAGS_LDPC_EXTRA_OFDM_SYMBOL = 0x10, /**< Set if one or more users are using LDPC and the
                                                 encoding process resulted in extra OFDM symbol(s) */
     VHT_FLAGS_BEAMFORMED = 0x20, /**< Set if beamforming is used (valid for SU PPDUs only). */
@@ -290,13 +290,13 @@ public:
    * @param group_id The group_id value.
    * @param partial_aid The partial_aid value.
    */
-  void SetVhtFields (uint16_t known,
-                     uint8_t flags,
-                     uint8_t bandwidth,
-                     uint8_t mcs_nss[4],
-                     uint8_t coding,
-                     uint8_t group_id,
-                     uint16_t partial_aid);
+  void SetVhtFields(uint16_t known,
+                    uint8_t flags,
+                    uint8_t bandwidth,
+                    uint8_t mcs_nss[4],
+                    uint8_t coding,
+                    uint8_t group_id,
+                    uint16_t partial_aid);
 
   /**
    * @brief HE data1.
@@ -314,10 +314,10 @@ public:
     HE_DATA1_CODING_KNOWN = 0x0080,       /**< Coding known */
     HE_DATA1_LDPC_XSYMSEG_KNOWN = 0x0100, /**< LDPC extra symbol segment known */
     HE_DATA1_STBC_KNOWN = 0x0200,         /**< STBC known */
-    HE_DATA1_SPTL_REUSE_KNOWN
-    = 0x0400, /**< Spatial Reuse known (Spatial Reuse 1 for HE TRIG PPDU format) */
-    HE_DATA1_SPTL_REUSE2_KNOWN
-    = 0x0800, /**< Spatial Reuse 2 known (HE TRIG PPDU format), STA-ID known (HE MU PPDU format) */
+    HE_DATA1_SPTL_REUSE_KNOWN =
+        0x0400, /**< Spatial Reuse known (Spatial Reuse 1 for HE TRIG PPDU format) */
+    HE_DATA1_SPTL_REUSE2_KNOWN = 0x0800, /**< Spatial Reuse 2 known (HE TRIG PPDU format), STA-ID
+                                            known (HE MU PPDU format) */
     HE_DATA1_SPTL_REUSE3_KNOWN = 0x1000, /**< Spatial Reuse 3 known (HE TRIG PPDU format) */
     HE_DATA1_SPTL_REUSE4_KNOWN = 0x2000, /**< Spatial Reuse 4 known (HE TRIG PPDU format) */
     HE_DATA1_BW_RU_ALLOC_KNOWN = 0x4000, /**< data BW/RU allocation known */
@@ -376,12 +376,12 @@ public:
    * @param data5 The data5 field.
    * @param data6 The data6 field.
    */
-  void SetHeFields (uint16_t data1,
-                    uint16_t data2,
-                    uint16_t data3,
-                    uint16_t data4,
-                    uint16_t data5,
-                    uint16_t data6);
+  void SetHeFields(uint16_t data1,
+                   uint16_t data2,
+                   uint16_t data3,
+                   uint16_t data4,
+                   uint16_t data5,
+                   uint16_t data6);
 
   /**
    * @brief HE MU flags1.
@@ -407,15 +407,15 @@ public:
   enum HeMuFlags2
   {
     HE_MU_FLAGS2_BW_FROM_SIGA = 0x0003, /**< Bandwidth from Bandwidth field in HE-SIG-A */
-    HE_MU_FLAGS2_BW_FROM_SIGA_KNOWN
-    = 0x0004, /**< Bandwidth from Bandwidth field in HE-SIG-A known */
+    HE_MU_FLAGS2_BW_FROM_SIGA_KNOWN =
+        0x0004, /**< Bandwidth from Bandwidth field in HE-SIG-A known */
     HE_MU_FLAGS2_SIGB_COMPRESSION_FROM_SIGA = 0x0008, /**< SIG-B compression from SIG-A */
-    HE_MU_FLAGS2_NUM_SIGB_SYMBOLS_FROM_SIGA
-    = 0x00f0, /**< # of HE-SIG-B Symbols - 1 or # of MU-MIMO Users - 1 from SIG-A */
-    HE_MU_FLAGS2_PREAMBLE_PUNCTURING_FROM_SIGA_BW_FIELD
-    = 0x0300, /**< Preamble puncturing from Bandwidth field in HE-SIG-A */
-    HE_MU_FLAGS2_PREAMBLE_PUNCTURING_FROM_SIGA_BW_FIELD_KNOWN
-    = 0x0400, /**< Preamble puncturing from Bandwidth field in HE-SIG-A known */
+    HE_MU_FLAGS2_NUM_SIGB_SYMBOLS_FROM_SIGA =
+        0x00f0, /**< # of HE-SIG-B Symbols - 1 or # of MU-MIMO Users - 1 from SIG-A */
+    HE_MU_FLAGS2_PREAMBLE_PUNCTURING_FROM_SIGA_BW_FIELD =
+        0x0300, /**< Preamble puncturing from Bandwidth field in HE-SIG-A */
+    HE_MU_FLAGS2_PREAMBLE_PUNCTURING_FROM_SIGA_BW_FIELD_KNOWN =
+        0x0400, /**< Preamble puncturing from Bandwidth field in HE-SIG-A known */
     HE_MU_FLAGS2_CH2_CENTER_26T_RU = 0x0800, /**< (Channel 2) Center 26-tone RU value */
   };
 
@@ -427,10 +427,10 @@ public:
    * @param ruChannel1 The RU_channel1 field.
    * @param ruChannel2 The RU_channel2 field.
    */
-  void SetHeMuFields (uint16_t flags1,
-                      uint16_t flags2,
-                      const std::array<uint8_t, 4>& ruChannel1,
-                      const std::array<uint8_t, 4>& ruChannel2);
+  void SetHeMuFields(uint16_t flags1,
+                     uint16_t flags2,
+                     const std::array<uint8_t, 4>& ruChannel1,
+                     const std::array<uint8_t, 4>& ruChannel2);
 
   /**
    * @brief HE MU per_user_known.
@@ -455,10 +455,10 @@ public:
    * @param perUserPosition The per_user_position field.
    * @param perUserKnown The per_user_known field.
    */
-  void SetHeMuPerUserFields (uint16_t perUser1,
-                             uint16_t perUser2,
-                             uint8_t perUserPosition,
-                             uint8_t perUserKnown);
+  void SetHeMuPerUserFields(uint16_t perUser1,
+                            uint16_t perUser2,
+                            uint8_t perUserPosition,
+                            uint8_t perUserKnown);
 
 private:
   /**

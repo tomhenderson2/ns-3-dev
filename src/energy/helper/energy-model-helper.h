@@ -47,7 +47,7 @@ namespace ns3
 class EnergySourceHelper
 {
 public:
-  virtual ~EnergySourceHelper ();
+  virtual ~EnergySourceHelper();
 
   /**
    * \param name Name of attribute to set.
@@ -55,7 +55,7 @@ public:
    *
    * Sets one of the attributes of underlying EnergySource.
    */
-  virtual void Set (std::string name, const AttributeValue& v) = 0;
+  virtual void Set(std::string name, const AttributeValue& v) = 0;
 
   /**
    * \param node Pointer to the node where EnergySource will be installed.
@@ -63,7 +63,7 @@ public:
    *
    * This function installs an EnergySource onto a node.
    */
-  EnergySourceContainer Install (Ptr<Node> node) const;
+  EnergySourceContainer Install(Ptr<Node> node) const;
 
   /**
    * \param c List of nodes where EnergySource will be installed.
@@ -71,7 +71,7 @@ public:
    *
    * This function installs an EnergySource onto a list of nodes.
    */
-  EnergySourceContainer Install (NodeContainer c) const;
+  EnergySourceContainer Install(NodeContainer c) const;
 
   /**
    * \param nodeName Name of node where EnergySource will be installed.
@@ -79,14 +79,14 @@ public:
    *
    * This function installs an EnergySource onto a node.
    */
-  EnergySourceContainer Install (std::string nodeName) const;
+  EnergySourceContainer Install(std::string nodeName) const;
 
   /**
    * \brief This function installs an EnergySource on all nodes in simulation.
    *
    * \returns An EnergySourceContainer which contains all the EnergySources.
    */
-  EnergySourceContainer InstallAll (void) const;
+  EnergySourceContainer InstallAll(void) const;
 
 private:
   /**
@@ -98,7 +98,7 @@ private:
    * the installation process (eg. installing EnergySource on set of nodes) is
    * implemented in the EnergySourceHelper base class.
    */
-  virtual Ptr<EnergySource> DoInstall (Ptr<Node> node) const = 0;
+  virtual Ptr<EnergySource> DoInstall(Ptr<Node> node) const = 0;
 };
 
 /**
@@ -115,7 +115,7 @@ private:
 class DeviceEnergyModelHelper
 {
 public:
-  virtual ~DeviceEnergyModelHelper ();
+  virtual ~DeviceEnergyModelHelper();
 
   /**
    * \param name Name of attribute to set.
@@ -123,7 +123,7 @@ public:
    *
    * Sets one of the attributes of underlying DeviceEnergyModel.
    */
-  virtual void Set (std::string name, const AttributeValue& v) = 0;
+  virtual void Set(std::string name, const AttributeValue& v) = 0;
 
   /**
    * \param device Pointer to the NetDevice to install DeviceEnergyModel.
@@ -133,7 +133,7 @@ public:
    * Installs an DeviceEnergyModel with a specified EnergySource onto a
    * xNetDevice.
    */
-  DeviceEnergyModelContainer Install (Ptr<NetDevice> device, Ptr<EnergySource> source) const;
+  DeviceEnergyModelContainer Install(Ptr<NetDevice> device, Ptr<EnergySource> source) const;
 
   /**
    * \param deviceContainer List of NetDevices to be install DeviceEnergyModel
@@ -145,8 +145,8 @@ public:
    * Installs DeviceEnergyModels with specified EnergySources onto a list of
    * NetDevices.
    */
-  DeviceEnergyModelContainer Install (NetDeviceContainer deviceContainer,
-                                      EnergySourceContainer sourceContainer) const;
+  DeviceEnergyModelContainer Install(NetDeviceContainer deviceContainer,
+                                     EnergySourceContainer sourceContainer) const;
 
 private:
   /**
@@ -159,8 +159,8 @@ private:
    * node. The rest of the installation process (eg. installing EnergySource on
    * set of nodes) is implemented in the DeviceEnergyModelHelper base class.
    */
-  virtual Ptr<DeviceEnergyModel> DoInstall (Ptr<NetDevice> device,
-                                            Ptr<EnergySource> source) const = 0;
+  virtual Ptr<DeviceEnergyModel> DoInstall(Ptr<NetDevice> device,
+                                           Ptr<EnergySource> source) const = 0;
 };
 
 } // namespace ns3

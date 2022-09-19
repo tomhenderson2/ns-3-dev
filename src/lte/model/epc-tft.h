@@ -43,7 +43,7 @@ public:
    *
    * \return a newly created TFT that will match any traffic
    */
-  static Ptr<EpcTft> Default ();
+  static Ptr<EpcTft> Default();
 
   /**
    * Indicates the direction of the traffic that is to be classified.
@@ -70,7 +70,7 @@ public:
    */
   struct PacketFilter
   {
-    PacketFilter ();
+    PacketFilter();
 
     /**
      *
@@ -84,8 +84,12 @@ public:
      * \return true if the parameters match with the PacketFilter,
      * false otherwise.
      */
-    bool
-    Matches (Direction d, Ipv4Address ra, Ipv4Address la, uint16_t rp, uint16_t lp, uint8_t tos);
+    bool Matches(Direction d,
+                 Ipv4Address ra,
+                 Ipv4Address la,
+                 uint16_t rp,
+                 uint16_t lp,
+                 uint8_t tos);
 
     /**
      *
@@ -99,8 +103,12 @@ public:
      * \return true if the parameters match with the PacketFilter,
      * false otherwise.
      */
-    bool
-    Matches (Direction d, Ipv6Address ra, Ipv6Address la, uint16_t rp, uint16_t lp, uint8_t tos);
+    bool Matches(Direction d,
+                 Ipv6Address ra,
+                 Ipv6Address la,
+                 uint16_t rp,
+                 uint16_t lp,
+                 uint8_t tos);
 
     uint8_t precedence; /**< used to specify the precedence for the
                          * packet filter among all packet filters in
@@ -130,7 +138,7 @@ public:
     uint8_t typeOfServiceMask; /**< type of service field mask */
   };
 
-  EpcTft ();
+  EpcTft();
 
   /**
    * add a PacketFilter to the Traffic Flow Template
@@ -140,7 +148,7 @@ public:
    * \return the id( 0 <= id < 16) of the newly added filter, if the addition was successful. Will
    * fail if you try to add more than 15 filters. This is to be compliant with TS 24.008.
    */
-  uint8_t Add (PacketFilter f);
+  uint8_t Add(PacketFilter f);
 
   /**
    *
@@ -154,12 +162,12 @@ public:
    * \return true if any PacketFilter in the TFT matches with the
    * parameters, false otherwise.
    */
-  bool Matches (Direction direction,
-                Ipv4Address remoteAddress,
-                Ipv4Address localAddress,
-                uint16_t remotePort,
-                uint16_t localPort,
-                uint8_t typeOfService);
+  bool Matches(Direction direction,
+               Ipv4Address remoteAddress,
+               Ipv4Address localAddress,
+               uint16_t remotePort,
+               uint16_t localPort,
+               uint8_t typeOfService);
 
   /**
    *
@@ -173,25 +181,25 @@ public:
    * \return true if any PacketFilter in the TFT matches with the
    * parameters, false otherwise.
    */
-  bool Matches (Direction direction,
-                Ipv6Address remoteAddress,
-                Ipv6Address localAddress,
-                uint16_t remotePort,
-                uint16_t localPort,
-                uint8_t typeOfService);
+  bool Matches(Direction direction,
+               Ipv6Address remoteAddress,
+               Ipv6Address localAddress,
+               uint16_t remotePort,
+               uint16_t localPort,
+               uint8_t typeOfService);
 
   /**
    * Get the packet filters
    * \return a containter of packet filters
    */
-  std::list<PacketFilter> GetPacketFilters () const;
+  std::list<PacketFilter> GetPacketFilters() const;
 
 private:
   std::list<PacketFilter> m_filters; ///< packet filter list
   uint8_t m_numFilters;              ///< number of packet filters applied to this TFT
 };
 
-std::ostream& operator<< (std::ostream& os, EpcTft::Direction& d);
+std::ostream& operator<<(std::ostream& os, EpcTft::Direction& d);
 
 } // namespace ns3
 

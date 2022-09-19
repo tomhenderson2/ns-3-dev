@@ -45,29 +45,29 @@ static const uint16_t LLC_SNAP_HEADER_LENGTH = 8;
 class LlcSnapHeader : public Header
 {
 public:
-  LlcSnapHeader ();
+  LlcSnapHeader();
 
   /**
    * \brief Set the Ethertype.
    * \param type the Ethertype
    */
-  void SetType (uint16_t type);
+  void SetType(uint16_t type);
   /**
    * \brief Return the Ethertype.
    * \return Ethertype
    */
-  uint16_t GetType (void);
+  uint16_t GetType(void);
 
   /**
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
-  virtual TypeId GetInstanceTypeId (void) const;
-  virtual void Print (std::ostream& os) const;
-  virtual uint32_t GetSerializedSize (void) const;
-  virtual void Serialize (Buffer::Iterator start) const;
-  virtual uint32_t Deserialize (Buffer::Iterator start);
+  static TypeId GetTypeId(void);
+  virtual TypeId GetInstanceTypeId(void) const;
+  virtual void Print(std::ostream& os) const;
+  virtual uint32_t GetSerializedSize(void) const;
+  virtual void Serialize(Buffer::Iterator start) const;
+  virtual uint32_t Deserialize(Buffer::Iterator start);
 
 private:
   uint16_t m_etherType; //!< the Ethertype

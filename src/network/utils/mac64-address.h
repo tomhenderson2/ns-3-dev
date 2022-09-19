@@ -46,32 +46,32 @@ class Address;
 class Mac64Address
 {
 public:
-  Mac64Address ();
+  Mac64Address();
   /**
    * \param str a string representing the new Mac64Address
    *
    * The format of the string is "xx:xx:xx:xx:xx:xx"
    */
-  Mac64Address (const char* str);
+  Mac64Address(const char* str);
 
   /**
    * \param buffer address in network order
    *
    * Copy the input address to our internal buffer.
    */
-  void CopyFrom (const uint8_t buffer[8]);
+  void CopyFrom(const uint8_t buffer[8]);
   /**
    * \param buffer address in network order
    *
    * Copy the internal address to the input buffer.
    */
-  void CopyTo (uint8_t buffer[8]) const;
+  void CopyTo(uint8_t buffer[8]) const;
   /**
    * \returns a new Address instance
    *
    * Convert an instance of this class to a polymorphic Address instance.
    */
-  operator Address () const;
+  operator Address() const;
   /**
    * \param address a polymorphic address
    * \returns a new Mac64Address from the polymorphic address
@@ -80,17 +80,17 @@ public:
    * type of the input address is not compatible with an
    * Mac64Address.
    */
-  static Mac64Address ConvertFrom (const Address& address);
+  static Mac64Address ConvertFrom(const Address& address);
   /**
    * \param address address to test
    * \returns true if the address matches, false otherwise.
    */
-  static bool IsMatchingType (const Address& address);
+  static bool IsMatchingType(const Address& address);
   /**
    * Allocate a new Mac64Address.
    * \returns newly allocated mac64Address
    */
-  static Mac64Address Allocate (void);
+  static Mac64Address Allocate(void);
 
   /**
    * Reset the Mac64Address allocation index.
@@ -105,7 +105,7 @@ public:
    * by user code if there is a need to force a reset
    * of this allocation index.
    */
-  static void ResetAllocationIndex ();
+  static void ResetAllocationIndex();
 
 private:
   /**
@@ -113,13 +113,13 @@ private:
    *
    * Convert an instance of this class to a polymorphic Address instance.
    */
-  Address ConvertTo (void) const;
+  Address ConvertTo(void) const;
 
   /**
    * \brief Return the Type of address.
    * \return type of address
    */
-  static uint8_t GetType (void);
+  static uint8_t GetType(void);
 
   /**
    * \brief Equal to operator.
@@ -128,7 +128,7 @@ private:
    * \param b the first operand
    * \returns true if the operands are equal
    */
-  friend bool operator== (const Mac64Address& a, const Mac64Address& b);
+  friend bool operator==(const Mac64Address& a, const Mac64Address& b);
 
   /**
    * \brief Not equal to operator.
@@ -137,7 +137,7 @@ private:
    * \param b the first operand
    * \returns true if the operands are not equal
    */
-  friend bool operator!= (const Mac64Address& a, const Mac64Address& b);
+  friend bool operator!=(const Mac64Address& a, const Mac64Address& b);
 
   /**
    * \brief Less than operator.
@@ -155,7 +155,7 @@ private:
    * \param address the address
    * \returns a reference to the stream
    */
-  friend std::ostream& operator<< (std::ostream& os, const Mac64Address& address);
+  friend std::ostream& operator<<(std::ostream& os, const Mac64Address& address);
 
   /**
    * \brief Stream extraction operator.
@@ -164,7 +164,7 @@ private:
    * \param address the address
    * \returns a reference to the stream
    */
-  friend std::istream& operator>> (std::istream& is, Mac64Address& address);
+  friend std::istream& operator>>(std::istream& is, Mac64Address& address);
 
   static uint64_t m_allocationIndex; //!< Address allocation index
   uint8_t m_address[8];              //!< address value
@@ -175,28 +175,25 @@ private:
  * \brief hold objects of type ns3::Mac64Address
  */
 
-ATTRIBUTE_HELPER_HEADER (Mac64Address);
+ATTRIBUTE_HELPER_HEADER(Mac64Address);
 
-inline bool
-operator== (const Mac64Address& a, const Mac64Address& b)
+inline bool operator==(const Mac64Address& a, const Mac64Address& b)
 {
-  return memcmp (a.m_address, b.m_address, 8) == 0;
+  return memcmp(a.m_address, b.m_address, 8) == 0;
 }
 
-inline bool
-operator!= (const Mac64Address& a, const Mac64Address& b)
+inline bool operator!=(const Mac64Address& a, const Mac64Address& b)
 {
-  return memcmp (a.m_address, b.m_address, 8) != 0;
+  return memcmp(a.m_address, b.m_address, 8) != 0;
 }
 
-inline bool
-operator<(const Mac64Address& a, const Mac64Address& b)
+inline bool operator<(const Mac64Address& a, const Mac64Address& b)
 {
-  return memcmp (a.m_address, b.m_address, 8) < 0;
+  return memcmp(a.m_address, b.m_address, 8) < 0;
 }
 
-std::ostream& operator<< (std::ostream& os, const Mac64Address& address);
-std::istream& operator>> (std::istream& is, Mac64Address& address);
+std::ostream& operator<<(std::ostream& os, const Mac64Address& address);
+std::istream& operator>>(std::istream& is, Mac64Address& address);
 
 } // namespace ns3
 

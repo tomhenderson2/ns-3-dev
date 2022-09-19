@@ -46,14 +46,14 @@ public:
    * \param schedulerType the scheduler type
    * \param useIdealRrc true if use ideal RRC
    */
-  LenaMimoTestCase (uint16_t dist,
-                    std::vector<uint32_t> estThrDl,
-                    std::string schedulerType,
-                    bool useIdealRrc);
-  virtual ~LenaMimoTestCase ();
+  LenaMimoTestCase(uint16_t dist,
+                   std::vector<uint32_t> estThrDl,
+                   std::string schedulerType,
+                   bool useIdealRrc);
+  virtual ~LenaMimoTestCase();
 
 private:
-  virtual void DoRun (void);
+  virtual void DoRun(void);
 
   /**
    * Get RLC buffer sample
@@ -61,7 +61,7 @@ private:
    * \param imsi the IMSI
    * \param rnti the RNTI
    */
-  void GetRlcBufferSample (Ptr<RadioBearerStatsCalculator> rlcStats, uint64_t imsi, uint8_t rnti);
+  void GetRlcBufferSample(Ptr<RadioBearerStatsCalculator> rlcStats, uint64_t imsi, uint8_t rnti);
 
   /**
    * Builds the test name string based on provided parameter values
@@ -70,7 +70,7 @@ private:
    * \param useIdealRrc if true use the ideal RRC
    * \returns the name string
    */
-  static std::string BuildNameString (uint16_t dist, std::string schedulerType, bool useIdealRrc);
+  static std::string BuildNameString(uint16_t dist, std::string schedulerType, bool useIdealRrc);
   uint16_t m_dist;                  ///< the distance
   std::vector<uint32_t> m_estThrDl; ///< estimated throughput DL
   std::string m_schedulerType;      ///< the scheduler type
@@ -89,7 +89,7 @@ private:
 class LenaTestMimoSuite : public TestSuite
 {
 public:
-  LenaTestMimoSuite ();
+  LenaTestMimoSuite();
 };
 
 #endif /* LENA_TEST_MIMO_H */

@@ -52,7 +52,7 @@ class Reservation
 {
 public:
   /** Default constructor. */
-  Reservation ();
+  Reservation();
   /**
    * Create Reservation object with given packet list,
    * frame number and max packets.
@@ -62,17 +62,17 @@ public:
    * \param maxPkts Maximum number of packets to assign to reservation
    *   from packet list (0 = no maximum).
    */
-  Reservation (std::list<std::pair<Ptr<Packet>, Mac8Address>>& list,
-               uint8_t frameNo,
-               uint32_t maxPkts = 0);
+  Reservation(std::list<std::pair<Ptr<Packet>, Mac8Address>>& list,
+              uint8_t frameNo,
+              uint32_t maxPkts = 0);
   /** Destructor */
-  ~Reservation ();
+  ~Reservation();
   /**
    * Get the number of frames in this Reservation.
    *
    * \return Number of frames.
    */
-  uint32_t GetNoFrames () const;
+  uint32_t GetNoFrames() const;
   /**
    * Get the total length of the Reservation.
    *
@@ -80,55 +80,55 @@ public:
    *
    * \return Total length, in bytes.
    */
-  uint32_t GetLength () const;
+  uint32_t GetLength() const;
   /**
    * Get the list of packets.
    *
    * \return The list of packets.
    */
-  const std::list<std::pair<Ptr<Packet>, Mac8Address>>& GetPktList (void) const;
+  const std::list<std::pair<Ptr<Packet>, Mac8Address>>& GetPktList(void) const;
   /**
    * Get the frame number.
    *
    * \return The frame number.
    */
-  uint8_t GetFrameNo () const;
+  uint8_t GetFrameNo() const;
   /**
    * Get the retry number.
    *
    * \return The retry number.
    */
-  uint8_t GetRetryNo () const;
+  uint8_t GetRetryNo() const;
   /**
    * Get the timestamp for the n'th RTS.
    *
    * \param n Which retry number.
    * \return N'th timestamp.
    */
-  Time GetTimestamp (uint8_t n) const;
+  Time GetTimestamp(uint8_t n) const;
 
   /** \return True if reservation packets have been transmitted. */
-  bool IsTransmitted () const;
+  bool IsTransmitted() const;
   /**
    * Set the frame number.
    *
    * \param fn The frame number.
    */
-  void SetFrameNo (uint8_t fn);
+  void SetFrameNo(uint8_t fn);
   /**
    * Set the time of the latest RTS sent.
    *
    * \param t RTS timestamp.
    */
-  void AddTimestamp (Time t);
+  void AddTimestamp(Time t);
   /** Increment the retry count. */
-  void IncrementRetry ();
+  void IncrementRetry();
   /**
    * Set the reservation transmitted state.
    *
    * \param t True if resevation has been transmitted.
    */
-  void SetTransmitted (bool t = true);
+  void SetTransmitted(bool t = true);
 
 private:
   /** Queued packets for each address. */
@@ -174,22 +174,22 @@ public:
   };
 
   /** Default constructor */
-  UanMacRc ();
+  UanMacRc();
   /** Dummy destructor, DoDispose. */
-  virtual ~UanMacRc ();
+  virtual ~UanMacRc();
 
   /**
    * Register this type.
    * \return The TypeId.
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
   // Inherited methods
-  virtual bool Enqueue (Ptr<Packet> pkt, uint16_t protocolNumber, const Address& dest);
-  virtual void SetForwardUpCb (Callback<void, Ptr<Packet>, uint16_t, const Mac8Address&> cb);
-  virtual void AttachPhy (Ptr<UanPhy> phy);
-  virtual void Clear (void);
-  int64_t AssignStreams (int64_t stream);
+  virtual bool Enqueue(Ptr<Packet> pkt, uint16_t protocolNumber, const Address& dest);
+  virtual void SetForwardUpCb(Callback<void, Ptr<Packet>, uint16_t, const Mac8Address&> cb);
+  virtual void AttachPhy(Ptr<UanPhy> phy);
+  virtual void Clear(void);
+  int64_t AssignStreams(int64_t stream);
 
   /**
    *  TracedCallback signature for dequeue of a packet.
@@ -197,7 +197,7 @@ public:
    * \param [in] packet The Packet being received.
    * \param [in] proto The protocol number.
    */
-  typedef void (*QueueTracedCallback) (Ptr<const Packet> packet, uint32_t proto);
+  typedef void (*QueueTracedCallback)(Ptr<const Packet> packet, uint32_t proto);
 
 private:
   /** MAC state. */
@@ -257,22 +257,22 @@ private:
    * \param sinr (Unused).
    * \param mode Modulation mode.
    */
-  void ReceiveOkFromPhy (Ptr<Packet> pkt, double sinr, UanTxMode mode);
+  void ReceiveOkFromPhy(Ptr<Packet> pkt, double sinr, UanTxMode mode);
   /** Associate with a gateway by sending the first GWPING. */
-  void Associate (void);
+  void Associate(void);
   /** Periodically retry association. */
-  void AssociateTimeout (void);
+  void AssociateTimeout(void);
   /** Send RTS packet. */
-  void SendRts (void);
+  void SendRts(void);
   /** Retry RTS. */
-  void RtsTimeout (void);
+  void RtsTimeout(void);
   /**
    * Create the RTS header from a Reservation.
    *
    * \param res The Reservation.
    * \return A RTS header.
    */
-  UanHeaderRcRts CreateRtsHeader (const Reservation& res);
+  UanHeaderRcRts CreateRtsHeader(const Reservation& res);
   /**
    * Schedule Packet sends.
    *
@@ -280,30 +280,31 @@ private:
    * \param ctsg The CTS global header giving the transmit time stamp base.
    * \param ctsBytes Number of bytes total in CTS packet.
    */
-  void
-  ScheduleData (const UanHeaderRcCts& ctsh, const UanHeaderRcCtsGlobal& ctsg, uint32_t ctsBytes);
+  void ScheduleData(const UanHeaderRcCts& ctsh,
+                    const UanHeaderRcCtsGlobal& ctsg,
+                    uint32_t ctsBytes);
   /**
    * Process a received ACK.
    *
    * \param ack The ACK packet.
    */
-  void ProcessAck (Ptr<Packet> ack);
+  void ProcessAck(Ptr<Packet> ack);
   /**
    * Send on packet on the PHY.
    *
    * \param pkt The packet.
    * \param rate The transmission rate.
    */
-  void SendPacket (Ptr<Packet> pkt, uint32_t rate);
+  void SendPacket(Ptr<Packet> pkt, uint32_t rate);
   /**
    * Check that PHY is ok:
    *   not CTS or ACK
    *   not to my address
    * \return True if PHY is ok.
    */
-  bool IsPhy1Ok (void);
+  bool IsPhy1Ok(void);
   /** Callback to block RST. */
-  void BlockRtsing (void);
+  void BlockRtsing(void);
 
   /**
    * Global count of calls to Associate, AssociateTimeout,
@@ -315,7 +316,7 @@ private:
   Ptr<ExponentialRandomVariable> m_ev;
 
 protected:
-  void DoDispose ();
+  void DoDispose();
 
 }; // class UanMacRc
 

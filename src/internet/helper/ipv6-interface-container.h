@@ -48,7 +48,7 @@ public:
   /**
    * \brief Constructor.
    */
-  Ipv6InterfaceContainer ();
+  Ipv6InterfaceContainer();
 
   /**
    * \returns the number of Ptr<Ipv6> and interface pairs stored in this
@@ -69,14 +69,14 @@ public:
    *     }
    * \endcode
    */
-  uint32_t GetN (void) const;
+  uint32_t GetN(void) const;
 
   /**
    * \brief Get the interface index for the specified node index.
    * \param i index of the node
    * \return interface index
    */
-  uint32_t GetInterfaceIndex (uint32_t i) const;
+  uint32_t GetInterfaceIndex(uint32_t i) const;
 
   /**
    * \brief Get the address for the specified index.
@@ -84,28 +84,28 @@ public:
    * \param j address index, generally index 0 is the link-local address
    * \return IPv6 address
    */
-  Ipv6Address GetAddress (uint32_t i, uint32_t j) const;
+  Ipv6Address GetAddress(uint32_t i, uint32_t j) const;
 
   /**
    * \brief Get the link-local address for the specified index.
    * \param i index
    * \return the link-local address, or "::" if the interface has no link local address.
    */
-  Ipv6Address GetLinkLocalAddress (uint32_t i);
+  Ipv6Address GetLinkLocalAddress(uint32_t i);
 
   /**
    * \brief Get the link-local address for the node with the specified global address.
    * \param address the address to find.
    * \return the link-local address, or "::" if the interface has no link local address.
    */
-  Ipv6Address GetLinkLocalAddress (Ipv6Address address);
+  Ipv6Address GetLinkLocalAddress(Ipv6Address address);
 
   /**
    * \brief Add a couple IPv6/interface.
    * \param ipv6 IPv6 address
    * \param interface interface index
    */
-  void Add (Ptr<Ipv6> ipv6, uint32_t interface);
+  void Add(Ptr<Ipv6> ipv6, uint32_t interface);
 
   /**
    * \brief Get an iterator which refers to the first pair in the
@@ -127,7 +127,7 @@ public:
    *
    * \returns an iterator which refers to the first pair in the container.
    */
-  Iterator Begin (void) const;
+  Iterator Begin(void) const;
 
   /**
    * \brief Get an iterator which indicates past-the-last Node in the
@@ -149,20 +149,20 @@ public:
    *
    * \returns an iterator which indicates an ending condition for a loop.
    */
-  Iterator End (void) const;
+  Iterator End(void) const;
 
   /**
    * \brief Fusion with another Ipv6InterfaceContainer.
    * \param c container
    */
-  void Add (const Ipv6InterfaceContainer& c);
+  void Add(const Ipv6InterfaceContainer& c);
 
   /**
    * \brief Add a couple of name/interface.
    * \param ipv6Name name of a node
    * \param interface interface index to add
    */
-  void Add (std::string ipv6Name, uint32_t interface);
+  void Add(std::string ipv6Name, uint32_t interface);
 
   /**
    * Get the std::pair of an Ptr<Ipv6> and interface stored at the location
@@ -185,7 +185,7 @@ public:
    *   Ptr<Ipv6Interface> iface =  DynamicCast<Ipv6L3Protocol> (ipv6)->GetInterface (index);
    * \endcode
    */
-  std::pair<Ptr<Ipv6>, uint32_t> Get (uint32_t i) const;
+  std::pair<Ptr<Ipv6>, uint32_t> Get(uint32_t i) const;
 
   /**
    * \brief Set the state of the stack (act as a router or as an host) for the specified index.
@@ -193,34 +193,34 @@ public:
    * \param i index
    * \param state true : is a router, false : is an host
    */
-  void SetForwarding (uint32_t i, bool state);
+  void SetForwarding(uint32_t i, bool state);
 
   /**
    * \brief Set the default route for all the devices (except the router itself).
    * \param router the default router index
    */
-  void SetDefaultRouteInAllNodes (uint32_t router);
+  void SetDefaultRouteInAllNodes(uint32_t router);
 
   /**
    * \brief Set the default route for all the devices (except the router itself).
    * Note that the route will be set to the link-local address of the node with the specified
    * address. \param routerAddr the default router address
    */
-  void SetDefaultRouteInAllNodes (Ipv6Address routerAddr);
+  void SetDefaultRouteInAllNodes(Ipv6Address routerAddr);
 
   /**
    * \brief Set the default route for the specified index.
    * \param i index
    * \param router the default router
    */
-  void SetDefaultRoute (uint32_t i, uint32_t router);
+  void SetDefaultRoute(uint32_t i, uint32_t router);
 
   /**
    * \brief Set the default route for the specified index.
    * Note that the route will be set to the link-local address of the node with the specified
    * address. \param i index \param routerAddr the default router address
    */
-  void SetDefaultRoute (uint32_t i, Ipv6Address routerAddr);
+  void SetDefaultRoute(uint32_t i, Ipv6Address routerAddr);
 
 private:
   /**

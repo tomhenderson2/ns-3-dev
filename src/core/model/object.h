@@ -68,7 +68,7 @@ struct ObjectDeleter
    *
    * \param [in] object The Object to delete.
    */
-  inline static void Delete (Object* object);
+  inline static void Delete(Object* object);
 };
 
 /**
@@ -93,7 +93,7 @@ public:
    * \brief Register this type.
    * \return The Object TypeId.
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
   /**
    * \brief Iterate over the Objects aggregated to an ns3::Object.
@@ -107,7 +107,7 @@ public:
   {
   public:
     /** Default constructor, which has no Object. */
-    AggregateIterator ();
+    AggregateIterator();
 
     /**
      * Check if there are more Aggregates to iterate over.
@@ -115,14 +115,14 @@ public:
      * \returns \c true if Next() can be called and return a non-null
      *          pointer, \c false otherwise.
      */
-    bool HasNext (void) const;
+    bool HasNext(void) const;
 
     /**
      * Get the next Aggregated Object.
      *
      * \returns The next aggregated Object.
      */
-    Ptr<const Object> Next (void);
+    Ptr<const Object> Next(void);
 
   private:
     /** Object needs access. */
@@ -135,17 +135,17 @@ public:
      *
      * \param [in] object The Object whose Aggregates should be iterated over.
      */
-    AggregateIterator (Ptr<const Object> object);
+    AggregateIterator(Ptr<const Object> object);
     Ptr<const Object> m_object; //!< Parent Object.
     uint32_t m_current;         //!< Current position in parent's aggregates.
   };
 
   /** Constructor. */
-  Object ();
+  Object();
   /** Destructor. */
-  virtual ~Object ();
+  virtual ~Object();
 
-  virtual TypeId GetInstanceTypeId (void) const;
+  virtual TypeId GetInstanceTypeId(void) const;
 
   /**
    * Get a pointer to the requested aggregated Object.  If the type of object
@@ -156,7 +156,7 @@ public:
    *          if it could not be found.
    */
   template <typename T>
-  inline Ptr<T> GetObject (void) const;
+  inline Ptr<T> GetObject(void) const;
   /**
    * Get a pointer to the requested aggregated Object by TypeId.  If the
    * TypeId argument is ns3::Object, a Ptr to the calling object is returned.
@@ -167,7 +167,7 @@ public:
    *          or zero if it could not be found.
    */
   template <typename T>
-  Ptr<T> GetObject (TypeId tid) const;
+  Ptr<T> GetObject(TypeId tid) const;
   /**
    * Dispose of this Object.
    *
@@ -182,7 +182,7 @@ public:
    *
    * This method is typically used to break reference cycles.
    */
-  void Dispose (void);
+  void Dispose(void);
   /**
    * Aggregate two Objects together.
    *
@@ -198,7 +198,7 @@ public:
    *
    * \sa NotifyNewAggregate()
    */
-  void AggregateObject (Ptr<Object> other);
+  void AggregateObject(Ptr<Object> other);
 
   /**
    * Get an iterator to the Objects aggregated to this one.
@@ -210,7 +210,7 @@ public:
    * iterator will be empty and AggregateIterator::HasNext() will
    * always return \c false.
    */
-  AggregateIterator GetAggregateIterator (void) const;
+  AggregateIterator GetAggregateIterator(void) const;
 
   /**
    * Invoke DoInitialize on all Objects aggregated to this one.
@@ -222,7 +222,7 @@ public:
    *
    * \sa DoInitialize()
    */
-  void Initialize (void);
+  void Initialize(void);
 
   /**
    * Check if the object has been initialized.
@@ -230,7 +230,7 @@ public:
    * \brief Check if the object has been initialized.
    * \returns \c true if the object has been initialized.
    */
-  bool IsInitialized (void) const;
+  bool IsInitialized(void) const;
 
 protected:
   /**
@@ -246,7 +246,7 @@ protected:
    * It is safe to call GetObject() and AggregateObject() from within
    * this method.
    */
-  virtual void NotifyNewAggregate (void);
+  virtual void NotifyNewAggregate(void);
   /**
    * Initialize() implementation.
    *
@@ -258,7 +258,7 @@ protected:
    * to their parent's implementation once they are done. It is
    * safe to call GetObject() and AggregateObject() from within this method.
    */
-  virtual void DoInitialize (void);
+  virtual void DoInitialize(void);
   /**
    * Destructor implementation.
    *
@@ -274,7 +274,7 @@ protected:
    *
    * It is safe to call GetObject() from within this method.
    */
-  virtual void DoDispose (void);
+  virtual void DoDispose(void);
   /**
    * Copy an Object.
    *
@@ -295,7 +295,7 @@ protected:
    * (if it is needed) to ensure that the Object stays in a
    * valid state.
    */
-  Object (const Object& o);
+  Object(const Object& o);
 
 private:
   /**
@@ -310,9 +310,9 @@ private:
    */
   /**@{*/
   template <typename T>
-  friend Ptr<T> CopyObject (Ptr<T> object);
+  friend Ptr<T> CopyObject(Ptr<T> object);
   template <typename T>
-  friend Ptr<T> CopyObject (Ptr<const T> object);
+  friend Ptr<T> CopyObject(Ptr<const T> object);
   /**@}*/
 
   /**
@@ -323,7 +323,7 @@ private:
    * \return The derived object.
    */
   template <typename T>
-  friend Ptr<T> CompleteConstruct (T* object);
+  friend Ptr<T> CompleteConstruct(T* object);
 
   /** Friends. @{*/
   friend class ObjectFactory;
@@ -358,12 +358,12 @@ private:
    * \param [in] tid The TypeId we're looking for
    * \return The matching Object, if it is found
    */
-  Ptr<Object> DoGetObject (TypeId tid) const;
+  Ptr<Object> DoGetObject(TypeId tid) const;
   /**
    * Verify that this Object is still live, by checking it's reference count.
    * \return \c true if the reference count is non zero.
    */
-  bool Check (void) const;
+  bool Check(void) const;
   /**
    * Check if any aggregated Objects have non-zero reference counts.
    *
@@ -376,7 +376,7 @@ private:
    * manipulating an Object with a refcount of zero.  So, instead we
    * check the aggregate reference count.
    */
-  bool CheckLoose (void) const;
+  bool CheckLoose(void) const;
   /**
    * Set the TypeId of this Object.
 
@@ -386,7 +386,7 @@ private:
    * Initialize the \c m_tid member variable to
    * keep track of the type of this Object instance.
    */
-  void SetTypeId (TypeId tid);
+  void SetTypeId(TypeId tid);
   /**
    * Initialize all member variables registered as Attributes of this TypeId.
    *
@@ -397,7 +397,7 @@ private:
    * Initialize all the member variables which were
    * registered with the associated TypeId.
    */
-  void Construct (const AttributeConstructionList& attributes);
+  void Construct(const AttributeConstructionList& attributes);
 
   /**
    * Keep the list of aggregates in most-recently-used order
@@ -405,7 +405,7 @@ private:
    * \param [in,out] aggregates The list of aggregated Objects.
    * \param [in] i The most recently used entry in the list.
    */
-  void UpdateSortedArray (struct Aggregates* aggregates, uint32_t i) const;
+  void UpdateSortedArray(struct Aggregates* aggregates, uint32_t i) const;
   /**
    * Attempt to delete this Object.
    *
@@ -413,7 +413,7 @@ private:
    * have a zero refcount. If yes, the Object and all
    * its aggregates are deleted. If not, nothing is done.
    */
-  void DoDelete (void);
+  void DoDelete(void);
 
   /**
    * Identifies the type of this Object instance.
@@ -448,9 +448,9 @@ private:
 };
 
 template <typename T>
-Ptr<T> CopyObject (Ptr<const T> object);
+Ptr<T> CopyObject(Ptr<const T> object);
 template <typename T>
-Ptr<T> CopyObject (Ptr<T> object);
+Ptr<T> CopyObject(Ptr<T> object);
 
 } // namespace ns3
 
@@ -461,29 +461,27 @@ namespace ns3
  *   The Object implementation which depends on templates
  *************************************************************************/
 
-void
-ObjectDeleter::Delete (Object* object)
+void ObjectDeleter::Delete(Object* object)
 {
-  object->DoDelete ();
+  object->DoDelete();
 }
 
 template <typename T>
-Ptr<T>
-Object::GetObject () const
+Ptr<T> Object::GetObject() const
 {
   // This is an optimization: if the cast works (which is likely),
   // things will be pretty fast.
-  T* result = dynamic_cast<T*> (m_aggregates->buffer[0]);
+  T* result = dynamic_cast<T*>(m_aggregates->buffer[0]);
   if (result != 0)
-    {
-      return Ptr<T> (result);
-    }
+  {
+    return Ptr<T>(result);
+  }
   // if the cast does not work, we try to do a full type check.
-  Ptr<Object> found = DoGetObject (T::GetTypeId ());
+  Ptr<Object> found = DoGetObject(T::GetTypeId());
   if (found)
-    {
-      return Ptr<T> (static_cast<T*> (PeekPointer (found)));
-    }
+  {
+    return Ptr<T>(static_cast<T*>(PeekPointer(found)));
+  }
   return 0;
 }
 
@@ -494,21 +492,19 @@ Object::GetObject () const
  * \returns A Ptr to the calling object.
  */
 template <>
-inline Ptr<Object>
-Object::GetObject () const
+inline Ptr<Object> Object::GetObject() const
 {
-  return Ptr<Object> (const_cast<Object*> (this));
+  return Ptr<Object>(const_cast<Object*>(this));
 }
 
 template <typename T>
-Ptr<T>
-Object::GetObject (TypeId tid) const
+Ptr<T> Object::GetObject(TypeId tid) const
 {
-  Ptr<Object> found = DoGetObject (tid);
+  Ptr<Object> found = DoGetObject(tid);
   if (found)
-    {
-      return Ptr<T> (static_cast<T*> (PeekPointer (found)));
-    }
+  {
+    return Ptr<T>(static_cast<T*>(PeekPointer(found)));
+  }
   return 0;
 }
 
@@ -520,17 +516,16 @@ Object::GetObject (TypeId tid) const
  * \returns A Ptr to the calling object.
  */
 template <>
-inline Ptr<Object>
-Object::GetObject (TypeId tid) const
+inline Ptr<Object> Object::GetObject(TypeId tid) const
 {
-  if (tid == Object::GetTypeId ())
-    {
-      return Ptr<Object> (const_cast<Object*> (this));
-    }
+  if (tid == Object::GetTypeId())
+  {
+    return Ptr<Object>(const_cast<Object*>(this));
+  }
   else
-    {
-      return DoGetObject (tid);
-    }
+  {
+    return DoGetObject(tid);
+  }
 }
 
 /*************************************************************************
@@ -538,30 +533,27 @@ Object::GetObject (TypeId tid) const
  *************************************************************************/
 
 template <typename T>
-Ptr<T>
-CopyObject (Ptr<T> object)
+Ptr<T> CopyObject(Ptr<T> object)
 {
-  Ptr<T> p = Ptr<T> (new T (*PeekPointer (object)), false);
-  NS_ASSERT (p->GetInstanceTypeId () == object->GetInstanceTypeId ());
+  Ptr<T> p = Ptr<T>(new T(*PeekPointer(object)), false);
+  NS_ASSERT(p->GetInstanceTypeId() == object->GetInstanceTypeId());
   return p;
 }
 
 template <typename T>
-Ptr<T>
-CopyObject (Ptr<const T> object)
+Ptr<T> CopyObject(Ptr<const T> object)
 {
-  Ptr<T> p = Ptr<T> (new T (*PeekPointer (object)), false);
-  NS_ASSERT (p->GetInstanceTypeId () == object->GetInstanceTypeId ());
+  Ptr<T> p = Ptr<T>(new T(*PeekPointer(object)), false);
+  NS_ASSERT(p->GetInstanceTypeId() == object->GetInstanceTypeId());
   return p;
 }
 
 template <typename T>
-Ptr<T>
-CompleteConstruct (T* object)
+Ptr<T> CompleteConstruct(T* object)
 {
-  object->SetTypeId (T::GetTypeId ());
-  object->Object::Construct (AttributeConstructionList ());
-  return Ptr<T> (object, false);
+  object->SetTypeId(T::GetTypeId());
+  object->Object::Construct(AttributeConstructionList());
+  return Ptr<T>(object, false);
 }
 
 /**
@@ -576,10 +568,9 @@ CompleteConstruct (T* object)
  * \return The derived object.
  */
 template <typename T, typename... Args>
-Ptr<T>
-CreateObject (Args&&... args)
+Ptr<T> CreateObject(Args&&... args)
 {
-  return CompleteConstruct (new T (std::forward<Args> (args)...));
+  return CompleteConstruct(new T(std::forward<Args>(args)...));
 }
 
 /**@}*/

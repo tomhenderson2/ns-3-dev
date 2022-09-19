@@ -54,36 +54,36 @@ public:
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
   /**
    * Create an unbound tcp socket.
    */
-  TcpHtcp (void);
+  TcpHtcp(void);
   /**
    * \brief Copy constructor
    * \param sock the object to copy
    */
-  TcpHtcp (const TcpHtcp& sock);
-  virtual ~TcpHtcp (void);
-  virtual std::string GetName () const;
-  virtual Ptr<TcpCongestionOps> Fork ();
-  virtual uint32_t GetSsThresh (Ptr<const TcpSocketState> tcb, uint32_t bytesInFlight);
+  TcpHtcp(const TcpHtcp& sock);
+  virtual ~TcpHtcp(void);
+  virtual std::string GetName() const;
+  virtual Ptr<TcpCongestionOps> Fork();
+  virtual uint32_t GetSsThresh(Ptr<const TcpSocketState> tcb, uint32_t bytesInFlight);
 
-  virtual void PktsAcked (Ptr<TcpSocketState> tcb, uint32_t segmentsAcked, const Time& rtt);
+  virtual void PktsAcked(Ptr<TcpSocketState> tcb, uint32_t segmentsAcked, const Time& rtt);
 
 protected:
-  virtual void CongestionAvoidance (Ptr<TcpSocketState> tcb, uint32_t segmentsAcked);
+  virtual void CongestionAvoidance(Ptr<TcpSocketState> tcb, uint32_t segmentsAcked);
 
 private:
   /**
    * \brief Updates the additive increase parameter for H-TCP
    */
-  void UpdateAlpha (void);
+  void UpdateAlpha(void);
 
   /**
    * \brief Updates the multiplicative decrease factor beta for H-TCP
    */
-  void UpdateBeta (void);
+  void UpdateBeta(void);
 
   // h-tcp variables
   double m_alpha;           //!< AIMD additive increase parameter

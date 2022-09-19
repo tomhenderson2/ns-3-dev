@@ -54,22 +54,22 @@ public:
    * \param interface interface index
    * \param protocol peer management protocol
    */
-  PeerManagementProtocolMac (uint32_t interface, Ptr<PeerManagementProtocol> protocol);
-  ~PeerManagementProtocolMac ();
+  PeerManagementProtocolMac(uint32_t interface, Ptr<PeerManagementProtocol> protocol);
+  ~PeerManagementProtocolMac();
 
   // Inherited from plugin abstract class
   /**
    * Set pointer to parent
    * \param parent Ptr<MeshWifiInterfaceMac>
    */
-  void SetParent (Ptr<MeshWifiInterfaceMac> parent);
+  void SetParent(Ptr<MeshWifiInterfaceMac> parent);
   /**
    * Receive and process a packet
    * \param packet the packet received
    * \param header the header
    * \returns true if received
    */
-  bool Receive (Ptr<Packet> packet, const WifiMacHeader& header);
+  bool Receive(Ptr<Packet> packet, const WifiMacHeader& header);
   /**
    * This method appears to test a few conditions.  If an action frame,
    * it returns true if SELF_PROTECTED.  It then checks if it is either
@@ -81,21 +81,21 @@ public:
    * \param to the MAC address of the receiver
    * \returns true if successful, false if to be dropped
    */
-  bool UpdateOutcomingFrame (Ptr<Packet> packet,
-                             WifiMacHeader& header,
-                             Mac48Address from,
-                             Mac48Address to);
+  bool UpdateOutcomingFrame(Ptr<Packet> packet,
+                            WifiMacHeader& header,
+                            Mac48Address from,
+                            Mac48Address to);
   /**
    * Add beacon timing and mesh ID information elements, and notify beacon sent
    * \param beacon the beacon
    */
-  void UpdateBeacon (MeshWifiBeacon& beacon) const;
+  void UpdateBeacon(MeshWifiBeacon& beacon) const;
   /**
    * Assign the streams
    * \param stream the stream to assign
    * \return the assigned stream
    */
-  int64_t AssignStreams (int64_t stream);
+  int64_t AssignStreams(int64_t stream);
 
   /// \name Statistics
   ///@{
@@ -103,15 +103,15 @@ public:
    * \brief Report statistics
    * \param os the output stream
    */
-  void Report (std::ostream&) const;
+  void Report(std::ostream&) const;
   /// Reset stats
-  void ResetStats ();
+  void ResetStats();
   /**
    * Get the link metric
    * \param peerAddress the peer address
    * \return The metric
    */
-  uint32_t GetLinkMetric (Mac48Address peerAddress);
+  uint32_t GetLinkMetric(Mac48Address peerAddress);
   ///@}
 
 private:
@@ -121,9 +121,9 @@ private:
    * \param peer the object to assign
    * \returns the assigned value
    */
-  PeerManagementProtocolMac& operator= (const PeerManagementProtocolMac& peer);
+  PeerManagementProtocolMac& operator=(const PeerManagementProtocolMac& peer);
   /// type conversion operator
-  PeerManagementProtocolMac (const PeerManagementProtocolMac&);
+  PeerManagementProtocolMac(const PeerManagementProtocolMac&);
 
   /// allow PeerManagementProtocol class access friend access
   friend class PeerManagementProtocol;
@@ -148,46 +148,46 @@ private:
    * Create peer link open frame function
    * \returns the packet
    */
-  Ptr<Packet> CreatePeerLinkOpenFrame ();
+  Ptr<Packet> CreatePeerLinkOpenFrame();
   /**
    * Create peer link confirm frame function
    * \returns the packet
    */
-  Ptr<Packet> CreatePeerLinkConfirmFrame ();
+  Ptr<Packet> CreatePeerLinkConfirmFrame();
   /**
    * Create peer link clode frame function
    * \returns the packet
    */
-  Ptr<Packet> CreatePeerLinkCloseFrame ();
+  Ptr<Packet> CreatePeerLinkCloseFrame();
   /**
    * Parses the start of the frame, where no WifiInformationElements exist
    * \param packet the packet
    * \returns PlinkFrameStart
    */
-  PlinkFrameStart ParsePlinkFrame (Ptr<const Packet> packet);
+  PlinkFrameStart ParsePlinkFrame(Ptr<const Packet> packet);
   // \}
   /**
    *  Closes link when a proper number of successive transmissions have failed
    * \param reason the reason why the MPDU was dropped
    * \param mpdu the dropped MPDU
    */
-  void TxError (WifiMacDropReason reason, Ptr<const WifiMacQueueItem> mpdu);
+  void TxError(WifiMacDropReason reason, Ptr<const WifiMacQueueItem> mpdu);
   /**
    * Transmit OK function
    * \param mpdu the MPDU
    */
-  void TxOk (Ptr<const WifiMacQueueItem> mpdu);
+  void TxOk(Ptr<const WifiMacQueueItem> mpdu);
   // BCA functionality
   /**
    * Set beacon shift function
    * \param shift the beacon time shift
    */
-  void SetBeaconShift (Time shift);
+  void SetBeaconShift(Time shift);
   /**
    * Set peer manager protocol function
    * \param protocol the peer manager protocol
    */
-  void SetPeerManagerProtcol (Ptr<PeerManagementProtocol> protocol);
+  void SetPeerManagerProtcol(Ptr<PeerManagementProtocol> protocol);
   /**
    * Send peer link management frame function
    * \param peerAddress the peer MAC address
@@ -196,16 +196,16 @@ private:
    * \param peerElement IePeerManagement
    * \param meshConfig IeConfiguration
    */
-  void SendPeerLinkManagementFrame (Mac48Address peerAddress,
-                                    Mac48Address peerMpAddress,
-                                    uint16_t aid,
-                                    IePeerManagement peerElement,
-                                    IeConfiguration meshConfig);
+  void SendPeerLinkManagementFrame(Mac48Address peerAddress,
+                                   Mac48Address peerMpAddress,
+                                   uint16_t aid,
+                                   IePeerManagement peerElement,
+                                   IeConfiguration meshConfig);
   /**
    * \brief debug only, used to print established links
    * \returns the MAC address
    */
-  Mac48Address GetAddress () const;
+  Mac48Address GetAddress() const;
 
   /// Statistics structure
   struct Statistics
@@ -225,12 +225,12 @@ private:
     uint16_t beaconShift; ///< beacon shift
 
     /// constructor
-    Statistics ();
+    Statistics();
     /**
      * Print function
      * \param os the output stream
      */
-    void Print (std::ostream& os) const;
+    void Print(std::ostream& os) const;
   };
 
 private:

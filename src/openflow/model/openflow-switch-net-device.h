@@ -95,7 +95,7 @@ public:
    * Register this type.
    * \return The TypeId.
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
   /**
    * \name Descriptive Data
@@ -111,21 +111,21 @@ public:
    * @{
    */
   /** \returns The descriptive string. */
-  static const char* GetManufacturerDescription ();
-  static const char* GetHardwareDescription ();
-  static const char* GetSoftwareDescription ();
-  static const char* GetSerialNumber ();
+  static const char* GetManufacturerDescription();
+  static const char* GetHardwareDescription();
+  static const char* GetSoftwareDescription();
+  static const char* GetSerialNumber();
   /**@}*/
 
-  OpenFlowSwitchNetDevice ();
-  virtual ~OpenFlowSwitchNetDevice ();
+  OpenFlowSwitchNetDevice();
+  virtual ~OpenFlowSwitchNetDevice();
 
   /**
    * \brief Set up the Switch's controller connection.
    *
    * \param c Pointer to a Controller.
    */
-  void SetController (Ptr<ofi::Controller> c);
+  void SetController(Ptr<ofi::Controller> c);
 
   /**
    * \brief Add a 'port' to a switch device
@@ -143,7 +143,7 @@ public:
    * \return 0 if everything's ok, otherwise an error number.
    * Possible error numbers: EXFULL
    */
-  int AddSwitchPort (Ptr<NetDevice> switchPort);
+  int AddSwitchPort(Ptr<NetDevice> switchPort);
 
   /**
    * \brief Add a virtual port to a switch device
@@ -158,7 +158,7 @@ public:
    * \param ovpm The data for adding a virtual port.
    * \return 0 if everything's ok, otherwise an error number.
    */
-  int AddVPort (const ofp_vport_mod* ovpm);
+  int AddVPort(const ofp_vport_mod* ovpm);
 
   /**
    * \brief Stats callback is ready for a dump.
@@ -168,7 +168,7 @@ public:
    * \param cb_ The callback data.
    * \return 0 if everything's ok, otherwise an error number.
    */
-  int StatsDump (ofi::StatsDumpCallback* cb_);
+  int StatsDump(ofi::StatsDumpCallback* cb_);
 
   /**
    * \brief Stats callback is done.
@@ -177,7 +177,7 @@ public:
    *
    * \param cb_ The callback data.
    */
-  void StatsDone (ofi::StatsDumpCallback* cb_);
+  void StatsDone(ofi::StatsDumpCallback* cb_);
 
   /**
    * \brief Called from the OpenFlow Interface to output the Packet on either a Port or the
@@ -190,8 +190,7 @@ public:
    * we want to output on. \param ignore_no_fwd If true, Ports that are set to not forward are
    * forced to forward.
    */
-  void
-  DoOutput (uint32_t packet_uid, int in_port, size_t max_len, int out_port, bool ignore_no_fwd);
+  void DoOutput(uint32_t packet_uid, int in_port, size_t max_len, int out_port, bool ignore_no_fwd);
 
   /**
    * \brief The registered controller calls this method when sending a message to the switch.
@@ -200,66 +199,66 @@ public:
    * \param length Length of the message.
    * \return 0 if everything's ok, otherwise an error number.
    */
-  int ForwardControlInput (const void* msg, size_t length);
+  int ForwardControlInput(const void* msg, size_t length);
 
   /**
    * \return The flow table chain.
    */
-  sw_chain* GetChain ();
+  sw_chain* GetChain();
 
   /**
    * \return Number of switch ports attached to this switch.
    */
-  uint32_t GetNSwitchPorts (void) const;
+  uint32_t GetNSwitchPorts(void) const;
 
   /**
    * \param p The Port to get the index of.
    * \return The index of the provided Port.
    */
-  int GetSwitchPortIndex (ofi::Port p);
+  int GetSwitchPortIndex(ofi::Port p);
 
   /**
    * \param n index of the Port.
    * \return The Port.
    */
-  ofi::Port GetSwitchPort (uint32_t n) const;
+  ofi::Port GetSwitchPort(uint32_t n) const;
 
   /**
    * \return The virtual port table.
    */
-  vport_table_t GetVPortTable ();
+  vport_table_t GetVPortTable();
 
   // From NetDevice
-  virtual void SetIfIndex (const uint32_t index);
-  virtual uint32_t GetIfIndex (void) const;
-  virtual Ptr<Channel> GetChannel (void) const;
-  virtual void SetAddress (Address address);
-  virtual Address GetAddress (void) const;
-  virtual bool SetMtu (const uint16_t mtu);
-  virtual uint16_t GetMtu (void) const;
-  virtual bool IsLinkUp (void) const;
-  virtual void AddLinkChangeCallback (Callback<void> callback);
-  virtual bool IsBroadcast (void) const;
-  virtual Address GetBroadcast (void) const;
-  virtual bool IsMulticast (void) const;
-  virtual Address GetMulticast (Ipv4Address multicastGroup) const;
-  virtual bool IsPointToPoint (void) const;
-  virtual bool IsBridge (void) const;
-  virtual bool Send (Ptr<Packet> packet, const Address& dest, uint16_t protocolNumber);
-  virtual bool SendFrom (Ptr<Packet> packet,
-                         const Address& source,
-                         const Address& dest,
-                         uint16_t protocolNumber);
-  virtual Ptr<Node> GetNode (void) const;
-  virtual void SetNode (Ptr<Node> node);
-  virtual bool NeedsArp (void) const;
-  virtual void SetReceiveCallback (NetDevice::ReceiveCallback cb);
-  virtual void SetPromiscReceiveCallback (NetDevice::PromiscReceiveCallback cb);
-  virtual bool SupportsSendFrom () const;
-  virtual Address GetMulticast (Ipv6Address addr) const;
+  virtual void SetIfIndex(const uint32_t index);
+  virtual uint32_t GetIfIndex(void) const;
+  virtual Ptr<Channel> GetChannel(void) const;
+  virtual void SetAddress(Address address);
+  virtual Address GetAddress(void) const;
+  virtual bool SetMtu(const uint16_t mtu);
+  virtual uint16_t GetMtu(void) const;
+  virtual bool IsLinkUp(void) const;
+  virtual void AddLinkChangeCallback(Callback<void> callback);
+  virtual bool IsBroadcast(void) const;
+  virtual Address GetBroadcast(void) const;
+  virtual bool IsMulticast(void) const;
+  virtual Address GetMulticast(Ipv4Address multicastGroup) const;
+  virtual bool IsPointToPoint(void) const;
+  virtual bool IsBridge(void) const;
+  virtual bool Send(Ptr<Packet> packet, const Address& dest, uint16_t protocolNumber);
+  virtual bool SendFrom(Ptr<Packet> packet,
+                        const Address& source,
+                        const Address& dest,
+                        uint16_t protocolNumber);
+  virtual Ptr<Node> GetNode(void) const;
+  virtual void SetNode(Ptr<Node> node);
+  virtual bool NeedsArp(void) const;
+  virtual void SetReceiveCallback(NetDevice::ReceiveCallback cb);
+  virtual void SetPromiscReceiveCallback(NetDevice::PromiscReceiveCallback cb);
+  virtual bool SupportsSendFrom() const;
+  virtual Address GetMulticast(Ipv6Address addr) const;
 
 protected:
-  virtual void DoDispose (void);
+  virtual void DoDispose(void);
 
   /**
    * Called when a packet is received on one of the switch's ports.
@@ -271,12 +270,12 @@ protected:
    * \param dst The destination address of the Packet.
    * \param packetType Type of the packet.
    */
-  void ReceiveFromDevice (Ptr<NetDevice> netdev,
-                          Ptr<const Packet> packet,
-                          uint16_t protocol,
-                          const Address& src,
-                          const Address& dst,
-                          PacketType packetType);
+  void ReceiveFromDevice(Ptr<NetDevice> netdev,
+                         Ptr<const Packet> packet,
+                         uint16_t protocol,
+                         const Address& src,
+                         const Address& dst,
+                         PacketType packetType);
 
   /**
    * Takes a packet and generates an OpenFlow buffer from it, loading the packet data as well as its
@@ -289,8 +288,11 @@ protected:
    * \param protocol The protocol defining the packet.
    * \return The OpenFlow Buffer created from the packet.
    */
-  ofpbuf*
-  BufferFromPacket (Ptr<const Packet> packet, Address src, Address dst, int mtu, uint16_t protocol);
+  ofpbuf* BufferFromPacket(Ptr<const Packet> packet,
+                           Address src,
+                           Address dst,
+                           int mtu,
+                           uint16_t protocol);
 
 private:
   /**
@@ -301,7 +303,7 @@ private:
    * \param ofm The flow data to add.
    * \return 0 if everything's ok, otherwise an error number.
    */
-  int AddFlow (const ofp_flow_mod* ofm);
+  int AddFlow(const ofp_flow_mod* ofm);
 
   /**
    * Modify a flow.
@@ -309,7 +311,7 @@ private:
    * \param ofm The flow data to modify.
    * \return 0 if everything's ok, otherwise an error number.
    */
-  int ModFlow (const ofp_flow_mod* ofm);
+  int ModFlow(const ofp_flow_mod* ofm);
 
   /**
    * Send packets out all the ports except the originating one
@@ -319,7 +321,7 @@ private:
    * forward when flooding. \param flood If true, don't send out on the ports with flooding
    * disabled. \return 0 if everything's ok, otherwise an error number.
    */
-  int OutputAll (uint32_t packet_uid, int in_port, bool flood);
+  int OutputAll(uint32_t packet_uid, int in_port, bool flood);
 
   /**
    * Sends a copy of the Packet over the provided output port
@@ -327,7 +329,7 @@ private:
    * \param packet_uid Packet UID; used to fetch the packet and its metadata.
    * \param out_port Output port.
    */
-  void OutputPacket (uint32_t packet_uid, int out_port);
+  void OutputPacket(uint32_t packet_uid, int out_port);
 
   /**
    * Seeks to send out a Packet over the provided output port. This is called generically
@@ -340,7 +342,7 @@ private:
    * \param out_port The port we want to output on.
    * \param ignore_no_fwd If true, Ports that are set to not forward are forced to forward.
    */
-  void OutputPort (uint32_t packet_uid, int in_port, int out_port, bool ignore_no_fwd);
+  void OutputPort(uint32_t packet_uid, int in_port, int out_port, bool ignore_no_fwd);
 
   /**
    * Sends a copy of the Packet to the controller. If the packet can be saved
@@ -352,7 +354,7 @@ private:
    * \param max_len The maximum number of bytes that the caller wants to be sent; a value of 0
    * indicates the entire packet should be sent. \param reason Why the packet is being sent.
    */
-  void OutputControl (uint32_t packet_uid, int in_port, size_t max_len, int reason);
+  void OutputControl(uint32_t packet_uid, int in_port, size_t max_len, int reason);
 
   /**
    * If an error message happened during the controller's request, send it to the controller.
@@ -362,7 +364,7 @@ private:
    * \param data The faulty data that lead to the error.
    * \param len The length of the faulty data.
    */
-  void SendErrorMsg (uint16_t type, uint16_t code, const void* data, size_t len);
+  void SendErrorMsg(uint16_t type, uint16_t code, const void* data, size_t len);
 
   /**
    * Send a reply about this OpenFlow switch's features to the controller.
@@ -385,7 +387,7 @@ private:
    * reassembly are not currently supported.
    *
    */
-  void SendFeaturesReply ();
+  void SendFeaturesReply();
 
   /**
    * Send a reply to the controller that a specific flow has expired.
@@ -393,7 +395,7 @@ private:
    * \param flow The flow that expired.
    * \param reason The reason for sending this expiration notification.
    */
-  void SendFlowExpired (sw_flow* flow, enum ofp_flow_expired_reason reason);
+  void SendFlowExpired(sw_flow* flow, enum ofp_flow_expired_reason reason);
 
   /**
    * Send a reply about a Port's status to the controller.
@@ -401,12 +403,12 @@ private:
    * \param p The port to get status from.
    * \param status The reason for sending this reply.
    */
-  void SendPortStatus (ofi::Port p, uint8_t status);
+  void SendPortStatus(ofi::Port p, uint8_t status);
 
   /**
    * Send a reply about this OpenFlow switch's virtual port table features to the controller.
    */
-  void SendVPortTableFeatures ();
+  void SendVPortTableFeatures();
 
   /**
    * Send a message to the controller. This method is the key
@@ -417,7 +419,7 @@ private:
    * \param buffer Buffer of the message to send out.
    * \return 0 if successful, otherwise an error number.
    */
-  int SendOpenflowBuffer (ofpbuf* buffer);
+  int SendOpenflowBuffer(ofpbuf* buffer);
 
   /**
    * Run the packet through the flow table. Looks up in the flow table for a match.
@@ -427,7 +429,7 @@ private:
    * \param port The port this packet was received over.
    * \param send_to_controller If set, sends to the controller if the packet isn't matched.
    */
-  void RunThroughFlowTable (uint32_t packet_uid, int port, bool send_to_controller = true);
+  void RunThroughFlowTable(uint32_t packet_uid, int port, bool send_to_controller = true);
 
   /**
    * Run the packet through the vport table. As with AddVPort,
@@ -438,7 +440,7 @@ private:
    * \param vport The virtual port this packet identifies itself by.
    * \return 0 if everything's ok, otherwise an error number.
    */
-  int RunThroughVPortTable (uint32_t packet_uid, int port, uint32_t vport);
+  int RunThroughVPortTable(uint32_t packet_uid, int port, uint32_t vport);
 
   /**
    * Called by RunThroughFlowTable on a scheduled delay
@@ -450,11 +452,11 @@ private:
    * \param port The port the packet was received over.
    * \param send_to_controller
    */
-  void FlowTableLookup (sw_flow_key key,
-                        ofpbuf* buffer,
-                        uint32_t packet_uid,
-                        int port,
-                        bool send_to_controller);
+  void FlowTableLookup(sw_flow_key key,
+                       ofpbuf* buffer,
+                       uint32_t packet_uid,
+                       int port,
+                       bool send_to_controller);
 
   /**
    * Update the port status field of the switch port.
@@ -464,7 +466,7 @@ private:
    * \return true if the status of the Port is changed, false if unchanged (was already the right
    * status).
    */
-  int UpdatePortStatus (ofi::Port& p);
+  int UpdatePortStatus(ofi::Port& p);
 
   /**
    * Fill out a description of the switch port.
@@ -473,7 +475,7 @@ private:
    * \param desc A pointer to the description message; used to fill the description message with the
    * data from the port.
    */
-  void FillPortDesc (ofi::Port p, ofp_phy_port* desc);
+  void FillPortDesc(ofi::Port p, ofp_phy_port* desc);
 
   /**
    * Generates an OpenFlow reply message based on the type.
@@ -483,7 +485,7 @@ private:
    * \param bufferp Message buffer; used to make the reply.
    * \return The OpenFlow reply message.
    */
-  void* MakeOpenflowReply (size_t openflow_len, uint8_t type, ofpbuf** bufferp);
+  void* MakeOpenflowReply(size_t openflow_len, uint8_t type, ofpbuf** bufferp);
 
   /**
    * \name Receive Methods
@@ -496,17 +498,17 @@ private:
    * \param msg The OpenFlow message received.
    * \return 0 if everything's ok, otherwise an error number.
    */
-  int ReceiveFeaturesRequest (const void* msg);
-  int ReceiveGetConfigRequest (const void* msg);
-  int ReceiveSetConfig (const void* msg);
-  int ReceivePacketOut (const void* msg);
-  int ReceiveFlow (const void* msg);
-  int ReceivePortMod (const void* msg);
-  int ReceiveStatsRequest (const void* msg);
-  int ReceiveEchoRequest (const void* msg);
-  int ReceiveEchoReply (const void* msg);
-  int ReceiveVPortMod (const void* msg);
-  int ReceiveVPortTableFeaturesRequest (const void* msg);
+  int ReceiveFeaturesRequest(const void* msg);
+  int ReceiveGetConfigRequest(const void* msg);
+  int ReceiveSetConfig(const void* msg);
+  int ReceivePacketOut(const void* msg);
+  int ReceiveFlow(const void* msg);
+  int ReceivePortMod(const void* msg);
+  int ReceiveStatsRequest(const void* msg);
+  int ReceiveEchoRequest(const void* msg);
+  int ReceiveEchoReply(const void* msg);
+  int ReceiveVPortMod(const void* msg);
+  int ReceiveVPortTableFeaturesRequest(const void* msg);
   /**@}*/
 
   /// Rx Callback

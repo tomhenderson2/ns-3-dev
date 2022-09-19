@@ -26,7 +26,7 @@
 
 using namespace ns3;
 
-NS_LOG_COMPONENT_DEFINE ("TcpRttEstimationTestSuite");
+NS_LOG_COMPONENT_DEFINE("TcpRttEstimationTestSuite");
 
 /**
  * \ingroup internet-test
@@ -48,22 +48,22 @@ public:
    * \param enableTs Enable TimeStamp option.
    * \param pktCount Packet number.
    */
-  TcpRttEstimationTest (const std::string& desc, bool enableTs, uint32_t pktCount);
+  TcpRttEstimationTest(const std::string& desc, bool enableTs, uint32_t pktCount);
 
 protected:
-  virtual Ptr<TcpSocketMsgBase> CreateReceiverSocket (Ptr<Node> node);
-  virtual Ptr<TcpSocketMsgBase> CreateSenderSocket (Ptr<Node> node);
+  virtual Ptr<TcpSocketMsgBase> CreateReceiverSocket(Ptr<Node> node);
+  virtual Ptr<TcpSocketMsgBase> CreateSenderSocket(Ptr<Node> node);
 
-  virtual void Rx (const Ptr<const Packet> p, const TcpHeader& h, SocketWho who);
-  virtual void Tx (const Ptr<const Packet> p, const TcpHeader& h, SocketWho who);
-  virtual void UpdatedRttHistory (const SequenceNumber32& seq,
-                                  uint32_t sz,
-                                  bool isRetransmission,
-                                  SocketWho who);
-  virtual void RttTrace (Time oldTime, Time newTime);
-  void FinalChecks ();
+  virtual void Rx(const Ptr<const Packet> p, const TcpHeader& h, SocketWho who);
+  virtual void Tx(const Ptr<const Packet> p, const TcpHeader& h, SocketWho who);
+  virtual void UpdatedRttHistory(const SequenceNumber32& seq,
+                                 uint32_t sz,
+                                 bool isRetransmission,
+                                 SocketWho who);
+  virtual void RttTrace(Time oldTime, Time newTime);
+  void FinalChecks();
 
-  virtual void ConfigureEnvironment ();
+  virtual void ConfigureEnvironment();
 
 private:
   bool m_enableTs;                 //!< Enable TimeStamp option
@@ -73,118 +73,108 @@ private:
   uint32_t m_dataCount;            //!< Data counter.
 };
 
-TcpRttEstimationTest::TcpRttEstimationTest (const std::string& desc,
-                                            bool enableTs,
-                                            uint32_t pktCount)
-    : TcpGeneralTest (desc),
-      m_enableTs (enableTs),
-      m_rttChanged (false),
-      m_highestTxSeq (0),
-      m_pktCount (pktCount),
-      m_dataCount (0)
+TcpRttEstimationTest::TcpRttEstimationTest(const std::string& desc,
+                                           bool enableTs,
+                                           uint32_t pktCount)
+    : TcpGeneralTest(desc),
+      m_enableTs(enableTs),
+      m_rttChanged(false),
+      m_highestTxSeq(0),
+      m_pktCount(pktCount),
+      m_dataCount(0)
 {
 }
 
-void
-TcpRttEstimationTest::ConfigureEnvironment ()
+void TcpRttEstimationTest::ConfigureEnvironment()
 {
-  TcpGeneralTest::ConfigureEnvironment ();
-  SetAppPktCount (m_pktCount);
-  SetPropagationDelay (MilliSeconds (50));
-  SetTransmitStart (Seconds (2.0));
-  SetMTU (500);
+  TcpGeneralTest::ConfigureEnvironment();
+  SetAppPktCount(m_pktCount);
+  SetPropagationDelay(MilliSeconds(50));
+  SetTransmitStart(Seconds(2.0));
+  SetMTU(500);
 }
 
-Ptr<TcpSocketMsgBase>
-TcpRttEstimationTest::CreateReceiverSocket (Ptr<Node> node)
+Ptr<TcpSocketMsgBase> TcpRttEstimationTest::CreateReceiverSocket(Ptr<Node> node)
 {
-  Ptr<TcpSocketMsgBase> s = TcpGeneralTest::CreateReceiverSocket (node);
+  Ptr<TcpSocketMsgBase> s = TcpGeneralTest::CreateReceiverSocket(node);
   if (!m_enableTs)
-    {
-      s->SetAttribute ("Timestamp", BooleanValue (false));
-    }
+  {
+    s->SetAttribute("Timestamp", BooleanValue(false));
+  }
 
   return s;
 }
 
-Ptr<TcpSocketMsgBase>
-TcpRttEstimationTest::CreateSenderSocket (Ptr<Node> node)
+Ptr<TcpSocketMsgBase> TcpRttEstimationTest::CreateSenderSocket(Ptr<Node> node)
 {
-  Ptr<TcpSocketMsgBase> s = TcpGeneralTest::CreateSenderSocket (node);
+  Ptr<TcpSocketMsgBase> s = TcpGeneralTest::CreateSenderSocket(node);
   if (!m_enableTs)
-    {
-      s->SetAttribute ("Timestamp", BooleanValue (false));
-    }
+  {
+    s->SetAttribute("Timestamp", BooleanValue(false));
+  }
 
   return s;
 }
 
-void
-TcpRttEstimationTest::Tx (const Ptr<const Packet> p, const TcpHeader& h, SocketWho who)
+void TcpRttEstimationTest::Tx(const Ptr<const Packet> p, const TcpHeader& h, SocketWho who)
 {
-  if (who == SENDER && h.GetFlags () != TcpHeader::SYN)
+  if (who == SENDER && h.GetFlags() != TcpHeader::SYN)
+  {
+    if (m_highestTxSeq < h.GetSequenceNumber())
     {
-      if (m_highestTxSeq < h.GetSequenceNumber ())
-        {
-          m_highestTxSeq = h.GetSequenceNumber ();
-          m_dataCount = 0;
-        }
-
-      Ptr<RttEstimator> rttEstimator = GetRttEstimator (SENDER);
-      NS_TEST_ASSERT_MSG_NE (rttEstimator, nullptr, "rtt is 0 (and should be different from zero)");
-      NS_LOG_DEBUG ("S Tx: seq=" << h.GetSequenceNumber () << " ack=" << h.GetAckNumber ());
-      NS_TEST_ASSERT_MSG_NE (rttEstimator->GetEstimate (),
-                             Seconds (1),
-                             "Default Estimate for the RTT");
+      m_highestTxSeq = h.GetSequenceNumber();
+      m_dataCount = 0;
     }
+
+    Ptr<RttEstimator> rttEstimator = GetRttEstimator(SENDER);
+    NS_TEST_ASSERT_MSG_NE(rttEstimator, nullptr, "rtt is 0 (and should be different from zero)");
+    NS_LOG_DEBUG("S Tx: seq=" << h.GetSequenceNumber() << " ack=" << h.GetAckNumber());
+    NS_TEST_ASSERT_MSG_NE(rttEstimator->GetEstimate(), Seconds(1), "Default Estimate for the RTT");
+  }
 }
 
-void
-TcpRttEstimationTest::Rx (const Ptr<const Packet> p, const TcpHeader& h, SocketWho who)
+void TcpRttEstimationTest::Rx(const Ptr<const Packet> p, const TcpHeader& h, SocketWho who)
 {
   if (who == RECEIVER)
-    {
-      NS_LOG_DEBUG ("R Rx: seq=" << h.GetSequenceNumber () << " ack=" << h.GetAckNumber ());
-    }
+  {
+    NS_LOG_DEBUG("R Rx: seq=" << h.GetSequenceNumber() << " ack=" << h.GetAckNumber());
+  }
 }
 
-void
-TcpRttEstimationTest::UpdatedRttHistory (const SequenceNumber32& seq,
-                                         uint32_t sz,
-                                         bool isRetransmission,
-                                         SocketWho who)
+void TcpRttEstimationTest::UpdatedRttHistory(const SequenceNumber32& seq,
+                                             uint32_t sz,
+                                             bool isRetransmission,
+                                             SocketWho who)
 {
   if (sz == 0)
-    {
-      return;
-    }
+  {
+    return;
+  }
 
   if (seq < m_highestTxSeq)
-    {
-      NS_TEST_ASSERT_MSG_EQ (isRetransmission, true, "A retransmission is not flagged as such");
-    }
+  {
+    NS_TEST_ASSERT_MSG_EQ(isRetransmission, true, "A retransmission is not flagged as such");
+  }
   else if (seq == m_highestTxSeq && m_dataCount == 0)
-    {
-      NS_TEST_ASSERT_MSG_EQ (isRetransmission, false, "Incorrectly flagging seq as retransmission");
-      m_dataCount++;
-    }
+  {
+    NS_TEST_ASSERT_MSG_EQ(isRetransmission, false, "Incorrectly flagging seq as retransmission");
+    m_dataCount++;
+  }
   else if (seq == m_highestTxSeq && m_dataCount > 0)
-    {
-      NS_TEST_ASSERT_MSG_EQ (isRetransmission, true, "A retransmission is not flagged as such");
-    }
+  {
+    NS_TEST_ASSERT_MSG_EQ(isRetransmission, true, "A retransmission is not flagged as such");
+  }
 }
 
-void
-TcpRttEstimationTest::RttTrace (Time oldTime, Time newTime)
+void TcpRttEstimationTest::RttTrace(Time oldTime, Time newTime)
 {
-  NS_LOG_DEBUG ("Rtt changed to " << newTime.GetSeconds ());
+  NS_LOG_DEBUG("Rtt changed to " << newTime.GetSeconds());
   m_rttChanged = true;
 }
 
-void
-TcpRttEstimationTest::FinalChecks ()
+void TcpRttEstimationTest::FinalChecks()
 {
-  NS_TEST_ASSERT_MSG_EQ (m_rttChanged, true, "Rtt was not updated");
+  NS_TEST_ASSERT_MSG_EQ(m_rttChanged, true, "Rtt was not updated");
 }
 
 /**
@@ -205,38 +195,37 @@ public:
    * \param pktCount Packet number.
    * \param toDrop List of packet to drop.
    */
-  TcpRttEstimationWithLossTest (const std::string& desc,
-                                bool enableTs,
-                                uint32_t pktCount,
-                                std::vector<uint32_t> toDrop);
+  TcpRttEstimationWithLossTest(const std::string& desc,
+                               bool enableTs,
+                               uint32_t pktCount,
+                               std::vector<uint32_t> toDrop);
 
 protected:
-  Ptr<ErrorModel> CreateReceiverErrorModel ();
+  Ptr<ErrorModel> CreateReceiverErrorModel();
 
 private:
   std::vector<uint32_t> m_toDrop; //!< Packets to drop.
 };
 
-TcpRttEstimationWithLossTest::TcpRttEstimationWithLossTest (const std::string& desc,
-                                                            bool enableTs,
-                                                            uint32_t pktCount,
-                                                            std::vector<uint32_t> toDrop)
-    : TcpRttEstimationTest (desc, enableTs, pktCount),
-      m_toDrop (toDrop)
+TcpRttEstimationWithLossTest::TcpRttEstimationWithLossTest(const std::string& desc,
+                                                           bool enableTs,
+                                                           uint32_t pktCount,
+                                                           std::vector<uint32_t> toDrop)
+    : TcpRttEstimationTest(desc, enableTs, pktCount),
+      m_toDrop(toDrop)
 {
 }
 
-Ptr<ErrorModel>
-TcpRttEstimationWithLossTest::CreateReceiverErrorModel ()
+Ptr<ErrorModel> TcpRttEstimationWithLossTest::CreateReceiverErrorModel()
 {
-  Ptr<TcpSeqErrorModel> errorModel = CreateObject<TcpSeqErrorModel> ();
+  Ptr<TcpSeqErrorModel> errorModel = CreateObject<TcpSeqErrorModel>();
 
   std::vector<uint32_t>::iterator it;
 
-  for (it = m_toDrop.begin (); it != m_toDrop.end (); ++it)
-    {
-      errorModel->AddSeqToKill (SequenceNumber32 ((*it)));
-    }
+  for (it = m_toDrop.begin(); it != m_toDrop.end(); ++it)
+  {
+    errorModel->AddSeqToKill(SequenceNumber32((*it)));
+  }
 
   return errorModel;
 }
@@ -250,65 +239,64 @@ TcpRttEstimationWithLossTest::CreateReceiverErrorModel ()
 class TcpRttEstimationTestSuite : public TestSuite
 {
 public:
-  TcpRttEstimationTestSuite ()
-      : TestSuite ("tcp-rtt-estimation-test", UNIT)
+  TcpRttEstimationTestSuite()
+      : TestSuite("tcp-rtt-estimation-test", UNIT)
   {
-    AddTestCase (new TcpRttEstimationTest ("RTT estimation, ts, no data", true, 0),
-                 TestCase::QUICK);
-    AddTestCase (new TcpRttEstimationTest ("RTT estimation, no ts, no data", false, 0),
-                 TestCase::QUICK);
-    AddTestCase (new TcpRttEstimationTest ("RTT estimation, ts, some data", true, 10),
-                 TestCase::QUICK);
-    AddTestCase (new TcpRttEstimationTest ("RTT estimation, no ts, some data", false, 10),
-                 TestCase::QUICK);
+    AddTestCase(new TcpRttEstimationTest("RTT estimation, ts, no data", true, 0), TestCase::QUICK);
+    AddTestCase(new TcpRttEstimationTest("RTT estimation, no ts, no data", false, 0),
+                TestCase::QUICK);
+    AddTestCase(new TcpRttEstimationTest("RTT estimation, ts, some data", true, 10),
+                TestCase::QUICK);
+    AddTestCase(new TcpRttEstimationTest("RTT estimation, no ts, some data", false, 10),
+                TestCase::QUICK);
 
     std::vector<uint32_t> toDrop;
-    toDrop.push_back (501);
+    toDrop.push_back(501);
 
-    AddTestCase (new TcpRttEstimationWithLossTest ("RTT estimation, no ts,"
-                                                   " some data, with retr",
-                                                   false,
-                                                   10,
-                                                   toDrop),
-                 TestCase::QUICK);
-    AddTestCase (new TcpRttEstimationWithLossTest ("RTT estimation, ts,"
-                                                   " some data, with retr",
-                                                   true,
-                                                   10,
-                                                   toDrop),
-                 TestCase::QUICK);
+    AddTestCase(new TcpRttEstimationWithLossTest("RTT estimation, no ts,"
+                                                 " some data, with retr",
+                                                 false,
+                                                 10,
+                                                 toDrop),
+                TestCase::QUICK);
+    AddTestCase(new TcpRttEstimationWithLossTest("RTT estimation, ts,"
+                                                 " some data, with retr",
+                                                 true,
+                                                 10,
+                                                 toDrop),
+                TestCase::QUICK);
 
-    toDrop.push_back (501);
-    AddTestCase (new TcpRttEstimationWithLossTest ("RTT estimation, no ts,"
-                                                   " some data, with retr",
-                                                   false,
-                                                   10,
-                                                   toDrop),
-                 TestCase::QUICK);
-    AddTestCase (new TcpRttEstimationWithLossTest ("RTT estimation, ts,"
-                                                   " some data, with retr",
-                                                   true,
-                                                   10,
-                                                   toDrop),
-                 TestCase::QUICK);
+    toDrop.push_back(501);
+    AddTestCase(new TcpRttEstimationWithLossTest("RTT estimation, no ts,"
+                                                 " some data, with retr",
+                                                 false,
+                                                 10,
+                                                 toDrop),
+                TestCase::QUICK);
+    AddTestCase(new TcpRttEstimationWithLossTest("RTT estimation, ts,"
+                                                 " some data, with retr",
+                                                 true,
+                                                 10,
+                                                 toDrop),
+                TestCase::QUICK);
 
-    toDrop.push_back (54001);
-    toDrop.push_back (58001);
-    toDrop.push_back (58501);
-    toDrop.push_back (60001);
-    toDrop.push_back (68501);
-    AddTestCase (new TcpRttEstimationWithLossTest ("RTT estimation, no ts,"
-                                                   " a lot of data, with retr",
-                                                   false,
-                                                   1000,
-                                                   toDrop),
-                 TestCase::QUICK);
-    AddTestCase (new TcpRttEstimationWithLossTest ("RTT estimation, ts,"
-                                                   " a lot of data, with retr",
-                                                   true,
-                                                   1000,
-                                                   toDrop),
-                 TestCase::QUICK);
+    toDrop.push_back(54001);
+    toDrop.push_back(58001);
+    toDrop.push_back(58501);
+    toDrop.push_back(60001);
+    toDrop.push_back(68501);
+    AddTestCase(new TcpRttEstimationWithLossTest("RTT estimation, no ts,"
+                                                 " a lot of data, with retr",
+                                                 false,
+                                                 1000,
+                                                 toDrop),
+                TestCase::QUICK);
+    AddTestCase(new TcpRttEstimationWithLossTest("RTT estimation, ts,"
+                                                 " a lot of data, with retr",
+                                                 true,
+                                                 1000,
+                                                 toDrop),
+                TestCase::QUICK);
   }
 };
 

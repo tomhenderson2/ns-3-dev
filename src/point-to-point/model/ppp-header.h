@@ -52,31 +52,31 @@ public:
   /**
    * \brief Construct a PPP header.
    */
-  PppHeader ();
+  PppHeader();
 
   /**
    * \brief Destroy a PPP header.
    */
-  virtual ~PppHeader ();
+  virtual ~PppHeader();
 
   /**
    * \brief Get the TypeId
    *
    * \return The TypeId for this class
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
   /**
    * \brief Get the TypeId of the instance
    *
    * \return The TypeId for this instance
    */
-  virtual TypeId GetInstanceTypeId (void) const;
+  virtual TypeId GetInstanceTypeId(void) const;
 
-  virtual void Print (std::ostream& os) const;
-  virtual void Serialize (Buffer::Iterator start) const;
-  virtual uint32_t Deserialize (Buffer::Iterator start);
-  virtual uint32_t GetSerializedSize (void) const;
+  virtual void Print(std::ostream& os) const;
+  virtual void Serialize(Buffer::Iterator start) const;
+  virtual uint32_t Deserialize(Buffer::Iterator start);
+  virtual uint32_t GetSerializedSize(void) const;
 
   /**
    * \brief Set the protocol type carried by this PPP packet
@@ -85,7 +85,7 @@ public:
    *
    * \param protocol the protocol type being carried
    */
-  void SetProtocol (uint16_t protocol);
+  void SetProtocol(uint16_t protocol);
 
   /**
    * \brief Get the protocol type carried by this PPP packet
@@ -94,7 +94,7 @@ public:
    *
    * \return the protocol type being carried
    */
-  uint16_t GetProtocol (void);
+  uint16_t GetProtocol(void);
 
 private:
   /**

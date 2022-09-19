@@ -32,15 +32,15 @@ namespace ns3
 class StatusCode
 {
 public:
-  StatusCode ();
+  StatusCode();
   /**
    * Set success bit to 0 (success).
    */
-  void SetSuccess (void);
+  void SetSuccess(void);
   /**
    * Set success bit to 1 (failure).
    */
-  void SetFailure (void);
+  void SetFailure(void);
 
   /**
    * Return whether the status code is success.
@@ -48,7 +48,7 @@ public:
    * \return true if success,
    *         false otherwise
    */
-  bool IsSuccess (void) const;
+  bool IsSuccess(void) const;
 
   /**
    * \returns the expected size of the status code.
@@ -56,7 +56,7 @@ public:
    * This method should return the number of bytes which are needed to store
    * the status code data by Serialize.
    */
-  uint32_t GetSerializedSize (void) const;
+  uint32_t GetSerializedSize(void) const;
   /**
    * \param start an iterator which points to where the status code should be written
    *
@@ -66,7 +66,7 @@ public:
    * The data written is expected to match bit-for-bit the representation of this
    * header in a real network.
    */
-  Buffer::Iterator Serialize (Buffer::Iterator start) const;
+  Buffer::Iterator Serialize(Buffer::Iterator start) const;
   /**
    * \param start an iterator which points to where the status code should be read.
    *
@@ -76,7 +76,7 @@ public:
    * The data read is expected to match bit-for-bit the representation of this
    * header in real networks.
    */
-  Buffer::Iterator Deserialize (Buffer::Iterator start);
+  Buffer::Iterator Deserialize(Buffer::Iterator start);
 
 private:
   uint16_t m_code; ///< status code
@@ -90,7 +90,7 @@ private:
  *
  * \return std::ostream
  */
-std::ostream& operator<< (std::ostream& os, const StatusCode& code);
+std::ostream& operator<<(std::ostream& os, const StatusCode& code);
 
 } // namespace ns3
 

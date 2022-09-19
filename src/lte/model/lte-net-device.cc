@@ -43,249 +43,223 @@
 namespace ns3
 {
 
-NS_LOG_COMPONENT_DEFINE ("LteNetDevice");
+NS_LOG_COMPONENT_DEFINE("LteNetDevice");
 
-NS_OBJECT_ENSURE_REGISTERED (LteNetDevice);
+NS_OBJECT_ENSURE_REGISTERED(LteNetDevice);
 
 ////////////////////////////////
 // LteNetDevice
 ////////////////////////////////
 
-TypeId
-LteNetDevice::GetTypeId (void)
+TypeId LteNetDevice::GetTypeId(void)
 {
-  static TypeId tid
-      = TypeId ("ns3::LteNetDevice")
-            .SetParent<NetDevice> ()
+  static TypeId tid =
+      TypeId("ns3::LteNetDevice")
+          .SetParent<NetDevice>()
 
-            .AddAttribute ("Mtu",
-                           "The MAC-level Maximum Transmission Unit",
-                           UintegerValue (30000),
-                           MakeUintegerAccessor (&LteNetDevice::SetMtu, &LteNetDevice::GetMtu),
-                           MakeUintegerChecker<uint16_t> ());
+          .AddAttribute("Mtu",
+                        "The MAC-level Maximum Transmission Unit",
+                        UintegerValue(30000),
+                        MakeUintegerAccessor(&LteNetDevice::SetMtu, &LteNetDevice::GetMtu),
+                        MakeUintegerChecker<uint16_t>());
   return tid;
 }
 
-LteNetDevice::LteNetDevice (void)
+LteNetDevice::LteNetDevice(void)
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
 }
 
-LteNetDevice::~LteNetDevice (void)
+LteNetDevice::~LteNetDevice(void)
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
 }
 
-void
-LteNetDevice::DoDispose (void)
+void LteNetDevice::DoDispose(void)
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
 
   m_node = 0;
-  NetDevice::DoDispose ();
+  NetDevice::DoDispose();
 }
 
-Ptr<Channel>
-LteNetDevice::GetChannel (void) const
+Ptr<Channel> LteNetDevice::GetChannel(void) const
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
   // we can't return a meaningful channel here, because LTE devices using FDD have actually two
   // channels.
   return 0;
 }
 
-void
-LteNetDevice::SetAddress (Address address)
+void LteNetDevice::SetAddress(Address address)
 {
-  NS_LOG_FUNCTION (this << address);
-  m_address = Mac64Address::ConvertFrom (address);
+  NS_LOG_FUNCTION(this << address);
+  m_address = Mac64Address::ConvertFrom(address);
 }
 
-Address
-LteNetDevice::GetAddress (void) const
+Address LteNetDevice::GetAddress(void) const
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
   return m_address;
 }
 
-void
-LteNetDevice::SetNode (Ptr<Node> node)
+void LteNetDevice::SetNode(Ptr<Node> node)
 {
-  NS_LOG_FUNCTION (this << node);
+  NS_LOG_FUNCTION(this << node);
   m_node = node;
 }
 
-Ptr<Node>
-LteNetDevice::GetNode (void) const
+Ptr<Node> LteNetDevice::GetNode(void) const
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
   return m_node;
 }
 
-void
-LteNetDevice::SetReceiveCallback (ReceiveCallback cb)
+void LteNetDevice::SetReceiveCallback(ReceiveCallback cb)
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
   m_rxCallback = cb;
 }
 
-bool
-LteNetDevice::SendFrom (Ptr<Packet> packet,
-                        const Address& source,
-                        const Address& dest,
-                        uint16_t protocolNumber)
+bool LteNetDevice::SendFrom(Ptr<Packet> packet,
+                            const Address& source,
+                            const Address& dest,
+                            uint16_t protocolNumber)
 {
-  NS_FATAL_ERROR ("SendFrom () not supported");
+  NS_FATAL_ERROR("SendFrom () not supported");
   return false;
 }
 
-bool
-LteNetDevice::SupportsSendFrom (void) const
+bool LteNetDevice::SupportsSendFrom(void) const
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
   return false;
 }
 
-bool
-LteNetDevice::SetMtu (const uint16_t mtu)
+bool LteNetDevice::SetMtu(const uint16_t mtu)
 {
-  NS_LOG_FUNCTION (this << mtu);
+  NS_LOG_FUNCTION(this << mtu);
   m_mtu = mtu;
   return true;
 }
 
-uint16_t
-LteNetDevice::GetMtu (void) const
+uint16_t LteNetDevice::GetMtu(void) const
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
   return m_mtu;
 }
 
-void
-LteNetDevice::SetIfIndex (const uint32_t index)
+void LteNetDevice::SetIfIndex(const uint32_t index)
 {
-  NS_LOG_FUNCTION (this << index);
+  NS_LOG_FUNCTION(this << index);
   m_ifIndex = index;
 }
 
-uint32_t
-LteNetDevice::GetIfIndex (void) const
+uint32_t LteNetDevice::GetIfIndex(void) const
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
   return m_ifIndex;
 }
 
-bool
-LteNetDevice::IsLinkUp (void) const
+bool LteNetDevice::IsLinkUp(void) const
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
   return m_linkUp;
 }
 
-bool
-LteNetDevice::IsBroadcast (void) const
+bool LteNetDevice::IsBroadcast(void) const
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
   return true;
 }
 
-Address
-LteNetDevice::GetBroadcast (void) const
+Address LteNetDevice::GetBroadcast(void) const
 {
-  NS_LOG_FUNCTION (this);
-  return Mac48Address::GetBroadcast ();
+  NS_LOG_FUNCTION(this);
+  return Mac48Address::GetBroadcast();
 }
 
-bool
-LteNetDevice::IsMulticast (void) const
+bool LteNetDevice::IsMulticast(void) const
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
   return false;
 }
 
-bool
-LteNetDevice::IsPointToPoint (void) const
+bool LteNetDevice::IsPointToPoint(void) const
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
   return false;
 }
 
-bool
-LteNetDevice::NeedsArp (void) const
+bool LteNetDevice::NeedsArp(void) const
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
   return false;
 }
 
-bool
-LteNetDevice::IsBridge (void) const
+bool LteNetDevice::IsBridge(void) const
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
   return false;
 }
 
-Address
-LteNetDevice::GetMulticast (Ipv4Address multicastGroup) const
+Address LteNetDevice::GetMulticast(Ipv4Address multicastGroup) const
 {
-  NS_LOG_FUNCTION (this << multicastGroup);
+  NS_LOG_FUNCTION(this << multicastGroup);
 
-  Mac48Address ad = Mac48Address::GetMulticast (multicastGroup);
+  Mac48Address ad = Mac48Address::GetMulticast(multicastGroup);
 
   //
   // Implicit conversion (operator Address ()) is defined for Mac48Address, so
   // use it by just returning the EUI-48 address which is automatically converted
   // to an Address.
   //
-  NS_LOG_LOGIC ("multicast address is " << ad);
+  NS_LOG_LOGIC("multicast address is " << ad);
 
   return ad;
 }
 
-Address
-LteNetDevice::GetMulticast (Ipv6Address addr) const
+Address LteNetDevice::GetMulticast(Ipv6Address addr) const
 {
-  NS_LOG_FUNCTION (this << addr);
-  Mac48Address ad = Mac48Address::GetMulticast (addr);
+  NS_LOG_FUNCTION(this << addr);
+  Mac48Address ad = Mac48Address::GetMulticast(addr);
 
-  NS_LOG_LOGIC ("MAC IPv6 multicast address is " << ad);
+  NS_LOG_LOGIC("MAC IPv6 multicast address is " << ad);
   return ad;
 }
 
-void
-LteNetDevice::AddLinkChangeCallback (Callback<void> callback)
+void LteNetDevice::AddLinkChangeCallback(Callback<void> callback)
 {
-  NS_LOG_FUNCTION (this);
-  m_linkChangeCallbacks.ConnectWithoutContext (callback);
+  NS_LOG_FUNCTION(this);
+  m_linkChangeCallbacks.ConnectWithoutContext(callback);
 }
 
-void
-LteNetDevice::SetPromiscReceiveCallback (PromiscReceiveCallback cb)
+void LteNetDevice::SetPromiscReceiveCallback(PromiscReceiveCallback cb)
 {
-  NS_LOG_FUNCTION (this);
-  NS_LOG_WARN ("Promisc mode not supported");
+  NS_LOG_FUNCTION(this);
+  NS_LOG_WARN("Promisc mode not supported");
 }
 
-void
-LteNetDevice::Receive (Ptr<Packet> p)
+void LteNetDevice::Receive(Ptr<Packet> p)
 {
-  NS_LOG_FUNCTION (this << p);
+  NS_LOG_FUNCTION(this << p);
 
   Ipv4Header ipv4Header;
   Ipv6Header ipv6Header;
 
-  if (p->PeekHeader (ipv4Header) != 0)
-    {
-      NS_LOG_LOGIC ("IPv4 stack...");
-      m_rxCallback (this, p, Ipv4L3Protocol::PROT_NUMBER, Address ());
-    }
-  else if (p->PeekHeader (ipv6Header) != 0)
-    {
-      NS_LOG_LOGIC ("IPv6 stack...");
-      m_rxCallback (this, p, Ipv6L3Protocol::PROT_NUMBER, Address ());
-    }
+  if (p->PeekHeader(ipv4Header) != 0)
+  {
+    NS_LOG_LOGIC("IPv4 stack...");
+    m_rxCallback(this, p, Ipv4L3Protocol::PROT_NUMBER, Address());
+  }
+  else if (p->PeekHeader(ipv6Header) != 0)
+  {
+    NS_LOG_LOGIC("IPv6 stack...");
+    m_rxCallback(this, p, Ipv6L3Protocol::PROT_NUMBER, Address());
+  }
   else
-    {
-      NS_ABORT_MSG ("LteNetDevice::Receive - Unknown IP type...");
-    }
+  {
+    NS_ABORT_MSG("LteNetDevice::Receive - Unknown IP type...");
+  }
 }
 } // namespace ns3

@@ -55,82 +55,82 @@ namespace ns3
 class LteUePowerControl : public Object
 {
 public:
-  LteUePowerControl ();
-  virtual ~LteUePowerControl ();
+  LteUePowerControl();
+  virtual ~LteUePowerControl();
 
   /**
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
   // inherited from Object
-  virtual void DoInitialize (void);
-  virtual void DoDispose (void);
+  virtual void DoInitialize(void);
+  virtual void DoDispose(void);
 
   /**
    * \brief Set PC maximum function
    *
    * \param value the PC maximum value
    */
-  void SetPcmax (double value);
+  void SetPcmax(double value);
   /**
    * \brief Get PC maximum function
    *
    * \returns the PC maximum value
    */
-  double GetPcmax ();
+  double GetPcmax();
 
   /**
    * \brief Set transmit power function
    *
    * \param value the transmit power value
    */
-  void SetTxPower (double value);
+  void SetTxPower(double value);
   /**
    * \brief Configure reference signal power (dBm) function
    *
    * \param referenceSignalPower the reference signal power
    */
-  void ConfigureReferenceSignalPower (int8_t referenceSignalPower);
+  void ConfigureReferenceSignalPower(int8_t referenceSignalPower);
 
   /**
    * \brief Set the cell ID function
    *
    * \param cellId the cell ID
    */
-  void SetCellId (uint16_t cellId);
+  void SetCellId(uint16_t cellId);
   /**
    * \brief Set the RNTI function
    *
    * \param rnti the RNTI
    */
-  void SetRnti (uint16_t rnti);
+  void SetRnti(uint16_t rnti);
 
   /**
    * \brief Set PO nominal PUSCH function
    *
    * \param value the value to set
    */
-  void SetPoNominalPusch (int16_t value);
+  void SetPoNominalPusch(int16_t value);
   /**
    * \brief Set PO UE PUSCH function
    *
    * \param value the value to set
    */
-  void SetPoUePusch (int16_t value);
+  void SetPoUePusch(int16_t value);
   /**
    * \brief Set alpha function
    *
    * \param value the alpha value to set
    */
-  void SetAlpha (double value);
+  void SetAlpha(double value);
 
   /**
    * \brief Set RSRP function
    *
    * \param value the RSRP (dBm) value to set
    */
-  void SetRsrp (double value);
+  void SetRsrp(double value);
   /**
    * \brief Set RSRP function
    *
@@ -139,20 +139,20 @@ public:
    * used for uplink power control in all attached UE.
    * If equals to 0, no layer 3 filtering is applicable.
    */
-  void SetRsrpFilterCoefficient (uint8_t rsrpFilterCoefficient);
+  void SetRsrpFilterCoefficient(uint8_t rsrpFilterCoefficient);
   /**
    * \brief Set RSRP function
    *
    * \param tpc the TPC to report
    */
-  void ReportTpc (uint8_t tpc);
+  void ReportTpc(uint8_t tpc);
 
   /// Calculate PUSCH transmit power function
-  void CalculatePuschTxPower ();
+  void CalculatePuschTxPower();
   /// Calculate PUCCH transmit power function
-  void CalculatePucchTxPower ();
+  void CalculatePucchTxPower();
   /// Calculate SRS transmit power function
-  void CalculateSrsTxPower ();
+  void CalculateSrsTxPower();
 
   /**
    * \brief Get PUSCH transmit power function
@@ -160,21 +160,21 @@ public:
    * \param rb the DL RB list
    * \returns the PUSCH transmit power
    */
-  double GetPuschTxPower (std::vector<int> rb);
+  double GetPuschTxPower(std::vector<int> rb);
   /**
    * \brief Get PUCCH transmit power function
    *
    * \param rb unused
    * \returns the PUCCH transmit power
    */
-  double GetPucchTxPower (std::vector<int> rb);
+  double GetPucchTxPower(std::vector<int> rb);
   /**
    * \brief Get SRS transmit power function
    *
    * \param rb the DL RB list
    * \returns the SRS transmit power
    */
-  double GetSrsTxPower (std::vector<int> rb);
+  double GetSrsTxPower(std::vector<int> rb);
 
   /**
    * TracedCallback signature for uplink transmit power.
@@ -183,7 +183,7 @@ public:
    * \param [in] rnti The C-RNTI identifying the UE.
    * \param [in] power The current TX power.
    */
-  typedef void (*TxPowerTracedCallback) (uint16_t cellId, uint16_t rnti, double power);
+  typedef void (*TxPowerTracedCallback)(uint16_t cellId, uint16_t rnti, double power);
 
 private:
   /**
@@ -191,7 +191,7 @@ private:
    *
    * \param [in] mask the subchannel mask
    */
-  void SetSubChannelMask (std::vector<int> mask);
+  void SetSubChannelMask(std::vector<int> mask);
 
   double m_txPower; ///< transmit power
   double m_Pcmax;   ///< PC maximum

@@ -54,13 +54,13 @@ namespace ns3
 class SystemWallClockMs
 {
 public:
-  SystemWallClockMs ();
-  ~SystemWallClockMs ();
+  SystemWallClockMs();
+  ~SystemWallClockMs();
 
   /**
    * Start a measure.
    */
-  void Start (void);
+  void Start(void);
   /**
    * \brief Stop measuring the time since Start() was called.
    * \returns the measured elapsed wall clock time (in milliseconds) since
@@ -71,7 +71,7 @@ public:
    *
    * Returns \c int64_t to avoid dependency on \c clock_t in ns-3 code.
    */
-  int64_t End (void);
+  int64_t End(void);
 
   /**
    * \returns the measured elapsed wall clock time (in milliseconds) since
@@ -79,21 +79,21 @@ public:
    *
    * Returns \c int64_t to avoid dependency on \c clock_t in ns-3 code.
    */
-  int64_t GetElapsedReal (void) const;
+  int64_t GetElapsedReal(void) const;
   /**
    * \returns the measured elapsed 'user' wall clock time (in milliseconds)
    *          since Start() was invoked.
    *
    * Returns \c int64_t to avoid dependency on \c clock_t in ns-3 code.
    */
-  int64_t GetElapsedUser (void) const;
+  int64_t GetElapsedUser(void) const;
   /**
    * \returns the measured elapsed 'system' wall clock time (in milliseconds)
    *          since Start() was invoked.
    *
    * Returns \c int64_t to avoid dependency on \c clock_t in ns-3 code.
    */
-  int64_t GetElapsedSystem (void) const;
+  int64_t GetElapsedSystem(void) const;
 
 private:
   class SystemWallClockMsPrivate* m_priv; //!< The implementation.

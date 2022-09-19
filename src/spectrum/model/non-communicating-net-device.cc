@@ -31,232 +31,205 @@
 namespace ns3
 {
 
-NS_LOG_COMPONENT_DEFINE ("NonCommunicatingNetDevice");
+NS_LOG_COMPONENT_DEFINE("NonCommunicatingNetDevice");
 
-NS_OBJECT_ENSURE_REGISTERED (NonCommunicatingNetDevice);
+NS_OBJECT_ENSURE_REGISTERED(NonCommunicatingNetDevice);
 
-TypeId
-NonCommunicatingNetDevice::GetTypeId (void)
+TypeId NonCommunicatingNetDevice::GetTypeId(void)
 {
-  static TypeId tid = TypeId ("ns3::NonCommunicatingNetDevice")
-                          .SetParent<NetDevice> ()
-                          .SetGroupName ("Spectrum")
-                          .AddConstructor<NonCommunicatingNetDevice> ()
-                          .AddAttribute ("Phy",
-                                         "The PHY layer attached to this device.",
-                                         PointerValue (),
-                                         MakePointerAccessor (&NonCommunicatingNetDevice::GetPhy,
-                                                              &NonCommunicatingNetDevice::SetPhy),
-                                         MakePointerChecker<Object> ());
+  static TypeId tid = TypeId("ns3::NonCommunicatingNetDevice")
+                          .SetParent<NetDevice>()
+                          .SetGroupName("Spectrum")
+                          .AddConstructor<NonCommunicatingNetDevice>()
+                          .AddAttribute("Phy",
+                                        "The PHY layer attached to this device.",
+                                        PointerValue(),
+                                        MakePointerAccessor(&NonCommunicatingNetDevice::GetPhy,
+                                                            &NonCommunicatingNetDevice::SetPhy),
+                                        MakePointerChecker<Object>());
   return tid;
 }
 
-NonCommunicatingNetDevice::NonCommunicatingNetDevice ()
+NonCommunicatingNetDevice::NonCommunicatingNetDevice()
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
 }
 
-NonCommunicatingNetDevice::~NonCommunicatingNetDevice ()
+NonCommunicatingNetDevice::~NonCommunicatingNetDevice()
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
 }
 
-void
-NonCommunicatingNetDevice::DoDispose ()
+void NonCommunicatingNetDevice::DoDispose()
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
   m_node = 0;
   m_channel = 0;
   m_phy = 0;
-  NetDevice::DoDispose ();
+  NetDevice::DoDispose();
 }
 
-void
-NonCommunicatingNetDevice::SetIfIndex (const uint32_t index)
+void NonCommunicatingNetDevice::SetIfIndex(const uint32_t index)
 {
-  NS_LOG_FUNCTION (index);
+  NS_LOG_FUNCTION(index);
   m_ifIndex = index;
 }
 
-uint32_t
-NonCommunicatingNetDevice::GetIfIndex (void) const
+uint32_t NonCommunicatingNetDevice::GetIfIndex(void) const
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
   return m_ifIndex;
 }
 
-bool
-NonCommunicatingNetDevice::SetMtu (uint16_t mtu)
+bool NonCommunicatingNetDevice::SetMtu(uint16_t mtu)
 {
-  NS_LOG_FUNCTION (mtu);
+  NS_LOG_FUNCTION(mtu);
   return (mtu == 0);
 }
 
-uint16_t
-NonCommunicatingNetDevice::GetMtu (void) const
+uint16_t NonCommunicatingNetDevice::GetMtu(void) const
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
   return 0;
 }
 
-void
-NonCommunicatingNetDevice::SetAddress (Address address)
+void NonCommunicatingNetDevice::SetAddress(Address address)
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
 }
 
-Address
-NonCommunicatingNetDevice::GetAddress (void) const
+Address NonCommunicatingNetDevice::GetAddress(void) const
 {
-  NS_LOG_FUNCTION (this);
-  return Address ();
+  NS_LOG_FUNCTION(this);
+  return Address();
 }
 
-bool
-NonCommunicatingNetDevice::IsBroadcast (void) const
+bool NonCommunicatingNetDevice::IsBroadcast(void) const
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
   return false;
 }
 
-Address
-NonCommunicatingNetDevice::GetBroadcast (void) const
+Address NonCommunicatingNetDevice::GetBroadcast(void) const
 {
-  NS_LOG_FUNCTION (this);
-  return Address ();
+  NS_LOG_FUNCTION(this);
+  return Address();
 }
 
-bool
-NonCommunicatingNetDevice::IsMulticast (void) const
+bool NonCommunicatingNetDevice::IsMulticast(void) const
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
   return false;
 }
 
-Address
-NonCommunicatingNetDevice::GetMulticast (Ipv4Address addr) const
+Address NonCommunicatingNetDevice::GetMulticast(Ipv4Address addr) const
 {
-  NS_LOG_FUNCTION (addr);
-  return Address ();
+  NS_LOG_FUNCTION(addr);
+  return Address();
 }
 
-Address
-NonCommunicatingNetDevice::GetMulticast (Ipv6Address addr) const
+Address NonCommunicatingNetDevice::GetMulticast(Ipv6Address addr) const
 {
-  NS_LOG_FUNCTION (addr);
-  return Address ();
+  NS_LOG_FUNCTION(addr);
+  return Address();
 }
 
-bool
-NonCommunicatingNetDevice::IsPointToPoint (void) const
+bool NonCommunicatingNetDevice::IsPointToPoint(void) const
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
   return false;
 }
 
-bool
-NonCommunicatingNetDevice::IsBridge (void) const
+bool NonCommunicatingNetDevice::IsBridge(void) const
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
   return false;
 }
 
-Ptr<Node>
-NonCommunicatingNetDevice::GetNode (void) const
+Ptr<Node> NonCommunicatingNetDevice::GetNode(void) const
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
   return m_node;
 }
 
-void
-NonCommunicatingNetDevice::SetNode (Ptr<Node> node)
+void NonCommunicatingNetDevice::SetNode(Ptr<Node> node)
 {
-  NS_LOG_FUNCTION (node);
+  NS_LOG_FUNCTION(node);
 
   m_node = node;
 }
 
-void
-NonCommunicatingNetDevice::SetPhy (Ptr<Object> phy)
+void NonCommunicatingNetDevice::SetPhy(Ptr<Object> phy)
 {
-  NS_LOG_FUNCTION (this << phy);
+  NS_LOG_FUNCTION(this << phy);
   m_phy = phy;
 }
 
-Ptr<Object>
-NonCommunicatingNetDevice::GetPhy () const
+Ptr<Object> NonCommunicatingNetDevice::GetPhy() const
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
   return m_phy;
 }
 
-void
-NonCommunicatingNetDevice::SetChannel (Ptr<Channel> c)
+void NonCommunicatingNetDevice::SetChannel(Ptr<Channel> c)
 {
-  NS_LOG_FUNCTION (this << c);
+  NS_LOG_FUNCTION(this << c);
   m_channel = c;
 }
 
-Ptr<Channel>
-NonCommunicatingNetDevice::GetChannel (void) const
+Ptr<Channel> NonCommunicatingNetDevice::GetChannel(void) const
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
   return m_channel;
 }
 
-bool
-NonCommunicatingNetDevice::NeedsArp (void) const
+bool NonCommunicatingNetDevice::NeedsArp(void) const
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
   return false;
 }
 
-bool
-NonCommunicatingNetDevice::IsLinkUp (void) const
+bool NonCommunicatingNetDevice::IsLinkUp(void) const
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
   return false;
 }
 
-void
-NonCommunicatingNetDevice::AddLinkChangeCallback (Callback<void> callback)
+void NonCommunicatingNetDevice::AddLinkChangeCallback(Callback<void> callback)
 {
-  NS_LOG_FUNCTION (&callback);
+  NS_LOG_FUNCTION(&callback);
 }
 
-void
-NonCommunicatingNetDevice::SetReceiveCallback (NetDevice::ReceiveCallback cb)
+void NonCommunicatingNetDevice::SetReceiveCallback(NetDevice::ReceiveCallback cb)
 {
-  NS_LOG_FUNCTION (&cb);
+  NS_LOG_FUNCTION(&cb);
 }
 
-void
-NonCommunicatingNetDevice::SetPromiscReceiveCallback (NetDevice::PromiscReceiveCallback cb)
+void NonCommunicatingNetDevice::SetPromiscReceiveCallback(NetDevice::PromiscReceiveCallback cb)
 {
-  NS_LOG_FUNCTION (&cb);
+  NS_LOG_FUNCTION(&cb);
 }
 
-bool
-NonCommunicatingNetDevice::SupportsSendFrom () const
+bool NonCommunicatingNetDevice::SupportsSendFrom() const
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
   return false;
 }
 
-bool
-NonCommunicatingNetDevice::Send (Ptr<Packet> packet, const Address& dest, uint16_t protocolNumber)
-{
-  NS_LOG_FUNCTION (packet << dest << protocolNumber);
-  return false;
-}
-
-bool
-NonCommunicatingNetDevice::SendFrom (Ptr<Packet> packet,
-                                     const Address& src,
+bool NonCommunicatingNetDevice::Send(Ptr<Packet> packet,
                                      const Address& dest,
                                      uint16_t protocolNumber)
 {
-  NS_LOG_FUNCTION (packet << src << dest << protocolNumber);
+  NS_LOG_FUNCTION(packet << dest << protocolNumber);
+  return false;
+}
+
+bool NonCommunicatingNetDevice::SendFrom(Ptr<Packet> packet,
+                                         const Address& src,
+                                         const Address& dest,
+                                         uint16_t protocolNumber)
+{
+  NS_LOG_FUNCTION(packet << src << dest << protocolNumber);
   return false;
 }
 

@@ -54,7 +54,7 @@ public:
    * This factory is not capable of constructing a real Object
    * until it has at least a TypeId.
    */
-  ObjectFactory ();
+  ObjectFactory();
   /**
    * Construct a factory for a specific TypeId by name.
    *
@@ -66,7 +66,7 @@ public:
    * name (of std::string type) followed by a value (of const AttributeValue & type).
    */
   template <typename... Args>
-  ObjectFactory (const std::string& typeId, Args&&... args);
+  ObjectFactory(const std::string& typeId, Args&&... args);
 
   /**@{*/
   /**
@@ -74,9 +74,9 @@ public:
    *
    * \param [in] tid The TypeId of the object to instantiate.
    */
-  void SetTypeId (TypeId tid);
-  void SetTypeId (const char* tid);
-  void SetTypeId (std::string tid);
+  void SetTypeId(TypeId tid);
+  void SetTypeId(const char* tid);
+  void SetTypeId(std::string tid);
   /**@}*/
 
   /**
@@ -84,7 +84,7 @@ public:
    *
    * \return true if a TypeId has been configured to the ObjectFactory
    */
-  bool IsTypeIdSet (void) const;
+  bool IsTypeIdSet(void) const;
 
   /**
    * Set an attribute to be set during construction.
@@ -98,14 +98,13 @@ public:
    * name (of std::string type) followed by a value (of const AttributeValue & type).
    */
   template <typename... Args>
-  void Set (const std::string& name, const AttributeValue& value, Args&&... args);
+  void Set(const std::string& name, const AttributeValue& value, Args&&... args);
 
   /**
    * Base case to stop the recursion performed by the templated version of this
    * method.
    */
-  void
-  Set (void)
+  void Set(void)
   {
   }
 
@@ -113,14 +112,14 @@ public:
    * Get the TypeId which will be created by this ObjectFactory.
    * \returns The currently-selected TypeId.
    */
-  TypeId GetTypeId (void) const;
+  TypeId GetTypeId(void) const;
 
   /**
    * Create an Object instance of the configured TypeId.
    *
    * \returns A new object instance.
    */
-  Ptr<Object> Create (void) const;
+  Ptr<Object> Create(void) const;
   /**
    * Create an Object instance of the requested type.
    *
@@ -132,7 +131,7 @@ public:
    * \returns A new object instance.
    */
   template <typename T>
-  Ptr<T> Create (void) const;
+  Ptr<T> Create(void) const;
 
 private:
   /**
@@ -141,7 +140,7 @@ private:
    * \param [in] name The name of the attribute to set.
    * \param [in] value The value of the attribute to set.
    */
-  void DoSet (const std::string& name, const AttributeValue& value);
+  void DoSet(const std::string& name, const AttributeValue& value);
   /**
    * Print the factory configuration on an output stream.
    *
@@ -152,7 +151,7 @@ private:
    * \param [in] factory The ObjectFactory.
    * \returns The stream.
    */
-  friend std::ostream& operator<< (std::ostream& os, const ObjectFactory& factory);
+  friend std::ostream& operator<<(std::ostream& os, const ObjectFactory& factory);
   /**
    * Read a factory configuration from an input stream.
    *
@@ -163,7 +162,7 @@ private:
    * \param [out] factory The factory to configure as described by the stream.
    * \return The stream.
    */
-  friend std::istream& operator>> (std::istream& is, ObjectFactory& factory);
+  friend std::istream& operator>>(std::istream& is, ObjectFactory& factory);
 
   /** The TypeId this factory will create. */
   TypeId m_tid;
@@ -174,8 +173,8 @@ private:
   AttributeConstructionList m_parameters;
 };
 
-std::ostream& operator<< (std::ostream& os, const ObjectFactory& factory);
-std::istream& operator>> (std::istream& is, ObjectFactory& factory);
+std::ostream& operator<<(std::ostream& os, const ObjectFactory& factory);
+std::istream& operator>>(std::istream& is, ObjectFactory& factory);
 
 /**
  * \ingroup object
@@ -190,9 +189,9 @@ std::istream& operator>> (std::istream& is, ObjectFactory& factory);
  * name (of std::string type) followed by a value (of const AttributeValue & type).
  */
 template <typename T, typename... Args>
-Ptr<T> CreateObjectWithAttributes (Args... args);
+Ptr<T> CreateObjectWithAttributes(Args... args);
 
-ATTRIBUTE_HELPER_HEADER (ObjectFactory);
+ATTRIBUTE_HELPER_HEADER(ObjectFactory);
 
 } // namespace ns3
 
@@ -204,36 +203,33 @@ namespace ns3
 {
 
 template <typename T>
-Ptr<T>
-ObjectFactory::Create (void) const
+Ptr<T> ObjectFactory::Create(void) const
 {
-  Ptr<Object> object = Create ();
-  return object->GetObject<T> ();
+  Ptr<Object> object = Create();
+  return object->GetObject<T>();
 }
 
 template <typename... Args>
-ObjectFactory::ObjectFactory (const std::string& typeId, Args&&... args)
+ObjectFactory::ObjectFactory(const std::string& typeId, Args&&... args)
 {
-  SetTypeId (typeId);
-  Set (args...);
+  SetTypeId(typeId);
+  Set(args...);
 }
 
 template <typename... Args>
-void
-ObjectFactory::Set (const std::string& name, const AttributeValue& value, Args&&... args)
+void ObjectFactory::Set(const std::string& name, const AttributeValue& value, Args&&... args)
 {
-  DoSet (name, value);
-  Set (args...);
+  DoSet(name, value);
+  Set(args...);
 }
 
 template <typename T, typename... Args>
-Ptr<T>
-CreateObjectWithAttributes (Args... args)
+Ptr<T> CreateObjectWithAttributes(Args... args)
 {
   ObjectFactory factory;
-  factory.SetTypeId (T::GetTypeId ());
-  factory.Set (args...);
-  return factory.Create<T> ();
+  factory.SetTypeId(T::GetTypeId());
+  factory.Set(args...);
+  return factory.Create<T>();
 }
 
 } // namespace ns3

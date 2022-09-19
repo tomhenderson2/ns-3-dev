@@ -58,18 +58,18 @@ extern "C"
 #include "openflow/private/chain.h"
 #include "openflow/private/datapath.h" // The functions below are defined in datapath.c
 #include "openflow/private/table.h"
-  uint32_t save_buffer (ofpbuf*);
-  ofpbuf* retrieve_buffer (uint32_t id);
-  void discard_buffer (uint32_t id);
+  uint32_t save_buffer(ofpbuf*);
+  ofpbuf* retrieve_buffer(uint32_t id);
+  void discard_buffer(uint32_t id);
 #include "openflow/private/dp_act.h" // The functions below are defined in dp_act.c
-  void set_vlan_vid (ofpbuf* buffer, sw_flow_key* key, const ofp_action_header* ah);
-  void set_vlan_pcp (ofpbuf* buffer, sw_flow_key* key, const ofp_action_header* ah);
-  void strip_vlan (ofpbuf* buffer, sw_flow_key* key, const ofp_action_header* ah);
-  void set_dl_addr (ofpbuf* buffer, sw_flow_key* key, const ofp_action_header* ah);
-  void set_nw_addr (ofpbuf* buffer, sw_flow_key* key, const ofp_action_header* ah);
-  void set_tp_port (ofpbuf* buffer, sw_flow_key* key, const ofp_action_header* ah);
-  void set_mpls_label (ofpbuf* buffer, sw_flow_key* key, const ofp_action_header* ah);
-  void set_mpls_exp (ofpbuf* buffer, sw_flow_key* key, const ofp_action_header* ah);
+  void set_vlan_vid(ofpbuf* buffer, sw_flow_key* key, const ofp_action_header* ah);
+  void set_vlan_pcp(ofpbuf* buffer, sw_flow_key* key, const ofp_action_header* ah);
+  void strip_vlan(ofpbuf* buffer, sw_flow_key* key, const ofp_action_header* ah);
+  void set_dl_addr(ofpbuf* buffer, sw_flow_key* key, const ofp_action_header* ah);
+  void set_nw_addr(ofpbuf* buffer, sw_flow_key* key, const ofp_action_header* ah);
+  void set_tp_port(ofpbuf* buffer, sw_flow_key* key, const ofp_action_header* ah);
+  void set_mpls_label(ofpbuf* buffer, sw_flow_key* key, const ofp_action_header* ah);
+  void set_mpls_exp(ofpbuf* buffer, sw_flow_key* key, const ofp_action_header* ah);
 #include "openflow/private/pt_act.h"
 
 #undef list
@@ -83,14 +83,14 @@ extern "C"
 
 // Actions supported by this implementation.
 #define OFP_SUPPORTED_ACTIONS                                                                      \
-  ((1 << OFPAT_OUTPUT) | (1 << OFPAT_SET_VLAN_VID) | (1 << OFPAT_SET_VLAN_PCP)                     \
-   | (1 << OFPAT_STRIP_VLAN) | (1 << OFPAT_SET_DL_SRC) | (1 << OFPAT_SET_DL_DST)                   \
-   | (1 << OFPAT_SET_NW_SRC) | (1 << OFPAT_SET_NW_DST) | (1 << OFPAT_SET_TP_SRC)                   \
-   | (1 << OFPAT_SET_TP_DST) | (1 << OFPAT_SET_MPLS_LABEL) | (1 << OFPAT_SET_MPLS_EXP))
+  ((1 << OFPAT_OUTPUT) | (1 << OFPAT_SET_VLAN_VID) | (1 << OFPAT_SET_VLAN_PCP) |                   \
+   (1 << OFPAT_STRIP_VLAN) | (1 << OFPAT_SET_DL_SRC) | (1 << OFPAT_SET_DL_DST) |                   \
+   (1 << OFPAT_SET_NW_SRC) | (1 << OFPAT_SET_NW_DST) | (1 << OFPAT_SET_TP_SRC) |                   \
+   (1 << OFPAT_SET_TP_DST) | (1 << OFPAT_SET_MPLS_LABEL) | (1 << OFPAT_SET_MPLS_EXP))
 
 #define OFP_SUPPORTED_VPORT_TABLE_ACTIONS                                                          \
-  ((1 << OFPPAT_OUTPUT) | (1 << OFPPAT_POP_MPLS) | (1 << OFPPAT_PUSH_MPLS)                         \
-   | (1 << OFPPAT_SET_MPLS_LABEL) | (1 << OFPPAT_SET_MPLS_EXP))
+  ((1 << OFPPAT_OUTPUT) | (1 << OFPPAT_POP_MPLS) | (1 << OFPPAT_PUSH_MPLS) |                       \
+   (1 << OFPPAT_SET_MPLS_LABEL) | (1 << OFPPAT_SET_MPLS_EXP))
 
 namespace ns3
 {
@@ -111,16 +111,16 @@ namespace ofi
  */
 struct Port
 {
-  Port ()
-      : config (0),
-        state (0),
-        netdev (0),
-        rx_packets (0),
-        tx_packets (0),
-        rx_bytes (0),
-        tx_bytes (0),
-        tx_dropped (0),
-        mpls_ttl0_dropped (0)
+  Port()
+      : config(0),
+        state(0),
+        netdev(0),
+        rx_packets(0),
+        tx_packets(0),
+        rx_bytes(0),
+        tx_bytes(0),
+        tx_dropped(0),
+        mpls_ttl0_dropped(0)
   {
   }
 
@@ -147,7 +147,7 @@ public:
    * \param _type OpenFlow stats type.
    * \param body_len Stat body length.
    */
-  Stats (ofp_stats_types _type, size_t body_len);
+  Stats(ofp_stats_types _type, size_t body_len);
 
   /**
    * \brief Prepares to dump some kind of statistics on the connected OpenFlowSwitchNetDevice.
@@ -157,7 +157,7 @@ public:
    * \param state State information.
    * \return 0 if successful, otherwise a negative error code.
    */
-  int DoInit (const void* body, int body_len, void** state);
+  int DoInit(const void* body, int body_len, void** state);
 
   /**
    * \brief Appends statistics for OpenFlowSwitchNetDevice to 'buffer'.
@@ -168,7 +168,7 @@ public:
    * \return 1 if it should be called again later with another buffer, 0 if it is done, or a
    * negative errno value on failure.
    */
-  int DoDump (Ptr<OpenFlowSwitchNetDevice> swtch, void* state, ofpbuf* buffer);
+  int DoDump(Ptr<OpenFlowSwitchNetDevice> swtch, void* state, ofpbuf* buffer);
 
   /**
    * \brief Cleans any state created by the init or dump functions.
@@ -177,7 +177,7 @@ public:
    *
    * \param state State information to clear.
    */
-  void DoCleanup (void* state);
+  void DoCleanup(void* state);
 
   /**
    * \brief State of the FlowStats request/reply.
@@ -211,7 +211,7 @@ private:
    * \param [out] buffer Output buffer.
    * \return zero on success
    */
-  int DescStatsDump (void* state, ofpbuf* buffer);
+  int DescStatsDump(void* state, ofpbuf* buffer);
 
   /**
    * @{
@@ -221,15 +221,15 @@ private:
    * \param state State information.
    * \return 0 if successful, otherwise a negative error code.
    */
-  int FlowStatsInit (const void* body, int body_len, void** state);
-  int AggregateStatsInit (const void* body, int body_len, void** state);
-  int PortStatsInit (const void* body, int body_len, void** state);
+  int FlowStatsInit(const void* body, int body_len, void** state);
+  int AggregateStatsInit(const void* body, int body_len, void** state);
+  int PortStatsInit(const void* body, int body_len, void** state);
   /** @} */
 
   /// Flow dump callback functor
-  int (*FlowDumpCallback) (sw_flow* flow, void* state);
+  int (*FlowDumpCallback)(sw_flow* flow, void* state);
   /// Aggregate dump callback functor
-  int (*AggregateDumpCallback) (sw_flow* flow, void* state);
+  int (*AggregateDumpCallback)(sw_flow* flow, void* state);
 
   /**
    * @{
@@ -239,13 +239,13 @@ private:
    * \param [out] buffer output buffer.
    * \return 0 if successful
    */
-  int FlowStatsDump (Ptr<OpenFlowSwitchNetDevice> dp, FlowStatsState* state, ofpbuf* buffer);
-  int AggregateStatsDump (Ptr<OpenFlowSwitchNetDevice> dp,
-                          ofp_aggregate_stats_request* state,
-                          ofpbuf* buffer);
-  int TableStatsDump (Ptr<OpenFlowSwitchNetDevice> dp, void* state, ofpbuf* buffer);
-  int PortStatsDump (Ptr<OpenFlowSwitchNetDevice> dp, PortStatsState* state, ofpbuf* buffer);
-  int PortTableStatsDump (Ptr<OpenFlowSwitchNetDevice> dp, void* state, ofpbuf* buffer);
+  int FlowStatsDump(Ptr<OpenFlowSwitchNetDevice> dp, FlowStatsState* state, ofpbuf* buffer);
+  int AggregateStatsDump(Ptr<OpenFlowSwitchNetDevice> dp,
+                         ofp_aggregate_stats_request* state,
+                         ofpbuf* buffer);
+  int TableStatsDump(Ptr<OpenFlowSwitchNetDevice> dp, void* state, ofpbuf* buffer);
+  int PortStatsDump(Ptr<OpenFlowSwitchNetDevice> dp, PortStatsState* state, ofpbuf* buffer);
+  int PortTableStatsDump(Ptr<OpenFlowSwitchNetDevice> dp, void* state, ofpbuf* buffer);
   /** @} */
 };
 
@@ -259,7 +259,7 @@ struct Action
    * \param type Type of Flow Table Action.
    * \return true if the provided type is a type of flow table action.
    */
-  static bool IsValidType (ofp_action_type type);
+  static bool IsValidType(ofp_action_type type);
 
   /**
    * \brief Validates the action on whether its data is valid or not.
@@ -270,8 +270,10 @@ struct Action
    * \param ah Action's data header.
    * \return ACT_VALIDATION_OK if the action checks out, otherwise an error type.
    */
-  static uint16_t
-  Validate (ofp_action_type type, size_t len, const sw_flow_key* key, const ofp_action_header* ah);
+  static uint16_t Validate(ofp_action_type type,
+                           size_t len,
+                           const sw_flow_key* key,
+                           const ofp_action_header* ah);
 
   /**
    * \brief Executes the action.
@@ -281,8 +283,10 @@ struct Action
    * \param key Matching key for the flow that is tied to this action.
    * \param ah Action's data header.
    */
-  static void
-  Execute (ofp_action_type type, ofpbuf* buffer, sw_flow_key* key, const ofp_action_header* ah);
+  static void Execute(ofp_action_type type,
+                      ofpbuf* buffer,
+                      sw_flow_key* key,
+                      const ofp_action_header* ah);
 };
 
 /**
@@ -295,7 +299,7 @@ struct VPortAction
    * \param type Type of virtual port table Action.
    * \return true if the provided type is a type of virtual port table action.
    */
-  static bool IsValidType (ofp_vport_action_type type);
+  static bool IsValidType(ofp_vport_action_type type);
 
   /**
    * \brief Validates the action on whether its data is valid or not.
@@ -305,7 +309,7 @@ struct VPortAction
    * \param ah Action's data header.
    * \return ACT_VALIDATION_OK if the action checks out, otherwise an error type.
    */
-  static uint16_t Validate (ofp_vport_action_type type, size_t len, const ofp_action_header* ah);
+  static uint16_t Validate(ofp_vport_action_type type, size_t len, const ofp_action_header* ah);
 
   /**
    * \brief Executes the action.
@@ -315,10 +319,10 @@ struct VPortAction
    * \param key Matching key for the flow that is tied to this action.
    * \param ah Action's data header.
    */
-  static void Execute (ofp_vport_action_type type,
-                       ofpbuf* buffer,
-                       const sw_flow_key* key,
-                       const ofp_action_header* ah);
+  static void Execute(ofp_vport_action_type type,
+                      ofpbuf* buffer,
+                      const sw_flow_key* key,
+                      const ofp_action_header* ah);
 };
 
 /**
@@ -331,7 +335,7 @@ struct EricssonAction
    * \param type Type of Ericsson Vendor-defined Action.
    * \return true if the provided type is a type of Ericsson Vendor-defined action.
    */
-  static bool IsValidType (er_action_type type);
+  static bool IsValidType(er_action_type type);
 
   /**
    * \brief Validates the action on whether its data is valid or not.
@@ -340,7 +344,7 @@ struct EricssonAction
    * \param len Length of the action data.
    * \return ACT_VALIDATION_OK if the action checks out, otherwise an error type.
    */
-  static uint16_t Validate (er_action_type type, size_t len);
+  static uint16_t Validate(er_action_type type, size_t len);
 
   /**
    * \brief Executes the action.
@@ -350,8 +354,10 @@ struct EricssonAction
    * \param key Matching key for the flow that is tied to this action.
    * \param ah Action's data header.
    */
-  static void
-  Execute (er_action_type type, ofpbuf* buffer, const sw_flow_key* key, const er_action_header* ah);
+  static void Execute(er_action_type type,
+                      ofpbuf* buffer,
+                      const sw_flow_key* key,
+                      const er_action_header* ah);
 };
 
 /**
@@ -393,16 +399,16 @@ public:
    * Register this type.
    * \return The TypeId.
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
   /** Destructor. */
-  virtual ~Controller ();
+  virtual ~Controller();
 
   /**
    * Adds a switch to the controller.
    *
    * \param swtch The switch to register.
    */
-  virtual void AddSwitch (Ptr<OpenFlowSwitchNetDevice> swtch);
+  virtual void AddSwitch(Ptr<OpenFlowSwitchNetDevice> swtch);
 
   /**
    * A switch calls this method to pass a message on to the Controller.
@@ -410,8 +416,7 @@ public:
    * \param swtch The switch the message was received from.
    * \param buffer The message.
    */
-  virtual void
-  ReceiveFromSwitch (Ptr<OpenFlowSwitchNetDevice> swtch, ofpbuf* buffer)
+  virtual void ReceiveFromSwitch(Ptr<OpenFlowSwitchNetDevice> swtch, ofpbuf* buffer)
   {
   }
 
@@ -433,7 +438,7 @@ public:
    *
    * \param cb The callback data.
    */
-  void StartDump (StatsDumpCallback* cb);
+  void StartDump(StatsDumpCallback* cb);
 
 protected:
   /**
@@ -444,7 +449,7 @@ protected:
    * \param msg The message to send.
    * \param length The length of the message.
    */
-  virtual void SendToSwitch (Ptr<OpenFlowSwitchNetDevice> swtch, void* msg, size_t length);
+  virtual void SendToSwitch(Ptr<OpenFlowSwitchNetDevice> swtch, void* msg, size_t length);
 
   /**
    * Construct flow data from a matching key to build a flow
@@ -459,13 +464,13 @@ protected:
    * OFP_FLOW_PERMANENT to disable feature). \return Flow data that when passed to SetFlow will add,
    * modify, or delete a flow it defines.
    */
-  ofp_flow_mod* BuildFlow (sw_flow_key key,
-                           uint32_t buffer_id,
-                           uint16_t command,
-                           void* acts,
-                           size_t actions_len,
-                           int idle_timeout,
-                           int hard_timeout);
+  ofp_flow_mod* BuildFlow(sw_flow_key key,
+                          uint32_t buffer_id,
+                          uint16_t command,
+                          void* acts,
+                          size_t actions_len,
+                          int idle_timeout,
+                          int hard_timeout);
 
   /**
    * Get the packet type on the buffer, which can then be used
@@ -474,7 +479,7 @@ protected:
    * \param buffer The packet in OpenFlow buffer format.
    * \return The packet type, as defined in the ofp_type struct.
    */
-  uint8_t GetPacketType (ofpbuf* buffer);
+  uint8_t GetPacketType(ofpbuf* buffer);
 
   /// OpenFlowSwitchNetDevice container type
   typedef std::set<Ptr<OpenFlowSwitchNetDevice>> Switches_t;
@@ -494,9 +499,9 @@ public:
    * Register this type.
    * \return The TypeId.
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
-  void ReceiveFromSwitch (Ptr<OpenFlowSwitchNetDevice> swtch, ofpbuf* buffer);
+  void ReceiveFromSwitch(Ptr<OpenFlowSwitchNetDevice> swtch, ofpbuf* buffer);
 };
 
 /**
@@ -514,14 +519,14 @@ public:
    * Register this type.
    * \return The TypeId.
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
-  virtual ~LearningController ()
+  virtual ~LearningController()
   {
-    m_learnState.clear ();
+    m_learnState.clear();
   }
 
-  void ReceiveFromSwitch (Ptr<OpenFlowSwitchNetDevice> swtch, ofpbuf* buffer);
+  void ReceiveFromSwitch(Ptr<OpenFlowSwitchNetDevice> swtch, ofpbuf* buffer);
 
 protected:
   /// Learned state
@@ -548,13 +553,13 @@ protected:
  * \param ignore_no_fwd If true, during port forwarding actions, ports that are set to not forward
  * are forced to forward.
  */
-void ExecuteActions (Ptr<OpenFlowSwitchNetDevice> swtch,
-                     uint64_t packet_uid,
-                     ofpbuf* buffer,
-                     sw_flow_key* key,
-                     const ofp_action_header* actions,
-                     size_t actions_len,
-                     int ignore_no_fwd);
+void ExecuteActions(Ptr<OpenFlowSwitchNetDevice> swtch,
+                    uint64_t packet_uid,
+                    ofpbuf* buffer,
+                    sw_flow_key* key,
+                    const ofp_action_header* actions,
+                    size_t actions_len,
+                    int ignore_no_fwd);
 
 /**
  * \brief Validates a list of flow table actions.
@@ -565,8 +570,9 @@ void ExecuteActions (Ptr<OpenFlowSwitchNetDevice> swtch,
  * \return If the action list validates, ACT_VALIDATION_OK is returned. Otherwise, a code for the
  * OFPET_BAD_ACTION error type is returned.
  */
-uint16_t
-ValidateActions (const sw_flow_key* key, const ofp_action_header* actions, size_t actions_len);
+uint16_t ValidateActions(const sw_flow_key* key,
+                         const ofp_action_header* actions,
+                         size_t actions_len);
 
 /**
  * \brief Executes a list of virtual port table entry actions.
@@ -578,12 +584,12 @@ ValidateActions (const sw_flow_key* key, const ofp_action_header* actions, size_
  * \param actions A buffer of actions.
  * \param actions_len Length of actions buffer.
  */
-void ExecuteVPortActions (Ptr<OpenFlowSwitchNetDevice> swtch,
-                          uint64_t packet_uid,
-                          ofpbuf* buffer,
-                          sw_flow_key* key,
-                          const ofp_action_header* actions,
-                          size_t actions_len);
+void ExecuteVPortActions(Ptr<OpenFlowSwitchNetDevice> swtch,
+                         uint64_t packet_uid,
+                         ofpbuf* buffer,
+                         sw_flow_key* key,
+                         const ofp_action_header* actions,
+                         size_t actions_len);
 
 /**
  * \brief Validates a list of virtual port table entry actions.
@@ -593,7 +599,7 @@ void ExecuteVPortActions (Ptr<OpenFlowSwitchNetDevice> swtch,
  * \return If the action list validates, ACT_VALIDATION_OK is returned. Otherwise, a code for the
  * OFPET_BAD_ACTION error type is returned.
  */
-uint16_t ValidateVPortActions (const ofp_action_header* actions, size_t actions_len);
+uint16_t ValidateVPortActions(const ofp_action_header* actions, size_t actions_len);
 
 /**
  * \brief Executes a vendor-defined action.
@@ -602,7 +608,7 @@ uint16_t ValidateVPortActions (const ofp_action_header* actions, size_t actions_
  * \param key The matching key for the flow tied to this list of actions.
  * \param ah Header of the action.
  */
-void ExecuteVendor (ofpbuf* buffer, const sw_flow_key* key, const ofp_action_header* ah);
+void ExecuteVendor(ofpbuf* buffer, const sw_flow_key* key, const ofp_action_header* ah);
 
 /**
  * \brief Validates a vendor-defined action.
@@ -613,7 +619,7 @@ void ExecuteVendor (ofpbuf* buffer, const sw_flow_key* key, const ofp_action_hea
  * \return If the action list validates, ACT_VALIDATION_OK is returned. Otherwise, a code for the
  * OFPET_BAD_ACTION error type is returned.
  */
-uint16_t ValidateVendor (const sw_flow_key* key, const ofp_action_header* ah, uint16_t len);
+uint16_t ValidateVendor(const sw_flow_key* key, const ofp_action_header* ah, uint16_t len);
 
 /*
  * From datapath.c

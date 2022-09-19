@@ -162,27 +162,27 @@ public:
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
-  MinstrelWifiManager ();
-  virtual ~MinstrelWifiManager ();
+  static TypeId GetTypeId(void);
+  MinstrelWifiManager();
+  virtual ~MinstrelWifiManager();
 
-  void SetupPhy (const Ptr<WifiPhy> phy) override;
-  void SetupMac (const Ptr<WifiMac> mac) override;
-  int64_t AssignStreams (int64_t stream) override;
+  void SetupPhy(const Ptr<WifiPhy> phy) override;
+  void SetupMac(const Ptr<WifiMac> mac) override;
+  int64_t AssignStreams(int64_t stream) override;
 
   /**
    * Update the rate.
    *
    * \param station the station object
    */
-  void UpdateRate (MinstrelWifiRemoteStation* station);
+  void UpdateRate(MinstrelWifiRemoteStation* station);
 
   /**
    * Update the Minstrel Table.
    *
    * \param station the station object
    */
-  void UpdateStats (MinstrelWifiRemoteStation* station);
+  void UpdateStats(MinstrelWifiRemoteStation* station);
 
   /**
    * Find a rate to use from Minstrel Table.
@@ -190,7 +190,7 @@ public:
    * \param station the station object
    * \returns the rate in bps
    */
-  uint16_t FindRate (MinstrelWifiRemoteStation* station);
+  uint16_t FindRate(MinstrelWifiRemoteStation* station);
 
   /**
    * Get data transmit vector.
@@ -198,7 +198,7 @@ public:
    * \param station the station object
    * \returns WifiTxVector
    */
-  WifiTxVector GetDataTxVector (MinstrelWifiRemoteStation* station);
+  WifiTxVector GetDataTxVector(MinstrelWifiRemoteStation* station);
 
   /**
    * Get RTS transmit vector.
@@ -206,7 +206,7 @@ public:
    * \param station the station object
    * \returns WifiTxVector
    */
-  WifiTxVector GetRtsTxVector (MinstrelWifiRemoteStation* station);
+  WifiTxVector GetRtsTxVector(MinstrelWifiRemoteStation* station);
 
   /**
    * Get the number of retries.
@@ -214,59 +214,60 @@ public:
    * \param station the station object
    * \returns the number of retries
    */
-  uint32_t CountRetries (MinstrelWifiRemoteStation* station);
+  uint32_t CountRetries(MinstrelWifiRemoteStation* station);
 
   /**
    * Update packet counters.
    *
    * \param station the station object
    */
-  void UpdatePacketCounters (MinstrelWifiRemoteStation* station);
+  void UpdatePacketCounters(MinstrelWifiRemoteStation* station);
 
   /**
    * Update the number of retries and reset accordingly.
    *
    * \param station the station object
    */
-  void UpdateRetry (MinstrelWifiRemoteStation* station);
+  void UpdateRetry(MinstrelWifiRemoteStation* station);
 
   /**
    * Check for initializations.
    *
    * \param station the station object
    */
-  void CheckInit (MinstrelWifiRemoteStation* station);
+  void CheckInit(MinstrelWifiRemoteStation* station);
 
   /**
    * Initialize Sample Table.
    *
    * \param station the station object
    */
-  void InitSampleTable (MinstrelWifiRemoteStation* station);
+  void InitSampleTable(MinstrelWifiRemoteStation* station);
 
 private:
-  void DoInitialize (void) override;
-  WifiRemoteStation* DoCreateStation (void) const override;
-  void DoReportRxOk (WifiRemoteStation* station, double rxSnr, WifiMode txMode) override;
-  void DoReportRtsFailed (WifiRemoteStation* station) override;
-  void DoReportDataFailed (WifiRemoteStation* station) override;
-  void DoReportRtsOk (WifiRemoteStation* station,
-                      double ctsSnr,
-                      WifiMode ctsMode,
-                      double rtsSnr) override;
-  void DoReportDataOk (WifiRemoteStation* station,
-                       double ackSnr,
-                       WifiMode ackMode,
-                       double dataSnr,
-                       uint16_t dataChannelWidth,
-                       uint8_t dataNss) override;
-  void DoReportFinalRtsFailed (WifiRemoteStation* station) override;
-  void DoReportFinalDataFailed (WifiRemoteStation* station) override;
-  WifiTxVector DoGetDataTxVector (WifiRemoteStation* station, uint16_t allowedWidth) override;
-  WifiTxVector DoGetRtsTxVector (WifiRemoteStation* station) override;
+  void DoInitialize(void) override;
+  WifiRemoteStation* DoCreateStation(void) const override;
+  void DoReportRxOk(WifiRemoteStation* station, double rxSnr, WifiMode txMode) override;
+  void DoReportRtsFailed(WifiRemoteStation* station) override;
+  void DoReportDataFailed(WifiRemoteStation* station) override;
+  void DoReportRtsOk(WifiRemoteStation* station,
+                     double ctsSnr,
+                     WifiMode ctsMode,
+                     double rtsSnr) override;
+  void DoReportDataOk(WifiRemoteStation* station,
+                      double ackSnr,
+                      WifiMode ackMode,
+                      double dataSnr,
+                      uint16_t dataChannelWidth,
+                      uint8_t dataNss) override;
+  void DoReportFinalRtsFailed(WifiRemoteStation* station) override;
+  void DoReportFinalDataFailed(WifiRemoteStation* station) override;
+  WifiTxVector DoGetDataTxVector(WifiRemoteStation* station, uint16_t allowedWidth) override;
+  WifiTxVector DoGetRtsTxVector(WifiRemoteStation* station) override;
 
-  bool
-  DoNeedRetransmission (WifiRemoteStation* st, Ptr<const Packet> packet, bool normally) override;
+  bool DoNeedRetransmission(WifiRemoteStation* st,
+                            Ptr<const Packet> packet,
+                            bool normally) override;
 
   /**
    * Estimate the TxTime of a packet with a given mode.
@@ -274,21 +275,21 @@ private:
    * \param mode Wi-Fi mode
    * \returns the transmission time
    */
-  Time GetCalcTxTime (WifiMode mode) const;
+  Time GetCalcTxTime(WifiMode mode) const;
   /**
    * Add transmission time for the given mode to an internal list.
    *
    * \param mode Wi-Fi mode
    * \param t transmission time
    */
-  void AddCalcTxTime (WifiMode mode, Time t);
+  void AddCalcTxTime(WifiMode mode, Time t);
 
   /**
    * Initialize Minstrel Table.
    *
    * \param station the station object
    */
-  void RateInit (MinstrelWifiRemoteStation* station);
+  void RateInit(MinstrelWifiRemoteStation* station);
 
   /**
    * Get the next sample from Sample Table.
@@ -296,7 +297,7 @@ private:
    * \param station the station object
    * \returns the next sample
    */
-  uint16_t GetNextSample (MinstrelWifiRemoteStation* station);
+  uint16_t GetNextSample(MinstrelWifiRemoteStation* station);
 
   /**
    * Estimate the time to transmit the given packet with the given number of retries.
@@ -319,23 +320,23 @@ private:
    * \param longRetries long retries
    * \returns the unicast packet time
    */
-  Time CalculateTimeUnicastPacket (Time dataTransmissionTime,
-                                   uint32_t shortRetries,
-                                   uint32_t longRetries);
+  Time CalculateTimeUnicastPacket(Time dataTransmissionTime,
+                                  uint32_t shortRetries,
+                                  uint32_t longRetries);
 
   /**
    * Print Sample Table.
    *
    * \param station the station object
    */
-  void PrintSampleTable (MinstrelWifiRemoteStation* station);
+  void PrintSampleTable(MinstrelWifiRemoteStation* station);
 
   /**
    * Print Minstrel Table.
    *
    * \param station the station object
    */
-  void PrintTable (MinstrelWifiRemoteStation* station);
+  void PrintTable(MinstrelWifiRemoteStation* station);
 
   /**
    * typedef for a vector of a pair of Time, WifiMode.

@@ -30,151 +30,145 @@
 namespace ns3
 {
 
-NS_LOG_COMPONENT_DEFINE ("WaveFrameExchangeManager");
+NS_LOG_COMPONENT_DEFINE("WaveFrameExchangeManager");
 
-NS_OBJECT_ENSURE_REGISTERED (WaveFrameExchangeManager);
+NS_OBJECT_ENSURE_REGISTERED(WaveFrameExchangeManager);
 
-TypeId
-WaveFrameExchangeManager::GetTypeId (void)
+TypeId WaveFrameExchangeManager::GetTypeId(void)
 {
-  static TypeId tid = TypeId ("ns3::WaveFrameExchangeManager")
-                          .SetParent<QosFrameExchangeManager> ()
-                          .AddConstructor<WaveFrameExchangeManager> ()
-                          .SetGroupName ("Wave");
+  static TypeId tid = TypeId("ns3::WaveFrameExchangeManager")
+                          .SetParent<QosFrameExchangeManager>()
+                          .AddConstructor<WaveFrameExchangeManager>()
+                          .SetGroupName("Wave");
   return tid;
 }
 
-WaveFrameExchangeManager::WaveFrameExchangeManager ()
+WaveFrameExchangeManager::WaveFrameExchangeManager()
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
 }
 
-WaveFrameExchangeManager::~WaveFrameExchangeManager ()
+WaveFrameExchangeManager::~WaveFrameExchangeManager()
 {
-  NS_LOG_FUNCTION_NOARGS ();
+  NS_LOG_FUNCTION_NOARGS();
 }
 
-void
-WaveFrameExchangeManager::SetWaveNetDevice (Ptr<WaveNetDevice> device)
+void WaveFrameExchangeManager::SetWaveNetDevice(Ptr<WaveNetDevice> device)
 {
-  m_scheduler = device->GetChannelScheduler ();
-  m_coordinator = device->GetChannelCoordinator ();
-  NS_ASSERT (m_scheduler && m_coordinator);
+  m_scheduler = device->GetChannelScheduler();
+  m_coordinator = device->GetChannelCoordinator();
+  NS_ASSERT(m_scheduler && m_coordinator);
 }
 
-WifiTxVector
-WaveFrameExchangeManager::GetDataTxVector (Ptr<const WifiMacQueueItem> item) const
+WifiTxVector WaveFrameExchangeManager::GetDataTxVector(Ptr<const WifiMacQueueItem> item) const
 {
-  NS_LOG_FUNCTION (this << *item);
+  NS_LOG_FUNCTION(this << *item);
   HigherLayerTxVectorTag datatag;
   bool found;
-  found = ConstCast<Packet> (item->GetPacket ())->PeekPacketTag (datatag);
+  found = ConstCast<Packet>(item->GetPacket())->PeekPacketTag(datatag);
   // if high layer has not controlled transmit parameters, the real transmit parameters
   // will be determined by MAC layer itself.
   if (!found)
-    {
-      return m_mac->GetWifiRemoteStationManager ()->GetDataTxVector (item->GetHeader (),
-                                                                     m_allowedWidth);
-    }
+  {
+    return m_mac->GetWifiRemoteStationManager()->GetDataTxVector(item->GetHeader(), m_allowedWidth);
+  }
 
   // if high layer has set the transmit parameters with non-adaption mode,
   // the real transmit parameters are determined by high layer.
-  if (!datatag.IsAdaptable ())
-    {
-      return datatag.GetTxVector ();
-    }
+  if (!datatag.IsAdaptable())
+  {
+    return datatag.GetTxVector();
+  }
 
   // if high layer has set the transmit parameters with non-adaption mode,
   // the real transmit parameters are determined by both high layer and MAC layer.
-  WifiTxVector txHigher = datatag.GetTxVector ();
-  WifiTxVector txMac
-      = m_mac->GetWifiRemoteStationManager ()->GetDataTxVector (item->GetHeader (), m_allowedWidth);
+  WifiTxVector txHigher = datatag.GetTxVector();
+  WifiTxVector txMac =
+      m_mac->GetWifiRemoteStationManager()->GetDataTxVector(item->GetHeader(), m_allowedWidth);
   WifiTxVector txAdapter;
-  txAdapter.SetChannelWidth (10);
+  txAdapter.SetChannelWidth(10);
   // the DataRate set by higher layer is the minimum data rate
   // which is the lower bound for the actual data rate.
-  if (txHigher.GetMode ().GetDataRate (txHigher.GetChannelWidth ())
-      > txMac.GetMode ().GetDataRate (txMac.GetChannelWidth ()))
-    {
-      txAdapter.SetMode (txHigher.GetMode ());
-      txAdapter.SetPreambleType (txHigher.GetPreambleType ());
-    }
+  if (txHigher.GetMode().GetDataRate(txHigher.GetChannelWidth()) >
+      txMac.GetMode().GetDataRate(txMac.GetChannelWidth()))
+  {
+    txAdapter.SetMode(txHigher.GetMode());
+    txAdapter.SetPreambleType(txHigher.GetPreambleType());
+  }
   else
-    {
-      txAdapter.SetMode (txMac.GetMode ());
-      txAdapter.SetPreambleType (txMac.GetPreambleType ());
-    }
+  {
+    txAdapter.SetMode(txMac.GetMode());
+    txAdapter.SetPreambleType(txMac.GetPreambleType());
+  }
   // the TxPwr_Level set by higher layer is the maximum transmit
   // power which is the upper bound for the actual transmit power;
-  txAdapter.SetTxPowerLevel (std::min (txHigher.GetTxPowerLevel (), txMac.GetTxPowerLevel ()));
+  txAdapter.SetTxPowerLevel(std::min(txHigher.GetTxPowerLevel(), txMac.GetTxPowerLevel()));
 
   return txAdapter;
 }
 
-bool
-WaveFrameExchangeManager::StartTransmission (Ptr<Txop> dcf, uint16_t allowedWidth)
+bool WaveFrameExchangeManager::StartTransmission(Ptr<Txop> dcf, uint16_t allowedWidth)
 {
-  NS_LOG_FUNCTION (this << dcf << allowedWidth);
+  NS_LOG_FUNCTION(this << dcf << allowedWidth);
 
-  uint32_t curChannel = m_phy->GetChannelNumber ();
+  uint32_t curChannel = m_phy->GetChannelNumber();
   // if current channel access is not AlternatingAccess, just do as FrameExchangeManager.
-  if (!m_scheduler || !m_scheduler->IsAlternatingAccessAssigned (curChannel))
-    {
-      return FrameExchangeManager::StartTransmission (dcf, allowedWidth);
-    }
+  if (!m_scheduler || !m_scheduler->IsAlternatingAccessAssigned(curChannel))
+  {
+    return FrameExchangeManager::StartTransmission(dcf, allowedWidth);
+  }
 
-  m_txTimer.Cancel ();
+  m_txTimer.Cancel();
   m_dcf = dcf;
   m_allowedWidth = allowedWidth;
 
-  Ptr<WifiMacQueue> queue = dcf->GetWifiMacQueue ();
+  Ptr<WifiMacQueue> queue = dcf->GetWifiMacQueue();
 
-  if (queue->IsEmpty ())
-    {
-      NS_LOG_DEBUG ("Queue empty");
-      m_dcf->NotifyChannelReleased (0);
-      m_dcf = 0;
-      return false;
-    }
+  if (queue->IsEmpty())
+  {
+    NS_LOG_DEBUG("Queue empty");
+    m_dcf->NotifyChannelReleased(0);
+    m_dcf = 0;
+    return false;
+  }
 
-  m_dcf->NotifyChannelAccessed (0);
-  Ptr<WifiMacQueueItem> mpdu = queue->Peek ()->GetItem ();
-  NS_ASSERT (mpdu);
+  m_dcf->NotifyChannelAccessed(0);
+  Ptr<WifiMacQueueItem> mpdu = queue->Peek()->GetItem();
+  NS_ASSERT(mpdu);
 
   // assign a sequence number if this is not a fragment nor a retransmission
-  if (!mpdu->IsFragment () && !mpdu->GetHeader ().IsRetry ())
-    {
-      uint16_t sequence = m_txMiddle->GetNextSequenceNumberFor (&mpdu->GetHeader ());
-      mpdu->GetHeader ().SetSequenceNumber (sequence);
-    }
+  if (!mpdu->IsFragment() && !mpdu->GetHeader().IsRetry())
+  {
+    uint16_t sequence = m_txMiddle->GetNextSequenceNumberFor(&mpdu->GetHeader());
+    mpdu->GetHeader().SetSequenceNumber(sequence);
+  }
 
   WifiTxParameters txParams;
-  txParams.m_txVector = GetDataTxVector (mpdu);
-  Time remainingTime = m_coordinator->NeedTimeToGuardInterval ();
+  txParams.m_txVector = GetDataTxVector(mpdu);
+  Time remainingTime = m_coordinator->NeedTimeToGuardInterval();
 
-  if (!TryAddMpdu (mpdu, txParams, remainingTime))
-    {
-      // The attempt for this transmission will be canceled;
-      // and this packet will be pending for next transmission by QosTxop class
-      NS_LOG_DEBUG ("Because the required transmission time exceeds the remainingTime = "
-                    << remainingTime.As (Time::MS)
-                    << ", currently this packet will not be transmitted.");
-    }
+  if (!TryAddMpdu(mpdu, txParams, remainingTime))
+  {
+    // The attempt for this transmission will be canceled;
+    // and this packet will be pending for next transmission by QosTxop class
+    NS_LOG_DEBUG("Because the required transmission time exceeds the remainingTime = "
+                 << remainingTime.As(Time::MS)
+                 << ", currently this packet will not be transmitted.");
+  }
   else
-    {
-      SendMpduWithProtection (mpdu, txParams);
-      return true;
-    }
+  {
+    SendMpduWithProtection(mpdu, txParams);
+    return true;
+  }
   return false;
 }
 
-void
-WaveFrameExchangeManager::DoDispose (void)
+void WaveFrameExchangeManager::DoDispose(void)
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
   m_scheduler = 0;
   m_coordinator = 0;
-  FrameExchangeManager::DoDispose ();
+  FrameExchangeManager::DoDispose();
 }
 
 } // namespace ns3

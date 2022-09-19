@@ -42,8 +42,8 @@ class WimaxPhy;
 class SendParams
 {
 public:
-  SendParams ();
-  virtual ~SendParams ();
+  SendParams();
+  virtual ~SendParams();
 
 private:
 };
@@ -75,14 +75,13 @@ public:
    * \param modulationType modulation type
    * \param direction the direction
    */
-  OfdmSendParams (Ptr<PacketBurst> burst, uint8_t modulationType, uint8_t direction);
-  ~OfdmSendParams ();
+  OfdmSendParams(Ptr<PacketBurst> burst, uint8_t modulationType, uint8_t direction);
+  ~OfdmSendParams();
 
   /**
    * \return the packet burst
    */
-  Ptr<PacketBurst>
-  GetBurst () const
+  Ptr<PacketBurst> GetBurst() const
   {
     return m_burst;
   }
@@ -90,8 +89,7 @@ public:
   /**
    * \return the modulation type
    */
-  uint8_t
-  GetModulationType () const
+  uint8_t GetModulationType() const
   {
     return m_modulationType;
   }
@@ -99,8 +97,7 @@ public:
   /**
    * \return the direction
    */
-  uint8_t
-  GetDirection () const
+  uint8_t GetDirection() const
   {
     return m_direction;
   }

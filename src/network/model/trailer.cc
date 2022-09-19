@@ -25,34 +25,31 @@
 namespace ns3
 {
 
-NS_LOG_COMPONENT_DEFINE ("Trailer");
+NS_LOG_COMPONENT_DEFINE("Trailer");
 
-NS_OBJECT_ENSURE_REGISTERED (Trailer);
+NS_OBJECT_ENSURE_REGISTERED(Trailer);
 
-Trailer::~Trailer ()
+Trailer::~Trailer()
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
 }
 
-TypeId
-Trailer::GetTypeId (void)
+TypeId Trailer::GetTypeId(void)
 {
-  static TypeId tid = TypeId ("ns3::Trailer").SetParent<Chunk> ().SetGroupName ("Network");
+  static TypeId tid = TypeId("ns3::Trailer").SetParent<Chunk>().SetGroupName("Network");
   return tid;
 }
 
 // This default implementation is provided for backward compatibility
 // reasons.  Subclasses should implement this method themselves.
-uint32_t
-Trailer::Deserialize (Buffer::Iterator start, Buffer::Iterator end)
+uint32_t Trailer::Deserialize(Buffer::Iterator start, Buffer::Iterator end)
 {
-  return Deserialize (end);
+  return Deserialize(end);
 }
 
-std::ostream&
-operator<< (std::ostream& os, const Trailer& trailer)
+std::ostream& operator<<(std::ostream& os, const Trailer& trailer)
 {
-  trailer.Print (os);
+  trailer.Print(os);
   return os;
 }
 

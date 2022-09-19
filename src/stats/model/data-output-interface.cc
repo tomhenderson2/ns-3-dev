@@ -24,52 +24,47 @@
 
 using namespace ns3;
 
-NS_LOG_COMPONENT_DEFINE ("DataOutputInterface");
+NS_LOG_COMPONENT_DEFINE("DataOutputInterface");
 
 //--------------------------------------------------------------
 //----------------------------------------------
-DataOutputInterface::DataOutputInterface ()
+DataOutputInterface::DataOutputInterface()
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
 }
 
-DataOutputInterface::~DataOutputInterface ()
+DataOutputInterface::~DataOutputInterface()
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
 }
 
 /* static */
-TypeId
-DataOutputInterface::GetTypeId (void)
+TypeId DataOutputInterface::GetTypeId(void)
 {
-  static TypeId tid
-      = TypeId ("ns3::DataOutputInterface").SetParent<Object> ().SetGroupName ("Stats")
+  static TypeId tid = TypeId("ns3::DataOutputInterface").SetParent<Object>().SetGroupName("Stats")
       // No AddConstructor because this is an abstract class.
       ;
   return tid;
 }
 
-void
-DataOutputInterface::DoDispose ()
+void DataOutputInterface::DoDispose()
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
 
-  Object::DoDispose ();
+  Object::DoDispose();
   // end DataOutputInterface::DoDispose
 }
 
-void
-DataOutputInterface::SetFilePrefix (const std::string prefix)
+void DataOutputInterface::SetFilePrefix(const std::string prefix)
 {
-  NS_LOG_FUNCTION (this << prefix);
+  NS_LOG_FUNCTION(this << prefix);
 
   m_filePrefix = prefix;
 }
 
-std::string
-DataOutputInterface::GetFilePrefix () const
+std::string DataOutputInterface::GetFilePrefix() const
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
 
   return m_filePrefix;
 }

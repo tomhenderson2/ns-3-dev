@@ -60,10 +60,10 @@ public:
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
 protected:
-  void DoDispose (void);
+  void DoDispose(void);
 
 public:
   /**
@@ -73,7 +73,7 @@ public:
    * interface \param lteSocket6 the socket to be used to send/receive IPv6 packets to/from the LTE
    * radio interface \param cellId the identifier of the eNB
    */
-  EpcEnbApplication (Ptr<Socket> lteSocket, Ptr<Socket> lteSocket6, uint16_t cellId);
+  EpcEnbApplication(Ptr<Socket> lteSocket, Ptr<Socket> lteSocket6, uint16_t cellId);
 
   /**
    * Add a S1-U interface to the eNB
@@ -83,39 +83,39 @@ public:
    * \param sgwS1uAddress the IPv4 address at which this eNB will be able to reach its SGW for S1-U
    * communications
    */
-  void AddS1Interface (Ptr<Socket> s1uSocket, Ipv4Address enbS1uAddress, Ipv4Address sgwS1uAddress);
+  void AddS1Interface(Ptr<Socket> s1uSocket, Ipv4Address enbS1uAddress, Ipv4Address sgwS1uAddress);
 
   /**
    * Destructor
    *
    */
-  virtual ~EpcEnbApplication (void);
+  virtual ~EpcEnbApplication(void);
 
   /**
    * Set the S1 SAP User
    *
    * \param s the S1 SAP User
    */
-  void SetS1SapUser (EpcEnbS1SapUser* s);
+  void SetS1SapUser(EpcEnbS1SapUser* s);
 
   /**
    *
    * \return the S1 SAP Provider
    */
-  EpcEnbS1SapProvider* GetS1SapProvider ();
+  EpcEnbS1SapProvider* GetS1SapProvider();
 
   /**
    * Set the MME side of the S1-AP SAP
    *
    * \param s the MME side of the S1-AP SAP
    */
-  void SetS1apSapMme (EpcS1apSapMme* s);
+  void SetS1apSapMme(EpcS1apSapMme* s);
 
   /**
    *
    * \return the ENB side of the S1-AP SAP
    */
-  EpcS1apSapEnb* GetS1apSapEnb ();
+  EpcS1apSapEnb* GetS1apSapEnb();
 
   /**
    * Method to be assigned to the recv callback of the LTE socket. It is called when the eNB
@@ -123,7 +123,7 @@ public:
    *
    * \param socket pointer to the LTE socket
    */
-  void RecvFromLteSocket (Ptr<Socket> socket);
+  void RecvFromLteSocket(Ptr<Socket> socket);
 
   /**
    * Method to be assigned to the recv callback of the S1-U socket. It is called when the eNB
@@ -131,14 +131,14 @@ public:
    *
    * \param socket pointer to the S1-U socket
    */
-  void RecvFromS1uSocket (Ptr<Socket> socket);
+  void RecvFromS1uSocket(Ptr<Socket> socket);
 
   /**
    * TracedCallback signature for data Packet reception event.
    *
    * \param [in] packet The data packet sent from the internet.
    */
-  typedef void (*RxTracedCallback) (Ptr<Packet> packet);
+  typedef void (*RxTracedCallback)(Ptr<Packet> packet);
 
   /**
    * EPS flow ID structure
@@ -149,14 +149,14 @@ public:
     uint8_t m_bid;   ///< Bid, the EPS Bearer IDentifier
 
   public:
-    EpsFlowId_t ();
+    EpsFlowId_t();
     /**
      * Constructor
      *
      * \param a RNTI
      * \param b bid
      */
-    EpsFlowId_t (const uint16_t a, const uint8_t b);
+    EpsFlowId_t(const uint16_t a, const uint8_t b);
 
     /**
      * Comparison operator
@@ -165,7 +165,7 @@ public:
      * \param b second application
      * \returns true is the applications are "equal"
      */
-    friend bool operator== (const EpsFlowId_t& a, const EpsFlowId_t& b);
+    friend bool operator==(const EpsFlowId_t& a, const EpsFlowId_t& b);
     /**
      * Less than operator
      *
@@ -183,17 +183,17 @@ private:
    * \param imsi the IMSI
    * \param rnti the RNTI
    */
-  void DoInitialUeMessage (uint64_t imsi, uint16_t rnti);
+  void DoInitialUeMessage(uint64_t imsi, uint16_t rnti);
   /**
    * Path switch request function
    * \param params PathSwitchRequestParameters
    */
-  void DoPathSwitchRequest (EpcEnbS1SapProvider::PathSwitchRequestParameters params);
+  void DoPathSwitchRequest(EpcEnbS1SapProvider::PathSwitchRequestParameters params);
   /**
    * UE Context Release function
    * \param rnti the RNTI
    */
-  void DoUeContextRelease (uint16_t rnti);
+  void DoUeContextRelease(uint16_t rnti);
 
   // S1-AP SAP ENB methods
   /**
@@ -202,9 +202,9 @@ private:
    * \param enbUeS1Id the ENB UE S1 ID
    * \param erabToBeSetupList the ERAB setup list
    */
-  void DoInitialContextSetupRequest (uint64_t mmeUeS1Id,
-                                     uint16_t enbUeS1Id,
-                                     std::list<EpcS1apSapEnb::ErabToBeSetupItem> erabToBeSetupList);
+  void DoInitialContextSetupRequest(uint64_t mmeUeS1Id,
+                                    uint16_t enbUeS1Id,
+                                    std::list<EpcS1apSapEnb::ErabToBeSetupItem> erabToBeSetupList);
   /**
    * Path Switch Request Acknowledge
    * \param mmeUeS1Id the MME UE S1 ID
@@ -212,7 +212,7 @@ private:
    * \param cgi the CGI
    * \param erabToBeSwitchedInUplinkList the ERAB switched in uplink list
    */
-  void DoPathSwitchRequestAcknowledge (
+  void DoPathSwitchRequestAcknowledge(
       uint64_t enbUeS1Id,
       uint64_t mmeUeS1Id,
       uint16_t cgi,
@@ -223,7 +223,7 @@ private:
    * indication of bearer release towards MME \param imsi maps to mmeUeS1Id \param rnti maps to
    * enbUeS1Id \param bearerId Bearer Identity which is to be de-activated
    */
-  void DoReleaseIndication (uint64_t imsi, uint16_t rnti, uint8_t bearerId);
+  void DoReleaseIndication(uint64_t imsi, uint16_t rnti, uint8_t bearerId);
 
   /**
    * Send a packet to the UE via the LTE radio interface of the eNB
@@ -232,7 +232,7 @@ private:
    * \param rnti maps to enbUeS1Id
    * \param bid the EPS Bearer IDentifier
    */
-  void SendToLteSocket (Ptr<Packet> packet, uint16_t rnti, uint8_t bid);
+  void SendToLteSocket(Ptr<Packet> packet, uint16_t rnti, uint8_t bid);
 
   /**
    * Send a packet to the SGW via the S1-U interface
@@ -240,7 +240,7 @@ private:
    * \param packet packet to be sent
    * \param teid the Tunnel Enpoint IDentifier
    */
-  void SendToS1uSocket (Ptr<Packet> packet, uint32_t teid);
+  void SendToS1uSocket(Ptr<Packet> packet, uint32_t teid);
 
   /**
    * internal method used for the actual setup of the S1 Bearer
@@ -249,7 +249,7 @@ private:
    * \param rnti maps to enbUeS1Id
    * \param bid the S1-U Bearer IDentifier
    */
-  void SetupS1Bearer (uint32_t teid, uint16_t rnti, uint8_t bid);
+  void SetupS1Bearer(uint32_t teid, uint16_t rnti, uint8_t bid);
 
   /**
    * raw packet socket to send and receive the packets to and from the LTE radio interface

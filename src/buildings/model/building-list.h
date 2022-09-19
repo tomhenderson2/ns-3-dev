@@ -48,26 +48,26 @@ public:
    * This method is called automatically from Building::Building so
    * the user has little reason to call it himself.
    */
-  static uint32_t Add (Ptr<Building> building);
+  static uint32_t Add(Ptr<Building> building);
   /**
    * \returns a C++ iterator located at the beginning of this
    *          list.
    */
-  static Iterator Begin (void);
+  static Iterator Begin(void);
   /**
    * \returns a C++ iterator located at the end of this
    *          list.
    */
-  static Iterator End (void);
+  static Iterator End(void);
   /**
    * \param n index of requested building.
    * \returns the Building associated to index n.
    */
-  static Ptr<Building> GetBuilding (uint32_t n);
+  static Ptr<Building> GetBuilding(uint32_t n);
   /**
    * \returns the number of buildings currently in the list.
    */
-  static uint32_t GetNBuildings (void);
+  static uint32_t GetNBuildings(void);
 };
 
 } // namespace ns3

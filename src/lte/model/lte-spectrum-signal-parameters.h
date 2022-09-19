@@ -37,18 +37,18 @@ class LteControlMessage;
  */
 struct LteSpectrumSignalParameters : public SpectrumSignalParameters
 {
-  Ptr<SpectrumSignalParameters> Copy () const override;
+  Ptr<SpectrumSignalParameters> Copy() const override;
 
   /**
    * default constructor
    */
-  LteSpectrumSignalParameters ();
+  LteSpectrumSignalParameters();
 
   /**
    * copy constructor
    * \param p the LteSpectrumSignalParameters to copy
    */
-  LteSpectrumSignalParameters (const LteSpectrumSignalParameters& p);
+  LteSpectrumSignalParameters(const LteSpectrumSignalParameters& p);
 
   /**
    * The packet burst being transmitted with this signal
@@ -65,18 +65,18 @@ struct LteSpectrumSignalParameters : public SpectrumSignalParameters
  */
 struct LteSpectrumSignalParametersDataFrame : public SpectrumSignalParameters
 {
-  Ptr<SpectrumSignalParameters> Copy () const override;
+  Ptr<SpectrumSignalParameters> Copy() const override;
 
   /**
    * default constructor
    */
-  LteSpectrumSignalParametersDataFrame ();
+  LteSpectrumSignalParametersDataFrame();
 
   /**
    * copy constructor
    * \param p the LteSpectrumSignalParametersDataFrame to copy
    */
-  LteSpectrumSignalParametersDataFrame (const LteSpectrumSignalParametersDataFrame& p);
+  LteSpectrumSignalParametersDataFrame(const LteSpectrumSignalParametersDataFrame& p);
 
   /**
    * The packet burst being transmitted with this signal
@@ -95,18 +95,18 @@ struct LteSpectrumSignalParametersDataFrame : public SpectrumSignalParameters
  */
 struct LteSpectrumSignalParametersDlCtrlFrame : public SpectrumSignalParameters
 {
-  Ptr<SpectrumSignalParameters> Copy () const override;
+  Ptr<SpectrumSignalParameters> Copy() const override;
 
   /**
    * default constructor
    */
-  LteSpectrumSignalParametersDlCtrlFrame ();
+  LteSpectrumSignalParametersDlCtrlFrame();
 
   /**
    * copy constructor
    * \param p the LteSpectrumSignalParametersDlCtrlFrame to copy
    */
-  LteSpectrumSignalParametersDlCtrlFrame (const LteSpectrumSignalParametersDlCtrlFrame& p);
+  LteSpectrumSignalParametersDlCtrlFrame(const LteSpectrumSignalParametersDlCtrlFrame& p);
 
   std::list<Ptr<LteControlMessage>> ctrlMsgList; ///< control message list
 
@@ -121,18 +121,18 @@ struct LteSpectrumSignalParametersDlCtrlFrame : public SpectrumSignalParameters
  */
 struct LteSpectrumSignalParametersUlSrsFrame : public SpectrumSignalParameters
 {
-  Ptr<SpectrumSignalParameters> Copy () const override;
+  Ptr<SpectrumSignalParameters> Copy() const override;
 
   /**
    * default constructor
    */
-  LteSpectrumSignalParametersUlSrsFrame ();
+  LteSpectrumSignalParametersUlSrsFrame();
 
   /**
    * copy constructor
    * \param p the LteSpectrumSignalParametersUlSrsFrame to copy
    */
-  LteSpectrumSignalParametersUlSrsFrame (const LteSpectrumSignalParametersUlSrsFrame& p);
+  LteSpectrumSignalParametersUlSrsFrame(const LteSpectrumSignalParametersUlSrsFrame& p);
 
   uint16_t cellId; ///< cell ID
 };

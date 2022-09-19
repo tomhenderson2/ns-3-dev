@@ -55,7 +55,7 @@ public:
    * \brief Get the type ID
    * \return type ID
    */
-  static TypeId GetTypeId ();
+  static TypeId GetTypeId();
 
   /**
    * \brief Default value for unres qlen.
@@ -65,72 +65,72 @@ public:
   /**
    * \brief Constructor.
    */
-  NdiscCache ();
+  NdiscCache();
 
   /**
    * \brief Destructor.
    */
-  ~NdiscCache ();
+  ~NdiscCache();
 
   // Delete default and copy constructor, and assignment operator to avoid misuse
-  NdiscCache (const NdiscCache&) = delete;
-  NdiscCache& operator= (const NdiscCache&) = delete;
+  NdiscCache(const NdiscCache&) = delete;
+  NdiscCache& operator=(const NdiscCache&) = delete;
 
   /**
    * \brief Get the NetDevice associated with this cache.
    * \return NetDevice
    */
-  Ptr<NetDevice> GetDevice () const;
+  Ptr<NetDevice> GetDevice() const;
 
   /**
    * \brief Get the Ipv6Interface associated with this cache.
    * \returns The Ipv6Interface.
    */
-  Ptr<Ipv6Interface> GetInterface () const;
+  Ptr<Ipv6Interface> GetInterface() const;
 
   /**
    * \brief Lookup in the cache.
    * \param dst destination address.
    * \return the entry if found, 0 otherwise.
    */
-  virtual NdiscCache::Entry* Lookup (Ipv6Address dst);
+  virtual NdiscCache::Entry* Lookup(Ipv6Address dst);
 
   /**
    * \brief Lookup in the cache for a MAC address.
    * \param dst destination MAC address.
    * \return a list of matching entries.
    */
-  std::list<NdiscCache::Entry*> LookupInverse (Address dst);
+  std::list<NdiscCache::Entry*> LookupInverse(Address dst);
 
   /**
    * \brief Add an entry.
    * \param to address to add
    * \return an new Entry
    */
-  virtual NdiscCache::Entry* Add (Ipv6Address to);
+  virtual NdiscCache::Entry* Add(Ipv6Address to);
 
   /**
    * \brief Delete an entry.
    * \param entry pointer to delete from the list.
    */
-  void Remove (NdiscCache::Entry* entry);
+  void Remove(NdiscCache::Entry* entry);
 
   /**
    * \brief Flush the cache.
    */
-  void Flush ();
+  void Flush();
 
   /**
    * \brief Set the max number of waiting packet.
    * \param unresQlen value to set
    */
-  void SetUnresQlen (uint32_t unresQlen);
+  void SetUnresQlen(uint32_t unresQlen);
 
   /**
    * \brief Get the max number of waiting packet.
    * \return max number
    */
-  uint32_t GetUnresQlen ();
+  uint32_t GetUnresQlen();
 
   /**
    * \brief Set the device and interface.
@@ -138,15 +138,14 @@ public:
    * \param interface the IPv6 interface
    * \param icmpv6 the ICMPv6 protocol
    */
-  void
-  SetDevice (Ptr<NetDevice> device, Ptr<Ipv6Interface> interface, Ptr<Icmpv6L4Protocol> icmpv6);
+  void SetDevice(Ptr<NetDevice> device, Ptr<Ipv6Interface> interface, Ptr<Icmpv6L4Protocol> icmpv6);
 
   /**
    * \brief Print the NDISC cache entries
    *
    * \param stream the ostream the NDISC cache entries is printed to
    */
-  void PrintNdiscCache (Ptr<OutputStreamWrapper> stream);
+  void PrintNdiscCache(Ptr<OutputStreamWrapper> stream);
 
   /**
    * \brief Pair of a packet and an Ipv4 header.
@@ -165,202 +164,202 @@ public:
      * \brief Constructor.
      * \param nd The NdiscCache this entry belongs to.
      */
-    Entry (NdiscCache* nd);
+    Entry(NdiscCache* nd);
 
-    virtual ~Entry () = default;
+    virtual ~Entry() = default;
 
     /**
      * \brief Changes the state to this entry to INCOMPLETE.
      * \param p packet that wait to be sent
      */
-    void MarkIncomplete (Ipv6PayloadHeaderPair p);
+    void MarkIncomplete(Ipv6PayloadHeaderPair p);
 
     /**
      * \brief Changes the state to this entry to REACHABLE.
      * \param mac MAC address
      * \return the list of packet waiting
      */
-    std::list<Ipv6PayloadHeaderPair> MarkReachable (Address mac);
+    std::list<Ipv6PayloadHeaderPair> MarkReachable(Address mac);
 
     /**
      * \brief Changes the state to this entry to PROBE.
      */
-    void MarkProbe ();
+    void MarkProbe();
 
     /**
      * \brief Changes the state to this entry to STALE.
      * \param mac L2 address
      * \return the list of packet waiting
      */
-    std::list<Ipv6PayloadHeaderPair> MarkStale (Address mac);
+    std::list<Ipv6PayloadHeaderPair> MarkStale(Address mac);
 
     /**
      * \brief Changes the state to this entry to STALE.
      */
-    void MarkStale ();
+    void MarkStale();
 
     /**
      * \brief Changes the state to this entry to REACHABLE.
      */
-    void MarkReachable ();
+    void MarkReachable();
 
     /**
      * \brief Change the state to this entry to DELAY.
      */
-    void MarkDelay ();
+    void MarkDelay();
 
     /**
      * \brief Change the state to this entry to PERMANENT.
      */
-    void MarkPermanent ();
+    void MarkPermanent();
 
     /**
      * \brief Add a packet (or replace old value) in the queue.
      * \param p packet to add
      */
-    void AddWaitingPacket (Ipv6PayloadHeaderPair p);
+    void AddWaitingPacket(Ipv6PayloadHeaderPair p);
 
     /**
      * \brief Clear the waiting packet list.
      */
-    void ClearWaitingPacket ();
+    void ClearWaitingPacket();
 
     /**
      * \brief Is the entry STALE
      * \return true if the entry is in STALE state, false otherwise
      */
-    bool IsStale () const;
+    bool IsStale() const;
 
     /**
      * \brief Is the entry REACHABLE
      * \return true if the entry is in REACHABLE state, false otherwise
      */
-    bool IsReachable () const;
+    bool IsReachable() const;
 
     /**
      * \brief Is the entry DELAY
      * \return true if the entry is in DELAY state, false otherwise
      */
-    bool IsDelay () const;
+    bool IsDelay() const;
 
     /**
      * \brief Is the entry INCOMPLETE
      * \return true if the entry is in INCOMPLETE state, false otherwise
      */
-    bool IsIncomplete () const;
+    bool IsIncomplete() const;
 
     /**
      * \brief Is the entry PROBE
      * \return true if the entry is in PROBE state, false otherwise
      */
-    bool IsProbe () const;
+    bool IsProbe() const;
 
     /**
      * \brief Is the entry PERMANENT
      * \return true if the entry is in PERMANENT state, false otherwise
      */
-    bool IsPermanent () const;
+    bool IsPermanent() const;
 
     /**
      * \brief Get the MAC address of this entry.
      * \return the L2 address
      */
-    Address GetMacAddress () const;
+    Address GetMacAddress() const;
 
     /**
      * \brief Set the MAC address of this entry.
      * \param mac the MAC address to set
      */
-    void SetMacAddress (Address mac);
+    void SetMacAddress(Address mac);
 
     /**
      * \brief If the entry is a host or a router.
      * \return true if the node is a router, 0 if it is a host
      */
-    bool IsRouter () const;
+    bool IsRouter() const;
 
     /**
      * \brief Set the node type.
      * \param router true is a router, false means a host
      */
-    void SetRouter (bool router);
+    void SetRouter(bool router);
 
     /**
      * \brief Get the time of last reachability confirmation.
      * \return time
      */
-    Time GetLastReachabilityConfirmation () const;
+    Time GetLastReachabilityConfirmation() const;
 
     /**
      * \brief Start the reachable timer.
      */
-    void StartReachableTimer ();
+    void StartReachableTimer();
 
     /**
      * \brief Update the reachable timer.
      */
-    void UpdateReachableTimer ();
+    void UpdateReachableTimer();
 
     /**
      * \brief Start retransmit timer.
      */
-    void StartRetransmitTimer ();
+    void StartRetransmitTimer();
 
     /**
      * \brief Start probe timer.
      */
-    void StartProbeTimer ();
+    void StartProbeTimer();
 
     /**
      * \brief Start delay timer.
      */
-    void StartDelayTimer ();
+    void StartDelayTimer();
 
     /**
      * \brief Stop NUD timer and reset the NUD retransmission counter
      */
-    void StopNudTimer ();
+    void StopNudTimer();
 
     /**
      * \brief Function called when reachable timer timeout.
      */
-    void FunctionReachableTimeout ();
+    void FunctionReachableTimeout();
 
     /**
      * \brief Function called when retransmit timer timeout.
      * It verify that the NS retransmit has reached the max so discard the entry
      * otherwise it retransmit a NS.
      */
-    void FunctionRetransmitTimeout ();
+    void FunctionRetransmitTimeout();
 
     /**
      * \brief Function called when probe timer timeout.
      */
-    void FunctionProbeTimeout ();
+    void FunctionProbeTimeout();
 
     /**
      * \brief Function called when delay timer timeout.
      */
-    void FunctionDelayTimeout ();
+    void FunctionDelayTimeout();
 
     /**
      * \brief Set the IPv6 address.
      * \param ipv6Address IPv6 address
      */
-    void SetIpv6Address (Ipv6Address ipv6Address);
+    void SetIpv6Address(Ipv6Address ipv6Address);
 
     /**
      * \brief Get the IPv6 address.
      * \returns The IPv6 address
      */
-    Ipv6Address GetIpv6Address (void) const;
+    Ipv6Address GetIpv6Address(void) const;
 
     /**
      * \brief Print this entry to the given output stream.
      *
      * \param os the output stream to which this Ipv6Address is printed
      */
-    void Print (std::ostream& os) const;
+    void Print(std::ostream& os) const;
 
   protected:
     /**
@@ -427,7 +426,7 @@ protected:
   /**
    * \brief Dispose this object.
    */
-  void DoDispose ();
+  void DoDispose();
 
   /**
    * \brief Neighbor Discovery Cache container
@@ -472,7 +471,7 @@ private:
  * \param entry the NdiscCache::Entry
  * \returns the reference to the output stream
  */
-std::ostream& operator<< (std::ostream& os, const NdiscCache::Entry& entry);
+std::ostream& operator<<(std::ostream& os, const NdiscCache::Entry& entry);
 
 } /* namespace ns3 */
 

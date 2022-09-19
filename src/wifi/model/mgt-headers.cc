@@ -32,171 +32,147 @@ namespace ns3
  *          Probe Request
  ***********************************************************/
 
-NS_OBJECT_ENSURE_REGISTERED (MgtProbeRequestHeader);
+NS_OBJECT_ENSURE_REGISTERED(MgtProbeRequestHeader);
 
-MgtProbeRequestHeader::~MgtProbeRequestHeader ()
+MgtProbeRequestHeader::~MgtProbeRequestHeader()
 {
 }
 
-void
-MgtProbeRequestHeader::SetSsid (const Ssid& ssid)
+void MgtProbeRequestHeader::SetSsid(const Ssid& ssid)
 {
   m_ssid = ssid;
 }
 
-void
-MgtProbeRequestHeader::SetSsid (Ssid&& ssid)
+void MgtProbeRequestHeader::SetSsid(Ssid&& ssid)
 {
-  m_ssid = std::move (ssid);
+  m_ssid = std::move(ssid);
 }
 
-const Ssid&
-MgtProbeRequestHeader::GetSsid (void) const
+const Ssid& MgtProbeRequestHeader::GetSsid(void) const
 {
   return m_ssid;
 }
 
-void
-MgtProbeRequestHeader::SetSupportedRates (const SupportedRates& rates)
+void MgtProbeRequestHeader::SetSupportedRates(const SupportedRates& rates)
 {
   m_rates = rates;
 }
 
-void
-MgtProbeRequestHeader::SetSupportedRates (SupportedRates&& rates)
+void MgtProbeRequestHeader::SetSupportedRates(SupportedRates&& rates)
 {
-  m_rates = std::move (rates);
+  m_rates = std::move(rates);
 }
 
-void
-MgtProbeRequestHeader::SetExtendedCapabilities (const ExtendedCapabilities& extendedCapabilities)
+void MgtProbeRequestHeader::SetExtendedCapabilities(
+    const ExtendedCapabilities& extendedCapabilities)
 {
   m_extendedCapability = extendedCapabilities;
 }
 
-void
-MgtProbeRequestHeader::SetExtendedCapabilities (ExtendedCapabilities&& extendedCapabilities)
+void MgtProbeRequestHeader::SetExtendedCapabilities(ExtendedCapabilities&& extendedCapabilities)
 {
-  m_extendedCapability = std::move (extendedCapabilities);
+  m_extendedCapability = std::move(extendedCapabilities);
 }
 
-const ExtendedCapabilities&
-MgtProbeRequestHeader::GetExtendedCapabilities (void) const
+const ExtendedCapabilities& MgtProbeRequestHeader::GetExtendedCapabilities(void) const
 {
   return m_extendedCapability;
 }
 
-void
-MgtProbeRequestHeader::SetHtCapabilities (const HtCapabilities& htCapabilities)
+void MgtProbeRequestHeader::SetHtCapabilities(const HtCapabilities& htCapabilities)
 {
   m_htCapability = htCapabilities;
 }
 
-void
-MgtProbeRequestHeader::SetHtCapabilities (HtCapabilities&& htCapabilities)
+void MgtProbeRequestHeader::SetHtCapabilities(HtCapabilities&& htCapabilities)
 {
-  m_htCapability = std::move (htCapabilities);
+  m_htCapability = std::move(htCapabilities);
 }
 
-const HtCapabilities&
-MgtProbeRequestHeader::GetHtCapabilities (void) const
+const HtCapabilities& MgtProbeRequestHeader::GetHtCapabilities(void) const
 {
   return m_htCapability;
 }
 
-void
-MgtProbeRequestHeader::SetVhtCapabilities (const VhtCapabilities& vhtCapabilities)
+void MgtProbeRequestHeader::SetVhtCapabilities(const VhtCapabilities& vhtCapabilities)
 {
   m_vhtCapability = vhtCapabilities;
 }
 
-void
-MgtProbeRequestHeader::SetVhtCapabilities (VhtCapabilities&& vhtCapabilities)
+void MgtProbeRequestHeader::SetVhtCapabilities(VhtCapabilities&& vhtCapabilities)
 {
-  m_vhtCapability = std::move (vhtCapabilities);
+  m_vhtCapability = std::move(vhtCapabilities);
 }
 
-const VhtCapabilities&
-MgtProbeRequestHeader::GetVhtCapabilities (void) const
+const VhtCapabilities& MgtProbeRequestHeader::GetVhtCapabilities(void) const
 {
   return m_vhtCapability;
 }
 
-void
-MgtProbeRequestHeader::SetHeCapabilities (const HeCapabilities& heCapabilities)
+void MgtProbeRequestHeader::SetHeCapabilities(const HeCapabilities& heCapabilities)
 {
   m_heCapability = heCapabilities;
 }
 
-void
-MgtProbeRequestHeader::SetHeCapabilities (HeCapabilities&& heCapabilities)
+void MgtProbeRequestHeader::SetHeCapabilities(HeCapabilities&& heCapabilities)
 {
-  m_heCapability = std::move (heCapabilities);
+  m_heCapability = std::move(heCapabilities);
 }
 
-const HeCapabilities&
-MgtProbeRequestHeader::GetHeCapabilities (void) const
+const HeCapabilities& MgtProbeRequestHeader::GetHeCapabilities(void) const
 {
   return m_heCapability;
 }
 
-void
-MgtProbeRequestHeader::SetEhtCapabilities (const EhtCapabilities& ehtCapabilities)
+void MgtProbeRequestHeader::SetEhtCapabilities(const EhtCapabilities& ehtCapabilities)
 {
   m_ehtCapability = ehtCapabilities;
 }
 
-void
-MgtProbeRequestHeader::SetEhtCapabilities (EhtCapabilities&& ehtCapabilities)
+void MgtProbeRequestHeader::SetEhtCapabilities(EhtCapabilities&& ehtCapabilities)
 {
-  m_ehtCapability = std::move (ehtCapabilities);
+  m_ehtCapability = std::move(ehtCapabilities);
 }
 
-const EhtCapabilities&
-MgtProbeRequestHeader::GetEhtCapabilities (void) const
+const EhtCapabilities& MgtProbeRequestHeader::GetEhtCapabilities(void) const
 {
   return m_ehtCapability;
 }
 
-const SupportedRates&
-MgtProbeRequestHeader::GetSupportedRates (void) const
+const SupportedRates& MgtProbeRequestHeader::GetSupportedRates(void) const
 {
   return m_rates;
 }
 
-uint32_t
-MgtProbeRequestHeader::GetSerializedSize (void) const
+uint32_t MgtProbeRequestHeader::GetSerializedSize(void) const
 {
   uint32_t size = 0;
-  size += m_ssid.GetSerializedSize ();
-  size += m_rates.GetSerializedSize ();
-  size += m_rates.extended.GetSerializedSize ();
-  size += m_extendedCapability.GetSerializedSize ();
-  size += m_htCapability.GetSerializedSize ();
-  size += m_vhtCapability.GetSerializedSize ();
-  size += m_heCapability.GetSerializedSize ();
-  size += m_ehtCapability.GetSerializedSize ();
+  size += m_ssid.GetSerializedSize();
+  size += m_rates.GetSerializedSize();
+  size += m_rates.extended.GetSerializedSize();
+  size += m_extendedCapability.GetSerializedSize();
+  size += m_htCapability.GetSerializedSize();
+  size += m_vhtCapability.GetSerializedSize();
+  size += m_heCapability.GetSerializedSize();
+  size += m_ehtCapability.GetSerializedSize();
   return size;
 }
 
-TypeId
-MgtProbeRequestHeader::GetTypeId (void)
+TypeId MgtProbeRequestHeader::GetTypeId(void)
 {
-  static TypeId tid = TypeId ("ns3::MgtProbeRequestHeader")
-                          .SetParent<Header> ()
-                          .SetGroupName ("Wifi")
-                          .AddConstructor<MgtProbeRequestHeader> ();
+  static TypeId tid = TypeId("ns3::MgtProbeRequestHeader")
+                          .SetParent<Header>()
+                          .SetGroupName("Wifi")
+                          .AddConstructor<MgtProbeRequestHeader>();
   return tid;
 }
 
-TypeId
-MgtProbeRequestHeader::GetInstanceTypeId (void) const
+TypeId MgtProbeRequestHeader::GetInstanceTypeId(void) const
 {
-  return GetTypeId ();
+  return GetTypeId();
 }
 
-void
-MgtProbeRequestHeader::Print (std::ostream& os) const
+void MgtProbeRequestHeader::Print(std::ostream& os) const
 {
   os << "ssid=" << m_ssid << ", "
      << "rates=" << m_rates << ", "
@@ -207,380 +183,327 @@ MgtProbeRequestHeader::Print (std::ostream& os) const
      << "EHT Capabilities=" << m_ehtCapability;
 }
 
-void
-MgtProbeRequestHeader::Serialize (Buffer::Iterator start) const
+void MgtProbeRequestHeader::Serialize(Buffer::Iterator start) const
 {
   Buffer::Iterator i = start;
-  i = m_ssid.Serialize (i);
-  i = m_rates.Serialize (i);
-  i = m_rates.extended.Serialize (i);
-  i = m_extendedCapability.Serialize (i);
-  i = m_htCapability.Serialize (i);
-  i = m_vhtCapability.Serialize (i);
-  i = m_heCapability.Serialize (i);
-  i = m_ehtCapability.Serialize (i);
+  i = m_ssid.Serialize(i);
+  i = m_rates.Serialize(i);
+  i = m_rates.extended.Serialize(i);
+  i = m_extendedCapability.Serialize(i);
+  i = m_htCapability.Serialize(i);
+  i = m_vhtCapability.Serialize(i);
+  i = m_heCapability.Serialize(i);
+  i = m_ehtCapability.Serialize(i);
 }
 
-uint32_t
-MgtProbeRequestHeader::Deserialize (Buffer::Iterator start)
+uint32_t MgtProbeRequestHeader::Deserialize(Buffer::Iterator start)
 {
   Buffer::Iterator i = start;
-  i = m_ssid.Deserialize (i);
-  i = m_rates.Deserialize (i);
-  i = m_rates.extended.DeserializeIfPresent (i);
-  i = m_extendedCapability.DeserializeIfPresent (i);
-  i = m_htCapability.DeserializeIfPresent (i);
-  i = m_vhtCapability.DeserializeIfPresent (i);
-  i = m_heCapability.DeserializeIfPresent (i);
-  i = m_ehtCapability.DeserializeIfPresent (i);
-  return i.GetDistanceFrom (start);
+  i = m_ssid.Deserialize(i);
+  i = m_rates.Deserialize(i);
+  i = m_rates.extended.DeserializeIfPresent(i);
+  i = m_extendedCapability.DeserializeIfPresent(i);
+  i = m_htCapability.DeserializeIfPresent(i);
+  i = m_vhtCapability.DeserializeIfPresent(i);
+  i = m_heCapability.DeserializeIfPresent(i);
+  i = m_ehtCapability.DeserializeIfPresent(i);
+  return i.GetDistanceFrom(start);
 }
 
 /***********************************************************
  *          Probe Response
  ***********************************************************/
 
-NS_OBJECT_ENSURE_REGISTERED (MgtProbeResponseHeader);
+NS_OBJECT_ENSURE_REGISTERED(MgtProbeResponseHeader);
 
-MgtProbeResponseHeader::MgtProbeResponseHeader ()
+MgtProbeResponseHeader::MgtProbeResponseHeader()
 {
 }
 
-MgtProbeResponseHeader::~MgtProbeResponseHeader ()
+MgtProbeResponseHeader::~MgtProbeResponseHeader()
 {
 }
 
-uint64_t
-MgtProbeResponseHeader::GetTimestamp ()
+uint64_t MgtProbeResponseHeader::GetTimestamp()
 {
   return m_timestamp;
 }
 
-const Ssid&
-MgtProbeResponseHeader::GetSsid (void) const
+const Ssid& MgtProbeResponseHeader::GetSsid(void) const
 {
   return m_ssid;
 }
 
-uint64_t
-MgtProbeResponseHeader::GetBeaconIntervalUs (void) const
+uint64_t MgtProbeResponseHeader::GetBeaconIntervalUs(void) const
 {
   return m_beaconInterval;
 }
 
-const SupportedRates&
-MgtProbeResponseHeader::GetSupportedRates (void) const
+const SupportedRates& MgtProbeResponseHeader::GetSupportedRates(void) const
 {
   return m_rates;
 }
 
-void
-MgtProbeResponseHeader::SetCapabilities (const CapabilityInformation& capabilities)
+void MgtProbeResponseHeader::SetCapabilities(const CapabilityInformation& capabilities)
 {
   m_capability = capabilities;
 }
 
-void
-MgtProbeResponseHeader::SetCapabilities (CapabilityInformation&& capabilities)
+void MgtProbeResponseHeader::SetCapabilities(CapabilityInformation&& capabilities)
 {
-  m_capability = std::move (capabilities);
+  m_capability = std::move(capabilities);
 }
 
-const CapabilityInformation&
-MgtProbeResponseHeader::GetCapabilities (void) const
+const CapabilityInformation& MgtProbeResponseHeader::GetCapabilities(void) const
 {
   return m_capability;
 }
 
-void
-MgtProbeResponseHeader::SetExtendedCapabilities (const ExtendedCapabilities& extendedCapabilities)
+void MgtProbeResponseHeader::SetExtendedCapabilities(
+    const ExtendedCapabilities& extendedCapabilities)
 {
   m_extendedCapability = extendedCapabilities;
 }
 
-void
-MgtProbeResponseHeader::SetExtendedCapabilities (ExtendedCapabilities&& extendedCapabilities)
+void MgtProbeResponseHeader::SetExtendedCapabilities(ExtendedCapabilities&& extendedCapabilities)
 {
-  m_extendedCapability = std::move (extendedCapabilities);
+  m_extendedCapability = std::move(extendedCapabilities);
 }
 
-const ExtendedCapabilities&
-MgtProbeResponseHeader::GetExtendedCapabilities (void) const
+const ExtendedCapabilities& MgtProbeResponseHeader::GetExtendedCapabilities(void) const
 {
   return m_extendedCapability;
 }
 
-void
-MgtProbeResponseHeader::SetHtCapabilities (const HtCapabilities& htCapabilities)
+void MgtProbeResponseHeader::SetHtCapabilities(const HtCapabilities& htCapabilities)
 {
   m_htCapability = htCapabilities;
 }
 
-void
-MgtProbeResponseHeader::SetHtCapabilities (HtCapabilities&& htCapabilities)
+void MgtProbeResponseHeader::SetHtCapabilities(HtCapabilities&& htCapabilities)
 {
-  m_htCapability = std::move (htCapabilities);
+  m_htCapability = std::move(htCapabilities);
 }
 
-const HtCapabilities&
-MgtProbeResponseHeader::GetHtCapabilities (void) const
+const HtCapabilities& MgtProbeResponseHeader::GetHtCapabilities(void) const
 {
   return m_htCapability;
 }
 
-void
-MgtProbeResponseHeader::SetHtOperation (const HtOperation& htOperation)
+void MgtProbeResponseHeader::SetHtOperation(const HtOperation& htOperation)
 {
   m_htOperation = htOperation;
 }
 
-void
-MgtProbeResponseHeader::SetHtOperation (HtOperation&& htOperation)
+void MgtProbeResponseHeader::SetHtOperation(HtOperation&& htOperation)
 {
-  m_htOperation = std::move (htOperation);
+  m_htOperation = std::move(htOperation);
 }
 
-const HtOperation&
-MgtProbeResponseHeader::GetHtOperation (void) const
+const HtOperation& MgtProbeResponseHeader::GetHtOperation(void) const
 {
   return m_htOperation;
 }
 
-void
-MgtProbeResponseHeader::SetVhtCapabilities (const VhtCapabilities& vhtCapabilities)
+void MgtProbeResponseHeader::SetVhtCapabilities(const VhtCapabilities& vhtCapabilities)
 {
   m_vhtCapability = vhtCapabilities;
 }
 
-void
-MgtProbeResponseHeader::SetVhtCapabilities (VhtCapabilities&& vhtCapabilities)
+void MgtProbeResponseHeader::SetVhtCapabilities(VhtCapabilities&& vhtCapabilities)
 {
-  m_vhtCapability = std::move (vhtCapabilities);
+  m_vhtCapability = std::move(vhtCapabilities);
 }
 
-const VhtCapabilities&
-MgtProbeResponseHeader::GetVhtCapabilities (void) const
+const VhtCapabilities& MgtProbeResponseHeader::GetVhtCapabilities(void) const
 {
   return m_vhtCapability;
 }
 
-void
-MgtProbeResponseHeader::SetVhtOperation (const VhtOperation& vhtOperation)
+void MgtProbeResponseHeader::SetVhtOperation(const VhtOperation& vhtOperation)
 {
   m_vhtOperation = vhtOperation;
 }
 
-void
-MgtProbeResponseHeader::SetVhtOperation (VhtOperation&& vhtOperation)
+void MgtProbeResponseHeader::SetVhtOperation(VhtOperation&& vhtOperation)
 {
-  m_vhtOperation = std::move (vhtOperation);
+  m_vhtOperation = std::move(vhtOperation);
 }
 
-const VhtOperation&
-MgtProbeResponseHeader::GetVhtOperation (void) const
+const VhtOperation& MgtProbeResponseHeader::GetVhtOperation(void) const
 {
   return m_vhtOperation;
 }
 
-void
-MgtProbeResponseHeader::SetHeCapabilities (const HeCapabilities& heCapabilities)
+void MgtProbeResponseHeader::SetHeCapabilities(const HeCapabilities& heCapabilities)
 {
   m_heCapability = heCapabilities;
 }
 
-void
-MgtProbeResponseHeader::SetHeCapabilities (HeCapabilities&& heCapabilities)
+void MgtProbeResponseHeader::SetHeCapabilities(HeCapabilities&& heCapabilities)
 {
-  m_heCapability = std::move (heCapabilities);
+  m_heCapability = std::move(heCapabilities);
 }
 
-const HeCapabilities&
-MgtProbeResponseHeader::GetHeCapabilities (void) const
+const HeCapabilities& MgtProbeResponseHeader::GetHeCapabilities(void) const
 {
   return m_heCapability;
 }
 
-void
-MgtProbeResponseHeader::SetHeOperation (const HeOperation& heOperation)
+void MgtProbeResponseHeader::SetHeOperation(const HeOperation& heOperation)
 {
   m_heOperation = heOperation;
 }
 
-void
-MgtProbeResponseHeader::SetHeOperation (HeOperation&& heOperation)
+void MgtProbeResponseHeader::SetHeOperation(HeOperation&& heOperation)
 {
-  m_heOperation = std::move (heOperation);
+  m_heOperation = std::move(heOperation);
 }
 
-const HeOperation&
-MgtProbeResponseHeader::GetHeOperation (void) const
+const HeOperation& MgtProbeResponseHeader::GetHeOperation(void) const
 {
   return m_heOperation;
 }
 
-void
-MgtProbeResponseHeader::SetEhtCapabilities (const EhtCapabilities& ehtCapabilities)
+void MgtProbeResponseHeader::SetEhtCapabilities(const EhtCapabilities& ehtCapabilities)
 {
   m_ehtCapability = ehtCapabilities;
 }
 
-void
-MgtProbeResponseHeader::SetEhtCapabilities (EhtCapabilities&& ehtCapabilities)
+void MgtProbeResponseHeader::SetEhtCapabilities(EhtCapabilities&& ehtCapabilities)
 {
-  m_ehtCapability = std::move (ehtCapabilities);
+  m_ehtCapability = std::move(ehtCapabilities);
 }
 
-const EhtCapabilities&
-MgtProbeResponseHeader::GetEhtCapabilities (void) const
+const EhtCapabilities& MgtProbeResponseHeader::GetEhtCapabilities(void) const
 {
   return m_ehtCapability;
 }
 
-void
-MgtProbeResponseHeader::SetSsid (const Ssid& ssid)
+void MgtProbeResponseHeader::SetSsid(const Ssid& ssid)
 {
   m_ssid = ssid;
 }
 
-void
-MgtProbeResponseHeader::SetSsid (Ssid&& ssid)
+void MgtProbeResponseHeader::SetSsid(Ssid&& ssid)
 {
-  m_ssid = std::move (ssid);
+  m_ssid = std::move(ssid);
 }
 
-void
-MgtProbeResponseHeader::SetBeaconIntervalUs (uint64_t us)
+void MgtProbeResponseHeader::SetBeaconIntervalUs(uint64_t us)
 {
   m_beaconInterval = us;
 }
 
-void
-MgtProbeResponseHeader::SetSupportedRates (const SupportedRates& rates)
+void MgtProbeResponseHeader::SetSupportedRates(const SupportedRates& rates)
 {
   m_rates = rates;
 }
 
-void
-MgtProbeResponseHeader::SetSupportedRates (SupportedRates&& rates)
+void MgtProbeResponseHeader::SetSupportedRates(SupportedRates&& rates)
 {
-  m_rates = std::move (rates);
+  m_rates = std::move(rates);
 }
 
-void
-MgtProbeResponseHeader::SetDsssParameterSet (const DsssParameterSet& dsssParameterSet)
+void MgtProbeResponseHeader::SetDsssParameterSet(const DsssParameterSet& dsssParameterSet)
 {
   m_dsssParameterSet = dsssParameterSet;
 }
 
-void
-MgtProbeResponseHeader::SetDsssParameterSet (DsssParameterSet&& dsssParameterSet)
+void MgtProbeResponseHeader::SetDsssParameterSet(DsssParameterSet&& dsssParameterSet)
 {
-  m_dsssParameterSet = std::move (dsssParameterSet);
+  m_dsssParameterSet = std::move(dsssParameterSet);
 }
 
-const DsssParameterSet&
-MgtProbeResponseHeader::GetDsssParameterSet (void) const
+const DsssParameterSet& MgtProbeResponseHeader::GetDsssParameterSet(void) const
 {
   return m_dsssParameterSet;
 }
 
-void
-MgtProbeResponseHeader::SetErpInformation (const ErpInformation& erpInformation)
+void MgtProbeResponseHeader::SetErpInformation(const ErpInformation& erpInformation)
 {
   m_erpInformation = erpInformation;
 }
 
-void
-MgtProbeResponseHeader::SetErpInformation (ErpInformation&& erpInformation)
+void MgtProbeResponseHeader::SetErpInformation(ErpInformation&& erpInformation)
 {
-  m_erpInformation = std::move (erpInformation);
+  m_erpInformation = std::move(erpInformation);
 }
 
-const ErpInformation&
-MgtProbeResponseHeader::GetErpInformation (void) const
+const ErpInformation& MgtProbeResponseHeader::GetErpInformation(void) const
 {
   return m_erpInformation;
 }
 
-void
-MgtProbeResponseHeader::SetEdcaParameterSet (const EdcaParameterSet& edcaParameters)
+void MgtProbeResponseHeader::SetEdcaParameterSet(const EdcaParameterSet& edcaParameters)
 {
   m_edcaParameterSet = edcaParameters;
 }
 
-void
-MgtProbeResponseHeader::SetEdcaParameterSet (EdcaParameterSet&& edcaParameters)
+void MgtProbeResponseHeader::SetEdcaParameterSet(EdcaParameterSet&& edcaParameters)
 {
-  m_edcaParameterSet = std::move (edcaParameters);
+  m_edcaParameterSet = std::move(edcaParameters);
 }
 
-void
-MgtProbeResponseHeader::SetMuEdcaParameterSet (const MuEdcaParameterSet& muEdcaParameters)
+void MgtProbeResponseHeader::SetMuEdcaParameterSet(const MuEdcaParameterSet& muEdcaParameters)
 {
   m_muEdcaParameterSet = muEdcaParameters;
 }
 
-void
-MgtProbeResponseHeader::SetMuEdcaParameterSet (MuEdcaParameterSet&& muEdcaParameters)
+void MgtProbeResponseHeader::SetMuEdcaParameterSet(MuEdcaParameterSet&& muEdcaParameters)
 {
-  m_muEdcaParameterSet = std::move (muEdcaParameters);
+  m_muEdcaParameterSet = std::move(muEdcaParameters);
 }
 
-const EdcaParameterSet&
-MgtProbeResponseHeader::GetEdcaParameterSet (void) const
+const EdcaParameterSet& MgtProbeResponseHeader::GetEdcaParameterSet(void) const
 {
   return m_edcaParameterSet;
 }
 
-const MuEdcaParameterSet&
-MgtProbeResponseHeader::GetMuEdcaParameterSet (void) const
+const MuEdcaParameterSet& MgtProbeResponseHeader::GetMuEdcaParameterSet(void) const
 {
   return m_muEdcaParameterSet;
 }
 
-TypeId
-MgtProbeResponseHeader::GetTypeId (void)
+TypeId MgtProbeResponseHeader::GetTypeId(void)
 {
-  static TypeId tid = TypeId ("ns3::MgtProbeResponseHeader")
-                          .SetParent<Header> ()
-                          .SetGroupName ("Wifi")
-                          .AddConstructor<MgtProbeResponseHeader> ();
+  static TypeId tid = TypeId("ns3::MgtProbeResponseHeader")
+                          .SetParent<Header>()
+                          .SetGroupName("Wifi")
+                          .AddConstructor<MgtProbeResponseHeader>();
   return tid;
 }
 
-TypeId
-MgtProbeResponseHeader::GetInstanceTypeId (void) const
+TypeId MgtProbeResponseHeader::GetInstanceTypeId(void) const
 {
-  return GetTypeId ();
+  return GetTypeId();
 }
 
-uint32_t
-MgtProbeResponseHeader::GetSerializedSize (void) const
+uint32_t MgtProbeResponseHeader::GetSerializedSize(void) const
 {
   uint32_t size = 0;
   size += 8; // timestamp
   size += 2; // beacon interval
-  size += m_capability.GetSerializedSize ();
-  size += m_ssid.GetSerializedSize ();
-  size += m_rates.GetSerializedSize ();
-  size += m_dsssParameterSet.GetSerializedSize ();
-  size += m_erpInformation.GetSerializedSize ();
-  size += m_rates.extended.GetSerializedSize ();
-  size += m_edcaParameterSet.GetSerializedSize ();
-  size += m_extendedCapability.GetSerializedSize ();
-  size += m_htCapability.GetSerializedSize ();
-  size += m_htOperation.GetSerializedSize ();
-  size += m_vhtCapability.GetSerializedSize ();
-  size += m_vhtOperation.GetSerializedSize ();
-  size += m_heCapability.GetSerializedSize ();
-  size += m_heOperation.GetSerializedSize ();
-  size += m_muEdcaParameterSet.GetSerializedSize ();
-  size += m_ehtCapability.GetSerializedSize ();
+  size += m_capability.GetSerializedSize();
+  size += m_ssid.GetSerializedSize();
+  size += m_rates.GetSerializedSize();
+  size += m_dsssParameterSet.GetSerializedSize();
+  size += m_erpInformation.GetSerializedSize();
+  size += m_rates.extended.GetSerializedSize();
+  size += m_edcaParameterSet.GetSerializedSize();
+  size += m_extendedCapability.GetSerializedSize();
+  size += m_htCapability.GetSerializedSize();
+  size += m_htOperation.GetSerializedSize();
+  size += m_vhtCapability.GetSerializedSize();
+  size += m_vhtOperation.GetSerializedSize();
+  size += m_heCapability.GetSerializedSize();
+  size += m_heOperation.GetSerializedSize();
+  size += m_muEdcaParameterSet.GetSerializedSize();
+  size += m_ehtCapability.GetSerializedSize();
   return size;
 }
 
-void
-MgtProbeResponseHeader::Print (std::ostream& os) const
+void MgtProbeResponseHeader::Print(std::ostream& os) const
 {
   os << "ssid=" << m_ssid << ", "
      << "rates=" << m_rates << ", "
@@ -595,70 +518,67 @@ MgtProbeResponseHeader::Print (std::ostream& os) const
      << "EHT Capabilities=" << m_ehtCapability;
 }
 
-void
-MgtProbeResponseHeader::Serialize (Buffer::Iterator start) const
+void MgtProbeResponseHeader::Serialize(Buffer::Iterator start) const
 {
   Buffer::Iterator i = start;
-  i.WriteHtolsbU64 (Simulator::Now ().GetMicroSeconds ());
-  i.WriteHtolsbU16 (static_cast<uint16_t> (m_beaconInterval / 1024));
-  i = m_capability.Serialize (i);
-  i = m_ssid.Serialize (i);
-  i = m_rates.Serialize (i);
-  i = m_dsssParameterSet.Serialize (i);
-  i = m_erpInformation.Serialize (i);
-  i = m_rates.extended.Serialize (i);
-  i = m_edcaParameterSet.Serialize (i);
-  i = m_extendedCapability.Serialize (i);
-  i = m_htCapability.Serialize (i);
-  i = m_htOperation.Serialize (i);
-  i = m_vhtCapability.Serialize (i);
-  i = m_vhtOperation.Serialize (i);
-  i = m_heCapability.Serialize (i);
-  i = m_heOperation.Serialize (i);
-  i = m_muEdcaParameterSet.Serialize (i);
-  i = m_ehtCapability.Serialize (i);
+  i.WriteHtolsbU64(Simulator::Now().GetMicroSeconds());
+  i.WriteHtolsbU16(static_cast<uint16_t>(m_beaconInterval / 1024));
+  i = m_capability.Serialize(i);
+  i = m_ssid.Serialize(i);
+  i = m_rates.Serialize(i);
+  i = m_dsssParameterSet.Serialize(i);
+  i = m_erpInformation.Serialize(i);
+  i = m_rates.extended.Serialize(i);
+  i = m_edcaParameterSet.Serialize(i);
+  i = m_extendedCapability.Serialize(i);
+  i = m_htCapability.Serialize(i);
+  i = m_htOperation.Serialize(i);
+  i = m_vhtCapability.Serialize(i);
+  i = m_vhtOperation.Serialize(i);
+  i = m_heCapability.Serialize(i);
+  i = m_heOperation.Serialize(i);
+  i = m_muEdcaParameterSet.Serialize(i);
+  i = m_ehtCapability.Serialize(i);
 }
 
-uint32_t
-MgtProbeResponseHeader::Deserialize (Buffer::Iterator start)
+uint32_t MgtProbeResponseHeader::Deserialize(Buffer::Iterator start)
 {
   Buffer::Iterator i = start;
-  m_timestamp = i.ReadLsbtohU64 ();
-  m_beaconInterval = i.ReadLsbtohU16 ();
+  m_timestamp = i.ReadLsbtohU64();
+  m_beaconInterval = i.ReadLsbtohU16();
   m_beaconInterval *= 1024;
-  i = m_capability.Deserialize (i);
-  i = m_ssid.Deserialize (i);
-  i = m_rates.Deserialize (i);
-  i = m_dsssParameterSet.DeserializeIfPresent (i);
-  i = m_erpInformation.DeserializeIfPresent (i);
-  i = m_rates.extended.DeserializeIfPresent (i);
-  i = m_edcaParameterSet.DeserializeIfPresent (i);
-  i = m_extendedCapability.DeserializeIfPresent (i);
-  i = m_htCapability.DeserializeIfPresent (i);
-  i = m_htOperation.DeserializeIfPresent (i);
-  i = m_vhtCapability.DeserializeIfPresent (i);
-  i = m_vhtOperation.DeserializeIfPresent (i);
-  i = m_heCapability.DeserializeIfPresent (i);
-  i = m_heOperation.DeserializeIfPresent (i);
-  i = m_muEdcaParameterSet.DeserializeIfPresent (i);
-  i = m_ehtCapability.DeserializeIfPresent (i);
-  return i.GetDistanceFrom (start);
+  i = m_capability.Deserialize(i);
+  i = m_ssid.Deserialize(i);
+  i = m_rates.Deserialize(i);
+  i = m_dsssParameterSet.DeserializeIfPresent(i);
+  i = m_erpInformation.DeserializeIfPresent(i);
+  i = m_rates.extended.DeserializeIfPresent(i);
+  i = m_edcaParameterSet.DeserializeIfPresent(i);
+  i = m_extendedCapability.DeserializeIfPresent(i);
+  i = m_htCapability.DeserializeIfPresent(i);
+  i = m_htOperation.DeserializeIfPresent(i);
+  i = m_vhtCapability.DeserializeIfPresent(i);
+  i = m_vhtOperation.DeserializeIfPresent(i);
+  i = m_heCapability.DeserializeIfPresent(i);
+  i = m_heOperation.DeserializeIfPresent(i);
+  i = m_muEdcaParameterSet.DeserializeIfPresent(i);
+  i = m_ehtCapability.DeserializeIfPresent(i);
+  return i.GetDistanceFrom(start);
 }
 
 /***********************************************************
  *          Beacons
  ***********************************************************/
 
-NS_OBJECT_ENSURE_REGISTERED (MgtBeaconHeader);
+NS_OBJECT_ENSURE_REGISTERED(MgtBeaconHeader);
 
 /* static */
-TypeId
-MgtBeaconHeader::GetTypeId (void)
+TypeId MgtBeaconHeader::GetTypeId(void)
 {
-  static TypeId tid = TypeId ("ns3::MgtBeaconHeader")
-                          .SetParent<MgtProbeResponseHeader> ()
-                          .SetGroupName ("Wifi")
-                          .AddConstructor<MgtBeaconHeader> ();
+  static TypeId tid = TypeId("ns3::MgtBeaconHeader")
+                          .SetParent<MgtProbeResponseHeader>()
+                          .SetGroupName("Wifi")
+                          .AddConstructor<MgtBeaconHeader>();
   return tid;
 }
 
@@ -666,208 +586,179 @@ MgtBeaconHeader::GetTypeId (void)
  *          Assoc Request
  ***********************************************************/
 
-NS_OBJECT_ENSURE_REGISTERED (MgtAssocRequestHeader);
+NS_OBJECT_ENSURE_REGISTERED(MgtAssocRequestHeader);
 
-MgtAssocRequestHeader::MgtAssocRequestHeader ()
-    : m_listenInterval (0)
+MgtAssocRequestHeader::MgtAssocRequestHeader()
+    : m_listenInterval(0)
 {
 }
 
-MgtAssocRequestHeader::~MgtAssocRequestHeader ()
+MgtAssocRequestHeader::~MgtAssocRequestHeader()
 {
 }
 
-void
-MgtAssocRequestHeader::SetSsid (const Ssid& ssid)
+void MgtAssocRequestHeader::SetSsid(const Ssid& ssid)
 {
   m_ssid = ssid;
 }
 
-void
-MgtAssocRequestHeader::SetSsid (Ssid&& ssid)
+void MgtAssocRequestHeader::SetSsid(Ssid&& ssid)
 {
-  m_ssid = std::move (ssid);
+  m_ssid = std::move(ssid);
 }
 
-void
-MgtAssocRequestHeader::SetSupportedRates (const SupportedRates& rates)
+void MgtAssocRequestHeader::SetSupportedRates(const SupportedRates& rates)
 {
   m_rates = rates;
 }
 
-void
-MgtAssocRequestHeader::SetSupportedRates (SupportedRates&& rates)
+void MgtAssocRequestHeader::SetSupportedRates(SupportedRates&& rates)
 {
-  m_rates = std::move (rates);
+  m_rates = std::move(rates);
 }
 
-void
-MgtAssocRequestHeader::SetListenInterval (uint16_t interval)
+void MgtAssocRequestHeader::SetListenInterval(uint16_t interval)
 {
   m_listenInterval = interval;
 }
 
-void
-MgtAssocRequestHeader::SetCapabilities (const CapabilityInformation& capabilities)
+void MgtAssocRequestHeader::SetCapabilities(const CapabilityInformation& capabilities)
 {
   m_capability = capabilities;
 }
 
-void
-MgtAssocRequestHeader::SetCapabilities (CapabilityInformation&& capabilities)
+void MgtAssocRequestHeader::SetCapabilities(CapabilityInformation&& capabilities)
 {
-  m_capability = std::move (capabilities);
+  m_capability = std::move(capabilities);
 }
 
-const CapabilityInformation&
-MgtAssocRequestHeader::GetCapabilities (void) const
+const CapabilityInformation& MgtAssocRequestHeader::GetCapabilities(void) const
 {
   return m_capability;
 }
 
-void
-MgtAssocRequestHeader::SetExtendedCapabilities (const ExtendedCapabilities& extendedCapabilities)
+void MgtAssocRequestHeader::SetExtendedCapabilities(
+    const ExtendedCapabilities& extendedCapabilities)
 {
   m_extendedCapability = extendedCapabilities;
 }
 
-void
-MgtAssocRequestHeader::SetExtendedCapabilities (ExtendedCapabilities&& extendedCapabilities)
+void MgtAssocRequestHeader::SetExtendedCapabilities(ExtendedCapabilities&& extendedCapabilities)
 {
-  m_extendedCapability = std::move (extendedCapabilities);
+  m_extendedCapability = std::move(extendedCapabilities);
 }
 
-const ExtendedCapabilities&
-MgtAssocRequestHeader::GetExtendedCapabilities (void) const
+const ExtendedCapabilities& MgtAssocRequestHeader::GetExtendedCapabilities(void) const
 {
   return m_extendedCapability;
 }
 
-void
-MgtAssocRequestHeader::SetHtCapabilities (const HtCapabilities& htCapabilities)
+void MgtAssocRequestHeader::SetHtCapabilities(const HtCapabilities& htCapabilities)
 {
   m_htCapability = htCapabilities;
 }
 
-void
-MgtAssocRequestHeader::SetHtCapabilities (HtCapabilities&& htCapabilities)
+void MgtAssocRequestHeader::SetHtCapabilities(HtCapabilities&& htCapabilities)
 {
-  m_htCapability = std::move (htCapabilities);
+  m_htCapability = std::move(htCapabilities);
 }
 
-const HtCapabilities&
-MgtAssocRequestHeader::GetHtCapabilities (void) const
+const HtCapabilities& MgtAssocRequestHeader::GetHtCapabilities(void) const
 {
   return m_htCapability;
 }
 
-void
-MgtAssocRequestHeader::SetVhtCapabilities (const VhtCapabilities& vhtCapabilities)
+void MgtAssocRequestHeader::SetVhtCapabilities(const VhtCapabilities& vhtCapabilities)
 {
   m_vhtCapability = vhtCapabilities;
 }
 
-void
-MgtAssocRequestHeader::SetVhtCapabilities (VhtCapabilities&& vhtCapabilities)
+void MgtAssocRequestHeader::SetVhtCapabilities(VhtCapabilities&& vhtCapabilities)
 {
-  m_vhtCapability = std::move (vhtCapabilities);
+  m_vhtCapability = std::move(vhtCapabilities);
 }
 
-const VhtCapabilities&
-MgtAssocRequestHeader::GetVhtCapabilities (void) const
+const VhtCapabilities& MgtAssocRequestHeader::GetVhtCapabilities(void) const
 {
   return m_vhtCapability;
 }
 
-void
-MgtAssocRequestHeader::SetHeCapabilities (const HeCapabilities& heCapabilities)
+void MgtAssocRequestHeader::SetHeCapabilities(const HeCapabilities& heCapabilities)
 {
   m_heCapability = heCapabilities;
 }
 
-void
-MgtAssocRequestHeader::SetHeCapabilities (HeCapabilities&& heCapabilities)
+void MgtAssocRequestHeader::SetHeCapabilities(HeCapabilities&& heCapabilities)
 {
-  m_heCapability = std::move (heCapabilities);
+  m_heCapability = std::move(heCapabilities);
 }
 
-const HeCapabilities&
-MgtAssocRequestHeader::GetHeCapabilities (void) const
+const HeCapabilities& MgtAssocRequestHeader::GetHeCapabilities(void) const
 {
   return m_heCapability;
 }
 
-void
-MgtAssocRequestHeader::SetEhtCapabilities (const EhtCapabilities& ehtCapabilities)
+void MgtAssocRequestHeader::SetEhtCapabilities(const EhtCapabilities& ehtCapabilities)
 {
   m_ehtCapability = ehtCapabilities;
 }
 
-void
-MgtAssocRequestHeader::SetEhtCapabilities (EhtCapabilities&& ehtCapabilities)
+void MgtAssocRequestHeader::SetEhtCapabilities(EhtCapabilities&& ehtCapabilities)
 {
-  m_ehtCapability = std::move (ehtCapabilities);
+  m_ehtCapability = std::move(ehtCapabilities);
 }
 
-const EhtCapabilities&
-MgtAssocRequestHeader::GetEhtCapabilities (void) const
+const EhtCapabilities& MgtAssocRequestHeader::GetEhtCapabilities(void) const
 {
   return m_ehtCapability;
 }
 
-const Ssid&
-MgtAssocRequestHeader::GetSsid (void) const
+const Ssid& MgtAssocRequestHeader::GetSsid(void) const
 {
   return m_ssid;
 }
 
-const SupportedRates&
-MgtAssocRequestHeader::GetSupportedRates (void) const
+const SupportedRates& MgtAssocRequestHeader::GetSupportedRates(void) const
 {
   return m_rates;
 }
 
-uint16_t
-MgtAssocRequestHeader::GetListenInterval (void) const
+uint16_t MgtAssocRequestHeader::GetListenInterval(void) const
 {
   return m_listenInterval;
 }
 
-TypeId
-MgtAssocRequestHeader::GetTypeId (void)
+TypeId MgtAssocRequestHeader::GetTypeId(void)
 {
-  static TypeId tid = TypeId ("ns3::MgtAssocRequestHeader")
-                          .SetParent<Header> ()
-                          .SetGroupName ("Wifi")
-                          .AddConstructor<MgtAssocRequestHeader> ();
+  static TypeId tid = TypeId("ns3::MgtAssocRequestHeader")
+                          .SetParent<Header>()
+                          .SetGroupName("Wifi")
+                          .AddConstructor<MgtAssocRequestHeader>();
   return tid;
 }
 
-TypeId
-MgtAssocRequestHeader::GetInstanceTypeId (void) const
+TypeId MgtAssocRequestHeader::GetInstanceTypeId(void) const
 {
-  return GetTypeId ();
+  return GetTypeId();
 }
 
-uint32_t
-MgtAssocRequestHeader::GetSerializedSize (void) const
+uint32_t MgtAssocRequestHeader::GetSerializedSize(void) const
 {
   uint32_t size = 0;
-  size += m_capability.GetSerializedSize ();
+  size += m_capability.GetSerializedSize();
   size += 2;
-  size += m_ssid.GetSerializedSize ();
-  size += m_rates.GetSerializedSize ();
-  size += m_rates.extended.GetSerializedSize ();
-  size += m_extendedCapability.GetSerializedSize ();
-  size += m_htCapability.GetSerializedSize ();
-  size += m_vhtCapability.GetSerializedSize ();
-  size += m_heCapability.GetSerializedSize ();
-  size += m_ehtCapability.GetSerializedSize ();
+  size += m_ssid.GetSerializedSize();
+  size += m_rates.GetSerializedSize();
+  size += m_rates.extended.GetSerializedSize();
+  size += m_extendedCapability.GetSerializedSize();
+  size += m_htCapability.GetSerializedSize();
+  size += m_vhtCapability.GetSerializedSize();
+  size += m_heCapability.GetSerializedSize();
+  size += m_ehtCapability.GetSerializedSize();
   return size;
 }
 
-void
-MgtAssocRequestHeader::Print (std::ostream& os) const
+void MgtAssocRequestHeader::Print(std::ostream& os) const
 {
   os << "ssid=" << m_ssid << ", "
      << "rates=" << m_rates << ", "
@@ -878,252 +769,220 @@ MgtAssocRequestHeader::Print (std::ostream& os) const
      << "EHT Capabilities=" << m_ehtCapability;
 }
 
-void
-MgtAssocRequestHeader::Serialize (Buffer::Iterator start) const
+void MgtAssocRequestHeader::Serialize(Buffer::Iterator start) const
 {
   Buffer::Iterator i = start;
-  i = m_capability.Serialize (i);
-  i.WriteHtolsbU16 (m_listenInterval);
-  i = m_ssid.Serialize (i);
-  i = m_rates.Serialize (i);
-  i = m_rates.extended.Serialize (i);
-  i = m_extendedCapability.Serialize (i);
-  i = m_htCapability.Serialize (i);
-  i = m_vhtCapability.Serialize (i);
-  i = m_heCapability.Serialize (i);
-  i = m_ehtCapability.Serialize (i);
+  i = m_capability.Serialize(i);
+  i.WriteHtolsbU16(m_listenInterval);
+  i = m_ssid.Serialize(i);
+  i = m_rates.Serialize(i);
+  i = m_rates.extended.Serialize(i);
+  i = m_extendedCapability.Serialize(i);
+  i = m_htCapability.Serialize(i);
+  i = m_vhtCapability.Serialize(i);
+  i = m_heCapability.Serialize(i);
+  i = m_ehtCapability.Serialize(i);
 }
 
-uint32_t
-MgtAssocRequestHeader::Deserialize (Buffer::Iterator start)
+uint32_t MgtAssocRequestHeader::Deserialize(Buffer::Iterator start)
 {
   Buffer::Iterator i = start;
-  i = m_capability.Deserialize (i);
-  m_listenInterval = i.ReadLsbtohU16 ();
-  i = m_ssid.Deserialize (i);
-  i = m_rates.Deserialize (i);
-  i = m_rates.extended.DeserializeIfPresent (i);
-  i = m_extendedCapability.DeserializeIfPresent (i);
-  i = m_htCapability.DeserializeIfPresent (i);
-  i = m_vhtCapability.DeserializeIfPresent (i);
-  i = m_heCapability.DeserializeIfPresent (i);
-  i = m_ehtCapability.DeserializeIfPresent (i);
-  return i.GetDistanceFrom (start);
+  i = m_capability.Deserialize(i);
+  m_listenInterval = i.ReadLsbtohU16();
+  i = m_ssid.Deserialize(i);
+  i = m_rates.Deserialize(i);
+  i = m_rates.extended.DeserializeIfPresent(i);
+  i = m_extendedCapability.DeserializeIfPresent(i);
+  i = m_htCapability.DeserializeIfPresent(i);
+  i = m_vhtCapability.DeserializeIfPresent(i);
+  i = m_heCapability.DeserializeIfPresent(i);
+  i = m_ehtCapability.DeserializeIfPresent(i);
+  return i.GetDistanceFrom(start);
 }
 
 /***********************************************************
  *          Ressoc Request
  ***********************************************************/
 
-NS_OBJECT_ENSURE_REGISTERED (MgtReassocRequestHeader);
+NS_OBJECT_ENSURE_REGISTERED(MgtReassocRequestHeader);
 
-MgtReassocRequestHeader::MgtReassocRequestHeader ()
-    : m_currentApAddr (Mac48Address ())
+MgtReassocRequestHeader::MgtReassocRequestHeader()
+    : m_currentApAddr(Mac48Address())
 {
 }
 
-MgtReassocRequestHeader::~MgtReassocRequestHeader ()
+MgtReassocRequestHeader::~MgtReassocRequestHeader()
 {
 }
 
-void
-MgtReassocRequestHeader::SetSsid (const Ssid& ssid)
+void MgtReassocRequestHeader::SetSsid(const Ssid& ssid)
 {
   m_ssid = ssid;
 }
 
-void
-MgtReassocRequestHeader::SetSsid (Ssid&& ssid)
+void MgtReassocRequestHeader::SetSsid(Ssid&& ssid)
 {
-  m_ssid = std::move (ssid);
+  m_ssid = std::move(ssid);
 }
 
-void
-MgtReassocRequestHeader::SetSupportedRates (const SupportedRates& rates)
+void MgtReassocRequestHeader::SetSupportedRates(const SupportedRates& rates)
 {
   m_rates = rates;
 }
 
-void
-MgtReassocRequestHeader::SetSupportedRates (SupportedRates&& rates)
+void MgtReassocRequestHeader::SetSupportedRates(SupportedRates&& rates)
 {
-  m_rates = std::move (rates);
+  m_rates = std::move(rates);
 }
 
-void
-MgtReassocRequestHeader::SetListenInterval (uint16_t interval)
+void MgtReassocRequestHeader::SetListenInterval(uint16_t interval)
 {
   m_listenInterval = interval;
 }
 
-void
-MgtReassocRequestHeader::SetCapabilities (const CapabilityInformation& capabilities)
+void MgtReassocRequestHeader::SetCapabilities(const CapabilityInformation& capabilities)
 {
   m_capability = capabilities;
 }
 
-void
-MgtReassocRequestHeader::SetCapabilities (CapabilityInformation&& capabilities)
+void MgtReassocRequestHeader::SetCapabilities(CapabilityInformation&& capabilities)
 {
-  m_capability = std::move (capabilities);
+  m_capability = std::move(capabilities);
 }
 
-const CapabilityInformation&
-MgtReassocRequestHeader::GetCapabilities (void) const
+const CapabilityInformation& MgtReassocRequestHeader::GetCapabilities(void) const
 {
   return m_capability;
 }
 
-void
-MgtReassocRequestHeader::SetExtendedCapabilities (const ExtendedCapabilities& extendedCapabilities)
+void MgtReassocRequestHeader::SetExtendedCapabilities(
+    const ExtendedCapabilities& extendedCapabilities)
 {
   m_extendedCapability = extendedCapabilities;
 }
 
-void
-MgtReassocRequestHeader::SetExtendedCapabilities (ExtendedCapabilities&& extendedCapabilities)
+void MgtReassocRequestHeader::SetExtendedCapabilities(ExtendedCapabilities&& extendedCapabilities)
 {
-  m_extendedCapability = std::move (extendedCapabilities);
+  m_extendedCapability = std::move(extendedCapabilities);
 }
 
-const ExtendedCapabilities&
-MgtReassocRequestHeader::GetExtendedCapabilities (void) const
+const ExtendedCapabilities& MgtReassocRequestHeader::GetExtendedCapabilities(void) const
 {
   return m_extendedCapability;
 }
 
-void
-MgtReassocRequestHeader::SetHtCapabilities (const HtCapabilities& htCapabilities)
+void MgtReassocRequestHeader::SetHtCapabilities(const HtCapabilities& htCapabilities)
 {
   m_htCapability = htCapabilities;
 }
 
-void
-MgtReassocRequestHeader::SetHtCapabilities (HtCapabilities&& htCapabilities)
+void MgtReassocRequestHeader::SetHtCapabilities(HtCapabilities&& htCapabilities)
 {
-  m_htCapability = std::move (htCapabilities);
+  m_htCapability = std::move(htCapabilities);
 }
 
-const HtCapabilities&
-MgtReassocRequestHeader::GetHtCapabilities (void) const
+const HtCapabilities& MgtReassocRequestHeader::GetHtCapabilities(void) const
 {
   return m_htCapability;
 }
 
-void
-MgtReassocRequestHeader::SetVhtCapabilities (const VhtCapabilities& vhtCapabilities)
+void MgtReassocRequestHeader::SetVhtCapabilities(const VhtCapabilities& vhtCapabilities)
 {
   m_vhtCapability = vhtCapabilities;
 }
 
-void
-MgtReassocRequestHeader::SetVhtCapabilities (VhtCapabilities&& vhtCapabilities)
+void MgtReassocRequestHeader::SetVhtCapabilities(VhtCapabilities&& vhtCapabilities)
 {
-  m_vhtCapability = std::move (vhtCapabilities);
+  m_vhtCapability = std::move(vhtCapabilities);
 }
 
-const VhtCapabilities&
-MgtReassocRequestHeader::GetVhtCapabilities (void) const
+const VhtCapabilities& MgtReassocRequestHeader::GetVhtCapabilities(void) const
 {
   return m_vhtCapability;
 }
 
-void
-MgtReassocRequestHeader::SetHeCapabilities (const HeCapabilities& heCapabilities)
+void MgtReassocRequestHeader::SetHeCapabilities(const HeCapabilities& heCapabilities)
 {
   m_heCapability = heCapabilities;
 }
 
-void
-MgtReassocRequestHeader::SetHeCapabilities (HeCapabilities&& heCapabilities)
+void MgtReassocRequestHeader::SetHeCapabilities(HeCapabilities&& heCapabilities)
 {
-  m_heCapability = std::move (heCapabilities);
+  m_heCapability = std::move(heCapabilities);
 }
 
-const HeCapabilities&
-MgtReassocRequestHeader::GetHeCapabilities (void) const
+const HeCapabilities& MgtReassocRequestHeader::GetHeCapabilities(void) const
 {
   return m_heCapability;
 }
 
-void
-MgtReassocRequestHeader::SetEhtCapabilities (const EhtCapabilities& ehtCapabilities)
+void MgtReassocRequestHeader::SetEhtCapabilities(const EhtCapabilities& ehtCapabilities)
 {
   m_ehtCapability = ehtCapabilities;
 }
 
-void
-MgtReassocRequestHeader::SetEhtCapabilities (EhtCapabilities&& ehtCapabilities)
+void MgtReassocRequestHeader::SetEhtCapabilities(EhtCapabilities&& ehtCapabilities)
 {
-  m_ehtCapability = std::move (ehtCapabilities);
+  m_ehtCapability = std::move(ehtCapabilities);
 }
 
-const EhtCapabilities&
-MgtReassocRequestHeader::GetEhtCapabilities (void) const
+const EhtCapabilities& MgtReassocRequestHeader::GetEhtCapabilities(void) const
 {
   return m_ehtCapability;
 }
 
-const Ssid&
-MgtReassocRequestHeader::GetSsid (void) const
+const Ssid& MgtReassocRequestHeader::GetSsid(void) const
 {
   return m_ssid;
 }
 
-const SupportedRates&
-MgtReassocRequestHeader::GetSupportedRates (void) const
+const SupportedRates& MgtReassocRequestHeader::GetSupportedRates(void) const
 {
   return m_rates;
 }
 
-uint16_t
-MgtReassocRequestHeader::GetListenInterval (void) const
+uint16_t MgtReassocRequestHeader::GetListenInterval(void) const
 {
   return m_listenInterval;
 }
 
-void
-MgtReassocRequestHeader::SetCurrentApAddress (Mac48Address currentApAddr)
+void MgtReassocRequestHeader::SetCurrentApAddress(Mac48Address currentApAddr)
 {
   m_currentApAddr = currentApAddr;
 }
 
-TypeId
-MgtReassocRequestHeader::GetTypeId (void)
+TypeId MgtReassocRequestHeader::GetTypeId(void)
 {
-  static TypeId tid = TypeId ("ns3::MgtReassocRequestHeader")
-                          .SetParent<Header> ()
-                          .SetGroupName ("Wifi")
-                          .AddConstructor<MgtReassocRequestHeader> ();
+  static TypeId tid = TypeId("ns3::MgtReassocRequestHeader")
+                          .SetParent<Header>()
+                          .SetGroupName("Wifi")
+                          .AddConstructor<MgtReassocRequestHeader>();
   return tid;
 }
 
-TypeId
-MgtReassocRequestHeader::GetInstanceTypeId (void) const
+TypeId MgtReassocRequestHeader::GetInstanceTypeId(void) const
 {
-  return GetTypeId ();
+  return GetTypeId();
 }
 
-uint32_t
-MgtReassocRequestHeader::GetSerializedSize (void) const
+uint32_t MgtReassocRequestHeader::GetSerializedSize(void) const
 {
   uint32_t size = 0;
-  size += m_capability.GetSerializedSize ();
+  size += m_capability.GetSerializedSize();
   size += 2; // listen interval
   size += 6; // current AP address
-  size += m_ssid.GetSerializedSize ();
-  size += m_rates.GetSerializedSize ();
-  size += m_rates.extended.GetSerializedSize ();
-  size += m_extendedCapability.GetSerializedSize ();
-  size += m_htCapability.GetSerializedSize ();
-  size += m_vhtCapability.GetSerializedSize ();
-  size += m_heCapability.GetSerializedSize ();
-  size += m_ehtCapability.GetSerializedSize ();
+  size += m_ssid.GetSerializedSize();
+  size += m_rates.GetSerializedSize();
+  size += m_rates.extended.GetSerializedSize();
+  size += m_extendedCapability.GetSerializedSize();
+  size += m_htCapability.GetSerializedSize();
+  size += m_vhtCapability.GetSerializedSize();
+  size += m_heCapability.GetSerializedSize();
+  size += m_ehtCapability.GetSerializedSize();
   return size;
 }
 
-void
-MgtReassocRequestHeader::Print (std::ostream& os) const
+void MgtReassocRequestHeader::Print(std::ostream& os) const
 {
   os << "current AP address=" << m_currentApAddr << ", "
      << "ssid=" << m_ssid << ", "
@@ -1135,355 +994,307 @@ MgtReassocRequestHeader::Print (std::ostream& os) const
      << "EHT Capabilities=" << m_ehtCapability;
 }
 
-void
-MgtReassocRequestHeader::Serialize (Buffer::Iterator start) const
+void MgtReassocRequestHeader::Serialize(Buffer::Iterator start) const
 {
   Buffer::Iterator i = start;
-  i = m_capability.Serialize (i);
-  i.WriteHtolsbU16 (m_listenInterval);
-  WriteTo (i, m_currentApAddr);
-  i = m_ssid.Serialize (i);
-  i = m_rates.Serialize (i);
-  i = m_rates.extended.Serialize (i);
-  i = m_extendedCapability.Serialize (i);
-  i = m_htCapability.Serialize (i);
-  i = m_vhtCapability.Serialize (i);
-  i = m_heCapability.Serialize (i);
-  i = m_ehtCapability.Serialize (i);
+  i = m_capability.Serialize(i);
+  i.WriteHtolsbU16(m_listenInterval);
+  WriteTo(i, m_currentApAddr);
+  i = m_ssid.Serialize(i);
+  i = m_rates.Serialize(i);
+  i = m_rates.extended.Serialize(i);
+  i = m_extendedCapability.Serialize(i);
+  i = m_htCapability.Serialize(i);
+  i = m_vhtCapability.Serialize(i);
+  i = m_heCapability.Serialize(i);
+  i = m_ehtCapability.Serialize(i);
 }
 
-uint32_t
-MgtReassocRequestHeader::Deserialize (Buffer::Iterator start)
+uint32_t MgtReassocRequestHeader::Deserialize(Buffer::Iterator start)
 {
   Buffer::Iterator i = start;
-  i = m_capability.Deserialize (i);
-  m_listenInterval = i.ReadLsbtohU16 ();
-  ReadFrom (i, m_currentApAddr);
-  i = m_ssid.Deserialize (i);
-  i = m_rates.Deserialize (i);
-  i = m_rates.extended.DeserializeIfPresent (i);
-  i = m_extendedCapability.DeserializeIfPresent (i);
-  i = m_htCapability.DeserializeIfPresent (i);
-  i = m_vhtCapability.DeserializeIfPresent (i);
-  i = m_heCapability.DeserializeIfPresent (i);
-  i = m_ehtCapability.DeserializeIfPresent (i);
-  return i.GetDistanceFrom (start);
+  i = m_capability.Deserialize(i);
+  m_listenInterval = i.ReadLsbtohU16();
+  ReadFrom(i, m_currentApAddr);
+  i = m_ssid.Deserialize(i);
+  i = m_rates.Deserialize(i);
+  i = m_rates.extended.DeserializeIfPresent(i);
+  i = m_extendedCapability.DeserializeIfPresent(i);
+  i = m_htCapability.DeserializeIfPresent(i);
+  i = m_vhtCapability.DeserializeIfPresent(i);
+  i = m_heCapability.DeserializeIfPresent(i);
+  i = m_ehtCapability.DeserializeIfPresent(i);
+  return i.GetDistanceFrom(start);
 }
 
 /***********************************************************
  *          Assoc/Reassoc Response
  ***********************************************************/
 
-NS_OBJECT_ENSURE_REGISTERED (MgtAssocResponseHeader);
+NS_OBJECT_ENSURE_REGISTERED(MgtAssocResponseHeader);
 
-MgtAssocResponseHeader::MgtAssocResponseHeader ()
-    : m_aid (0)
+MgtAssocResponseHeader::MgtAssocResponseHeader()
+    : m_aid(0)
 {
 }
 
-MgtAssocResponseHeader::~MgtAssocResponseHeader ()
+MgtAssocResponseHeader::~MgtAssocResponseHeader()
 {
 }
 
-StatusCode
-MgtAssocResponseHeader::GetStatusCode (void)
+StatusCode MgtAssocResponseHeader::GetStatusCode(void)
 {
   return m_code;
 }
 
-const SupportedRates&
-MgtAssocResponseHeader::GetSupportedRates (void)
+const SupportedRates& MgtAssocResponseHeader::GetSupportedRates(void)
 {
   return m_rates;
 }
 
-void
-MgtAssocResponseHeader::SetStatusCode (StatusCode code)
+void MgtAssocResponseHeader::SetStatusCode(StatusCode code)
 {
   m_code = code;
 }
 
-void
-MgtAssocResponseHeader::SetSupportedRates (const SupportedRates& rates)
+void MgtAssocResponseHeader::SetSupportedRates(const SupportedRates& rates)
 {
   m_rates = rates;
 }
 
-void
-MgtAssocResponseHeader::SetSupportedRates (SupportedRates&& rates)
+void MgtAssocResponseHeader::SetSupportedRates(SupportedRates&& rates)
 {
-  m_rates = std::move (rates);
+  m_rates = std::move(rates);
 }
 
-void
-MgtAssocResponseHeader::SetCapabilities (const CapabilityInformation& capabilities)
+void MgtAssocResponseHeader::SetCapabilities(const CapabilityInformation& capabilities)
 {
   m_capability = capabilities;
 }
 
-void
-MgtAssocResponseHeader::SetCapabilities (CapabilityInformation&& capabilities)
+void MgtAssocResponseHeader::SetCapabilities(CapabilityInformation&& capabilities)
 {
-  m_capability = std::move (capabilities);
+  m_capability = std::move(capabilities);
 }
 
-const CapabilityInformation&
-MgtAssocResponseHeader::GetCapabilities (void) const
+const CapabilityInformation& MgtAssocResponseHeader::GetCapabilities(void) const
 {
   return m_capability;
 }
 
-void
-MgtAssocResponseHeader::SetExtendedCapabilities (const ExtendedCapabilities& extendedCapabilities)
+void MgtAssocResponseHeader::SetExtendedCapabilities(
+    const ExtendedCapabilities& extendedCapabilities)
 {
   m_extendedCapability = extendedCapabilities;
 }
 
-void
-MgtAssocResponseHeader::SetExtendedCapabilities (ExtendedCapabilities&& extendedCapabilities)
+void MgtAssocResponseHeader::SetExtendedCapabilities(ExtendedCapabilities&& extendedCapabilities)
 {
-  m_extendedCapability = std::move (extendedCapabilities);
+  m_extendedCapability = std::move(extendedCapabilities);
 }
 
-const ExtendedCapabilities&
-MgtAssocResponseHeader::GetExtendedCapabilities (void) const
+const ExtendedCapabilities& MgtAssocResponseHeader::GetExtendedCapabilities(void) const
 {
   return m_extendedCapability;
 }
 
-void
-MgtAssocResponseHeader::SetHtCapabilities (const HtCapabilities& htCapabilities)
+void MgtAssocResponseHeader::SetHtCapabilities(const HtCapabilities& htCapabilities)
 {
   m_htCapability = htCapabilities;
 }
 
-void
-MgtAssocResponseHeader::SetHtCapabilities (HtCapabilities&& htCapabilities)
+void MgtAssocResponseHeader::SetHtCapabilities(HtCapabilities&& htCapabilities)
 {
-  m_htCapability = std::move (htCapabilities);
+  m_htCapability = std::move(htCapabilities);
 }
 
-const HtCapabilities&
-MgtAssocResponseHeader::GetHtCapabilities (void) const
+const HtCapabilities& MgtAssocResponseHeader::GetHtCapabilities(void) const
 {
   return m_htCapability;
 }
 
-void
-MgtAssocResponseHeader::SetHtOperation (const HtOperation& htOperation)
+void MgtAssocResponseHeader::SetHtOperation(const HtOperation& htOperation)
 {
   m_htOperation = htOperation;
 }
 
-void
-MgtAssocResponseHeader::SetHtOperation (HtOperation&& htOperation)
+void MgtAssocResponseHeader::SetHtOperation(HtOperation&& htOperation)
 {
-  m_htOperation = std::move (htOperation);
+  m_htOperation = std::move(htOperation);
 }
 
-const HtOperation&
-MgtAssocResponseHeader::GetHtOperation (void) const
+const HtOperation& MgtAssocResponseHeader::GetHtOperation(void) const
 {
   return m_htOperation;
 }
 
-void
-MgtAssocResponseHeader::SetVhtCapabilities (const VhtCapabilities& vhtCapabilities)
+void MgtAssocResponseHeader::SetVhtCapabilities(const VhtCapabilities& vhtCapabilities)
 {
   m_vhtCapability = vhtCapabilities;
 }
 
-void
-MgtAssocResponseHeader::SetVhtCapabilities (VhtCapabilities&& vhtCapabilities)
+void MgtAssocResponseHeader::SetVhtCapabilities(VhtCapabilities&& vhtCapabilities)
 {
-  m_vhtCapability = std::move (vhtCapabilities);
+  m_vhtCapability = std::move(vhtCapabilities);
 }
 
-const VhtCapabilities&
-MgtAssocResponseHeader::GetVhtCapabilities (void) const
+const VhtCapabilities& MgtAssocResponseHeader::GetVhtCapabilities(void) const
 {
   return m_vhtCapability;
 }
 
-void
-MgtAssocResponseHeader::SetVhtOperation (const VhtOperation& vhtOperation)
+void MgtAssocResponseHeader::SetVhtOperation(const VhtOperation& vhtOperation)
 {
   m_vhtOperation = vhtOperation;
 }
 
-void
-MgtAssocResponseHeader::SetVhtOperation (VhtOperation&& vhtOperation)
+void MgtAssocResponseHeader::SetVhtOperation(VhtOperation&& vhtOperation)
 {
-  m_vhtOperation = std::move (vhtOperation);
+  m_vhtOperation = std::move(vhtOperation);
 }
 
-const VhtOperation&
-MgtAssocResponseHeader::GetVhtOperation (void) const
+const VhtOperation& MgtAssocResponseHeader::GetVhtOperation(void) const
 {
   return m_vhtOperation;
 }
 
-void
-MgtAssocResponseHeader::SetHeCapabilities (const HeCapabilities& heCapabilities)
+void MgtAssocResponseHeader::SetHeCapabilities(const HeCapabilities& heCapabilities)
 {
   m_heCapability = heCapabilities;
 }
 
-void
-MgtAssocResponseHeader::SetHeCapabilities (HeCapabilities&& heCapabilities)
+void MgtAssocResponseHeader::SetHeCapabilities(HeCapabilities&& heCapabilities)
 {
-  m_heCapability = std::move (heCapabilities);
+  m_heCapability = std::move(heCapabilities);
 }
 
-const HeCapabilities&
-MgtAssocResponseHeader::GetHeCapabilities (void) const
+const HeCapabilities& MgtAssocResponseHeader::GetHeCapabilities(void) const
 {
   return m_heCapability;
 }
 
-void
-MgtAssocResponseHeader::SetHeOperation (const HeOperation& heOperation)
+void MgtAssocResponseHeader::SetHeOperation(const HeOperation& heOperation)
 {
   m_heOperation = heOperation;
 }
 
-void
-MgtAssocResponseHeader::SetHeOperation (HeOperation&& heOperation)
+void MgtAssocResponseHeader::SetHeOperation(HeOperation&& heOperation)
 {
-  m_heOperation = std::move (heOperation);
+  m_heOperation = std::move(heOperation);
 }
 
-const HeOperation&
-MgtAssocResponseHeader::GetHeOperation (void) const
+const HeOperation& MgtAssocResponseHeader::GetHeOperation(void) const
 {
   return m_heOperation;
 }
 
-void
-MgtAssocResponseHeader::SetEhtCapabilities (const EhtCapabilities& ehtCapabilities)
+void MgtAssocResponseHeader::SetEhtCapabilities(const EhtCapabilities& ehtCapabilities)
 {
   m_ehtCapability = ehtCapabilities;
 }
 
-void
-MgtAssocResponseHeader::SetEhtCapabilities (EhtCapabilities&& ehtCapabilities)
+void MgtAssocResponseHeader::SetEhtCapabilities(EhtCapabilities&& ehtCapabilities)
 {
-  m_ehtCapability = std::move (ehtCapabilities);
+  m_ehtCapability = std::move(ehtCapabilities);
 }
 
-const EhtCapabilities&
-MgtAssocResponseHeader::GetEhtCapabilities (void) const
+const EhtCapabilities& MgtAssocResponseHeader::GetEhtCapabilities(void) const
 {
   return m_ehtCapability;
 }
 
-void
-MgtAssocResponseHeader::SetAssociationId (uint16_t aid)
+void MgtAssocResponseHeader::SetAssociationId(uint16_t aid)
 {
   m_aid = aid;
 }
 
-uint16_t
-MgtAssocResponseHeader::GetAssociationId (void) const
+uint16_t MgtAssocResponseHeader::GetAssociationId(void) const
 {
   return m_aid;
 }
 
-void
-MgtAssocResponseHeader::SetErpInformation (const ErpInformation& erpInformation)
+void MgtAssocResponseHeader::SetErpInformation(const ErpInformation& erpInformation)
 {
   m_erpInformation = erpInformation;
 }
 
-void
-MgtAssocResponseHeader::SetErpInformation (ErpInformation&& erpInformation)
+void MgtAssocResponseHeader::SetErpInformation(ErpInformation&& erpInformation)
 {
-  m_erpInformation = std::move (erpInformation);
+  m_erpInformation = std::move(erpInformation);
 }
 
-const ErpInformation&
-MgtAssocResponseHeader::GetErpInformation (void) const
+const ErpInformation& MgtAssocResponseHeader::GetErpInformation(void) const
 {
   return m_erpInformation;
 }
 
-void
-MgtAssocResponseHeader::SetEdcaParameterSet (const EdcaParameterSet& edcaparameters)
+void MgtAssocResponseHeader::SetEdcaParameterSet(const EdcaParameterSet& edcaparameters)
 {
   m_edcaParameterSet = edcaparameters;
 }
 
-void
-MgtAssocResponseHeader::SetEdcaParameterSet (EdcaParameterSet&& edcaparameters)
+void MgtAssocResponseHeader::SetEdcaParameterSet(EdcaParameterSet&& edcaparameters)
 {
-  m_edcaParameterSet = std::move (edcaparameters);
+  m_edcaParameterSet = std::move(edcaparameters);
 }
 
-void
-MgtAssocResponseHeader::SetMuEdcaParameterSet (const MuEdcaParameterSet& muEdcaParameters)
+void MgtAssocResponseHeader::SetMuEdcaParameterSet(const MuEdcaParameterSet& muEdcaParameters)
 {
   m_muEdcaParameterSet = muEdcaParameters;
 }
 
-void
-MgtAssocResponseHeader::SetMuEdcaParameterSet (MuEdcaParameterSet&& muEdcaParameters)
+void MgtAssocResponseHeader::SetMuEdcaParameterSet(MuEdcaParameterSet&& muEdcaParameters)
 {
-  m_muEdcaParameterSet = std::move (muEdcaParameters);
+  m_muEdcaParameterSet = std::move(muEdcaParameters);
 }
 
-const EdcaParameterSet&
-MgtAssocResponseHeader::GetEdcaParameterSet (void) const
+const EdcaParameterSet& MgtAssocResponseHeader::GetEdcaParameterSet(void) const
 {
   return m_edcaParameterSet;
 }
 
-const MuEdcaParameterSet&
-MgtAssocResponseHeader::GetMuEdcaParameterSet (void) const
+const MuEdcaParameterSet& MgtAssocResponseHeader::GetMuEdcaParameterSet(void) const
 {
   return m_muEdcaParameterSet;
 }
 
-TypeId
-MgtAssocResponseHeader::GetTypeId (void)
+TypeId MgtAssocResponseHeader::GetTypeId(void)
 {
-  static TypeId tid = TypeId ("ns3::MgtAssocResponseHeader")
-                          .SetParent<Header> ()
-                          .SetGroupName ("Wifi")
-                          .AddConstructor<MgtAssocResponseHeader> ();
+  static TypeId tid = TypeId("ns3::MgtAssocResponseHeader")
+                          .SetParent<Header>()
+                          .SetGroupName("Wifi")
+                          .AddConstructor<MgtAssocResponseHeader>();
   return tid;
 }
 
-TypeId
-MgtAssocResponseHeader::GetInstanceTypeId (void) const
+TypeId MgtAssocResponseHeader::GetInstanceTypeId(void) const
 {
-  return GetTypeId ();
+  return GetTypeId();
 }
 
-uint32_t
-MgtAssocResponseHeader::GetSerializedSize (void) const
+uint32_t MgtAssocResponseHeader::GetSerializedSize(void) const
 {
   uint32_t size = 0;
-  size += m_capability.GetSerializedSize ();
-  size += m_code.GetSerializedSize ();
+  size += m_capability.GetSerializedSize();
+  size += m_code.GetSerializedSize();
   size += 2; // aid
-  size += m_rates.GetSerializedSize ();
-  size += m_erpInformation.GetSerializedSize ();
-  size += m_rates.extended.GetSerializedSize ();
-  size += m_edcaParameterSet.GetSerializedSize ();
-  size += m_extendedCapability.GetSerializedSize ();
-  size += m_htCapability.GetSerializedSize ();
-  size += m_htOperation.GetSerializedSize ();
-  size += m_vhtCapability.GetSerializedSize ();
-  size += m_vhtOperation.GetSerializedSize ();
-  size += m_heCapability.GetSerializedSize ();
-  size += m_heOperation.GetSerializedSize ();
-  size += m_muEdcaParameterSet.GetSerializedSize ();
-  size += m_ehtCapability.GetSerializedSize ();
+  size += m_rates.GetSerializedSize();
+  size += m_erpInformation.GetSerializedSize();
+  size += m_rates.extended.GetSerializedSize();
+  size += m_edcaParameterSet.GetSerializedSize();
+  size += m_extendedCapability.GetSerializedSize();
+  size += m_htCapability.GetSerializedSize();
+  size += m_htOperation.GetSerializedSize();
+  size += m_vhtCapability.GetSerializedSize();
+  size += m_vhtOperation.GetSerializedSize();
+  size += m_heCapability.GetSerializedSize();
+  size += m_heOperation.GetSerializedSize();
+  size += m_muEdcaParameterSet.GetSerializedSize();
+  size += m_ehtCapability.GetSerializedSize();
   return size;
 }
 
-void
-MgtAssocResponseHeader::Print (std::ostream& os) const
+void MgtAssocResponseHeader::Print(std::ostream& os) const
 {
   os << "status code=" << m_code << ", "
      << "aid=" << m_aid << ", "
@@ -1499,366 +1310,344 @@ MgtAssocResponseHeader::Print (std::ostream& os) const
      << "EHT Capabilities=" << m_ehtCapability;
 }
 
-void
-MgtAssocResponseHeader::Serialize (Buffer::Iterator start) const
+void MgtAssocResponseHeader::Serialize(Buffer::Iterator start) const
 {
   Buffer::Iterator i = start;
-  i = m_capability.Serialize (i);
-  i = m_code.Serialize (i);
-  i.WriteHtolsbU16 (m_aid);
-  i = m_rates.Serialize (i);
-  i = m_erpInformation.Serialize (i);
-  i = m_rates.extended.Serialize (i);
-  i = m_edcaParameterSet.Serialize (i);
-  i = m_extendedCapability.Serialize (i);
-  i = m_htCapability.Serialize (i);
-  i = m_htOperation.Serialize (i);
-  i = m_vhtCapability.Serialize (i);
-  i = m_vhtOperation.Serialize (i);
-  i = m_heCapability.Serialize (i);
-  i = m_heOperation.Serialize (i);
-  i = m_muEdcaParameterSet.Serialize (i);
-  i = m_ehtCapability.Serialize (i);
+  i = m_capability.Serialize(i);
+  i = m_code.Serialize(i);
+  i.WriteHtolsbU16(m_aid);
+  i = m_rates.Serialize(i);
+  i = m_erpInformation.Serialize(i);
+  i = m_rates.extended.Serialize(i);
+  i = m_edcaParameterSet.Serialize(i);
+  i = m_extendedCapability.Serialize(i);
+  i = m_htCapability.Serialize(i);
+  i = m_htOperation.Serialize(i);
+  i = m_vhtCapability.Serialize(i);
+  i = m_vhtOperation.Serialize(i);
+  i = m_heCapability.Serialize(i);
+  i = m_heOperation.Serialize(i);
+  i = m_muEdcaParameterSet.Serialize(i);
+  i = m_ehtCapability.Serialize(i);
 }
 
-uint32_t
-MgtAssocResponseHeader::Deserialize (Buffer::Iterator start)
+uint32_t MgtAssocResponseHeader::Deserialize(Buffer::Iterator start)
 {
   Buffer::Iterator i = start;
-  i = m_capability.Deserialize (i);
-  i = m_code.Deserialize (i);
-  m_aid = i.ReadLsbtohU16 ();
-  i = m_rates.Deserialize (i);
-  i = m_erpInformation.DeserializeIfPresent (i);
-  i = m_rates.extended.DeserializeIfPresent (i);
-  i = m_edcaParameterSet.DeserializeIfPresent (i);
-  i = m_extendedCapability.DeserializeIfPresent (i);
-  i = m_htCapability.DeserializeIfPresent (i);
-  i = m_htOperation.DeserializeIfPresent (i);
-  i = m_vhtCapability.DeserializeIfPresent (i);
-  i = m_vhtOperation.DeserializeIfPresent (i);
-  i = m_heCapability.DeserializeIfPresent (i);
-  i = m_heOperation.DeserializeIfPresent (i);
-  i = m_muEdcaParameterSet.DeserializeIfPresent (i);
-  i = m_ehtCapability.DeserializeIfPresent (i);
-  return i.GetDistanceFrom (start);
+  i = m_capability.Deserialize(i);
+  i = m_code.Deserialize(i);
+  m_aid = i.ReadLsbtohU16();
+  i = m_rates.Deserialize(i);
+  i = m_erpInformation.DeserializeIfPresent(i);
+  i = m_rates.extended.DeserializeIfPresent(i);
+  i = m_edcaParameterSet.DeserializeIfPresent(i);
+  i = m_extendedCapability.DeserializeIfPresent(i);
+  i = m_htCapability.DeserializeIfPresent(i);
+  i = m_htOperation.DeserializeIfPresent(i);
+  i = m_vhtCapability.DeserializeIfPresent(i);
+  i = m_vhtOperation.DeserializeIfPresent(i);
+  i = m_heCapability.DeserializeIfPresent(i);
+  i = m_heOperation.DeserializeIfPresent(i);
+  i = m_muEdcaParameterSet.DeserializeIfPresent(i);
+  i = m_ehtCapability.DeserializeIfPresent(i);
+  return i.GetDistanceFrom(start);
 }
 
 /**********************************************************
  *   ActionFrame
  **********************************************************/
-WifiActionHeader::WifiActionHeader ()
+WifiActionHeader::WifiActionHeader()
 {
 }
 
-WifiActionHeader::~WifiActionHeader ()
+WifiActionHeader::~WifiActionHeader()
 {
 }
 
-void
-WifiActionHeader::SetAction (WifiActionHeader::CategoryValue type,
-                             WifiActionHeader::ActionValue action)
+void WifiActionHeader::SetAction(WifiActionHeader::CategoryValue type,
+                                 WifiActionHeader::ActionValue action)
 {
-  m_category = static_cast<uint8_t> (type);
+  m_category = static_cast<uint8_t>(type);
   switch (type)
-    {
-    case BLOCK_ACK:
-      {
-        m_actionValue = static_cast<uint8_t> (action.blockAck);
-        break;
-      }
-    case MESH:
-      {
-        m_actionValue = static_cast<uint8_t> (action.meshAction);
-        break;
-      }
-    case MULTIHOP:
-      {
-        m_actionValue = static_cast<uint8_t> (action.multihopAction);
-        break;
-      }
-    case SELF_PROTECTED:
-      {
-        m_actionValue = static_cast<uint8_t> (action.selfProtectedAction);
-        break;
-      }
-    case VENDOR_SPECIFIC_ACTION:
-      {
-        break;
-      }
-    }
+  {
+  case BLOCK_ACK: {
+    m_actionValue = static_cast<uint8_t>(action.blockAck);
+    break;
+  }
+  case MESH: {
+    m_actionValue = static_cast<uint8_t>(action.meshAction);
+    break;
+  }
+  case MULTIHOP: {
+    m_actionValue = static_cast<uint8_t>(action.multihopAction);
+    break;
+  }
+  case SELF_PROTECTED: {
+    m_actionValue = static_cast<uint8_t>(action.selfProtectedAction);
+    break;
+  }
+  case VENDOR_SPECIFIC_ACTION: {
+    break;
+  }
+  }
 }
 
-WifiActionHeader::CategoryValue
-WifiActionHeader::GetCategory ()
+WifiActionHeader::CategoryValue WifiActionHeader::GetCategory()
 {
   switch (m_category)
-    {
-    case BLOCK_ACK:
-      return BLOCK_ACK;
-    case MESH:
-      return MESH;
-    case MULTIHOP:
-      return MULTIHOP;
-    case SELF_PROTECTED:
-      return SELF_PROTECTED;
-    case VENDOR_SPECIFIC_ACTION:
-      return VENDOR_SPECIFIC_ACTION;
-    default:
-      NS_FATAL_ERROR ("Unknown action value");
-      return SELF_PROTECTED;
-    }
+  {
+  case BLOCK_ACK:
+    return BLOCK_ACK;
+  case MESH:
+    return MESH;
+  case MULTIHOP:
+    return MULTIHOP;
+  case SELF_PROTECTED:
+    return SELF_PROTECTED;
+  case VENDOR_SPECIFIC_ACTION:
+    return VENDOR_SPECIFIC_ACTION;
+  default:
+    NS_FATAL_ERROR("Unknown action value");
+    return SELF_PROTECTED;
+  }
 }
 
-WifiActionHeader::ActionValue
-WifiActionHeader::GetAction ()
+WifiActionHeader::ActionValue WifiActionHeader::GetAction()
 {
   ActionValue retval;
-  retval.selfProtectedAction
-      = PEER_LINK_OPEN; // Needs to be initialized to something to quiet valgrind in default cases
+  retval.selfProtectedAction =
+      PEER_LINK_OPEN; // Needs to be initialized to something to quiet valgrind in default cases
   switch (m_category)
+  {
+  case BLOCK_ACK:
+    switch (m_actionValue)
     {
-    case BLOCK_ACK:
-      switch (m_actionValue)
-        {
-        case BLOCK_ACK_ADDBA_REQUEST:
-          retval.blockAck = BLOCK_ACK_ADDBA_REQUEST;
-          break;
-        case BLOCK_ACK_ADDBA_RESPONSE:
-          retval.blockAck = BLOCK_ACK_ADDBA_RESPONSE;
-          break;
-        case BLOCK_ACK_DELBA:
-          retval.blockAck = BLOCK_ACK_DELBA;
-          break;
-        }
+    case BLOCK_ACK_ADDBA_REQUEST:
+      retval.blockAck = BLOCK_ACK_ADDBA_REQUEST;
       break;
-
-    case SELF_PROTECTED:
-      switch (m_actionValue)
-        {
-        case PEER_LINK_OPEN:
-          retval.selfProtectedAction = PEER_LINK_OPEN;
-          break;
-        case PEER_LINK_CONFIRM:
-          retval.selfProtectedAction = PEER_LINK_CONFIRM;
-          break;
-        case PEER_LINK_CLOSE:
-          retval.selfProtectedAction = PEER_LINK_CLOSE;
-          break;
-        case GROUP_KEY_INFORM:
-          retval.selfProtectedAction = GROUP_KEY_INFORM;
-          break;
-        case GROUP_KEY_ACK:
-          retval.selfProtectedAction = GROUP_KEY_ACK;
-          break;
-        default:
-          NS_FATAL_ERROR ("Unknown mesh peering management action code");
-          retval.selfProtectedAction = PEER_LINK_OPEN; /* quiet compiler */
-        }
+    case BLOCK_ACK_ADDBA_RESPONSE:
+      retval.blockAck = BLOCK_ACK_ADDBA_RESPONSE;
       break;
-
-    case MESH:
-      switch (m_actionValue)
-        {
-        case LINK_METRIC_REPORT:
-          retval.meshAction = LINK_METRIC_REPORT;
-          break;
-        case PATH_SELECTION:
-          retval.meshAction = PATH_SELECTION;
-          break;
-        case PORTAL_ANNOUNCEMENT:
-          retval.meshAction = PORTAL_ANNOUNCEMENT;
-          break;
-        case CONGESTION_CONTROL_NOTIFICATION:
-          retval.meshAction = CONGESTION_CONTROL_NOTIFICATION;
-          break;
-        case MDA_SETUP_REQUEST:
-          retval.meshAction = MDA_SETUP_REQUEST;
-          break;
-        case MDA_SETUP_REPLY:
-          retval.meshAction = MDA_SETUP_REPLY;
-          break;
-        case MDAOP_ADVERTISMENT_REQUEST:
-          retval.meshAction = MDAOP_ADVERTISMENT_REQUEST;
-          break;
-        case MDAOP_ADVERTISMENTS:
-          retval.meshAction = MDAOP_ADVERTISMENTS;
-          break;
-        case MDAOP_SET_TEARDOWN:
-          retval.meshAction = MDAOP_SET_TEARDOWN;
-          break;
-        case TBTT_ADJUSTMENT_REQUEST:
-          retval.meshAction = TBTT_ADJUSTMENT_REQUEST;
-          break;
-        case TBTT_ADJUSTMENT_RESPONSE:
-          retval.meshAction = TBTT_ADJUSTMENT_RESPONSE;
-          break;
-        default:
-          NS_FATAL_ERROR ("Unknown mesh peering management action code");
-          retval.selfProtectedAction = PEER_LINK_OPEN; /* quiet compiler */
-        }
+    case BLOCK_ACK_DELBA:
+      retval.blockAck = BLOCK_ACK_DELBA;
       break;
+    }
+    break;
 
-    case MULTIHOP: // not yet supported
-      switch (m_actionValue)
-        {
-        case PROXY_UPDATE: // not used so far
-          retval.multihopAction = PROXY_UPDATE;
-          break;
-        case PROXY_UPDATE_CONFIRMATION: // not used so far
-          retval.multihopAction = PROXY_UPDATE;
-          break;
-        default:
-          NS_FATAL_ERROR ("Unknown mesh peering management action code");
-          retval.selfProtectedAction = PEER_LINK_OPEN; /* quiet compiler */
-        }
+  case SELF_PROTECTED:
+    switch (m_actionValue)
+    {
+    case PEER_LINK_OPEN:
+      retval.selfProtectedAction = PEER_LINK_OPEN;
+      break;
+    case PEER_LINK_CONFIRM:
+      retval.selfProtectedAction = PEER_LINK_CONFIRM;
+      break;
+    case PEER_LINK_CLOSE:
+      retval.selfProtectedAction = PEER_LINK_CLOSE;
+      break;
+    case GROUP_KEY_INFORM:
+      retval.selfProtectedAction = GROUP_KEY_INFORM;
+      break;
+    case GROUP_KEY_ACK:
+      retval.selfProtectedAction = GROUP_KEY_ACK;
       break;
     default:
-      NS_FATAL_ERROR ("Unsupported mesh action");
+      NS_FATAL_ERROR("Unknown mesh peering management action code");
       retval.selfProtectedAction = PEER_LINK_OPEN; /* quiet compiler */
     }
+    break;
+
+  case MESH:
+    switch (m_actionValue)
+    {
+    case LINK_METRIC_REPORT:
+      retval.meshAction = LINK_METRIC_REPORT;
+      break;
+    case PATH_SELECTION:
+      retval.meshAction = PATH_SELECTION;
+      break;
+    case PORTAL_ANNOUNCEMENT:
+      retval.meshAction = PORTAL_ANNOUNCEMENT;
+      break;
+    case CONGESTION_CONTROL_NOTIFICATION:
+      retval.meshAction = CONGESTION_CONTROL_NOTIFICATION;
+      break;
+    case MDA_SETUP_REQUEST:
+      retval.meshAction = MDA_SETUP_REQUEST;
+      break;
+    case MDA_SETUP_REPLY:
+      retval.meshAction = MDA_SETUP_REPLY;
+      break;
+    case MDAOP_ADVERTISMENT_REQUEST:
+      retval.meshAction = MDAOP_ADVERTISMENT_REQUEST;
+      break;
+    case MDAOP_ADVERTISMENTS:
+      retval.meshAction = MDAOP_ADVERTISMENTS;
+      break;
+    case MDAOP_SET_TEARDOWN:
+      retval.meshAction = MDAOP_SET_TEARDOWN;
+      break;
+    case TBTT_ADJUSTMENT_REQUEST:
+      retval.meshAction = TBTT_ADJUSTMENT_REQUEST;
+      break;
+    case TBTT_ADJUSTMENT_RESPONSE:
+      retval.meshAction = TBTT_ADJUSTMENT_RESPONSE;
+      break;
+    default:
+      NS_FATAL_ERROR("Unknown mesh peering management action code");
+      retval.selfProtectedAction = PEER_LINK_OPEN; /* quiet compiler */
+    }
+    break;
+
+  case MULTIHOP: // not yet supported
+    switch (m_actionValue)
+    {
+    case PROXY_UPDATE: // not used so far
+      retval.multihopAction = PROXY_UPDATE;
+      break;
+    case PROXY_UPDATE_CONFIRMATION: // not used so far
+      retval.multihopAction = PROXY_UPDATE;
+      break;
+    default:
+      NS_FATAL_ERROR("Unknown mesh peering management action code");
+      retval.selfProtectedAction = PEER_LINK_OPEN; /* quiet compiler */
+    }
+    break;
+  default:
+    NS_FATAL_ERROR("Unsupported mesh action");
+    retval.selfProtectedAction = PEER_LINK_OPEN; /* quiet compiler */
+  }
   return retval;
 }
 
-TypeId
-WifiActionHeader::GetTypeId ()
+TypeId WifiActionHeader::GetTypeId()
 {
-  static TypeId tid = TypeId ("ns3::WifiActionHeader")
-                          .SetParent<Header> ()
-                          .SetGroupName ("Wifi")
-                          .AddConstructor<WifiActionHeader> ();
+  static TypeId tid = TypeId("ns3::WifiActionHeader")
+                          .SetParent<Header>()
+                          .SetGroupName("Wifi")
+                          .AddConstructor<WifiActionHeader>();
   return tid;
 }
 
-TypeId
-WifiActionHeader::GetInstanceTypeId () const
+TypeId WifiActionHeader::GetInstanceTypeId() const
 {
-  return GetTypeId ();
+  return GetTypeId();
 }
 
-std::string
-WifiActionHeader::CategoryValueToString (CategoryValue value) const
+std::string WifiActionHeader::CategoryValueToString(CategoryValue value) const
 {
   if (value == BLOCK_ACK)
-    {
-      return "BlockAck";
-    }
+  {
+    return "BlockAck";
+  }
   else if (value == MESH)
-    {
-      return "Mesh";
-    }
+  {
+    return "Mesh";
+  }
   else if (value == SELF_PROTECTED)
-    {
-      return "SelfProtected";
-    }
+  {
+    return "SelfProtected";
+  }
   else if (value == VENDOR_SPECIFIC_ACTION)
-    {
-      return "VendorSpecificAction";
-    }
+  {
+    return "VendorSpecificAction";
+  }
   else
-    {
-      std::ostringstream convert;
-      convert << value;
-      return convert.str ();
-    }
+  {
+    std::ostringstream convert;
+    convert << value;
+    return convert.str();
+  }
 }
 
-std::string
-WifiActionHeader::SelfProtectedActionValueToString (SelfProtectedActionValue value) const
+std::string WifiActionHeader::SelfProtectedActionValueToString(SelfProtectedActionValue value) const
 {
   if (value == PEER_LINK_OPEN)
-    {
-      return "PeerLinkOpen";
-    }
+  {
+    return "PeerLinkOpen";
+  }
   else if (value == PEER_LINK_CONFIRM)
-    {
-      return "PeerLinkConfirm";
-    }
+  {
+    return "PeerLinkConfirm";
+  }
   else if (value == PEER_LINK_CLOSE)
-    {
-      return "PeerLinkClose";
-    }
+  {
+    return "PeerLinkClose";
+  }
   else if (value == GROUP_KEY_INFORM)
-    {
-      return "GroupKeyInform";
-    }
+  {
+    return "GroupKeyInform";
+  }
   else if (value == GROUP_KEY_ACK)
-    {
-      return "GroupKeyAck";
-    }
+  {
+    return "GroupKeyAck";
+  }
   else
-    {
-      std::ostringstream convert;
-      convert << value;
-      return convert.str ();
-    }
+  {
+    std::ostringstream convert;
+    convert << value;
+    return convert.str();
+  }
 }
 
-void
-WifiActionHeader::Print (std::ostream& os) const
+void WifiActionHeader::Print(std::ostream& os) const
 {
-  os << "category=" << CategoryValueToString ((CategoryValue)m_category)
-     << ", value=" << SelfProtectedActionValueToString ((SelfProtectedActionValue)m_actionValue);
+  os << "category=" << CategoryValueToString((CategoryValue)m_category)
+     << ", value=" << SelfProtectedActionValueToString((SelfProtectedActionValue)m_actionValue);
 }
 
-uint32_t
-WifiActionHeader::GetSerializedSize () const
+uint32_t WifiActionHeader::GetSerializedSize() const
 {
   return 2;
 }
 
-void
-WifiActionHeader::Serialize (Buffer::Iterator start) const
+void WifiActionHeader::Serialize(Buffer::Iterator start) const
 {
-  start.WriteU8 (m_category);
-  start.WriteU8 (m_actionValue);
+  start.WriteU8(m_category);
+  start.WriteU8(m_actionValue);
 }
 
-uint32_t
-WifiActionHeader::Deserialize (Buffer::Iterator start)
+uint32_t WifiActionHeader::Deserialize(Buffer::Iterator start)
 {
   Buffer::Iterator i = start;
-  m_category = i.ReadU8 ();
-  m_actionValue = i.ReadU8 ();
-  return i.GetDistanceFrom (start);
+  m_category = i.ReadU8();
+  m_actionValue = i.ReadU8();
+  return i.GetDistanceFrom(start);
 }
 
 /***************************************************
  *                 ADDBARequest
  ****************************************************/
 
-NS_OBJECT_ENSURE_REGISTERED (MgtAddBaRequestHeader);
+NS_OBJECT_ENSURE_REGISTERED(MgtAddBaRequestHeader);
 
-MgtAddBaRequestHeader::MgtAddBaRequestHeader ()
-    : m_dialogToken (1),
-      m_amsduSupport (1),
-      m_bufferSize (0)
+MgtAddBaRequestHeader::MgtAddBaRequestHeader()
+    : m_dialogToken(1),
+      m_amsduSupport(1),
+      m_bufferSize(0)
 {
 }
 
-TypeId
-MgtAddBaRequestHeader::GetTypeId (void)
+TypeId MgtAddBaRequestHeader::GetTypeId(void)
 {
-  static TypeId tid = TypeId ("ns3::MgtAddBaRequestHeader")
-                          .SetParent<Header> ()
-                          .SetGroupName ("Wifi")
-                          .AddConstructor<MgtAddBaRequestHeader> ();
+  static TypeId tid = TypeId("ns3::MgtAddBaRequestHeader")
+                          .SetParent<Header>()
+                          .SetGroupName("Wifi")
+                          .AddConstructor<MgtAddBaRequestHeader>();
   return tid;
 }
 
-TypeId
-MgtAddBaRequestHeader::GetInstanceTypeId (void) const
+TypeId MgtAddBaRequestHeader::GetInstanceTypeId(void) const
 {
-  return GetTypeId ();
+  return GetTypeId();
 }
 
-void
-MgtAddBaRequestHeader::Print (std::ostream& os) const
+void MgtAddBaRequestHeader::Print(std::ostream& os) const
 {
 }
 
-uint32_t
-MgtAddBaRequestHeader::GetSerializedSize (void) const
+uint32_t MgtAddBaRequestHeader::GetSerializedSize(void) const
 {
   uint32_t size = 0;
   size += 1; // Dialog token
@@ -1868,120 +1657,102 @@ MgtAddBaRequestHeader::GetSerializedSize (void) const
   return size;
 }
 
-void
-MgtAddBaRequestHeader::Serialize (Buffer::Iterator start) const
+void MgtAddBaRequestHeader::Serialize(Buffer::Iterator start) const
 {
   Buffer::Iterator i = start;
-  i.WriteU8 (m_dialogToken);
-  i.WriteHtolsbU16 (GetParameterSet ());
-  i.WriteHtolsbU16 (m_timeoutValue);
-  i.WriteHtolsbU16 (GetStartingSequenceControl ());
+  i.WriteU8(m_dialogToken);
+  i.WriteHtolsbU16(GetParameterSet());
+  i.WriteHtolsbU16(m_timeoutValue);
+  i.WriteHtolsbU16(GetStartingSequenceControl());
 }
 
-uint32_t
-MgtAddBaRequestHeader::Deserialize (Buffer::Iterator start)
+uint32_t MgtAddBaRequestHeader::Deserialize(Buffer::Iterator start)
 {
   Buffer::Iterator i = start;
-  m_dialogToken = i.ReadU8 ();
-  SetParameterSet (i.ReadLsbtohU16 ());
-  m_timeoutValue = i.ReadLsbtohU16 ();
-  SetStartingSequenceControl (i.ReadLsbtohU16 ());
-  return i.GetDistanceFrom (start);
+  m_dialogToken = i.ReadU8();
+  SetParameterSet(i.ReadLsbtohU16());
+  m_timeoutValue = i.ReadLsbtohU16();
+  SetStartingSequenceControl(i.ReadLsbtohU16());
+  return i.GetDistanceFrom(start);
 }
 
-void
-MgtAddBaRequestHeader::SetDelayedBlockAck ()
+void MgtAddBaRequestHeader::SetDelayedBlockAck()
 {
   m_policy = 0;
 }
 
-void
-MgtAddBaRequestHeader::SetImmediateBlockAck ()
+void MgtAddBaRequestHeader::SetImmediateBlockAck()
 {
   m_policy = 1;
 }
 
-void
-MgtAddBaRequestHeader::SetTid (uint8_t tid)
+void MgtAddBaRequestHeader::SetTid(uint8_t tid)
 {
-  NS_ASSERT (tid < 16);
+  NS_ASSERT(tid < 16);
   m_tid = tid;
 }
 
-void
-MgtAddBaRequestHeader::SetTimeout (uint16_t timeout)
+void MgtAddBaRequestHeader::SetTimeout(uint16_t timeout)
 {
   m_timeoutValue = timeout;
 }
 
-void
-MgtAddBaRequestHeader::SetBufferSize (uint16_t size)
+void MgtAddBaRequestHeader::SetBufferSize(uint16_t size)
 {
   m_bufferSize = size;
 }
 
-void
-MgtAddBaRequestHeader::SetStartingSequence (uint16_t seq)
+void MgtAddBaRequestHeader::SetStartingSequence(uint16_t seq)
 {
   m_startingSeq = seq;
 }
 
-void
-MgtAddBaRequestHeader::SetStartingSequenceControl (uint16_t seqControl)
+void MgtAddBaRequestHeader::SetStartingSequenceControl(uint16_t seqControl)
 {
   m_startingSeq = (seqControl >> 4) & 0x0fff;
 }
 
-void
-MgtAddBaRequestHeader::SetAmsduSupport (bool supported)
+void MgtAddBaRequestHeader::SetAmsduSupport(bool supported)
 {
   m_amsduSupport = supported;
 }
 
-uint8_t
-MgtAddBaRequestHeader::GetTid (void) const
+uint8_t MgtAddBaRequestHeader::GetTid(void) const
 {
   return m_tid;
 }
 
-bool
-MgtAddBaRequestHeader::IsImmediateBlockAck (void) const
+bool MgtAddBaRequestHeader::IsImmediateBlockAck(void) const
 {
   return m_policy == 1;
 }
 
-uint16_t
-MgtAddBaRequestHeader::GetTimeout (void) const
+uint16_t MgtAddBaRequestHeader::GetTimeout(void) const
 {
   return m_timeoutValue;
 }
 
-uint16_t
-MgtAddBaRequestHeader::GetBufferSize (void) const
+uint16_t MgtAddBaRequestHeader::GetBufferSize(void) const
 {
   return m_bufferSize;
 }
 
-bool
-MgtAddBaRequestHeader::IsAmsduSupported (void) const
+bool MgtAddBaRequestHeader::IsAmsduSupported(void) const
 {
   return m_amsduSupport == 1;
 }
 
-uint16_t
-MgtAddBaRequestHeader::GetStartingSequence (void) const
+uint16_t MgtAddBaRequestHeader::GetStartingSequence(void) const
 {
   return m_startingSeq;
 }
 
-uint16_t
-MgtAddBaRequestHeader::GetStartingSequenceControl (void) const
+uint16_t MgtAddBaRequestHeader::GetStartingSequenceControl(void) const
 {
   return (m_startingSeq << 4) & 0xfff0;
 }
 
-uint16_t
-MgtAddBaRequestHeader::GetParameterSet (void) const
+uint16_t MgtAddBaRequestHeader::GetParameterSet(void) const
 {
   uint16_t res = 0;
   res |= m_amsduSupport;
@@ -1991,8 +1762,7 @@ MgtAddBaRequestHeader::GetParameterSet (void) const
   return res;
 }
 
-void
-MgtAddBaRequestHeader::SetParameterSet (uint16_t params)
+void MgtAddBaRequestHeader::SetParameterSet(uint16_t params)
 {
   m_amsduSupport = (params)&0x01;
   m_policy = (params >> 1) & 0x01;
@@ -2004,150 +1774,130 @@ MgtAddBaRequestHeader::SetParameterSet (uint16_t params)
  *                 ADDBAResponse
  ****************************************************/
 
-NS_OBJECT_ENSURE_REGISTERED (MgtAddBaResponseHeader);
+NS_OBJECT_ENSURE_REGISTERED(MgtAddBaResponseHeader);
 
-MgtAddBaResponseHeader::MgtAddBaResponseHeader ()
-    : m_dialogToken (1),
-      m_amsduSupport (1),
-      m_bufferSize (0)
+MgtAddBaResponseHeader::MgtAddBaResponseHeader()
+    : m_dialogToken(1),
+      m_amsduSupport(1),
+      m_bufferSize(0)
 {
 }
 
-TypeId
-MgtAddBaResponseHeader::GetTypeId ()
+TypeId MgtAddBaResponseHeader::GetTypeId()
 {
-  static TypeId tid = TypeId ("ns3::MgtAddBaResponseHeader")
-                          .SetParent<Header> ()
-                          .SetGroupName ("Wifi")
-                          .AddConstructor<MgtAddBaResponseHeader> ();
+  static TypeId tid = TypeId("ns3::MgtAddBaResponseHeader")
+                          .SetParent<Header>()
+                          .SetGroupName("Wifi")
+                          .AddConstructor<MgtAddBaResponseHeader>();
   return tid;
 }
 
-TypeId
-MgtAddBaResponseHeader::GetInstanceTypeId (void) const
+TypeId MgtAddBaResponseHeader::GetInstanceTypeId(void) const
 {
-  return GetTypeId ();
+  return GetTypeId();
 }
 
-void
-MgtAddBaResponseHeader::Print (std::ostream& os) const
+void MgtAddBaResponseHeader::Print(std::ostream& os) const
 {
   os << "status code=" << m_code;
 }
 
-uint32_t
-MgtAddBaResponseHeader::GetSerializedSize (void) const
+uint32_t MgtAddBaResponseHeader::GetSerializedSize(void) const
 {
   uint32_t size = 0;
-  size += 1;                           // Dialog token
-  size += m_code.GetSerializedSize (); // Status code
-  size += 2;                           // Block ack parameter set
-  size += 2;                           // Block ack timeout value
+  size += 1;                          // Dialog token
+  size += m_code.GetSerializedSize(); // Status code
+  size += 2;                          // Block ack parameter set
+  size += 2;                          // Block ack timeout value
   return size;
 }
 
-void
-MgtAddBaResponseHeader::Serialize (Buffer::Iterator start) const
+void MgtAddBaResponseHeader::Serialize(Buffer::Iterator start) const
 {
   Buffer::Iterator i = start;
-  i.WriteU8 (m_dialogToken);
-  i = m_code.Serialize (i);
-  i.WriteHtolsbU16 (GetParameterSet ());
-  i.WriteHtolsbU16 (m_timeoutValue);
+  i.WriteU8(m_dialogToken);
+  i = m_code.Serialize(i);
+  i.WriteHtolsbU16(GetParameterSet());
+  i.WriteHtolsbU16(m_timeoutValue);
 }
 
-uint32_t
-MgtAddBaResponseHeader::Deserialize (Buffer::Iterator start)
+uint32_t MgtAddBaResponseHeader::Deserialize(Buffer::Iterator start)
 {
   Buffer::Iterator i = start;
-  m_dialogToken = i.ReadU8 ();
-  i = m_code.Deserialize (i);
-  SetParameterSet (i.ReadLsbtohU16 ());
-  m_timeoutValue = i.ReadLsbtohU16 ();
-  return i.GetDistanceFrom (start);
+  m_dialogToken = i.ReadU8();
+  i = m_code.Deserialize(i);
+  SetParameterSet(i.ReadLsbtohU16());
+  m_timeoutValue = i.ReadLsbtohU16();
+  return i.GetDistanceFrom(start);
 }
 
-void
-MgtAddBaResponseHeader::SetDelayedBlockAck ()
+void MgtAddBaResponseHeader::SetDelayedBlockAck()
 {
   m_policy = 0;
 }
 
-void
-MgtAddBaResponseHeader::SetImmediateBlockAck ()
+void MgtAddBaResponseHeader::SetImmediateBlockAck()
 {
   m_policy = 1;
 }
 
-void
-MgtAddBaResponseHeader::SetTid (uint8_t tid)
+void MgtAddBaResponseHeader::SetTid(uint8_t tid)
 {
-  NS_ASSERT (tid < 16);
+  NS_ASSERT(tid < 16);
   m_tid = tid;
 }
 
-void
-MgtAddBaResponseHeader::SetTimeout (uint16_t timeout)
+void MgtAddBaResponseHeader::SetTimeout(uint16_t timeout)
 {
   m_timeoutValue = timeout;
 }
 
-void
-MgtAddBaResponseHeader::SetBufferSize (uint16_t size)
+void MgtAddBaResponseHeader::SetBufferSize(uint16_t size)
 {
   m_bufferSize = size;
 }
 
-void
-MgtAddBaResponseHeader::SetStatusCode (StatusCode code)
+void MgtAddBaResponseHeader::SetStatusCode(StatusCode code)
 {
   m_code = code;
 }
 
-void
-MgtAddBaResponseHeader::SetAmsduSupport (bool supported)
+void MgtAddBaResponseHeader::SetAmsduSupport(bool supported)
 {
   m_amsduSupport = supported;
 }
 
-StatusCode
-MgtAddBaResponseHeader::GetStatusCode (void) const
+StatusCode MgtAddBaResponseHeader::GetStatusCode(void) const
 {
   return m_code;
 }
 
-uint8_t
-MgtAddBaResponseHeader::GetTid (void) const
+uint8_t MgtAddBaResponseHeader::GetTid(void) const
 {
   return m_tid;
 }
 
-bool
-MgtAddBaResponseHeader::IsImmediateBlockAck (void) const
+bool MgtAddBaResponseHeader::IsImmediateBlockAck(void) const
 {
   return m_policy == 1;
 }
 
-uint16_t
-MgtAddBaResponseHeader::GetTimeout (void) const
+uint16_t MgtAddBaResponseHeader::GetTimeout(void) const
 {
   return m_timeoutValue;
 }
 
-uint16_t
-MgtAddBaResponseHeader::GetBufferSize (void) const
+uint16_t MgtAddBaResponseHeader::GetBufferSize(void) const
 {
   return m_bufferSize;
 }
 
-bool
-MgtAddBaResponseHeader::IsAmsduSupported (void) const
+bool MgtAddBaResponseHeader::IsAmsduSupported(void) const
 {
   return m_amsduSupport == 1;
 }
 
-uint16_t
-MgtAddBaResponseHeader::GetParameterSet (void) const
+uint16_t MgtAddBaResponseHeader::GetParameterSet(void) const
 {
   uint16_t res = 0;
   res |= m_amsduSupport;
@@ -2157,8 +1907,7 @@ MgtAddBaResponseHeader::GetParameterSet (void) const
   return res;
 }
 
-void
-MgtAddBaResponseHeader::SetParameterSet (uint16_t params)
+void MgtAddBaResponseHeader::SetParameterSet(uint16_t params)
 {
   m_amsduSupport = (params)&0x01;
   m_policy = (params >> 1) & 0x01;
@@ -2170,36 +1919,32 @@ MgtAddBaResponseHeader::SetParameterSet (uint16_t params)
  *                     DelBa
  ****************************************************/
 
-NS_OBJECT_ENSURE_REGISTERED (MgtDelBaHeader);
+NS_OBJECT_ENSURE_REGISTERED(MgtDelBaHeader);
 
-MgtDelBaHeader::MgtDelBaHeader ()
-    : m_reasonCode (1)
+MgtDelBaHeader::MgtDelBaHeader()
+    : m_reasonCode(1)
 {
 }
 
-TypeId
-MgtDelBaHeader::GetTypeId (void)
+TypeId MgtDelBaHeader::GetTypeId(void)
 {
-  static TypeId tid = TypeId ("ns3::MgtDelBaHeader")
-                          .SetParent<Header> ()
-                          .SetGroupName ("Wifi")
-                          .AddConstructor<MgtDelBaHeader> ();
+  static TypeId tid = TypeId("ns3::MgtDelBaHeader")
+                          .SetParent<Header>()
+                          .SetGroupName("Wifi")
+                          .AddConstructor<MgtDelBaHeader>();
   return tid;
 }
 
-TypeId
-MgtDelBaHeader::GetInstanceTypeId (void) const
+TypeId MgtDelBaHeader::GetInstanceTypeId(void) const
 {
-  return GetTypeId ();
+  return GetTypeId();
 }
 
-void
-MgtDelBaHeader::Print (std::ostream& os) const
+void MgtDelBaHeader::Print(std::ostream& os) const
 {
 }
 
-uint32_t
-MgtDelBaHeader::GetSerializedSize (void) const
+uint32_t MgtDelBaHeader::GetSerializedSize(void) const
 {
   uint32_t size = 0;
   size += 2; // DelBa parameter set
@@ -2207,58 +1952,50 @@ MgtDelBaHeader::GetSerializedSize (void) const
   return size;
 }
 
-void
-MgtDelBaHeader::Serialize (Buffer::Iterator start) const
+void MgtDelBaHeader::Serialize(Buffer::Iterator start) const
 {
   Buffer::Iterator i = start;
-  i.WriteHtolsbU16 (GetParameterSet ());
-  i.WriteHtolsbU16 (m_reasonCode);
+  i.WriteHtolsbU16(GetParameterSet());
+  i.WriteHtolsbU16(m_reasonCode);
 }
 
-uint32_t
-MgtDelBaHeader::Deserialize (Buffer::Iterator start)
+uint32_t MgtDelBaHeader::Deserialize(Buffer::Iterator start)
 {
   Buffer::Iterator i = start;
-  SetParameterSet (i.ReadLsbtohU16 ());
-  m_reasonCode = i.ReadLsbtohU16 ();
-  return i.GetDistanceFrom (start);
+  SetParameterSet(i.ReadLsbtohU16());
+  m_reasonCode = i.ReadLsbtohU16();
+  return i.GetDistanceFrom(start);
 }
 
-bool
-MgtDelBaHeader::IsByOriginator (void) const
+bool MgtDelBaHeader::IsByOriginator(void) const
 {
   return m_initiator == 1;
 }
 
-uint8_t
-MgtDelBaHeader::GetTid (void) const
+uint8_t MgtDelBaHeader::GetTid(void) const
 {
-  NS_ASSERT (m_tid < 16);
-  uint8_t tid = static_cast<uint8_t> (m_tid);
+  NS_ASSERT(m_tid < 16);
+  uint8_t tid = static_cast<uint8_t>(m_tid);
   return tid;
 }
 
-void
-MgtDelBaHeader::SetByOriginator (void)
+void MgtDelBaHeader::SetByOriginator(void)
 {
   m_initiator = 1;
 }
 
-void
-MgtDelBaHeader::SetByRecipient (void)
+void MgtDelBaHeader::SetByRecipient(void)
 {
   m_initiator = 0;
 }
 
-void
-MgtDelBaHeader::SetTid (uint8_t tid)
+void MgtDelBaHeader::SetTid(uint8_t tid)
 {
-  NS_ASSERT (tid < 16);
-  m_tid = static_cast<uint16_t> (tid);
+  NS_ASSERT(tid < 16);
+  m_tid = static_cast<uint16_t>(tid);
 }
 
-uint16_t
-MgtDelBaHeader::GetParameterSet (void) const
+uint16_t MgtDelBaHeader::GetParameterSet(void) const
 {
   uint16_t res = 0;
   res |= m_initiator << 11;
@@ -2266,8 +2003,7 @@ MgtDelBaHeader::GetParameterSet (void) const
   return res;
 }
 
-void
-MgtDelBaHeader::SetParameterSet (uint16_t params)
+void MgtDelBaHeader::SetParameterSet(uint16_t params)
 {
   m_initiator = (params >> 11) & 0x01;
   m_tid = (params >> 12) & 0x0f;

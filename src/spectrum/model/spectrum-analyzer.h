@@ -48,53 +48,53 @@ namespace ns3
 class SpectrumAnalyzer : public SpectrumPhy
 {
 public:
-  SpectrumAnalyzer ();
-  virtual ~SpectrumAnalyzer ();
+  SpectrumAnalyzer();
+  virtual ~SpectrumAnalyzer();
 
   /**
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
   // inherited from SpectrumPhy
-  void SetChannel (Ptr<SpectrumChannel> c);
-  void SetMobility (Ptr<MobilityModel> m);
-  void SetDevice (Ptr<NetDevice> d);
-  Ptr<MobilityModel> GetMobility () const;
-  Ptr<NetDevice> GetDevice () const;
-  Ptr<const SpectrumModel> GetRxSpectrumModel () const;
-  Ptr<Object> GetAntenna () const;
-  void StartRx (Ptr<SpectrumSignalParameters> params);
+  void SetChannel(Ptr<SpectrumChannel> c);
+  void SetMobility(Ptr<MobilityModel> m);
+  void SetDevice(Ptr<NetDevice> d);
+  Ptr<MobilityModel> GetMobility() const;
+  Ptr<NetDevice> GetDevice() const;
+  Ptr<const SpectrumModel> GetRxSpectrumModel() const;
+  Ptr<Object> GetAntenna() const;
+  void StartRx(Ptr<SpectrumSignalParameters> params);
 
   /**
    * Set the spectrum model used by the SpectrumAnalyzer to represent incoming signals
    *
    * @param m the Rx Spectrum model
    */
-  void SetRxSpectrumModel (Ptr<SpectrumModel> m);
+  void SetRxSpectrumModel(Ptr<SpectrumModel> m);
 
   /**
    * Set the AntennaModel to be used
    *
    * \param a the Antenna Model
    */
-  void SetAntenna (Ptr<AntennaModel> a);
+  void SetAntenna(Ptr<AntennaModel> a);
 
   /**
    * Start the spectrum analyzer
    *
    */
-  virtual void Start ();
+  virtual void Start();
 
   /**
    * Stop the spectrum analyzer
    *
    */
-  virtual void Stop ();
+  virtual void Stop();
 
 protected:
-  void DoDispose ();
+  void DoDispose();
 
 private:
   Ptr<MobilityModel> m_mobility;  //!< Pointer to the mobility model
@@ -107,22 +107,22 @@ private:
    *
    * This function is called periodically.
    */
-  virtual void GenerateReport ();
+  virtual void GenerateReport();
 
   /**
    * Adds a signal to the data collected.
    * \param psd signal to add
    */
-  void AddSignal (Ptr<const SpectrumValue> psd);
+  void AddSignal(Ptr<const SpectrumValue> psd);
   /**
    * Removes a signal to the data collected.
    * \param psd signal to subtract
    */
-  void SubtractSignal (Ptr<const SpectrumValue> psd);
+  void SubtractSignal(Ptr<const SpectrumValue> psd);
   /**
    * Updates the data about the received Energy
    */
-  void UpdateEnergyReceivedSoFar ();
+  void UpdateEnergyReceivedSoFar();
 
   Ptr<SpectrumModel> m_spectrumModel;           //!< Spectrum model
   Ptr<SpectrumValue> m_sumPowerSpectralDensity; //!< Sum of the received PSD

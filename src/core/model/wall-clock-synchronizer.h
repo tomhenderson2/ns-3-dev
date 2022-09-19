@@ -73,12 +73,12 @@ public:
    * Get the registered TypeId for this class.
    * @returns The TypeId.
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
   /** Constructor. */
-  WallClockSynchronizer ();
+  WallClockSynchronizer();
   /** Destructor. */
-  virtual ~WallClockSynchronizer ();
+  virtual ~WallClockSynchronizer();
 
   /** Conversion constant between &mu;s and ns. */
   static const uint64_t US_PER_NS = (uint64_t)1000;
@@ -100,7 +100,7 @@ protected:
    * @returns @c true if we reached the target time,
    *          @c false if we returned because the condition was set.
    */
-  bool SpinWait (uint64_t ns);
+  bool SpinWait(uint64_t ns);
   /**
    * Put our process to sleep for some number of nanoseconds.
    *
@@ -125,18 +125,18 @@ protected:
    * @returns @c true if we reached the target time,
    *          @c false if we returned because the condition was set.
    */
-  bool SleepWait (uint64_t ns);
+  bool SleepWait(uint64_t ns);
 
   // Inherited from Synchronizer
-  virtual void DoSetOrigin (uint64_t ns);
-  virtual bool DoRealtime (void);
-  virtual uint64_t DoGetCurrentRealtime (void);
-  virtual bool DoSynchronize (uint64_t nsCurrent, uint64_t nsDelay);
-  virtual void DoSignal (void);
-  virtual void DoSetCondition (bool cond);
-  virtual int64_t DoGetDrift (uint64_t ns);
-  virtual void DoEventStart (void);
-  virtual uint64_t DoEventEnd (void);
+  virtual void DoSetOrigin(uint64_t ns);
+  virtual bool DoRealtime(void);
+  virtual uint64_t DoGetCurrentRealtime(void);
+  virtual bool DoSynchronize(uint64_t nsCurrent, uint64_t nsDelay);
+  virtual void DoSignal(void);
+  virtual void DoSetCondition(bool cond);
+  virtual int64_t DoGetDrift(uint64_t ns);
+  virtual void DoEventStart(void);
+  virtual uint64_t DoEventEnd(void);
 
   /**
    * @brief Compute a correction to the nominal delay to account for
@@ -147,20 +147,20 @@ protected:
    * nanosecond units).
    * @returns The corrected delay.
    */
-  uint64_t DriftCorrect (uint64_t nsNow, uint64_t nsDelay);
+  uint64_t DriftCorrect(uint64_t nsNow, uint64_t nsDelay);
 
   /**
    * @brief Get the current absolute real time (in ns since the epoch).
    *
    * @returns The current real time, in ns.
    */
-  uint64_t GetRealtime (void);
+  uint64_t GetRealtime(void);
   /**
    * @brief Get the current normalized real time, in ns.
    *
    * @returns The current normalized real time, in ns.
    */
-  uint64_t GetNormalizedRealtime (void);
+  uint64_t GetNormalizedRealtime(void);
 
   /** Size of the system clock tick, as reported by @c clock_getres, in ns. */
   uint64_t m_jiffy;

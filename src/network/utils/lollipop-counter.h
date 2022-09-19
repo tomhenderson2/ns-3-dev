@@ -74,10 +74,10 @@ public:
    * The Sequence Window is set to the default value.
    * The initial value is set to the maximum counter value minus the Sequence Window plus one.
    */
-  LollipopCounter ()
+  LollipopCounter()
   {
-    NS_ABORT_MSG_UNLESS (std::is_unsigned<T>::value,
-                         "Lollipop counters must be defined on unsigned integer types");
+    NS_ABORT_MSG_UNLESS(std::is_unsigned<T>::value,
+                        "Lollipop counters must be defined on unsigned integer types");
 
     uint16_t numberofDigits = std::numeric_limits<T>::digits;
     m_sequenceWindow = 1 << (numberofDigits / 2);
@@ -93,7 +93,7 @@ public:
    * \param val the initial value of the Lollipop Counter
    * \tparam T \deduced The type being used for the counter.
    */
-  LollipopCounter (T val)
+  LollipopCounter(T val)
   {
     uint16_t numberofDigits = std::numeric_limits<T>::digits;
     m_sequenceWindow = 1 << (numberofDigits / 2);
@@ -107,8 +107,7 @@ public:
    * \param [in] o Value to assign to this LollipopCounter.
    * \returns This LollipopCounter.
    */
-  inline LollipopCounter&
-  operator= (const LollipopCounter& o)
+  inline LollipopCounter& operator=(const LollipopCounter& o)
   {
     m_value = o.m_value;
     return *this;
@@ -117,8 +116,7 @@ public:
   /**
    * Resets the counter to its initial value.
    */
-  void
-  Reset ()
+  void Reset()
   {
     m_value = (m_maxValue - m_sequenceWindow) + 1;
   }
@@ -132,12 +130,11 @@ public:
    *
    * \param numberOfBits number of bits to use in the Sequence Window
    */
-  void
-  SetSequenceWindowSize (uint16_t numberOfBits)
+  void SetSequenceWindowSize(uint16_t numberOfBits)
   {
     uint16_t numberofDigits = std::numeric_limits<T>::digits;
 
-    NS_ABORT_MSG_IF (
+    NS_ABORT_MSG_IF(
         numberOfBits >= numberofDigits,
         "The size of the Sequence Window should be less than the counter size (which is "
             << +m_maxValue << ")");
@@ -161,22 +158,21 @@ public:
    * \param val counter to compare
    * \returns true if the counters are comparable.
    */
-  bool
-  IsComparable (const LollipopCounter& val) const
+  bool IsComparable(const LollipopCounter& val) const
   {
-    NS_ABORT_MSG_IF (m_sequenceWindow != val.m_sequenceWindow,
-                     "Can not compare two Lollipop Counters with different sequence windows");
+    NS_ABORT_MSG_IF(m_sequenceWindow != val.m_sequenceWindow,
+                    "Can not compare two Lollipop Counters with different sequence windows");
 
-    if ((m_value <= m_circularRegion && val.m_value <= m_circularRegion)
-        || (m_value > m_circularRegion && val.m_value > m_circularRegion))
+    if ((m_value <= m_circularRegion && val.m_value <= m_circularRegion) ||
+        (m_value > m_circularRegion && val.m_value > m_circularRegion))
+    {
+      // They are desynchronized - comparison is impossible.
+      T absDiff = AbsoluteMagnitudeOfDifference(val);
+      if (absDiff > m_sequenceWindow)
       {
-        // They are desynchronized - comparison is impossible.
-        T absDiff = AbsoluteMagnitudeOfDifference (val);
-        if (absDiff > m_sequenceWindow)
-          {
-            return false;
-          }
+        return false;
       }
+    }
     return true;
   }
 
@@ -185,13 +181,12 @@ public:
    *
    * \returns true if a counter is in its starting region.
    */
-  bool
-  IsInit () const
+  bool IsInit() const
   {
     if (m_value > m_circularRegion)
-      {
-        return true;
-      }
+    {
+      return true;
+    }
     return false;
   }
 
@@ -201,16 +196,15 @@ public:
    * \param [in] rhs Right hand argument
    * \return The result of the operator.
    */
-  friend bool
-  operator== (const LollipopCounter& lhs, const LollipopCounter& rhs)
+  friend bool operator==(const LollipopCounter& lhs, const LollipopCounter& rhs)
   {
-    NS_ABORT_MSG_IF (lhs.m_sequenceWindow != rhs.m_sequenceWindow,
-                     "Can not compare two Lollipop Counters with different sequence windows");
+    NS_ABORT_MSG_IF(lhs.m_sequenceWindow != rhs.m_sequenceWindow,
+                    "Can not compare two Lollipop Counters with different sequence windows");
 
     if (lhs.m_value == rhs.m_value)
-      {
-        return true;
-      }
+    {
+      return true;
+    }
     return false;
   }
 
@@ -220,77 +214,76 @@ public:
    * \param [in] rhs Right hand argument
    * \return The result of the operator.
    */
-  friend bool
-  operator> (const LollipopCounter& lhs, const LollipopCounter& rhs)
+  friend bool operator>(const LollipopCounter& lhs, const LollipopCounter& rhs)
   {
-    NS_ABORT_MSG_IF (lhs.m_sequenceWindow != rhs.m_sequenceWindow,
-                     "Can not compare two Lollipop Counters with different sequence windows");
+    NS_ABORT_MSG_IF(lhs.m_sequenceWindow != rhs.m_sequenceWindow,
+                    "Can not compare two Lollipop Counters with different sequence windows");
 
     if (lhs.m_value == rhs.m_value)
+    {
+      return false;
+    }
+
+    if ((lhs.m_value <= m_circularRegion && rhs.m_value <= m_circularRegion) ||
+        (lhs.m_value > m_circularRegion && rhs.m_value > m_circularRegion))
+    {
+      // both counters are in the same region
+
+      T absDiff = lhs.AbsoluteMagnitudeOfDifference(rhs);
+      if (absDiff > lhs.m_sequenceWindow)
       {
+        // They are desynchronized - comparison is impossible.
+        // return false because we can not return anything else.
         return false;
       }
 
-    if ((lhs.m_value <= m_circularRegion && rhs.m_value <= m_circularRegion)
-        || (lhs.m_value > m_circularRegion && rhs.m_value > m_circularRegion))
-      {
-        // both counters are in the same region
-
-        T absDiff = lhs.AbsoluteMagnitudeOfDifference (rhs);
-        if (absDiff > lhs.m_sequenceWindow)
-          {
-            // They are desynchronized - comparison is impossible.
-            // return false because we can not return anything else.
-            return false;
-          }
-
-        // They are synchronized - comparison according to RFC1982.
-        T serialRegion = ((m_circularRegion >> 1) + 1);
-        return (((lhs.m_value < rhs.m_value) && ((rhs.m_value - lhs.m_value) > serialRegion))
-                || ((lhs.m_value > rhs.m_value) && ((lhs.m_value - rhs.m_value) < serialRegion)));
-      }
+      // They are synchronized - comparison according to RFC1982.
+      T serialRegion = ((m_circularRegion >> 1) + 1);
+      return (((lhs.m_value < rhs.m_value) && ((rhs.m_value - lhs.m_value) > serialRegion)) ||
+              ((lhs.m_value > rhs.m_value) && ((lhs.m_value - rhs.m_value) < serialRegion)));
+    }
 
     // One counter is in the "high" region and the other is in the in the "lower" region
     bool lhsIsHigher;
     T difference;
 
     if (lhs.m_value > m_circularRegion && rhs.m_value <= m_circularRegion)
-      {
-        lhsIsHigher = true;
-        // this is guaranteed to be positive and between [1...m_lollipopMaxValue].
-        difference = lhs.m_value - rhs.m_value;
-      }
+    {
+      lhsIsHigher = true;
+      // this is guaranteed to be positive and between [1...m_lollipopMaxValue].
+      difference = lhs.m_value - rhs.m_value;
+    }
     else
-      {
-        lhsIsHigher = false;
-        // this is guaranteed to be positive and between [1...m_lollipopMaxValue].
-        difference = rhs.m_value - lhs.m_value;
-      }
+    {
+      lhsIsHigher = false;
+      // this is guaranteed to be positive and between [1...m_lollipopMaxValue].
+      difference = rhs.m_value - lhs.m_value;
+    }
 
-    T distance = (m_maxValue - difference)
-                 + 1; // this is guaranteed to be positive and between [1...m_lollipopMaxValue].
+    T distance = (m_maxValue - difference) +
+                 1; // this is guaranteed to be positive and between [1...m_lollipopMaxValue].
     if (distance > lhs.m_sequenceWindow)
+    {
+      if (lhsIsHigher)
       {
-        if (lhsIsHigher)
-          {
-            return true;
-          }
-        else
-          {
-            return false;
-          }
+        return true;
       }
+      else
+      {
+        return false;
+      }
+    }
     else
+    {
+      if (lhsIsHigher)
       {
-        if (lhsIsHigher)
-          {
-            return false;
-          }
-        else
-          {
-            return true;
-          }
+        return false;
       }
+      else
+      {
+        return true;
+      }
+    }
 
     // this should never be reached.
     return false;
@@ -302,22 +295,21 @@ public:
    * \param [in] rhs Right hand argument
    * \return The result of the operator.
    */
-  friend bool
-  operator<(const LollipopCounter& lhs, const LollipopCounter& rhs)
+  friend bool operator<(const LollipopCounter& lhs, const LollipopCounter& rhs)
   {
-    if (!lhs.IsComparable (rhs))
-      {
-        return false;
-      }
+    if (!lhs.IsComparable(rhs))
+    {
+      return false;
+    }
 
     if (lhs > rhs)
-      {
-        return false;
-      }
+    {
+      return false;
+    }
     else if (lhs == rhs)
-      {
-        return false;
-      }
+    {
+      return false;
+    }
 
     return true;
   }
@@ -327,15 +319,14 @@ public:
    * \param [in] val LollipopCounter to be incremented
    * \return The result of the Prefix increment.
    */
-  friend LollipopCounter
-  operator++ (LollipopCounter& val) // prefix ++
+  friend LollipopCounter operator++(LollipopCounter& val) // prefix ++
   {
     val.m_value++;
 
     if (val.m_value == val.m_circularRegion + 1)
-      {
-        val.m_value = 0;
-      }
+    {
+      val.m_value = 0;
+    }
 
     return val;
   }
@@ -346,8 +337,7 @@ public:
    * \param [in] noop ignored argument (used to mark it as a postfix, blame c++).
    * \return The result of the Postfix increment.
    */
-  friend LollipopCounter
-  operator++ (LollipopCounter& val, int noop) // postfix ++
+  friend LollipopCounter operator++(LollipopCounter& val, int noop) // postfix ++
   {
     LollipopCounter ans = val;
     ++(val); // or just call operator++()
@@ -359,8 +349,7 @@ public:
    *
    * \return the counter value.
    */
-  T
-  GetValue () const
+  T GetValue() const
   {
     return m_value;
   }
@@ -372,8 +361,7 @@ public:
    * \param [in] counter The LollipopCounter to print.
    * \returns The stream.
    */
-  friend std::ostream&
-  operator<< (std::ostream& os, const LollipopCounter& counter)
+  friend std::ostream& operator<<(std::ostream& os, const LollipopCounter& counter)
   {
     os << +counter.m_value;
     return os;
@@ -391,8 +379,7 @@ private:
    *  \param [in] val Counter to compute the difference against
    *  \return The result of the difference.
    */
-  T
-  AbsoluteMagnitudeOfDifference (const LollipopCounter& val) const
+  T AbsoluteMagnitudeOfDifference(const LollipopCounter& val) const
   {
     // useless because it is computed always on counters on their respective regions.
     // Left (commented) for debugging purposes in case there is a code change.
@@ -401,16 +388,16 @@ private:
     //                "Absolute Magnitude Of Difference can be computed only on two values in the
     //                circular region " << +m_value << " - " << +val.m_value);
 
-    T absDiffDirect = std::max (m_value, val.m_value) - std::min (m_value, val.m_value);
-    T absDiffWrapped = (std::min (m_value, val.m_value) + m_circularRegion + 1)
-                       - std::max (m_value, val.m_value);
-    T absDiff = std::min (absDiffDirect, absDiffWrapped);
+    T absDiffDirect = std::max(m_value, val.m_value) - std::min(m_value, val.m_value);
+    T absDiffWrapped =
+        (std::min(m_value, val.m_value) + m_circularRegion + 1) - std::max(m_value, val.m_value);
+    T absDiff = std::min(absDiffDirect, absDiffWrapped);
     return absDiff;
   }
 
   T m_value;          //!< Value of the Lollipop Counter.
   T m_sequenceWindow; //!< Sequence window used for comparing two counters.
-  static constexpr T m_maxValue = std::numeric_limits<T>::max (); //!< Maximum value of the counter.
+  static constexpr T m_maxValue = std::numeric_limits<T>::max(); //!< Maximum value of the counter.
   static constexpr T m_circularRegion = m_maxValue >> 1; //!< Circular region of the counter.
 };
 

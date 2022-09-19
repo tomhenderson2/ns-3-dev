@@ -66,7 +66,7 @@ public:
    * \brief Get the type ID of this class.
    * \return type ID
    */
-  static TypeId GetTypeId ();
+  static TypeId GetTypeId();
 
   /**
    * \brief The protocol number for IPv6 (0x86DD).
@@ -92,55 +92,55 @@ public:
   /**
    * \brief Constructor.
    */
-  Ipv6L3Protocol ();
+  Ipv6L3Protocol();
 
   /**
    * \brief Destructor.
    */
-  virtual ~Ipv6L3Protocol ();
+  virtual ~Ipv6L3Protocol();
 
   // Delete copy constructor and assignment operator to avoid misuse
-  Ipv6L3Protocol (const Ipv6L3Protocol&) = delete;
-  Ipv6L3Protocol& operator= (const Ipv6L3Protocol&) = delete;
+  Ipv6L3Protocol(const Ipv6L3Protocol&) = delete;
+  Ipv6L3Protocol& operator=(const Ipv6L3Protocol&) = delete;
 
   /**
    * \brief Set node associated with this stack.
    * \param node node to set
    */
-  void SetNode (Ptr<Node> node);
+  void SetNode(Ptr<Node> node);
 
-  virtual void Insert (Ptr<IpL4Protocol> protocol);
-  virtual void Insert (Ptr<IpL4Protocol> protocol, uint32_t interfaceIndex);
+  virtual void Insert(Ptr<IpL4Protocol> protocol);
+  virtual void Insert(Ptr<IpL4Protocol> protocol, uint32_t interfaceIndex);
 
-  virtual void Remove (Ptr<IpL4Protocol> protocol);
-  virtual void Remove (Ptr<IpL4Protocol> protocol, uint32_t interfaceIndex);
+  virtual void Remove(Ptr<IpL4Protocol> protocol);
+  virtual void Remove(Ptr<IpL4Protocol> protocol, uint32_t interfaceIndex);
 
-  virtual Ptr<IpL4Protocol> GetProtocol (int protocolNumber) const;
-  virtual Ptr<IpL4Protocol> GetProtocol (int protocolNumber, int32_t interfaceIndex) const;
+  virtual Ptr<IpL4Protocol> GetProtocol(int protocolNumber) const;
+  virtual Ptr<IpL4Protocol> GetProtocol(int protocolNumber, int32_t interfaceIndex) const;
 
   /**
    * \brief Create raw IPv6 socket.
    * \return newly raw socket
    */
-  Ptr<Socket> CreateRawSocket ();
+  Ptr<Socket> CreateRawSocket();
 
   /**
    * \brief Remove raw IPv6 socket.
    * \param socket socket to remove
    */
-  void DeleteRawSocket (Ptr<Socket> socket);
+  void DeleteRawSocket(Ptr<Socket> socket);
 
   /**
    * \brief Set the default TTL.
    * \param ttl TTL to set
    */
-  void SetDefaultTtl (uint8_t ttl);
+  void SetDefaultTtl(uint8_t ttl);
 
   /**
    * \brief Set the default TCLASS.
    * \param tclass TCLASS to set
    */
-  void SetDefaultTclass (uint8_t tclass);
+  void SetDefaultTclass(uint8_t tclass);
 
   /**
    * \brief Receive method when a packet arrive in the stack.
@@ -153,57 +153,57 @@ public:
    * \param to address of the destination
    * \param packetType type of the packet
    */
-  void Receive (Ptr<NetDevice> device,
-                Ptr<const Packet> p,
-                uint16_t protocol,
-                const Address& from,
-                const Address& to,
-                NetDevice::PacketType packetType);
+  void Receive(Ptr<NetDevice> device,
+               Ptr<const Packet> p,
+               uint16_t protocol,
+               const Address& from,
+               const Address& to,
+               NetDevice::PacketType packetType);
 
-  virtual void Send (Ptr<Packet> packet,
-                     Ipv6Address source,
-                     Ipv6Address destination,
-                     uint8_t protocol,
-                     Ptr<Ipv6Route> route);
+  virtual void Send(Ptr<Packet> packet,
+                    Ipv6Address source,
+                    Ipv6Address destination,
+                    uint8_t protocol,
+                    Ptr<Ipv6Route> route);
 
   /**
    * \brief Set routing protocol for this stack.
    * \param routingProtocol IPv6 routing protocol to set
    */
-  void SetRoutingProtocol (Ptr<Ipv6RoutingProtocol> routingProtocol);
+  void SetRoutingProtocol(Ptr<Ipv6RoutingProtocol> routingProtocol);
 
   /**
    * \brief Get current routing protocol used.
    * \return routing protocol
    */
-  Ptr<Ipv6RoutingProtocol> GetRoutingProtocol () const;
+  Ptr<Ipv6RoutingProtocol> GetRoutingProtocol() const;
 
   /**
    * \brief Add IPv6 interface for a device.
    * \param device net device
    * \return interface index
    */
-  uint32_t AddInterface (Ptr<NetDevice> device);
+  uint32_t AddInterface(Ptr<NetDevice> device);
 
   /**
    * \brief Get an interface.
    * \param i interface index
    * \return IPv6 interface pointer
    */
-  Ptr<Ipv6Interface> GetInterface (uint32_t i) const;
+  Ptr<Ipv6Interface> GetInterface(uint32_t i) const;
 
   /**
    * \brief Get current number of interface on this stack.
    * \return number of interface registered
    */
-  uint32_t GetNInterfaces () const;
+  uint32_t GetNInterfaces() const;
 
   /**
    * \brief Get interface index which has specified IPv6 address
    * \param addr IPv6 address
    * \return interface index or -1 if not found
    */
-  int32_t GetInterfaceForAddress (Ipv6Address addr) const;
+  int32_t GetInterfaceForAddress(Ipv6Address addr) const;
 
   /**
    * \brief Get interface index which match specified address/prefix.
@@ -211,14 +211,14 @@ public:
    * \param mask IPv6 prefix (mask)
    * \return interface index or -1 if not found
    */
-  int32_t GetInterfaceForPrefix (Ipv6Address addr, Ipv6Prefix mask) const;
+  int32_t GetInterfaceForPrefix(Ipv6Address addr, Ipv6Prefix mask) const;
 
   /**
    * \brief Get interface index which is on a specified net device.
    * \param device net device
    * \returns the interface index
    */
-  int32_t GetInterfaceForDevice (Ptr<const NetDevice> device) const;
+  int32_t GetInterfaceForDevice(Ptr<const NetDevice> device) const;
 
   /**
    * \brief Add an address on interface.
@@ -227,7 +227,7 @@ public:
    * \param addOnLinkRoute add on-link route to the network (default true)
    * \returns true if the operation succeeded
    */
-  bool AddAddress (uint32_t i, Ipv6InterfaceAddress address, bool addOnLinkRoute = true);
+  bool AddAddress(uint32_t i, Ipv6InterfaceAddress address, bool addOnLinkRoute = true);
 
   /**
    * \brief Get an address.
@@ -235,14 +235,14 @@ public:
    * \param addressIndex address index on the interface
    * \return Ipv6InterfaceAddress or assert if not found
    */
-  Ipv6InterfaceAddress GetAddress (uint32_t interfaceIndex, uint32_t addressIndex) const;
+  Ipv6InterfaceAddress GetAddress(uint32_t interfaceIndex, uint32_t addressIndex) const;
 
   /**
    * \brief Get number of address for an interface.
    * \param interface interface index
    * \return number of address
    */
-  uint32_t GetNAddresses (uint32_t interface) const;
+  uint32_t GetNAddresses(uint32_t interface) const;
 
   /**
    * \brief Remove an address from an interface.
@@ -250,7 +250,7 @@ public:
    * \param addressIndex address index on the interface
    * \returns true if the operation succeeded
    */
-  bool RemoveAddress (uint32_t interfaceIndex, uint32_t addressIndex);
+  bool RemoveAddress(uint32_t interfaceIndex, uint32_t addressIndex);
 
   /**
    * \brief Remove a specified Ipv6 address from an interface.
@@ -258,83 +258,83 @@ public:
    * \param address Ipv6Address to be removed from the interface
    * \returns true if the operation succeeded
    */
-  bool RemoveAddress (uint32_t interfaceIndex, Ipv6Address address);
+  bool RemoveAddress(uint32_t interfaceIndex, Ipv6Address address);
 
   /**
    * \brief Set metric for an interface.
    * \param i index
    * \param metric
    */
-  void SetMetric (uint32_t i, uint16_t metric);
+  void SetMetric(uint32_t i, uint16_t metric);
 
   /**
    * \brief Get metric for an interface.
    * \param i index
    * \return metric
    */
-  uint16_t GetMetric (uint32_t i) const;
+  uint16_t GetMetric(uint32_t i) const;
 
   /**
    * \brief Get MTU for an interface.
    * \param i index
    * \return MTU
    */
-  uint16_t GetMtu (uint32_t i) const;
+  uint16_t GetMtu(uint32_t i) const;
 
   /**
    * \brief Set the Path MTU for the specified IPv6 destination address.
    * \param dst Ipv6 destination address
    * \param pmtu the Path MTU
    */
-  virtual void SetPmtu (Ipv6Address dst, uint32_t pmtu);
+  virtual void SetPmtu(Ipv6Address dst, uint32_t pmtu);
 
   /**
    * \brief Is specified interface up ?
    * \param i interface index
    * \returns true if the interface is up
    */
-  bool IsUp (uint32_t i) const;
+  bool IsUp(uint32_t i) const;
 
   /**
    * \brief Set an interface up.
    * \param i interface index
    */
-  void SetUp (uint32_t i);
+  void SetUp(uint32_t i);
 
   /**
    * \brief set an interface down.
    * \param i interface index
    */
-  void SetDown (uint32_t i);
+  void SetDown(uint32_t i);
 
   /**
    * \brief Is interface allows forwarding ?
    * \param i interface index
    * \returns true if the interface is forwarding
    */
-  bool IsForwarding (uint32_t i) const;
+  bool IsForwarding(uint32_t i) const;
 
   /**
    * \brief Enable or disable forwarding on interface
    * \param i interface index
    * \param val true = enable forwarding, false = disable
    */
-  void SetForwarding (uint32_t i, bool val);
+  void SetForwarding(uint32_t i, bool val);
 
-  Ipv6Address SourceAddressSelection (uint32_t interface, Ipv6Address dest);
+  Ipv6Address SourceAddressSelection(uint32_t interface, Ipv6Address dest);
 
   /**
    * \brief Get device by index.
    * \param i device index on this stack
    * \return NetDevice pointer
    */
-  Ptr<NetDevice> GetNetDevice (uint32_t i);
+  Ptr<NetDevice> GetNetDevice(uint32_t i);
 
   /**
    * \brief Get ICMPv6 protocol.
    * \return Icmpv6L4Protocol pointer
    */
-  Ptr<Icmpv6L4Protocol> GetIcmpv6 () const;
+  Ptr<Icmpv6L4Protocol> GetIcmpv6() const;
 
   /**
    * \brief Add an autoconfigured address with RA information.
@@ -346,13 +346,13 @@ public:
    * \param preferredTime preferred time of the prefix
    * \param defaultRouter default router address
    */
-  void AddAutoconfiguredAddress (uint32_t interface,
-                                 Ipv6Address network,
-                                 Ipv6Prefix mask,
-                                 uint8_t flags,
-                                 uint32_t validTime,
-                                 uint32_t preferredTime,
-                                 Ipv6Address defaultRouter = Ipv6Address::GetZero ());
+  void AddAutoconfiguredAddress(uint32_t interface,
+                                Ipv6Address network,
+                                Ipv6Prefix mask,
+                                uint8_t flags,
+                                uint32_t validTime,
+                                uint32_t preferredTime,
+                                Ipv6Address defaultRouter = Ipv6Address::GetZero());
 
   /**
    * \brief Remove an autoconfigured address.
@@ -363,20 +363,20 @@ public:
    * \param mask network mask
    * \param defaultRouter gateway
    */
-  void RemoveAutoconfiguredAddress (uint32_t interface,
-                                    Ipv6Address network,
-                                    Ipv6Prefix mask,
-                                    Ipv6Address defaultRouter);
+  void RemoveAutoconfiguredAddress(uint32_t interface,
+                                   Ipv6Address network,
+                                   Ipv6Prefix mask,
+                                   Ipv6Address defaultRouter);
 
   /**
    * \brief Register the IPv6 Extensions.
    */
-  virtual void RegisterExtensions ();
+  virtual void RegisterExtensions();
 
   /**
    * \brief Register the IPv6 Options.
    */
-  virtual void RegisterOptions ();
+  virtual void RegisterOptions();
 
   /**
    * \brief Report a packet drop
@@ -388,7 +388,7 @@ public:
    * \param dropReason the drop reason
    *
    */
-  virtual void ReportDrop (Ipv6Header ipHeader, Ptr<Packet> p, DropReason dropReason);
+  virtual void ReportDrop(Ipv6Header ipHeader, Ptr<Packet> p, DropReason dropReason);
 
   /**
    * TracedCallback signature for packet sent, forwarded or
@@ -398,9 +398,9 @@ public:
    * \param [in] packet the packet.
    * \param [in] interface the IP-level interface index
    */
-  typedef void (*SentTracedCallback) (const Ipv6Header& header,
-                                      Ptr<const Packet> packet,
-                                      uint32_t interface);
+  typedef void (*SentTracedCallback)(const Ipv6Header& header,
+                                     Ptr<const Packet> packet,
+                                     uint32_t interface);
 
   /**
    * TracedCallback signature for packet transmission or reception events.
@@ -411,7 +411,7 @@ public:
    * \deprecated The non-const \c Ptr<Ipv6> argument is deprecated
    * and will be changed to \c Ptr<const Ipv6> in a future release.
    */
-  typedef void (*TxRxTracedCallback) (Ptr<const Packet> packet, Ptr<Ipv6> ipv6, uint32_t interface);
+  typedef void (*TxRxTracedCallback)(Ptr<const Packet> packet, Ptr<Ipv6> ipv6, uint32_t interface);
 
   /**
    * TracedCallback signature for packet drop events.
@@ -424,44 +424,44 @@ public:
    * \deprecated The non-const \c Ptr<Ipv6> argument is deprecated
    * and will be changed to \c Ptr<const Ipv6> in a future release.
    */
-  typedef void (*DropTracedCallback) (const Ipv6Header& header,
-                                      Ptr<const Packet> packet,
-                                      DropReason reason,
-                                      Ptr<Ipv6> ipv6,
-                                      uint32_t interface);
+  typedef void (*DropTracedCallback)(const Ipv6Header& header,
+                                     Ptr<const Packet> packet,
+                                     DropReason reason,
+                                     Ptr<Ipv6> ipv6,
+                                     uint32_t interface);
 
   /**
    * Adds a multicast address to the list of addresses to pass to local deliver.
    * \param address the address.
    */
-  void AddMulticastAddress (Ipv6Address address);
+  void AddMulticastAddress(Ipv6Address address);
 
   /**
    * Adds a multicast address to the list of addresses to pass to local deliver.
    * \param address the address.
    * \param interface the incoming interface.
    */
-  void AddMulticastAddress (Ipv6Address address, uint32_t interface);
+  void AddMulticastAddress(Ipv6Address address, uint32_t interface);
 
   /**
    * Removes a multicast address from the list of addresses to pass to local deliver.
    * \param address the address.
    */
-  void RemoveMulticastAddress (Ipv6Address address);
+  void RemoveMulticastAddress(Ipv6Address address);
 
   /**
    * Removes a multicast address from the list of addresses to pass to local deliver.
    * \param address the address.
    * \param interface the incoming interface.
    */
-  void RemoveMulticastAddress (Ipv6Address address, uint32_t interface);
+  void RemoveMulticastAddress(Ipv6Address address, uint32_t interface);
 
   /**
    * Checks if the address has been registered.
    * \param address the address.
    * \return true if the address is registered.
    */
-  bool IsRegisteredMulticastAddress (Ipv6Address address) const;
+  bool IsRegisteredMulticastAddress(Ipv6Address address) const;
 
   /**
    * Checks if the address has been registered for a specific interface.
@@ -469,7 +469,7 @@ public:
    * \param interface the incoming interface.
    * \return true if the address is registered.
    */
-  bool IsRegisteredMulticastAddress (Ipv6Address address, uint32_t interface) const;
+  bool IsRegisteredMulticastAddress(Ipv6Address address, uint32_t interface) const;
 
   /**
    * Provides reachability hint for Neighbor Cache Entries from L4-L7 protocols.
@@ -488,13 +488,13 @@ public:
    * \param address reachable address
    * \return true if the NCE has been successfully updated.
    */
-  bool ReachabilityHint (uint32_t ipInterfaceIndex, Ipv6Address address);
+  bool ReachabilityHint(uint32_t ipInterfaceIndex, Ipv6Address address);
 
 protected:
   /**
    * \brief Dispose object.
    */
-  virtual void DoDispose ();
+  virtual void DoDispose();
 
   /**
    * \brief Notify other components connected to the node that a new stack member is now connected.
@@ -502,7 +502,7 @@ protected:
    * This will be used to notify Layer 3 protocol of layer 4 protocol stack to connect them
    * together.
    */
-  virtual void NotifyNewAggregate ();
+  virtual void NotifyNewAggregate();
 
 private:
   /**
@@ -561,8 +561,10 @@ private:
    * Note: If the TracedCallback API ever is extended, we could consider
    * to check for connected functions before adding the header
    */
-  void
-  CallTxTrace (const Ipv6Header& ipHeader, Ptr<Packet> packet, Ptr<Ipv6> ipv6, uint32_t interface);
+  void CallTxTrace(const Ipv6Header& ipHeader,
+                   Ptr<Packet> packet,
+                   Ptr<Ipv6> ipv6,
+                   uint32_t interface);
 
   /**
    * \brief Callback to trace TX (transmission) packets.
@@ -602,12 +604,12 @@ private:
    * \param tclass Tclass
    * \return newly created IPv6 header
    */
-  Ipv6Header BuildHeader (Ipv6Address src,
-                          Ipv6Address dst,
-                          uint8_t protocol,
-                          uint16_t payloadSize,
-                          uint8_t hopLimit,
-                          uint8_t tclass);
+  Ipv6Header BuildHeader(Ipv6Address src,
+                         Ipv6Address dst,
+                         uint8_t protocol,
+                         uint16_t payloadSize,
+                         uint8_t hopLimit,
+                         uint8_t tclass);
 
   /**
    * \brief Send packet with route.
@@ -615,7 +617,7 @@ private:
    * \param packet packet to send
    * \param ipHeader IPv6 header to add to the packet
    */
-  void SendRealOut (Ptr<Ipv6Route> route, Ptr<Packet> packet, const Ipv6Header& ipHeader);
+  void SendRealOut(Ptr<Ipv6Route> route, Ptr<Packet> packet, const Ipv6Header& ipHeader);
 
   /**
    * \brief Forward a packet.
@@ -624,10 +626,10 @@ private:
    * \param p packet to forward
    * \param header IPv6 header to add to the packet
    */
-  void IpForward (Ptr<const NetDevice> idev,
-                  Ptr<Ipv6Route> rtentry,
-                  Ptr<const Packet> p,
-                  const Ipv6Header& header);
+  void IpForward(Ptr<const NetDevice> idev,
+                 Ptr<Ipv6Route> rtentry,
+                 Ptr<const Packet> p,
+                 const Ipv6Header& header);
 
   /**
    * \brief Forward a multicast packet.
@@ -636,10 +638,10 @@ private:
    * \param p packet to forward
    * \param header IPv6 header to add to the packet
    */
-  void IpMulticastForward (Ptr<const NetDevice> idev,
-                           Ptr<Ipv6MulticastRoute> mrtentry,
-                           Ptr<const Packet> p,
-                           const Ipv6Header& header);
+  void IpMulticastForward(Ptr<const NetDevice> idev,
+                          Ptr<Ipv6MulticastRoute> mrtentry,
+                          Ptr<const Packet> p,
+                          const Ipv6Header& header);
 
   /**
    * \brief Deliver a packet.
@@ -647,7 +649,7 @@ private:
    * \param ip IPv6 header
    * \param iif input interface packet was received
    */
-  void LocalDeliver (Ptr<const Packet> p, const Ipv6Header& ip, uint32_t iif);
+  void LocalDeliver(Ptr<const Packet> p, const Ipv6Header& ip, uint32_t iif);
 
   /**
    * \brief Fallback when no route is found.
@@ -655,56 +657,57 @@ private:
    * \param ipHeader IPv6 header
    * \param sockErrno error number
    */
-  void
-  RouteInputError (Ptr<const Packet> p, const Ipv6Header& ipHeader, Socket::SocketErrno sockErrno);
+  void RouteInputError(Ptr<const Packet> p,
+                       const Ipv6Header& ipHeader,
+                       Socket::SocketErrno sockErrno);
 
   /**
    * \brief Add an IPv6 interface to the stack.
    * \param interface interface to add
    * \return index of newly added interface
    */
-  uint32_t AddIpv6Interface (Ptr<Ipv6Interface> interface);
+  uint32_t AddIpv6Interface(Ptr<Ipv6Interface> interface);
 
   /**
    * \brief Setup loopback interface.
    */
-  void SetupLoopback ();
+  void SetupLoopback();
 
   /**
    * \brief Set IPv6 forwarding state.
    * \param forward IPv6 forwarding enabled or not
    */
-  virtual void SetIpForward (bool forward);
+  virtual void SetIpForward(bool forward);
 
   /**
    * \brief Get IPv6 forwarding state.
    * \return forwarding state (enabled or not)
    */
-  virtual bool GetIpForward () const;
+  virtual bool GetIpForward() const;
 
   /**
    * \brief Set IPv6 MTU discover state.
    * \param mtuDiscover IPv6 MTU discover enabled or not
    */
-  virtual void SetMtuDiscover (bool mtuDiscover);
+  virtual void SetMtuDiscover(bool mtuDiscover);
 
   /**
    * \brief Get IPv6 MTU discover state.
    * \return MTU discover state (enabled or not)
    */
-  virtual bool GetMtuDiscover (void) const;
+  virtual bool GetMtuDiscover(void) const;
 
   /**
    * \brief Set the ICMPv6 Redirect sending state.
    * \param sendIcmpv6Redirect ICMPv6 Redirect sending enabled or not
    */
-  virtual void SetSendIcmpv6Redirect (bool sendIcmpv6Redirect);
+  virtual void SetSendIcmpv6Redirect(bool sendIcmpv6Redirect);
 
   /**
    * \brief Get the ICMPv6 Redirect sending state.
    * \return ICMPv6 Redirect sending state (enabled or not)
    */
-  virtual bool GetSendIcmpv6Redirect () const;
+  virtual bool GetSendIcmpv6Redirect() const;
 
   /**
    * \brief Node attached to stack.

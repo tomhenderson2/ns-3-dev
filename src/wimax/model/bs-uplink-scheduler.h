@@ -45,104 +45,104 @@ class ServiceFlowRecord;
 class UplinkScheduler : public Object
 {
 public:
-  UplinkScheduler (void);
+  UplinkScheduler(void);
   /**
    * Constructor
    *
    * \param bs base station device
    */
-  UplinkScheduler (Ptr<BaseStationNetDevice> bs);
-  virtual ~UplinkScheduler (void);
+  UplinkScheduler(Ptr<BaseStationNetDevice> bs);
+  virtual ~UplinkScheduler(void);
 
   /**
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
   /**
    * \return the number of IR opps allocated
    */
-  virtual uint8_t GetNrIrOppsAllocated (void) const;
+  virtual uint8_t GetNrIrOppsAllocated(void) const;
   /**
    * \brief Set the number of IR opps allocated
    * \param nrIrOppsAllocated number of IR opps allocated
    */
-  virtual void SetNrIrOppsAllocated (uint8_t nrIrOppsAllocated);
+  virtual void SetNrIrOppsAllocated(uint8_t nrIrOppsAllocated);
 
   /**
    * \return true if the IR interval is allocated
    */
-  virtual bool GetIsIrIntrvlAllocated (void) const;
+  virtual bool GetIsIrIntrvlAllocated(void) const;
   /**
    * \brief Set if the IR interval is allocated
    * \param isIrIntrvlAllocated
    */
-  virtual void SetIsIrIntrvlAllocated (bool isIrIntrvlAllocated);
+  virtual void SetIsIrIntrvlAllocated(bool isIrIntrvlAllocated);
 
   /**
    * \return true if the Inv IR interval is allocated
    */
-  virtual bool GetIsInvIrIntrvlAllocated (void) const;
+  virtual bool GetIsInvIrIntrvlAllocated(void) const;
   /**
    * \brief Set if the Inv IR interval is allocated
    * \param isInvIrIntrvlAllocated
    */
-  virtual void SetIsInvIrIntrvlAllocated (bool isInvIrIntrvlAllocated);
+  virtual void SetIsInvIrIntrvlAllocated(bool isInvIrIntrvlAllocated);
 
   /**
    * \return uplink allocations
    */
-  virtual std::list<OfdmUlMapIe> GetUplinkAllocations (void) const;
+  virtual std::list<OfdmUlMapIe> GetUplinkAllocations(void) const;
 
   /**
    * \return the timestamp of the IR interval
    */
-  virtual Time GetTimeStampIrInterval (void);
+  virtual Time GetTimeStampIrInterval(void);
   /**
    * \brief Set timestamp IR interval
    * \param timeStampIrInterval
    */
-  virtual void SetTimeStampIrInterval (Time timeStampIrInterval);
+  virtual void SetTimeStampIrInterval(Time timeStampIrInterval);
 
   /**
    * \return the DCD timestamp
    */
-  virtual Time GetDcdTimeStamp (void) const;
+  virtual Time GetDcdTimeStamp(void) const;
   /**
    * \brief Set DCD timestamp
    * \param dcdTimeStamp
    */
-  virtual void SetDcdTimeStamp (Time dcdTimeStamp);
+  virtual void SetDcdTimeStamp(Time dcdTimeStamp);
 
   /**
    * \return the UCD timestamp
    */
-  virtual Time GetUcdTimeStamp (void) const;
+  virtual Time GetUcdTimeStamp(void) const;
   /**
    * \brief Set UCD timestamp
    * \param ucdTimeStamp
    */
-  virtual void SetUcdTimeStamp (Time ucdTimeStamp);
+  virtual void SetUcdTimeStamp(Time ucdTimeStamp);
 
   /**
    * \return the base station device
    */
-  virtual Ptr<BaseStationNetDevice> GetBs (void);
+  virtual Ptr<BaseStationNetDevice> GetBs(void);
   /**
    * \brief Set base station device
    * \param bs
    */
-  virtual void SetBs (Ptr<BaseStationNetDevice> bs);
+  virtual void SetBs(Ptr<BaseStationNetDevice> bs);
   /**
    * Determines if channel descriptors sent in the current frame are
    * required to be updated
    */
-  virtual void GetChannelDescriptorsToUpdate (bool&, bool&, bool&, bool&) = 0;
+  virtual void GetChannelDescriptorsToUpdate(bool&, bool&, bool&, bool&) = 0;
   /**
    * \return the calculated allocation start time
    */
-  virtual uint32_t CalculateAllocationStartTime (void) = 0;
+  virtual uint32_t CalculateAllocationStartTime(void) = 0;
   /**
    * Add uplink allocation
    * \param ulMapIe the UL map IE
@@ -150,15 +150,14 @@ public:
    * \param symbolsToAllocation the symbols to allocation
    * \param availableSymbols the available symbols
    */
-  virtual void AddUplinkAllocation (OfdmUlMapIe& ulMapIe,
-                                    const uint32_t& allocationSize,
-                                    uint32_t& symbolsToAllocation,
-                                    uint32_t& availableSymbols)
-      = 0;
+  virtual void AddUplinkAllocation(OfdmUlMapIe& ulMapIe,
+                                   const uint32_t& allocationSize,
+                                   uint32_t& symbolsToAllocation,
+                                   uint32_t& availableSymbols) = 0;
   /**
    * Schedule function
    */
-  virtual void Schedule (void) = 0;
+  virtual void Schedule(void) = 0;
   /**
    * Service unsolicited grants function
    * \param ssRecord the SS record
@@ -168,13 +167,12 @@ public:
    * \param symbolsToAllocation the symbols to allocation
    * \param availableSymbols the available symbols
    */
-  virtual void ServiceUnsolicitedGrants (const SSRecord* ssRecord,
-                                         enum ServiceFlow::SchedulingType schedulingType,
-                                         OfdmUlMapIe& ulMapIe,
-                                         const WimaxPhy::ModulationType modulationType,
-                                         uint32_t& symbolsToAllocation,
-                                         uint32_t& availableSymbols)
-      = 0;
+  virtual void ServiceUnsolicitedGrants(const SSRecord* ssRecord,
+                                        enum ServiceFlow::SchedulingType schedulingType,
+                                        OfdmUlMapIe& ulMapIe,
+                                        const WimaxPhy::ModulationType modulationType,
+                                        uint32_t& symbolsToAllocation,
+                                        uint32_t& availableSymbols) = 0;
   /**
    * Service bandwidth request function
    * \param ssRecord the SS record
@@ -184,13 +182,12 @@ public:
    * \param symbolsToAllocation the symbols to allocation
    * \param availableSymbols the available symbols
    */
-  virtual void ServiceBandwidthRequests (const SSRecord* ssRecord,
-                                         enum ServiceFlow::SchedulingType schedulingType,
-                                         OfdmUlMapIe& ulMapIe,
-                                         const WimaxPhy::ModulationType modulationType,
-                                         uint32_t& symbolsToAllocation,
-                                         uint32_t& availableSymbols)
-      = 0;
+  virtual void ServiceBandwidthRequests(const SSRecord* ssRecord,
+                                        enum ServiceFlow::SchedulingType schedulingType,
+                                        OfdmUlMapIe& ulMapIe,
+                                        const WimaxPhy::ModulationType modulationType,
+                                        uint32_t& symbolsToAllocation,
+                                        uint32_t& availableSymbols) = 0;
   /**
    * Service bandwidth request function
    * \param serviceFlow the service flow
@@ -201,43 +198,41 @@ public:
    * \param availableSymbols the available symbols
    * \returns true if successful
    */
-  virtual bool ServiceBandwidthRequests (ServiceFlow* serviceFlow,
-                                         enum ServiceFlow::SchedulingType schedulingType,
-                                         OfdmUlMapIe& ulMapIe,
-                                         const WimaxPhy::ModulationType modulationType,
-                                         uint32_t& symbolsToAllocation,
-                                         uint32_t& availableSymbols)
-      = 0;
+  virtual bool ServiceBandwidthRequests(ServiceFlow* serviceFlow,
+                                        enum ServiceFlow::SchedulingType schedulingType,
+                                        OfdmUlMapIe& ulMapIe,
+                                        const WimaxPhy::ModulationType modulationType,
+                                        uint32_t& symbolsToAllocation,
+                                        uint32_t& availableSymbols) = 0;
   /**
    * Allocate initial ranging interval function
    * \param symbolsToAllocation the symbols to allocation
    * \param availableSymbols the available symbols
    */
-  virtual void AllocateInitialRangingInterval (uint32_t& symbolsToAllocation,
-                                               uint32_t& availableSymbols)
-      = 0;
+  virtual void AllocateInitialRangingInterval(uint32_t& symbolsToAllocation,
+                                              uint32_t& availableSymbols) = 0;
   /**
    * Setp service flow function
    * \param ssRecord the SS record
    * \param serviceFlow the service flow
    */
-  virtual void SetupServiceFlow (SSRecord* ssRecord, ServiceFlow* serviceFlow) = 0;
+  virtual void SetupServiceFlow(SSRecord* ssRecord, ServiceFlow* serviceFlow) = 0;
   /**
    * Process bandwidth request function
    * \param bwRequestHdr
    */
-  virtual void ProcessBandwidthRequest (const BandwidthRequestHeader& bwRequestHdr) = 0;
+  virtual void ProcessBandwidthRequest(const BandwidthRequestHeader& bwRequestHdr) = 0;
 
   /**
    * one time initialization function
    */
-  virtual void InitOnce (void) = 0;
+  virtual void InitOnce(void) = 0;
 
   /**
    * \brief Set requested bandwidth
    * \param sfr service flow record
    */
-  virtual void OnSetRequestedBandwidth (ServiceFlowRecord* sfr) = 0;
+  virtual void OnSetRequestedBandwidth(ServiceFlowRecord* sfr) = 0;
 
 private:
   Ptr<BaseStationNetDevice> m_bs;             ///< the base station

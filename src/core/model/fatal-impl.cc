@@ -52,7 +52,7 @@
 namespace ns3
 {
 
-NS_LOG_COMPONENT_DEFINE ("FatalImpl");
+NS_LOG_COMPONENT_DEFINE("FatalImpl");
 
 namespace FatalImpl
 {
@@ -72,10 +72,9 @@ namespace
  *
  * \returns The address of the static pointer.
  */
-std::list<std::ostream*>**
-PeekStreamList (void)
+std::list<std::ostream*>** PeekStreamList(void)
 {
-  NS_LOG_FUNCTION_NOARGS ();
+  NS_LOG_FUNCTION_NOARGS();
   static std::list<std::ostream*>* streams = 0;
   return &streams;
 }
@@ -86,42 +85,39 @@ PeekStreamList (void)
  *
  * \returns The stream list.
  */
-std::list<std::ostream*>*
-GetStreamList (void)
+std::list<std::ostream*>* GetStreamList(void)
 {
-  NS_LOG_FUNCTION_NOARGS ();
-  std::list<std::ostream*>** pstreams = PeekStreamList ();
+  NS_LOG_FUNCTION_NOARGS();
+  std::list<std::ostream*>** pstreams = PeekStreamList();
   if (*pstreams == 0)
-    {
-      *pstreams = new std::list<std::ostream*> ();
-    }
+  {
+    *pstreams = new std::list<std::ostream*>();
+  }
   return *pstreams;
 }
 
 } // unnamed namespace
 
-void
-RegisterStream (std::ostream* stream)
+void RegisterStream(std::ostream* stream)
 {
-  NS_LOG_FUNCTION (stream);
-  GetStreamList ()->push_back (stream);
+  NS_LOG_FUNCTION(stream);
+  GetStreamList()->push_back(stream);
 }
 
-void
-UnregisterStream (std::ostream* stream)
+void UnregisterStream(std::ostream* stream)
 {
-  NS_LOG_FUNCTION (stream);
-  std::list<std::ostream*>** pl = PeekStreamList ();
+  NS_LOG_FUNCTION(stream);
+  std::list<std::ostream*>** pl = PeekStreamList();
   if (*pl == 0)
-    {
-      return;
-    }
-  (*pl)->remove (stream);
-  if ((*pl)->empty ())
-    {
-      delete *pl;
-      *pl = 0;
-    }
+  {
+    return;
+  }
+  (*pl)->remove(stream);
+  if ((*pl)->empty())
+  {
+    delete *pl;
+    *pl = 0;
+  }
 }
 
 /**
@@ -142,24 +138,22 @@ namespace
  *
  * \param [in] sig The signal condition.
  */
-void
-sigHandler (int sig)
+void sigHandler(int sig)
 {
-  NS_LOG_FUNCTION (sig);
-  FlushStreams ();
-  std::abort ();
+  NS_LOG_FUNCTION(sig);
+  FlushStreams();
+  std::abort();
 }
 } // unnamed namespace
 
-void
-FlushStreams (void)
+void FlushStreams(void)
 {
-  NS_LOG_FUNCTION_NOARGS ();
-  std::list<std::ostream*>** pl = PeekStreamList ();
+  NS_LOG_FUNCTION_NOARGS();
+  std::list<std::ostream*>** pl = PeekStreamList();
   if (*pl == 0)
-    {
-      return;
-    }
+  {
+    return;
+  }
 
   /* Override default SIGSEGV handler - will flush subsequent
    * streams even if one of the stream pointers is bad.
@@ -167,29 +161,29 @@ FlushStreams (void)
    * duration of this function. */
   struct sigaction hdl;
   hdl.sa_handler = sigHandler;
-  sigaction (SIGSEGV, &hdl, 0);
+  sigaction(SIGSEGV, &hdl, 0);
 
   std::list<std::ostream*>* l = *pl;
 
   /* Need to do it this way in case any of the ostream* causes SIGSEGV */
-  while (!l->empty ())
-    {
-      std::ostream* s (l->front ());
-      l->pop_front ();
-      s->flush ();
-    }
+  while (!l->empty())
+  {
+    std::ostream* s(l->front());
+    l->pop_front();
+    s->flush();
+  }
 
   /* Restore default SIGSEGV handler (Not that it matters anyway) */
   hdl.sa_handler = SIG_DFL;
-  sigaction (SIGSEGV, &hdl, 0);
+  sigaction(SIGSEGV, &hdl, 0);
 
   /* Flush all opened FILE* */
-  std::fflush (0);
+  std::fflush(0);
 
   /* Flush stdandard streams - shouldn't be required (except for clog) */
-  std::cout.flush ();
-  std::cerr.flush ();
-  std::clog.flush ();
+  std::cout.flush();
+  std::cerr.flush();
+  std::clog.flush();
 
   delete l;
   *pl = 0;

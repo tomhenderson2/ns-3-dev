@@ -41,21 +41,21 @@ class SpectrumErrorModel;
 class SpectrumInterference : public Object
 {
 public:
-  SpectrumInterference ();
-  virtual ~SpectrumInterference ();
+  SpectrumInterference();
+  virtual ~SpectrumInterference();
 
   /**
    * Register this type.
    * \return The TypeId.
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
   /**
    * Set the SpectrumErrorModel to be used.
    *
    * @param e the error model
    */
-  void SetErrorModel (Ptr<SpectrumErrorModel> e);
+  void SetErrorModel(Ptr<SpectrumErrorModel> e);
 
   /**
    * Notify that the PHY is starting a RX attempt
@@ -63,12 +63,12 @@ public:
    * @param p the packet corresponding to the signal being RX
    * @param rxPsd the power spectral density of the signal being RX
    */
-  void StartRx (Ptr<const Packet> p, Ptr<const SpectrumValue> rxPsd);
+  void StartRx(Ptr<const Packet> p, Ptr<const SpectrumValue> rxPsd);
 
   /**
    * Notify that the PHY has aborted RX
    */
-  void AbortRx ();
+  void AbortRx();
 
   /**
    * Notify that the RX attempt has ended. The receiving PHY must call
@@ -81,7 +81,7 @@ public:
    *
    * @return true if RX was successful, false otherwise
    */
-  bool EndRx ();
+  bool EndRx();
 
   /**
    * Notify that a new signal is being perceived in the medium. This
@@ -91,7 +91,7 @@ public:
    * @param spd the power spectral density of the new signal
    * @param duration the duration of the new signal
    */
-  void AddSignal (Ptr<const SpectrumValue> spd, const Time duration);
+  void AddSignal(Ptr<const SpectrumValue> spd, const Time duration);
 
   /**
    * Set the Noise Power Spectral Density
@@ -99,26 +99,26 @@ public:
    * @param noisePsd the Noise Power Spectral Density in power units
    * (Watt, Pascal...) per Hz.
    */
-  void SetNoisePowerSpectralDensity (Ptr<const SpectrumValue> noisePsd);
+  void SetNoisePowerSpectralDensity(Ptr<const SpectrumValue> noisePsd);
 
 protected:
-  void DoDispose ();
+  void DoDispose();
 
 private:
   /**
    * Evaluate a Chunk, depending on the Rx status and the last update time
    */
-  void ConditionallyEvaluateChunk ();
+  void ConditionallyEvaluateChunk();
   /**
    * Adds a signal perceived in the medium.
    * @param spd the power spectral density of the new signal
    */
-  void DoAddSignal (Ptr<const SpectrumValue> spd);
+  void DoAddSignal(Ptr<const SpectrumValue> spd);
   /**
    * Removes a signal perceived in the medium.
    * @param spd the power spectral density of the new signal
    */
-  void DoSubtractSignal (Ptr<const SpectrumValue> spd);
+  void DoSubtractSignal(Ptr<const SpectrumValue> spd);
 
   bool m_receiving; //!< True if in Rx status
 

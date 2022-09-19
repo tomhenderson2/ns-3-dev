@@ -82,7 +82,7 @@ public:
    * \param filename filename of file which contains the
    *        ns2 movement trace.
    */
-  Ns2MobilityHelper (std::string filename);
+  Ns2MobilityHelper(std::string filename);
 
   /**
    * Read the ns2 trace file and configure the movement
@@ -90,7 +90,7 @@ public:
    * whose nodeId is matches the nodeId of the nodes in the trace
    * file.
    */
-  void Install (void) const;
+  void Install(void) const;
 
   /**
    * \param begin an iterator which points to the start of the input
@@ -104,7 +104,7 @@ public:
    * the index of the object in the input array.
    */
   template <typename T>
-  void Install (T begin, T end) const;
+  void Install(T begin, T end) const;
 
 private:
   /**
@@ -113,7 +113,7 @@ private:
   class ObjectStore
   {
   public:
-    virtual ~ObjectStore ()
+    virtual ~ObjectStore()
     {
     }
 
@@ -122,22 +122,22 @@ private:
      * \param i index
      * \return pointer to object
      */
-    virtual Ptr<Object> Get (uint32_t i) const = 0;
+    virtual Ptr<Object> Get(uint32_t i) const = 0;
   };
 
   /**
    * Parses ns-2 mobility file to create ns-3 mobility events
    * \param store Object store containing ns-3 mobility models
    */
-  void ConfigNodesMovements (const ObjectStore& store) const;
+  void ConfigNodesMovements(const ObjectStore& store) const;
   /**
    * Get or create a ConstantVelocityMobilityModel corresponding to idString
    * \param idString string name for a node
    * \param store Object store containing ns-3 mobility models
    * \return pointer to a ConstantVelocityMobilityModel
    */
-  Ptr<ConstantVelocityMobilityModel> GetMobilityModel (std::string idString,
-                                                       const ObjectStore& store) const;
+  Ptr<ConstantVelocityMobilityModel> GetMobilityModel(std::string idString,
+                                                      const ObjectStore& store) const;
   std::string m_filename; //!< filename of file containing ns-2 mobility trace
 };
 
@@ -147,27 +147,25 @@ namespace ns3
 {
 
 template <typename T>
-void
-Ns2MobilityHelper::Install (T begin, T end) const
+void Ns2MobilityHelper::Install(T begin, T end) const
 {
   class MyObjectStore : public ObjectStore
   {
   public:
-    MyObjectStore (T begin, T end)
-        : m_begin (begin),
-          m_end (end)
+    MyObjectStore(T begin, T end)
+        : m_begin(begin),
+          m_end(end)
     {
     }
 
-    virtual Ptr<Object>
-    Get (uint32_t i) const
+    virtual Ptr<Object> Get(uint32_t i) const
     {
       T iterator = m_begin;
       iterator += i;
       if (iterator >= m_end)
-        {
-          return 0;
-        }
+      {
+        return 0;
+      }
       return *iterator;
     }
 
@@ -176,7 +174,7 @@ Ns2MobilityHelper::Install (T begin, T end) const
     T m_end;
   };
 
-  ConfigNodesMovements (MyObjectStore (begin, end));
+  ConfigNodesMovements(MyObjectStore(begin, end));
 }
 
 } // namespace ns3

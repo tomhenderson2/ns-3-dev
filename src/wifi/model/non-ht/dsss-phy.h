@@ -50,32 +50,32 @@ public:
   /**
    * Constructor for HR/DSSS PHY
    */
-  DsssPhy ();
+  DsssPhy();
   /**
    * Destructor for HR/DSSS PHY
    */
-  virtual ~DsssPhy ();
+  virtual ~DsssPhy();
 
-  WifiMode GetSigMode (WifiPpduField field, const WifiTxVector& txVector) const override;
-  const PpduFormats& GetPpduFormats (void) const override;
-  Time GetDuration (WifiPpduField field, const WifiTxVector& txVector) const override;
-  Time GetPayloadDuration (uint32_t size,
-                           const WifiTxVector& txVector,
-                           WifiPhyBand band,
-                           MpduType mpdutype,
-                           bool incFlag,
-                           uint32_t& totalAmpduSize,
-                           double& totalAmpduNumSymbols,
-                           uint16_t staId) const override;
-  Ptr<WifiPpdu> BuildPpdu (const WifiConstPsduMap& psdus,
-                           const WifiTxVector& txVector,
-                           Time ppduDuration) override;
-  uint32_t GetMaxPsduSize (void) const override;
+  WifiMode GetSigMode(WifiPpduField field, const WifiTxVector& txVector) const override;
+  const PpduFormats& GetPpduFormats(void) const override;
+  Time GetDuration(WifiPpduField field, const WifiTxVector& txVector) const override;
+  Time GetPayloadDuration(uint32_t size,
+                          const WifiTxVector& txVector,
+                          WifiPhyBand band,
+                          MpduType mpdutype,
+                          bool incFlag,
+                          uint32_t& totalAmpduSize,
+                          double& totalAmpduNumSymbols,
+                          uint16_t staId) const override;
+  Ptr<WifiPpdu> BuildPpdu(const WifiConstPsduMap& psdus,
+                          const WifiTxVector& txVector,
+                          Time ppduDuration) override;
+  uint32_t GetMaxPsduSize(void) const override;
 
   /**
    * Initialize all HR/DSSS modes.
    */
-  static void InitializeModes (void);
+  static void InitializeModes(void);
   /**
    * Return a WifiMode for HR/DSSS
    * corresponding to the provided rate.
@@ -83,31 +83,31 @@ public:
    * \param rate the rate in bps
    * \return a WifiMode for HR/DSSS
    */
-  static WifiMode GetDsssRate (uint64_t rate);
+  static WifiMode GetDsssRate(uint64_t rate);
   /**
    * Return a WifiMode for DSSS at 1 Mbps.
    *
    * \return a WifiMode for DSSS at 1 Mbps
    */
-  static WifiMode GetDsssRate1Mbps (void);
+  static WifiMode GetDsssRate1Mbps(void);
   /**
    * Return a WifiMode for DSSS at 2 Mbps.
    *
    * \return a WifiMode for DSSS at 2 Mbps
    */
-  static WifiMode GetDsssRate2Mbps (void);
+  static WifiMode GetDsssRate2Mbps(void);
   /**
    * Return a WifiMode for HR/DSSS at 5.5 Mbps.
    *
    * \return a WifiMode for HR/DSSS at 5.5 Mbps
    */
-  static WifiMode GetDsssRate5_5Mbps (void);
+  static WifiMode GetDsssRate5_5Mbps(void);
   /**
    * Return a WifiMode for HR/DSSS at 11 Mbps.
    *
    * \return a WifiMode for HR/DSSS at 11 Mbps
    */
-  static WifiMode GetDsssRate11Mbps (void);
+  static WifiMode GetDsssRate11Mbps(void);
 
   /**
    * Return the WifiCodeRate from the DSSS or HR/DSSS mode's unique
@@ -117,7 +117,7 @@ public:
    * \param name the unique name of the DSSS or HR/DSSS mode
    * \return WifiCodeRate corresponding to the unique name
    */
-  static WifiCodeRate GetCodeRate (const std::string& name);
+  static WifiCodeRate GetCodeRate(const std::string& name);
   /**
    * Return the constellation size from the DSSS or HR/DSSS mode's
    * unique name using ModulationLookupTable. This is mainly used
@@ -126,7 +126,7 @@ public:
    * \param name the unique name of the DSSS or HR/DSSS mode
    * \return constellation size corresponding to the unique name
    */
-  static uint16_t GetConstellationSize (const std::string& name);
+  static uint16_t GetConstellationSize(const std::string& name);
   /**
    * Return the data rate corresponding to
    * the supplied TXVECTOR.
@@ -137,7 +137,7 @@ public:
    * \param staId the station ID (only here to have a common signature for all callbacks)
    * \return the data bit rate in bps.
    */
-  static uint64_t GetDataRateFromTxVector (const WifiTxVector& txVector, uint16_t staId);
+  static uint64_t GetDataRateFromTxVector(const WifiTxVector& txVector, uint16_t staId);
   /**
    * Return the data rate from the DSSS or HR/DSSS mode's unique name and
    * the supplied parameters. This function is mainly used as a callback
@@ -149,7 +149,7 @@ public:
    *
    * \return the data bit rate of this signal in bps.
    */
-  static uint64_t GetDataRate (const std::string& name, WifiModulationClass modClass);
+  static uint64_t GetDataRate(const std::string& name, WifiModulationClass modClass);
   /**
    * Check whether the combination in TXVECTOR is allowed.
    * This function is used as a callback for WifiMode operation.
@@ -157,20 +157,20 @@ public:
    * \param txVector the TXVECTOR
    * \returns true if this combination is allowed, false otherwise.
    */
-  static bool IsAllowed (const WifiTxVector& txVector);
+  static bool IsAllowed(const WifiTxVector& txVector);
 
 private:
-  PhyFieldRxStatus DoEndReceiveField (WifiPpduField field, Ptr<Event> event) override;
-  Ptr<SpectrumValue> GetTxPowerSpectralDensity (double txPowerW,
-                                                Ptr<const WifiPpdu> ppdu) const override;
-  uint16_t GetRxChannelWidth (const WifiTxVector& txVector) const override;
-  uint16_t GetMeasurementChannelWidth (const Ptr<const WifiPpdu> ppdu) const override;
+  PhyFieldRxStatus DoEndReceiveField(WifiPpduField field, Ptr<Event> event) override;
+  Ptr<SpectrumValue> GetTxPowerSpectralDensity(double txPowerW,
+                                               Ptr<const WifiPpdu> ppdu) const override;
+  uint16_t GetRxChannelWidth(const WifiTxVector& txVector) const override;
+  uint16_t GetMeasurementChannelWidth(const Ptr<const WifiPpdu> ppdu) const override;
 
   /**
    * \param txVector the transmission parameters
    * \return the WifiMode used for the PHY header field
    */
-  WifiMode GetHeaderMode (const WifiTxVector& txVector) const;
+  WifiMode GetHeaderMode(const WifiTxVector& txVector) const;
 
   /**
    * \param txVector the transmission parameters
@@ -178,12 +178,12 @@ private:
    *
    * \see WIFI_PPDU_FIELD_PREAMBLE
    */
-  Time GetPreambleDuration (const WifiTxVector& txVector) const;
+  Time GetPreambleDuration(const WifiTxVector& txVector) const;
   /**
    * \param txVector the transmission parameters
    * \return the duration of the PHY header field
    */
-  Time GetHeaderDuration (const WifiTxVector& txVector) const;
+  Time GetHeaderDuration(const WifiTxVector& txVector) const;
 
   /**
    * End receiving the header, perform DSSS-specific actions, and
@@ -192,7 +192,7 @@ private:
    * \param event the event holding incoming PPDU's information
    * \return status of the reception of the header
    */
-  PhyFieldRxStatus EndReceiveHeader (Ptr<Event> event);
+  PhyFieldRxStatus EndReceiveHeader(Ptr<Event> event);
 
   /**
    * Create a DSSS or HR/DSSS mode from a unique name, the unique name
@@ -203,7 +203,7 @@ private:
    * \param modClass the modulation class of the WifiMode, must be either WIFI_MOD_CLASS_DSSS or
    * WIFI_MOD_CLASS_HR_DSSS \return the DSSS or HR/DSSS WifiMode
    */
-  static WifiMode CreateDsssMode (std::string uniqueName, WifiModulationClass modClass);
+  static WifiMode CreateDsssMode(std::string uniqueName, WifiModulationClass modClass);
 
   static const PpduFormats m_dsssPpduFormats; //!< DSSS and HR/DSSS PPDU formats
 

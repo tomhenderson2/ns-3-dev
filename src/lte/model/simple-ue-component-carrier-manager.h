@@ -43,18 +43,18 @@ class SimpleUeComponentCarrierManager : public LteUeComponentCarrierManager
 {
 public:
   /// Creates a No-op CCS algorithm instance.
-  SimpleUeComponentCarrierManager ();
+  SimpleUeComponentCarrierManager();
 
-  virtual ~SimpleUeComponentCarrierManager ();
+  virtual ~SimpleUeComponentCarrierManager();
 
   /**
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId ();
+  static TypeId GetTypeId();
 
   // inherited from LteComponentCarrierManager
-  virtual LteMacSapProvider* GetLteMacSapProvider ();
+  virtual LteMacSapProvider* GetLteMacSapProvider();
 
   /// let the forwarder class access the protected and private members
   friend class MemberLteUeCcmRrcSapProvider<SimpleUeComponentCarrierManager>;
@@ -67,41 +67,41 @@ public:
 
 protected:
   // inherited from Object
-  virtual void DoInitialize ();
-  virtual void DoDispose ();
+  virtual void DoInitialize();
+  virtual void DoDispose();
   // inherited from LteCcsAlgorithm as a Component Carrier Management SAP implementation
   /**
    * \brief Report Ue Measure function
    * \param rnti the RNTI
    * \param measResults the measure results
    */
-  void DoReportUeMeas (uint16_t rnti, LteRrcSap::MeasResults measResults);
+  void DoReportUeMeas(uint16_t rnti, LteRrcSap::MeasResults measResults);
   // forwarded from LteMacSapProvider
   /**
    * \brief Transmit PDU function
    * \param params LteMacSapProvider::TransmitPduParameters
    */
-  void DoTransmitPdu (LteMacSapProvider::TransmitPduParameters params);
+  void DoTransmitPdu(LteMacSapProvider::TransmitPduParameters params);
   /**
    * \brief Report buffer status function
    * \param params LteMacSapProvider::ReportBufferStatusParameters
    */
-  virtual void DoReportBufferStatus (LteMacSapProvider::ReportBufferStatusParameters params);
+  virtual void DoReportBufferStatus(LteMacSapProvider::ReportBufferStatusParameters params);
   /// Notify HARQ deliver failure
-  void DoNotifyHarqDeliveryFailure ();
+  void DoNotifyHarqDeliveryFailure();
   // forwarded from LteMacSapUser
   /**
    * \brief Notify TX opportunity function
    *
    * \param txOpParams the LteMacSapUser::TxOpportunityParameters
    */
-  void DoNotifyTxOpportunity (LteMacSapUser::TxOpportunityParameters txOpParams);
+  void DoNotifyTxOpportunity(LteMacSapUser::TxOpportunityParameters txOpParams);
   /**
    * \brief Receive PDU function
    *
    * \param rxPduParams the LteMacSapUser::ReceivePduParameters
    */
-  void DoReceivePdu (LteMacSapUser::ReceivePduParameters rxPduParams);
+  void DoReceivePdu(LteMacSapUser::ReceivePduParameters rxPduParams);
   // forwarded from LteUeCcmRrcSapProvider
   /**
    * \brief Add LC function
@@ -110,14 +110,16 @@ protected:
    * \param msu the MSU
    * \returns updated LC config list
    */
-  virtual std::vector<LteUeCcmRrcSapProvider::LcsConfig>
-  DoAddLc (uint8_t lcId, LteUeCmacSapProvider::LogicalChannelConfig lcConfig, LteMacSapUser* msu);
+  virtual std::vector<LteUeCcmRrcSapProvider::LcsConfig> DoAddLc(
+      uint8_t lcId,
+      LteUeCmacSapProvider::LogicalChannelConfig lcConfig,
+      LteMacSapUser* msu);
   /**
    * \brief Remove LC function
    * \param lcid the LCID
    * \returns updated LC list
    */
-  std::vector<uint16_t> DoRemoveLc (uint8_t lcid);
+  std::vector<uint16_t> DoRemoveLc(uint8_t lcid);
   /**
    * \brief Configure signal bearer function
    * \param lcId the LCID
@@ -125,15 +127,15 @@ protected:
    * \param msu the MSU
    * \returns LteMacSapUser *
    */
-  virtual LteMacSapUser*
-  DoConfigureSignalBearer (uint8_t lcId,
-                           LteUeCmacSapProvider::LogicalChannelConfig lcConfig,
-                           LteMacSapUser* msu);
+  virtual LteMacSapUser* DoConfigureSignalBearer(
+      uint8_t lcId,
+      LteUeCmacSapProvider::LogicalChannelConfig lcConfig,
+      LteMacSapUser* msu);
   /**
    * \brief Reset LC map
    *
    */
-  void DoReset ();
+  void DoReset();
 
 protected:
   LteMacSapUser* m_ccmMacSapUser;         //!< Interface to the UE RLC instance.

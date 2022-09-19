@@ -46,12 +46,11 @@ namespace ns3
  * \returns a reference to the stream
  */
 template <class... Args>
-std::ostream&
-operator<< (std::ostream& os, const std::tuple<Args...>& t)
+std::ostream& operator<<(std::ostream& os, const std::tuple<Args...>& t)
 {
-  std::apply (
-      [&os] (auto&&... args) {
-        std::size_t n{ 0 };
+  std::apply(
+      [&os](auto&&... args) {
+        std::size_t n{0};
         ((os << args << (++n != sizeof...(Args) ? ", " : "")), ...);
       },
       t);
@@ -72,20 +71,20 @@ public:
   /** Type of value stored in the TupleValue. */
   typedef std::tuple<Args...> value_type;
   /** Type returned by Get or passed in Set. */
-  typedef std::tuple<std::invoke_result_t<decltype (&Args::Get), Args>...> result_type;
+  typedef std::tuple<std::invoke_result_t<decltype(&Args::Get), Args>...> result_type;
 
-  TupleValue ();
+  TupleValue();
 
   /**
    * Construct this TupleValue from a std::tuple
    *
    * \param [in] value Value with which to construct.
    */
-  TupleValue (const result_type& value);
+  TupleValue(const result_type& value);
 
-  Ptr<AttributeValue> Copy (void) const override;
-  bool DeserializeFromString (std::string value, Ptr<const AttributeChecker> checker) override;
-  std::string SerializeToString (Ptr<const AttributeChecker> checker) const override;
+  Ptr<AttributeValue> Copy(void) const override;
+  bool DeserializeFromString(std::string value, Ptr<const AttributeChecker> checker) override;
+  std::string SerializeToString(Ptr<const AttributeChecker> checker) const override;
 
   /**
    * Get the stored values as a std::tuple.
@@ -94,17 +93,17 @@ public:
    * a tuple of Ptr<AV> where AV is a class derived from AttributeValue.
    * \return stored values as a std::tuple
    */
-  result_type Get (void) const;
+  result_type Get(void) const;
   /**
    * Set the stored values.
    */
-  void Set (const result_type& value);
+  void Set(const result_type& value);
 
   /**
    * Get the attribute values as a tuple.
    * \return the attribute values as a tuple
    */
-  value_type GetValue (void) const;
+  value_type GetValue(void) const;
 
   /**
    * Set the given variable to the values stored by this TupleValue object.
@@ -114,7 +113,7 @@ public:
    * \return true if the given variable was set
    */
   template <typename T>
-  bool GetAccessor (T& value) const;
+  bool GetAccessor(T& value) const;
 
 private:
   /**
@@ -126,7 +125,7 @@ private:
    * \return true if the attribute values of this object were set
    */
   template <std::size_t... Is>
-  bool SetValueImpl (std::index_sequence<Is...>, const std::vector<Ptr<AttributeValue>>& values);
+  bool SetValueImpl(std::index_sequence<Is...>, const std::vector<Ptr<AttributeValue>>& values);
 
   value_type m_value; //!< Tuple of attribute values
 };
@@ -147,7 +146,7 @@ private:
  * \return a TupleValue object
  */
 template <class T1, class T2>
-auto MakeTupleValue (T2 t);
+auto MakeTupleValue(T2 t);
 
 /**
  * Checker for attribute values storing tuples.
@@ -160,7 +159,7 @@ public:
    *
    * \return the checkers for all tuple elements
    */
-  virtual const std::vector<Ptr<const AttributeChecker>>& GetCheckers (void) const = 0;
+  virtual const std::vector<Ptr<const AttributeChecker>>& GetCheckers(void) const = 0;
 };
 
 /**
@@ -172,7 +171,7 @@ public:
  * \return Pointer to TupleChecker instance.
  */
 template <class... Args, class... Ts>
-Ptr<const AttributeChecker> MakeTupleChecker (Ts... checkers);
+Ptr<const AttributeChecker> MakeTupleChecker(Ts... checkers);
 
 /**
  * Create an AttributeAccessor for a class data member of type tuple,
@@ -186,7 +185,7 @@ Ptr<const AttributeChecker> MakeTupleChecker (Ts... checkers);
  * \return the AttributeAccessor
  */
 template <class... Args, class T1>
-Ptr<const AttributeAccessor> MakeTupleAccessor (T1 a1);
+Ptr<const AttributeAccessor> MakeTupleAccessor(T1 a1);
 
 /**
  * Create an AttributeAccessor using a pair of get functor
@@ -201,7 +200,7 @@ Ptr<const AttributeAccessor> MakeTupleAccessor (T1 a1);
  * \return the AttributeAccessor
  */
 template <class... Args, class T1, class T2>
-Ptr<const AttributeAccessor> MakeTupleAccessor (T1 a1, T2 a2);
+Ptr<const AttributeAccessor> MakeTupleAccessor(T1 a1, T2 a2);
 
 } // namespace ns3
 
@@ -213,128 +212,120 @@ namespace ns3
 {
 
 template <class... Args>
-TupleValue<Args...>::TupleValue ()
-    : m_value (std::make_tuple (Args ()...))
+TupleValue<Args...>::TupleValue()
+    : m_value(std::make_tuple(Args()...))
 {
 }
 
 template <class... Args>
-TupleValue<Args...>::TupleValue (const result_type& value)
+TupleValue<Args...>::TupleValue(const result_type& value)
 {
-  Set (value);
+  Set(value);
 }
 
 template <class... Args>
-Ptr<AttributeValue>
-TupleValue<Args...>::Copy (void) const
+Ptr<AttributeValue> TupleValue<Args...>::Copy(void) const
 {
-  return Create<TupleValue<Args...>> (Get ());
+  return Create<TupleValue<Args...>>(Get());
 }
 
 template <class... Args>
 template <std::size_t... Is>
-bool
-TupleValue<Args...>::SetValueImpl (std::index_sequence<Is...>,
-                                   const std::vector<Ptr<AttributeValue>>& values)
+bool TupleValue<Args...>::SetValueImpl(std::index_sequence<Is...>,
+                                       const std::vector<Ptr<AttributeValue>>& values)
 {
-  auto valueTuple = std::make_tuple (DynamicCast<Args> (values[Is])...);
+  auto valueTuple = std::make_tuple(DynamicCast<Args>(values[Is])...);
 
-  bool ok = ((std::get<Is> (valueTuple) != nullptr) && ...);
+  bool ok = ((std::get<Is>(valueTuple) != nullptr) && ...);
 
   if (ok)
-    {
-      m_value = std::make_tuple (Args (*std::get<Is> (valueTuple))...);
-    }
+  {
+    m_value = std::make_tuple(Args(*std::get<Is>(valueTuple))...);
+  }
   return ok;
 }
 
 template <class... Args>
-bool
-TupleValue<Args...>::DeserializeFromString (std::string value, Ptr<const AttributeChecker> checker)
+bool TupleValue<Args...>::DeserializeFromString(std::string value,
+                                                Ptr<const AttributeChecker> checker)
 {
-  auto tupleChecker = DynamicCast<const TupleChecker> (checker);
+  auto tupleChecker = DynamicCast<const TupleChecker>(checker);
   if (!tupleChecker)
-    {
-      return false;
-    }
+  {
+    return false;
+  }
 
-  auto count = tupleChecker->GetCheckers ().size ();
+  auto count = tupleChecker->GetCheckers().size();
   if (count != sizeof...(Args))
-    {
-      return false;
-    }
+  {
+    return false;
+  }
 
-  if (value.empty () || value.front () != '{' || value.back () != '}')
-    {
-      return false;
-    }
+  if (value.empty() || value.front() != '{' || value.back() != '}')
+  {
+    return false;
+  }
 
-  value.erase (value.begin ());
-  value.pop_back ();
-  std::replace (value.data (), value.data () + value.size (), ',', ' ');
+  value.erase(value.begin());
+  value.pop_back();
+  std::replace(value.data(), value.data() + value.size(), ',', ' ');
 
-  std::istringstream iss (value);
+  std::istringstream iss(value);
   std::vector<Ptr<AttributeValue>> values;
   std::size_t i = 0;
 
   while (iss >> value)
-    {
-      if (i >= count)
-        {
-          return false;
-        }
-      values.push_back (
-          tupleChecker->GetCheckers ().at (i++)->CreateValidValue (StringValue (value)));
-      if (!values.back ())
-        {
-          return false;
-        }
-    }
-
-  if (i != count)
+  {
+    if (i >= count)
     {
       return false;
     }
+    values.push_back(tupleChecker->GetCheckers().at(i++)->CreateValidValue(StringValue(value)));
+    if (!values.back())
+    {
+      return false;
+    }
+  }
 
-  return SetValueImpl (std::index_sequence_for<Args...>{}, values);
+  if (i != count)
+  {
+    return false;
+  }
+
+  return SetValueImpl(std::index_sequence_for<Args...>{}, values);
 }
 
 template <class... Args>
-std::string
-TupleValue<Args...>::SerializeToString (Ptr<const AttributeChecker> checker) const
+std::string TupleValue<Args...>::SerializeToString(Ptr<const AttributeChecker> checker) const
 {
   std::ostringstream oss;
-  oss << "{" << Get () << "}";
-  return oss.str ();
+  oss << "{" << Get() << "}";
+  return oss.str();
 }
 
 template <class... Args>
-typename TupleValue<Args...>::result_type
-TupleValue<Args...>::Get (void) const
+typename TupleValue<Args...>::result_type TupleValue<Args...>::Get(void) const
 {
-  return std::apply ([] (Args... values) { return std::make_tuple (values.Get ()...); }, m_value);
+  return std::apply([](Args... values) { return std::make_tuple(values.Get()...); }, m_value);
 }
 
 template <class... Args>
-void
-TupleValue<Args...>::Set (const typename TupleValue<Args...>::result_type& value)
+void TupleValue<Args...>::Set(const typename TupleValue<Args...>::result_type& value)
 {
-  m_value = std::apply ([] (auto&&... args) { return std::make_tuple (Args (args)...); }, value);
+  m_value = std::apply([](auto&&... args) { return std::make_tuple(Args(args)...); }, value);
 }
 
 template <class... Args>
-typename TupleValue<Args...>::value_type
-TupleValue<Args...>::GetValue (void) const
+typename TupleValue<Args...>::value_type TupleValue<Args...>::GetValue(void) const
 {
   return m_value;
 }
 
 template <class... Args>
 template <typename T>
-bool
-TupleValue<Args...>::GetAccessor (T& value) const
+bool TupleValue<Args...>::GetAccessor(T& value) const
 {
-  value = T (Get ());
+  value = T(Get());
   return true;
 }
 
@@ -358,66 +349,59 @@ public:
    * \param checkers the attribute checkers for individual elements of the tuple
    */
   template <class... Ts>
-  TupleChecker (Ts... checkers)
-      : m_checkers{ checkers... }
+  TupleChecker(Ts... checkers)
+      : m_checkers{checkers...}
   {
   }
 
-  const std::vector<Ptr<const AttributeChecker>>&
-  GetCheckers (void) const override
+  const std::vector<Ptr<const AttributeChecker>>& GetCheckers(void) const override
   {
     return m_checkers;
   }
 
-  bool
-  Check (const AttributeValue& value) const override
+  bool Check(const AttributeValue& value) const override
   {
-    const TupleValue<Args...>* v = dynamic_cast<const TupleValue<Args...>*> (&value);
+    const TupleValue<Args...>* v = dynamic_cast<const TupleValue<Args...>*>(&value);
     if (v == nullptr)
-      {
-        return false;
-      }
-    return std::apply (
-        [this] (Args... values) {
-          std::size_t n{ 0 };
-          return (m_checkers[n++]->Check (values) && ...);
+    {
+      return false;
+    }
+    return std::apply(
+        [this](Args... values) {
+          std::size_t n{0};
+          return (m_checkers[n++]->Check(values) && ...);
         },
-        v->GetValue ());
+        v->GetValue());
   }
 
-  std::string
-  GetValueTypeName (void) const override
+  std::string GetValueTypeName(void) const override
   {
     return "ns3::TupleValue";
   }
 
-  bool
-  HasUnderlyingTypeInformation (void) const override
+  bool HasUnderlyingTypeInformation(void) const override
   {
     return false;
   }
 
-  std::string
-  GetUnderlyingTypeInformation (void) const override
+  std::string GetUnderlyingTypeInformation(void) const override
   {
     return "";
   }
 
-  Ptr<AttributeValue>
-  Create (void) const override
+  Ptr<AttributeValue> Create(void) const override
   {
-    return ns3::Create<TupleValue<Args...>> ();
+    return ns3::Create<TupleValue<Args...>>();
   }
 
-  bool
-  Copy (const AttributeValue& source, AttributeValue& destination) const override
+  bool Copy(const AttributeValue& source, AttributeValue& destination) const override
   {
-    const TupleValue<Args...>* src = dynamic_cast<const TupleValue<Args...>*> (&source);
-    TupleValue<Args...>* dst = dynamic_cast<TupleValue<Args...>*> (&destination);
+    const TupleValue<Args...>* src = dynamic_cast<const TupleValue<Args...>*>(&source);
+    TupleValue<Args...>* dst = dynamic_cast<TupleValue<Args...>*>(&destination);
     if (src == 0 || dst == 0)
-      {
-        return false;
-      }
+    {
+      return false;
+    }
     *dst = *src;
     return true;
   }
@@ -438,30 +422,27 @@ struct TupleHelper
    * \copydoc ns3::MakeTupleChecker
    */
   template <class... Ts>
-  static Ptr<const AttributeChecker>
-  MakeTupleChecker (Ts... checkers)
+  static Ptr<const AttributeChecker> MakeTupleChecker(Ts... checkers)
   {
-    return Create<internal::TupleChecker<Args...>> (checkers...);
+    return Create<internal::TupleChecker<Args...>>(checkers...);
   }
 
   /**
    * \copydoc ns3::MakeTupleAccessor(T1)
    */
   template <class T1>
-  static Ptr<const AttributeAccessor>
-  MakeTupleAccessor (T1 a1)
+  static Ptr<const AttributeAccessor> MakeTupleAccessor(T1 a1)
   {
-    return MakeAccessorHelper<TupleValue<Args...>> (a1);
+    return MakeAccessorHelper<TupleValue<Args...>>(a1);
   }
 
   /**
    * \copydoc ns3::MakeTupleAccessor(T1,T2)
    */
   template <class T1, class T2>
-  static Ptr<const AttributeAccessor>
-  MakeTupleAccessor (T1 a1, T2 a2)
+  static Ptr<const AttributeAccessor> MakeTupleAccessor(T1 a1, T2 a2)
   {
-    return MakeAccessorHelper<TupleValue<Args...>> (a1, a2);
+    return MakeAccessorHelper<TupleValue<Args...>>(a1, a2);
   }
 };
 
@@ -477,71 +458,63 @@ struct TupleHelper<std::tuple<Args...>>
   /**
    * \copydoc ns3::MakeTupleValue
    */
-  static TupleValue<Args...>
-  MakeTupleValue (const typename TupleValue<Args...>::result_type& t)
+  static TupleValue<Args...> MakeTupleValue(const typename TupleValue<Args...>::result_type& t)
   {
-    return TupleValue<Args...> (t);
+    return TupleValue<Args...>(t);
   }
 
   /**
    * \copydoc ns3::MakeTupleChecker
    */
   template <class... Ts>
-  static Ptr<const AttributeChecker>
-  MakeTupleChecker (Ts... checkers)
+  static Ptr<const AttributeChecker> MakeTupleChecker(Ts... checkers)
   {
-    return Create<internal::TupleChecker<Args...>> (checkers...);
+    return Create<internal::TupleChecker<Args...>>(checkers...);
   }
 
   /**
    * \copydoc ns3::MakeTupleAccessor(T1)
    */
   template <class T1>
-  static Ptr<const AttributeAccessor>
-  MakeTupleAccessor (T1 a1)
+  static Ptr<const AttributeAccessor> MakeTupleAccessor(T1 a1)
   {
-    return MakeAccessorHelper<TupleValue<Args...>> (a1);
+    return MakeAccessorHelper<TupleValue<Args...>>(a1);
   }
 
   /**
    * \copydoc ns3::MakeTupleAccessor(T1,T2)
    */
   template <class T1, class T2>
-  static Ptr<const AttributeAccessor>
-  MakeTupleAccessor (T1 a1, T2 a2)
+  static Ptr<const AttributeAccessor> MakeTupleAccessor(T1 a1, T2 a2)
   {
-    return MakeAccessorHelper<TupleValue<Args...>> (a1, a2);
+    return MakeAccessorHelper<TupleValue<Args...>>(a1, a2);
   }
 };
 
 } // namespace internal
 
 template <class T1, class T2>
-auto
-MakeTupleValue (T2 t)
+auto MakeTupleValue(T2 t)
 {
-  return internal::TupleHelper<T1>::MakeTupleValue (t);
+  return internal::TupleHelper<T1>::MakeTupleValue(t);
 }
 
 template <class... Args, class... Ts>
-Ptr<const AttributeChecker>
-MakeTupleChecker (Ts... checkers)
+Ptr<const AttributeChecker> MakeTupleChecker(Ts... checkers)
 {
-  return internal::TupleHelper<Args...>::template MakeTupleChecker<Ts...> (checkers...);
+  return internal::TupleHelper<Args...>::template MakeTupleChecker<Ts...>(checkers...);
 }
 
 template <class... Args, class T1>
-Ptr<const AttributeAccessor>
-MakeTupleAccessor (T1 a1)
+Ptr<const AttributeAccessor> MakeTupleAccessor(T1 a1)
 {
-  return internal::TupleHelper<Args...>::template MakeTupleAccessor<T1> (a1);
+  return internal::TupleHelper<Args...>::template MakeTupleAccessor<T1>(a1);
 }
 
 template <class... Args, class T1, class T2>
-Ptr<const AttributeAccessor>
-MakeTupleAccessor (T1 a1, T2 a2)
+Ptr<const AttributeAccessor> MakeTupleAccessor(T1 a1, T2 a2)
 {
-  return internal::TupleHelper<Args...>::template MakeTupleAccessor<T1, T2> (a1, a2);
+  return internal::TupleHelper<Args...>::template MakeTupleAccessor<T1, T2>(a1, a2);
 }
 
 } // namespace ns3

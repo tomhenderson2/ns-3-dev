@@ -27,134 +27,120 @@
 namespace ns3
 {
 
-NS_LOG_COMPONENT_DEFINE ("Mac8Address");
+NS_LOG_COMPONENT_DEFINE("Mac8Address");
 
 uint8_t Mac8Address::m_allocationIndex = 0;
 
-Mac8Address::Mac8Address ()
+Mac8Address::Mac8Address()
 {
   m_address = 255;
 }
 
-Mac8Address::Mac8Address (uint8_t addr)
-    : m_address (addr)
+Mac8Address::Mac8Address(uint8_t addr)
+    : m_address(addr)
 {
 }
 
-Mac8Address::~Mac8Address ()
+Mac8Address::~Mac8Address()
 {
 }
 
-uint8_t
-Mac8Address::GetType (void)
+uint8_t Mac8Address::GetType(void)
 {
-  static uint8_t type = Address::Register ();
+  static uint8_t type = Address::Register();
   return type;
 }
 
-Address
-Mac8Address::ConvertTo (void) const
+Address Mac8Address::ConvertTo(void) const
 {
-  return Address (GetType (), &m_address, 1);
+  return Address(GetType(), &m_address, 1);
 }
 
-Mac8Address
-Mac8Address::ConvertFrom (const Address& address)
+Mac8Address Mac8Address::ConvertFrom(const Address& address)
 {
-  NS_ASSERT (IsMatchingType (address));
+  NS_ASSERT(IsMatchingType(address));
   Mac8Address uAddr;
-  address.CopyTo (&uAddr.m_address);
+  address.CopyTo(&uAddr.m_address);
   return uAddr;
 }
 
-bool
-Mac8Address::IsMatchingType (const Address& address)
+bool Mac8Address::IsMatchingType(const Address& address)
 {
-  return address.CheckCompatible (GetType (), 1);
+  return address.CheckCompatible(GetType(), 1);
 }
 
-Mac8Address::operator Address () const
+Mac8Address::operator Address() const
 {
-  return ConvertTo ();
+  return ConvertTo();
 }
 
-void
-Mac8Address::CopyFrom (const uint8_t* pBuffer)
+void Mac8Address::CopyFrom(const uint8_t* pBuffer)
 {
   m_address = *pBuffer;
 }
 
-void
-Mac8Address::CopyTo (uint8_t* pBuffer) const
+void Mac8Address::CopyTo(uint8_t* pBuffer) const
 {
   *pBuffer = m_address;
 }
 
-Mac8Address
-Mac8Address::GetBroadcast ()
+Mac8Address Mac8Address::GetBroadcast()
 {
-  return Mac8Address (255);
+  return Mac8Address(255);
 }
 
-Mac8Address
-Mac8Address::Allocate ()
+Mac8Address Mac8Address::Allocate()
 {
-  NS_LOG_FUNCTION_NOARGS ();
+  NS_LOG_FUNCTION_NOARGS();
 
   if (m_allocationIndex == 0)
-    {
-      Simulator::ScheduleDestroy (Mac8Address::ResetAllocationIndex);
-    }
+  {
+    Simulator::ScheduleDestroy(Mac8Address::ResetAllocationIndex);
+  }
 
   uint8_t address = m_allocationIndex++;
   if (m_allocationIndex == 255)
-    {
-      m_allocationIndex = 0;
-    }
+  {
+    m_allocationIndex = 0;
+  }
 
-  return Mac8Address (address);
+  return Mac8Address(address);
 }
 
-void
-Mac8Address::ResetAllocationIndex ()
+void Mac8Address::ResetAllocationIndex()
 {
-  NS_LOG_FUNCTION_NOARGS ();
+  NS_LOG_FUNCTION_NOARGS();
 
   m_allocationIndex = 0;
 }
 
-bool
-operator<(const Mac8Address& a, const Mac8Address& b)
+bool operator<(const Mac8Address& a, const Mac8Address& b)
 {
   return a.m_address < b.m_address;
 }
 
-bool
-operator== (const Mac8Address& a, const Mac8Address& b)
+bool operator==(const Mac8Address& a, const Mac8Address& b)
 {
   return a.m_address == b.m_address;
 }
 
-bool
-operator!= (const Mac8Address& a, const Mac8Address& b)
+bool operator!=(const Mac8Address& a, const Mac8Address& b)
 {
   return !(a == b);
 }
 
-std::ostream&
-operator<< (std::ostream& os, const Mac8Address& address)
+std::ostream& operator<<(std::ostream& os, const Mac8Address& address)
 {
   os << (int)address.m_address;
   return os;
 }
 
-std::istream&
-operator>> (std::istream& is, Mac8Address& address)
+std::istream& operator>>(std::istream& is, Mac8Address& address)
 {
   uint8_t x;
   is >> x;
-  NS_ASSERT (0 <= x);
-  NS_ASSERT (x <= 255);
+  NS_ASSERT(0 <= x);
+  NS_ASSERT(x <= 255);
   address.m_address = x;
   return is;
 }

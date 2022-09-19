@@ -35,8 +35,8 @@ using namespace ns3;
 class JakesPropagationExample
 {
 public:
-  JakesPropagationExample ();
-  ~JakesPropagationExample ();
+  JakesPropagationExample();
+  ~JakesPropagationExample();
 
 private:
   Ptr<PropagationLossModel> m_loss;    //!< loss
@@ -47,42 +47,40 @@ private:
   /**
    * Next function
    * */
-  void Next ();
+  void Next();
 };
 
-JakesPropagationExample::JakesPropagationExample ()
-    : m_step (Seconds (0.0002)) // 1/5000 part of the second
+JakesPropagationExample::JakesPropagationExample()
+    : m_step(Seconds(0.0002)) // 1/5000 part of the second
 {
-  m_loss = CreateObject<JakesPropagationLossModel> ();
-  m_firstMobility = CreateObject<ConstantPositionMobilityModel> ();
-  m_secondMobility = CreateObject<ConstantPositionMobilityModel> ();
-  m_firstMobility->SetPosition (Vector (0, 0, 0));
-  m_secondMobility->SetPosition (Vector (10, 0, 0));
-  m_nextEvent = Simulator::Schedule (m_step, &JakesPropagationExample::Next, this);
+  m_loss = CreateObject<JakesPropagationLossModel>();
+  m_firstMobility = CreateObject<ConstantPositionMobilityModel>();
+  m_secondMobility = CreateObject<ConstantPositionMobilityModel>();
+  m_firstMobility->SetPosition(Vector(0, 0, 0));
+  m_secondMobility->SetPosition(Vector(10, 0, 0));
+  m_nextEvent = Simulator::Schedule(m_step, &JakesPropagationExample::Next, this);
 }
 
-JakesPropagationExample::~JakesPropagationExample ()
+JakesPropagationExample::~JakesPropagationExample()
 {
 }
 
-void
-JakesPropagationExample::Next ()
+void JakesPropagationExample::Next()
 {
-  m_nextEvent = Simulator::Schedule (m_step, &JakesPropagationExample::Next, this);
-  std::cout << Simulator::Now ().As (Time::MS) << " "
-            << m_loss->CalcRxPower (0, m_firstMobility, m_secondMobility) << std::endl;
+  m_nextEvent = Simulator::Schedule(m_step, &JakesPropagationExample::Next, this);
+  std::cout << Simulator::Now().As(Time::MS) << " "
+            << m_loss->CalcRxPower(0, m_firstMobility, m_secondMobility) << std::endl;
 }
 
-int
-main (int argc, char* argv[])
+int main(int argc, char* argv[])
 {
-  Config::SetDefault ("ns3::JakesProcess::NumberOfOscillators", UintegerValue (100));
-  CommandLine cmd (__FILE__);
-  cmd.Parse (argc, argv);
+  Config::SetDefault("ns3::JakesProcess::NumberOfOscillators", UintegerValue(100));
+  CommandLine cmd(__FILE__);
+  cmd.Parse(argc, argv);
   JakesPropagationExample example;
-  Simulator::Stop (Seconds (1000));
-  Simulator::Run ();
-  Simulator::Destroy ();
+  Simulator::Stop(Seconds(1000));
+  Simulator::Run();
+  Simulator::Destroy();
   /*
    * R script for plotting a distribution:
    data<-read.table ("data")

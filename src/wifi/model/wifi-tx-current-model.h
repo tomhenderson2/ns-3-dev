@@ -39,16 +39,16 @@ public:
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
-  WifiTxCurrentModel ();
-  virtual ~WifiTxCurrentModel ();
+  WifiTxCurrentModel();
+  virtual ~WifiTxCurrentModel();
 
   /**
    * \param txPowerDbm the nominal TX power in dBm
    * \returns the transmit current (in Ampere)
    */
-  virtual double CalcTxCurrent (double txPowerDbm) const = 0;
+  virtual double CalcTxCurrent(double txPowerDbm) const = 0;
 };
 
 /**
@@ -89,12 +89,12 @@ public:
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
-  LinearWifiTxCurrentModel ();
-  virtual ~LinearWifiTxCurrentModel ();
+  LinearWifiTxCurrentModel();
+  virtual ~LinearWifiTxCurrentModel();
 
-  double CalcTxCurrent (double txPowerDbm) const;
+  double CalcTxCurrent(double txPowerDbm) const;
 
 private:
   double m_eta;         ///< ETA

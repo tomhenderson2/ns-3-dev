@@ -55,57 +55,57 @@ public:
   /**
    * Constructor
    */
-  PhyTxStatsCalculator ();
+  PhyTxStatsCalculator();
 
   /**
    * Destructor
    */
-  virtual ~PhyTxStatsCalculator ();
+  virtual ~PhyTxStatsCalculator();
 
   // Inherited from ns3::Object
   /**
    *  Register this type.
    *  \return The object TypeId.
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
   /**
    * Set the name of the file where the UL Tx PHY statistics will be stored.
    *
    * @param outputFilename string with the name of the file
    */
-  void SetUlTxOutputFilename (std::string outputFilename);
+  void SetUlTxOutputFilename(std::string outputFilename);
 
   /**
    * Get the name of the file where the UL RX PHY statistics will be stored.
    * @return the name of the file where the UL RX PHY statistics will be stored
    */
-  std::string GetUlTxOutputFilename (void);
+  std::string GetUlTxOutputFilename(void);
 
   /**
    * Set the name of the file where the DL TX PHY statistics will be stored.
    *
    * @param outputFilename string with the name of the file
    */
-  void SetDlTxOutputFilename (std::string outputFilename);
+  void SetDlTxOutputFilename(std::string outputFilename);
 
   /**
    * Get the name of the file where the DL TX PHY statistics will be stored.
    * @return the name of the file where the DL TX PHY statistics will be stored
    */
-  std::string GetDlTxOutputFilename (void);
+  std::string GetDlTxOutputFilename(void);
 
   /**
    * Notifies the stats calculator that an downlink transmission has occurred.
    * @param params Trace information regarding PHY transmission stats
    */
-  void DlPhyTransmission (PhyTransmissionStatParameters params);
+  void DlPhyTransmission(PhyTransmissionStatParameters params);
 
   /**
    * Notifies the stats calculator that an uplink transmission has occurred.
    * @param params Trace information regarding PHY transmission stats
    */
-  void UlPhyTransmission (PhyTransmissionStatParameters params);
+  void UlPhyTransmission(PhyTransmissionStatParameters params);
 
   /**
    * trace sink
@@ -114,9 +114,9 @@ public:
    * \param path
    * \param params
    */
-  static void DlPhyTransmissionCallback (Ptr<PhyTxStatsCalculator> phyTxStats,
-                                         std::string path,
-                                         PhyTransmissionStatParameters params);
+  static void DlPhyTransmissionCallback(Ptr<PhyTxStatsCalculator> phyTxStats,
+                                        std::string path,
+                                        PhyTransmissionStatParameters params);
 
   /**
    * trace sink
@@ -125,9 +125,9 @@ public:
    * \param path
    * \param params
    */
-  static void UlPhyTransmissionCallback (Ptr<PhyTxStatsCalculator> phyTxStats,
-                                         std::string path,
-                                         PhyTransmissionStatParameters params);
+  static void UlPhyTransmissionCallback(Ptr<PhyTxStatsCalculator> phyTxStats,
+                                        std::string path,
+                                        PhyTransmissionStatParameters params);
 
 private:
   /**

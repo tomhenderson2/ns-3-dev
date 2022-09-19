@@ -29,97 +29,90 @@
 namespace ns3
 {
 
-NS_LOG_COMPONENT_DEFINE ("PhyRxStatsCalculator");
+NS_LOG_COMPONENT_DEFINE("PhyRxStatsCalculator");
 
-NS_OBJECT_ENSURE_REGISTERED (PhyRxStatsCalculator);
+NS_OBJECT_ENSURE_REGISTERED(PhyRxStatsCalculator);
 
-PhyRxStatsCalculator::PhyRxStatsCalculator ()
-    : m_dlRxFirstWrite (true),
-      m_ulRxFirstWrite (true)
+PhyRxStatsCalculator::PhyRxStatsCalculator()
+    : m_dlRxFirstWrite(true),
+      m_ulRxFirstWrite(true)
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
 }
 
-PhyRxStatsCalculator::~PhyRxStatsCalculator ()
+PhyRxStatsCalculator::~PhyRxStatsCalculator()
 {
-  NS_LOG_FUNCTION (this);
-  if (m_dlRxOutFile.is_open ())
-    {
-      m_dlRxOutFile.close ();
-    }
+  NS_LOG_FUNCTION(this);
+  if (m_dlRxOutFile.is_open())
+  {
+    m_dlRxOutFile.close();
+  }
 
-  if (m_ulRxOutFile.is_open ())
-    {
-      m_ulRxOutFile.close ();
-    }
+  if (m_ulRxOutFile.is_open())
+  {
+    m_ulRxOutFile.close();
+  }
 }
 
-TypeId
-PhyRxStatsCalculator::GetTypeId (void)
+TypeId PhyRxStatsCalculator::GetTypeId(void)
 {
-  static TypeId tid
-      = TypeId ("ns3::PhyRxStatsCalculator")
-            .SetParent<LteStatsCalculator> ()
-            .SetGroupName ("Lte")
-            .AddConstructor<PhyRxStatsCalculator> ()
-            .AddAttribute ("DlRxOutputFilename",
-                           "Name of the file where the downlink results will be saved.",
-                           StringValue ("DlRxPhyStats.txt"),
-                           MakeStringAccessor (&PhyRxStatsCalculator::SetDlRxOutputFilename),
-                           MakeStringChecker ())
-            .AddAttribute ("UlRxOutputFilename",
-                           "Name of the file where the uplink results will be saved.",
-                           StringValue ("UlRxPhyStats.txt"),
-                           MakeStringAccessor (&PhyRxStatsCalculator::SetUlRxOutputFilename),
-                           MakeStringChecker ());
+  static TypeId tid =
+      TypeId("ns3::PhyRxStatsCalculator")
+          .SetParent<LteStatsCalculator>()
+          .SetGroupName("Lte")
+          .AddConstructor<PhyRxStatsCalculator>()
+          .AddAttribute("DlRxOutputFilename",
+                        "Name of the file where the downlink results will be saved.",
+                        StringValue("DlRxPhyStats.txt"),
+                        MakeStringAccessor(&PhyRxStatsCalculator::SetDlRxOutputFilename),
+                        MakeStringChecker())
+          .AddAttribute("UlRxOutputFilename",
+                        "Name of the file where the uplink results will be saved.",
+                        StringValue("UlRxPhyStats.txt"),
+                        MakeStringAccessor(&PhyRxStatsCalculator::SetUlRxOutputFilename),
+                        MakeStringChecker());
   return tid;
 }
 
-void
-PhyRxStatsCalculator::SetUlRxOutputFilename (std::string outputFilename)
+void PhyRxStatsCalculator::SetUlRxOutputFilename(std::string outputFilename)
 {
-  LteStatsCalculator::SetUlOutputFilename (outputFilename);
+  LteStatsCalculator::SetUlOutputFilename(outputFilename);
 }
 
-std::string
-PhyRxStatsCalculator::GetUlRxOutputFilename (void)
+std::string PhyRxStatsCalculator::GetUlRxOutputFilename(void)
 {
-  return LteStatsCalculator::GetUlOutputFilename ();
+  return LteStatsCalculator::GetUlOutputFilename();
 }
 
-void
-PhyRxStatsCalculator::SetDlRxOutputFilename (std::string outputFilename)
+void PhyRxStatsCalculator::SetDlRxOutputFilename(std::string outputFilename)
 {
-  LteStatsCalculator::SetDlOutputFilename (outputFilename);
+  LteStatsCalculator::SetDlOutputFilename(outputFilename);
 }
 
-std::string
-PhyRxStatsCalculator::GetDlRxOutputFilename (void)
+std::string PhyRxStatsCalculator::GetDlRxOutputFilename(void)
 {
-  return LteStatsCalculator::GetDlOutputFilename ();
+  return LteStatsCalculator::GetDlOutputFilename();
 }
 
-void
-PhyRxStatsCalculator::DlPhyReception (PhyReceptionStatParameters params)
+void PhyRxStatsCalculator::DlPhyReception(PhyReceptionStatParameters params)
 {
-  NS_LOG_FUNCTION (this << params.m_cellId << params.m_imsi << params.m_timestamp << params.m_rnti
-                        << params.m_layer << params.m_mcs << params.m_size << params.m_rv
-                        << params.m_ndi << params.m_correctness);
-  NS_LOG_INFO ("Write DL Rx Phy Stats in " << GetDlRxOutputFilename ().c_str ());
+  NS_LOG_FUNCTION(this << params.m_cellId << params.m_imsi << params.m_timestamp << params.m_rnti
+                       << params.m_layer << params.m_mcs << params.m_size << params.m_rv
+                       << params.m_ndi << params.m_correctness);
+  NS_LOG_INFO("Write DL Rx Phy Stats in " << GetDlRxOutputFilename().c_str());
 
   if (m_dlRxFirstWrite == true)
+  {
+    m_dlRxOutFile.open(GetDlRxOutputFilename().c_str());
+    if (!m_dlRxOutFile.is_open())
     {
-      m_dlRxOutFile.open (GetDlRxOutputFilename ().c_str ());
-      if (!m_dlRxOutFile.is_open ())
-        {
-          NS_LOG_ERROR ("Can't open file " << GetDlRxOutputFilename ().c_str ());
-          return;
-        }
-      m_dlRxFirstWrite = false;
-      m_dlRxOutFile
-          << "% time\tcellId\tIMSI\tRNTI\ttxMode\tlayer\tmcs\tsize\trv\tndi\tcorrect\tccId";
-      m_dlRxOutFile << "\n";
+      NS_LOG_ERROR("Can't open file " << GetDlRxOutputFilename().c_str());
+      return;
     }
+    m_dlRxFirstWrite = false;
+    m_dlRxOutFile << "% time\tcellId\tIMSI\tRNTI\ttxMode\tlayer\tmcs\tsize\trv\tndi\tcorrect\tccId";
+    m_dlRxOutFile << "\n";
+  }
 
   m_dlRxOutFile << params.m_timestamp << "\t";
   m_dlRxOutFile << (uint32_t)params.m_cellId << "\t";
@@ -135,26 +128,25 @@ PhyRxStatsCalculator::DlPhyReception (PhyReceptionStatParameters params)
   m_dlRxOutFile << (uint32_t)params.m_ccId << std::endl;
 }
 
-void
-PhyRxStatsCalculator::UlPhyReception (PhyReceptionStatParameters params)
+void PhyRxStatsCalculator::UlPhyReception(PhyReceptionStatParameters params)
 {
-  NS_LOG_FUNCTION (this << params.m_cellId << params.m_imsi << params.m_timestamp << params.m_rnti
-                        << params.m_layer << params.m_mcs << params.m_size << params.m_rv
-                        << params.m_ndi << params.m_correctness);
-  NS_LOG_INFO ("Write UL Rx Phy Stats in " << GetUlRxOutputFilename ().c_str ());
+  NS_LOG_FUNCTION(this << params.m_cellId << params.m_imsi << params.m_timestamp << params.m_rnti
+                       << params.m_layer << params.m_mcs << params.m_size << params.m_rv
+                       << params.m_ndi << params.m_correctness);
+  NS_LOG_INFO("Write UL Rx Phy Stats in " << GetUlRxOutputFilename().c_str());
 
   if (m_ulRxFirstWrite == true)
+  {
+    m_ulRxOutFile.open(GetUlRxOutputFilename().c_str());
+    if (!m_ulRxOutFile.is_open())
     {
-      m_ulRxOutFile.open (GetUlRxOutputFilename ().c_str ());
-      if (!m_ulRxOutFile.is_open ())
-        {
-          NS_LOG_ERROR ("Can't open file " << GetUlRxOutputFilename ().c_str ());
-          return;
-        }
-      m_ulRxFirstWrite = false;
-      m_ulRxOutFile << "% time\tcellId\tIMSI\tRNTI\tlayer\tmcs\tsize\trv\tndi\tcorrect\tccId";
-      m_ulRxOutFile << "\n";
+      NS_LOG_ERROR("Can't open file " << GetUlRxOutputFilename().c_str());
+      return;
     }
+    m_ulRxFirstWrite = false;
+    m_ulRxOutFile << "% time\tcellId\tIMSI\tRNTI\tlayer\tmcs\tsize\trv\tndi\tcorrect\tccId";
+    m_ulRxOutFile << "\n";
+  }
 
   m_ulRxOutFile << params.m_timestamp << "\t";
   m_ulRxOutFile << (uint32_t)params.m_cellId << "\t";
@@ -169,52 +161,50 @@ PhyRxStatsCalculator::UlPhyReception (PhyReceptionStatParameters params)
   m_ulRxOutFile << (uint32_t)params.m_ccId << std::endl;
 }
 
-void
-PhyRxStatsCalculator::DlPhyReceptionCallback (Ptr<PhyRxStatsCalculator> phyRxStats,
-                                              std::string path,
-                                              PhyReceptionStatParameters params)
+void PhyRxStatsCalculator::DlPhyReceptionCallback(Ptr<PhyRxStatsCalculator> phyRxStats,
+                                                  std::string path,
+                                                  PhyReceptionStatParameters params)
 {
-  NS_LOG_FUNCTION (phyRxStats << path);
+  NS_LOG_FUNCTION(phyRxStats << path);
   uint64_t imsi = 0;
   std::ostringstream pathAndRnti;
   pathAndRnti << path << "/" << params.m_rnti;
-  std::string pathUePhy = path.substr (0, path.find ("/ComponentCarrierMapUe"));
-  if (phyRxStats->ExistsImsiPath (pathAndRnti.str ()) == true)
-    {
-      imsi = phyRxStats->GetImsiPath (pathAndRnti.str ());
-    }
+  std::string pathUePhy = path.substr(0, path.find("/ComponentCarrierMapUe"));
+  if (phyRxStats->ExistsImsiPath(pathAndRnti.str()) == true)
+  {
+    imsi = phyRxStats->GetImsiPath(pathAndRnti.str());
+  }
   else
-    {
-      imsi = FindImsiFromLteNetDevice (pathUePhy);
-      phyRxStats->SetImsiPath (pathAndRnti.str (), imsi);
-    }
+  {
+    imsi = FindImsiFromLteNetDevice(pathUePhy);
+    phyRxStats->SetImsiPath(pathAndRnti.str(), imsi);
+  }
 
   params.m_imsi = imsi;
-  phyRxStats->DlPhyReception (params);
+  phyRxStats->DlPhyReception(params);
 }
 
-void
-PhyRxStatsCalculator::UlPhyReceptionCallback (Ptr<PhyRxStatsCalculator> phyRxStats,
-                                              std::string path,
-                                              PhyReceptionStatParameters params)
+void PhyRxStatsCalculator::UlPhyReceptionCallback(Ptr<PhyRxStatsCalculator> phyRxStats,
+                                                  std::string path,
+                                                  PhyReceptionStatParameters params)
 {
-  NS_LOG_FUNCTION (phyRxStats << path);
+  NS_LOG_FUNCTION(phyRxStats << path);
   uint64_t imsi = 0;
   std::ostringstream pathAndRnti;
-  std::string pathEnb = path.substr (0, path.find ("/ComponentCarrierMap"));
+  std::string pathEnb = path.substr(0, path.find("/ComponentCarrierMap"));
   pathAndRnti << pathEnb << "/LteEnbRrc/UeMap/" << params.m_rnti;
-  if (phyRxStats->ExistsImsiPath (pathAndRnti.str ()) == true)
-    {
-      imsi = phyRxStats->GetImsiPath (pathAndRnti.str ());
-    }
+  if (phyRxStats->ExistsImsiPath(pathAndRnti.str()) == true)
+  {
+    imsi = phyRxStats->GetImsiPath(pathAndRnti.str());
+  }
   else
-    {
-      imsi = FindImsiFromEnbRlcPath (pathAndRnti.str ());
-      phyRxStats->SetImsiPath (pathAndRnti.str (), imsi);
-    }
+  {
+    imsi = FindImsiFromEnbRlcPath(pathAndRnti.str());
+    phyRxStats->SetImsiPath(pathAndRnti.str(), imsi);
+  }
 
   params.m_imsi = imsi;
-  phyRxStats->UlPhyReception (params);
+  phyRxStats->UlPhyReception(params);
 }
 
 } // namespace ns3

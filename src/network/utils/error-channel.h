@@ -45,45 +45,45 @@ public:
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
-  ErrorChannel ();
+  static TypeId GetTypeId(void);
+  ErrorChannel();
 
   // inherited from ns3::SimpleChannel
-  virtual void Send (Ptr<Packet> p,
-                     uint16_t protocol,
-                     Mac48Address to,
-                     Mac48Address from,
-                     Ptr<SimpleNetDevice> sender);
+  virtual void Send(Ptr<Packet> p,
+                    uint16_t protocol,
+                    Mac48Address to,
+                    Mac48Address from,
+                    Ptr<SimpleNetDevice> sender);
 
-  virtual void Add (Ptr<SimpleNetDevice> device);
+  virtual void Add(Ptr<SimpleNetDevice> device);
 
   // inherited from ns3::Channel
-  virtual std::size_t GetNDevices (void) const;
-  virtual Ptr<NetDevice> GetDevice (std::size_t i) const;
+  virtual std::size_t GetNDevices(void) const;
+  virtual Ptr<NetDevice> GetDevice(std::size_t i) const;
 
   /**
    * \brief Set the delay for the odd packets (even ones are not delayed)
    * \param delay Delay for the odd packets.
    */
-  void SetJumpingTime (Time delay);
+  void SetJumpingTime(Time delay);
 
   /**
    * \brief Set if the odd packets are delayed (even ones are not delayed ever)
    * \param mode true if the odd packets should be delayed.
    */
-  void SetJumpingMode (bool mode);
+  void SetJumpingMode(bool mode);
 
   /**
    * \brief Set the delay for the odd duplicate packets (even ones are not duplicated)
    * \param delay Delay for the odd packets.
    */
-  void SetDuplicateTime (Time delay);
+  void SetDuplicateTime(Time delay);
 
   /**
    * \brief Set if the odd packets are duplicated (even ones are not duplicated ever)
    * \param mode true if the odd packets should be duplicated.
    */
-  void SetDuplicateMode (bool mode);
+  void SetDuplicateMode(bool mode);
 
 private:
   std::vector<Ptr<SimpleNetDevice>> m_devices; //!< devices connected by the channel

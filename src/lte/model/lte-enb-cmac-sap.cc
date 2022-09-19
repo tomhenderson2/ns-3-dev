@@ -23,11 +23,11 @@
 namespace ns3
 {
 
-LteEnbCmacSapProvider::~LteEnbCmacSapProvider ()
+LteEnbCmacSapProvider::~LteEnbCmacSapProvider()
 {
 }
 
-LteEnbCmacSapUser::~LteEnbCmacSapUser ()
+LteEnbCmacSapUser::~LteEnbCmacSapUser()
 {
 }
 

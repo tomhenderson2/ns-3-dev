@@ -43,42 +43,42 @@ public:
    * \brief Get the type ID.
    * \return The object TypeId.
    */
-  static TypeId GetTypeId (void);
-  BasicEnergySource ();
-  virtual ~BasicEnergySource ();
+  static TypeId GetTypeId(void);
+  BasicEnergySource();
+  virtual ~BasicEnergySource();
 
   /**
    * \return Initial energy stored in energy source, in Joules.
    *
    * Implements GetInitialEnergy.
    */
-  virtual double GetInitialEnergy (void) const;
+  virtual double GetInitialEnergy(void) const;
 
   /**
    * \returns Supply voltage at the energy source.
    *
    * Implements GetSupplyVoltage.
    */
-  virtual double GetSupplyVoltage (void) const;
+  virtual double GetSupplyVoltage(void) const;
 
   /**
    * \return Remaining energy in energy source, in Joules
    *
    * Implements GetRemainingEnergy.
    */
-  virtual double GetRemainingEnergy (void);
+  virtual double GetRemainingEnergy(void);
 
   /**
    * \returns Energy fraction.
    *
    * Implements GetEnergyFraction.
    */
-  virtual double GetEnergyFraction (void);
+  virtual double GetEnergyFraction(void);
 
   /**
    * Implements UpdateEnergySource.
    */
-  virtual void UpdateEnergySource (void);
+  virtual void UpdateEnergySource(void);
 
   /**
    * \param initialEnergyJ Initial energy, in Joules
@@ -87,40 +87,40 @@ public:
    * is assumed to be set before simulation starts and is set only once per
    * simulation.
    */
-  void SetInitialEnergy (double initialEnergyJ);
+  void SetInitialEnergy(double initialEnergyJ);
 
   /**
    * \param supplyVoltageV Supply voltage at the energy source, in Volts.
    *
    * Sets supply voltage of the energy source.
    */
-  void SetSupplyVoltage (double supplyVoltageV);
+  void SetSupplyVoltage(double supplyVoltageV);
 
   /**
    * \param interval Energy update interval.
    *
    * This function sets the interval between each energy update.
    */
-  void SetEnergyUpdateInterval (Time interval);
+  void SetEnergyUpdateInterval(Time interval);
 
   /**
    * \returns The interval between each energy update.
    */
-  Time GetEnergyUpdateInterval (void) const;
+  Time GetEnergyUpdateInterval(void) const;
 
 private:
   /// Defined in ns3::Object
-  void DoInitialize (void);
+  void DoInitialize(void);
 
   /// Defined in ns3::Object
-  void DoDispose (void);
+  void DoDispose(void);
 
   /**
    * Handles the remaining energy going to zero event. This function notifies
    * all the energy models aggregated to the node about the energy being
    * depleted. Each energy model is then responsible for its own handler.
    */
-  void HandleEnergyDrainedEvent (void);
+  void HandleEnergyDrainedEvent(void);
 
   /**
    * Handles the remaining energy exceeding the high threshold after it went
@@ -128,7 +128,7 @@ private:
    * aggregated to the node about the energy being recharged. Each energy model
    * is then responsible for its own handler.
    */
-  void HandleEnergyRechargedEvent (void);
+  void HandleEnergyRechargedEvent(void);
 
   /**
    * Calculates remaining energy. This function uses the total current from all
@@ -138,7 +138,7 @@ private:
    * This function subtracts the calculated energy to decrease from remaining
    * energy.
    */
-  void CalculateRemainingEnergy (void);
+  void CalculateRemainingEnergy(void);
 
 private:
   double m_initialEnergyJ; //!< initial energy, in Joules

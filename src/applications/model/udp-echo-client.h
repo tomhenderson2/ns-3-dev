@@ -44,23 +44,23 @@ public:
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
-  UdpEchoClient ();
+  UdpEchoClient();
 
-  virtual ~UdpEchoClient ();
+  virtual ~UdpEchoClient();
 
   /**
    * \brief set the remote address and port
    * \param ip remote IP address
    * \param port remote port
    */
-  void SetRemote (Address ip, uint16_t port);
+  void SetRemote(Address ip, uint16_t port);
   /**
    * \brief set the remote address
    * \param addr remote address
    */
-  void SetRemote (Address addr);
+  void SetRemote(Address addr);
 
   /**
    * Set the data size of the packet (the number of bytes that are sent as data
@@ -72,7 +72,7 @@ public:
    *
    * \param dataSize The size of the echo data you want to sent.
    */
-  void SetDataSize (uint32_t dataSize);
+  void SetDataSize(uint32_t dataSize);
 
   /**
    * Get the number of data bytes that will be sent to the server.
@@ -85,7 +85,7 @@ public:
    *
    * \returns The number of data bytes.
    */
-  uint32_t GetDataSize (void) const;
+  uint32_t GetDataSize(void) const;
 
   /**
    * Set the data fill of the packet (what is sent as data to the server) to
@@ -97,7 +97,7 @@ public:
    *
    * \param fill The string to use as the actual echo data bytes.
    */
-  void SetFill (std::string fill);
+  void SetFill(std::string fill);
 
   /**
    * Set the data fill of the packet (what is sent as data to the server) to
@@ -111,7 +111,7 @@ public:
    * \param fill The byte to be repeated in constructing the packet data..
    * \param dataSize The desired size of the resulting echo packet data.
    */
-  void SetFill (uint8_t fill, uint32_t dataSize);
+  void SetFill(uint8_t fill, uint32_t dataSize);
 
   /**
    * Set the data fill of the packet (what is sent as data to the server) to
@@ -129,24 +129,24 @@ public:
    * \param fillSize The number of bytes in the provided fill pattern.
    * \param dataSize The desired size of the final echo data.
    */
-  void SetFill (uint8_t* fill, uint32_t fillSize, uint32_t dataSize);
+  void SetFill(uint8_t* fill, uint32_t fillSize, uint32_t dataSize);
 
 protected:
-  virtual void DoDispose (void);
+  virtual void DoDispose(void);
 
 private:
-  virtual void StartApplication (void);
-  virtual void StopApplication (void);
+  virtual void StartApplication(void);
+  virtual void StopApplication(void);
 
   /**
    * \brief Schedule the next packet transmission
    * \param dt time interval between packets.
    */
-  void ScheduleTransmit (Time dt);
+  void ScheduleTransmit(Time dt);
   /**
    * \brief Send a packet
    */
-  void Send (void);
+  void Send(void);
 
   /**
    * \brief Handle a packet reception.
@@ -155,7 +155,7 @@ private:
    *
    * \param socket the socket the packet was received to.
    */
-  void HandleRead (Ptr<Socket> socket);
+  void HandleRead(Ptr<Socket> socket);
 
   uint32_t m_count; //!< Maximum number of packets the application will send
   Time m_interval;  //!< Packet inter-send time

@@ -24,11 +24,11 @@
 namespace ns3
 {
 
-LteFfrRrcSapProvider::~LteFfrRrcSapProvider ()
+LteFfrRrcSapProvider::~LteFfrRrcSapProvider()
 {
 }
 
-LteFfrRrcSapUser::~LteFfrRrcSapUser ()
+LteFfrRrcSapUser::~LteFfrRrcSapUser()
 {
 }
 

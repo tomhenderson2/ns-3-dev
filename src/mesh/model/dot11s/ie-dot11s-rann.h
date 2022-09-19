@@ -35,84 +35,84 @@ namespace dot11s
 class IeRann : public WifiInformationElement
 {
 public:
-  IeRann ();
-  virtual ~IeRann ();
+  IeRann();
+  virtual ~IeRann();
   /**
    * Set flags field
    * \param flags the flags value to set
    */
-  void SetFlags (uint8_t flags);
+  void SetFlags(uint8_t flags);
   /**
    * Set hop count value to number of hops from the originating root mesh
    * STA to the mesh STA transmitting this element
    * \param hopcount the hop count
    */
-  void SetHopcount (uint8_t hopcount);
+  void SetHopcount(uint8_t hopcount);
   /**
    * Set TTL value to the remaining number of hops allowed
    * \param ttl the TTL
    */
-  void SetTTL (uint8_t ttl);
+  void SetTTL(uint8_t ttl);
   /**
    * Set originator address value
    * \param originator_address the originator MAC address
    */
-  void SetOriginatorAddress (Mac48Address originator_address);
+  void SetOriginatorAddress(Mac48Address originator_address);
   /**
    * Set destination sequence number value
    * \param dest_seq_number the destination sequence number
    */
-  void SetDestSeqNumber (uint32_t dest_seq_number);
+  void SetDestSeqNumber(uint32_t dest_seq_number);
   /**
    * Set metric value to cumulative metric from originating root mesh STA
    * to the mesh STA transmitting the announcement
    * \param metric the metric to set
    */
-  void SetMetric (uint32_t metric);
+  void SetMetric(uint32_t metric);
   /**
    * Get flags value
    * \returns the flags
    */
-  uint8_t GetFlags ();
+  uint8_t GetFlags();
   /**
    * Get hop count value
    * \returns the hop count
    */
-  uint8_t GetHopcount ();
+  uint8_t GetHopcount();
   /**
    * Get TTL value
    * \returns the TTL
    */
-  uint8_t GetTtl ();
+  uint8_t GetTtl();
   /**
    * Get originator address value
    * \returns the MAC address of the originator
    */
-  Mac48Address GetOriginatorAddress ();
+  Mac48Address GetOriginatorAddress();
   /**
    * Get destination sequence number value
    * \returns the destination sequence number
    */
-  uint32_t GetDestSeqNumber ();
+  uint32_t GetDestSeqNumber();
   /**
    * Get metric value
    * \returns the metric
    */
-  uint32_t GetMetric ();
+  uint32_t GetMetric();
   /// Decrement TTL function
-  void DecrementTtl ();
+  void DecrementTtl();
   /**
    * Increment metric
    * \param metric the value to increment
    */
-  void IncrementMetric (uint32_t metric);
+  void IncrementMetric(uint32_t metric);
 
   // Inherited from WifiInformationElement
-  virtual WifiInformationElementId ElementId () const;
-  virtual void SerializeInformationField (Buffer::Iterator i) const;
-  virtual uint8_t DeserializeInformationField (Buffer::Iterator start, uint8_t length);
-  virtual uint8_t GetInformationFieldSize () const;
-  virtual void Print (std::ostream& os) const;
+  virtual WifiInformationElementId ElementId() const;
+  virtual void SerializeInformationField(Buffer::Iterator i) const;
+  virtual uint8_t DeserializeInformationField(Buffer::Iterator start, uint8_t length);
+  virtual uint8_t GetInformationFieldSize() const;
+  virtual void Print(std::ostream& os) const;
 
 private:
   uint8_t m_flags;                  ///< flags
@@ -129,11 +129,11 @@ private:
    * \param b rhs
    * \returns true if equal
    */
-  friend bool operator== (const IeRann& a, const IeRann& b);
+  friend bool operator==(const IeRann& a, const IeRann& b);
 };
 
-bool operator== (const IeRann& a, const IeRann& b);
-std::ostream& operator<< (std::ostream& os, const IeRann& rann);
+bool operator==(const IeRann& a, const IeRann& b);
+std::ostream& operator<<(std::ostream& os, const IeRann& rann);
 } // namespace dot11s
 } // namespace ns3
 

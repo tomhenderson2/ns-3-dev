@@ -43,13 +43,13 @@ public:
   /**
    * \brief Construct a null ethernet trailer
    */
-  EthernetTrailer ();
+  EthernetTrailer();
 
   /**
    * \brief Enable or disable FCS checking and calculations
    * \param enable If true, enables FCS calculations.
    */
-  void EnableFcs (bool enable);
+  void EnableFcs(bool enable);
 
   /**
    * \brief Updates the Fcs Field to the correct FCS
@@ -57,18 +57,18 @@ public:
    * calculated. The packet should not currently contain an
    * EthernetTrailer.
    */
-  void CalcFcs (Ptr<const Packet> p);
+  void CalcFcs(Ptr<const Packet> p);
 
   /**
    * \brief Sets the FCS to a new value
    * \param fcs New FCS value
    */
-  void SetFcs (uint32_t fcs);
+  void SetFcs(uint32_t fcs);
 
   /**
    * \return the FCS contained in this trailer
    */
-  uint32_t GetFcs () const;
+  uint32_t GetFcs() const;
 
   /**
    * Calculate an FCS on the provided packet and check this value against
@@ -84,23 +84,23 @@ public:
    * \return Returns true if the Packet FCS matches the FCS in the trailer,
    * false otherwise.
    */
-  bool CheckFcs (Ptr<const Packet> p) const;
+  bool CheckFcs(Ptr<const Packet> p) const;
 
   /**
    *\return Returns the size of the trailer
    */
-  uint32_t GetTrailerSize () const;
+  uint32_t GetTrailerSize() const;
 
   /**
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
-  virtual TypeId GetInstanceTypeId (void) const;
-  virtual void Print (std::ostream& os) const;
-  virtual uint32_t GetSerializedSize (void) const;
-  virtual void Serialize (Buffer::Iterator end) const;
-  virtual uint32_t Deserialize (Buffer::Iterator end);
+  static TypeId GetTypeId(void);
+  virtual TypeId GetInstanceTypeId(void) const;
+  virtual void Print(std::ostream& os) const;
+  virtual uint32_t GetSerializedSize(void) const;
+  virtual void Serialize(Buffer::Iterator end) const;
+  virtual uint32_t Deserialize(Buffer::Iterator end);
 
 private:
   /**

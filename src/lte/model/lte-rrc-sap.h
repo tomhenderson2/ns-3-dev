@@ -56,7 +56,7 @@ class Packet;
 class LteRrcSap
 {
 public:
-  virtual ~LteRrcSap ();
+  virtual ~LteRrcSap();
 
   /// Constraint values
   static const uint8_t MaxReportCells = 8;
@@ -182,39 +182,38 @@ public:
    * \param pdschConfigDedicated PdschConfigDedicated
    * \returns double value
    */
-  static double
-  ConvertPdschConfigDedicated2Double (PdschConfigDedicated pdschConfigDedicated)
+  static double ConvertPdschConfigDedicated2Double(PdschConfigDedicated pdschConfigDedicated)
   {
     double pa = 0;
     switch (pdschConfigDedicated.pa)
-      {
-      case PdschConfigDedicated::dB_6:
-        pa = -6;
-        break;
-      case PdschConfigDedicated::dB_4dot77:
-        pa = -4.77;
-        break;
-      case PdschConfigDedicated::dB_3:
-        pa = -3;
-        break;
-      case PdschConfigDedicated::dB_1dot77:
-        pa = -1.77;
-        break;
-      case PdschConfigDedicated::dB0:
-        pa = 0;
-        break;
-      case PdschConfigDedicated::dB1:
-        pa = 1;
-        break;
-      case PdschConfigDedicated::dB2:
-        pa = 2;
-        break;
-      case PdschConfigDedicated::dB3:
-        pa = 3;
-        break;
-      default:
-        break;
-      }
+    {
+    case PdschConfigDedicated::dB_6:
+      pa = -6;
+      break;
+    case PdschConfigDedicated::dB_4dot77:
+      pa = -4.77;
+      break;
+    case PdschConfigDedicated::dB_3:
+      pa = -3;
+      break;
+    case PdschConfigDedicated::dB_1dot77:
+      pa = -1.77;
+      break;
+    case PdschConfigDedicated::dB0:
+      pa = 0;
+      break;
+    case PdschConfigDedicated::dB1:
+      pa = 1;
+      break;
+    case PdschConfigDedicated::dB2:
+      pa = 2;
+      break;
+    case PdschConfigDedicated::dB3:
+      pa = 3;
+      break;
+    default:
+      break;
+    }
     return pa;
   }
 
@@ -263,8 +262,7 @@ public:
   struct TxFailParam
   {
     uint8_t connEstFailCount{
-      0
-    }; ///< Number of times that the UE detects T300 expiry on the same cell
+        0}; ///< Number of times that the UE detects T300 expiry on the same cell
   };
 
   /// RachConfigCommon structure
@@ -459,7 +457,7 @@ public:
     uint8_t reportAmount;
 
     /// Report config eutra function
-    ReportConfigEutra ();
+    ReportConfigEutra();
 
   }; // end of struct ReportConfigEutra
 
@@ -952,7 +950,7 @@ public:
    * \brief Setup function
    * \param params the setup parameters
    */
-  virtual void Setup (SetupParameters params) = 0;
+  virtual void Setup(SetupParameters params) = 0;
 
   /**
    * \brief Send an _RRCConnectionRequest message to the serving eNodeB
@@ -960,7 +958,7 @@ public:
    *        (Section 5.3.3 of TS 36.331).
    * \param msg the message
    */
-  virtual void SendRrcConnectionRequest (RrcConnectionRequest msg) = 0;
+  virtual void SendRrcConnectionRequest(RrcConnectionRequest msg) = 0;
 
   /**
    * \brief Send an _RRCConnectionSetupComplete_ message to the serving eNodeB
@@ -968,7 +966,7 @@ public:
    *        (Section 5.3.3 of TS 36.331).
    * \param msg the message
    */
-  virtual void SendRrcConnectionSetupCompleted (RrcConnectionSetupCompleted msg) = 0;
+  virtual void SendRrcConnectionSetupCompleted(RrcConnectionSetupCompleted msg) = 0;
 
   /**
    * \brief Send an _RRCConnectionReconfigurationComplete_ message to the serving eNodeB
@@ -976,8 +974,8 @@ public:
    *        (Section 5.3.5 of TS 36.331).
    * \param msg the message
    */
-  virtual void SendRrcConnectionReconfigurationCompleted (RrcConnectionReconfigurationCompleted msg)
-      = 0;
+  virtual void SendRrcConnectionReconfigurationCompleted(
+      RrcConnectionReconfigurationCompleted msg) = 0;
 
   /**
    * \brief Send an _RRCConnectionReestablishmentRequest_ message to the serving eNodeB
@@ -985,8 +983,7 @@ public:
    *        (Section 5.3.7 of TS 36.331).
    * \param msg the message
    */
-  virtual void SendRrcConnectionReestablishmentRequest (RrcConnectionReestablishmentRequest msg)
-      = 0;
+  virtual void SendRrcConnectionReestablishmentRequest(RrcConnectionReestablishmentRequest msg) = 0;
 
   /**
    * \brief Send an _RRCConnectionReestablishmentComplete_ message to the serving eNodeB
@@ -994,8 +991,8 @@ public:
    *        (Section 5.3.7 of TS 36.331).
    * \param msg the message
    */
-  virtual void SendRrcConnectionReestablishmentComplete (RrcConnectionReestablishmentComplete msg)
-      = 0;
+  virtual void SendRrcConnectionReestablishmentComplete(
+      RrcConnectionReestablishmentComplete msg) = 0;
 
   /**
    * \brief Send a _MeasurementReport_ message to the serving eNodeB
@@ -1003,7 +1000,7 @@ public:
    *        (Section 5.5.5 of TS 36.331).
    * \param msg the message
    */
-  virtual void SendMeasurementReport (MeasurementReport msg) = 0;
+  virtual void SendMeasurementReport(MeasurementReport msg) = 0;
 
   /**
    * \brief Send UE context remove request function
@@ -1014,7 +1011,7 @@ public:
    *
    * \param rnti the C-RNTI of the UE
    */
-  virtual void SendIdealUeContextRemoveRequest (uint16_t rnti) = 0;
+  virtual void SendIdealUeContextRemoveRequest(uint16_t rnti) = 0;
 };
 
 /**
@@ -1037,7 +1034,7 @@ public:
    * \brief Complete setup function
    * \param params the complete setup parameters
    */
-  virtual void CompleteSetup (CompleteSetupParameters params) = 0;
+  virtual void CompleteSetup(CompleteSetupParameters params) = 0;
 
   /**
    * \brief Receive a _SystemInformation_ message from the serving eNodeB
@@ -1045,7 +1042,7 @@ public:
    *        (Section 5.2.2 of TS 36.331).
    * \param msg the message
    */
-  virtual void RecvSystemInformation (SystemInformation msg) = 0;
+  virtual void RecvSystemInformation(SystemInformation msg) = 0;
 
   /**
    * \brief Receive an _RRCConnectionSetup_ message from the serving eNodeB
@@ -1053,7 +1050,7 @@ public:
    *        (Section 5.3.3 of TS 36.331).
    * \param msg the message
    */
-  virtual void RecvRrcConnectionSetup (RrcConnectionSetup msg) = 0;
+  virtual void RecvRrcConnectionSetup(RrcConnectionSetup msg) = 0;
 
   /**
    * \brief Receive an _RRCConnectionReconfiguration_ message from the serving eNodeB
@@ -1061,7 +1058,7 @@ public:
    *        (Section 5.3.5 of TS 36.331).
    * \param msg the message
    */
-  virtual void RecvRrcConnectionReconfiguration (RrcConnectionReconfiguration msg) = 0;
+  virtual void RecvRrcConnectionReconfiguration(RrcConnectionReconfiguration msg) = 0;
 
   /**
    * \brief Receive an _RRCConnectionReestablishment_ message from the serving eNodeB
@@ -1069,7 +1066,7 @@ public:
    *        (Section 5.3.7 of TS 36.331).
    * \param msg the message
    */
-  virtual void RecvRrcConnectionReestablishment (RrcConnectionReestablishment msg) = 0;
+  virtual void RecvRrcConnectionReestablishment(RrcConnectionReestablishment msg) = 0;
 
   /**
    * \brief Receive an _RRCConnectionReestablishmentReject_ message from the serving eNodeB
@@ -1077,7 +1074,7 @@ public:
    *        (Section 5.3.7 of TS 36.331).
    * \param msg the message
    */
-  virtual void RecvRrcConnectionReestablishmentReject (RrcConnectionReestablishmentReject msg) = 0;
+  virtual void RecvRrcConnectionReestablishmentReject(RrcConnectionReestablishmentReject msg) = 0;
 
   /**
    * \brief Receive an _RRCConnectionRelease_ message from the serving eNodeB
@@ -1085,7 +1082,7 @@ public:
    *        (Section 5.3.8 of TS 36.331).
    * \param msg the message
    */
-  virtual void RecvRrcConnectionRelease (RrcConnectionRelease msg) = 0;
+  virtual void RecvRrcConnectionRelease(RrcConnectionRelease msg) = 0;
 
   /**
    * \brief Receive an _RRCConnectionReject_ message from the serving eNodeB
@@ -1093,7 +1090,7 @@ public:
    *        (Section 5.3.3 of TS 36.331).
    * \param msg the message
    */
-  virtual void RecvRrcConnectionReject (RrcConnectionReject msg) = 0;
+  virtual void RecvRrcConnectionReject(RrcConnectionReject msg) = 0;
 };
 
 /**
@@ -1117,12 +1114,12 @@ public:
    * \param rnti the RNTI
    * \param params the setup UE parameters
    */
-  virtual void SetupUe (uint16_t rnti, SetupUeParameters params) = 0;
+  virtual void SetupUe(uint16_t rnti, SetupUeParameters params) = 0;
   /**
    * \brief Remove UE function
    * \param rnti the RNTI
    */
-  virtual void RemoveUe (uint16_t rnti) = 0;
+  virtual void RemoveUe(uint16_t rnti) = 0;
 
   /**
    * \brief Send a _SystemInformation_ message to all attached UEs
@@ -1131,7 +1128,7 @@ public:
    * \param cellId cell ID
    * \param msg the message
    */
-  virtual void SendSystemInformation (uint16_t cellId, SystemInformation msg) = 0;
+  virtual void SendSystemInformation(uint16_t cellId, SystemInformation msg) = 0;
 
   /**
    * \brief Send an _RRCConnectionSetup_ message to a UE
@@ -1140,7 +1137,7 @@ public:
    * \param rnti the RNTI of the destination UE
    * \param msg the message
    */
-  virtual void SendRrcConnectionSetup (uint16_t rnti, RrcConnectionSetup msg) = 0;
+  virtual void SendRrcConnectionSetup(uint16_t rnti, RrcConnectionSetup msg) = 0;
 
   /**
    * \brief Send an _RRCConnectionReconfiguration_ message to a UE
@@ -1149,8 +1146,8 @@ public:
    * \param rnti the RNTI of the destination UE
    * \param msg the message
    */
-  virtual void SendRrcConnectionReconfiguration (uint16_t rnti, RrcConnectionReconfiguration msg)
-      = 0;
+  virtual void SendRrcConnectionReconfiguration(uint16_t rnti,
+                                                RrcConnectionReconfiguration msg) = 0;
 
   /**
    * \brief Send an _RRCConnectionReestablishment_ message to a UE
@@ -1159,8 +1156,8 @@ public:
    * \param rnti the RNTI of the destination UE
    * \param msg the message
    */
-  virtual void SendRrcConnectionReestablishment (uint16_t rnti, RrcConnectionReestablishment msg)
-      = 0;
+  virtual void SendRrcConnectionReestablishment(uint16_t rnti,
+                                                RrcConnectionReestablishment msg) = 0;
 
   /**
    * \brief Send an _RRCConnectionReestablishmentReject_ message to a UE
@@ -1169,9 +1166,8 @@ public:
    * \param rnti the RNTI of the destination UE
    * \param msg the message
    */
-  virtual void SendRrcConnectionReestablishmentReject (uint16_t rnti,
-                                                       RrcConnectionReestablishmentReject msg)
-      = 0;
+  virtual void SendRrcConnectionReestablishmentReject(uint16_t rnti,
+                                                      RrcConnectionReestablishmentReject msg) = 0;
 
   /**
    * \brief Send an _RRCConnectionRelease_ message to a UE
@@ -1180,7 +1176,7 @@ public:
    * \param rnti the RNTI of the destination UE
    * \param msg the message
    */
-  virtual void SendRrcConnectionRelease (uint16_t rnti, RrcConnectionRelease msg) = 0;
+  virtual void SendRrcConnectionRelease(uint16_t rnti, RrcConnectionRelease msg) = 0;
 
   /**
    * \brief Send an _RRCConnectionReject_ message to a UE
@@ -1189,32 +1185,32 @@ public:
    * \param rnti the RNTI of the destination UE
    * \param msg the message
    */
-  virtual void SendRrcConnectionReject (uint16_t rnti, RrcConnectionReject msg) = 0;
+  virtual void SendRrcConnectionReject(uint16_t rnti, RrcConnectionReject msg) = 0;
 
   /**
    * \brief Encode handover prepration information
    * \param msg HandoverPreparationInfo
    * \returns the packet
    */
-  virtual Ptr<Packet> EncodeHandoverPreparationInformation (HandoverPreparationInfo msg) = 0;
+  virtual Ptr<Packet> EncodeHandoverPreparationInformation(HandoverPreparationInfo msg) = 0;
   /**
    * \brief Decode handover prepration information
    * \param p the packet
    * \returns HandoverPreparationInfo
    */
-  virtual HandoverPreparationInfo DecodeHandoverPreparationInformation (Ptr<Packet> p) = 0;
+  virtual HandoverPreparationInfo DecodeHandoverPreparationInformation(Ptr<Packet> p) = 0;
   /**
    * \brief Encode handover command
    * \param msg RrcConnectionReconfiguration
    * \returns the packet
    */
-  virtual Ptr<Packet> EncodeHandoverCommand (RrcConnectionReconfiguration msg) = 0;
+  virtual Ptr<Packet> EncodeHandoverCommand(RrcConnectionReconfiguration msg) = 0;
   /**
    * \brief Decode handover command
    * \param p the packet
    * \returns RrcConnectionReconfiguration
    */
-  virtual RrcConnectionReconfiguration DecodeHandoverCommand (Ptr<Packet> p) = 0;
+  virtual RrcConnectionReconfiguration DecodeHandoverCommand(Ptr<Packet> p) = 0;
 };
 
 /**
@@ -1238,7 +1234,7 @@ public:
    * \param rnti the RNTI of UE which sent the message
    * \param params CompleteSetupUeParameters
    */
-  virtual void CompleteSetupUe (uint16_t rnti, CompleteSetupUeParameters params) = 0;
+  virtual void CompleteSetupUe(uint16_t rnti, CompleteSetupUeParameters params) = 0;
 
   /**
    * \brief Receive an _RRCConnectionRequest_ message from a UE
@@ -1247,7 +1243,7 @@ public:
    * \param rnti the RNTI of UE which sent the message
    * \param msg the message
    */
-  virtual void RecvRrcConnectionRequest (uint16_t rnti, RrcConnectionRequest msg) = 0;
+  virtual void RecvRrcConnectionRequest(uint16_t rnti, RrcConnectionRequest msg) = 0;
 
   /**
    * \brief Receive an _RRCConnectionSetupComplete_ message from a UE
@@ -1256,7 +1252,7 @@ public:
    * \param rnti the RNTI of UE which sent the message
    * \param msg the message
    */
-  virtual void RecvRrcConnectionSetupCompleted (uint16_t rnti, RrcConnectionSetupCompleted msg) = 0;
+  virtual void RecvRrcConnectionSetupCompleted(uint16_t rnti, RrcConnectionSetupCompleted msg) = 0;
 
   /**
    * \brief Receive an _RRCConnectionReconfigurationComplete_ message from a UE
@@ -1265,9 +1261,9 @@ public:
    * \param rnti the RNTI of UE which sent the message
    * \param msg the message
    */
-  virtual void RecvRrcConnectionReconfigurationCompleted (uint16_t rnti,
-                                                          RrcConnectionReconfigurationCompleted msg)
-      = 0;
+  virtual void RecvRrcConnectionReconfigurationCompleted(
+      uint16_t rnti,
+      RrcConnectionReconfigurationCompleted msg) = 0;
 
   /**
    * \brief Receive an _RRCConnectionReestablishmentRequest_ message from a UE
@@ -1276,9 +1272,8 @@ public:
    * \param rnti the RNTI of UE which sent the message
    * \param msg the message
    */
-  virtual void RecvRrcConnectionReestablishmentRequest (uint16_t rnti,
-                                                        RrcConnectionReestablishmentRequest msg)
-      = 0;
+  virtual void RecvRrcConnectionReestablishmentRequest(uint16_t rnti,
+                                                       RrcConnectionReestablishmentRequest msg) = 0;
 
   /**
    * \brief Receive an _RRCConnectionReestablishmentComplete_ message from a UE
@@ -1287,9 +1282,9 @@ public:
    * \param rnti the RNTI of UE which sent the message
    * \param msg the message
    */
-  virtual void RecvRrcConnectionReestablishmentComplete (uint16_t rnti,
-                                                         RrcConnectionReestablishmentComplete msg)
-      = 0;
+  virtual void RecvRrcConnectionReestablishmentComplete(
+      uint16_t rnti,
+      RrcConnectionReestablishmentComplete msg) = 0;
 
   /**
    * \brief Receive a _MeasurementReport_ message from a UE
@@ -1298,7 +1293,7 @@ public:
    * \param rnti the RNTI of UE which sent the message
    * \param msg the message
    */
-  virtual void RecvMeasurementReport (uint16_t rnti, MeasurementReport msg) = 0;
+  virtual void RecvMeasurementReport(uint16_t rnti, MeasurementReport msg) = 0;
 
   /**
    * \brief Receive ideal UE context remove request from the UE RRC.
@@ -1309,7 +1304,7 @@ public:
    *
    * \param rnti the C-RNTI of the UE
    */
-  virtual void RecvIdealUeContextRemoveRequest (uint16_t rnti) = 0;
+  virtual void RecvIdealUeContextRemoveRequest(uint16_t rnti) = 0;
 };
 
 ////////////////////////////////////
@@ -1330,92 +1325,83 @@ public:
    *
    * \param owner the owner class
    */
-  MemberLteUeRrcSapUser (C* owner);
+  MemberLteUeRrcSapUser(C* owner);
 
   // inherited from LteUeRrcSapUser
-  virtual void Setup (SetupParameters params);
-  virtual void SendRrcConnectionRequest (RrcConnectionRequest msg);
-  virtual void SendRrcConnectionSetupCompleted (RrcConnectionSetupCompleted msg);
-  virtual void
-  SendRrcConnectionReconfigurationCompleted (RrcConnectionReconfigurationCompleted msg);
-  virtual void SendRrcConnectionReestablishmentRequest (RrcConnectionReestablishmentRequest msg);
-  virtual void SendRrcConnectionReestablishmentComplete (RrcConnectionReestablishmentComplete msg);
-  virtual void SendMeasurementReport (MeasurementReport msg);
-  virtual void SendIdealUeContextRemoveRequest (uint16_t rnti);
+  virtual void Setup(SetupParameters params);
+  virtual void SendRrcConnectionRequest(RrcConnectionRequest msg);
+  virtual void SendRrcConnectionSetupCompleted(RrcConnectionSetupCompleted msg);
+  virtual void SendRrcConnectionReconfigurationCompleted(RrcConnectionReconfigurationCompleted msg);
+  virtual void SendRrcConnectionReestablishmentRequest(RrcConnectionReestablishmentRequest msg);
+  virtual void SendRrcConnectionReestablishmentComplete(RrcConnectionReestablishmentComplete msg);
+  virtual void SendMeasurementReport(MeasurementReport msg);
+  virtual void SendIdealUeContextRemoveRequest(uint16_t rnti);
 
 private:
-  MemberLteUeRrcSapUser ();
+  MemberLteUeRrcSapUser();
   C* m_owner; ///< the owner class
 };
 
 template <class C>
-MemberLteUeRrcSapUser<C>::MemberLteUeRrcSapUser (C* owner)
-    : m_owner (owner)
+MemberLteUeRrcSapUser<C>::MemberLteUeRrcSapUser(C* owner)
+    : m_owner(owner)
 {
 }
 
 template <class C>
-MemberLteUeRrcSapUser<C>::MemberLteUeRrcSapUser ()
+MemberLteUeRrcSapUser<C>::MemberLteUeRrcSapUser()
 {
 }
 
 template <class C>
-void
-MemberLteUeRrcSapUser<C>::Setup (SetupParameters params)
+void MemberLteUeRrcSapUser<C>::Setup(SetupParameters params)
 {
-  m_owner->DoSetup (params);
+  m_owner->DoSetup(params);
 }
 
 template <class C>
-void
-MemberLteUeRrcSapUser<C>::SendRrcConnectionRequest (RrcConnectionRequest msg)
+void MemberLteUeRrcSapUser<C>::SendRrcConnectionRequest(RrcConnectionRequest msg)
 {
-  m_owner->DoSendRrcConnectionRequest (msg);
+  m_owner->DoSendRrcConnectionRequest(msg);
 }
 
 template <class C>
-void
-MemberLteUeRrcSapUser<C>::SendRrcConnectionSetupCompleted (RrcConnectionSetupCompleted msg)
+void MemberLteUeRrcSapUser<C>::SendRrcConnectionSetupCompleted(RrcConnectionSetupCompleted msg)
 {
-  m_owner->DoSendRrcConnectionSetupCompleted (msg);
+  m_owner->DoSendRrcConnectionSetupCompleted(msg);
 }
 
 template <class C>
-void
-MemberLteUeRrcSapUser<C>::SendRrcConnectionReconfigurationCompleted (
+void MemberLteUeRrcSapUser<C>::SendRrcConnectionReconfigurationCompleted(
     RrcConnectionReconfigurationCompleted msg)
 {
-  m_owner->DoSendRrcConnectionReconfigurationCompleted (msg);
+  m_owner->DoSendRrcConnectionReconfigurationCompleted(msg);
 }
 
 template <class C>
-void
-MemberLteUeRrcSapUser<C>::SendRrcConnectionReestablishmentRequest (
+void MemberLteUeRrcSapUser<C>::SendRrcConnectionReestablishmentRequest(
     RrcConnectionReestablishmentRequest msg)
 {
-  m_owner->DoSendRrcConnectionReestablishmentRequest (msg);
+  m_owner->DoSendRrcConnectionReestablishmentRequest(msg);
 }
 
 template <class C>
-void
-MemberLteUeRrcSapUser<C>::SendRrcConnectionReestablishmentComplete (
+void MemberLteUeRrcSapUser<C>::SendRrcConnectionReestablishmentComplete(
     RrcConnectionReestablishmentComplete msg)
 {
-  m_owner->DoSendRrcConnectionReestablishmentComplete (msg);
+  m_owner->DoSendRrcConnectionReestablishmentComplete(msg);
 }
 
 template <class C>
-void
-MemberLteUeRrcSapUser<C>::SendMeasurementReport (MeasurementReport msg)
+void MemberLteUeRrcSapUser<C>::SendMeasurementReport(MeasurementReport msg)
 {
-  m_owner->DoSendMeasurementReport (msg);
+  m_owner->DoSendMeasurementReport(msg);
 }
 
 template <class C>
-void
-MemberLteUeRrcSapUser<C>::SendIdealUeContextRemoveRequest (uint16_t rnti)
+void MemberLteUeRrcSapUser<C>::SendIdealUeContextRemoveRequest(uint16_t rnti)
 {
-  m_owner->DoSendIdealUeContextRemoveRequest (rnti);
+  m_owner->DoSendIdealUeContextRemoveRequest(rnti);
 }
 
 /**
@@ -1432,89 +1418,83 @@ public:
    *
    * \param owner the owner class
    */
-  MemberLteUeRrcSapProvider (C* owner);
+  MemberLteUeRrcSapProvider(C* owner);
 
   // methods inherited from LteUeRrcSapProvider go here
-  virtual void CompleteSetup (CompleteSetupParameters params);
-  virtual void RecvSystemInformation (SystemInformation msg);
-  virtual void RecvRrcConnectionSetup (RrcConnectionSetup msg);
-  virtual void RecvRrcConnectionReconfiguration (RrcConnectionReconfiguration msg);
-  virtual void RecvRrcConnectionReestablishment (RrcConnectionReestablishment msg);
-  virtual void RecvRrcConnectionReestablishmentReject (RrcConnectionReestablishmentReject msg);
-  virtual void RecvRrcConnectionRelease (RrcConnectionRelease msg);
-  virtual void RecvRrcConnectionReject (RrcConnectionReject msg);
+  virtual void CompleteSetup(CompleteSetupParameters params);
+  virtual void RecvSystemInformation(SystemInformation msg);
+  virtual void RecvRrcConnectionSetup(RrcConnectionSetup msg);
+  virtual void RecvRrcConnectionReconfiguration(RrcConnectionReconfiguration msg);
+  virtual void RecvRrcConnectionReestablishment(RrcConnectionReestablishment msg);
+  virtual void RecvRrcConnectionReestablishmentReject(RrcConnectionReestablishmentReject msg);
+  virtual void RecvRrcConnectionRelease(RrcConnectionRelease msg);
+  virtual void RecvRrcConnectionReject(RrcConnectionReject msg);
 
 private:
-  MemberLteUeRrcSapProvider ();
+  MemberLteUeRrcSapProvider();
   C* m_owner; ///< the owner class
 };
 
 template <class C>
-MemberLteUeRrcSapProvider<C>::MemberLteUeRrcSapProvider (C* owner)
-    : m_owner (owner)
+MemberLteUeRrcSapProvider<C>::MemberLteUeRrcSapProvider(C* owner)
+    : m_owner(owner)
 {
 }
 
 template <class C>
-MemberLteUeRrcSapProvider<C>::MemberLteUeRrcSapProvider ()
+MemberLteUeRrcSapProvider<C>::MemberLteUeRrcSapProvider()
 {
 }
 
 template <class C>
-void
-MemberLteUeRrcSapProvider<C>::CompleteSetup (CompleteSetupParameters params)
+void MemberLteUeRrcSapProvider<C>::CompleteSetup(CompleteSetupParameters params)
 {
-  m_owner->DoCompleteSetup (params);
+  m_owner->DoCompleteSetup(params);
 }
 
 template <class C>
-void
-MemberLteUeRrcSapProvider<C>::RecvSystemInformation (SystemInformation msg)
+void MemberLteUeRrcSapProvider<C>::RecvSystemInformation(SystemInformation msg)
 {
-  Simulator::ScheduleNow (&C::DoRecvSystemInformation, m_owner, msg);
+  Simulator::ScheduleNow(&C::DoRecvSystemInformation, m_owner, msg);
 }
 
 template <class C>
-void
-MemberLteUeRrcSapProvider<C>::RecvRrcConnectionSetup (RrcConnectionSetup msg)
+void MemberLteUeRrcSapProvider<C>::RecvRrcConnectionSetup(RrcConnectionSetup msg)
 {
-  Simulator::ScheduleNow (&C::DoRecvRrcConnectionSetup, m_owner, msg);
+  Simulator::ScheduleNow(&C::DoRecvRrcConnectionSetup, m_owner, msg);
 }
 
 template <class C>
-void
-MemberLteUeRrcSapProvider<C>::RecvRrcConnectionReconfiguration (RrcConnectionReconfiguration msg)
+void MemberLteUeRrcSapProvider<C>::RecvRrcConnectionReconfiguration(
+    RrcConnectionReconfiguration msg)
 {
-  Simulator::ScheduleNow (&C::DoRecvRrcConnectionReconfiguration, m_owner, msg);
+  Simulator::ScheduleNow(&C::DoRecvRrcConnectionReconfiguration, m_owner, msg);
 }
 
 template <class C>
-void
-MemberLteUeRrcSapProvider<C>::RecvRrcConnectionReestablishment (RrcConnectionReestablishment msg)
+void MemberLteUeRrcSapProvider<C>::RecvRrcConnectionReestablishment(
+    RrcConnectionReestablishment msg)
 {
-  Simulator::ScheduleNow (&C::DoRecvRrcConnectionReestablishment, m_owner, msg);
+  Simulator::ScheduleNow(&C::DoRecvRrcConnectionReestablishment, m_owner, msg);
 }
 
 template <class C>
-void
-MemberLteUeRrcSapProvider<C>::RecvRrcConnectionReestablishmentReject (
+void MemberLteUeRrcSapProvider<C>::RecvRrcConnectionReestablishmentReject(
     RrcConnectionReestablishmentReject msg)
 {
-  Simulator::ScheduleNow (&C::DoRecvRrcConnectionReestablishmentReject, m_owner, msg);
+  Simulator::ScheduleNow(&C::DoRecvRrcConnectionReestablishmentReject, m_owner, msg);
 }
 
 template <class C>
-void
-MemberLteUeRrcSapProvider<C>::RecvRrcConnectionRelease (RrcConnectionRelease msg)
+void MemberLteUeRrcSapProvider<C>::RecvRrcConnectionRelease(RrcConnectionRelease msg)
 {
-  Simulator::ScheduleNow (&C::DoRecvRrcConnectionRelease, m_owner, msg);
+  Simulator::ScheduleNow(&C::DoRecvRrcConnectionRelease, m_owner, msg);
 }
 
 template <class C>
-void
-MemberLteUeRrcSapProvider<C>::RecvRrcConnectionReject (RrcConnectionReject msg)
+void MemberLteUeRrcSapProvider<C>::RecvRrcConnectionReject(RrcConnectionReject msg)
 {
-  Simulator::ScheduleNow (&C::DoRecvRrcConnectionReject, m_owner, msg);
+  Simulator::ScheduleNow(&C::DoRecvRrcConnectionReject, m_owner, msg);
 }
 
 /**
@@ -1531,134 +1511,124 @@ public:
    *
    * \param owner the owner class
    */
-  MemberLteEnbRrcSapUser (C* owner);
+  MemberLteEnbRrcSapUser(C* owner);
 
   // inherited from LteEnbRrcSapUser
 
-  virtual void SetupUe (uint16_t rnti, SetupUeParameters params);
-  virtual void RemoveUe (uint16_t rnti);
-  virtual void SendSystemInformation (uint16_t cellId, SystemInformation msg);
-  virtual void SendRrcConnectionSetup (uint16_t rnti, RrcConnectionSetup msg);
-  virtual void SendRrcConnectionReconfiguration (uint16_t rnti, RrcConnectionReconfiguration msg);
-  virtual void SendRrcConnectionReestablishment (uint16_t rnti, RrcConnectionReestablishment msg);
-  virtual void SendRrcConnectionReestablishmentReject (uint16_t rnti,
-                                                       RrcConnectionReestablishmentReject msg);
-  virtual void SendRrcConnectionRelease (uint16_t rnti, RrcConnectionRelease msg);
-  virtual void SendRrcConnectionReject (uint16_t rnti, RrcConnectionReject msg);
-  virtual Ptr<Packet> EncodeHandoverPreparationInformation (HandoverPreparationInfo msg);
-  virtual HandoverPreparationInfo DecodeHandoverPreparationInformation (Ptr<Packet> p);
-  virtual Ptr<Packet> EncodeHandoverCommand (RrcConnectionReconfiguration msg);
-  virtual RrcConnectionReconfiguration DecodeHandoverCommand (Ptr<Packet> p);
+  virtual void SetupUe(uint16_t rnti, SetupUeParameters params);
+  virtual void RemoveUe(uint16_t rnti);
+  virtual void SendSystemInformation(uint16_t cellId, SystemInformation msg);
+  virtual void SendRrcConnectionSetup(uint16_t rnti, RrcConnectionSetup msg);
+  virtual void SendRrcConnectionReconfiguration(uint16_t rnti, RrcConnectionReconfiguration msg);
+  virtual void SendRrcConnectionReestablishment(uint16_t rnti, RrcConnectionReestablishment msg);
+  virtual void SendRrcConnectionReestablishmentReject(uint16_t rnti,
+                                                      RrcConnectionReestablishmentReject msg);
+  virtual void SendRrcConnectionRelease(uint16_t rnti, RrcConnectionRelease msg);
+  virtual void SendRrcConnectionReject(uint16_t rnti, RrcConnectionReject msg);
+  virtual Ptr<Packet> EncodeHandoverPreparationInformation(HandoverPreparationInfo msg);
+  virtual HandoverPreparationInfo DecodeHandoverPreparationInformation(Ptr<Packet> p);
+  virtual Ptr<Packet> EncodeHandoverCommand(RrcConnectionReconfiguration msg);
+  virtual RrcConnectionReconfiguration DecodeHandoverCommand(Ptr<Packet> p);
 
 private:
-  MemberLteEnbRrcSapUser ();
+  MemberLteEnbRrcSapUser();
   C* m_owner; ///< the owner class
 };
 
 template <class C>
-MemberLteEnbRrcSapUser<C>::MemberLteEnbRrcSapUser (C* owner)
-    : m_owner (owner)
+MemberLteEnbRrcSapUser<C>::MemberLteEnbRrcSapUser(C* owner)
+    : m_owner(owner)
 {
 }
 
 template <class C>
-MemberLteEnbRrcSapUser<C>::MemberLteEnbRrcSapUser ()
+MemberLteEnbRrcSapUser<C>::MemberLteEnbRrcSapUser()
 {
 }
 
 template <class C>
-void
-MemberLteEnbRrcSapUser<C>::SetupUe (uint16_t rnti, SetupUeParameters params)
+void MemberLteEnbRrcSapUser<C>::SetupUe(uint16_t rnti, SetupUeParameters params)
 {
-  m_owner->DoSetupUe (rnti, params);
+  m_owner->DoSetupUe(rnti, params);
 }
 
 template <class C>
-void
-MemberLteEnbRrcSapUser<C>::RemoveUe (uint16_t rnti)
+void MemberLteEnbRrcSapUser<C>::RemoveUe(uint16_t rnti)
 {
-  m_owner->DoRemoveUe (rnti);
+  m_owner->DoRemoveUe(rnti);
 }
 
 template <class C>
-void
-MemberLteEnbRrcSapUser<C>::SendSystemInformation (uint16_t cellId, SystemInformation msg)
+void MemberLteEnbRrcSapUser<C>::SendSystemInformation(uint16_t cellId, SystemInformation msg)
 {
-  m_owner->DoSendSystemInformation (cellId, msg);
+  m_owner->DoSendSystemInformation(cellId, msg);
 }
 
 template <class C>
-void
-MemberLteEnbRrcSapUser<C>::SendRrcConnectionSetup (uint16_t rnti, RrcConnectionSetup msg)
+void MemberLteEnbRrcSapUser<C>::SendRrcConnectionSetup(uint16_t rnti, RrcConnectionSetup msg)
 {
-  m_owner->DoSendRrcConnectionSetup (rnti, msg);
+  m_owner->DoSendRrcConnectionSetup(rnti, msg);
 }
 
 template <class C>
-void
-MemberLteEnbRrcSapUser<C>::SendRrcConnectionReconfiguration (uint16_t rnti,
-                                                             RrcConnectionReconfiguration msg)
+void MemberLteEnbRrcSapUser<C>::SendRrcConnectionReconfiguration(uint16_t rnti,
+                                                                 RrcConnectionReconfiguration msg)
 {
-  m_owner->DoSendRrcConnectionReconfiguration (rnti, msg);
+  m_owner->DoSendRrcConnectionReconfiguration(rnti, msg);
 }
 
 template <class C>
-void
-MemberLteEnbRrcSapUser<C>::SendRrcConnectionReestablishment (uint16_t rnti,
-                                                             RrcConnectionReestablishment msg)
+void MemberLteEnbRrcSapUser<C>::SendRrcConnectionReestablishment(uint16_t rnti,
+                                                                 RrcConnectionReestablishment msg)
 {
-  m_owner->DoSendRrcConnectionReestablishment (rnti, msg);
+  m_owner->DoSendRrcConnectionReestablishment(rnti, msg);
 }
 
 template <class C>
-void
-MemberLteEnbRrcSapUser<C>::SendRrcConnectionReestablishmentReject (
+void MemberLteEnbRrcSapUser<C>::SendRrcConnectionReestablishmentReject(
     uint16_t rnti,
     RrcConnectionReestablishmentReject msg)
 {
-  m_owner->DoSendRrcConnectionReestablishmentReject (rnti, msg);
+  m_owner->DoSendRrcConnectionReestablishmentReject(rnti, msg);
 }
 
 template <class C>
-void
-MemberLteEnbRrcSapUser<C>::SendRrcConnectionRelease (uint16_t rnti, RrcConnectionRelease msg)
+void MemberLteEnbRrcSapUser<C>::SendRrcConnectionRelease(uint16_t rnti, RrcConnectionRelease msg)
 {
-  m_owner->DoSendRrcConnectionRelease (rnti, msg);
+  m_owner->DoSendRrcConnectionRelease(rnti, msg);
 }
 
 template <class C>
-void
-MemberLteEnbRrcSapUser<C>::SendRrcConnectionReject (uint16_t rnti, RrcConnectionReject msg)
+void MemberLteEnbRrcSapUser<C>::SendRrcConnectionReject(uint16_t rnti, RrcConnectionReject msg)
 {
-  m_owner->DoSendRrcConnectionReject (rnti, msg);
+  m_owner->DoSendRrcConnectionReject(rnti, msg);
 }
 
 template <class C>
-Ptr<Packet>
-MemberLteEnbRrcSapUser<C>::EncodeHandoverPreparationInformation (HandoverPreparationInfo msg)
+Ptr<Packet> MemberLteEnbRrcSapUser<C>::EncodeHandoverPreparationInformation(
+    HandoverPreparationInfo msg)
 {
-  return m_owner->DoEncodeHandoverPreparationInformation (msg);
+  return m_owner->DoEncodeHandoverPreparationInformation(msg);
 }
 
 template <class C>
-LteRrcSap::HandoverPreparationInfo
-MemberLteEnbRrcSapUser<C>::DecodeHandoverPreparationInformation (Ptr<Packet> p)
+LteRrcSap::HandoverPreparationInfo MemberLteEnbRrcSapUser<C>::DecodeHandoverPreparationInformation(
+    Ptr<Packet> p)
 {
-  return m_owner->DoDecodeHandoverPreparationInformation (p);
+  return m_owner->DoDecodeHandoverPreparationInformation(p);
 }
 
 template <class C>
-Ptr<Packet>
-MemberLteEnbRrcSapUser<C>::EncodeHandoverCommand (RrcConnectionReconfiguration msg)
+Ptr<Packet> MemberLteEnbRrcSapUser<C>::EncodeHandoverCommand(RrcConnectionReconfiguration msg)
 {
-  return m_owner->DoEncodeHandoverCommand (msg);
+  return m_owner->DoEncodeHandoverCommand(msg);
 }
 
 template <class C>
-LteRrcSap::RrcConnectionReconfiguration
-MemberLteEnbRrcSapUser<C>::DecodeHandoverCommand (Ptr<Packet> p)
+LteRrcSap::RrcConnectionReconfiguration MemberLteEnbRrcSapUser<C>::DecodeHandoverCommand(
+    Ptr<Packet> p)
 {
-  return m_owner->DoDecodeHandoverCommand (p);
+  return m_owner->DoDecodeHandoverCommand(p);
 }
 
 /**
@@ -1675,100 +1645,92 @@ public:
    *
    * \param owner
    */
-  MemberLteEnbRrcSapProvider (C* owner);
+  MemberLteEnbRrcSapProvider(C* owner);
 
   // methods inherited from LteEnbRrcSapProvider go here
 
-  virtual void CompleteSetupUe (uint16_t rnti, CompleteSetupUeParameters params);
-  virtual void RecvRrcConnectionRequest (uint16_t rnti, RrcConnectionRequest msg);
-  virtual void RecvRrcConnectionSetupCompleted (uint16_t rnti, RrcConnectionSetupCompleted msg);
-  virtual void
-  RecvRrcConnectionReconfigurationCompleted (uint16_t rnti,
-                                             RrcConnectionReconfigurationCompleted msg);
-  virtual void RecvRrcConnectionReestablishmentRequest (uint16_t rnti,
-                                                        RrcConnectionReestablishmentRequest msg);
-  virtual void RecvRrcConnectionReestablishmentComplete (uint16_t rnti,
-                                                         RrcConnectionReestablishmentComplete msg);
-  virtual void RecvMeasurementReport (uint16_t rnti, MeasurementReport msg);
-  virtual void RecvIdealUeContextRemoveRequest (uint16_t rnti);
+  virtual void CompleteSetupUe(uint16_t rnti, CompleteSetupUeParameters params);
+  virtual void RecvRrcConnectionRequest(uint16_t rnti, RrcConnectionRequest msg);
+  virtual void RecvRrcConnectionSetupCompleted(uint16_t rnti, RrcConnectionSetupCompleted msg);
+  virtual void RecvRrcConnectionReconfigurationCompleted(uint16_t rnti,
+                                                         RrcConnectionReconfigurationCompleted msg);
+  virtual void RecvRrcConnectionReestablishmentRequest(uint16_t rnti,
+                                                       RrcConnectionReestablishmentRequest msg);
+  virtual void RecvRrcConnectionReestablishmentComplete(uint16_t rnti,
+                                                        RrcConnectionReestablishmentComplete msg);
+  virtual void RecvMeasurementReport(uint16_t rnti, MeasurementReport msg);
+  virtual void RecvIdealUeContextRemoveRequest(uint16_t rnti);
 
 private:
-  MemberLteEnbRrcSapProvider ();
+  MemberLteEnbRrcSapProvider();
   C* m_owner; ///< the owner class
 };
 
 template <class C>
-MemberLteEnbRrcSapProvider<C>::MemberLteEnbRrcSapProvider (C* owner)
-    : m_owner (owner)
+MemberLteEnbRrcSapProvider<C>::MemberLteEnbRrcSapProvider(C* owner)
+    : m_owner(owner)
 {
 }
 
 template <class C>
-MemberLteEnbRrcSapProvider<C>::MemberLteEnbRrcSapProvider ()
+MemberLteEnbRrcSapProvider<C>::MemberLteEnbRrcSapProvider()
 {
 }
 
 template <class C>
-void
-MemberLteEnbRrcSapProvider<C>::CompleteSetupUe (uint16_t rnti, CompleteSetupUeParameters params)
+void MemberLteEnbRrcSapProvider<C>::CompleteSetupUe(uint16_t rnti, CompleteSetupUeParameters params)
 {
-  m_owner->DoCompleteSetupUe (rnti, params);
+  m_owner->DoCompleteSetupUe(rnti, params);
 }
 
 template <class C>
-void
-MemberLteEnbRrcSapProvider<C>::RecvRrcConnectionRequest (uint16_t rnti, RrcConnectionRequest msg)
+void MemberLteEnbRrcSapProvider<C>::RecvRrcConnectionRequest(uint16_t rnti,
+                                                             RrcConnectionRequest msg)
 {
-  Simulator::ScheduleNow (&C::DoRecvRrcConnectionRequest, m_owner, rnti, msg);
+  Simulator::ScheduleNow(&C::DoRecvRrcConnectionRequest, m_owner, rnti, msg);
 }
 
 template <class C>
-void
-MemberLteEnbRrcSapProvider<C>::RecvRrcConnectionSetupCompleted (uint16_t rnti,
-                                                                RrcConnectionSetupCompleted msg)
+void MemberLteEnbRrcSapProvider<C>::RecvRrcConnectionSetupCompleted(uint16_t rnti,
+                                                                    RrcConnectionSetupCompleted msg)
 {
-  Simulator::ScheduleNow (&C::DoRecvRrcConnectionSetupCompleted, m_owner, rnti, msg);
+  Simulator::ScheduleNow(&C::DoRecvRrcConnectionSetupCompleted, m_owner, rnti, msg);
 }
 
 template <class C>
-void
-MemberLteEnbRrcSapProvider<C>::RecvRrcConnectionReconfigurationCompleted (
+void MemberLteEnbRrcSapProvider<C>::RecvRrcConnectionReconfigurationCompleted(
     uint16_t rnti,
     RrcConnectionReconfigurationCompleted msg)
 {
-  Simulator::ScheduleNow (&C::DoRecvRrcConnectionReconfigurationCompleted, m_owner, rnti, msg);
+  Simulator::ScheduleNow(&C::DoRecvRrcConnectionReconfigurationCompleted, m_owner, rnti, msg);
 }
 
 template <class C>
-void
-MemberLteEnbRrcSapProvider<C>::RecvRrcConnectionReestablishmentRequest (
+void MemberLteEnbRrcSapProvider<C>::RecvRrcConnectionReestablishmentRequest(
     uint16_t rnti,
     RrcConnectionReestablishmentRequest msg)
 {
-  Simulator::ScheduleNow (&C::DoRecvRrcConnectionReestablishmentRequest, m_owner, rnti, msg);
+  Simulator::ScheduleNow(&C::DoRecvRrcConnectionReestablishmentRequest, m_owner, rnti, msg);
 }
 
 template <class C>
-void
-MemberLteEnbRrcSapProvider<C>::RecvRrcConnectionReestablishmentComplete (
+void MemberLteEnbRrcSapProvider<C>::RecvRrcConnectionReestablishmentComplete(
     uint16_t rnti,
     RrcConnectionReestablishmentComplete msg)
 {
-  Simulator::ScheduleNow (&C::DoRecvRrcConnectionReestablishmentComplete, m_owner, rnti, msg);
+  Simulator::ScheduleNow(&C::DoRecvRrcConnectionReestablishmentComplete, m_owner, rnti, msg);
 }
 
 template <class C>
-void
-MemberLteEnbRrcSapProvider<C>::RecvMeasurementReport (uint16_t rnti, MeasurementReport msg)
+void MemberLteEnbRrcSapProvider<C>::RecvMeasurementReport(uint16_t rnti, MeasurementReport msg)
 {
-  Simulator::ScheduleNow (&C::DoRecvMeasurementReport, m_owner, rnti, msg);
+  Simulator::ScheduleNow(&C::DoRecvMeasurementReport, m_owner, rnti, msg);
 }
 
 template <class C>
-void
-MemberLteEnbRrcSapProvider<C>::RecvIdealUeContextRemoveRequest (uint16_t rnti)
+void MemberLteEnbRrcSapProvider<C>::RecvIdealUeContextRemoveRequest(uint16_t rnti)
 {
-  Simulator::ScheduleNow (&C::DoRecvIdealUeContextRemoveRequest, m_owner, rnti);
+  Simulator::ScheduleNow(&C::DoRecvIdealUeContextRemoveRequest, m_owner, rnti);
 }
 
 } // namespace ns3

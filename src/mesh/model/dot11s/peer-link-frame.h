@@ -46,11 +46,11 @@ namespace dot11s
 class PeerLinkOpenStart : public Header
 {
 public:
-  PeerLinkOpenStart ();
+  PeerLinkOpenStart();
 
   // Delete copy constructor and assignment operator to avoid misuse
-  PeerLinkOpenStart (const PeerLinkOpenStart&) = delete;
-  PeerLinkOpenStart& operator= (const PeerLinkOpenStart&) = delete;
+  PeerLinkOpenStart(const PeerLinkOpenStart&) = delete;
+  PeerLinkOpenStart& operator=(const PeerLinkOpenStart&) = delete;
 
   ///\brief fields:
   struct PlinkOpenStartFields
@@ -66,24 +66,24 @@ public:
    * Set peer link open start fields
    * \param fields PlinkOpenStartFields to set
    */
-  void SetPlinkOpenStart (PlinkOpenStartFields fields);
+  void SetPlinkOpenStart(PlinkOpenStartFields fields);
   /**
    * Get peer link open start fields
    * \return PlinkOpenStartFields
    */
-  PlinkOpenStartFields GetFields () const;
+  PlinkOpenStartFields GetFields() const;
 
   /**
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId ();
+  static TypeId GetTypeId();
   // Inherited from header:
-  virtual TypeId GetInstanceTypeId () const;
-  virtual void Print (std::ostream& os) const;
-  virtual uint32_t GetSerializedSize () const;
-  virtual void Serialize (Buffer::Iterator start) const;
-  virtual uint32_t Deserialize (Buffer::Iterator start);
+  virtual TypeId GetInstanceTypeId() const;
+  virtual void Print(std::ostream& os) const;
+  virtual uint32_t GetSerializedSize() const;
+  virtual void Serialize(Buffer::Iterator start) const;
+  virtual uint32_t Deserialize(Buffer::Iterator start);
 
 private:
   uint16_t m_capability;    ///< capability
@@ -98,10 +98,10 @@ private:
    * \param b rhs
    * \returns true if equal
    */
-  friend bool operator== (const PeerLinkOpenStart& a, const PeerLinkOpenStart& b);
+  friend bool operator==(const PeerLinkOpenStart& a, const PeerLinkOpenStart& b);
 };
 
-bool operator== (const PeerLinkOpenStart& a, const PeerLinkOpenStart& b);
+bool operator==(const PeerLinkOpenStart& a, const PeerLinkOpenStart& b);
 
 /**
  * \ingroup dot11s
@@ -114,11 +114,11 @@ bool operator== (const PeerLinkOpenStart& a, const PeerLinkOpenStart& b);
 class PeerLinkCloseStart : public Header
 {
 public:
-  PeerLinkCloseStart ();
+  PeerLinkCloseStart();
 
   // Delete copy constructor and assignment operator to avoid misuse
-  PeerLinkCloseStart (const PeerLinkCloseStart&) = delete;
-  PeerLinkCloseStart& operator= (const PeerLinkCloseStart&) = delete;
+  PeerLinkCloseStart(const PeerLinkCloseStart&) = delete;
+  PeerLinkCloseStart& operator=(const PeerLinkCloseStart&) = delete;
 
   ///\brief fields:
   struct PlinkCloseStartFields
@@ -131,24 +131,24 @@ public:
    * Set peer link close start fields
    * \param fields PlinkCloseStartFields to set
    */
-  void SetPlinkCloseStart (PlinkCloseStartFields fields);
+  void SetPlinkCloseStart(PlinkCloseStartFields fields);
   /**
    * Get peer link close start fields
    * \return PlinkOpenStartFields
    */
-  PlinkCloseStartFields GetFields () const;
+  PlinkCloseStartFields GetFields() const;
 
   /**
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId ();
+  static TypeId GetTypeId();
   // Inherited from header:
-  virtual TypeId GetInstanceTypeId () const;
-  virtual void Print (std::ostream& os) const;
-  virtual uint32_t GetSerializedSize () const;
-  virtual void Serialize (Buffer::Iterator start) const;
-  virtual uint32_t Deserialize (Buffer::Iterator start);
+  virtual TypeId GetInstanceTypeId() const;
+  virtual void Print(std::ostream& os) const;
+  virtual uint32_t GetSerializedSize() const;
+  virtual void Serialize(Buffer::Iterator start) const;
+  virtual uint32_t Deserialize(Buffer::Iterator start);
 
 private:
   IeMeshId m_meshId; ///< mesh ID
@@ -160,10 +160,10 @@ private:
    * \param b rhs
    * \returns true if equal
    */
-  friend bool operator== (const PeerLinkCloseStart& a, const PeerLinkCloseStart& b);
+  friend bool operator==(const PeerLinkCloseStart& a, const PeerLinkCloseStart& b);
 };
 
-bool operator== (const PeerLinkCloseStart& a, const PeerLinkCloseStart& b);
+bool operator==(const PeerLinkCloseStart& a, const PeerLinkCloseStart& b);
 
 /**
  * \ingroup dot11s
@@ -178,11 +178,11 @@ bool operator== (const PeerLinkCloseStart& a, const PeerLinkCloseStart& b);
 class PeerLinkConfirmStart : public Header
 {
 public:
-  PeerLinkConfirmStart ();
+  PeerLinkConfirmStart();
 
   // Delete copy constructor and assignment operator to avoid misuse
-  PeerLinkConfirmStart (const PeerLinkConfirmStart&) = delete;
-  PeerLinkConfirmStart& operator= (const PeerLinkConfirmStart&) = delete;
+  PeerLinkConfirmStart(const PeerLinkConfirmStart&) = delete;
+  PeerLinkConfirmStart& operator=(const PeerLinkConfirmStart&) = delete;
 
   ///\brief fields:
   struct PlinkConfirmStartFields
@@ -198,24 +198,24 @@ public:
    * Set peer link confirm start fields
    * \param fields PlinkCloseStartFields to set
    */
-  void SetPlinkConfirmStart (PlinkConfirmStartFields fields);
+  void SetPlinkConfirmStart(PlinkConfirmStartFields fields);
   /**
    * Get peer link confirm start fields
    * \return PlinkOpenStartFields
    */
-  PlinkConfirmStartFields GetFields () const;
+  PlinkConfirmStartFields GetFields() const;
 
   /**
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId ();
+  static TypeId GetTypeId();
   // Inherited from header:
-  virtual TypeId GetInstanceTypeId () const;
-  virtual void Print (std::ostream& os) const;
-  virtual uint32_t GetSerializedSize () const;
-  virtual void Serialize (Buffer::Iterator start) const;
-  virtual uint32_t Deserialize (Buffer::Iterator start);
+  virtual TypeId GetInstanceTypeId() const;
+  virtual void Print(std::ostream& os) const;
+  virtual uint32_t GetSerializedSize() const;
+  virtual void Serialize(Buffer::Iterator start) const;
+  virtual uint32_t Deserialize(Buffer::Iterator start);
 
 private:
   uint16_t m_capability;    ///< capability
@@ -230,10 +230,10 @@ private:
    * \param b rhs
    * \returns true if equal
    */
-  friend bool operator== (const PeerLinkConfirmStart& a, const PeerLinkConfirmStart& b);
+  friend bool operator==(const PeerLinkConfirmStart& a, const PeerLinkConfirmStart& b);
 };
 
-bool operator== (const PeerLinkConfirmStart& a, const PeerLinkConfirmStart& b);
+bool operator==(const PeerLinkConfirmStart& a, const PeerLinkConfirmStart& b);
 } // namespace dot11s
 } // namespace ns3
 #endif

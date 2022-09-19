@@ -75,10 +75,10 @@ struct SchInfo
   EdcaParameters edcaParameters; ///< EDCA parameters
 
   /// Initializer
-  SchInfo ()
-      : channelNumber (SCH1),
-        immediateAccess (false),
-        extendedAccess (EXTENDED_ALTERNATING)
+  SchInfo()
+      : channelNumber(SCH1),
+        immediateAccess(false),
+        extendedAccess(EXTENDED_ALTERNATING)
   {
   }
 
@@ -88,10 +88,10 @@ struct SchInfo
    * \param immediate true if immediate access
    * \param channelAccess
    */
-  SchInfo (uint32_t channel, bool immediate, uint32_t channelAccess)
-      : channelNumber (channel),
-        immediateAccess (immediate),
-        extendedAccess (channelAccess)
+  SchInfo(uint32_t channel, bool immediate, uint32_t channelAccess)
+      : channelNumber(channel),
+        immediateAccess(immediate),
+        extendedAccess(channelAccess)
   {
   }
 
@@ -102,11 +102,11 @@ struct SchInfo
    * \param channelAccess
    * \param edca the EDCA parameters
    */
-  SchInfo (uint32_t channel, bool immediate, uint32_t channelAccess, EdcaParameters edca)
-      : channelNumber (channel),
-        immediateAccess (immediate),
-        extendedAccess (channelAccess),
-        edcaParameters (edca)
+  SchInfo(uint32_t channel, bool immediate, uint32_t channelAccess, EdcaParameters edca)
+      : channelNumber(channel),
+        immediateAccess(immediate),
+        extendedAccess(channelAccess),
+        edcaParameters(edca)
   {
   }
 };
@@ -137,51 +137,51 @@ public:
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
-  ChannelScheduler ();
-  virtual ~ChannelScheduler ();
+  static TypeId GetTypeId(void);
+  ChannelScheduler();
+  virtual ~ChannelScheduler();
 
   /**
    * \param device enable channel scheduler associated with WaveNetDevice
    */
-  virtual void SetWaveNetDevice (Ptr<WaveNetDevice> device);
+  virtual void SetWaveNetDevice(Ptr<WaveNetDevice> device);
   /**
    * \return whether CCH channel access is assigned.
    */
-  bool IsCchAccessAssigned (void) const;
+  bool IsCchAccessAssigned(void) const;
   /**
    * \return whether SCH channel access is assigned.
    */
-  bool IsSchAccessAssigned (void) const;
+  bool IsSchAccessAssigned(void) const;
   /**
    * \param channelNumber the specified channel number
    * \return  whether channel access is assigned for the channel.
    */
-  bool IsChannelAccessAssigned (uint32_t channelNumber) const;
+  bool IsChannelAccessAssigned(uint32_t channelNumber) const;
   /**
    * \param channelNumber the specified channel number
    * \return whether the continuous access is assigned for the specific channel.
    */
-  bool IsContinuousAccessAssigned (uint32_t channelNumber) const;
+  bool IsContinuousAccessAssigned(uint32_t channelNumber) const;
   /**
    * \param channelNumber the specified channel number
    * \return whether the continuous access is assigned for the specific channel.
    */
-  bool IsAlternatingAccessAssigned (uint32_t channelNumber) const;
+  bool IsAlternatingAccessAssigned(uint32_t channelNumber) const;
   /**
    * \param channelNumber the specified channel number
    * \return whether the continuous access is assigned for the specific channel.
    */
-  bool IsExtendedAccessAssigned (uint32_t channelNumber) const;
+  bool IsExtendedAccessAssigned(uint32_t channelNumber) const;
   /**
    * \return whether the continuous access is assigned for CCHl.
    */
-  bool IsDefaultCchAccessAssigned (void) const;
+  bool IsDefaultCchAccessAssigned(void) const;
   /**
    * \param channelNumber the specified channel number
    * \return  the type of current assigned channel access for the specific channel.
    */
-  virtual enum ChannelAccess GetAssignedAccessType (uint32_t channelNumber) const = 0;
+  virtual enum ChannelAccess GetAssignedAccessType(uint32_t channelNumber) const = 0;
 
   /**
    * \param schInfo the request information for assigning SCH access.
@@ -189,17 +189,17 @@ public:
    *
    * This method is called to assign channel access for sending packets.
    */
-  bool StartSch (const SchInfo& schInfo);
+  bool StartSch(const SchInfo& schInfo);
   /**
    * \param channelNumber indicating which channel should release
    * the assigned channel access resource.
    * \return true if successful.
    */
-  bool StopSch (uint32_t channelNumber);
+  bool StopSch(uint32_t channelNumber);
 
 protected:
-  virtual void DoInitialize (void);
-  virtual void DoDispose (void);
+  virtual void DoInitialize(void);
+  virtual void DoDispose(void);
 
   /**
    * \param channelNumber the specific channel
@@ -208,7 +208,7 @@ protected:
    *
    * This method will assign alternating access for SCHs and CCH.
    */
-  virtual bool AssignAlternatingAccess (uint32_t channelNumber, bool immediate) = 0;
+  virtual bool AssignAlternatingAccess(uint32_t channelNumber, bool immediate) = 0;
   /**
    * \param channelNumber the specific channel
    * \param immediate indicate whether channel switch to channel
@@ -216,7 +216,7 @@ protected:
    *
    * This method will assign continuous access CCH.
    */
-  virtual bool AssignContinuousAccess (uint32_t channelNumber, bool immediate) = 0;
+  virtual bool AssignContinuousAccess(uint32_t channelNumber, bool immediate) = 0;
   /**
    * \param channelNumber the specific channel
    * \param extends extension duration
@@ -225,18 +225,18 @@ protected:
    *
    * This method will assign extended access for SCHs.
    */
-  virtual bool AssignExtendedAccess (uint32_t channelNumber, uint32_t extends, bool immediate) = 0;
+  virtual bool AssignExtendedAccess(uint32_t channelNumber, uint32_t extends, bool immediate) = 0;
   /**
    * This method will assign default CCH access for CCH.
    * \return whether the channel access is assigned successfully
    */
-  virtual bool AssignDefaultCchAccess (void) = 0;
+  virtual bool AssignDefaultCchAccess(void) = 0;
   /**
    * \param channelNumber indicating for which channel should release
    * the assigned channel access resource.
    * \return whether the channel access is released successfully
    */
-  virtual bool ReleaseAccess (uint32_t channelNumber) = 0;
+  virtual bool ReleaseAccess(uint32_t channelNumber) = 0;
 
   Ptr<WaveNetDevice> m_device; ///< the device
 };

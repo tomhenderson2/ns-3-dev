@@ -27,83 +27,75 @@
 namespace ns3
 {
 
-NS_LOG_COMPONENT_DEFINE ("HigherLayerTxVectorTag");
+NS_LOG_COMPONENT_DEFINE("HigherLayerTxVectorTag");
 
-NS_OBJECT_ENSURE_REGISTERED (HigherLayerTxVectorTag);
+NS_OBJECT_ENSURE_REGISTERED(HigherLayerTxVectorTag);
 
-TypeId
-HigherLayerTxVectorTag::GetTypeId (void)
+TypeId HigherLayerTxVectorTag::GetTypeId(void)
 {
-  static TypeId tid = TypeId ("ns3::HigherLayerTxVectorTag")
-                          .SetParent<Tag> ()
-                          .SetGroupName ("Wave")
-                          .AddConstructor<HigherLayerTxVectorTag> ();
+  static TypeId tid = TypeId("ns3::HigherLayerTxVectorTag")
+                          .SetParent<Tag>()
+                          .SetGroupName("Wave")
+                          .AddConstructor<HigherLayerTxVectorTag>();
   return tid;
 }
 
-TypeId
-HigherLayerTxVectorTag::GetInstanceTypeId (void) const
+TypeId HigherLayerTxVectorTag::GetInstanceTypeId(void) const
 {
-  NS_LOG_FUNCTION (this);
-  return GetTypeId ();
+  NS_LOG_FUNCTION(this);
+  return GetTypeId();
 }
 
-HigherLayerTxVectorTag::HigherLayerTxVectorTag (void)
-    : m_adaptable (false)
+HigherLayerTxVectorTag::HigherLayerTxVectorTag(void)
+    : m_adaptable(false)
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
 }
 
-HigherLayerTxVectorTag::HigherLayerTxVectorTag (WifiTxVector txVector, bool adaptable)
-    : m_txVector (txVector),
-      m_adaptable (adaptable)
+HigherLayerTxVectorTag::HigherLayerTxVectorTag(WifiTxVector txVector, bool adaptable)
+    : m_txVector(txVector),
+      m_adaptable(adaptable)
 {
-  NS_LOG_FUNCTION (this);
-  NS_ABORT_MSG_IF (txVector.GetPreambleType () == WIFI_PREAMBLE_HE_MU,
-                   "HE MU is not compatible with this tag");
+  NS_LOG_FUNCTION(this);
+  NS_ABORT_MSG_IF(txVector.GetPreambleType() == WIFI_PREAMBLE_HE_MU,
+                  "HE MU is not compatible with this tag");
 }
 
-WifiTxVector
-HigherLayerTxVectorTag::GetTxVector (void) const
+WifiTxVector HigherLayerTxVectorTag::GetTxVector(void) const
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
   return m_txVector;
 }
 
-bool
-HigherLayerTxVectorTag::IsAdaptable (void) const
+bool HigherLayerTxVectorTag::IsAdaptable(void) const
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
   return m_adaptable;
 }
 
-uint32_t
-HigherLayerTxVectorTag::GetSerializedSize (void) const
+uint32_t HigherLayerTxVectorTag::GetSerializedSize(void) const
 {
-  NS_LOG_FUNCTION (this);
-  return (sizeof (WifiTxVector) + 1);
+  NS_LOG_FUNCTION(this);
+  return (sizeof(WifiTxVector) + 1);
 }
 
-void
-HigherLayerTxVectorTag::Serialize (TagBuffer i) const
+void HigherLayerTxVectorTag::Serialize(TagBuffer i) const
 {
-  NS_LOG_FUNCTION (this << &i);
-  i.Write ((uint8_t*)&m_txVector, sizeof (WifiTxVector));
-  i.WriteU8 (static_cast<uint8_t> (m_adaptable));
+  NS_LOG_FUNCTION(this << &i);
+  i.Write((uint8_t*)&m_txVector, sizeof(WifiTxVector));
+  i.WriteU8(static_cast<uint8_t>(m_adaptable));
 }
 
-void
-HigherLayerTxVectorTag::Deserialize (TagBuffer i)
+void HigherLayerTxVectorTag::Deserialize(TagBuffer i)
 {
-  NS_LOG_FUNCTION (this << &i);
-  i.Read ((uint8_t*)&m_txVector, sizeof (WifiTxVector));
-  m_adaptable = i.ReadU8 ();
+  NS_LOG_FUNCTION(this << &i);
+  i.Read((uint8_t*)&m_txVector, sizeof(WifiTxVector));
+  m_adaptable = i.ReadU8();
 }
 
-void
-HigherLayerTxVectorTag::Print (std::ostream& os) const
+void HigherLayerTxVectorTag::Print(std::ostream& os) const
 {
-  NS_LOG_FUNCTION (this << &os);
+  NS_LOG_FUNCTION(this << &os);
   os << " TxVector=" << m_txVector << ";  Adapter=" << m_adaptable;
 }
 

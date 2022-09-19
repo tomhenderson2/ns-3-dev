@@ -58,18 +58,18 @@ public:
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId ();
+  static TypeId GetTypeId();
   /// C-tor
-  MeshWifiInterfaceMac ();
+  MeshWifiInterfaceMac();
   /// D-tor
-  virtual ~MeshWifiInterfaceMac ();
+  virtual ~MeshWifiInterfaceMac();
 
   // Inherited from WifiMac
-  virtual void Enqueue (Ptr<Packet> packet, Mac48Address to, Mac48Address from);
-  virtual void Enqueue (Ptr<Packet> packet, Mac48Address to);
-  virtual bool SupportsSendFrom () const;
-  virtual void SetLinkUpCallback (Callback<void> linkUp);
-  virtual bool CanForwardPacketsTo (Mac48Address to) const;
+  virtual void Enqueue(Ptr<Packet> packet, Mac48Address to, Mac48Address from);
+  virtual void Enqueue(Ptr<Packet> packet, Mac48Address to);
+  virtual bool SupportsSendFrom() const;
+  virtual void SetLinkUpCallback(Callback<void> linkUp);
+  virtual bool CanForwardPacketsTo(Mac48Address to) const;
 
   /// \name Each mesh point interface must know the mesh point address
   ///@{
@@ -77,12 +77,12 @@ public:
    * Set the mesh point address
    * \param addr the mesh point address
    */
-  void SetMeshPointAddress (Mac48Address addr);
+  void SetMeshPointAddress(Mac48Address addr);
   /**
    * Get the mesh point address
    * \return The mesh point address
    */
-  Mac48Address GetMeshPointAddress () const;
+  Mac48Address GetMeshPointAddress() const;
   ///@}
 
   /// \name Beacons
@@ -91,14 +91,14 @@ public:
    *  Set maximum initial random delay before first beacon
    *  \param interval maximum random interval
    */
-  void SetRandomStartDelay (Time interval);
+  void SetRandomStartDelay(Time interval);
   /**
    *  Set interval between two successive beacons
    *  \param interval beacon interval
    */
-  void SetBeaconInterval (Time interval);
+  void SetBeaconInterval(Time interval);
   /// \return interval between two beacons
-  Time GetBeaconInterval () const;
+  Time GetBeaconInterval() const;
   /**
    * \brief Next beacon frame time
    * \return TBTT time
@@ -106,7 +106,7 @@ public:
    * This is supposed to be used by any entity managing beacon collision avoidance (e.g. Peer
    * management protocol in 802.11s)
    */
-  Time GetTbtt () const;
+  Time GetTbtt() const;
   /**
    * \brief Shift TBTT.
    * \param shift
@@ -116,7 +116,7 @@ public:
    *
    * \attention User of ShiftTbtt () must take care to not shift it to the past.
    */
-  void ShiftTbtt (Time shift);
+  void ShiftTbtt(Time shift);
   ///@}
 
   /**
@@ -126,7 +126,7 @@ public:
    *
    * \todo return unique ID to allow user to unregister plugins
    */
-  void InstallPlugin (Ptr<MeshWifiInterfaceMacPlugin> plugin);
+  void InstallPlugin(Ptr<MeshWifiInterfaceMacPlugin> plugin);
 
   /*
    * Channel center frequency = Channel starting frequency + 5 * channel_id (MHz),
@@ -140,13 +140,13 @@ public:
    * Current channel Id
    * \returns the frequency channel
    */
-  uint16_t GetFrequencyChannel () const;
+  uint16_t GetFrequencyChannel() const;
   /**
    * Switch frequency channel.
    *
    * \param new_id
    */
-  void SwitchFrequencyChannel (uint16_t new_id);
+  void SwitchFrequencyChannel(uint16_t new_id);
 
   /**
    * To be used by plugins sending management frames.
@@ -154,16 +154,16 @@ public:
    * \param frame the management frame
    * \param hdr the wifi MAC header
    */
-  void SendManagementFrame (Ptr<Packet> frame, const WifiMacHeader& hdr);
+  void SendManagementFrame(Ptr<Packet> frame, const WifiMacHeader& hdr);
   /**
    * Check supported rates.
    *
    * \param rates
    * \return true if rates are supported
    */
-  bool CheckSupportedRates (SupportedRates rates) const;
+  bool CheckSupportedRates(SupportedRates rates) const;
   /// \return list of supported bitrates
-  SupportedRates GetSupportedRates () const;
+  SupportedRates GetSupportedRates() const;
 
   /// \name Metric Calculation routines:
   ///@{
@@ -171,35 +171,35 @@ public:
    * Set the link metric callback
    * \param cb the callback
    */
-  void SetLinkMetricCallback (Callback<uint32_t, Mac48Address, Ptr<MeshWifiInterfaceMac>> cb);
+  void SetLinkMetricCallback(Callback<uint32_t, Mac48Address, Ptr<MeshWifiInterfaceMac>> cb);
   /**
    * Get the link metric
    * \param peerAddress the peer address
    * \return The metric
    */
-  uint32_t GetLinkMetric (Mac48Address peerAddress);
+  uint32_t GetLinkMetric(Mac48Address peerAddress);
   ///@}
 
   /**
    * \brief Report statistics
    * \param os the output stream
    */
-  void Report (std::ostream& os) const;
+  void Report(std::ostream& os) const;
   /// Reset statistics function
-  void ResetStats ();
+  void ResetStats();
 
   /**
    * Enable/disable beacons
    *
    * \param enable enable / disable flag
    */
-  void SetBeaconGeneration (bool enable);
+  void SetBeaconGeneration(bool enable);
   /**
    * Finish configuration based on the WifiStandard being provided
    *
    * \param standard the WifiStandard being configured
    */
-  virtual void ConfigureStandard (enum WifiStandard standard);
+  virtual void ConfigureStandard(enum WifiStandard standard);
   /**
    * \param cwMin the minimum contention window size
    * \param cwMax the maximum contention window size
@@ -207,7 +207,7 @@ public:
    * This method is called to set the minimum and the maximum
    * contention window size.
    */
-  virtual void ConfigureContentionWindow (uint32_t cwMin, uint32_t cwMax);
+  virtual void ConfigureContentionWindow(uint32_t cwMin, uint32_t cwMax);
 
   /**
    * Assign a fixed random variable stream number to the random variables
@@ -217,7 +217,7 @@ public:
    * \param stream first stream index to use
    * \return the number of stream indices assigned by this model
    */
-  int64_t AssignStreams (int64_t stream);
+  int64_t AssignStreams(int64_t stream);
 
 private:
   /**
@@ -226,7 +226,7 @@ private:
    * \param mpdu the received MPDU
    * \param linkId the ID of the link the frame was received over
    */
-  void Receive (Ptr<WifiMacQueueItem> mpdu, uint8_t linkId);
+  void Receive(Ptr<WifiMacQueueItem> mpdu, uint8_t linkId);
   /**
    * Send frame. Frame is supposed to be tagged by routing information.
    *
@@ -234,24 +234,24 @@ private:
    * \param from the from address
    * \param to the to address
    */
-  void ForwardDown (Ptr<Packet> packet, Mac48Address from, Mac48Address to);
+  void ForwardDown(Ptr<Packet> packet, Mac48Address from, Mac48Address to);
   /// Send beacon
-  void SendBeacon ();
+  void SendBeacon();
   /// Schedule next beacon
-  void ScheduleNextBeacon ();
+  void ScheduleNextBeacon();
   /**
    * Get current beaconing status
    *
    * \returns true if beacon active
    */
-  bool GetBeaconGeneration () const;
+  bool GetBeaconGeneration() const;
   /// Real d-tor
-  virtual void DoDispose ();
+  virtual void DoDispose();
 
 private:
   typedef std::vector<Ptr<MeshWifiInterfaceMacPlugin>> PluginList; ///< PluginList typedef
 
-  virtual void DoInitialize ();
+  virtual void DoInitialize();
 
   /// \name Mesh timing intervals
   ///@{
@@ -288,9 +288,9 @@ private:
      *
      * \param os
      */
-    void Print (std::ostream& os) const;
+    void Print(std::ostream& os) const;
     /// constructor
-    Statistics ();
+    Statistics();
   };
 
   Statistics m_stats; ///< statistics

@@ -75,7 +75,7 @@ class TrickleTimer
 {
 public:
   /** Constructor. */
-  TrickleTimer ();
+  TrickleTimer();
 
   /**
    * Constructor.
@@ -90,10 +90,10 @@ public:
    * algorithm is disabled.
    *
    */
-  TrickleTimer (Time minInterval, uint8_t doublings, uint16_t redundancy);
+  TrickleTimer(Time minInterval, uint8_t doublings, uint16_t redundancy);
 
   /** Destructor. */
-  ~TrickleTimer ();
+  ~TrickleTimer();
 
   /**
    * Assigns the stream number for the uniform random number generator to use
@@ -101,7 +101,7 @@ public:
    * \param streamNum first stream index to use
    * \return the number of stream indices assigned by this helper
    */
-  int64_t AssignStreams (int64_t streamNum);
+  int64_t AssignStreams(int64_t streamNum);
 
   /**
    * \brief Set the timer parameters.
@@ -116,13 +116,13 @@ public:
    * algorithm is disabled.
    *
    */
-  void SetParameters (Time minInterval, uint8_t doublings, uint16_t redundancy);
+  void SetParameters(Time minInterval, uint8_t doublings, uint16_t redundancy);
 
   /**
    * \brief Get the MinInterval of the timer.
    * \return The MinInterval
    */
-  Time GetMinInterval (void) const;
+  Time GetMinInterval(void) const;
 
   /**
    * \brief Get the MaxInterval of the timer.
@@ -130,60 +130,60 @@ public:
    * The timer MaxInterval is always std::exp2 (doublings) * minInterval
    * \return The MaxInterval
    */
-  Time GetMaxInterval (void) const;
+  Time GetMaxInterval(void) const;
 
   /**
    * \brief Get the doublings of the timer.
    * \return The doublings
    */
-  uint8_t GetDoublings (void) const;
+  uint8_t GetDoublings(void) const;
 
   /**
    * \brief Get the Redundancy constant of the timer.
    * \return The Redundancy
    */
-  uint16_t GetRedundancy (void) const;
+  uint16_t GetRedundancy(void) const;
 
   /**
    * \returns The amount of time left until this timer expires.
    *
    * This method returns zero if the timer has never been started.
    */
-  Time GetDelayLeft (void) const;
+  Time GetDelayLeft(void) const;
 
   /**
    * \returns The amount of time left until this timer interval expires.
    *
    * This method returns zero if the timer has never been started.
    */
-  Time GetIntervalLeft (void) const;
+  Time GetIntervalLeft(void) const;
 
   /**
    * \brief Enable the timer.
    */
-  void Enable ();
+  void Enable();
 
   /**
    * \brief Records a consistent event.
    */
-  void ConsistentEvent ();
+  void ConsistentEvent();
 
   /**
    * \brief Records an inconsistent event.
    */
-  void InconsistentEvent ();
+  void InconsistentEvent();
 
   /**
    * \brief Reset the timer.
    */
-  void Reset ();
+  void Reset();
 
   /**
    * \brief Stop the timer.
    *
    * This will reset the timer and cancel all the pending events.
    */
-  void Stop ();
+  void Stop();
 
   /**
    * Set the function to execute when the timer expires.
@@ -194,7 +194,7 @@ public:
    * Store this function in this Timer for later use by Timer::Schedule.
    */
   template <typename FN>
-  void SetFunction (FN fn);
+  void SetFunction(FN fn);
 
   /**
    * Set the function to execute when the timer expires.
@@ -207,7 +207,7 @@ public:
    * Store this function and object in this Timer for later use by Timer::Schedule.
    */
   template <typename MEM_PTR, typename OBJ_PTR>
-  void SetFunction (MEM_PTR memPtr, OBJ_PTR objPtr);
+  void SetFunction(MEM_PTR memPtr, OBJ_PTR objPtr);
 
   /**
    * Set the arguments to be used when invoking the expire function.
@@ -218,14 +218,14 @@ public:
    * \param [in] args arguments
    */
   template <typename... Ts>
-  void SetArguments (Ts&&... args);
+  void SetArguments(Ts&&... args);
   /**@}*/
 
 private:
   /** Internal callback invoked when the timer expires. */
-  void TimerExpire (void);
+  void TimerExpire(void);
   /** Internal callback invoked when the interval expires. */
-  void IntervalExpire (void);
+  void IntervalExpire(void);
 
   /**
    * The timer implementation, which contains the bound callback
@@ -262,32 +262,28 @@ namespace ns3
 {
 
 template <typename FN>
-void
-TrickleTimer::SetFunction (FN fn)
+void TrickleTimer::SetFunction(FN fn)
 {
   delete m_impl;
-  m_impl = MakeTimerImpl (fn);
+  m_impl = MakeTimerImpl(fn);
 }
 
 template <typename MEM_PTR, typename OBJ_PTR>
-void
-TrickleTimer::SetFunction (MEM_PTR memPtr, OBJ_PTR objPtr)
+void TrickleTimer::SetFunction(MEM_PTR memPtr, OBJ_PTR objPtr)
 {
   delete m_impl;
-  m_impl = MakeTimerImpl (memPtr, objPtr);
+  m_impl = MakeTimerImpl(memPtr, objPtr);
 }
 
 template <typename... Ts>
-void
-TrickleTimer::SetArguments (Ts&&... args)
+void TrickleTimer::SetArguments(Ts&&... args)
 {
   if (m_impl == 0)
-    {
-      NS_FATAL_ERROR (
-          "You cannot set the arguments of a TrickleTimer before setting its function.");
-      return;
-    }
-  m_impl->SetArgs (std::forward<Ts> (args)...);
+  {
+    NS_FATAL_ERROR("You cannot set the arguments of a TrickleTimer before setting its function.");
+    return;
+  }
+  m_impl->SetArgs(std::forward<Ts>(args)...);
 }
 
 } // namespace ns3

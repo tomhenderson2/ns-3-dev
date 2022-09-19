@@ -49,13 +49,13 @@ public:
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
   /**
    * \brief FqPieFlow constructor
    */
-  FqPieFlow ();
+  FqPieFlow();
 
-  virtual ~FqPieFlow ();
+  virtual ~FqPieFlow();
 
   /**
    * \enum FlowStatus
@@ -72,37 +72,37 @@ public:
    * \brief Set the deficit for this flow
    * \param deficit the deficit for this flow
    */
-  void SetDeficit (uint32_t deficit);
+  void SetDeficit(uint32_t deficit);
   /**
    * \brief Get the deficit for this flow
    * \return the deficit for this flow
    */
-  int32_t GetDeficit (void) const;
+  int32_t GetDeficit(void) const;
   /**
    * \brief Increase the deficit for this flow
    * \param deficit the amount by which the deficit is to be increased
    */
-  void IncreaseDeficit (int32_t deficit);
+  void IncreaseDeficit(int32_t deficit);
   /**
    * \brief Set the status for this flow
    * \param status the status for this flow
    */
-  void SetStatus (FlowStatus status);
+  void SetStatus(FlowStatus status);
   /**
    * \brief Get the status of this flow
    * \return the status of this flow
    */
-  FlowStatus GetStatus (void) const;
+  FlowStatus GetStatus(void) const;
   /**
    * \brief Set the index for this flow
    * \param index the index for this flow
    */
-  void SetIndex (uint32_t index);
+  void SetIndex(uint32_t index);
   /**
    * \brief Get the index of this flow
    * \return the index of this flow
    */
-  uint32_t GetIndex (void) const;
+  uint32_t GetIndex(void) const;
 
 private:
   int32_t m_deficit;   //!< the deficit for this flow
@@ -123,13 +123,13 @@ public:
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
   /**
    * \brief FqPieQueueDisc constructor
    */
-  FqPieQueueDisc ();
+  FqPieQueueDisc();
 
-  virtual ~FqPieQueueDisc ();
+  virtual ~FqPieQueueDisc();
 
   /**
    * \brief Set the quantum value.
@@ -137,7 +137,7 @@ public:
    * \param quantum The number of bytes each queue gets to dequeue on each round of the scheduling
    * algorithm
    */
-  void SetQuantum (uint32_t quantum);
+  void SetQuantum(uint32_t quantum);
 
   /**
    * \brief Get the quantum value.
@@ -145,24 +145,24 @@ public:
    * \returns The number of bytes each queue gets to dequeue on each round of the scheduling
    * algorithm
    */
-  uint32_t GetQuantum (void) const;
+  uint32_t GetQuantum(void) const;
 
   // Reasons for dropping packets
-  static constexpr const char* UNCLASSIFIED_DROP
-      = "Unclassified drop"; //!< No packet filter able to classify packet
+  static constexpr const char* UNCLASSIFIED_DROP =
+      "Unclassified drop"; //!< No packet filter able to classify packet
   static constexpr const char* OVERLIMIT_DROP = "Overlimit drop"; //!< Overlimit dropped packets
 
 private:
-  virtual bool DoEnqueue (Ptr<QueueDiscItem> item);
-  virtual Ptr<QueueDiscItem> DoDequeue (void);
-  virtual bool CheckConfig (void);
-  virtual void InitializeParams (void);
+  virtual bool DoEnqueue(Ptr<QueueDiscItem> item);
+  virtual Ptr<QueueDiscItem> DoDequeue(void);
+  virtual bool CheckConfig(void);
+  virtual void InitializeParams(void);
 
   /**
    * \brief Drop a packet from the head of the queue with the largest current byte count
    * \return the index of the queue with the largest current byte count
    */
-  uint32_t FqPieDrop (void);
+  uint32_t FqPieDrop(void);
 
   /**
    * Compute the index of the queue for the flow having the given flowHash,
@@ -171,7 +171,7 @@ private:
    * \param flowHash the hash of the flow 5-tuple
    * \return the index of the queue for the given flow
    */
-  uint32_t SetAssociativeHash (uint32_t flowHash);
+  uint32_t SetAssociativeHash(uint32_t flowHash);
 
   // PIE queue disc parameter
   bool m_useEcn;              //!< True if ECN is used (packets are marked instead of being dropped)

@@ -36,34 +36,34 @@ namespace ns3
 class HeOperation : public WifiInformationElement
 {
 public:
-  HeOperation ();
+  HeOperation();
 
   // Implementations of pure virtual methods of WifiInformationElement
-  WifiInformationElementId ElementId () const override;
-  WifiInformationElementId ElementIdExt () const override;
-  uint8_t GetInformationFieldSize () const override;
-  void SerializeInformationField (Buffer::Iterator start) const override;
-  uint8_t DeserializeInformationField (Buffer::Iterator start, uint8_t length) override;
+  WifiInformationElementId ElementId() const override;
+  WifiInformationElementId ElementIdExt() const override;
+  uint8_t GetInformationFieldSize() const override;
+  void SerializeInformationField(Buffer::Iterator start) const override;
+  uint8_t DeserializeInformationField(Buffer::Iterator start, uint8_t length) override;
   /* This information element is a bit special in that it is only
      included if the STA is a HE STA. To support this we
      override the Serialize and GetSerializedSize methods of
      WifiInformationElement. */
-  Buffer::Iterator Serialize (Buffer::Iterator start) const override;
-  uint16_t GetSerializedSize () const override;
+  Buffer::Iterator Serialize(Buffer::Iterator start) const override;
+  uint16_t GetSerializedSize() const override;
 
   /**
    * Set the HE supported information element.
    *
    * \param heSupported the HE supported information element
    */
-  void SetHeSupported (uint8_t heSupported);
+  void SetHeSupported(uint8_t heSupported);
 
   /**
    * Set the HE Operation Parameters field in the HE Operation information element.
    *
    * \param ctrl the HE Operation Parameters field in the HE Operation information element
    */
-  void SetHeOperationParameters (uint32_t ctrl);
+  void SetHeOperationParameters(uint32_t ctrl);
   /**
    * Set the Basic HE-MCS and NSS field in the HE Operation information element
    * by specifying the tuple (<i>nss</i>, <i>maxMcs</i>).
@@ -71,30 +71,30 @@ public:
    * \param nss the NSS
    * \param maxHeMcs the maximum supported HE-MCS value corresponding to that NSS
    */
-  void SetMaxHeMcsPerNss (uint8_t nss, uint8_t maxHeMcs);
+  void SetMaxHeMcsPerNss(uint8_t nss, uint8_t maxHeMcs);
 
   /**
    * Return the HE Operation Parameters field in the HE Operation information element.
    *
    * \return the HE Operation Parameters field in the HE Operation information element
    */
-  uint32_t GetHeOperationParameters (void) const;
+  uint32_t GetHeOperationParameters(void) const;
   /**
    * Return the Basic HE-MCS And Nss field in the HE Operation information element.
    *
    * \return the Basic HE-MCS And Nss field in the HE Operation information element
    */
-  uint16_t GetBasicHeMcsAndNssSet (void) const;
+  uint16_t GetBasicHeMcsAndNssSet(void) const;
   /**
    * Set the BSS color
    * \param bssColor the BSS color value
    */
-  void SetBssColor (uint8_t bssColor);
+  void SetBssColor(uint8_t bssColor);
   /**
    * Get the BSS color
    * \return the BSS color value
    */
-  uint8_t GetBssColor (void) const;
+  uint8_t GetBssColor(void) const;
 
 private:
   // HE Operation Parameters fields
@@ -125,7 +125,7 @@ private:
  *
  * \returns output stream
  */
-std::ostream& operator<< (std::ostream& os, const HeOperation& HeOperation);
+std::ostream& operator<<(std::ostream& os, const HeOperation& HeOperation);
 
 } // namespace ns3
 

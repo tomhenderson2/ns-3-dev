@@ -66,8 +66,8 @@ public:
     ATTR_GET = 1 << 0,       /**< The attribute can be read */
     ATTR_SET = 1 << 1,       /**< The attribute can be written */
     ATTR_CONSTRUCT = 1 << 2, /**< The attribute can be written at construction-time */
-    ATTR_SGC = ATTR_GET | ATTR_SET
-               | ATTR_CONSTRUCT, /**< The attribute can be read, and written at any time */
+    ATTR_SGC = ATTR_GET | ATTR_SET |
+               ATTR_CONSTRUCT, /**< The attribute can be read, and written at any time */
   };
 
   /** The level of support or deprecation for attributes or trace sources. */
@@ -130,7 +130,7 @@ public:
    * This method cannot fail: it will crash if the input
    * name is not a valid TypeId name.
    */
-  static TypeId LookupByName (std::string name);
+  static TypeId LookupByName(std::string name);
   /**
    * Get a TypeId by name.
    *
@@ -139,7 +139,7 @@ public:
    *              result of this function should be stored.
    * \returns \c true if the requested name was found.
    */
-  static bool LookupByNameFailSafe (std::string name, TypeId* tid);
+  static bool LookupByNameFailSafe(std::string name, TypeId* tid);
   /**
    * Get a TypeId by hash.
    *
@@ -149,7 +149,7 @@ public:
    * This method cannot fail: it will crash if the input
    * hash does not match an existing TypeId.
    */
-  static TypeId LookupByHash (hash_t hash);
+  static TypeId LookupByHash(hash_t hash);
   /**
    * Get a TypeId by hash.
    *
@@ -158,21 +158,21 @@ public:
    *              result of this function should be stored.
    * \returns \c true if the requested hash was found.
    */
-  static bool LookupByHashFailSafe (hash_t hash, TypeId* tid);
+  static bool LookupByHashFailSafe(hash_t hash, TypeId* tid);
 
   /**
    * Get the number of registered TypeIds.
    *
    * \returns The number of TypeId instances registered.
    */
-  static uint16_t GetRegisteredN (void);
+  static uint16_t GetRegisteredN(void);
   /**
    * Get a TypeId by index.
    *
    * \param [in] i Index of the TypeId.
    * \returns The TypeId instance whose index is \c i.
    */
-  static TypeId GetRegistered (uint16_t i);
+  static TypeId GetRegistered(uint16_t i);
 
   /**
    * Constructor.
@@ -182,7 +182,7 @@ public:
    * No two instances can share the same name. The name is expected to be
    * the full c++ typename of associated c++ object.
    */
-  explicit TypeId (const std::string& name);
+  explicit TypeId(const std::string& name);
 
   /**
    * Get the parent of this TypeId.
@@ -195,14 +195,14 @@ public:
    * case for the TypeId associated to the ns3::ObjectBase class
    * only.
    */
-  TypeId GetParent (void) const;
+  TypeId GetParent(void) const;
 
   /**
    * Check if this TypeId has a parent.
    *
    * \return \c true if this TypeId has a parent.
    */
-  bool HasParent (void) const;
+  bool HasParent(void) const;
 
   /**
    * Check if this TypeId is a child of another.
@@ -214,63 +214,63 @@ public:
    * except that you do not need object instances: you can do the check
    * with TypeId instances instead.
    */
-  bool IsChildOf (TypeId other) const;
+  bool IsChildOf(TypeId other) const;
 
   /**
    * Get the group name.
    *
    * \returns The name of the group associated to this TypeId.
    */
-  std::string GetGroupName (void) const;
+  std::string GetGroupName(void) const;
 
   /**
    * Get the name.
    *
    * \returns The name of this interface.
    */
-  std::string GetName (void) const;
+  std::string GetName(void) const;
 
   /**
    * Get the hash.
    *
    * \returns The hash of this interface.
    */
-  hash_t GetHash (void) const;
+  hash_t GetHash(void) const;
 
   /**
    * Get the size of this object.
    *
    * \returns The size of this interface.
    */
-  std::size_t GetSize (void) const;
+  std::size_t GetSize(void) const;
 
   /**
    * Check if this TypeId has a constructor.
    *
    * \returns \c true if this TypeId has a constructor
    */
-  bool HasConstructor (void) const;
+  bool HasConstructor(void) const;
 
   /**
    * Get the number of attributes.
    *
    * \returns The number of attributes associated to this TypeId
    */
-  std::size_t GetAttributeN (void) const;
+  std::size_t GetAttributeN(void) const;
   /**
    * Get Attribute information by index.
    *
    * \param [in] i Index into attribute array
    * \returns The information associated to attribute whose index is \pname{i}.
    */
-  struct TypeId::AttributeInformation GetAttribute (std::size_t i) const;
+  struct TypeId::AttributeInformation GetAttribute(std::size_t i) const;
   /**
    * Get the Attribute name by index.
    *
    * \param [in] i Index into attribute array
    * \returns The full name associated to the attribute whose index is \pname{i}.
    */
-  std::string GetAttributeFullName (std::size_t i) const;
+  std::string GetAttributeFullName(std::size_t i) const;
 
   /**
    * Get the constructor callback.
@@ -278,28 +278,28 @@ public:
    * \returns A callback which can be used to instantiate an object
    *          of this type.
    */
-  Callback<ObjectBase*> GetConstructor (void) const;
+  Callback<ObjectBase*> GetConstructor(void) const;
 
   /**
    * Check if this TypeId should not be listed in documentation.
    *
    * \returns \c true if this TypeId should be hidden from the user.
    */
-  bool MustHideFromDocumentation (void) const;
+  bool MustHideFromDocumentation(void) const;
 
   /**
    * Get the number of Trace sources.
    *
    * \returns The number of trace sources defined in this TypeId.
    */
-  std::size_t GetTraceSourceN (void) const;
+  std::size_t GetTraceSourceN(void) const;
   /**
    * Get the trace source by index.
    *
    * \param [in] i Index into trace source array.
    * \returns Detailed information about the requested trace source.
    */
-  struct TypeId::TraceSourceInformation GetTraceSource (std::size_t i) const;
+  struct TypeId::TraceSourceInformation GetTraceSource(std::size_t i) const;
 
   /**
    * Set the parent TypeId.
@@ -310,7 +310,7 @@ public:
    * Record in this TypeId which TypeId is the TypeId
    * of the base class of the subclass.
    */
-  TypeId SetParent (TypeId tid);
+  TypeId SetParent(TypeId tid);
   /**
    * Set the parent TypeId.
    *
@@ -321,7 +321,7 @@ public:
    * of the base class of the subclass.
    */
   template <typename T>
-  TypeId SetParent (void);
+  TypeId SetParent(void);
 
   /**
    * Set the group name.
@@ -333,7 +333,7 @@ public:
    * group together types according to a user-specific grouping
    * scheme.
    */
-  TypeId SetGroupName (std::string groupName);
+  TypeId SetGroupName(std::string groupName);
 
   /**
    * Set the size of this type.
@@ -349,7 +349,7 @@ public:
    * \param [in] size The size of the object, in bytes.
    * \returns This TypeId instance.
    */
-  TypeId SetSize (std::size_t size);
+  TypeId SetSize(std::size_t size);
 
   /**
    * Record in this TypeId the fact that the default constructor
@@ -359,7 +359,7 @@ public:
    * \returns This TypeId instance
    */
   template <typename T>
-  TypeId AddConstructor (void);
+  TypeId AddConstructor(void);
 
   /**
    * Record in this TypeId the fact that a new attribute exists.
@@ -383,13 +383,13 @@ public:
    *             See test file type-id-test-suite.cc for examples.
    * \returns This TypeId instance
    */
-  TypeId AddAttribute (std::string name,
-                       std::string help,
-                       const AttributeValue& initialValue,
-                       Ptr<const AttributeAccessor> accessor,
-                       Ptr<const AttributeChecker> checker,
-                       SupportLevel supportLevel = SUPPORTED,
-                       const std::string& supportMsg = "");
+  TypeId AddAttribute(std::string name,
+                      std::string help,
+                      const AttributeValue& initialValue,
+                      Ptr<const AttributeAccessor> accessor,
+                      Ptr<const AttributeChecker> checker,
+                      SupportLevel supportLevel = SUPPORTED,
+                      const std::string& supportMsg = "");
 
   /**
    * Set the initial value of an Attribute.
@@ -398,7 +398,7 @@ public:
    * \param [in] initialValue The new initial value to use for this attribute.
    * \returns \c true if the call was successfully.
    */
-  bool SetAttributeInitialValue (std::size_t i, Ptr<const AttributeValue> initialValue);
+  bool SetAttributeInitialValue(std::size_t i, Ptr<const AttributeValue> initialValue);
 
   /**
    * Record in this TypeId the fact that a new attribute exists.
@@ -422,14 +422,14 @@ public:
    *             or that the functionality is no longer supported.
    * \returns This TypeId instance
    */
-  TypeId AddAttribute (std::string name,
-                       std::string help,
-                       uint32_t flags,
-                       const AttributeValue& initialValue,
-                       Ptr<const AttributeAccessor> accessor,
-                       Ptr<const AttributeChecker> checker,
-                       SupportLevel supportLevel = SUPPORTED,
-                       const std::string& supportMsg = "");
+  TypeId AddAttribute(std::string name,
+                      std::string help,
+                      uint32_t flags,
+                      const AttributeValue& initialValue,
+                      Ptr<const AttributeAccessor> accessor,
+                      Ptr<const AttributeChecker> checker,
+                      SupportLevel supportLevel = SUPPORTED,
+                      const std::string& supportMsg = "");
 
   /**
    * Record a new TraceSource.
@@ -453,18 +453,18 @@ public:
    *             See test file type-id-test-suite.cc for examples.
    * \returns This TypeId instance.
    */
-  TypeId AddTraceSource (std::string name,
-                         std::string help,
-                         Ptr<const TraceSourceAccessor> accessor,
-                         std::string callback,
-                         SupportLevel supportLevel = SUPPORTED,
-                         const std::string& supportMsg = "");
+  TypeId AddTraceSource(std::string name,
+                        std::string help,
+                        Ptr<const TraceSourceAccessor> accessor,
+                        std::string callback,
+                        SupportLevel supportLevel = SUPPORTED,
+                        const std::string& supportMsg = "");
 
   /**
    * Hide this TypeId from documentation.
    * \returns This TypeId instance.
    */
-  TypeId HideFromDocumentation (void);
+  TypeId HideFromDocumentation(void);
 
   /**
    * Find an Attribute by name, retrieving the associated AttributeInformation.
@@ -475,7 +475,7 @@ public:
    *              will be stored.
    * \returns \c true if the requested attribute could be found.
    */
-  bool LookupAttributeByName (std::string name, struct AttributeInformation* info) const;
+  bool LookupAttributeByName(std::string name, struct AttributeInformation* info) const;
   /**
    * Find a TraceSource by name.
    *
@@ -486,7 +486,7 @@ public:
    *  and disconnect trace sinks with the requested trace source on
    *  an object instance.
    */
-  Ptr<const TraceSourceAccessor> LookupTraceSourceByName (std::string name) const;
+  Ptr<const TraceSourceAccessor> LookupTraceSourceByName(std::string name) const;
   /**
    * Find a TraceSource by name, retrieving the associated TraceSourceInformation.
    *
@@ -498,8 +498,8 @@ public:
    *  and disconnect trace sinks with the requested trace source on
    *  an object instance.
    */
-  Ptr<const TraceSourceAccessor>
-  LookupTraceSourceByName (std::string name, struct TraceSourceInformation* info) const;
+  Ptr<const TraceSourceAccessor> LookupTraceSourceByName(std::string name,
+                                                         struct TraceSourceInformation* info) const;
 
   /**
    * Get the internal id of this TypeId.
@@ -509,7 +509,7 @@ public:
    * This is really an internal method which users are not expected
    * to use.
    */
-  uint16_t GetUid (void) const;
+  uint16_t GetUid(void) const;
   /**
    * Set the internal id of this TypeId.
    *
@@ -522,23 +522,23 @@ public:
    * at your own risk and don't be surprised that it eats raw
    * babies on full-moon nights.
    */
-  void SetUid (uint16_t uid);
+  void SetUid(uint16_t uid);
 
   /** Default constructor.  This produces an invalid TypeId. */
-  inline TypeId ();
+  inline TypeId();
   /**
    * Copy constructor.
    * \param [in] o The other TypeId.
    */
-  inline TypeId (const TypeId& o);
+  inline TypeId(const TypeId& o);
   /**
    * Assignment.
    * \param [in] o The other TypeId.
    * \returns The copied TypeId.
    */
-  inline TypeId& operator= (const TypeId& o);
+  inline TypeId& operator=(const TypeId& o);
   /** Destructor. */
-  inline ~TypeId ();
+  inline ~TypeId();
 
 private:
   /**
@@ -546,8 +546,8 @@ private:
    * Standard comparison operators.
    * @{
    */
-  friend inline bool operator== (TypeId a, TypeId b);
-  friend inline bool operator!= (TypeId a, TypeId b);
+  friend inline bool operator==(TypeId a, TypeId b);
+  friend inline bool operator!=(TypeId a, TypeId b);
   friend bool operator<(TypeId a, TypeId b);
   /**@}*/
 
@@ -555,13 +555,13 @@ private:
    * Construct from an integer value.
    * \param [in] tid The TypeId value as an integer.
    */
-  explicit TypeId (uint16_t tid);
+  explicit TypeId(uint16_t tid);
   /**
    * Implementation for AddConstructor().
    *
    * \param [in] callback Callback which constructs an instance of this TypeId.
    */
-  void DoAddConstructor (Callback<ObjectBase*> callback);
+  void DoAddConstructor(Callback<ObjectBase*> callback);
 
   /** The TypeId value. */
   uint16_t m_tid;
@@ -575,7 +575,7 @@ private:
  * \param [in] tid The TypeId.
  * \returns The output stream.
  */
-std::ostream& operator<< (std::ostream& os, TypeId tid);
+std::ostream& operator<<(std::ostream& os, TypeId tid);
 /**
  * \relates TypeId
  * Input Streamer.
@@ -583,7 +583,7 @@ std::ostream& operator<< (std::ostream& os, TypeId tid);
  * \param [out] tid The TypeId to set from the stream.
  * \returns The input stream.
  */
-std::istream& operator>> (std::istream& is, TypeId& tid);
+std::istream& operator>>(std::istream& is, TypeId& tid);
 
 /**
  * Comparison operator.
@@ -592,47 +592,44 @@ std::istream& operator>> (std::istream& is, TypeId& tid);
  * \returns The result of the comparison.
  * @{
  */
-inline bool operator== (TypeId a, TypeId b);
-inline bool operator!= (TypeId a, TypeId b);
+inline bool operator==(TypeId a, TypeId b);
+inline bool operator!=(TypeId a, TypeId b);
 bool operator<(TypeId a, TypeId b);
 /** @} */
 
-ATTRIBUTE_HELPER_HEADER (TypeId);
+ATTRIBUTE_HELPER_HEADER(TypeId);
 
 } // namespace ns3
 
 namespace ns3
 {
 
-TypeId::TypeId ()
-    : m_tid (0)
+TypeId::TypeId()
+    : m_tid(0)
 {
 }
 
-TypeId::TypeId (const TypeId& o)
-    : m_tid (o.m_tid)
+TypeId::TypeId(const TypeId& o)
+    : m_tid(o.m_tid)
 {
 }
 
-TypeId&
-TypeId::operator= (const TypeId& o)
+TypeId& TypeId::operator=(const TypeId& o)
 {
   m_tid = o.m_tid;
   return *this;
 }
 
-TypeId::~TypeId ()
+TypeId::~TypeId()
 {
 }
 
-inline bool
-operator== (TypeId a, TypeId b)
+inline bool operator==(TypeId a, TypeId b)
 {
   return a.m_tid == b.m_tid;
 }
 
-inline bool
-operator!= (TypeId a, TypeId b)
+inline bool operator!=(TypeId a, TypeId b)
 {
   return a.m_tid != b.m_tid;
 }
@@ -642,28 +639,25 @@ operator!= (TypeId a, TypeId b)
  *************************************************************************/
 
 template <typename T>
-TypeId
-TypeId::SetParent (void)
+TypeId TypeId::SetParent(void)
 {
-  return SetParent (T::GetTypeId ());
+  return SetParent(T::GetTypeId());
 }
 
 template <typename T>
-TypeId
-TypeId::AddConstructor (void)
+TypeId TypeId::AddConstructor(void)
 {
   struct Maker
   {
-    static ObjectBase*
-    Create ()
+    static ObjectBase* Create()
     {
-      ObjectBase* base = new T ();
+      ObjectBase* base = new T();
       return base;
     }
   };
 
-  Callback<ObjectBase*> cb = MakeCallback (&Maker::Create);
-  DoAddConstructor (cb);
+  Callback<ObjectBase*> cb = MakeCallback(&Maker::Create);
+  DoAddConstructor(cb);
   return *this;
 }
 

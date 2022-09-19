@@ -53,39 +53,39 @@ public:
    * Create an DsrMainHelper that makes life easier for people who want to install
    * DSR routing to nodes.
    */
-  DsrMainHelper ();
-  ~DsrMainHelper ();
+  DsrMainHelper();
+  ~DsrMainHelper();
   /**
    * \brief Construct an DsrMainHelper from another previously initialized instance
    * (Copy Constructor).
    * \param o object to copy from
    */
-  DsrMainHelper (const DsrMainHelper& o);
+  DsrMainHelper(const DsrMainHelper& o);
   /**
    * Install routing to the nodes
    * \param dsrHelper The DSR helper class
    * \param nodes the collection of nodes
    */
-  void Install (DsrHelper& dsrHelper, NodeContainer nodes);
+  void Install(DsrHelper& dsrHelper, NodeContainer nodes);
   /**
    * Set the helper class
    * \param dsrHelper the DSR helper class
    */
-  void SetDsrHelper (DsrHelper& dsrHelper);
+  void SetDsrHelper(DsrHelper& dsrHelper);
 
 private:
   /**
    * Install routing to a node
    * \param node the node to install DSR routing
    */
-  void Install (Ptr<Node> node);
+  void Install(Ptr<Node> node);
   /**
    * \brief Assignment operator declared private and not implemented to disallow
    * assignment and prevent the compiler from happily inserting its own.
    * \param o source object to assign
    * \return DsrHelper object
    */
-  DsrMainHelper& operator= (const DsrMainHelper& o);
+  DsrMainHelper& operator=(const DsrMainHelper& o);
   const DsrHelper* m_dsrHelper; ///< helper class
 };
 

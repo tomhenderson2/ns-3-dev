@@ -31,140 +31,130 @@
 namespace ns3
 {
 
-NS_LOG_COMPONENT_DEFINE ("ConstantRateWifiManager");
+NS_LOG_COMPONENT_DEFINE("ConstantRateWifiManager");
 
-NS_OBJECT_ENSURE_REGISTERED (ConstantRateWifiManager);
+NS_OBJECT_ENSURE_REGISTERED(ConstantRateWifiManager);
 
-TypeId
-ConstantRateWifiManager::GetTypeId (void)
+TypeId ConstantRateWifiManager::GetTypeId(void)
 {
-  static TypeId tid
-      = TypeId ("ns3::ConstantRateWifiManager")
-            .SetParent<WifiRemoteStationManager> ()
-            .SetGroupName ("Wifi")
-            .AddConstructor<ConstantRateWifiManager> ()
-            .AddAttribute ("DataMode",
-                           "The transmission mode to use for every data packet transmission",
-                           StringValue ("OfdmRate6Mbps"),
-                           MakeWifiModeAccessor (&ConstantRateWifiManager::m_dataMode),
-                           MakeWifiModeChecker ())
-            .AddAttribute ("ControlMode",
-                           "The transmission mode to use for every RTS packet transmission.",
-                           StringValue ("OfdmRate6Mbps"),
-                           MakeWifiModeAccessor (&ConstantRateWifiManager::m_ctlMode),
-                           MakeWifiModeChecker ());
+  static TypeId tid =
+      TypeId("ns3::ConstantRateWifiManager")
+          .SetParent<WifiRemoteStationManager>()
+          .SetGroupName("Wifi")
+          .AddConstructor<ConstantRateWifiManager>()
+          .AddAttribute("DataMode",
+                        "The transmission mode to use for every data packet transmission",
+                        StringValue("OfdmRate6Mbps"),
+                        MakeWifiModeAccessor(&ConstantRateWifiManager::m_dataMode),
+                        MakeWifiModeChecker())
+          .AddAttribute("ControlMode",
+                        "The transmission mode to use for every RTS packet transmission.",
+                        StringValue("OfdmRate6Mbps"),
+                        MakeWifiModeAccessor(&ConstantRateWifiManager::m_ctlMode),
+                        MakeWifiModeChecker());
   return tid;
 }
 
-ConstantRateWifiManager::ConstantRateWifiManager ()
+ConstantRateWifiManager::ConstantRateWifiManager()
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
 }
 
-ConstantRateWifiManager::~ConstantRateWifiManager ()
+ConstantRateWifiManager::~ConstantRateWifiManager()
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
 }
 
-WifiRemoteStation*
-ConstantRateWifiManager::DoCreateStation (void) const
+WifiRemoteStation* ConstantRateWifiManager::DoCreateStation(void) const
 {
-  NS_LOG_FUNCTION (this);
-  WifiRemoteStation* station = new WifiRemoteStation ();
+  NS_LOG_FUNCTION(this);
+  WifiRemoteStation* station = new WifiRemoteStation();
   return station;
 }
 
-void
-ConstantRateWifiManager::DoReportRxOk (WifiRemoteStation* station, double rxSnr, WifiMode txMode)
+void ConstantRateWifiManager::DoReportRxOk(WifiRemoteStation* station,
+                                           double rxSnr,
+                                           WifiMode txMode)
 {
-  NS_LOG_FUNCTION (this << station << rxSnr << txMode);
+  NS_LOG_FUNCTION(this << station << rxSnr << txMode);
 }
 
-void
-ConstantRateWifiManager::DoReportRtsFailed (WifiRemoteStation* station)
+void ConstantRateWifiManager::DoReportRtsFailed(WifiRemoteStation* station)
 {
-  NS_LOG_FUNCTION (this << station);
+  NS_LOG_FUNCTION(this << station);
 }
 
-void
-ConstantRateWifiManager::DoReportDataFailed (WifiRemoteStation* station)
+void ConstantRateWifiManager::DoReportDataFailed(WifiRemoteStation* station)
 {
-  NS_LOG_FUNCTION (this << station);
+  NS_LOG_FUNCTION(this << station);
 }
 
-void
-ConstantRateWifiManager::DoReportRtsOk (WifiRemoteStation* st,
-                                        double ctsSnr,
-                                        WifiMode ctsMode,
-                                        double rtsSnr)
+void ConstantRateWifiManager::DoReportRtsOk(WifiRemoteStation* st,
+                                            double ctsSnr,
+                                            WifiMode ctsMode,
+                                            double rtsSnr)
 {
-  NS_LOG_FUNCTION (this << st << ctsSnr << ctsMode << rtsSnr);
+  NS_LOG_FUNCTION(this << st << ctsSnr << ctsMode << rtsSnr);
 }
 
-void
-ConstantRateWifiManager::DoReportDataOk (WifiRemoteStation* st,
-                                         double ackSnr,
-                                         WifiMode ackMode,
-                                         double dataSnr,
-                                         uint16_t dataChannelWidth,
-                                         uint8_t dataNss)
+void ConstantRateWifiManager::DoReportDataOk(WifiRemoteStation* st,
+                                             double ackSnr,
+                                             WifiMode ackMode,
+                                             double dataSnr,
+                                             uint16_t dataChannelWidth,
+                                             uint8_t dataNss)
 {
-  NS_LOG_FUNCTION (this << st << ackSnr << ackMode << dataSnr << dataChannelWidth << +dataNss);
+  NS_LOG_FUNCTION(this << st << ackSnr << ackMode << dataSnr << dataChannelWidth << +dataNss);
 }
 
-void
-ConstantRateWifiManager::DoReportFinalRtsFailed (WifiRemoteStation* station)
+void ConstantRateWifiManager::DoReportFinalRtsFailed(WifiRemoteStation* station)
 {
-  NS_LOG_FUNCTION (this << station);
+  NS_LOG_FUNCTION(this << station);
 }
 
-void
-ConstantRateWifiManager::DoReportFinalDataFailed (WifiRemoteStation* station)
+void ConstantRateWifiManager::DoReportFinalDataFailed(WifiRemoteStation* station)
 {
-  NS_LOG_FUNCTION (this << station);
+  NS_LOG_FUNCTION(this << station);
 }
 
-WifiTxVector
-ConstantRateWifiManager::DoGetDataTxVector (WifiRemoteStation* st, uint16_t allowedWidth)
+WifiTxVector ConstantRateWifiManager::DoGetDataTxVector(WifiRemoteStation* st,
+                                                        uint16_t allowedWidth)
 {
-  NS_LOG_FUNCTION (this << st << allowedWidth);
-  uint8_t nss = Min (GetMaxNumberOfTransmitStreams (), GetNumberOfSupportedStreams (st));
-  if (m_dataMode.GetModulationClass () == WIFI_MOD_CLASS_HT)
-    {
-      nss = 1 + (m_dataMode.GetMcsValue () / 8);
-    }
-  return WifiTxVector (
+  NS_LOG_FUNCTION(this << st << allowedWidth);
+  uint8_t nss = Min(GetMaxNumberOfTransmitStreams(), GetNumberOfSupportedStreams(st));
+  if (m_dataMode.GetModulationClass() == WIFI_MOD_CLASS_HT)
+  {
+    nss = 1 + (m_dataMode.GetMcsValue() / 8);
+  }
+  return WifiTxVector(
       m_dataMode,
-      GetDefaultTxPowerLevel (),
-      GetPreambleForTransmission (m_dataMode.GetModulationClass (), GetShortPreambleEnabled ()),
-      ConvertGuardIntervalToNanoSeconds (m_dataMode,
-                                         GetShortGuardIntervalSupported (st),
-                                         NanoSeconds (GetGuardInterval (st))),
-      GetNumberOfAntennas (),
+      GetDefaultTxPowerLevel(),
+      GetPreambleForTransmission(m_dataMode.GetModulationClass(), GetShortPreambleEnabled()),
+      ConvertGuardIntervalToNanoSeconds(m_dataMode,
+                                        GetShortGuardIntervalSupported(st),
+                                        NanoSeconds(GetGuardInterval(st))),
+      GetNumberOfAntennas(),
       nss,
       0,
-      GetChannelWidthForTransmission (m_dataMode, allowedWidth, GetChannelWidth (st)),
-      GetAggregation (st));
+      GetChannelWidthForTransmission(m_dataMode, allowedWidth, GetChannelWidth(st)),
+      GetAggregation(st));
 }
 
-WifiTxVector
-ConstantRateWifiManager::DoGetRtsTxVector (WifiRemoteStation* st)
+WifiTxVector ConstantRateWifiManager::DoGetRtsTxVector(WifiRemoteStation* st)
 {
-  NS_LOG_FUNCTION (this << st);
-  return WifiTxVector (
+  NS_LOG_FUNCTION(this << st);
+  return WifiTxVector(
       m_ctlMode,
-      GetDefaultTxPowerLevel (),
-      GetPreambleForTransmission (m_ctlMode.GetModulationClass (), GetShortPreambleEnabled ()),
-      ConvertGuardIntervalToNanoSeconds (m_ctlMode,
-                                         GetShortGuardIntervalSupported (st),
-                                         NanoSeconds (GetGuardInterval (st))),
+      GetDefaultTxPowerLevel(),
+      GetPreambleForTransmission(m_ctlMode.GetModulationClass(), GetShortPreambleEnabled()),
+      ConvertGuardIntervalToNanoSeconds(m_ctlMode,
+                                        GetShortGuardIntervalSupported(st),
+                                        NanoSeconds(GetGuardInterval(st))),
       1,
       1,
       0,
-      GetChannelWidthForTransmission (m_ctlMode,
-                                      GetPhy ()->GetChannelWidth (),
-                                      GetChannelWidth (st)),
-      GetAggregation (st));
+      GetChannelWidthForTransmission(m_ctlMode, GetPhy()->GetChannelWidth(), GetChannelWidth(st)),
+      GetAggregation(st));
 }
 
 } // namespace ns3

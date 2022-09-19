@@ -44,8 +44,7 @@ namespace
  * \param [in] b The second argument.
  * \returns The first argument.
  */
-static double
-CbOne (double a, double b)
+static double CbOne(double a, double b)
 {
   std::cout << "invoke cbOne a=" << a << ", b=" << b << std::endl;
   return a;
@@ -61,8 +60,7 @@ public:
    * \param [in] a The argument.
    * \returns -5
    */
-  int
-  CbTwo (double a)
+  int CbTwo(double a)
   {
     std::cout << "invoke cbTwo a=" << a << std::endl;
     return -5;
@@ -71,46 +69,45 @@ public:
 
 } // unnamed namespace
 
-int
-main (int argc, char* argv[])
+int main(int argc, char* argv[])
 {
-  CommandLine cmd (__FILE__);
-  cmd.Parse (argc, argv);
+  CommandLine cmd(__FILE__);
+  cmd.Parse(argc, argv);
 
   // return type: double
   // first arg type: double
   // second arg type: double
   Callback<double, double, double> one;
   // build callback instance which points to cbOne function
-  one = MakeCallback (&CbOne);
+  one = MakeCallback(&CbOne);
   // this is not a null callback
-  NS_ASSERT (!one.IsNull ());
+  NS_ASSERT(!one.IsNull());
   // invoke cbOne function through callback instance
   double retOne;
-  retOne = one (10.0, 20.0);
+  retOne = one(10.0, 20.0);
   // callback returned expected value
-  NS_ASSERT (retOne == 10.0);
+  NS_ASSERT(retOne == 10.0);
 
   // return type: int
   // first arg type: double
   Callback<int, double> two;
   MyCb cb;
   // build callback instance which points to MyCb::cbTwo
-  two = MakeCallback (&MyCb::CbTwo, &cb);
+  two = MakeCallback(&MyCb::CbTwo, &cb);
   // this is not a null callback
-  NS_ASSERT (!two.IsNull ());
+  NS_ASSERT(!two.IsNull());
   // invoke MyCb::cbTwo through callback instance
   int retTwo;
-  retTwo = two (10.0);
+  retTwo = two(10.0);
   // callback returned expected value
-  NS_ASSERT (retTwo == -5);
+  NS_ASSERT(retTwo == -5);
 
-  two = MakeNullCallback<int, double> ();
+  two = MakeNullCallback<int, double>();
   // invoking a null callback is just like
   // invoking a null function pointer:
   // it will crash.
   // int retTwoNull = two (20.0);
-  NS_ASSERT (two.IsNull ());
+  NS_ASSERT(two.IsNull());
 
 #if 0
   // The below type mismatch between CbOne() and callback two will fail to

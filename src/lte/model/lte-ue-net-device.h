@@ -62,50 +62,50 @@ public:
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
-  LteUeNetDevice (void);
-  virtual ~LteUeNetDevice (void);
-  virtual void DoDispose ();
+  LteUeNetDevice(void);
+  virtual ~LteUeNetDevice(void);
+  virtual void DoDispose();
 
   // inherited from NetDevice
-  virtual bool Send (Ptr<Packet> packet, const Address& dest, uint16_t protocolNumber);
+  virtual bool Send(Ptr<Packet> packet, const Address& dest, uint16_t protocolNumber);
 
   /**
    * \brief Get the MAC.
    * \return the LTE UE MAC
    */
-  Ptr<LteUeMac> GetMac (void) const;
+  Ptr<LteUeMac> GetMac(void) const;
 
   /**
    * \brief Get the RRC.
    * \return the LTE UE RRC
    */
-  Ptr<LteUeRrc> GetRrc () const;
+  Ptr<LteUeRrc> GetRrc() const;
 
   /**
    * \brief Get the Phy.
    * \return the LTE UE Phy
    */
-  Ptr<LteUePhy> GetPhy (void) const;
+  Ptr<LteUePhy> GetPhy(void) const;
 
   /**
    * \brief Get the NAS.
    * \return the LTE UE NAS
    */
-  Ptr<EpcUeNas> GetNas (void) const;
+  Ptr<EpcUeNas> GetNas(void) const;
 
   /**
    * \brief Get the componentn carrier manager.
    * \return the LTE UE component carrier manager
    */
-  Ptr<LteUeComponentCarrierManager> GetComponentCarrierManager (void) const;
+  Ptr<LteUeComponentCarrierManager> GetComponentCarrierManager(void) const;
 
   /**
    * \brief Get the IMSI.
    * \return the IMSI
    */
-  uint64_t GetImsi () const;
+  uint64_t GetImsi() const;
 
   /**
    * \return the downlink carrier frequency (EARFCN)
@@ -113,7 +113,7 @@ public:
    * Note that real-life handset typically supports more than one EARFCN, but
    * the sake of simplicity we assume only one EARFCN is supported.
    */
-  uint32_t GetDlEarfcn () const;
+  uint32_t GetDlEarfcn() const;
 
   /**
    * \param earfcn the downlink carrier frequency (EARFCN)
@@ -121,13 +121,13 @@ public:
    * Note that real-life handset typically supports more than one EARFCN, but
    * the sake of simplicity we assume only one EARFCN is supported.
    */
-  void SetDlEarfcn (uint32_t earfcn);
+  void SetDlEarfcn(uint32_t earfcn);
 
   /**
    * \brief Returns the CSG ID the UE is currently a member of.
    * \return the Closed Subscriber Group identity
    */
-  uint32_t GetCsgId () const;
+  uint32_t GetCsgId() const;
 
   /**
    * \brief Enlist the UE device as a member of a particular CSG.
@@ -140,35 +140,35 @@ public:
    * \note This restriction only applies to initial cell selection and
    *       EPC-enabled simulation.
    */
-  void SetCsgId (uint32_t csgId);
+  void SetCsgId(uint32_t csgId);
 
   /**
    * \brief Set the target eNB where the UE is registered
    * \param enb
    */
-  void SetTargetEnb (Ptr<LteEnbNetDevice> enb);
+  void SetTargetEnb(Ptr<LteEnbNetDevice> enb);
 
   /**
    * \brief Get the target eNB where the UE is registered
    * \return the pointer to the enb
    */
-  Ptr<LteEnbNetDevice> GetTargetEnb (void);
+  Ptr<LteEnbNetDevice> GetTargetEnb(void);
 
   /**
    * \brief Set the ComponentCarrier Map for the UE
    * \param ccm the map of ComponentCarrierUe
    */
-  void SetCcMap (std::map<uint8_t, Ptr<ComponentCarrierUe>> ccm);
+  void SetCcMap(std::map<uint8_t, Ptr<ComponentCarrierUe>> ccm);
 
   /**
    * \brief Get the ComponentCarrier Map for the UE
    * \returns the map of ComponentCarrierUe
    */
-  std::map<uint8_t, Ptr<ComponentCarrierUe>> GetCcMap (void);
+  std::map<uint8_t, Ptr<ComponentCarrierUe>> GetCcMap(void);
 
 protected:
   // inherited from Object
-  virtual void DoInitialize (void);
+  virtual void DoInitialize(void);
 
 private:
   bool m_isConstructed; ///< is constructed?
@@ -182,7 +182,7 @@ private:
    * the configuration of all these sub-modules so that their copy of attribute
    * values are in sync with the one in the LteUeNetDevice.
    */
-  void UpdateConfig ();
+  void UpdateConfig();
 
   Ptr<LteEnbNetDevice> m_targetEnb; ///< target ENB
 

@@ -23,11 +23,11 @@
 namespace ns3
 {
 
-LteUePhySapProvider::~LteUePhySapProvider ()
+LteUePhySapProvider::~LteUePhySapProvider()
 {
 }
 
-LteUePhySapUser::~LteUePhySapUser ()
+LteUePhySapUser::~LteUePhySapUser()
 {
 }
 

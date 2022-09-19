@@ -65,8 +65,8 @@ namespace ns3
  * exposed here; it is in nix-vector-routing.cc.
  */
 template <typename T>
-class NixVectorRouting : public std::enable_if<std::is_same<Ipv4RoutingProtocol, T>::value
-                                                   || std::is_same<Ipv6RoutingProtocol, T>::value,
+class NixVectorRouting : public std::enable_if<std::is_same<Ipv4RoutingProtocol, T>::value ||
+                                                   std::is_same<Ipv6RoutingProtocol, T>::value,
                                                T>::type
 {
   /// Alias for determining whether the parent is Ipv4RoutingProtocol or Ipv6RoutingProtocol
@@ -100,21 +100,21 @@ class NixVectorRouting : public std::enable_if<std::is_same<Ipv4RoutingProtocol,
       typename std::conditional<IsIpv4::value, Ipv4L3Protocol, Ipv6L3Protocol>::type;
 
 public:
-  NixVectorRouting ();
-  ~NixVectorRouting ();
+  NixVectorRouting();
+  ~NixVectorRouting();
   /**
    * @brief The Interface ID of the Global Router interface.
    * @return The Interface ID
    * @see Object::GetObject ()
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
   /**
    * @brief Set the Node pointer of the node for which this
    * routing protocol is to be placed
    *
    * @param node Node pointer
    */
-  void SetNode (Ptr<Node> node);
+  void SetNode(Ptr<Node> node);
 
   /**
    * @brief Called when run-time link topology change occurs
@@ -126,7 +126,7 @@ public:
    * in const methods such as PrintRoutingTable.  Caches are stored in
    * mutable variables and flushed in const methods.
    */
-  void FlushGlobalNixRoutingCache (void) const;
+  void FlushGlobalNixRoutingCache(void) const;
 
   /**
    * @brief Print the Routing Path according to Nix Routing
@@ -138,30 +138,30 @@ public:
    * \note IpAddress is alias for either Ipv4Address or Ipv6Address
    *       depending on on whether the network is IPv4 or IPv6 respectively.
    */
-  void PrintRoutingPath (Ptr<Node> source,
-                         IpAddress dest,
-                         Ptr<OutputStreamWrapper> stream,
-                         Time::Unit unit) const;
+  void PrintRoutingPath(Ptr<Node> source,
+                        IpAddress dest,
+                        Ptr<OutputStreamWrapper> stream,
+                        Time::Unit unit) const;
 
 private:
   /**
    * Flushes the cache which stores nix-vector based on
    * destination IP
    */
-  void FlushNixCache (void) const;
+  void FlushNixCache(void) const;
 
   /**
    * Flushes the cache which stores the Ip route
    * based on the destination IP
    */
-  void FlushIpRouteCache (void) const;
+  void FlushIpRouteCache(void) const;
 
   /**
    * Upon a run-time topology change caches are
    * flushed and the total number of neighbors is
    * reset to zero
    */
-  void ResetTotalNeighbors (void);
+  void ResetTotalNeighbors(void);
 
   /**
    * Takes in the source node and dest IP and calls GetNodeByIp,
@@ -173,7 +173,7 @@ private:
    * \param oif Preferred output interface
    * \returns The NixVector to be used in routing.
    */
-  Ptr<NixVector> GetNixVector (Ptr<Node> source, IpAddress dest, Ptr<NetDevice> oif) const;
+  Ptr<NixVector> GetNixVector(Ptr<Node> source, IpAddress dest, Ptr<NetDevice> oif) const;
 
   /**
    * Checks the cache based on dest IP for the nix-vector
@@ -181,14 +181,14 @@ private:
    * \param foundInCache Address found in cache
    * \returns The NixVector to be used in routing.
    */
-  Ptr<NixVector> GetNixVectorInCache (const IpAddress& address, bool& foundInCache) const;
+  Ptr<NixVector> GetNixVectorInCache(const IpAddress& address, bool& foundInCache) const;
 
   /**
    * Checks the cache based on dest IP for the IpRoute
    * \param address Address to check
    * \returns The cached route.
    */
-  Ptr<IpRoute> GetIpRouteInCache (IpAddress address);
+  Ptr<IpRoute> GetIpRouteInCache(IpAddress address);
 
   /**
    * Given a net-device returns all the adjacent net-devices,
@@ -197,9 +197,9 @@ private:
    * \param [in] channel the channel to check
    * \param [out] netDeviceContainer the NetDeviceContainer of the NetDevices in the channel.
    */
-  void GetAdjacentNetDevices (Ptr<NetDevice> netDevice,
-                              Ptr<Channel> channel,
-                              NetDeviceContainer& netDeviceContainer) const;
+  void GetAdjacentNetDevices(Ptr<NetDevice> netDevice,
+                             Ptr<Channel> channel,
+                             NetDeviceContainer& netDeviceContainer) const;
 
   /**
    * Iterates through the node list and finds the one
@@ -207,7 +207,7 @@ private:
    * \param dest destination node IP
    * \return The node with the specified IP.
    */
-  Ptr<Node> GetNodeByIp (IpAddress dest) const;
+  Ptr<Node> GetNodeByIp(IpAddress dest) const;
 
   /**
    * Iterates through the node list and finds the one
@@ -215,7 +215,7 @@ private:
    * \param netDevice NetDevice pointer
    * \return The node with the specified IP.
    */
-  Ptr<IpInterface> GetInterfaceByNetDevice (Ptr<NetDevice> netDevice) const;
+  Ptr<IpInterface> GetInterfaceByNetDevice(Ptr<NetDevice> netDevice) const;
 
   /**
    * Recurses the T vector, created by BFS and actually builds the nixvector
@@ -225,10 +225,10 @@ private:
    * \param [out] nixVector the NixVector to be used for routing
    * \returns true on success, false otherwise.
    */
-  bool BuildNixVector (const std::vector<Ptr<Node>>& parentVector,
-                       uint32_t source,
-                       uint32_t dest,
-                       Ptr<NixVector> nixVector) const;
+  bool BuildNixVector(const std::vector<Ptr<Node>>& parentVector,
+                      uint32_t source,
+                      uint32_t dest,
+                      Ptr<NixVector> nixVector) const;
 
   /**
    * Simply iterates through the nodes net-devices and determines
@@ -236,14 +236,14 @@ private:
    * \param [in] node node pointer
    * \returns the number of neighbors of m_node.
    */
-  uint32_t FindTotalNeighbors (Ptr<Node> node) const;
+  uint32_t FindTotalNeighbors(Ptr<Node> node) const;
 
   /**
    * Determine if the NetDevice is bridged
    * \param nd the NetDevice to check
    * \returns the bridging NetDevice (or null if the NetDevice is not bridged)
    */
-  Ptr<BridgeNetDevice> NetDeviceIsBridged (Ptr<NetDevice> nd) const;
+  Ptr<BridgeNetDevice> NetDeviceIsBridged(Ptr<NetDevice> nd) const;
 
   /**
    * Nix index is with respect to the neighbors.  The net-device index must be
@@ -253,8 +253,7 @@ private:
    * \param [out] gatewayIp IP address of the gateway
    * \returns the index of the NetDevice in the node.
    */
-  uint32_t
-  FindNetDeviceForNixIndex (Ptr<Node> node, uint32_t nodeIndex, IpAddress& gatewayIp) const;
+  uint32_t FindNetDeviceForNixIndex(Ptr<Node> node, uint32_t nodeIndex, IpAddress& gatewayIp) const;
 
   /**
    * \brief Breadth first search algorithm.
@@ -265,23 +264,23 @@ private:
    * \param [in] oif specific output interface to use from source node, if not null
    * \returns false if dest not found, true o.w.
    */
-  bool BFS (uint32_t numberOfNodes,
-            Ptr<Node> source,
-            Ptr<Node> dest,
-            std::vector<Ptr<Node>>& parentVector,
-            Ptr<NetDevice> oif) const;
+  bool BFS(uint32_t numberOfNodes,
+           Ptr<Node> source,
+           Ptr<Node> dest,
+           std::vector<Ptr<Node>>& parentVector,
+           Ptr<NetDevice> oif) const;
 
   /**
    * \sa Ipv4RoutingProtocol::DoInitialize
    * \sa Ipv6RoutingProtocol::DoInitialize
    */
-  void DoInitialize ();
+  void DoInitialize();
 
   /**
    * \sa Ipv4RoutingProtocol::DoDispose
    * \sa Ipv6RoutingProtocol::DoDispose
    */
-  void DoDispose (void);
+  void DoDispose(void);
 
   /// Map of IpAddress to NixVector
   typedef std::map<IpAddress, Ptr<NixVector>> NixMap_t;
@@ -338,10 +337,10 @@ private:
    * \sa Ipv4RoutingProtocol::RouteOutput
    * \sa Ipv6RoutingProtocol::RouteOutput
    */
-  virtual Ptr<IpRoute> RouteOutput (Ptr<Packet> p,
-                                    const IpHeader& header,
-                                    Ptr<NetDevice> oif,
-                                    Socket::SocketErrno& sockerr);
+  virtual Ptr<IpRoute> RouteOutput(Ptr<Packet> p,
+                                   const IpHeader& header,
+                                   Ptr<NetDevice> oif,
+                                   Socket::SocketErrno& sockerr);
 
   /**
    * \brief Route an input packet (to be forwarded or locally delivered)
@@ -362,13 +361,13 @@ private:
    * \sa Ipv4RoutingProtocol::RouteInput
    * \sa Ipv6RoutingProtocol::RouteInput
    */
-  virtual bool RouteInput (Ptr<const Packet> p,
-                           const IpHeader& header,
-                           Ptr<const NetDevice> idev,
-                           UnicastForwardCallback ucb,
-                           MulticastForwardCallback mcb,
-                           LocalDeliverCallback lcb,
-                           ErrorCallback ecb);
+  virtual bool RouteInput(Ptr<const Packet> p,
+                          const IpHeader& header,
+                          Ptr<const NetDevice> idev,
+                          UnicastForwardCallback ucb,
+                          MulticastForwardCallback mcb,
+                          LocalDeliverCallback lcb,
+                          ErrorCallback ecb);
 
   /**
    * \param interface the index of the interface we are being notified about
@@ -376,7 +375,7 @@ private:
    * \sa Ipv4RoutingProtocol::NotifyInterfaceUp
    * \sa Ipv6RoutingProtocol::NotifyInterfaceUp
    */
-  virtual void NotifyInterfaceUp (uint32_t interface);
+  virtual void NotifyInterfaceUp(uint32_t interface);
 
   /**
    * \param interface the index of the interface we are being notified about
@@ -384,7 +383,7 @@ private:
    * \sa Ipv4RoutingProtocol::NotifyInterfaceDown
    * \sa Ipv6RoutingProtocol::NotifyInterfaceDown
    */
-  virtual void NotifyInterfaceDown (uint32_t interface);
+  virtual void NotifyInterfaceDown(uint32_t interface);
 
   /**
    * \param interface the index of the interface we are being notified about
@@ -393,7 +392,7 @@ private:
    * \sa Ipv4RoutingProtocol::NotifyAddAddress
    * \sa Ipv6RoutingProtocol::NotifyAddAddress
    */
-  virtual void NotifyAddAddress (uint32_t interface, IpInterfaceAddress address);
+  virtual void NotifyAddAddress(uint32_t interface, IpInterfaceAddress address);
 
   /**
    * \param interface the index of the interface we are being notified about
@@ -402,7 +401,7 @@ private:
    * \sa Ipv4RoutingProtocol::NotifyRemoveAddress
    * \sa Ipv6RoutingProtocol::NotifyRemoveAddress
    */
-  virtual void NotifyRemoveAddress (uint32_t interface, IpInterfaceAddress address);
+  virtual void NotifyRemoveAddress(uint32_t interface, IpInterfaceAddress address);
 
   /**
    * \brief Print the Routing Table entries
@@ -413,7 +412,7 @@ private:
    * \sa Ipv4RoutingProtocol::PrintRoutingTable
    * \sa Ipv6RoutingProtocol::PrintRoutingTable
    */
-  virtual void PrintRoutingTable (Ptr<OutputStreamWrapper> stream, Time::Unit unit = Time::S) const;
+  virtual void PrintRoutingTable(Ptr<OutputStreamWrapper> stream, Time::Unit unit = Time::S) const;
 
   /* From IPv4RoutingProtocol */
   /**
@@ -423,7 +422,7 @@ private:
    *
    * \sa Ipv4RoutingProtocol::SetIpv4
    */
-  virtual void SetIpv4 (Ptr<Ip> ipv4);
+  virtual void SetIpv4(Ptr<Ip> ipv4);
 
   /* From IPv6RoutingProtocol */
   /**
@@ -433,7 +432,7 @@ private:
    *
    * \sa Ipv6RoutingProtocol::SetIpv6
    */
-  virtual void SetIpv6 (Ptr<Ip> ipv6);
+  virtual void SetIpv6(Ptr<Ip> ipv6);
 
   /**
    * \brief Notify a new route.
@@ -446,11 +445,11 @@ private:
    *
    * \sa Ipv6RoutingProtocol::NotifyAddRoute
    */
-  virtual void NotifyAddRoute (IpAddress dst,
-                               Ipv6Prefix mask,
-                               IpAddress nextHop,
-                               uint32_t interface,
-                               IpAddress prefixToUse = IpAddress::GetZero ());
+  virtual void NotifyAddRoute(IpAddress dst,
+                              Ipv6Prefix mask,
+                              IpAddress nextHop,
+                              uint32_t interface,
+                              IpAddress prefixToUse = IpAddress::GetZero());
 
   /**
    * \brief Notify route removing.
@@ -463,21 +462,21 @@ private:
    *
    * \sa Ipv6RoutingProtocol::NotifyRemoveRoute
    */
-  virtual void NotifyRemoveRoute (IpAddress dst,
-                                  Ipv6Prefix mask,
-                                  IpAddress nextHop,
-                                  uint32_t interface,
-                                  IpAddress prefixToUse = IpAddress::GetZero ());
+  virtual void NotifyRemoveRoute(IpAddress dst,
+                                 Ipv6Prefix mask,
+                                 IpAddress nextHop,
+                                 uint32_t interface,
+                                 IpAddress prefixToUse = IpAddress::GetZero());
 
   /**
    * Flushes routing caches if required.
    */
-  void CheckCacheStateAndFlush (void) const;
+  void CheckCacheStateAndFlush(void) const;
 
   /**
    * Build map from IP Address to Node for faster lookup.
    */
-  void BuildIpAddressToNodeMap (void) const;
+  void BuildIpAddressToNodeMap(void) const;
 
   /**
    * Flag to mark when caches are dirty and need to be flushed.

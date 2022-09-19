@@ -59,36 +59,36 @@ class LteUeRrcProtocolReal : public Object
   friend class LtePdcpSpecificLtePdcpSapUser<LteUeRrcProtocolReal>;
 
 public:
-  LteUeRrcProtocolReal ();
-  virtual ~LteUeRrcProtocolReal ();
+  LteUeRrcProtocolReal();
+  virtual ~LteUeRrcProtocolReal();
 
   // inherited from Object
-  virtual void DoDispose (void);
+  virtual void DoDispose(void);
   /**
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
   /**
    * Set LTE UE RRC SAP provider function
    *
    * \param p the LTE UE RRC SAP provider
    */
-  void SetLteUeRrcSapProvider (LteUeRrcSapProvider* p);
+  void SetLteUeRrcSapProvider(LteUeRrcSapProvider* p);
   /**
    * Get LTE UE RRC SAP user function
    *
    * \returns LTE UE RRC SAP user
    */
-  LteUeRrcSapUser* GetLteUeRrcSapUser ();
+  LteUeRrcSapUser* GetLteUeRrcSapUser();
 
   /**
    * Set UE RRC function
    *
    * \param rrc the LTE UE RRC
    */
-  void SetUeRrc (Ptr<LteUeRrc> rrc);
+  void SetUeRrc(Ptr<LteUeRrc> rrc);
 
 private:
   // methods forwarded from LteUeRrcSapUser
@@ -97,46 +97,46 @@ private:
    *
    * \param params LteUeRrcSapUser::SetupParameters
    */
-  void DoSetup (LteUeRrcSapUser::SetupParameters params);
+  void DoSetup(LteUeRrcSapUser::SetupParameters params);
   /**
    * Send RRC connection request function
    *
    * \param msg LteRrcSap::RrcConnectionRequest
    */
-  void DoSendRrcConnectionRequest (LteRrcSap::RrcConnectionRequest msg);
+  void DoSendRrcConnectionRequest(LteRrcSap::RrcConnectionRequest msg);
   /**
    * Send RRC connection setup completed function
    *
    * \param msg LteRrcSap::RrcConnectionSetupCompleted
    */
-  void DoSendRrcConnectionSetupCompleted (LteRrcSap::RrcConnectionSetupCompleted msg);
+  void DoSendRrcConnectionSetupCompleted(LteRrcSap::RrcConnectionSetupCompleted msg);
   /**
    * Send RRC connection reconfiguration setup completed function
    *
    * \param msg LteRrcSap::RrcConnectionReconfigurationCompleted
    */
-  void DoSendRrcConnectionReconfigurationCompleted (
+  void DoSendRrcConnectionReconfigurationCompleted(
       LteRrcSap::RrcConnectionReconfigurationCompleted msg);
   /**
    * Send RRC connection reestablishment request function
    *
    * \param msg LteRrcSap::RrcConnectionReestablishmentRequest
    */
-  void
-  DoSendRrcConnectionReestablishmentRequest (LteRrcSap::RrcConnectionReestablishmentRequest msg);
+  void DoSendRrcConnectionReestablishmentRequest(
+      LteRrcSap::RrcConnectionReestablishmentRequest msg);
   /**
    * Send RRC connection reestablishment complete function
    *
    * \param msg LteRrcSap::RrcConnectionReestablishmentComplete
    */
-  void
-  DoSendRrcConnectionReestablishmentComplete (LteRrcSap::RrcConnectionReestablishmentComplete msg);
+  void DoSendRrcConnectionReestablishmentComplete(
+      LteRrcSap::RrcConnectionReestablishmentComplete msg);
   /**
    * Send measurement report function
    *
    * \param msg LteRrcSap::MeasurementReport
    */
-  void DoSendMeasurementReport (LteRrcSap::MeasurementReport msg);
+  void DoSendMeasurementReport(LteRrcSap::MeasurementReport msg);
   /**
    * \brief Send ideal UE context remove request function
    *
@@ -146,22 +146,22 @@ private:
    *
    * \param rnti the RNTI of the UE
    */
-  void DoSendIdealUeContextRemoveRequest (uint16_t rnti);
+  void DoSendIdealUeContextRemoveRequest(uint16_t rnti);
 
   /// Set ENB RRC SAP provider
-  void SetEnbRrcSapProvider ();
+  void SetEnbRrcSapProvider();
   /**
    * Receive PDCP PDU function
    *
    * \param p the packet
    */
-  void DoReceivePdcpPdu (Ptr<Packet> p);
+  void DoReceivePdcpPdu(Ptr<Packet> p);
   /**
    * Receive PDCP SDU function
    *
    * \param params LtePdcpSapUser::ReceivePdcpSduParameters
    */
-  void DoReceivePdcpSdu (LtePdcpSapUser::ReceivePdcpSduParameters params);
+  void DoReceivePdcpSdu(LtePdcpSapUser::ReceivePdcpSduParameters params);
 
   Ptr<LteUeRrc> m_rrc;                       ///< the RRC
   uint16_t m_rnti;                           ///< the RNTI
@@ -193,36 +193,36 @@ class LteEnbRrcProtocolReal : public Object
   friend class RealProtocolRlcSapUser;
 
 public:
-  LteEnbRrcProtocolReal ();
-  virtual ~LteEnbRrcProtocolReal ();
+  LteEnbRrcProtocolReal();
+  virtual ~LteEnbRrcProtocolReal();
 
   // inherited from Object
-  virtual void DoDispose (void);
+  virtual void DoDispose(void);
   /**
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
   /**
    * Set LTE ENB RRC SAP provider function
    *
    * \param p LteEnbRrcSapProvider *
    */
-  void SetLteEnbRrcSapProvider (LteEnbRrcSapProvider* p);
+  void SetLteEnbRrcSapProvider(LteEnbRrcSapProvider* p);
   /**
    * Get LTE ENB RRC SAP user function
    *
    * \returns LteEnbRrcSapUser *
    */
-  LteEnbRrcSapUser* GetLteEnbRrcSapUser ();
+  LteEnbRrcSapUser* GetLteEnbRrcSapUser();
 
   /**
    * Set cell ID function
    *
    * \param cellId the cell ID
    */
-  void SetCellId (uint16_t cellId);
+  void SetCellId(uint16_t cellId);
 
   /**
    * Get UE RRC SAP provider function
@@ -230,14 +230,14 @@ public:
    * \param rnti the RNTI
    * \returns LteUeRrcSapProvider *
    */
-  LteUeRrcSapProvider* GetUeRrcSapProvider (uint16_t rnti);
+  LteUeRrcSapProvider* GetUeRrcSapProvider(uint16_t rnti);
   /**
    * Set UE RRC SAP provider function
    *
    * \param rnti the RNTI
    * \param p LteUeRrcSapProvider *
    */
-  void SetUeRrcSapProvider (uint16_t rnti, LteUeRrcSapProvider* p);
+  void SetUeRrcSapProvider(uint16_t rnti, LteUeRrcSapProvider* p);
 
 private:
   // methods forwarded from LteEnbRrcSapUser
@@ -247,114 +247,114 @@ private:
    * \param rnti the RNTI
    * \param params LteEnbRrcSapUser::SetupUeParameters
    */
-  void DoSetupUe (uint16_t rnti, LteEnbRrcSapUser::SetupUeParameters params);
+  void DoSetupUe(uint16_t rnti, LteEnbRrcSapUser::SetupUeParameters params);
   /**
    * Remove UE function
    *
    * \param rnti the RNTI
    */
-  void DoRemoveUe (uint16_t rnti);
+  void DoRemoveUe(uint16_t rnti);
   /**
    * Send system information function
    *
    * \param cellId cell ID
    * \param msg LteRrcSap::SystemInformation
    */
-  void DoSendSystemInformation (uint16_t cellId, LteRrcSap::SystemInformation msg);
+  void DoSendSystemInformation(uint16_t cellId, LteRrcSap::SystemInformation msg);
   /**
    * Send system information function
    *
    * \param cellId cell ID
    * \param msg LteRrcSap::SystemInformation
    */
-  void SendSystemInformation (uint16_t cellId, LteRrcSap::SystemInformation msg);
+  void SendSystemInformation(uint16_t cellId, LteRrcSap::SystemInformation msg);
   /**
    * Send RRC connection setup function
    *
    * \param rnti the RNTI
    * \param msg LteRrcSap::RrcConnectionSetup
    */
-  void DoSendRrcConnectionSetup (uint16_t rnti, LteRrcSap::RrcConnectionSetup msg);
+  void DoSendRrcConnectionSetup(uint16_t rnti, LteRrcSap::RrcConnectionSetup msg);
   /**
    * Send RRC connection reconfiguration function
    *
    * \param rnti the RNTI
    * \param msg LteRrcSap::RrcConnectionReconfiguration
    */
-  void DoSendRrcConnectionReconfiguration (uint16_t rnti,
-                                           LteRrcSap::RrcConnectionReconfiguration msg);
+  void DoSendRrcConnectionReconfiguration(uint16_t rnti,
+                                          LteRrcSap::RrcConnectionReconfiguration msg);
   /**
    * Send RRC connection reestabishment function
    *
    * \param rnti the RNTI
    * \param msg LteRrcSap::RrcConnectionReestablishment
    */
-  void DoSendRrcConnectionReestablishment (uint16_t rnti,
-                                           LteRrcSap::RrcConnectionReestablishment msg);
+  void DoSendRrcConnectionReestablishment(uint16_t rnti,
+                                          LteRrcSap::RrcConnectionReestablishment msg);
   /**
    * Send RRC connection reestabishment reject function
    *
    * \param rnti the RNTI
    * \param msg LteRrcSap::RrcConnectionReestablishmentReject
    */
-  void DoSendRrcConnectionReestablishmentReject (uint16_t rnti,
-                                                 LteRrcSap::RrcConnectionReestablishmentReject msg);
+  void DoSendRrcConnectionReestablishmentReject(uint16_t rnti,
+                                                LteRrcSap::RrcConnectionReestablishmentReject msg);
   /**
    * Send RRC connection release function
    *
    * \param rnti the RNTI
    * \param msg LteRrcSap::RrcConnectionRelease
    */
-  void DoSendRrcConnectionRelease (uint16_t rnti, LteRrcSap::RrcConnectionRelease msg);
+  void DoSendRrcConnectionRelease(uint16_t rnti, LteRrcSap::RrcConnectionRelease msg);
   /**
    * Send RRC connection reject function
    *
    * \param rnti the RNTI
    * \param msg LteRrcSap::RrcConnectionReject
    */
-  void DoSendRrcConnectionReject (uint16_t rnti, LteRrcSap::RrcConnectionReject msg);
+  void DoSendRrcConnectionReject(uint16_t rnti, LteRrcSap::RrcConnectionReject msg);
   /**
    * Encode handover preparation information function
    *
    * \param msg LteRrcSap::HandoverPreparationInfo
    * \returns the packet
    */
-  Ptr<Packet> DoEncodeHandoverPreparationInformation (LteRrcSap::HandoverPreparationInfo msg);
+  Ptr<Packet> DoEncodeHandoverPreparationInformation(LteRrcSap::HandoverPreparationInfo msg);
   /**
    * Decode handover preparation information function
    *
    * \param p the packet
    * \returns LteRrcSap::HandoverPreparationInfo
    */
-  LteRrcSap::HandoverPreparationInfo DoDecodeHandoverPreparationInformation (Ptr<Packet> p);
+  LteRrcSap::HandoverPreparationInfo DoDecodeHandoverPreparationInformation(Ptr<Packet> p);
   /**
    * Encode handover command function
    *
    * \param msg LteRrcSap::RrcConnectionReconfiguration
    * \returns the packet
    */
-  Ptr<Packet> DoEncodeHandoverCommand (LteRrcSap::RrcConnectionReconfiguration msg);
+  Ptr<Packet> DoEncodeHandoverCommand(LteRrcSap::RrcConnectionReconfiguration msg);
   /**
    * Decode handover command function
    *
    * \param p the packet
    * \returns LteRrcSap::RrcConnectionReconfiguration
    */
-  LteRrcSap::RrcConnectionReconfiguration DoDecodeHandoverCommand (Ptr<Packet> p);
+  LteRrcSap::RrcConnectionReconfiguration DoDecodeHandoverCommand(Ptr<Packet> p);
 
   /**
    * Receive PDCP SDU function
    *
    * \param params LtePdcpSapUser::ReceivePdcpSduParameters
    */
-  void DoReceivePdcpSdu (LtePdcpSapUser::ReceivePdcpSduParameters params);
+  void DoReceivePdcpSdu(LtePdcpSapUser::ReceivePdcpSduParameters params);
   /**
    * Receive PDCP PDU function
    *
    * \param rnti the RNTI
    * \param p the packet
    */
-  void DoReceivePdcpPdu (uint16_t rnti, Ptr<Packet> p);
+  void DoReceivePdcpPdu(uint16_t rnti, Ptr<Packet> p);
 
   uint16_t m_rnti;                                                 ///< the RNTI
   uint16_t m_cellId;                                               ///< the cell ID
@@ -377,13 +377,13 @@ public:
    * \param pdcp LteEnbRrcProtocolReal *
    * \param rnti the RNTI
    */
-  RealProtocolRlcSapUser (LteEnbRrcProtocolReal* pdcp, uint16_t rnti);
+  RealProtocolRlcSapUser(LteEnbRrcProtocolReal* pdcp, uint16_t rnti);
 
   // Interface implemented from LteRlcSapUser
-  virtual void ReceivePdcpPdu (Ptr<Packet> p);
+  virtual void ReceivePdcpPdu(Ptr<Packet> p);
 
 private:
-  RealProtocolRlcSapUser ();
+  RealProtocolRlcSapUser();
   LteEnbRrcProtocolReal* m_pdcp; ///< PDCP
   uint16_t m_rnti;               ///< RNTI
 };

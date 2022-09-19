@@ -54,46 +54,46 @@ public:
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
-  virtual TypeId GetInstanceTypeId (void) const;
+  static TypeId GetTypeId(void);
+  virtual TypeId GetInstanceTypeId(void) const;
 
   typedef std::pair<SequenceNumber32, SequenceNumber32> SackBlock; //!< SACK block definition
   typedef std::list<SackBlock> SackList;                           //!< SACK list definition
 
-  TcpOptionSack ();
-  virtual ~TcpOptionSack ();
+  TcpOptionSack();
+  virtual ~TcpOptionSack();
 
-  virtual void Print (std::ostream& os) const;
-  virtual void Serialize (Buffer::Iterator start) const;
-  virtual uint32_t Deserialize (Buffer::Iterator start);
+  virtual void Print(std::ostream& os) const;
+  virtual void Serialize(Buffer::Iterator start) const;
+  virtual uint32_t Deserialize(Buffer::Iterator start);
 
-  virtual uint8_t GetKind (void) const;
-  virtual uint32_t GetSerializedSize (void) const;
+  virtual uint8_t GetKind(void) const;
+  virtual uint32_t GetSerializedSize(void) const;
 
   /**
    * \brief Add a SACK block
    * \param s the SACK block to be added
    */
-  void AddSackBlock (SackBlock s);
+  void AddSackBlock(SackBlock s);
 
   /**
    * \brief Count the total number of SACK blocks
    * \return the total number of SACK blocks
    */
-  uint32_t GetNumSackBlocks (void) const;
+  uint32_t GetNumSackBlocks(void) const;
 
   /**
    * \brief Clear the SACK list
    */
-  void ClearSackList (void);
+  void ClearSackList(void);
 
   /**
    * \brief Get the SACK list
    * \return the SACK list
    */
-  SackList GetSackList (void) const;
+  SackList GetSackList(void) const;
 
-  friend std::ostream& operator<< (std::ostream& os, const TcpOptionSack& sackOption);
+  friend std::ostream& operator<<(std::ostream& os, const TcpOptionSack& sackOption);
 
 protected:
   SackList m_sackList; //!< the list of SACK blocks
@@ -105,7 +105,7 @@ protected:
  * \param sackOption the option to print.
  * \returns The output stream.
  */
-std::ostream& operator<< (std::ostream& os, const TcpOptionSack& sackOption);
+std::ostream& operator<<(std::ostream& os, const TcpOptionSack& sackOption);
 
 /**
  * \brief Output operator.
@@ -113,7 +113,7 @@ std::ostream& operator<< (std::ostream& os, const TcpOptionSack& sackOption);
  * \param sackBlock the block to print.
  * \returns The output stream.
  */
-std::ostream& operator<< (std::ostream& os, const TcpOptionSack::SackBlock& sackBlock);
+std::ostream& operator<<(std::ostream& os, const TcpOptionSack::SackBlock& sackBlock);
 
 } // namespace ns3
 

@@ -42,8 +42,8 @@ public:
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
-  virtual ~PropagationDelayModel ();
+  static TypeId GetTypeId(void);
+  virtual ~PropagationDelayModel();
   /**
    * \param a the source
    * \param b the destination
@@ -52,7 +52,7 @@ public:
    * Calculate the propagation delay between the specified
    * source and destination.
    */
-  virtual Time GetDelay (Ptr<MobilityModel> a, Ptr<MobilityModel> b) const = 0;
+  virtual Time GetDelay(Ptr<MobilityModel> a, Ptr<MobilityModel> b) const = 0;
   /**
    * If this delay model uses objects of type RandomVariableStream,
    * set the stream numbers to the integers starting with the offset
@@ -62,7 +62,7 @@ public:
    * \param stream first stream index to use
    * \return the number of stream indices assigned by this model
    */
-  int64_t AssignStreams (int64_t stream);
+  int64_t AssignStreams(int64_t stream);
 
 protected:
   /**
@@ -74,7 +74,7 @@ protected:
    * \param stream first stream index to use
    * \return the number of stream indices assigned by this model
    */
-  virtual int64_t DoAssignStreams (int64_t stream) = 0;
+  virtual int64_t DoAssignStreams(int64_t stream) = 0;
 };
 
 /**
@@ -89,17 +89,17 @@ public:
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
   /**
    * Use the default parameters from PropagationDelayRandomDistribution.
    */
-  RandomPropagationDelayModel ();
-  virtual ~RandomPropagationDelayModel ();
-  Time GetDelay (Ptr<MobilityModel> a, Ptr<MobilityModel> b) const override;
+  RandomPropagationDelayModel();
+  virtual ~RandomPropagationDelayModel();
+  Time GetDelay(Ptr<MobilityModel> a, Ptr<MobilityModel> b) const override;
 
 private:
-  int64_t DoAssignStreams (int64_t stream) override;
+  int64_t DoAssignStreams(int64_t stream) override;
   Ptr<RandomVariableStream> m_variable; //!< random generator
 };
 
@@ -115,24 +115,24 @@ public:
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
   /**
    * Use the default parameters from PropagationDelayConstantSpeed.
    */
-  ConstantSpeedPropagationDelayModel ();
-  Time GetDelay (Ptr<MobilityModel> a, Ptr<MobilityModel> b) const override;
+  ConstantSpeedPropagationDelayModel();
+  Time GetDelay(Ptr<MobilityModel> a, Ptr<MobilityModel> b) const override;
   /**
    * \param speed the new speed (m/s)
    */
-  void SetSpeed (double speed);
+  void SetSpeed(double speed);
   /**
    * \returns the current propagation speed (m/s).
    */
-  double GetSpeed (void) const;
+  double GetSpeed(void) const;
 
 private:
-  int64_t DoAssignStreams (int64_t stream) override;
+  int64_t DoAssignStreams(int64_t stream) override;
   double m_speed; //!< speed
 };
 

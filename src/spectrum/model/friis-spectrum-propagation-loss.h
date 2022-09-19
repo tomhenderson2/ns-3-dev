@@ -43,19 +43,19 @@ class MobilityModel;
 class FriisSpectrumPropagationLossModel : public SpectrumPropagationLossModel
 {
 public:
-  FriisSpectrumPropagationLossModel ();
-  ~FriisSpectrumPropagationLossModel ();
+  FriisSpectrumPropagationLossModel();
+  ~FriisSpectrumPropagationLossModel();
 
   /**
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId ();
+  static TypeId GetTypeId();
 
-  virtual Ptr<SpectrumValue>
-  DoCalcRxPowerSpectralDensity (Ptr<const SpectrumSignalParameters> params,
-                                Ptr<const MobilityModel> a,
-                                Ptr<const MobilityModel> b) const;
+  virtual Ptr<SpectrumValue> DoCalcRxPowerSpectralDensity(
+      Ptr<const SpectrumSignalParameters> params,
+      Ptr<const MobilityModel> a,
+      Ptr<const MobilityModel> b) const;
 
   /**
    * Return the propagation loss L according to a simplified version of Friis'
@@ -66,7 +66,7 @@ public:
    *
    * @return if Prx < Ptx then return Prx; else return Ptx
    */
-  double CalculateLoss (double f, double d) const;
+  double CalculateLoss(double f, double d) const;
 };
 
 } // namespace ns3

@@ -66,19 +66,19 @@ public:
     SIB1,          // System Information Block Type 1
   };
 
-  LteControlMessage (void);
-  virtual ~LteControlMessage (void);
+  LteControlMessage(void);
+  virtual ~LteControlMessage(void);
 
   /**
    * \brief Set the type of the message
    * \param type the type of the message
    */
-  void SetMessageType (MessageType type);
+  void SetMessageType(MessageType type);
   /**
    * \brief Get the type of the message
    * \return the type of the message
    */
-  MessageType GetMessageType (void);
+  MessageType GetMessageType(void);
 
 private:
   MessageType m_type; ///< message type
@@ -94,20 +94,20 @@ private:
 class DlDciLteControlMessage : public LteControlMessage
 {
 public:
-  DlDciLteControlMessage (void);
-  virtual ~DlDciLteControlMessage (void);
+  DlDciLteControlMessage(void);
+  virtual ~DlDciLteControlMessage(void);
 
   /**
    * \brief add a DCI into the message
    * \param dci the dci
    */
-  void SetDci (DlDciListElement_s dci);
+  void SetDci(DlDciListElement_s dci);
 
   /**
    * \brief Get dic information
    * \return dci messages
    */
-  DlDciListElement_s GetDci (void);
+  DlDciListElement_s GetDci(void);
 
 private:
   DlDciListElement_s m_dci; ///< DCI
@@ -123,20 +123,20 @@ private:
 class UlDciLteControlMessage : public LteControlMessage
 {
 public:
-  UlDciLteControlMessage (void);
-  virtual ~UlDciLteControlMessage (void);
+  UlDciLteControlMessage(void);
+  virtual ~UlDciLteControlMessage(void);
 
   /**
    * \brief add a DCI into the message
    * \param dci the dci
    */
-  void SetDci (UlDciListElement_s dci);
+  void SetDci(UlDciListElement_s dci);
 
   /**
    * \brief Get dic information
    * \return dci messages
    */
-  UlDciListElement_s GetDci (void);
+  UlDciListElement_s GetDci(void);
 
 private:
   UlDciListElement_s m_dci; ///< DCI
@@ -152,20 +152,20 @@ private:
 class DlCqiLteControlMessage : public LteControlMessage
 {
 public:
-  DlCqiLteControlMessage (void);
-  virtual ~DlCqiLteControlMessage (void);
+  DlCqiLteControlMessage(void);
+  virtual ~DlCqiLteControlMessage(void);
 
   /**
    * \brief add a DL-CQI feedback record into the message.
    * \param dlcqi the DL cqi feedback
    */
-  void SetDlCqi (CqiListElement_s dlcqi);
+  void SetDlCqi(CqiListElement_s dlcqi);
 
   /**
    * \brief Get DL cqi information
    * \return dlcqi messages
    */
-  CqiListElement_s GetDlCqi (void);
+  CqiListElement_s GetDlCqi(void);
 
 private:
   CqiListElement_s m_dlCqi; ///< DL CQI
@@ -181,20 +181,20 @@ private:
 class BsrLteControlMessage : public LteControlMessage
 {
 public:
-  BsrLteControlMessage (void);
-  virtual ~BsrLteControlMessage (void);
+  BsrLteControlMessage(void);
+  virtual ~BsrLteControlMessage(void);
 
   /**
    * \brief add a BSR feedback record into the message.
    * \param bsr the BSR feedback
    */
-  void SetBsr (MacCeListElement_s bsr);
+  void SetBsr(MacCeListElement_s bsr);
 
   /**
    * \brief Get BSR information
    * \return BSR message
    */
-  MacCeListElement_s GetBsr (void);
+  MacCeListElement_s GetBsr(void);
 
 private:
   MacCeListElement_s m_bsr; ///< BSR
@@ -210,20 +210,20 @@ private:
 class DlHarqFeedbackLteControlMessage : public LteControlMessage
 {
 public:
-  DlHarqFeedbackLteControlMessage (void);
-  virtual ~DlHarqFeedbackLteControlMessage (void);
+  DlHarqFeedbackLteControlMessage(void);
+  virtual ~DlHarqFeedbackLteControlMessage(void);
 
   /**
    * \brief add a DL HARQ feedback record into the message.
    * \param m the DL HARQ feedback
    */
-  void SetDlHarqFeedback (DlInfoListElement_s m);
+  void SetDlHarqFeedback(DlInfoListElement_s m);
 
   /**
    * \brief Get DL HARQ information
    * \return DL HARQ message
    */
-  DlInfoListElement_s GetDlHarqFeedback (void);
+  DlInfoListElement_s GetDlHarqFeedback(void);
 
 private:
   DlInfoListElement_s m_dlInfoListElement; ///< DL info list element
@@ -239,20 +239,20 @@ private:
 class RachPreambleLteControlMessage : public LteControlMessage
 {
 public:
-  RachPreambleLteControlMessage (void);
+  RachPreambleLteControlMessage(void);
 
   /**
    * Set the Random Access Preamble Identifier (RAPID), see 3GPP TS 36.321 6.2.2
    *
    * \param rapid the RAPID
    */
-  void SetRapId (uint32_t rapid);
+  void SetRapId(uint32_t rapid);
 
   /**
    *
    * \return the RAPID
    */
-  uint32_t GetRapId () const;
+  uint32_t GetRapId() const;
 
 private:
   uint32_t m_rapId; ///< the RAPID
@@ -268,19 +268,19 @@ private:
 class RarLteControlMessage : public LteControlMessage
 {
 public:
-  RarLteControlMessage (void);
+  RarLteControlMessage(void);
 
   /**
    *
    * \param raRnti the RA-RNTI, see 3GPP TS 36.321 5.1.4
    */
-  void SetRaRnti (uint16_t raRnti);
+  void SetRaRnti(uint16_t raRnti);
 
   /**
    *
    * \return  the RA-RNTI, see 3GPP TS 36.321 5.1.4
    */
-  uint16_t GetRaRnti () const;
+  uint16_t GetRaRnti() const;
 
   /**
    * a MAC RAR and the corresponding RAPID subheader
@@ -297,19 +297,19 @@ public:
    *
    * \param rar the rar
    */
-  void AddRar (Rar rar);
+  void AddRar(Rar rar);
 
   /**
    *
    * \return a const iterator to the beginning of the RAR list
    */
-  std::list<Rar>::const_iterator RarListBegin () const;
+  std::list<Rar>::const_iterator RarListBegin() const;
 
   /**
    *
    * \return a const iterator to the end of the RAR list
    */
-  std::list<Rar>::const_iterator RarListEnd () const;
+  std::list<Rar>::const_iterator RarListEnd() const;
 
 private:
   std::list<Rar> m_rarList; ///< RAR list
@@ -335,19 +335,19 @@ public:
   /**
    * \brief Create a new instance of MIB control message.
    */
-  MibLteControlMessage (void);
+  MibLteControlMessage(void);
 
   /**
    * \brief Replace the MIB content of this control message.
    * \param mib the desired MIB content
    */
-  void SetMib (LteRrcSap::MasterInformationBlock mib);
+  void SetMib(LteRrcSap::MasterInformationBlock mib);
 
   /**
    * \brief Retrieve the MIB content from this control message.
    * \return the current MIB content that this control message holds
    */
-  LteRrcSap::MasterInformationBlock GetMib () const;
+  LteRrcSap::MasterInformationBlock GetMib() const;
 
 private:
   LteRrcSap::MasterInformationBlock m_mib; ///< MIB
@@ -373,19 +373,19 @@ public:
   /**
    * \brief Create a new instance of SIB1 control message.
    */
-  Sib1LteControlMessage (void);
+  Sib1LteControlMessage(void);
 
   /**
    * \brief Replace the SIB1 content of this control message.
    * \param sib1 the desired SIB1 content
    */
-  void SetSib1 (LteRrcSap::SystemInformationBlockType1 sib1);
+  void SetSib1(LteRrcSap::SystemInformationBlockType1 sib1);
 
   /**
    * \brief Retrieve the SIB1 content from this control message.
    * \return the current SIB1 content that this control message holds
    */
-  LteRrcSap::SystemInformationBlockType1 GetSib1 () const;
+  LteRrcSap::SystemInformationBlockType1 GetSib1() const;
 
 private:
   LteRrcSap::SystemInformationBlockType1 m_sib1; ///< SIB1

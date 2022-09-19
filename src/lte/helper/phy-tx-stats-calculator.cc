@@ -29,96 +29,90 @@
 namespace ns3
 {
 
-NS_LOG_COMPONENT_DEFINE ("PhyTxStatsCalculator");
+NS_LOG_COMPONENT_DEFINE("PhyTxStatsCalculator");
 
-NS_OBJECT_ENSURE_REGISTERED (PhyTxStatsCalculator);
+NS_OBJECT_ENSURE_REGISTERED(PhyTxStatsCalculator);
 
-PhyTxStatsCalculator::PhyTxStatsCalculator ()
-    : m_dlTxFirstWrite (true),
-      m_ulTxFirstWrite (true)
+PhyTxStatsCalculator::PhyTxStatsCalculator()
+    : m_dlTxFirstWrite(true),
+      m_ulTxFirstWrite(true)
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
 }
 
-PhyTxStatsCalculator::~PhyTxStatsCalculator ()
+PhyTxStatsCalculator::~PhyTxStatsCalculator()
 {
-  NS_LOG_FUNCTION (this);
-  if (m_dlTxOutFile.is_open ())
-    {
-      m_dlTxOutFile.close ();
-    }
+  NS_LOG_FUNCTION(this);
+  if (m_dlTxOutFile.is_open())
+  {
+    m_dlTxOutFile.close();
+  }
 
-  if (m_ulTxOutFile.is_open ())
-    {
-      m_ulTxOutFile.close ();
-    }
+  if (m_ulTxOutFile.is_open())
+  {
+    m_ulTxOutFile.close();
+  }
 }
 
-TypeId
-PhyTxStatsCalculator::GetTypeId (void)
+TypeId PhyTxStatsCalculator::GetTypeId(void)
 {
-  static TypeId tid
-      = TypeId ("ns3::PhyTxStatsCalculator")
-            .SetParent<LteStatsCalculator> ()
-            .SetGroupName ("Lte")
-            .AddConstructor<PhyTxStatsCalculator> ()
-            .AddAttribute ("DlTxOutputFilename",
-                           "Name of the file where the downlink results will be saved.",
-                           StringValue ("DlTxPhyStats.txt"),
-                           MakeStringAccessor (&PhyTxStatsCalculator::SetDlTxOutputFilename),
-                           MakeStringChecker ())
-            .AddAttribute ("UlTxOutputFilename",
-                           "Name of the file where the uplink results will be saved.",
-                           StringValue ("UlTxPhyStats.txt"),
-                           MakeStringAccessor (&PhyTxStatsCalculator::SetUlTxOutputFilename),
-                           MakeStringChecker ());
+  static TypeId tid =
+      TypeId("ns3::PhyTxStatsCalculator")
+          .SetParent<LteStatsCalculator>()
+          .SetGroupName("Lte")
+          .AddConstructor<PhyTxStatsCalculator>()
+          .AddAttribute("DlTxOutputFilename",
+                        "Name of the file where the downlink results will be saved.",
+                        StringValue("DlTxPhyStats.txt"),
+                        MakeStringAccessor(&PhyTxStatsCalculator::SetDlTxOutputFilename),
+                        MakeStringChecker())
+          .AddAttribute("UlTxOutputFilename",
+                        "Name of the file where the uplink results will be saved.",
+                        StringValue("UlTxPhyStats.txt"),
+                        MakeStringAccessor(&PhyTxStatsCalculator::SetUlTxOutputFilename),
+                        MakeStringChecker());
   return tid;
 }
 
-void
-PhyTxStatsCalculator::SetUlTxOutputFilename (std::string outputFilename)
+void PhyTxStatsCalculator::SetUlTxOutputFilename(std::string outputFilename)
 {
-  LteStatsCalculator::SetUlOutputFilename (outputFilename);
+  LteStatsCalculator::SetUlOutputFilename(outputFilename);
 }
 
-std::string
-PhyTxStatsCalculator::GetUlTxOutputFilename (void)
+std::string PhyTxStatsCalculator::GetUlTxOutputFilename(void)
 {
-  return LteStatsCalculator::GetUlOutputFilename ();
+  return LteStatsCalculator::GetUlOutputFilename();
 }
 
-void
-PhyTxStatsCalculator::SetDlTxOutputFilename (std::string outputFilename)
+void PhyTxStatsCalculator::SetDlTxOutputFilename(std::string outputFilename)
 {
-  LteStatsCalculator::SetDlOutputFilename (outputFilename);
+  LteStatsCalculator::SetDlOutputFilename(outputFilename);
 }
 
-std::string
-PhyTxStatsCalculator::GetDlTxOutputFilename (void)
+std::string PhyTxStatsCalculator::GetDlTxOutputFilename(void)
 {
-  return LteStatsCalculator::GetDlOutputFilename ();
+  return LteStatsCalculator::GetDlOutputFilename();
 }
 
-void
-PhyTxStatsCalculator::DlPhyTransmission (PhyTransmissionStatParameters params)
+void PhyTxStatsCalculator::DlPhyTransmission(PhyTransmissionStatParameters params)
 {
-  NS_LOG_FUNCTION (this << params.m_cellId << params.m_imsi << params.m_timestamp << params.m_rnti
-                        << params.m_layer << params.m_mcs << params.m_size << params.m_rv
-                        << params.m_ndi);
-  NS_LOG_INFO ("Write DL Tx Phy Stats in " << GetDlTxOutputFilename ().c_str ());
+  NS_LOG_FUNCTION(this << params.m_cellId << params.m_imsi << params.m_timestamp << params.m_rnti
+                       << params.m_layer << params.m_mcs << params.m_size << params.m_rv
+                       << params.m_ndi);
+  NS_LOG_INFO("Write DL Tx Phy Stats in " << GetDlTxOutputFilename().c_str());
 
   if (m_dlTxFirstWrite == true)
+  {
+    m_dlTxOutFile.open(GetDlOutputFilename().c_str());
+    if (!m_dlTxOutFile.is_open())
     {
-      m_dlTxOutFile.open (GetDlOutputFilename ().c_str ());
-      if (!m_dlTxOutFile.is_open ())
-        {
-          NS_LOG_ERROR ("Can't open file " << GetDlTxOutputFilename ().c_str ());
-          return;
-        }
-      m_dlTxFirstWrite = false;
-      m_dlTxOutFile << "% time\tcellId\tIMSI\tRNTI\tlayer\tmcs\tsize\trv\tndi\tccId";
-      m_dlTxOutFile << "\n";
+      NS_LOG_ERROR("Can't open file " << GetDlTxOutputFilename().c_str());
+      return;
     }
+    m_dlTxFirstWrite = false;
+    m_dlTxOutFile << "% time\tcellId\tIMSI\tRNTI\tlayer\tmcs\tsize\trv\tndi\tccId";
+    m_dlTxOutFile << "\n";
+  }
 
   m_dlTxOutFile << params.m_timestamp << "\t";
   m_dlTxOutFile << (uint32_t)params.m_cellId << "\t";
@@ -133,27 +127,26 @@ PhyTxStatsCalculator::DlPhyTransmission (PhyTransmissionStatParameters params)
   m_dlTxOutFile << (uint32_t)params.m_ccId << std::endl;
 }
 
-void
-PhyTxStatsCalculator::UlPhyTransmission (PhyTransmissionStatParameters params)
+void PhyTxStatsCalculator::UlPhyTransmission(PhyTransmissionStatParameters params)
 {
-  NS_LOG_FUNCTION (this << params.m_cellId << params.m_imsi << params.m_timestamp << params.m_rnti
-                        << params.m_layer << params.m_mcs << params.m_size << params.m_rv
-                        << params.m_ndi);
-  NS_LOG_INFO ("Write UL Tx Phy Stats in " << GetUlTxOutputFilename ().c_str ());
+  NS_LOG_FUNCTION(this << params.m_cellId << params.m_imsi << params.m_timestamp << params.m_rnti
+                       << params.m_layer << params.m_mcs << params.m_size << params.m_rv
+                       << params.m_ndi);
+  NS_LOG_INFO("Write UL Tx Phy Stats in " << GetUlTxOutputFilename().c_str());
 
   if (m_ulTxFirstWrite == true)
+  {
+    m_ulTxOutFile.open(GetUlTxOutputFilename().c_str());
+    if (!m_ulTxOutFile.is_open())
     {
-      m_ulTxOutFile.open (GetUlTxOutputFilename ().c_str ());
-      if (!m_ulTxOutFile.is_open ())
-        {
-          NS_LOG_ERROR ("Can't open file " << GetUlTxOutputFilename ().c_str ());
-          return;
-        }
-      m_ulTxFirstWrite = false;
-      // m_ulTxOutFile << "% time\tcellId\tIMSI\tRNTI\ttxMode\tlayer\tmcs\tsize\trv\tndi";
-      m_ulTxOutFile << "% time\tcellId\tIMSI\tRNTI\tlayer\tmcs\tsize\trv\tndi\tccId";
-      m_ulTxOutFile << "\n";
+      NS_LOG_ERROR("Can't open file " << GetUlTxOutputFilename().c_str());
+      return;
     }
+    m_ulTxFirstWrite = false;
+    // m_ulTxOutFile << "% time\tcellId\tIMSI\tRNTI\ttxMode\tlayer\tmcs\tsize\trv\tndi";
+    m_ulTxOutFile << "% time\tcellId\tIMSI\tRNTI\tlayer\tmcs\tsize\trv\tndi\tccId";
+    m_ulTxOutFile << "\n";
+  }
 
   m_ulTxOutFile << params.m_timestamp << "\t";
   m_ulTxOutFile << (uint32_t)params.m_cellId << "\t";
@@ -168,52 +161,50 @@ PhyTxStatsCalculator::UlPhyTransmission (PhyTransmissionStatParameters params)
   m_ulTxOutFile << (uint32_t)params.m_ccId << std::endl;
 }
 
-void
-PhyTxStatsCalculator::DlPhyTransmissionCallback (Ptr<PhyTxStatsCalculator> phyTxStats,
-                                                 std::string path,
-                                                 PhyTransmissionStatParameters params)
+void PhyTxStatsCalculator::DlPhyTransmissionCallback(Ptr<PhyTxStatsCalculator> phyTxStats,
+                                                     std::string path,
+                                                     PhyTransmissionStatParameters params)
 {
-  NS_LOG_FUNCTION (phyTxStats << path);
+  NS_LOG_FUNCTION(phyTxStats << path);
   uint64_t imsi = 0;
   std::ostringstream pathAndRnti;
-  std::string pathEnb = path.substr (0, path.find ("/ComponentCarrierMap"));
+  std::string pathEnb = path.substr(0, path.find("/ComponentCarrierMap"));
   pathAndRnti << pathEnb << "/LteEnbRrc/UeMap/" << params.m_rnti;
-  if (phyTxStats->ExistsImsiPath (pathAndRnti.str ()) == true)
-    {
-      imsi = phyTxStats->GetImsiPath (pathAndRnti.str ());
-    }
+  if (phyTxStats->ExistsImsiPath(pathAndRnti.str()) == true)
+  {
+    imsi = phyTxStats->GetImsiPath(pathAndRnti.str());
+  }
   else
-    {
-      imsi = FindImsiFromEnbRlcPath (pathAndRnti.str ());
-      phyTxStats->SetImsiPath (pathAndRnti.str (), imsi);
-    }
+  {
+    imsi = FindImsiFromEnbRlcPath(pathAndRnti.str());
+    phyTxStats->SetImsiPath(pathAndRnti.str(), imsi);
+  }
 
   params.m_imsi = imsi;
-  phyTxStats->DlPhyTransmission (params);
+  phyTxStats->DlPhyTransmission(params);
 }
 
-void
-PhyTxStatsCalculator::UlPhyTransmissionCallback (Ptr<PhyTxStatsCalculator> phyTxStats,
-                                                 std::string path,
-                                                 PhyTransmissionStatParameters params)
+void PhyTxStatsCalculator::UlPhyTransmissionCallback(Ptr<PhyTxStatsCalculator> phyTxStats,
+                                                     std::string path,
+                                                     PhyTransmissionStatParameters params)
 {
-  NS_LOG_FUNCTION (phyTxStats << path);
+  NS_LOG_FUNCTION(phyTxStats << path);
   uint64_t imsi = 0;
   std::ostringstream pathAndRnti;
   pathAndRnti << path << "/" << params.m_rnti;
-  std::string pathUePhy = path.substr (0, path.find ("/ComponentCarrierMapUe"));
-  if (phyTxStats->ExistsImsiPath (pathAndRnti.str ()) == true)
-    {
-      imsi = phyTxStats->GetImsiPath (pathAndRnti.str ());
-    }
+  std::string pathUePhy = path.substr(0, path.find("/ComponentCarrierMapUe"));
+  if (phyTxStats->ExistsImsiPath(pathAndRnti.str()) == true)
+  {
+    imsi = phyTxStats->GetImsiPath(pathAndRnti.str());
+  }
   else
-    {
-      imsi = FindImsiFromLteNetDevice (pathUePhy);
-      phyTxStats->SetImsiPath (pathAndRnti.str (), imsi);
-    }
+  {
+    imsi = FindImsiFromLteNetDevice(pathUePhy);
+    phyTxStats->SetImsiPath(pathAndRnti.str(), imsi);
+  }
 
   params.m_imsi = imsi;
-  phyTxStats->UlPhyTransmission (params);
+  phyTxStats->UlPhyTransmission(params);
 }
 
 } // namespace ns3

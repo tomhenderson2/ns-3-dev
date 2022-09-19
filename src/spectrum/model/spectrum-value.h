@@ -77,9 +77,9 @@ public:
    * sm will not be a valid reference anymore. Another reason is that
    * m_values could end up having the wrong size.
    */
-  SpectrumValue (Ptr<const SpectrumModel> sm);
+  SpectrumValue(Ptr<const SpectrumModel> sm);
 
-  SpectrumValue ();
+  SpectrumValue();
 
   /**
    * Access value at given frequency index
@@ -88,7 +88,7 @@ public:
    *
    * @return reference to the value
    */
-  double& operator[] (size_t index);
+  double& operator[](size_t index);
 
   /**
    * Access value at given frequency index
@@ -97,74 +97,74 @@ public:
    *
    * @return const reference to the value
    */
-  const double& operator[] (size_t index) const;
+  const double& operator[](size_t index) const;
 
   /**
    *
    * @return the uid of the embedded SpectrumModel
    */
-  SpectrumModelUid_t GetSpectrumModelUid () const;
+  SpectrumModelUid_t GetSpectrumModelUid() const;
 
   /**
    *
    * @return the  embedded SpectrumModel
    */
-  Ptr<const SpectrumModel> GetSpectrumModel () const;
+  Ptr<const SpectrumModel> GetSpectrumModel() const;
 
   /**
    *
    *
    * @return a const iterator pointing to the beginning of the embedded Bands
    */
-  Bands::const_iterator ConstBandsBegin () const;
+  Bands::const_iterator ConstBandsBegin() const;
 
   /**
    *
    *
    * @return a const iterator pointing to the end of the embedded Bands
    */
-  Bands::const_iterator ConstBandsEnd () const;
+  Bands::const_iterator ConstBandsEnd() const;
 
   /**
    *
    *
    * @return a const iterator pointing to the beginning of the embedded Values
    */
-  Values::const_iterator ConstValuesBegin () const;
+  Values::const_iterator ConstValuesBegin() const;
 
   /**
    *
    *
    * @return a const iterator pointing to the end of the embedded Values
    */
-  Values::const_iterator ConstValuesEnd () const;
+  Values::const_iterator ConstValuesEnd() const;
 
   /**
    *
    *
    * @return an iterator pointing to the beginning of the embedded Values
    */
-  Values::iterator ValuesBegin ();
+  Values::iterator ValuesBegin();
 
   /**
    *
    *
    * @return an iterator pointing to the end of the embedded Values
    */
-  Values::iterator ValuesEnd ();
+  Values::iterator ValuesEnd();
 
   /**
    * \brief Get the number of values stored in the array
    * \return the values array size
    */
-  uint32_t GetValuesN () const;
+  uint32_t GetValuesN() const;
 
   /**
    * \brief Get the value element at the position
    * \param pos position
    * \return the value element in that position (with bounds checking)
    */
-  const double& ValuesAt (uint32_t pos) const;
+  const double& ValuesAt(uint32_t pos) const;
 
   /**
    *  addition operator
@@ -174,7 +174,7 @@ public:
    *
    * @return the value of lhs + rhs
    */
-  friend SpectrumValue operator+ (const SpectrumValue& lhs, const SpectrumValue& rhs);
+  friend SpectrumValue operator+(const SpectrumValue& lhs, const SpectrumValue& rhs);
 
   /**
    *  addition operator
@@ -184,7 +184,7 @@ public:
    *
    * @return the value of lhs + rhs
    */
-  friend SpectrumValue operator+ (const SpectrumValue& lhs, double rhs);
+  friend SpectrumValue operator+(const SpectrumValue& lhs, double rhs);
 
   /**
    *  addition operator
@@ -194,7 +194,7 @@ public:
    *
    * @return the value of lhs + rhs
    */
-  friend SpectrumValue operator+ (double lhs, const SpectrumValue& rhs);
+  friend SpectrumValue operator+(double lhs, const SpectrumValue& rhs);
 
   /**
    *  subtraction operator
@@ -204,7 +204,7 @@ public:
    *
    * @return the value of lhs - rhs
    */
-  friend SpectrumValue operator- (const SpectrumValue& lhs, const SpectrumValue& rhs);
+  friend SpectrumValue operator-(const SpectrumValue& lhs, const SpectrumValue& rhs);
 
   /**
    *  subtraction operator
@@ -214,7 +214,7 @@ public:
    *
    * @return the value of lhs - rhs
    */
-  friend SpectrumValue operator- (const SpectrumValue& lhs, double rhs);
+  friend SpectrumValue operator-(const SpectrumValue& lhs, double rhs);
 
   /**
    *  subtraction operator
@@ -224,7 +224,7 @@ public:
    *
    * @return the value of lhs - rhs
    */
-  friend SpectrumValue operator- (double lhs, const SpectrumValue& rhs);
+  friend SpectrumValue operator-(double lhs, const SpectrumValue& rhs);
 
   /**
    *  multiplication component-by-component (Schur product)
@@ -234,7 +234,7 @@ public:
    *
    * @return the value of lhs * rhs
    */
-  friend SpectrumValue operator* (const SpectrumValue& lhs, const SpectrumValue& rhs);
+  friend SpectrumValue operator*(const SpectrumValue& lhs, const SpectrumValue& rhs);
 
   /**
    *  multiplication by a scalar
@@ -244,7 +244,7 @@ public:
    *
    * @return the value of lhs * rhs
    */
-  friend SpectrumValue operator* (const SpectrumValue& lhs, double rhs);
+  friend SpectrumValue operator*(const SpectrumValue& lhs, double rhs);
 
   /**
    *  multiplication of a scalar
@@ -254,7 +254,7 @@ public:
    *
    * @return the value of lhs * rhs
    */
-  friend SpectrumValue operator* (double lhs, const SpectrumValue& rhs);
+  friend SpectrumValue operator*(double lhs, const SpectrumValue& rhs);
 
   /**
    *  division component-by-component
@@ -264,7 +264,7 @@ public:
    *
    * @return the value of lhs / rhs
    */
-  friend SpectrumValue operator/ (const SpectrumValue& lhs, const SpectrumValue& rhs);
+  friend SpectrumValue operator/(const SpectrumValue& lhs, const SpectrumValue& rhs);
 
   /**
    * division by a scalar
@@ -274,7 +274,7 @@ public:
    *
    * @return the value of *this / rhs
    */
-  friend SpectrumValue operator/ (const SpectrumValue& lhs, double rhs);
+  friend SpectrumValue operator/(const SpectrumValue& lhs, double rhs);
 
   /**
    * division of a scalar
@@ -284,7 +284,7 @@ public:
    *
    * @return the value of *this / rhs
    */
-  friend SpectrumValue operator/ (double lhs, const SpectrumValue& rhs);
+  friend SpectrumValue operator/(double lhs, const SpectrumValue& rhs);
 
   /**
    * unary plus operator
@@ -292,7 +292,7 @@ public:
    * @param rhs Right Hand Side of the operator
    * @return the value of *this
    */
-  friend SpectrumValue operator+ (const SpectrumValue& rhs);
+  friend SpectrumValue operator+(const SpectrumValue& rhs);
 
   /**
    * unary minus operator
@@ -300,7 +300,7 @@ public:
    * @param rhs Right Hand Side of the operator
    * @return the value of - *this
    */
-  friend SpectrumValue operator- (const SpectrumValue& rhs);
+  friend SpectrumValue operator-(const SpectrumValue& rhs);
 
   /**
    * left shift operator
@@ -311,7 +311,7 @@ public:
    * words, the function of the set of frequencies represented by
    * *this is left-shifted in frequency by n positions.
    */
-  SpectrumValue operator<< (int n) const;
+  SpectrumValue operator<<(int n) const;
 
   /**
    * right shift operator
@@ -322,7 +322,7 @@ public:
    * words, the function of the set of frequencies represented by
    * *this is left-shifted in frequency by n positions.
    */
-  SpectrumValue operator>> (int n) const;
+  SpectrumValue operator>>(int n) const;
 
   /**
    * Add the Right Hand Side of the operator to *this, component by component
@@ -331,7 +331,7 @@ public:
    *
    * @return a reference to *this
    */
-  SpectrumValue& operator+= (const SpectrumValue& rhs);
+  SpectrumValue& operator+=(const SpectrumValue& rhs);
 
   /**
    * Subtract the Right Hand Side of the operator from *this, component by component
@@ -340,7 +340,7 @@ public:
    *
    * @return a reference to *this
    */
-  SpectrumValue& operator-= (const SpectrumValue& rhs);
+  SpectrumValue& operator-=(const SpectrumValue& rhs);
 
   /**
    * Multiply *this by the Right Hand Side of the operator, component by component
@@ -349,7 +349,7 @@ public:
    *
    * @return  a reference to *this
    */
-  SpectrumValue& operator*= (const SpectrumValue& rhs);
+  SpectrumValue& operator*=(const SpectrumValue& rhs);
 
   /**
    * Divide *this by the Right Hand Side of the operator, component by component
@@ -358,7 +358,7 @@ public:
    *
    * @return  a reference to *this
    */
-  SpectrumValue& operator/= (const SpectrumValue& rhs);
+  SpectrumValue& operator/=(const SpectrumValue& rhs);
 
   /**
    * Add the value of the Right Hand Side of the operator to all
@@ -368,7 +368,7 @@ public:
    *
    * @return a reference to *this
    */
-  SpectrumValue& operator+= (double rhs);
+  SpectrumValue& operator+=(double rhs);
 
   /**
    * Subtract the value of the Right Hand Side of the operator from all
@@ -378,7 +378,7 @@ public:
    *
    * @return a reference to *this
    */
-  SpectrumValue& operator-= (double rhs);
+  SpectrumValue& operator-=(double rhs);
 
   /**
    * Multiply every component of *this by the value of the Right Hand
@@ -388,7 +388,7 @@ public:
    *
    * @return  a reference to *this
    */
-  SpectrumValue& operator*= (double rhs);
+  SpectrumValue& operator*=(double rhs);
 
   /**
    * Divide every component of *this by the value of the Right Hand
@@ -398,7 +398,7 @@ public:
    *
    * @return  a reference to *this
    */
-  SpectrumValue& operator/= (double rhs);
+  SpectrumValue& operator/=(double rhs);
 
   /**
    * Assign each component of *this to the value of the Right Hand
@@ -408,7 +408,7 @@ public:
    *
    * @return
    */
-  SpectrumValue& operator= (double rhs);
+  SpectrumValue& operator=(double rhs);
 
   /**
    *
@@ -417,7 +417,7 @@ public:
    * @return the euclidean norm, i.e., the sum of the squares of all
    * the values in x
    */
-  friend double Norm (const SpectrumValue& x);
+  friend double Norm(const SpectrumValue& x);
 
   /**
    *
@@ -426,7 +426,7 @@ public:
    * @return the sum of all
    * the values in x
    */
-  friend double Sum (const SpectrumValue& x);
+  friend double Sum(const SpectrumValue& x);
 
   /**
    * @param x the operand
@@ -434,7 +434,7 @@ public:
    * @return the product of all
    * the values in x
    */
-  friend double Prod (const SpectrumValue& x);
+  friend double Prod(const SpectrumValue& x);
 
   /**
    *
@@ -444,7 +444,7 @@ public:
    *
    * @return each value in base raised to the exponent
    */
-  friend SpectrumValue Pow (const SpectrumValue& lhs, double rhs);
+  friend SpectrumValue Pow(const SpectrumValue& lhs, double rhs);
 
   /**
    *
@@ -453,7 +453,7 @@ public:
    *
    * @return the value in base raised to each value in the exponent
    */
-  friend SpectrumValue Pow (double lhs, const SpectrumValue& rhs);
+  friend SpectrumValue Pow(double lhs, const SpectrumValue& rhs);
 
   /**
    *
@@ -462,7 +462,7 @@ public:
    *
    * @return the logarithm in base 10 of all values in the argument
    */
-  friend SpectrumValue Log10 (const SpectrumValue& arg);
+  friend SpectrumValue Log10(const SpectrumValue& arg);
 
   /**
    *
@@ -471,7 +471,7 @@ public:
    *
    * @return the logarithm in base 2 of all values in the argument
    */
-  friend SpectrumValue Log2 (const SpectrumValue& arg);
+  friend SpectrumValue Log2(const SpectrumValue& arg);
 
   /**
    *
@@ -480,7 +480,7 @@ public:
    *
    * @return the logarithm in base e of all values in the argument
    */
-  friend SpectrumValue Log (const SpectrumValue& arg);
+  friend SpectrumValue Log(const SpectrumValue& arg);
 
   /**
    *
@@ -489,13 +489,13 @@ public:
    *
    * @return the value of the integral \f$\int_F g(f) df  \f$
    */
-  friend double Integral (const SpectrumValue& arg);
+  friend double Integral(const SpectrumValue& arg);
 
   /**
    *
    * @return a Ptr to a copy of this instance
    */
-  Ptr<SpectrumValue> Copy () const;
+  Ptr<SpectrumValue> Copy() const;
 
   /**
    *  TracedCallback signature for SpectrumValue.
@@ -505,88 +505,88 @@ public:
    * is deprecated and will be changed to \c Ptr<const SpectrumPhy>
    * in a future release.
    */
-  typedef void (*TracedCallback) (Ptr<SpectrumValue> value);
+  typedef void (*TracedCallback)(Ptr<SpectrumValue> value);
 
 private:
   /**
    * Add a SpectrumValue (element to element addition)
    * \param x SpectrumValue
    */
-  void Add (const SpectrumValue& x);
+  void Add(const SpectrumValue& x);
   /**
    * Add a flat value to all the current elements
    * \param s flat value
    */
-  void Add (double s);
+  void Add(double s);
   /**
    * Subtracts a SpectrumValue (element by element subtraction)
    * \param x SpectrumValue
    */
-  void Subtract (const SpectrumValue& x);
+  void Subtract(const SpectrumValue& x);
   /**
    * Subtracts a flat value to all the current elements
    * \param s flat value
    */
-  void Subtract (double s);
+  void Subtract(double s);
   /**
    * Multiplies for a SpectrumValue (element to element multiplication)
    * \param x SpectrumValue
    */
-  void Multiply (const SpectrumValue& x);
+  void Multiply(const SpectrumValue& x);
   /**
    * Multiplies for a flat value to all the current elements
    * \param s flat value
    */
-  void Multiply (double s);
+  void Multiply(double s);
   /**
    * Divides by a SpectrumValue (element to element division)
    * \param x SpectrumValue
    */
-  void Divide (const SpectrumValue& x);
+  void Divide(const SpectrumValue& x);
   /**
    * Divides by a flat value to all the current elements
    * \param s flat value
    */
-  void Divide (double s);
+  void Divide(double s);
   /**
    * Change the values sign
    */
-  void ChangeSign ();
+  void ChangeSign();
   /**
    * Shift the values to the left
    * \param n number of positions to shift
    */
-  void ShiftLeft (int n);
+  void ShiftLeft(int n);
   /**
    * Shift the values to the right
    * \param n number of positions to shift
    */
-  void ShiftRight (int n);
+  void ShiftRight(int n);
   /**
    * Modifies each element so that it each element is raised to the exponent
    *
    * \param exp the exponent
    */
-  void Pow (double exp);
+  void Pow(double exp);
   /**
    * Modifies each element so that it is
    * the base raised to each element value
    *
    * \param base the base
    */
-  void Exp (double base);
+  void Exp(double base);
   /**
    * Applies a Log10 to each the elements
    */
-  void Log10 ();
+  void Log10();
   /**
    * Applies a Log2 to each the elements
    */
-  void Log2 ();
+  void Log2();
   /**
    * Applies a Log to each the elements
    */
-  void Log ();
+  void Log();
 
   Ptr<const SpectrumModel> m_spectrumModel; //!< The spectrum model
 
@@ -600,17 +600,17 @@ private:
   Values m_values;
 };
 
-std::ostream& operator<< (std::ostream& os, const SpectrumValue& pvf);
+std::ostream& operator<<(std::ostream& os, const SpectrumValue& pvf);
 
-double Norm (const SpectrumValue& x);
-double Sum (const SpectrumValue& x);
-double Prod (const SpectrumValue& x);
-SpectrumValue Pow (const SpectrumValue& lhs, double rhs);
-SpectrumValue Pow (double lhs, const SpectrumValue& rhs);
-SpectrumValue Log10 (const SpectrumValue& arg);
-SpectrumValue Log2 (const SpectrumValue& arg);
-SpectrumValue Log (const SpectrumValue& arg);
-double Integral (const SpectrumValue& arg);
+double Norm(const SpectrumValue& x);
+double Sum(const SpectrumValue& x);
+double Prod(const SpectrumValue& x);
+SpectrumValue Pow(const SpectrumValue& lhs, double rhs);
+SpectrumValue Pow(double lhs, const SpectrumValue& rhs);
+SpectrumValue Log10(const SpectrumValue& arg);
+SpectrumValue Log2(const SpectrumValue& arg);
+SpectrumValue Log(const SpectrumValue& arg);
+double Integral(const SpectrumValue& arg);
 
 } // namespace ns3
 

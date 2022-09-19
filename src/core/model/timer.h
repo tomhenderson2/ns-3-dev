@@ -117,13 +117,13 @@ public:
    * Create a timer with a default event lifetime management policy:
    *  - CHECK_ON_DESTROY
    */
-  Timer ();
+  Timer();
   /**
    * \param [in] destroyPolicy the event lifetime management policies
    * to use for destroy events
    */
-  Timer (enum DestroyPolicy destroyPolicy);
-  ~Timer ();
+  Timer(enum DestroyPolicy destroyPolicy);
+  ~Timer();
 
   /**
    * \tparam FN \deduced The type of the function.
@@ -132,7 +132,7 @@ public:
    * Store this function in this Timer for later use by Timer::Schedule.
    */
   template <typename FN>
-  void SetFunction (FN fn);
+  void SetFunction(FN fn);
 
   /**
    * \tparam MEM_PTR \deduced The type of the class member function.
@@ -144,7 +144,7 @@ public:
    * Timer::Schedule.
    */
   template <typename MEM_PTR, typename OBJ_PTR>
-  void SetFunction (MEM_PTR memPtr, OBJ_PTR objPtr);
+  void SetFunction(MEM_PTR memPtr, OBJ_PTR objPtr);
 
   /**
    * \tparam Ts \deduced Argument types
@@ -153,65 +153,65 @@ public:
    * Store these arguments in this Timer for later use by Timer::Schedule.
    */
   template <typename... Ts>
-  void SetArguments (Ts... args);
+  void SetArguments(Ts... args);
 
   /**
    * \param [in] delay The delay
    *
    * The next call to Schedule will schedule the timer with this delay.
    */
-  void SetDelay (const Time& delay);
+  void SetDelay(const Time& delay);
   /**
    * \returns The currently-configured delay for the next Schedule.
    */
-  Time GetDelay (void) const;
+  Time GetDelay(void) const;
   /**
    * \returns The amount of time left until this timer expires.
    *
    * This method returns zero if the timer is in EXPIRED state.
    */
-  Time GetDelayLeft (void) const;
+  Time GetDelayLeft(void) const;
   /**
    * Cancel the currently-running event if there is one. Do nothing
    * otherwise.
    */
-  void Cancel (void);
+  void Cancel(void);
   /**
    * Remove from the simulation event-list the currently-running event
    * if there is one. Do nothing otherwise.
    */
-  void Remove (void);
+  void Remove(void);
   /**
    * \return \c true if there is no currently-running event,
    * \c false otherwise.
    */
-  bool IsExpired (void) const;
+  bool IsExpired(void) const;
   /**
    * \return \c true if there is a currently-running event,
    * \c false otherwise.
    */
-  bool IsRunning (void) const;
+  bool IsRunning(void) const;
   /**
    * \returns \c true if this timer was suspended and not yet resumed,
    * \c false otherwise.
    */
-  bool IsSuspended (void) const;
+  bool IsSuspended(void) const;
   /**
    * \returns The current state of the timer.
    */
-  enum Timer::State GetState (void) const;
+  enum Timer::State GetState(void) const;
   /**
    * Schedule a new event using the currently-configured delay, function,
    * and arguments.
    */
-  void Schedule (void);
+  void Schedule(void);
   /**
    * \param [in] delay the delay to use
    *
    * Schedule a new event using the specified delay (ignore the delay set by
    * Timer::SetDelay), function, and arguments.
    */
-  void Schedule (Time delay);
+  void Schedule(Time delay);
 
   /**
    * Pause the timer and save the amount of time left until it was
@@ -225,13 +225,13 @@ public:
    *
    * Calling Suspend on a non-running timer is an error.
    */
-  void Suspend (void);
+  void Suspend(void);
   /**
    * Restart the timer to expire within the amount of time left saved
    * during Suspend.
    * Calling Resume without a prior call to Suspend is an error.
    */
-  void Resume (void);
+  void Resume(void);
 
 private:
   /** Internal bit marking the suspended state. */
@@ -275,31 +275,28 @@ namespace ns3
 {
 
 template <typename FN>
-void
-Timer::SetFunction (FN fn)
+void Timer::SetFunction(FN fn)
 {
   delete m_impl;
-  m_impl = MakeTimerImpl (fn);
+  m_impl = MakeTimerImpl(fn);
 }
 
 template <typename MEM_PTR, typename OBJ_PTR>
-void
-Timer::SetFunction (MEM_PTR memPtr, OBJ_PTR objPtr)
+void Timer::SetFunction(MEM_PTR memPtr, OBJ_PTR objPtr)
 {
   delete m_impl;
-  m_impl = MakeTimerImpl (memPtr, objPtr);
+  m_impl = MakeTimerImpl(memPtr, objPtr);
 }
 
 template <typename... Ts>
-void
-Timer::SetArguments (Ts... args)
+void Timer::SetArguments(Ts... args)
 {
   if (m_impl == 0)
-    {
-      NS_FATAL_ERROR ("You cannot set the arguments of a Timer before setting its function.");
-      return;
-    }
-  m_impl->SetArgs (args...);
+  {
+    NS_FATAL_ERROR("You cannot set the arguments of a Timer before setting its function.");
+    return;
+  }
+  m_impl->SetArgs(args...);
 }
 
 } // namespace ns3

@@ -40,19 +40,19 @@ class TcpL4Protocol;
 class TcpSocketFactoryImpl : public TcpSocketFactory
 {
 public:
-  TcpSocketFactoryImpl ();
-  virtual ~TcpSocketFactoryImpl ();
+  TcpSocketFactoryImpl();
+  virtual ~TcpSocketFactoryImpl();
 
   /**
    * \brief Set the associated TCP L4 protocol.
    * \param tcp the TCP L4 protocol
    */
-  void SetTcp (Ptr<TcpL4Protocol> tcp);
+  void SetTcp(Ptr<TcpL4Protocol> tcp);
 
-  virtual Ptr<Socket> CreateSocket (void);
+  virtual Ptr<Socket> CreateSocket(void);
 
 protected:
-  virtual void DoDispose (void);
+  virtual void DoDispose(void);
 
 private:
   Ptr<TcpL4Protocol> m_tcp; //!< the associated TCP L4 protocol

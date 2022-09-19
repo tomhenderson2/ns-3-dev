@@ -39,7 +39,7 @@ public:
    *       This destructor is needed.
    ****************************************************************/
 
-  virtual ~WifiPhyListener ()
+  virtual ~WifiPhyListener()
   {
   }
 
@@ -55,19 +55,19 @@ public:
    *   - NotifyRxEndError
    *   - NotifyTxStart
    */
-  virtual void NotifyRxStart (Time duration) = 0;
+  virtual void NotifyRxStart(Time duration) = 0;
   /**
    * We have received the last bit of a packet for which
    * NotifyRxStart was invoked first and, the packet has
    * been successfully received.
    */
-  virtual void NotifyRxEndOk (void) = 0;
+  virtual void NotifyRxEndOk(void) = 0;
   /**
    * We have received the last bit of a packet for which
    * NotifyRxStart was invoked first and, the packet has
    * _not_ been successfully received.
    */
-  virtual void NotifyRxEndError (void) = 0;
+  virtual void NotifyRxEndError(void) = 0;
   /**
    * \param duration the expected transmission duration.
    * \param txPowerDbm the nominal TX power in dBm
@@ -78,7 +78,7 @@ public:
    * channel implicitly reverts to the idle state
    * unless they have received a CCA busy report.
    */
-  virtual void NotifyTxStart (Time duration, double txPowerDbm) = 0;
+  virtual void NotifyTxStart(Time duration, double txPowerDbm) = 0;
   /**
    * \param duration the expected busy duration.
    * \param channelType the channel type for which the CCA busy state is reported.
@@ -99,10 +99,9 @@ public:
    * which the last NotifyCcaBusyStart method is called and
    * what duration it reported.
    */
-  virtual void NotifyCcaBusyStart (Time duration,
-                                   WifiChannelListType channelType,
-                                   const std::vector<Time>& per20MhzDurations)
-      = 0;
+  virtual void NotifyCcaBusyStart(Time duration,
+                                  WifiChannelListType channelType,
+                                  const std::vector<Time>& per20MhzDurations) = 0;
   /**
    * \param duration the expected channel switching duration.
    *
@@ -110,23 +109,23 @@ public:
    * channel switching. Listeners should assume that the
    * channel implicitly reverts to the idle or busy states.
    */
-  virtual void NotifySwitchingStart (Time duration) = 0;
+  virtual void NotifySwitchingStart(Time duration) = 0;
   /**
    * Notify listeners that we went to sleep
    */
-  virtual void NotifySleep (void) = 0;
+  virtual void NotifySleep(void) = 0;
   /**
    * Notify listeners that we went to switch off
    */
-  virtual void NotifyOff (void) = 0;
+  virtual void NotifyOff(void) = 0;
   /**
    * Notify listeners that we woke up
    */
-  virtual void NotifyWakeup (void) = 0;
+  virtual void NotifyWakeup(void) = 0;
   /**
    * Notify listeners that we went to switch on
    */
-  virtual void NotifyOn (void) = 0;
+  virtual void NotifyOn(void) = 0;
 };
 
 } // namespace ns3

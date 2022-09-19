@@ -39,19 +39,19 @@ namespace ns3
 class OmnetDataOutput : public DataOutputInterface
 {
 public:
-  OmnetDataOutput ();
-  virtual ~OmnetDataOutput ();
+  OmnetDataOutput();
+  virtual ~OmnetDataOutput();
 
   /**
    * Register this type.
    * \return The TypeId.
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
-  virtual void Output (DataCollector& dc);
+  virtual void Output(DataCollector& dc);
 
 protected:
-  virtual void DoDispose ();
+  virtual void DoDispose();
 
 private:
   /**
@@ -66,7 +66,7 @@ private:
      * Constructor
      * \param scalar the output stream
      */
-    OmnetOutputCallback (std::ostream* scalar);
+    OmnetOutputCallback(std::ostream* scalar);
 
     /**
      * \brief Generates data statistics
@@ -74,7 +74,7 @@ private:
      * \param name the output name
      * \param statSum the stats to print
      */
-    void OutputStatistic (std::string context, std::string name, const StatisticalSummary* statSum);
+    void OutputStatistic(std::string context, std::string name, const StatisticalSummary* statSum);
 
     /**
      * \brief Generates a single data output
@@ -82,7 +82,7 @@ private:
      * \param name the output name
      * \param val the value
      */
-    void OutputSingleton (std::string context, std::string name, int val);
+    void OutputSingleton(std::string context, std::string name, int val);
 
     /**
      * \brief Generates a single data output
@@ -90,7 +90,7 @@ private:
      * \param name the output name
      * \param val the value
      */
-    void OutputSingleton (std::string context, std::string name, uint32_t val);
+    void OutputSingleton(std::string context, std::string name, uint32_t val);
 
     /**
      * \brief Generates a single data output
@@ -98,7 +98,7 @@ private:
      * \param name the output name
      * \param val the value
      */
-    void OutputSingleton (std::string context, std::string name, double val);
+    void OutputSingleton(std::string context, std::string name, double val);
 
     /**
      * \brief Generates a single data output
@@ -106,7 +106,7 @@ private:
      * \param name the output name
      * \param val the value
      */
-    void OutputSingleton (std::string context, std::string name, std::string val);
+    void OutputSingleton(std::string context, std::string name, std::string val);
 
     /**
      * \brief Generates a single data output
@@ -114,7 +114,7 @@ private:
      * \param name the output name
      * \param val the value
      */
-    void OutputSingleton (std::string context, std::string name, Time val);
+    void OutputSingleton(std::string context, std::string name, Time val);
 
   private:
     std::ostream* m_scalar; //!< output stream

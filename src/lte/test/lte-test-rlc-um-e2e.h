@@ -34,7 +34,7 @@ using namespace ns3;
 class LteRlcUmE2eTestSuite : public TestSuite
 {
 public:
-  LteRlcUmE2eTestSuite ();
+  LteRlcUmE2eTestSuite();
 };
 
 /**
@@ -53,23 +53,23 @@ public:
    * \param seed the random variable seed
    * \param losses the error rate
    */
-  LteRlcUmE2eTestCase (std::string name, uint32_t seed, double losses);
-  LteRlcUmE2eTestCase ();
-  virtual ~LteRlcUmE2eTestCase ();
+  LteRlcUmE2eTestCase(std::string name, uint32_t seed, double losses);
+  LteRlcUmE2eTestCase();
+  virtual ~LteRlcUmE2eTestCase();
 
 private:
-  virtual void DoRun (void);
+  virtual void DoRun(void);
 
   /**
    * DL drop event
    * \param p the packet
    */
-  void DlDropEvent (Ptr<const Packet> p);
+  void DlDropEvent(Ptr<const Packet> p);
   /**
    * UL drop event
    * \param p the packet
    */
-  void UlDropEvent (Ptr<const Packet> p);
+  void UlDropEvent(Ptr<const Packet> p);
 
   uint32_t m_dlDrops; ///< number of Dl drops
   uint32_t m_ulDrops; ///< number of UL drops

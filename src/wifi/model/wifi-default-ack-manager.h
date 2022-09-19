@@ -41,15 +41,16 @@ public:
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
-  WifiDefaultAckManager ();
-  virtual ~WifiDefaultAckManager ();
+  WifiDefaultAckManager();
+  virtual ~WifiDefaultAckManager();
 
-  virtual std::unique_ptr<WifiAcknowledgment>
-  TryAddMpdu (Ptr<const WifiMacQueueItem> mpdu, const WifiTxParameters& txParams) override;
-  virtual std::unique_ptr<WifiAcknowledgment>
-  TryAggregateMsdu (Ptr<const WifiMacQueueItem> msdu, const WifiTxParameters& txParams) override;
+  virtual std::unique_ptr<WifiAcknowledgment> TryAddMpdu(Ptr<const WifiMacQueueItem> mpdu,
+                                                         const WifiTxParameters& txParams) override;
+  virtual std::unique_ptr<WifiAcknowledgment> TryAggregateMsdu(
+      Ptr<const WifiMacQueueItem> msdu,
+      const WifiTxParameters& txParams) override;
 
   /**
    * Get the maximum distance between the starting sequence number of the Block
@@ -64,8 +65,8 @@ public:
    *         numbers of the given MPDU and of all the QoS data frames included in
    *         the given TX parameters
    */
-  uint16_t GetMaxDistFromStartingSeq (Ptr<const WifiMacQueueItem> mpdu,
-                                      const WifiTxParameters& txParams) const;
+  uint16_t GetMaxDistFromStartingSeq(Ptr<const WifiMacQueueItem> mpdu,
+                                     const WifiTxParameters& txParams) const;
 
 protected:
   /**
@@ -77,7 +78,7 @@ protected:
    * \param txParams the given TX parameters.
    * \return true if the given PSDU requires an immediate response
    */
-  bool IsResponseNeeded (Ptr<const WifiMacQueueItem> mpdu, const WifiTxParameters& txParams) const;
+  bool IsResponseNeeded(Ptr<const WifiMacQueueItem> mpdu, const WifiTxParameters& txParams) const;
 
 private:
   /**
@@ -93,8 +94,9 @@ private:
    * \return the new acknowledgment method or a null pointer if the acknowledgment method
    *         is unchanged
    */
-  virtual std::unique_ptr<WifiAcknowledgment>
-  GetAckInfoIfBarBaSequence (Ptr<const WifiMacQueueItem> mpdu, const WifiTxParameters& txParams);
+  virtual std::unique_ptr<WifiAcknowledgment> GetAckInfoIfBarBaSequence(
+      Ptr<const WifiMacQueueItem> mpdu,
+      const WifiTxParameters& txParams);
   /**
    * Compute the information about the acknowledgment of the current multi-user frame
    * (as described by the given TX parameters) if the given MPDU is added. If the
@@ -108,8 +110,8 @@ private:
    * \return the new acknowledgment method or a null pointer if the acknowledgment method
    *         is unchanged
    */
-  virtual std::unique_ptr<WifiAcknowledgment>
-  GetAckInfoIfTfMuBar (Ptr<const WifiMacQueueItem> mpdu, const WifiTxParameters& txParams);
+  virtual std::unique_ptr<WifiAcknowledgment> GetAckInfoIfTfMuBar(Ptr<const WifiMacQueueItem> mpdu,
+                                                                  const WifiTxParameters& txParams);
   /**
    * Compute the information about the acknowledgment of the current multi-user frame
    * (as described by the given TX parameters) if the given MPDU is added. If the
@@ -124,8 +126,9 @@ private:
    * \return the new acknowledgment method or a null pointer if the acknowledgment method
    *         is unchanged
    */
-  virtual std::unique_ptr<WifiAcknowledgment>
-  GetAckInfoIfAggregatedMuBar (Ptr<const WifiMacQueueItem> mpdu, const WifiTxParameters& txParams);
+  virtual std::unique_ptr<WifiAcknowledgment> GetAckInfoIfAggregatedMuBar(
+      Ptr<const WifiMacQueueItem> mpdu,
+      const WifiTxParameters& txParams);
 
   /**
    * Calculate the acknowledgment method for the TB PPDUs solicited by the given
@@ -135,8 +138,8 @@ private:
    * \param txParams the current TX parameters (just the TXVECTOR needs to be set)
    * \return the acknowledgment method for the TB PPDUs solicited by the given Trigger Frame
    */
-  virtual std::unique_ptr<WifiAcknowledgment>
-  TryUlMuTransmission (Ptr<const WifiMacQueueItem> mpdu, const WifiTxParameters& txParams);
+  virtual std::unique_ptr<WifiAcknowledgment> TryUlMuTransmission(Ptr<const WifiMacQueueItem> mpdu,
+                                                                  const WifiTxParameters& txParams);
 
   bool m_useExplicitBar; //!< true for sending BARs, false for using Implicit BAR policy
   double m_baThreshold;  //!< Threshold to determine when a BlockAck must be requested

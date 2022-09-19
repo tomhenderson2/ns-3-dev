@@ -52,7 +52,7 @@ class LteCcmRrcSapProvider
   friend class LteMacSapUser;
 
 public:
-  virtual ~LteCcmRrcSapProvider ();
+  virtual ~LteCcmRrcSapProvider();
 
   /// LcsConfig structure
   struct LcsConfig
@@ -73,14 +73,14 @@ public:
    * LteCcmRrcSapProvider::AddUeMeasReportConfigForComponentCarrier. The report may be stored and
    * utilized for the purpose of making decision if and when to use the secondary carriers.
    */
-  virtual void ReportUeMeas (uint16_t rnti, LteRrcSap::MeasResults measResults) = 0;
+  virtual void ReportUeMeas(uint16_t rnti, LteRrcSap::MeasResults measResults) = 0;
 
   /**
    * \brief Add a new UE in the LteEnbComponentCarrierManager.
    * \param rnti Radio Network Temporary Identity, an integer identifying the UE.
    * \param state The current rrc state of the UE.
    */
-  virtual void AddUe (uint16_t rnti, uint8_t state) = 0;
+  virtual void AddUe(uint16_t rnti, uint8_t state) = 0;
 
   /**
    * \brief Add a new logical channel.
@@ -88,14 +88,14 @@ public:
    * \param msu - pointer to corresponding rlc interface
    *
    */
-  virtual void AddLc (LteEnbCmacSapProvider::LcInfo lcInfo, LteMacSapUser* msu) = 0;
+  virtual void AddLc(LteEnbCmacSapProvider::LcInfo lcInfo, LteMacSapUser* msu) = 0;
 
   /**
    * \brief Remove an existing UE.
    * \param rnti Radio Network Temporary Identity, an integer identifying the UE
    *             where the report originates from
    */
-  virtual void RemoveUe (uint16_t rnti) = 0;
+  virtual void RemoveUe(uint16_t rnti) = 0;
 
   /**
    * \brief Add a new Bearer for the Ue in the LteEnbComponentCarrierManager.
@@ -115,13 +115,12 @@ public:
    * The Logical Channel configurations for each component carrier depend on the
    * algorithm used to split the traffic between the component carriers themself.
    */
-  virtual std::vector<LteCcmRrcSapProvider::LcsConfig> SetupDataRadioBearer (EpsBearer bearer,
-                                                                             uint8_t bearerId,
-                                                                             uint16_t rnti,
-                                                                             uint8_t lcid,
-                                                                             uint8_t lcGroup,
-                                                                             LteMacSapUser* msu)
-      = 0;
+  virtual std::vector<LteCcmRrcSapProvider::LcsConfig> SetupDataRadioBearer(EpsBearer bearer,
+                                                                            uint8_t bearerId,
+                                                                            uint16_t rnti,
+                                                                            uint8_t lcid,
+                                                                            uint8_t lcGroup,
+                                                                            LteMacSapUser* msu) = 0;
 
   /**
    * \brief Release an existing Data Radio Bearer for a Ue in the LteEnbComponentCarrierManager
@@ -132,7 +131,7 @@ public:
    *                where the bearer is enabled
    */
 
-  virtual std::vector<uint8_t> ReleaseDataRadioBearer (uint16_t rnti, uint8_t lcid) = 0;
+  virtual std::vector<uint8_t> ReleaseDataRadioBearer(uint16_t rnti, uint8_t lcid) = 0;
 
   /**
    * \brief Add the Signal Bearer for a specific Ue in LteEnbComponenCarrierManager
@@ -141,9 +140,8 @@ public:
    * \return the LteMacSapUser of the ComponentCarrierManager
    *
    */
-  virtual LteMacSapUser* ConfigureSignalBearer (LteEnbCmacSapProvider::LcInfo lcInfo,
-                                                LteMacSapUser* rlcMacSapUser)
-      = 0;
+  virtual LteMacSapUser* ConfigureSignalBearer(LteEnbCmacSapProvider::LcInfo lcInfo,
+                                               LteMacSapUser* rlcMacSapUser) = 0;
 
 }; // end of class LteCcmRrcSapProvider
 
@@ -160,7 +158,7 @@ class LteCcmRrcSapUser
   friend class LteEnbRrc;
 
 public:
-  virtual ~LteCcmRrcSapUser ();
+  virtual ~LteCcmRrcSapUser();
 
   /**
    * \brief Request a certain reporting configuration to be fulfilled by the UEs
@@ -178,9 +176,8 @@ public:
    *
    * \note This function is only valid before the simulation begins.
    */
-  virtual uint8_t
-  AddUeMeasReportConfigForComponentCarrier (LteRrcSap::ReportConfigEutra reportConfig)
-      = 0;
+  virtual uint8_t AddUeMeasReportConfigForComponentCarrier(
+      LteRrcSap::ReportConfigEutra reportConfig) = 0;
 
   /**
    * \brief Instruct the eNodeB RRC entity to prepare a component carrier.
@@ -195,7 +192,7 @@ public:
    * algorithm. It is typically based on the reported UE measurements, which are
    * received through the LteCcmRrcSapProvider::ReportUeMeas function.
    */
-  virtual void TriggerComponentCarrier (uint16_t rnti, uint16_t targetCellId) = 0;
+  virtual void TriggerComponentCarrier(uint16_t rnti, uint16_t targetCellId) = 0;
 
   /**
    * add a new Logical Channel (LC)
@@ -203,7 +200,7 @@ public:
    * \param lcConfig is a single structure contains logical Channel Id, Logical Channel config and
    * Component Carrier Id
    */
-  virtual void AddLcs (std::vector<LteEnbRrcSapProvider::LogicalChannelConfig> lcConfig) = 0;
+  virtual void AddLcs(std::vector<LteEnbRrcSapProvider::LogicalChannelConfig> lcConfig) = 0;
 
   /**
    * remove an existing LC
@@ -211,7 +208,7 @@ public:
    * \param rnti
    * \param lcid
    */
-  virtual void ReleaseLcs (uint16_t rnti, uint8_t lcid) = 0;
+  virtual void ReleaseLcs(uint16_t rnti, uint8_t lcid) = 0;
 
   /**
    * Get UE manager by RNTI
@@ -219,14 +216,14 @@ public:
    * \param rnti RNTI
    * \return UE manager
    */
-  virtual Ptr<UeManager> GetUeManager (uint16_t rnti) = 0;
+  virtual Ptr<UeManager> GetUeManager(uint16_t rnti) = 0;
 
   /**
    * \brief Set the number of component carriers
    *
    * \param noOfComponentCarriers The number of component carriers
    */
-  virtual void SetNumberOfComponentCarriers (uint16_t noOfComponentCarriers) = 0;
+  virtual void SetNumberOfComponentCarriers(uint16_t noOfComponentCarriers) = 0;
 
 }; // end of class LteCcmRrcSapUser
 
@@ -240,86 +237,82 @@ public:
    *
    * \param owner the owner class
    */
-  MemberLteCcmRrcSapProvider (C* owner);
+  MemberLteCcmRrcSapProvider(C* owner);
 
   // inherited from LteCcmRrcSapProvider
-  virtual void ReportUeMeas (uint16_t rnti, LteRrcSap::MeasResults measResults);
-  virtual void AddUe (uint16_t rnti, uint8_t state);
-  virtual void AddLc (LteEnbCmacSapProvider::LcInfo lcInfo, LteMacSapUser* msu);
-  virtual void RemoveUe (uint16_t rnti);
-  virtual std::vector<LteCcmRrcSapProvider::LcsConfig> SetupDataRadioBearer (EpsBearer bearer,
-                                                                             uint8_t bearerId,
-                                                                             uint16_t rnti,
-                                                                             uint8_t lcid,
-                                                                             uint8_t lcGroup,
-                                                                             LteMacSapUser* msu);
-  virtual std::vector<uint8_t> ReleaseDataRadioBearer (uint16_t rnti, uint8_t lcid);
-  virtual LteMacSapUser* ConfigureSignalBearer (LteEnbCmacSapProvider::LcInfo lcInfo,
-                                                LteMacSapUser* rlcMacSapUser);
+  virtual void ReportUeMeas(uint16_t rnti, LteRrcSap::MeasResults measResults);
+  virtual void AddUe(uint16_t rnti, uint8_t state);
+  virtual void AddLc(LteEnbCmacSapProvider::LcInfo lcInfo, LteMacSapUser* msu);
+  virtual void RemoveUe(uint16_t rnti);
+  virtual std::vector<LteCcmRrcSapProvider::LcsConfig> SetupDataRadioBearer(EpsBearer bearer,
+                                                                            uint8_t bearerId,
+                                                                            uint16_t rnti,
+                                                                            uint8_t lcid,
+                                                                            uint8_t lcGroup,
+                                                                            LteMacSapUser* msu);
+  virtual std::vector<uint8_t> ReleaseDataRadioBearer(uint16_t rnti, uint8_t lcid);
+  virtual LteMacSapUser* ConfigureSignalBearer(LteEnbCmacSapProvider::LcInfo lcInfo,
+                                               LteMacSapUser* rlcMacSapUser);
 
 private:
   C* m_owner; ///< the owner class
 };
 
 template <class C>
-MemberLteCcmRrcSapProvider<C>::MemberLteCcmRrcSapProvider (C* owner)
-    : m_owner (owner)
+MemberLteCcmRrcSapProvider<C>::MemberLteCcmRrcSapProvider(C* owner)
+    : m_owner(owner)
 {
 }
 
 template <class C>
-void
-MemberLteCcmRrcSapProvider<C>::ReportUeMeas (uint16_t rnti, LteRrcSap::MeasResults measResults)
+void MemberLteCcmRrcSapProvider<C>::ReportUeMeas(uint16_t rnti, LteRrcSap::MeasResults measResults)
 {
-  m_owner->DoReportUeMeas (rnti, measResults);
+  m_owner->DoReportUeMeas(rnti, measResults);
 }
 
 template <class C>
-void
-MemberLteCcmRrcSapProvider<C>::AddUe (uint16_t rnti, uint8_t state)
+void MemberLteCcmRrcSapProvider<C>::AddUe(uint16_t rnti, uint8_t state)
 {
-  m_owner->DoAddUe (rnti, state);
+  m_owner->DoAddUe(rnti, state);
 }
 
 template <class C>
-void
-MemberLteCcmRrcSapProvider<C>::AddLc (LteEnbCmacSapProvider::LcInfo lcInfo, LteMacSapUser* msu)
+void MemberLteCcmRrcSapProvider<C>::AddLc(LteEnbCmacSapProvider::LcInfo lcInfo, LteMacSapUser* msu)
 {
-  m_owner->DoAddLc (lcInfo, msu);
+  m_owner->DoAddLc(lcInfo, msu);
 }
 
 template <class C>
-void
-MemberLteCcmRrcSapProvider<C>::RemoveUe (uint16_t rnti)
+void MemberLteCcmRrcSapProvider<C>::RemoveUe(uint16_t rnti)
 {
-  m_owner->DoRemoveUe (rnti);
+  m_owner->DoRemoveUe(rnti);
 }
 
 template <class C>
-std::vector<LteCcmRrcSapProvider::LcsConfig>
-MemberLteCcmRrcSapProvider<C>::SetupDataRadioBearer (EpsBearer bearer,
-                                                     uint8_t bearerId,
-                                                     uint16_t rnti,
-                                                     uint8_t lcid,
-                                                     uint8_t lcGroup,
-                                                     LteMacSapUser* msu)
+std::vector<LteCcmRrcSapProvider::LcsConfig> MemberLteCcmRrcSapProvider<C>::SetupDataRadioBearer(
+    EpsBearer bearer,
+    uint8_t bearerId,
+    uint16_t rnti,
+    uint8_t lcid,
+    uint8_t lcGroup,
+    LteMacSapUser* msu)
 {
-  return m_owner->DoSetupDataRadioBearer (bearer, bearerId, rnti, lcid, lcGroup, msu);
+  return m_owner->DoSetupDataRadioBearer(bearer, bearerId, rnti, lcid, lcGroup, msu);
 }
 
 template <class C>
-std::vector<uint8_t>
-MemberLteCcmRrcSapProvider<C>::ReleaseDataRadioBearer (uint16_t rnti, uint8_t lcid)
+std::vector<uint8_t> MemberLteCcmRrcSapProvider<C>::ReleaseDataRadioBearer(uint16_t rnti,
+                                                                           uint8_t lcid)
 {
-  return m_owner->DoReleaseDataRadioBearer (rnti, lcid);
+  return m_owner->DoReleaseDataRadioBearer(rnti, lcid);
 }
 
 template <class C>
-LteMacSapUser*
-MemberLteCcmRrcSapProvider<C>::ConfigureSignalBearer (LteEnbCmacSapProvider::LcInfo lcInfo,
-                                                      LteMacSapUser* rlcMacSapUser)
+LteMacSapUser* MemberLteCcmRrcSapProvider<C>::ConfigureSignalBearer(
+    LteEnbCmacSapProvider::LcInfo lcInfo,
+    LteMacSapUser* rlcMacSapUser)
 {
-  return m_owner->DoConfigureSignalBearer (lcInfo, rlcMacSapUser);
+  return m_owner->DoConfigureSignalBearer(lcInfo, rlcMacSapUser);
 }
 
 /// MemberLteCcmRrcSapUser class
@@ -332,70 +325,65 @@ public:
    *
    * \param owner the owner class
    */
-  MemberLteCcmRrcSapUser (C* owner);
+  MemberLteCcmRrcSapUser(C* owner);
 
   // inherited from LteCcmRrcSapUser
-  virtual void AddLcs (std::vector<LteEnbRrcSapProvider::LogicalChannelConfig> lcConfig);
-  virtual void ReleaseLcs (uint16_t rnti, uint8_t lcid);
-  virtual uint8_t
-  AddUeMeasReportConfigForComponentCarrier (LteRrcSap::ReportConfigEutra reportConfig);
-  virtual void TriggerComponentCarrier (uint16_t rnti, uint16_t targetCellId);
-  virtual Ptr<UeManager> GetUeManager (uint16_t rnti);
-  virtual void SetNumberOfComponentCarriers (uint16_t noOfComponentCarriers);
+  virtual void AddLcs(std::vector<LteEnbRrcSapProvider::LogicalChannelConfig> lcConfig);
+  virtual void ReleaseLcs(uint16_t rnti, uint8_t lcid);
+  virtual uint8_t AddUeMeasReportConfigForComponentCarrier(
+      LteRrcSap::ReportConfigEutra reportConfig);
+  virtual void TriggerComponentCarrier(uint16_t rnti, uint16_t targetCellId);
+  virtual Ptr<UeManager> GetUeManager(uint16_t rnti);
+  virtual void SetNumberOfComponentCarriers(uint16_t noOfComponentCarriers);
 
 private:
   C* m_owner; ///< the owner class
 };
 
 template <class C>
-MemberLteCcmRrcSapUser<C>::MemberLteCcmRrcSapUser (C* owner)
-    : m_owner (owner)
+MemberLteCcmRrcSapUser<C>::MemberLteCcmRrcSapUser(C* owner)
+    : m_owner(owner)
 {
 }
 
 template <class C>
-void
-MemberLteCcmRrcSapUser<C>::AddLcs (std::vector<LteEnbRrcSapProvider::LogicalChannelConfig> lcConfig)
+void MemberLteCcmRrcSapUser<C>::AddLcs(
+    std::vector<LteEnbRrcSapProvider::LogicalChannelConfig> lcConfig)
 {
-  NS_FATAL_ERROR ("Function should not be called because it is not implemented.");
+  NS_FATAL_ERROR("Function should not be called because it is not implemented.");
   // m_owner->DoAddLcs (lcConfig);
 }
 
 template <class C>
-void
-MemberLteCcmRrcSapUser<C>::ReleaseLcs (uint16_t rnti, uint8_t lcid)
+void MemberLteCcmRrcSapUser<C>::ReleaseLcs(uint16_t rnti, uint8_t lcid)
 {
-  NS_FATAL_ERROR ("Function should not be called because it is not implemented.");
+  NS_FATAL_ERROR("Function should not be called because it is not implemented.");
   // m_owner->DoReleaseLcs (rnti, lcid);
 }
 
 template <class C>
-uint8_t
-MemberLteCcmRrcSapUser<C>::AddUeMeasReportConfigForComponentCarrier (
+uint8_t MemberLteCcmRrcSapUser<C>::AddUeMeasReportConfigForComponentCarrier(
     LteRrcSap::ReportConfigEutra reportConfig)
 {
-  return m_owner->DoAddUeMeasReportConfigForComponentCarrier (reportConfig);
+  return m_owner->DoAddUeMeasReportConfigForComponentCarrier(reportConfig);
 }
 
 template <class C>
-void
-MemberLteCcmRrcSapUser<C>::TriggerComponentCarrier (uint16_t rnti, uint16_t targetCellId)
+void MemberLteCcmRrcSapUser<C>::TriggerComponentCarrier(uint16_t rnti, uint16_t targetCellId)
 {
-  NS_FATAL_ERROR ("Function should not be called because it is not implemented.");
+  NS_FATAL_ERROR("Function should not be called because it is not implemented.");
 }
 
 template <class C>
-Ptr<UeManager>
-MemberLteCcmRrcSapUser<C>::GetUeManager (uint16_t rnti)
+Ptr<UeManager> MemberLteCcmRrcSapUser<C>::GetUeManager(uint16_t rnti)
 {
-  return m_owner->GetUeManager (rnti);
+  return m_owner->GetUeManager(rnti);
 }
 
 template <class C>
-void
-MemberLteCcmRrcSapUser<C>::SetNumberOfComponentCarriers (uint16_t noOfComponentCarriers)
+void MemberLteCcmRrcSapUser<C>::SetNumberOfComponentCarriers(uint16_t noOfComponentCarriers)
 {
-  return m_owner->DoSetNumberOfComponentCarriers (noOfComponentCarriers);
+  return m_owner->DoSetNumberOfComponentCarriers(noOfComponentCarriers);
 }
 
 } // end of namespace ns3

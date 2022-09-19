@@ -52,19 +52,19 @@ public:
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId ();
-  DoubleProbe ();
-  virtual ~DoubleProbe ();
+  static TypeId GetTypeId();
+  DoubleProbe();
+  virtual ~DoubleProbe();
 
   /**
    * \return the most recent value
    */
-  double GetValue (void) const;
+  double GetValue(void) const;
 
   /**
    * \param value set the traced double to a new value
    */
-  void SetValue (double value);
+  void SetValue(double value);
 
   /**
    * \brief Set a probe value by its name in the Config system
@@ -72,7 +72,7 @@ public:
    * \param path Config path to access the probe
    * \param value set the traced double to a new value
    */
-  static void SetValueByPath (std::string path, double value);
+  static void SetValueByPath(std::string path, double value);
 
   /**
    * \brief connect to a trace source attribute provided by a given object
@@ -81,7 +81,7 @@ public:
    * \param obj ns3::Object to connect to
    * \return true if the trace source was successfully connected
    */
-  virtual bool ConnectByObject (std::string traceSource, Ptr<Object> obj);
+  virtual bool ConnectByObject(std::string traceSource, Ptr<Object> obj);
 
   /**
    * \brief connect to a trace source provided by a config path
@@ -91,7 +91,7 @@ public:
    * Note, if an invalid path is provided, the probe will not be connected
    * to anything.
    */
-  virtual void ConnectByPath (std::string path);
+  virtual void ConnectByPath(std::string path);
 
 private:
   /**
@@ -100,7 +100,7 @@ private:
    * \param oldData previous value of the double
    * \param newData new value of the double
    */
-  void TraceSink (double oldData, double newData);
+  void TraceSink(double oldData, double newData);
 
   TracedValue<double> m_output; //!< Output trace source.
 };

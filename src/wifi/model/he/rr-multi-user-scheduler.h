@@ -48,18 +48,18 @@ public:
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
-  RrMultiUserScheduler ();
-  virtual ~RrMultiUserScheduler ();
+  static TypeId GetTypeId(void);
+  RrMultiUserScheduler();
+  virtual ~RrMultiUserScheduler();
 
 protected:
-  void DoDispose (void) override;
-  void DoInitialize (void) override;
+  void DoDispose(void) override;
+  void DoInitialize(void) override;
 
 private:
-  TxFormat SelectTxFormat (void) override;
-  DlMuInfo ComputeDlMuInfo (void) override;
-  UlMuInfo ComputeUlMuInfo (void) override;
+  TxFormat SelectTxFormat(void) override;
+  DlMuInfo ComputeDlMuInfo(void) override;
+  UlMuInfo ComputeUlMuInfo(void) override;
 
   /**
    * Check if it is possible to send a BSRP Trigger Frame given the current
@@ -67,7 +67,7 @@ private:
    *
    * \return UL_MU_TX if it is possible to send a BSRP TF, NO_TX otherwise
    */
-  virtual TxFormat TrySendingBsrpTf (void);
+  virtual TxFormat TrySendingBsrpTf(void);
 
   /**
    * Check if it is possible to send a Basic Trigger Frame given the current
@@ -76,7 +76,7 @@ private:
    * \return UL_MU_TX if it is possible to send a Basic TF, DL_MU_TX if we can try
    *         to send a DL MU PPDU and NO_TX if the remaining time is too short
    */
-  virtual TxFormat TrySendingBasicTf (void);
+  virtual TxFormat TrySendingBasicTf(void);
 
   /**
    * Check if it is possible to send a DL MU PPDU given the current
@@ -86,7 +86,7 @@ private:
    *         can be transmitted (e.g., there are no HE stations associated or sending
    *         a DL MU PPDU is not possible and m_forceDlOfdma is false) or NO_TX otherwise
    */
-  virtual TxFormat TrySendingDlMuPpdu (void);
+  virtual TxFormat TrySendingDlMuPpdu(void);
 
   /**
    * Compute a TXVECTOR that can be used to construct a Trigger Frame to solicit
@@ -99,7 +99,7 @@ private:
    *         transmissions from suitable stations
    */
   template <class Func>
-  WifiTxVector GetTxVectorForUlMu (Func canBeSolicited);
+  WifiTxVector GetTxVectorForUlMu(Func canBeSolicited);
 
   /**
    * Notify the scheduler that a station associated with the AP
@@ -107,14 +107,14 @@ private:
    * \param aid the AID of the station
    * \param address the MAC address of the station
    */
-  void NotifyStationAssociated (uint16_t aid, Mac48Address address);
+  void NotifyStationAssociated(uint16_t aid, Mac48Address address);
   /**
    * Notify the scheduler that a station deassociated with the AP
    *
    * \param aid the AID of the station
    * \param address the MAC address of the station
    */
-  void NotifyStationDeassociated (uint16_t aid, Mac48Address address);
+  void NotifyStationDeassociated(uint16_t aid, Mac48Address address);
 
   /**
    * Information used to sort stations
@@ -137,7 +137,7 @@ private:
    *
    * \param txVector the given TXVECTOR
    */
-  void FinalizeTxVector (WifiTxVector& txVector);
+  void FinalizeTxVector(WifiTxVector& txVector);
   /**
    * Update credits of the stations in the given list considering that a PPDU having
    * the given duration is being transmitted or solicited by using the given TXVECTOR.
@@ -146,8 +146,7 @@ private:
    * \param txDuration the TX duration of the PPDU being transmitted or solicited
    * \param txVector the TXVECTOR for the PPDU being transmitted or solicited
    */
-  void
-  UpdateCredits (std::list<MasterInfo>& staList, Time txDuration, const WifiTxVector& txVector);
+  void UpdateCredits(std::list<MasterInfo>& staList, Time txDuration, const WifiTxVector& txVector);
 
   /**
    * Information stored for candidate stations

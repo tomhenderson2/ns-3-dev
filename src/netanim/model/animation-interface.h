@@ -54,17 +54,17 @@ namespace ns3
 #define NETANIM_VERSION "netanim-3.108"
 #define CHECK_STARTED_INTIMEWINDOW                                                                 \
   {                                                                                                \
-    if (!m_started || !IsInTimeWindow ())                                                          \
-      {                                                                                            \
-        return;                                                                                    \
-      }                                                                                            \
+    if (!m_started || !IsInTimeWindow())                                                           \
+    {                                                                                              \
+      return;                                                                                      \
+    }                                                                                              \
   }
 #define CHECK_STARTED_INTIMEWINDOW_TRACKPACKETS                                                    \
   {                                                                                                \
-    if (!m_started || !IsInTimeWindow () || !m_trackPackets)                                       \
-      {                                                                                            \
-        return;                                                                                    \
-      }                                                                                            \
+    if (!m_started || !IsInTimeWindow() || !m_trackPackets)                                        \
+    {                                                                                              \
+      return;                                                                                      \
+    }                                                                                              \
   }
 
 struct NodeSize;
@@ -93,7 +93,7 @@ public:
    * \param filename The Filename for the trace file used by the Animator
    *
    */
-  AnimationInterface (const std::string filename);
+  AnimationInterface(const std::string filename);
 
   /**
    * Counter Types
@@ -109,13 +109,13 @@ public:
    * write messages
    *
    */
-  typedef void (*AnimWriteCallback) (const char* str);
+  typedef void (*AnimWriteCallback)(const char* str);
 
   /**
    * \brief Destructor for the animator interface.
    *
    */
-  ~AnimationInterface ();
+  ~AnimationInterface();
 
   /**
    * \brief Enable tracking of Ipv4 L3 Protocol Counters such as Tx, Rx, Drop
@@ -125,8 +125,7 @@ public:
    * \param pollInterval The periodic interval at which the counters are written to the trace file
    *        Default: 1s
    */
-  void
-  EnableIpv4L3ProtocolCounters (Time startTime, Time stopTime, Time pollInterval = Seconds (1));
+  void EnableIpv4L3ProtocolCounters(Time startTime, Time stopTime, Time pollInterval = Seconds(1));
 
   /**
    * \brief Enable tracking of Queue Counters such as Enqueue, Dequeue, Queue Drops
@@ -136,7 +135,7 @@ public:
    * \param pollInterval The periodic interval at which the counters are written to the trace file
    *        Default: 1s
    */
-  void EnableQueueCounters (Time startTime, Time stopTime, Time pollInterval = Seconds (1));
+  void EnableQueueCounters(Time startTime, Time stopTime, Time pollInterval = Seconds(1));
 
   /**
    * \brief Enable tracking of Wifi Mac Counters such as Tx, TxDrop, Rx, RxDrop
@@ -146,7 +145,7 @@ public:
    * \param pollInterval The periodic interval at which the counters are written to the trace file
    *        Default: 1s
    */
-  void EnableWifiMacCounters (Time startTime, Time stopTime, Time pollInterval = Seconds (1));
+  void EnableWifiMacCounters(Time startTime, Time stopTime, Time pollInterval = Seconds(1));
 
   /**
    * \brief Enable tracking of Wifi Phy Counters such as TxDrop, RxDrop
@@ -156,7 +155,7 @@ public:
    * \param pollInterval The periodic interval at which the counters are written to the trace file
    *        Default: 1s
    */
-  void EnableWifiPhyCounters (Time startTime, Time stopTime, Time pollInterval = Seconds (1));
+  void EnableWifiPhyCounters(Time startTime, Time stopTime, Time pollInterval = Seconds(1));
 
   /**
    * \brief Enable tracking of the Ipv4 routing table for all Nodes
@@ -169,10 +168,10 @@ public:
    *
    * \returns reference to this AnimationInterface object
    */
-  AnimationInterface& EnableIpv4RouteTracking (std::string fileName,
-                                               Time startTime,
-                                               Time stopTime,
-                                               Time pollInterval = Seconds (5));
+  AnimationInterface& EnableIpv4RouteTracking(std::string fileName,
+                                              Time startTime,
+                                              Time stopTime,
+                                              Time pollInterval = Seconds(5));
 
   /**
    * \brief Enable tracking of the Ipv4 routing table for a set of Nodes
@@ -186,11 +185,11 @@ public:
    *
    * \returns reference to this AnimationInterface object
    */
-  AnimationInterface& EnableIpv4RouteTracking (std::string fileName,
-                                               Time startTime,
-                                               Time stopTime,
-                                               NodeContainer nc,
-                                               Time pollInterval = Seconds (5));
+  AnimationInterface& EnableIpv4RouteTracking(std::string fileName,
+                                              Time startTime,
+                                              Time stopTime,
+                                              NodeContainer nc,
+                                              Time pollInterval = Seconds(5));
 
   /**
    * \brief Check if AnimationInterface is initialized
@@ -198,7 +197,7 @@ public:
    * \returns true if AnimationInterface was already initialized
    *
    */
-  static bool IsInitialized (void);
+  static bool IsInitialized(void);
 
   /**
    * \brief Specify the time at which capture should start
@@ -206,7 +205,7 @@ public:
    * \param t The time at which AnimationInterface should begin capture of traffic info
    *
    */
-  void SetStartTime (Time t);
+  void SetStartTime(Time t);
 
   /**
    * \brief Specify the time at which capture should stop
@@ -214,7 +213,7 @@ public:
    * \param t The time at which AnimationInterface should stop capture of traffic info
    *
    */
-  void SetStopTime (Time t);
+  void SetStopTime(Time t);
 
   /**
    * \brief Set Max packets per trace file
@@ -224,7 +223,7 @@ public:
             where each file contains packet info for 'maxPktsPerFile' number of packets
    *
    */
-  void SetMaxPktsPerTraceFile (uint64_t maxPktsPerFile);
+  void SetMaxPktsPerTraceFile(uint64_t maxPktsPerFile);
 
   /**
    * \brief Set mobility poll interval:WARNING: setting a low interval can
@@ -234,7 +233,7 @@ public:
    * Default: 0.25s
    *
    */
-  void SetMobilityPollInterval (Time t);
+  void SetMobilityPollInterval(Time t);
 
   /**
    * \brief Set a callback function to listen to AnimationInterface write events
@@ -242,13 +241,13 @@ public:
    * \param cb Address of callback function
    *
    */
-  void SetAnimWriteCallback (AnimWriteCallback cb);
+  void SetAnimWriteCallback(AnimWriteCallback cb);
 
   /**
    * \brief Reset the write callback function
    *
    */
-  void ResetAnimWriteCallback ();
+  void ResetAnimWriteCallback();
 
   /**
    * \brief Helper function to set Constant Position for a given node
@@ -258,7 +257,7 @@ public:
    * \param z Z co-ordinate of the node
    *
    */
-  static void SetConstantPosition (Ptr<Node> n, double x, double y, double z = 0);
+  static void SetConstantPosition(Ptr<Node> n, double x, double y, double z = 0);
 
   /**
    * \brief Helper function to update the description for a given node
@@ -266,7 +265,7 @@ public:
    * \param descr A string to briefly describe the node
    *
    */
-  void UpdateNodeDescription (Ptr<Node> n, std::string descr);
+  void UpdateNodeDescription(Ptr<Node> n, std::string descr);
 
   /**
    * \brief Helper function to update the description for a given node
@@ -274,7 +273,7 @@ public:
    * \param descr A string to briefly describe the node
    *
    */
-  void UpdateNodeDescription (uint32_t nodeId, std::string descr);
+  void UpdateNodeDescription(uint32_t nodeId, std::string descr);
 
   /**
    * \brief Helper function to update the image of a node
@@ -282,7 +281,7 @@ public:
    * \param resourceId Id of the image resource that was previously added
    *
    */
-  void UpdateNodeImage (uint32_t nodeId, uint32_t resourceId);
+  void UpdateNodeImage(uint32_t nodeId, uint32_t resourceId);
 
   /**
    * \brief Helper function to update the size of a node
@@ -291,7 +290,7 @@ public:
    * \param height Height of the node
    *
    */
-  void UpdateNodeSize (uint32_t nodeId, double width, double height);
+  void UpdateNodeSize(uint32_t nodeId, double width, double height);
 
   /**
    * \brief Helper function to update the node color
@@ -301,7 +300,7 @@ public:
    * \param b Blue component value (0-255)
    *
    */
-  void UpdateNodeColor (Ptr<Node> n, uint8_t r, uint8_t g, uint8_t b);
+  void UpdateNodeColor(Ptr<Node> n, uint8_t r, uint8_t g, uint8_t b);
 
   /**
    * \brief Helper function to update the node color
@@ -311,7 +310,7 @@ public:
    * \param b Blue component value (0-255)
    *
    */
-  void UpdateNodeColor (uint32_t nodeId, uint8_t r, uint8_t g, uint8_t b);
+  void UpdateNodeColor(uint32_t nodeId, uint8_t r, uint8_t g, uint8_t b);
 
   /**
    * \brief Helper function to update a node's counter referenced by the nodeCounterId
@@ -320,7 +319,7 @@ public:
    * \param counter Current value of the counter
    *
    */
-  void UpdateNodeCounter (uint32_t nodeCounterId, uint32_t nodeId, double counter);
+  void UpdateNodeCounter(uint32_t nodeCounterId, uint32_t nodeId, double counter);
 
   /**
    * \brief Helper function to set the background image
@@ -333,12 +332,12 @@ public:
    *        1.0 is opaque
    *
    */
-  void SetBackgroundImage (std::string fileName,
-                           double x,
-                           double y,
-                           double scaleX,
-                           double scaleY,
-                           double opacity);
+  void SetBackgroundImage(std::string fileName,
+                          double x,
+                          double y,
+                          double scaleX,
+                          double scaleY,
+                          double opacity);
 
   /**
    * \brief Helper function to update the description for a link
@@ -347,7 +346,7 @@ public:
    * \param linkDescription Description of the link such as link bandwidth
    *
    */
-  void UpdateLinkDescription (uint32_t fromNode, uint32_t toNode, std::string linkDescription);
+  void UpdateLinkDescription(uint32_t fromNode, uint32_t toNode, std::string linkDescription);
 
   /**
    * \brief Helper function to update the description for a link
@@ -356,7 +355,7 @@ public:
    * \param linkDescription Description of the link such as link bandwidth
    *
    */
-  void UpdateLinkDescription (Ptr<Node> fromNode, Ptr<Node> toNode, std::string linkDescription);
+  void UpdateLinkDescription(Ptr<Node> fromNode, Ptr<Node> toNode, std::string linkDescription);
 
   /**
    * \brief Helper function to print the routing path from a source node to destination IP
@@ -365,21 +364,20 @@ public:
    *
    * \returns reference to this AnimationInterface object
    */
-  AnimationInterface& AddSourceDestination (uint32_t fromNodeId,
-                                            std::string destinationIpv4Address);
+  AnimationInterface& AddSourceDestination(uint32_t fromNodeId, std::string destinationIpv4Address);
 
   /**
    * \brief Is AnimationInterface started
    *
    * \returns true if AnimationInterface was started
    */
-  bool IsStarted (void);
+  bool IsStarted(void);
 
   /**
    * \brief Do not trace packets. This helps reduce the trace file size if AnimationInterface is
    * solely used for tracking mobility, routing paths and counters
    */
-  void SkipPacketTracing ();
+  void SkipPacketTracing();
 
   /**
    *
@@ -388,7 +386,7 @@ public:
    *        if false disables writing the packet metadata
    *
    */
-  void EnablePacketMetadata (bool enable = true);
+  void EnablePacketMetadata(bool enable = true);
 
   /**
    *
@@ -396,7 +394,7 @@ public:
    *
    * \returns Number of packets recorded in the current trace file
    */
-  uint64_t GetTracePktCount ();
+  uint64_t GetTracePktCount();
 
   /**
    *
@@ -406,7 +404,7 @@ public:
    *
    * \returns The id of the counter to be used as a reference for future
    */
-  uint32_t AddNodeCounter (std::string counterName, CounterType counterType);
+  uint32_t AddNodeCounter(std::string counterName, CounterType counterType);
 
   /**
    *
@@ -415,7 +413,7 @@ public:
    *
    * \returns a number identifying the resource
    */
-  uint32_t AddResource (std::string resourcePath);
+  uint32_t AddResource(std::string resourcePath);
 
   /**
    *
@@ -424,7 +422,7 @@ public:
    *
    * \returns current node's remaining energy (between [0, 1])
    */
-  double GetNodeEnergyFraction (Ptr<const Node> node) const;
+  double GetNodeEnergyFraction(Ptr<const Node> node) const;
 
 private:
   /**
@@ -434,13 +432,13 @@ private:
 
   {
   public:
-    AnimPacketInfo ();
+    AnimPacketInfo();
     /**
      * Constructor
      *
      * \param pInfo anim packet info
      */
-    AnimPacketInfo (const AnimPacketInfo& pInfo);
+    AnimPacketInfo(const AnimPacketInfo& pInfo);
     /**
      * Constructor
      *
@@ -448,7 +446,7 @@ private:
      * \param fbTx fb transmit
      * \param txNodeId transmit node ID
      */
-    AnimPacketInfo (Ptr<const NetDevice> tx_nd, const Time fbTx, uint32_t txNodeId = 0);
+    AnimPacketInfo(Ptr<const NetDevice> tx_nd, const Time fbTx, uint32_t txNodeId = 0);
     Ptr<const NetDevice> m_txnd; ///< transmit device
     uint32_t m_txNodeId;         ///< node ID
     double m_fbTx;               ///< fb transmit
@@ -461,7 +459,7 @@ private:
      * \param nd the device
      * \param fbRx
      */
-    void ProcessRxBegin (Ptr<const NetDevice> nd, const double fbRx);
+    void ProcessRxBegin(Ptr<const NetDevice> nd, const double fbRx);
   };
 
   /// RGB structure
@@ -497,20 +495,19 @@ private:
      * \param second
      * \return true if equal
      */
-    bool
-    operator() (P2pLinkNodeIdPair first, P2pLinkNodeIdPair second) const
+    bool operator()(P2pLinkNodeIdPair first, P2pLinkNodeIdPair second) const
     {
       // Check if they are the same node pairs but flipped
-      if (((first.fromNode == second.fromNode) && (first.toNode == second.toNode))
-          || ((first.fromNode == second.toNode) && (first.toNode == second.fromNode)))
-        {
-          return false;
-        }
+      if (((first.fromNode == second.fromNode) && (first.toNode == second.toNode)) ||
+          ((first.fromNode == second.toNode) && (first.toNode == second.fromNode)))
+      {
+        return false;
+      }
       std::ostringstream oss1;
       oss1 << first.fromNode << first.toNode;
       std::ostringstream oss2;
       oss2 << second.fromNode << second.toNode;
-      return oss1.str () < oss2.str ();
+      return oss1.str() < oss2.str();
     }
   };
 
@@ -573,7 +570,7 @@ private:
      * \param tagName tag name
      * \param emptyElement empty element?
      */
-    AnimXmlElement (std::string tagName, bool emptyElement = true);
+    AnimXmlElement(std::string tagName, bool emptyElement = true);
     template <typename T>
     /**
      * Add attribute function
@@ -581,23 +578,23 @@ private:
      * \param value the attribute value
      * \param xmlEscape true to escape
      */
-    void AddAttribute (std::string attribute, T value, bool xmlEscape = false);
+    void AddAttribute(std::string attribute, T value, bool xmlEscape = false);
     /**
      * Set text function
      * \param text the text for the element
      */
-    void SetText (std::string text);
+    void SetText(std::string text);
     /**
      * Append child function
      * \param e the element to add as a child
      */
-    void AppendChild (AnimXmlElement e);
+    void AppendChild(AnimXmlElement e);
     /**
      * Get text for the element function
      * \param autoClose auto close the element
      * \returns the text
      */
-    std::string ToString (bool autoClose = true);
+    std::string ToString(bool autoClose = true);
 
   private:
     std::string m_tagName;                 ///< tag name
@@ -702,19 +699,19 @@ private:
    * \param context the context string
    * \returns the elements
    */
-  const std::vector<std::string> GetElementsFromContext (const std::string& context) const;
+  const std::vector<std::string> GetElementsFromContext(const std::string& context) const;
   /**
    * Get node from context
    * \param context the context string
    * \returns the node
    */
-  Ptr<Node> GetNodeFromContext (const std::string& context) const;
+  Ptr<Node> GetNodeFromContext(const std::string& context) const;
   /**
    * Get net device from context
    * \param context the context string
    * \returns the device
    */
-  Ptr<NetDevice> GetNetDeviceFromContext (std::string context);
+  Ptr<NetDevice> GetNetDeviceFromContext(std::string context);
 
   // ##### General #####
   /**
@@ -722,38 +719,38 @@ private:
    *
    * \param restart
    */
-  void StartAnimation (bool restart = false);
+  void StartAnimation(bool restart = false);
   /**
    * Set output file function
    *
    * \param fn the file name
    * \param routing
    */
-  void SetOutputFile (const std::string& fn, bool routing = false);
+  void SetOutputFile(const std::string& fn, bool routing = false);
   /**
    * Stop animation function
    *
    * \param onlyAnimation
    */
-  void StopAnimation (bool onlyAnimation = false);
+  void StopAnimation(bool onlyAnimation = false);
   /**
    * Counter type to string function
    * \param counterType the counter type
    * \returns the string
    */
-  std::string CounterTypeToString (CounterType counterType);
+  std::string CounterTypeToString(CounterType counterType);
   /**
    * Get packet metadata function
    * \param p the packet
    * \returns the meta data
    */
-  std::string GetPacketMetadata (Ptr<const Packet> p);
+  std::string GetPacketMetadata(Ptr<const Packet> p);
   /**
    * Add byte tag function
    * \param animUid the UID
    * \param p the packet
    */
-  void AddByteTag (uint64_t animUid, Ptr<const Packet> p);
+  void AddByteTag(uint64_t animUid, Ptr<const Packet> p);
   /**
    * WriteN function
    * \param data the data t write
@@ -761,156 +758,156 @@ private:
    * \param f the file to write to
    * \returns the number of bytes written
    */
-  int WriteN (const char* data, uint32_t count, FILE* f);
+  int WriteN(const char* data, uint32_t count, FILE* f);
   /**
    * WriteN function
    * \param st the string to output
    * \param f the file to write to
    * \returns the number of bytes written
    */
-  int WriteN (const std::string& st, FILE* f);
+  int WriteN(const std::string& st, FILE* f);
   /**
    * Get MAC address function
    * \param nd the device
    * \returns the MAC address
    */
-  std::string GetMacAddress (Ptr<NetDevice> nd);
+  std::string GetMacAddress(Ptr<NetDevice> nd);
   /**
    * Get IPv4 address
    * \param nd the device
    * \returns the IPv4 address
    */
-  std::string GetIpv4Address (Ptr<NetDevice> nd);
+  std::string GetIpv4Address(Ptr<NetDevice> nd);
   /**
    * Get IPv6 address
    * \param nd the device
    * \returns the IPv6 address
    */
-  std::string GetIpv6Address (Ptr<NetDevice> nd);
+  std::string GetIpv6Address(Ptr<NetDevice> nd);
   /**
    * Get IPv4 addresses
    * \param nd the device
    * \returns the IPv4 address list
    */
-  std::vector<std::string> GetIpv4Addresses (Ptr<NetDevice> nd);
+  std::vector<std::string> GetIpv4Addresses(Ptr<NetDevice> nd);
   /**
    * Get IPv6 addresses
    * \param nd the device
    * \returns the IPv6 address list
    */
-  std::vector<std::string> GetIpv6Addresses (Ptr<NetDevice> nd);
+  std::vector<std::string> GetIpv6Addresses(Ptr<NetDevice> nd);
 
   /**
    * Get netanim version function
    * \returns the net anim version string
    */
-  std::string GetNetAnimVersion ();
+  std::string GetNetAnimVersion();
   /// Mobility auto check function
-  void MobilityAutoCheck ();
+  void MobilityAutoCheck();
   /**
    * Is packet pending function
    * \param animUid the UID
    * \param protocolType the protocol type
    * \returns true if a packet is pending
    */
-  bool IsPacketPending (uint64_t animUid, ProtocolType protocolType);
+  bool IsPacketPending(uint64_t animUid, ProtocolType protocolType);
   /**
    * Purge pending packets function
    * \param protocolType the protocol type
    */
-  void PurgePendingPackets (ProtocolType protocolType);
+  void PurgePendingPackets(ProtocolType protocolType);
   /**
    * Protocol type to pending packets function
    * \param protocolType the protocol type
    * \returns AnimUidPacketInfoMap *
    */
-  AnimUidPacketInfoMap* ProtocolTypeToPendingPackets (ProtocolType protocolType);
+  AnimUidPacketInfoMap* ProtocolTypeToPendingPackets(ProtocolType protocolType);
   /**
    * Protocol type to string function
    * \param protocolType the protocol type
    * \returns the protocol type string
    */
-  std::string ProtocolTypeToString (ProtocolType protocolType);
+  std::string ProtocolTypeToString(ProtocolType protocolType);
   /**
    * Add pending packet function
    * \param protocolType the protocol type
    * \param animUid the UID
    * \param pktInfo the packet info
    */
-  void AddPendingPacket (ProtocolType protocolType, uint64_t animUid, AnimPacketInfo pktInfo);
+  void AddPendingPacket(ProtocolType protocolType, uint64_t animUid, AnimPacketInfo pktInfo);
   /**
    * Get anim UID from packet function
    * \param p the packet
    * \returns the UID
    */
-  uint64_t GetAnimUidFromPacket (Ptr<const Packet>);
+  uint64_t GetAnimUidFromPacket(Ptr<const Packet>);
   /**
    * Add to IPv4 address node ID table function
    * \param ipv4Address the IPv4 address
    * \param nodeId the node ID
    */
-  void AddToIpv4AddressNodeIdTable (std::string ipv4Address, uint32_t nodeId);
+  void AddToIpv4AddressNodeIdTable(std::string ipv4Address, uint32_t nodeId);
   /**
    * Add to IPv4 address node ID table function
    * \param ipv4Addresses the list of IPv4 addresses
    * \param nodeId the node ID
    */
-  void AddToIpv4AddressNodeIdTable (std::vector<std::string> ipv4Addresses, uint32_t nodeId);
+  void AddToIpv4AddressNodeIdTable(std::vector<std::string> ipv4Addresses, uint32_t nodeId);
   /**
    * Add to IPv6 address node ID table function
    * \param ipv6Address the IPv6 address
    * \param nodeId the node ID
    */
-  void AddToIpv6AddressNodeIdTable (std::string ipv6Address, uint32_t nodeId);
+  void AddToIpv6AddressNodeIdTable(std::string ipv6Address, uint32_t nodeId);
   /**
    * Add to IPv6 address node ID table function
    * \param ipv6Addresses the list of IPv6 addresses
    * \param nodeId the node ID
    */
-  void AddToIpv6AddressNodeIdTable (std::vector<std::string> ipv6Addresses, uint32_t nodeId);
+  void AddToIpv6AddressNodeIdTable(std::vector<std::string> ipv6Addresses, uint32_t nodeId);
   /**
    * Is in time window function
    * \returns true if in the time window
    */
-  bool IsInTimeWindow ();
+  bool IsInTimeWindow();
   /// Check maximum packets per trace file function
-  void CheckMaxPktsPerTraceFile ();
+  void CheckMaxPktsPerTraceFile();
 
   /// Track wifi phy counters function
-  void TrackWifiPhyCounters ();
+  void TrackWifiPhyCounters();
   /// Track wifi MAC counters function
-  void TrackWifiMacCounters ();
+  void TrackWifiMacCounters();
   /// Track IPv4 L3 protocol counters function
-  void TrackIpv4L3ProtocolCounters ();
+  void TrackIpv4L3ProtocolCounters();
   /// Track queue counters function
-  void TrackQueueCounters ();
+  void TrackQueueCounters();
   // ##### Routing #####
   /// Track IPv4 router function
-  void TrackIpv4Route ();
+  void TrackIpv4Route();
   /// Track IPv4 route paths function
-  void TrackIpv4RoutePaths ();
+  void TrackIpv4RoutePaths();
   /**
    * Get IPv4 routing table function
    * \param n the node
    * \returns the IPv4 routing table
    */
-  std::string GetIpv4RoutingTable (Ptr<Node> n);
+  std::string GetIpv4RoutingTable(Ptr<Node> n);
   /**
    * Recursive IPv4 route path search function
    * \param from the source node
    * \param to the destination node
    * \param rpElements the IPv4 routing path elements
    */
-  void RecursiveIpv4RoutePathSearch (std::string from,
-                                     std::string to,
-                                     Ipv4RoutePathElements& rpElements);
+  void RecursiveIpv4RoutePathSearch(std::string from,
+                                    std::string to,
+                                    Ipv4RoutePathElements& rpElements);
   /**
    * Write route path function
    * \param nodeId the node ID
    * \param destination the destination
    * \param rpElements the IPv4 routing path elements
    */
-  void WriteRoutePath (uint32_t nodeId, std::string destination, Ipv4RoutePathElements rpElements);
+  void WriteRoutePath(uint32_t nodeId, std::string destination, Ipv4RoutePathElements rpElements);
 
   // ##### Trace #####
   /**
@@ -918,19 +915,19 @@ private:
    * \param context the context
    * \param p the packet
    */
-  void EnqueueTrace (std::string context, Ptr<const Packet>);
+  void EnqueueTrace(std::string context, Ptr<const Packet>);
   /**
    * Dequeue trace function
    * \param context the context
    * \param p the packet
    */
-  void DequeueTrace (std::string context, Ptr<const Packet>);
+  void DequeueTrace(std::string context, Ptr<const Packet>);
   /**
    * Queue trace function
    * \param context the context
    * \param p the packet
    */
-  void QueueDropTrace (std::string context, Ptr<const Packet>);
+  void QueueDropTrace(std::string context, Ptr<const Packet>);
   /**
    * IPv4 transmit trace function
    * \param context the context
@@ -938,8 +935,10 @@ private:
    * \param ipv4 the IP
    * \param interfaceIndex the interface index
    */
-  void
-  Ipv4TxTrace (std::string context, Ptr<const Packet> p, Ptr<Ipv4> ipv4, uint32_t interfaceIndex);
+  void Ipv4TxTrace(std::string context,
+                   Ptr<const Packet> p,
+                   Ptr<Ipv4> ipv4,
+                   uint32_t interfaceIndex);
   /**
    * IPv4 receive trace function
    * \param context the context
@@ -947,8 +946,10 @@ private:
    * \param ipv4 the IP
    * \param interfaceIndex the interface index
    */
-  void
-  Ipv4RxTrace (std::string context, Ptr<const Packet> p, Ptr<Ipv4> ipv4, uint32_t interfaceIndex);
+  void Ipv4RxTrace(std::string context,
+                   Ptr<const Packet> p,
+                   Ptr<Ipv4> ipv4,
+                   uint32_t interfaceIndex);
   /**
    * IPv4 drop trace function
    * \param context the context
@@ -958,74 +959,74 @@ private:
    * \param ipv4 the IP
    * \param interfaceIndex the interface index
    */
-  void Ipv4DropTrace (std::string context,
-                      const Ipv4Header& ipv4Header,
-                      Ptr<const Packet> p,
-                      Ipv4L3Protocol::DropReason dropReason,
-                      Ptr<Ipv4> ipv4,
-                      uint32_t interfaceIndex);
+  void Ipv4DropTrace(std::string context,
+                     const Ipv4Header& ipv4Header,
+                     Ptr<const Packet> p,
+                     Ipv4L3Protocol::DropReason dropReason,
+                     Ptr<Ipv4> ipv4,
+                     uint32_t interfaceIndex);
 
   /**
    * wifi MAC transmit trace function
    * \param context the context
    * \param p the packet
    */
-  void WifiMacTxTrace (std::string context, Ptr<const Packet> p);
+  void WifiMacTxTrace(std::string context, Ptr<const Packet> p);
   /**
    * wifi MAC transmit drop trace function
    * \param context the context
    * \param p the packet
    */
-  void WifiMacTxDropTrace (std::string context, Ptr<const Packet> p);
+  void WifiMacTxDropTrace(std::string context, Ptr<const Packet> p);
   /**
    * wifi MAC receive trace function
    * \param context the context
    * \param p the packet
    */
-  void WifiMacRxTrace (std::string context, Ptr<const Packet> p);
+  void WifiMacRxTrace(std::string context, Ptr<const Packet> p);
   /**
    * wifi MAC receive drop trace function
    * \param context the context
    * \param p the packet
    */
-  void WifiMacRxDropTrace (std::string context, Ptr<const Packet> p);
+  void WifiMacRxDropTrace(std::string context, Ptr<const Packet> p);
   /**
    * wifi Phy transmit drop trace function
    * \param context the context
    * \param p the packet
    */
-  void WifiPhyTxDropTrace (std::string context, Ptr<const Packet> p);
+  void WifiPhyTxDropTrace(std::string context, Ptr<const Packet> p);
   /**
    * wifi Phy receive drop trace function
    * \param context the context
    * \param p the packet
    * \param reason the reason
    */
-  void WifiPhyRxDropTrace (std::string context, Ptr<const Packet> p, WifiPhyRxfailureReason reason);
+  void WifiPhyRxDropTrace(std::string context, Ptr<const Packet> p, WifiPhyRxfailureReason reason);
   /**
    * LR-WPAN MAC transmit trace function
    * \param context the context
    * \param p the packet
    */
-  void LrWpanMacTxTrace (std::string context, Ptr<const Packet> p);
+  void LrWpanMacTxTrace(std::string context, Ptr<const Packet> p);
   /**
    * LR-WPAN MAC transmit drop trace function
    * \param context the context
    * \param p the packet
    */
-  void LrWpanMacTxDropTrace (std::string context, Ptr<const Packet> p);
+  void LrWpanMacTxDropTrace(std::string context, Ptr<const Packet> p);
   /**
    * LR-WPAN MAC receive trace function
    * \param context the context
    * \param p the packet
    */
-  void LrWpanMacRxTrace (std::string context, Ptr<const Packet> p);
+  void LrWpanMacRxTrace(std::string context, Ptr<const Packet> p);
   /**
    * LR-WPAN MAC receive drop trace function
    * \param context the context
    * \param p the packet
    */
-  void LrWpanMacRxDropTrace (std::string context, Ptr<const Packet> p);
+  void LrWpanMacRxDropTrace(std::string context, Ptr<const Packet> p);
   /**
    * Device transmit trace function
    * \param context the context
@@ -1035,12 +1036,12 @@ private:
    * \param txTime the transmit time
    * \param rxTime the reeive time
    */
-  void DevTxTrace (std::string context,
-                   Ptr<const Packet> p,
-                   Ptr<NetDevice> tx,
-                   Ptr<NetDevice> rx,
-                   Time txTime,
-                   Time rxTime);
+  void DevTxTrace(std::string context,
+                  Ptr<const Packet> p,
+                  Ptr<NetDevice> tx,
+                  Ptr<NetDevice> rx,
+                  Time txTime,
+                  Time rxTime);
   /**
    * wifi Phy transmit PSDU begin trace function
    * \param context the context
@@ -1048,10 +1049,10 @@ private:
    * \param txVector the TXVECTOR
    * \param txPowerW the tx power in Watts
    */
-  void WifiPhyTxBeginTrace (std::string context,
-                            WifiConstPsduMap psduMap,
-                            WifiTxVector txVector,
-                            double txPowerW);
+  void WifiPhyTxBeginTrace(std::string context,
+                           WifiConstPsduMap psduMap,
+                           WifiTxVector txVector,
+                           double txPowerW);
   /**
    * wifi Phy receive begin trace function
    *
@@ -1059,155 +1060,155 @@ private:
    * \param p the packet
    * \param rxPowersW the receive power per channel band in Watts
    */
-  void WifiPhyRxBeginTrace (std::string context,
-                            Ptr<const Packet> p,
-                            RxPowerWattPerChannelBand rxPowersW);
+  void WifiPhyRxBeginTrace(std::string context,
+                           Ptr<const Packet> p,
+                           RxPowerWattPerChannelBand rxPowersW);
   /**
    * WAVE Phy transmit begin trace function
    * \param context the context
    * \param p the packet
    */
-  void WavePhyTxBeginTrace (std::string context, Ptr<const Packet> p);
+  void WavePhyTxBeginTrace(std::string context, Ptr<const Packet> p);
   /**
    * WAVE Phy receive begin trace function
    *
    * \param context the context
    * \param p the packet
    */
-  void WavePhyRxBeginTrace (std::string context, Ptr<const Packet> p);
+  void WavePhyRxBeginTrace(std::string context, Ptr<const Packet> p);
   /**
    * LR-WPAN Phy receive begin trace function
    *
    * \param context the context
    * \param p the packet
    */
-  void LrWpanPhyTxBeginTrace (std::string context, Ptr<const Packet> p);
+  void LrWpanPhyTxBeginTrace(std::string context, Ptr<const Packet> p);
   /**
    * LR-WPAN Phy receive begin trace function
    *
    * \param context the context
    * \param p the packet
    */
-  void LrWpanPhyRxBeginTrace (std::string context, Ptr<const Packet> p);
+  void LrWpanPhyRxBeginTrace(std::string context, Ptr<const Packet> p);
   /**
    * WIMax transmit trace function
    * \param context the context
    * \param p the packet
    * \param m the MAC address
    */
-  void WimaxTxTrace (std::string context, Ptr<const Packet> p, const Mac48Address& m);
+  void WimaxTxTrace(std::string context, Ptr<const Packet> p, const Mac48Address& m);
   /**
    * WIMax receive trace function
    * \param context the context
    * \param p the packet
    * \param m the MAC address
    */
-  void WimaxRxTrace (std::string context, Ptr<const Packet> p, const Mac48Address& m);
+  void WimaxRxTrace(std::string context, Ptr<const Packet> p, const Mac48Address& m);
   /**
    * CSMA Phy transmit begin trace function
    * \param context the context
    * \param p the packet
    */
-  void CsmaPhyTxBeginTrace (std::string context, Ptr<const Packet> p);
+  void CsmaPhyTxBeginTrace(std::string context, Ptr<const Packet> p);
   /**
    * CSMA Phy transmit end trace function
    *
    * \param context the context
    * \param p the packet
    */
-  void CsmaPhyTxEndTrace (std::string context, Ptr<const Packet> p);
+  void CsmaPhyTxEndTrace(std::string context, Ptr<const Packet> p);
   /**
    * CSMA Phy receive end trace function
    *
    * \param context the context
    * \param p the packet
    */
-  void CsmaPhyRxEndTrace (std::string context, Ptr<const Packet> p);
+  void CsmaPhyRxEndTrace(std::string context, Ptr<const Packet> p);
   /**
    * CSMA MAC receive trace function
    *
    * \param context the context
    * \param p the packet
    */
-  void CsmaMacRxTrace (std::string context, Ptr<const Packet> p);
+  void CsmaMacRxTrace(std::string context, Ptr<const Packet> p);
   /**
    * LTE transmit trace function
    * \param context the context
    * \param p the packet
    * \param m the MAC address
    */
-  void LteTxTrace (std::string context, Ptr<const Packet> p, const Mac48Address& m);
+  void LteTxTrace(std::string context, Ptr<const Packet> p, const Mac48Address& m);
   /**
    * LTE receive trace function
    * \param context the context
    * \param p the packet
    * \param m the MAC address
    */
-  void LteRxTrace (std::string context, Ptr<const Packet> p, const Mac48Address& m);
+  void LteRxTrace(std::string context, Ptr<const Packet> p, const Mac48Address& m);
   /**
    * LTE Spectrum Phy transmit start function
    * \param context the context
    * \param pb the packet burst
    */
-  void LteSpectrumPhyTxStart (std::string context, Ptr<const PacketBurst> pb);
+  void LteSpectrumPhyTxStart(std::string context, Ptr<const PacketBurst> pb);
   /**
    * LTE Spectrum Phy receive start function
    * \param context the context
    * \param pb the packet burst
    */
-  void LteSpectrumPhyRxStart (std::string context, Ptr<const PacketBurst> pb);
+  void LteSpectrumPhyRxStart(std::string context, Ptr<const PacketBurst> pb);
   /**
    * UAN Phy gen transmit trace function
    * \param context the context
    * \param p the packet
    */
-  void UanPhyGenTxTrace (std::string context, Ptr<const Packet>);
+  void UanPhyGenTxTrace(std::string context, Ptr<const Packet>);
   /**
    * UAN Phy gen receive trace function
    * \param context the context
    * \param p the packet
    */
-  void UanPhyGenRxTrace (std::string context, Ptr<const Packet>);
+  void UanPhyGenRxTrace(std::string context, Ptr<const Packet>);
   /**
    * Remaining energy trace function
    * \param context the context
    * \param previousEnergy The previous energy
    * \param currentEnergy The current energy
    */
-  void RemainingEnergyTrace (std::string context, double previousEnergy, double currentEnergy);
+  void RemainingEnergyTrace(std::string context, double previousEnergy, double currentEnergy);
   /**
    * Generic wireless transmit trace function
    * \param context the context
    * \param p the packet
    * \param protocolType the protocol type
    */
-  void GenericWirelessTxTrace (std::string context, Ptr<const Packet> p, ProtocolType protocolType);
+  void GenericWirelessTxTrace(std::string context, Ptr<const Packet> p, ProtocolType protocolType);
   /**
    * Generic wireless receive trace function
    * \param context the context
    * \param p the packet
    * \param protocolType the protocol type
    */
-  void GenericWirelessRxTrace (std::string context, Ptr<const Packet> p, ProtocolType protocolType);
+  void GenericWirelessRxTrace(std::string context, Ptr<const Packet> p, ProtocolType protocolType);
 
   /// Connect callbacks function
-  void ConnectCallbacks ();
+  void ConnectCallbacks();
   /// Connect LTE function
-  void ConnectLte ();
+  void ConnectLte();
   /**
    * Connect LTE ue function
    * \param n the node
    * \param nd the device
    * \param devIndex the device index
    */
-  void ConnectLteUe (Ptr<Node> n, Ptr<LteUeNetDevice> nd, uint32_t devIndex);
+  void ConnectLteUe(Ptr<Node> n, Ptr<LteUeNetDevice> nd, uint32_t devIndex);
   /**
    * Connect LTE ENB function
    * \param n the node
    * \param nd the device
    * \param devIndex the device index
    */
-  void ConnectLteEnb (Ptr<Node> n, Ptr<LteEnbNetDevice> nd, uint32_t devIndex);
+  void ConnectLteEnb(Ptr<Node> n, Ptr<LteEnbNetDevice> nd, uint32_t devIndex);
 
   // ##### Mobility #####
   /**
@@ -1215,43 +1216,43 @@ private:
    * \param n the node
    * \returns the position vector
    */
-  Vector GetPosition (Ptr<Node> n);
+  Vector GetPosition(Ptr<Node> n);
   /**
    * Update position function
    * \param n the node
    * \returns the position vector
    */
-  Vector UpdatePosition (Ptr<Node> n);
+  Vector UpdatePosition(Ptr<Node> n);
   /**
    * Update position function
    * \param n the node
    * \param v the vector
    * \returns the position vector
    */
-  Vector UpdatePosition (Ptr<Node> n, Vector v);
+  Vector UpdatePosition(Ptr<Node> n, Vector v);
   /**
    * Update position function
    * \param ndev the device
    * \returns the position vector
    */
-  Vector UpdatePosition (Ptr<NetDevice> ndev);
+  Vector UpdatePosition(Ptr<NetDevice> ndev);
   /**
    * Node has moved function
    * \param n the node
    * \param newLocation the new location vector
    * \returns true if the node has moved
    */
-  bool NodeHasMoved (Ptr<Node> n, Vector newLocation);
+  bool NodeHasMoved(Ptr<Node> n, Vector newLocation);
   /**
    * Get moved nodes function
    * \returns the list of moved nodes
    */
-  std::vector<Ptr<Node>> GetMovedNodes ();
+  std::vector<Ptr<Node>> GetMovedNodes();
   /**
    * Mobility course change trace function
    * \param mob the mobility model
    */
-  void MobilityCourseChangeTrace (Ptr<const MobilityModel> mob);
+  void MobilityCourseChangeTrace(Ptr<const MobilityModel> mob);
 
   // ##### XML Helpers #####
 
@@ -1261,58 +1262,58 @@ private:
    * \param ipv4Address the IP address
    * \param channelType the channel type
    */
-  void WriteNonP2pLinkProperties (uint32_t id, std::string ipv4Address, std::string channelType);
+  void WriteNonP2pLinkProperties(uint32_t id, std::string ipv4Address, std::string channelType);
   /**
    * Write node update function
    * \param nodeId the node ID
    */
-  void WriteNodeUpdate (uint32_t nodeId);
+  void WriteNodeUpdate(uint32_t nodeId);
   /**
    * Output wireless packet transmit info
    * \param p the packet
    * \param pktInfo the packet info
    * \param animUid the UID
    */
-  void OutputWirelessPacketTxInfo (Ptr<const Packet> p, AnimPacketInfo& pktInfo, uint64_t animUid);
+  void OutputWirelessPacketTxInfo(Ptr<const Packet> p, AnimPacketInfo& pktInfo, uint64_t animUid);
   /**
    * Output wireless packet receive info
    * \param p the packet
    * \param pktInfo the packet info
    * \param animUid the UID
    */
-  void OutputWirelessPacketRxInfo (Ptr<const Packet> p, AnimPacketInfo& pktInfo, uint64_t animUid);
+  void OutputWirelessPacketRxInfo(Ptr<const Packet> p, AnimPacketInfo& pktInfo, uint64_t animUid);
   /**
    * Output CSMA packet function
    * \param p the packet
    * \param pktInfo the packet info
    */
-  void OutputCsmaPacket (Ptr<const Packet> p, AnimPacketInfo& pktInfo);
+  void OutputCsmaPacket(Ptr<const Packet> p, AnimPacketInfo& pktInfo);
   /// Write link properties function
-  void WriteLinkProperties ();
+  void WriteLinkProperties();
   /// Write IPv4 Addresses function
-  void WriteIpv4Addresses ();
+  void WriteIpv4Addresses();
   /// Write IPv6 Addresses function
-  void WriteIpv6Addresses ();
+  void WriteIpv6Addresses();
   /// Write nodes function
-  void WriteNodes ();
+  void WriteNodes();
   /// Write node colors function
-  void WriteNodeColors ();
+  void WriteNodeColors();
   /// Write node sizes function
-  void WriteNodeSizes ();
+  void WriteNodeSizes();
   /// Write node energies function
-  void WriteNodeEnergies ();
+  void WriteNodeEnergies();
   /**
    * Write XML anim function
    * \param routing the routing
    */
-  void WriteXmlAnim (bool routing = false);
+  void WriteXmlAnim(bool routing = false);
   /**
    * Write XML update node position function
    * \param nodeId the node ID
    * \param x the X position
    * \param y the Y position
    */
-  void WriteXmlUpdateNodePosition (uint32_t nodeId, double x, double y);
+  void WriteXmlUpdateNodePosition(uint32_t nodeId, double x, double y);
   /**
    * Write XML update node color function
    * \param nodeId the node ID
@@ -1320,46 +1321,45 @@ private:
    * \param g the green color
    * \param b the blue color
    */
-  void WriteXmlUpdateNodeColor (uint32_t nodeId, uint8_t r, uint8_t g, uint8_t b);
+  void WriteXmlUpdateNodeColor(uint32_t nodeId, uint8_t r, uint8_t g, uint8_t b);
   /**
    * Write XML update node description function
    * \param nodeId the node ID
    */
-  void WriteXmlUpdateNodeDescription (uint32_t nodeId);
+  void WriteXmlUpdateNodeDescription(uint32_t nodeId);
   /**
    * Write XML update node size function
    * \param nodeId the node ID
    * \param width the width
    * \param height the height
    */
-  void WriteXmlUpdateNodeSize (uint32_t nodeId, double width, double height);
+  void WriteXmlUpdateNodeSize(uint32_t nodeId, double width, double height);
   /**
    * Write XML add resource function
    * \param resourceId the resource ID
    * \param resourcePath the resource path
    */
-  void WriteXmlAddResource (uint32_t resourceId, std::string resourcePath);
+  void WriteXmlAddResource(uint32_t resourceId, std::string resourcePath);
   /**
    * Write XML add node counter function
    * \param counterId the counter ID
    * \param counterName the counter name
    * \param counterType the counter type
    */
-  void
-  WriteXmlAddNodeCounter (uint32_t counterId, std::string counterName, CounterType counterType);
+  void WriteXmlAddNodeCounter(uint32_t counterId, std::string counterName, CounterType counterType);
   /**
    * Write XML update node image function
    * \param nodeId the node ID
    * \param resourceId the resource ID
    */
-  void WriteXmlUpdateNodeImage (uint32_t nodeId, uint32_t resourceId);
+  void WriteXmlUpdateNodeImage(uint32_t nodeId, uint32_t resourceId);
   /**
    * Write XML update node counter function
    * \param counterId the counter ID
    * \param nodeId the node ID
    * \param value the node counter value
    */
-  void WriteXmlUpdateNodeCounter (uint32_t counterId, uint32_t nodeId, double value);
+  void WriteXmlUpdateNodeCounter(uint32_t counterId, uint32_t nodeId, double value);
   /**
    * Write XML node function
    * \param id the ID
@@ -1367,21 +1367,21 @@ private:
    * \param locX the x location
    * \param locY the y location
    */
-  void WriteXmlNode (uint32_t id, uint32_t sysId, double locX, double locY);
+  void WriteXmlNode(uint32_t id, uint32_t sysId, double locX, double locY);
   /**
    * Write XML link counter function
    * \param fromId the from device
    * \param toLp the to device
    * \param toId the to ID
    */
-  void WriteXmlLink (uint32_t fromId, uint32_t toLp, uint32_t toId);
+  void WriteXmlLink(uint32_t fromId, uint32_t toLp, uint32_t toId);
   /**
    * Write XML update link counter function
    * \param fromId the from device
    * \param toId the to device
    * \param linkDescription the link description
    */
-  void WriteXmlUpdateLink (uint32_t fromId, uint32_t toId, std::string linkDescription);
+  void WriteXmlUpdateLink(uint32_t fromId, uint32_t toId, std::string linkDescription);
   /**
    * Write XMLP function
    * \param pktType the packet type
@@ -1393,14 +1393,14 @@ private:
    * \param lbRx the LB receive
    * \param metaInfo the meta info
    */
-  void WriteXmlP (std::string pktType,
-                  uint32_t fId,
-                  double fbTx,
-                  double lbTx,
-                  uint32_t tId,
-                  double fbRx,
-                  double lbRx,
-                  std::string metaInfo = "");
+  void WriteXmlP(std::string pktType,
+                 uint32_t fId,
+                 double fbTx,
+                 double lbTx,
+                 uint32_t tId,
+                 double fbRx,
+                 double lbRx,
+                 std::string metaInfo = "");
   /**
    * Write XMLP function
    * \param animUid the UID
@@ -1409,7 +1409,7 @@ private:
    * \param fbTx the FB transmit
    * \param lbTx the LB transmit
    */
-  void WriteXmlP (uint64_t animUid, std::string pktType, uint32_t fId, double fbTx, double lbTx);
+  void WriteXmlP(uint64_t animUid, std::string pktType, uint32_t fId, double fbTx, double lbTx);
   /**
    * Write XMLP Ref function
    * \param animUid the UID
@@ -1417,33 +1417,33 @@ private:
    * \param fbTx the FB transmit
    * \param metaInfo the meta info
    */
-  void WriteXmlPRef (uint64_t animUid, uint32_t fId, double fbTx, std::string metaInfo = "");
+  void WriteXmlPRef(uint64_t animUid, uint32_t fId, double fbTx, std::string metaInfo = "");
   /**
    * Write XML close function
    * \param name the name
    * \param routing true if routing
    */
-  void WriteXmlClose (std::string name, bool routing = false);
+  void WriteXmlClose(std::string name, bool routing = false);
   /**
    * Write XML non P2P link properties function
    * \param id the ID
    * \param ipAddress the IP address
    * \param channelType the channel type
    */
-  void WriteXmlNonP2pLinkProperties (uint32_t id, std::string ipAddress, std::string channelType);
+  void WriteXmlNonP2pLinkProperties(uint32_t id, std::string ipAddress, std::string channelType);
   /**
    * Write XML routing function
    * \param id the ID
    * \param routingInfo the routing info
    */
-  void WriteXmlRouting (uint32_t id, std::string routingInfo);
+  void WriteXmlRouting(uint32_t id, std::string routingInfo);
   /**
    * Write XMLRP function
    * \param nodeId the node ID
    * \param destination the destination
    * \param rpElements the route path elements
    */
-  void WriteXmlRp (uint32_t nodeId, std::string destination, Ipv4RoutePathElements rpElements);
+  void WriteXmlRp(uint32_t nodeId, std::string destination, Ipv4RoutePathElements rpElements);
   /**
    * Write XML update background function
    * \param fileName the file name
@@ -1453,24 +1453,24 @@ private:
    * \param scaleY the Y scale
    * \param opacity the opacity
    */
-  void WriteXmlUpdateBackground (std::string fileName,
-                                 double x,
-                                 double y,
-                                 double scaleX,
-                                 double scaleY,
-                                 double opacity);
+  void WriteXmlUpdateBackground(std::string fileName,
+                                double x,
+                                double y,
+                                double scaleX,
+                                double scaleY,
+                                double opacity);
   /**
    * Write XML Ipv4 addresses function
    * \param nodeId the node ID
    * \param ipv4Addresses the list of Ipv4 addresses
    */
-  void WriteXmlIpv4Addresses (uint32_t nodeId, std::vector<std::string> ipv4Addresses);
+  void WriteXmlIpv4Addresses(uint32_t nodeId, std::vector<std::string> ipv4Addresses);
   /**
    * Write XML Ipv6 addresses function
    * \param nodeId the node ID
    * \param ipv6Addresses the list of Ipv6 addresses
    */
-  void WriteXmlIpv6Addresses (uint32_t nodeId, std::vector<std::string> ipv6Addresses);
+  void WriteXmlIpv6Addresses(uint32_t nodeId, std::vector<std::string> ipv6Addresses);
 };
 
 /**
@@ -1492,56 +1492,56 @@ public:
    * \returns Type Id
    *
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
   /**
    * \brief Get Instance Type Id
    * \returns Type Id
    *
    */
-  virtual TypeId GetInstanceTypeId (void) const;
+  virtual TypeId GetInstanceTypeId(void) const;
 
   /**
    * \brief Get Serialized Size
    * \returns Serialized Size (i.e size of uint64_t)
    *
    */
-  virtual uint32_t GetSerializedSize (void) const;
+  virtual uint32_t GetSerializedSize(void) const;
 
   /**
    * \brief Serialize function
    * \param i Tag Buffer
    *
    */
-  virtual void Serialize (TagBuffer i) const;
+  virtual void Serialize(TagBuffer i) const;
 
   /**
    * \brief Deserialize function
    * \param i Tag Buffer
    *
    */
-  virtual void Deserialize (TagBuffer i);
+  virtual void Deserialize(TagBuffer i);
 
   /**
    * \brief Print tag info
    * \param os Reference of ostream object
    *
    */
-  virtual void Print (std::ostream& os) const;
+  virtual void Print(std::ostream& os) const;
 
   /**
    * \brief Set global Uid in tag
    * \param AnimUid global Uid
    *
    */
-  void Set (uint64_t AnimUid);
+  void Set(uint64_t AnimUid);
 
   /**
    * \brief Get Uid in tag
    * \returns Uid in tag
    *
    */
-  uint64_t Get (void) const;
+  uint64_t Get(void) const;
 
 private:
   uint64_t m_AnimUid; ///< the UID

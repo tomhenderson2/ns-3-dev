@@ -40,7 +40,7 @@ using namespace ns3;
 class LteDownlinkPowerControlTestSuite : public TestSuite
 {
 public:
-  LteDownlinkPowerControlTestSuite ();
+  LteDownlinkPowerControlTestSuite();
 
   /**
    * \brief Calculate RB transmit power function
@@ -48,7 +48,7 @@ public:
    * \param pa the PA
    * \returns RB transmit power
    */
-  double CalculateRbTxPower (double txPower, uint8_t pa);
+  double CalculateRbTxPower(double txPower, uint8_t pa);
 };
 
 /**
@@ -72,17 +72,17 @@ public:
    * \param activeRbs
    * \param expected the expected Tx Power Spectral Density
    */
-  LteDownlinkPowerControlSpectrumValueTestCase (std::string name,
-                                                uint16_t earfcn,
-                                                uint16_t bw,
-                                                double powerTx,
-                                                std::map<int, double> powerTxMap,
-                                                std::vector<int> activeRbs,
-                                                SpectrumValue& expected);
-  virtual ~LteDownlinkPowerControlSpectrumValueTestCase ();
+  LteDownlinkPowerControlSpectrumValueTestCase(std::string name,
+                                               uint16_t earfcn,
+                                               uint16_t bw,
+                                               double powerTx,
+                                               std::map<int, double> powerTxMap,
+                                               std::vector<int> activeRbs,
+                                               SpectrumValue& expected);
+  virtual ~LteDownlinkPowerControlSpectrumValueTestCase();
 
 private:
-  virtual void DoRun (void);
+  virtual void DoRun(void);
   Ptr<SpectrumValue> m_actual;   ///< actual Tx Power Spectral Density
   Ptr<SpectrumValue> m_expected; ///< expected Tx Power Spectral Density
 };
@@ -105,11 +105,11 @@ public:
    * \param pa
    * \param name the reference name
    */
-  LteDownlinkPowerControlTestCase (bool changePower, uint8_t pa, std::string name);
-  virtual ~LteDownlinkPowerControlTestCase ();
+  LteDownlinkPowerControlTestCase(bool changePower, uint8_t pa, std::string name);
+  virtual ~LteDownlinkPowerControlTestCase();
 
 private:
-  virtual void DoRun (void);
+  virtual void DoRun(void);
 
   bool m_changePdschConfigDedicated;                      ///< PDSCH config dedicated change
   LteRrcSap::PdschConfigDedicated m_pdschConfigDedicated; ///< PDSCH config dedicated
@@ -133,8 +133,8 @@ public:
    * \param useIdealRrc if true use ideal RRC
    * \param name the reference name
    */
-  LteDownlinkPowerControlRrcConnectionReconfigurationTestCase (bool useIdealRrc, std::string name);
-  virtual ~LteDownlinkPowerControlRrcConnectionReconfigurationTestCase ();
+  LteDownlinkPowerControlRrcConnectionReconfigurationTestCase(bool useIdealRrc, std::string name);
+  virtual ~LteDownlinkPowerControlRrcConnectionReconfigurationTestCase();
 
   /**
    * \brief Connection Reconfiguration ENB
@@ -144,8 +144,10 @@ public:
    * \param cellid the cell ID
    * \param rnti the RNTI
    */
-  void
-  ConnectionReconfigurationEnb (std::string context, uint64_t imsi, uint16_t cellid, uint16_t rnti);
+  void ConnectionReconfigurationEnb(std::string context,
+                                    uint64_t imsi,
+                                    uint16_t cellid,
+                                    uint16_t rnti);
 
   /**
    * \brief Connection Reconfiguration UE
@@ -155,8 +157,10 @@ public:
    * \param cellid the cell ID
    * \param rnti the RNTI
    */
-  void
-  ConnectionReconfigurationUe (std::string context, uint64_t imsi, uint16_t cellid, uint16_t rnti);
+  void ConnectionReconfigurationUe(std::string context,
+                                   uint64_t imsi,
+                                   uint16_t cellid,
+                                   uint16_t rnti);
 
   /**
    * \brief Change PDSCH config dedicated
@@ -164,10 +168,10 @@ public:
    * \param rnti the RNTI
    * \param pa the PA
    */
-  void ChangePdschConfigDedicated (uint16_t rnti, uint8_t pa);
+  void ChangePdschConfigDedicated(uint16_t rnti, uint8_t pa);
 
 private:
-  virtual void DoRun (void);
+  virtual void DoRun(void);
   bool m_useIdealRrc; ///< use ideal RRC?
 
   bool m_changePdschConfigDedicatedTriggered;   ///< change PDSCH config dedicated triggered?

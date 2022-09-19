@@ -68,16 +68,16 @@ public:
    * \brief Get the type ID.
    * \return The object TypeId.
    */
-  static TypeId GetTypeId (void);
-  VirtualNetDevice ();
+  static TypeId GetTypeId(void);
+  VirtualNetDevice();
 
-  virtual ~VirtualNetDevice ();
+  virtual ~VirtualNetDevice();
 
   /**
    * \brief Set the user callback to be called when a L2 packet is to be transmitted
    * \param transmitCb the new transmit callback
    */
-  void SetSendCallback (SendCallback transmitCb);
+  void SetSendCallback(SendCallback transmitCb);
 
   /**
    * \brief Configure whether the virtual device needs ARP
@@ -86,7 +86,7 @@ public:
    * by the NeedsArp() method.  The method IsBroadcast() will also
    * return this value.
    */
-  void SetNeedsArp (bool needsArp);
+  void SetNeedsArp(bool needsArp);
 
   /**
    * \brief Configure whether the virtual device is point-to-point
@@ -94,20 +94,20 @@ public:
    * \param isPointToPoint the value that should be returned by the
    * IsPointToPoint method for this instance.
    */
-  void SetIsPointToPoint (bool isPointToPoint);
+  void SetIsPointToPoint(bool isPointToPoint);
 
   /**
    * \brief Configure whether the virtual device supports SendFrom
    * \param supportsSendFrom true if the device supports SendFrom
    */
-  void SetSupportsSendFrom (bool supportsSendFrom);
+  void SetSupportsSendFrom(bool supportsSendFrom);
 
   /**
    * \brief Configure the reported MTU for the virtual device.
    * \param mtu MTU value to set
    * \return whether the MTU value was within legal bounds
    */
-  bool SetMtu (const uint16_t mtu);
+  bool SetMtu(const uint16_t mtu);
 
   /**
    * \param packet packet sent from below up to Network Device
@@ -120,42 +120,42 @@ public:
    * Forward a "virtually received" packet up
    * the node's protocol stack.
    */
-  bool Receive (Ptr<Packet> packet,
-                uint16_t protocol,
-                const Address& source,
-                const Address& destination,
-                PacketType packetType);
+  bool Receive(Ptr<Packet> packet,
+               uint16_t protocol,
+               const Address& source,
+               const Address& destination,
+               PacketType packetType);
 
   // inherited from NetDevice base class.
-  virtual void SetIfIndex (const uint32_t index);
-  virtual uint32_t GetIfIndex (void) const;
-  virtual Ptr<Channel> GetChannel (void) const;
-  virtual void SetAddress (Address address);
-  virtual Address GetAddress (void) const;
-  virtual uint16_t GetMtu (void) const;
-  virtual bool IsLinkUp (void) const;
-  virtual void AddLinkChangeCallback (Callback<void> callback);
-  virtual bool IsBroadcast (void) const;
-  virtual Address GetBroadcast (void) const;
-  virtual bool IsMulticast (void) const;
-  virtual Address GetMulticast (Ipv4Address multicastGroup) const;
-  virtual Address GetMulticast (Ipv6Address addr) const;
-  virtual bool IsPointToPoint (void) const;
-  virtual bool Send (Ptr<Packet> packet, const Address& dest, uint16_t protocolNumber);
-  virtual bool SendFrom (Ptr<Packet> packet,
-                         const Address& source,
-                         const Address& dest,
-                         uint16_t protocolNumber);
-  virtual Ptr<Node> GetNode (void) const;
-  virtual void SetNode (Ptr<Node> node);
-  virtual bool NeedsArp (void) const;
-  virtual void SetReceiveCallback (NetDevice::ReceiveCallback cb);
-  virtual void SetPromiscReceiveCallback (NetDevice::PromiscReceiveCallback cb);
-  virtual bool SupportsSendFrom () const;
-  virtual bool IsBridge (void) const;
+  virtual void SetIfIndex(const uint32_t index);
+  virtual uint32_t GetIfIndex(void) const;
+  virtual Ptr<Channel> GetChannel(void) const;
+  virtual void SetAddress(Address address);
+  virtual Address GetAddress(void) const;
+  virtual uint16_t GetMtu(void) const;
+  virtual bool IsLinkUp(void) const;
+  virtual void AddLinkChangeCallback(Callback<void> callback);
+  virtual bool IsBroadcast(void) const;
+  virtual Address GetBroadcast(void) const;
+  virtual bool IsMulticast(void) const;
+  virtual Address GetMulticast(Ipv4Address multicastGroup) const;
+  virtual Address GetMulticast(Ipv6Address addr) const;
+  virtual bool IsPointToPoint(void) const;
+  virtual bool Send(Ptr<Packet> packet, const Address& dest, uint16_t protocolNumber);
+  virtual bool SendFrom(Ptr<Packet> packet,
+                        const Address& source,
+                        const Address& dest,
+                        uint16_t protocolNumber);
+  virtual Ptr<Node> GetNode(void) const;
+  virtual void SetNode(Ptr<Node> node);
+  virtual bool NeedsArp(void) const;
+  virtual void SetReceiveCallback(NetDevice::ReceiveCallback cb);
+  virtual void SetPromiscReceiveCallback(NetDevice::PromiscReceiveCallback cb);
+  virtual bool SupportsSendFrom() const;
+  virtual bool IsBridge(void) const;
 
 protected:
-  virtual void DoDispose (void);
+  virtual void DoDispose(void);
 
 private:
   Address m_myAddress;                                     //!< MAC address

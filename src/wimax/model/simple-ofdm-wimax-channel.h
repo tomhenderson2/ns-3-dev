@@ -45,8 +45,8 @@ class SimpleOfdmWimaxPhy;
 class SimpleOfdmWimaxChannel : public WimaxChannel
 {
 public:
-  SimpleOfdmWimaxChannel (void);
-  ~SimpleOfdmWimaxChannel (void);
+  SimpleOfdmWimaxChannel(void);
+  ~SimpleOfdmWimaxChannel(void);
 
   /// PropModel enumeration
   enum PropModel
@@ -61,13 +61,13 @@ public:
    * Register this type.
    * \return The TypeId.
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
   /**
    * \brief Creates a channel and sets the propagation model
    * \param propModel the propagation model to use
    */
-  SimpleOfdmWimaxChannel (PropModel propModel);
+  SimpleOfdmWimaxChannel(PropModel propModel);
 
   /**
    * \brief Sends a dummy fec block to all connected physical devices
@@ -82,21 +82,21 @@ public:
    * \param txPowerDbm the transmission power
    * \param burst the packet burst to send
    */
-  void Send (Time BlockTime,
-             uint32_t burstSize,
-             Ptr<WimaxPhy> phy,
-             bool isFirstBlock,
-             bool isLastBlock,
-             uint64_t frequency,
-             WimaxPhy::ModulationType modulationType,
-             uint8_t direction,
-             double txPowerDbm,
-             Ptr<PacketBurst> burst);
+  void Send(Time BlockTime,
+            uint32_t burstSize,
+            Ptr<WimaxPhy> phy,
+            bool isFirstBlock,
+            bool isLastBlock,
+            uint64_t frequency,
+            WimaxPhy::ModulationType modulationType,
+            uint8_t direction,
+            double txPowerDbm,
+            Ptr<PacketBurst> burst);
   /**
    * \brief sets the propagation model
    * \param propModel the propagation model to used
    */
-  void SetPropagationModel (PropModel propModel);
+  void SetPropagationModel(PropModel propModel);
 
   /**
    * Assign a fixed random variable stream number to the random variables
@@ -106,32 +106,32 @@ public:
    * \param stream first stream index to use
    * \return the number of stream indices assigned by this model
    */
-  int64_t AssignStreams (int64_t stream);
+  int64_t AssignStreams(int64_t stream);
 
 private:
   /**
    * Attach functiion
    * \param phy the phy layer
    */
-  void DoAttach (Ptr<WimaxPhy> phy);
+  void DoAttach(Ptr<WimaxPhy> phy);
   std::list<Ptr<SimpleOfdmWimaxPhy>> m_phyList; ///< phy list
   /**
    * Get number of devices function
    * \returns the number of devices
    */
-  std::size_t DoGetNDevices (void) const;
+  std::size_t DoGetNDevices(void) const;
   /**
    * End send dummy block function
    * \param rxphy the Ptr<SimpleOfdmWimaxPhy>
    * \param param the simpleOfdmSendParam *
    */
-  void EndSendDummyBlock (Ptr<SimpleOfdmWimaxPhy> rxphy, simpleOfdmSendParam* param);
+  void EndSendDummyBlock(Ptr<SimpleOfdmWimaxPhy> rxphy, simpleOfdmSendParam* param);
   /**
    * Get device function
    * \param i the device index
    * \returns the device
    */
-  Ptr<NetDevice> DoGetDevice (std::size_t i) const;
+  Ptr<NetDevice> DoGetDevice(std::size_t i) const;
   Ptr<PropagationLossModel> m_loss; ///< loss
 };
 

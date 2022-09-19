@@ -52,34 +52,34 @@ public:
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
-  DhcpClient ();
-  virtual ~DhcpClient ();
+  DhcpClient();
+  virtual ~DhcpClient();
 
   /**
    * \brief Constructor
    * \param netDevice the NetDevice DHCP should work on
    */
-  DhcpClient (Ptr<NetDevice> netDevice);
+  DhcpClient(Ptr<NetDevice> netDevice);
 
   /**
    * \brief Get the the NetDevice DHCP should work on
    * \return the NetDevice DHCP should work on
    */
-  Ptr<NetDevice> GetDhcpClientNetDevice (void);
+  Ptr<NetDevice> GetDhcpClientNetDevice(void);
 
   /**
    * \brief Set the NetDevice DHCP should work on
    * \param netDevice the NetDevice DHCP should work on
    */
-  void SetDhcpClientNetDevice (Ptr<NetDevice> netDevice);
+  void SetDhcpClientNetDevice(Ptr<NetDevice> netDevice);
 
   /**
    * \brief Get the IPv4Address of current DHCP server
    * \return Ipv4Address of current DHCP server
    */
-  Ipv4Address GetDhcpServer (void);
+  Ipv4Address GetDhcpServer(void);
 
   /**
    * Assign a fixed random variable stream number to the random variables
@@ -89,10 +89,10 @@ public:
    * \param stream First stream index to use
    * \return the number of stream indices assigned by this model
    */
-  int64_t AssignStreams (int64_t stream);
+  int64_t AssignStreams(int64_t stream);
 
 protected:
-  virtual void DoDispose (void);
+  virtual void DoDispose(void);
 
 private:
   /// client states
@@ -108,44 +108,44 @@ private:
   /*
    * \brief Starts the DHCP client application
    */
-  virtual void StartApplication (void);
+  virtual void StartApplication(void);
 
   /*
    * \brief Stops the DHCP client application
    */
-  virtual void StopApplication (void);
+  virtual void StopApplication(void);
 
   /**
    * \brief Handles changes in LinkState
    */
-  void LinkStateHandler (void);
+  void LinkStateHandler(void);
 
   /**
    * \brief Handles incoming packets from the network
    * \param socket Socket bound to port 68 of the DHCP client
    */
-  void NetHandler (Ptr<Socket> socket);
+  void NetHandler(Ptr<Socket> socket);
 
   /**
    * \brief Sends DHCP DISCOVER and changes the client state to WAIT_OFFER
    */
-  void Boot (void);
+  void Boot(void);
 
   /**
    * \brief Stores DHCP offers in m_offerList
    * \param header DhcpHeader of the DHCP OFFER message
    */
-  void OfferHandler (DhcpHeader header);
+  void OfferHandler(DhcpHeader header);
 
   /**
    * \brief Selects an OFFER from m_offerList
    */
-  void Select (void);
+  void Select(void);
 
   /**
    * \brief Sends the DHCP REQUEST message and changes the client state to WAIT_ACK
    */
-  void Request (void);
+  void Request(void);
 
   /**
    * \brief Receives the DHCP ACK and configures IP address of the client.
@@ -153,12 +153,12 @@ private:
    * \param header DhcpHeader of the DHCP ACK message
    * \param from   Address of DHCP server that sent the DHCP ACK
    */
-  void AcceptAck (DhcpHeader header, Address from);
+  void AcceptAck(DhcpHeader header, Address from);
 
   /**
    * \brief Remove the current DHCP information and restart the process
    */
-  void RemoveAndStart ();
+  void RemoveAndStart();
 
   uint8_t m_state;              //!< State of the DHCP client
   bool m_firstBoot;             //!< First boot (used to add the link state change callback)

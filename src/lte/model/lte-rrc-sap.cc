@@ -23,11 +23,11 @@
 namespace ns3
 {
 
-LteRrcSap::~LteRrcSap ()
+LteRrcSap::~LteRrcSap()
 {
 }
 
-LteRrcSap::ReportConfigEutra::ReportConfigEutra ()
+LteRrcSap::ReportConfigEutra::ReportConfigEutra()
 {
   triggerType = EVENT;
   eventId = EVENT_A1;

@@ -38,7 +38,7 @@ public:
    * Register this type.
    * \return The TypeId.
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
   /**
    * Compute the noise power at a given frequency.
@@ -46,12 +46,12 @@ public:
    * \param fKhz Frequency in kHz.
    * \return Noise power in dB re 1uPa/Hz.
    */
-  virtual double GetNoiseDbHz (double fKhz) const = 0;
+  virtual double GetNoiseDbHz(double fKhz) const = 0;
 
   /** Clear all pointer references. */
-  virtual void Clear (void);
+  virtual void Clear(void);
 
-  virtual void DoDispose (void);
+  virtual void DoDispose(void);
 
 }; // class UanNoiseModel
 

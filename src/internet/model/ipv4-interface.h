@@ -59,45 +59,45 @@ public:
    * \brief Get the type ID
    * \return type ID
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
-  Ipv4Interface ();
-  virtual ~Ipv4Interface ();
+  Ipv4Interface();
+  virtual ~Ipv4Interface();
 
   // Delete copy constructor and assignment operator to avoid misuse
-  Ipv4Interface (const Ipv4Interface&) = delete;
-  Ipv4Interface& operator= (const Ipv4Interface&) = delete;
+  Ipv4Interface(const Ipv4Interface&) = delete;
+  Ipv4Interface& operator=(const Ipv4Interface&) = delete;
 
   /**
    * \brief Set node associated with interface.
    * \param node node
    */
-  void SetNode (Ptr<Node> node);
+  void SetNode(Ptr<Node> node);
   /**
    * \brief Set the NetDevice.
    * \param device NetDevice
    */
-  void SetDevice (Ptr<NetDevice> device);
+  void SetDevice(Ptr<NetDevice> device);
   /**
    * \brief Set the TrafficControlLayer.
    * \param tc TrafficControlLayer object
    */
-  void SetTrafficControl (Ptr<TrafficControlLayer> tc);
+  void SetTrafficControl(Ptr<TrafficControlLayer> tc);
   /**
    * \brief Set ARP cache used by this interface
    * \param arpCache the ARP cache
    */
-  void SetArpCache (Ptr<ArpCache> arpCache);
+  void SetArpCache(Ptr<ArpCache> arpCache);
 
   /**
    * \returns the underlying NetDevice. This method cannot return zero.
    */
-  Ptr<NetDevice> GetDevice (void) const;
+  Ptr<NetDevice> GetDevice(void) const;
 
   /**
    * \return ARP cache used by this interface
    */
-  Ptr<ArpCache> GetArpCache () const;
+  Ptr<ArpCache> GetArpCache() const;
 
   /**
    * \param metric configured routing metric (cost) of this interface
@@ -106,7 +106,7 @@ public:
    * out.  It is used by ns-3 global routing, but other routing daemons
    * choose to ignore it.
    */
-  void SetMetric (uint16_t metric);
+  void SetMetric(uint16_t metric);
 
   /**
    * \returns configured routing metric (cost) of this interface
@@ -115,7 +115,7 @@ public:
    * out.  It is used by ns-3 global routing, but other routing daemons
    * may choose to ignore it.
    */
-  uint16_t GetMetric (void) const;
+  uint16_t GetMetric(void) const;
 
   /**
    * These are IP interface states and may be distinct from
@@ -125,32 +125,32 @@ public:
   /**
    * \returns true if this interface is enabled, false otherwise.
    */
-  bool IsUp (void) const;
+  bool IsUp(void) const;
 
   /**
    * \returns true if this interface is disabled, false otherwise.
    */
-  bool IsDown (void) const;
+  bool IsDown(void) const;
 
   /**
    * Enable this interface
    */
-  void SetUp (void);
+  void SetUp(void);
 
   /**
    * Disable this interface
    */
-  void SetDown (void);
+  void SetDown(void);
 
   /**
    * \returns true if this interface is enabled for IP forwarding of input datagrams
    */
-  bool IsForwarding (void) const;
+  bool IsForwarding(void) const;
 
   /**
    * \param val Whether to enable or disable IP forwarding for input datagrams
    */
-  void SetForwarding (bool val);
+  void SetForwarding(bool val);
 
   /**
    * \param p packet to send
@@ -160,30 +160,30 @@ public:
    * This method will eventually call the private
    * SendTo method which must be implemented by subclasses.
    */
-  void Send (Ptr<Packet> p, const Ipv4Header& hdr, Ipv4Address dest);
+  void Send(Ptr<Packet> p, const Ipv4Header& hdr, Ipv4Address dest);
 
   /**
    * \param address The Ipv4InterfaceAddress to add to the interface
    * \returns true if succeeded
    */
-  bool AddAddress (Ipv4InterfaceAddress address);
+  bool AddAddress(Ipv4InterfaceAddress address);
 
   /**
    * \param index Index of Ipv4InterfaceAddress to return
    * \returns The Ipv4InterfaceAddress address whose index is i
    */
-  Ipv4InterfaceAddress GetAddress (uint32_t index) const;
+  Ipv4InterfaceAddress GetAddress(uint32_t index) const;
 
   /**
    * \returns the number of Ipv4InterfaceAddress stored on this interface
    */
-  uint32_t GetNAddresses (void) const;
+  uint32_t GetNAddresses(void) const;
 
   /**
    * \param index Index of Ipv4InterfaceAddress to remove
    * \returns The Ipv4InterfaceAddress address whose index is index
    */
-  Ipv4InterfaceAddress RemoveAddress (uint32_t index);
+  Ipv4InterfaceAddress RemoveAddress(uint32_t index);
 
   /**
    * \brief Remove the given Ipv4 address from the interface.
@@ -192,16 +192,16 @@ public:
    * \returns The null interface address if the interface did not contain the
    * address or if loopback address was passed as argument
    */
-  Ipv4InterfaceAddress RemoveAddress (Ipv4Address address);
+  Ipv4InterfaceAddress RemoveAddress(Ipv4Address address);
 
 protected:
-  virtual void DoDispose (void);
+  virtual void DoDispose(void);
 
 private:
   /**
    * \brief Initialize interface.
    */
-  void DoSetup (void);
+  void DoSetup(void);
 
   /**
    * \brief Container for the Ipv4InterfaceAddresses.

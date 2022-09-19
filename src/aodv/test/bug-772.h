@@ -48,8 +48,8 @@ public:
    * \param size                Number of nodes in the chain
    * \param time                Simulation time
    */
-  Bug772ChainTest (const char* const prefix, const char* const proto, Time time, uint32_t size);
-  ~Bug772ChainTest ();
+  Bug772ChainTest(const char* const prefix, const char* const proto, Time time, uint32_t size);
+  ~Bug772ChainTest();
 
 private:
   /// \internal It is important to have pointers here
@@ -69,18 +69,18 @@ private:
   const uint16_t m_port;
 
   /// Create test topology
-  void CreateNodes ();
+  void CreateNodes();
   /// Create devices, install TCP/IP stack and applications
-  void CreateDevices ();
+  void CreateDevices();
   /// Compare traces with reference ones
-  void CheckResults ();
+  void CheckResults();
   /// Go
-  void DoRun ();
+  void DoRun();
   /**
    * Receive data function
    * \param socket the socket to receive from
    */
-  void HandleRead (Ptr<Socket> socket);
+  void HandleRead(Ptr<Socket> socket);
 
   /// Receiving socket
   Ptr<Socket> m_recvSocket;
@@ -94,7 +94,7 @@ private:
    * Send data
    * \param socket the sending socket
    */
-  void SendData (Ptr<Socket> socket);
+  void SendData(Ptr<Socket> socket);
 };
 
 #endif /* BUG_772_H */

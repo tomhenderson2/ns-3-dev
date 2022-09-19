@@ -37,24 +37,22 @@ namespace ns3
  * ns3::BreakpointFallback function implementation.
  */
 
-NS_LOG_COMPONENT_DEFINE ("Breakpoint");
+NS_LOG_COMPONENT_DEFINE("Breakpoint");
 
 #if defined(HAVE_SIGNAL_H) && defined(SIGTRAP)
 
-void
-BreakpointFallback (void)
+void BreakpointFallback(void)
 {
-  NS_LOG_FUNCTION_NOARGS ();
+  NS_LOG_FUNCTION_NOARGS();
 
-  raise (SIGTRAP);
+  raise(SIGTRAP);
 }
 
 #else
 
-void
-BreakpointFallback (void)
+void BreakpointFallback(void)
 {
-  NS_LOG_FUNCTION_NOARGS ();
+  NS_LOG_FUNCTION_NOARGS();
 
   int* a = 0;
   /**
@@ -63,9 +61,9 @@ BreakpointFallback (void)
    * subsequent segfault.
    */
   if (a == 0)
-    {
-      *a = 0;
-    }
+  {
+    *a = 0;
+  }
 }
 
 #endif // HAVE_SIGNAL_H

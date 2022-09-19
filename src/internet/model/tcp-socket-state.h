@@ -48,13 +48,13 @@ public:
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
   /**
    * \brief TcpSocketState Constructor
    */
-  TcpSocketState ()
-      : Object ()
+  TcpSocketState()
+      : Object()
   {
   }
 
@@ -62,7 +62,7 @@ public:
    * \brief Copy constructor.
    * \param other object to copy.
    */
-  TcpSocketState (const TcpSocketState& other);
+  TcpSocketState(const TcpSocketState& other);
 
   /**
    * \brief Definition of the Congestion state machine
@@ -168,70 +168,65 @@ public:
   static const char* const EcnStateName[TcpSocketState::ECN_CWR_SENT + 1];
 
   // Congestion control
-  TracedValue<uint32_t> m_cWnd{ 0 }; //!< Congestion window
+  TracedValue<uint32_t> m_cWnd{0}; //!< Congestion window
   TracedValue<uint32_t> m_cWndInfl{
-    0
-  }; //!< Inflated congestion window trace (used only for backward compatibility purpose)
-  TracedValue<uint32_t> m_ssThresh{ 0 }; //!< Slow start threshold
-  uint32_t m_initialCWnd{ 0 };           //!< Initial cWnd value
-  uint32_t m_initialSsThresh{ 0 };       //!< Initial Slow Start Threshold value
+      0}; //!< Inflated congestion window trace (used only for backward compatibility purpose)
+  TracedValue<uint32_t> m_ssThresh{0}; //!< Slow start threshold
+  uint32_t m_initialCWnd{0};           //!< Initial cWnd value
+  uint32_t m_initialSsThresh{0};       //!< Initial Slow Start Threshold value
 
   // Recovery
   // This variable is used for implementing following flag of Linux: FLAG_RETRANS_DATA_ACKED
   // and is used only during a recovery phase to keep track of acknowledgement of retransmitted
   // packet.
-  bool m_isRetransDataAcked{ false }; //!< Retransmitted data is ACKed if true
+  bool m_isRetransDataAcked{false}; //!< Retransmitted data is ACKed if true
 
   // Segment
-  uint32_t m_segmentSize{ 0 };          //!< Segment size
-  SequenceNumber32 m_lastAckedSeq{ 0 }; //!< Last sequence ACKed
+  uint32_t m_segmentSize{0};          //!< Segment size
+  SequenceNumber32 m_lastAckedSeq{0}; //!< Last sequence ACKed
 
-  TracedValue<TcpCongState_t> m_congState{ CA_OPEN }; //!< State in the Congestion state machine
+  TracedValue<TcpCongState_t> m_congState{CA_OPEN}; //!< State in the Congestion state machine
 
   TracedValue<EcnState_t> m_ecnState{
-    ECN_DISABLED
-  }; //!< Current ECN State, represented as combination of EcnState values
+      ECN_DISABLED}; //!< Current ECN State, represented as combination of EcnState values
 
-  TracedValue<SequenceNumber32> m_highTxMark{ 0 }; //!< Highest seqno ever sent, regardless of ReTx
+  TracedValue<SequenceNumber32> m_highTxMark{0}; //!< Highest seqno ever sent, regardless of ReTx
   TracedValue<SequenceNumber32> m_nextTxSequence{
-    0
-  }; //!< Next seqnum to be sent (SND.NXT), ReTx pushes it back
+      0}; //!< Next seqnum to be sent (SND.NXT), ReTx pushes it back
 
-  uint32_t m_rcvTimestampValue{ 0 };     //!< Receiver Timestamp value
-  uint32_t m_rcvTimestampEchoReply{ 0 }; //!< Sender Timestamp echoed by the receiver
+  uint32_t m_rcvTimestampValue{0};     //!< Receiver Timestamp value
+  uint32_t m_rcvTimestampEchoReply{0}; //!< Sender Timestamp echoed by the receiver
 
   // Pacing related variables
-  bool m_pacing{ false };                  //!< Pacing status
-  DataRate m_maxPacingRate{ 0 };           //!< Max Pacing rate
-  TracedValue<DataRate> m_pacingRate{ 0 }; //!< Current Pacing rate
-  uint16_t m_pacingSsRatio{ 0 };           //!< SS pacing ratio
-  uint16_t m_pacingCaRatio{ 0 };           //!< CA pacing ratio
-  bool m_paceInitialWindow{ false };       //!< Enable/Disable pacing for the initial window
+  bool m_pacing{false};                  //!< Pacing status
+  DataRate m_maxPacingRate{0};           //!< Max Pacing rate
+  TracedValue<DataRate> m_pacingRate{0}; //!< Current Pacing rate
+  uint16_t m_pacingSsRatio{0};           //!< SS pacing ratio
+  uint16_t m_pacingCaRatio{0};           //!< CA pacing ratio
+  bool m_paceInitialWindow{false};       //!< Enable/Disable pacing for the initial window
 
-  Time m_minRtt{ Time::Max () }; //!< Minimum RTT observed throughout the connection
+  Time m_minRtt{Time::Max()}; //!< Minimum RTT observed throughout the connection
 
-  TracedValue<uint32_t> m_bytesInFlight{ 0 };   //!< Bytes in flight
-  TracedValue<Time> m_lastRtt{ Seconds (0.0) }; //!< Last RTT sample collected
+  TracedValue<uint32_t> m_bytesInFlight{0};  //!< Bytes in flight
+  TracedValue<Time> m_lastRtt{Seconds(0.0)}; //!< Last RTT sample collected
 
   Ptr<TcpRxBuffer> m_rxBuffer; //!< Rx buffer (reordering buffer)
 
-  EcnMode_t m_ecnMode{ ClassicEcn }; //!< ECN mode
-  UseEcn_t m_useEcn{ Off };          //!< Socket ECN capability
+  EcnMode_t m_ecnMode{ClassicEcn}; //!< ECN mode
+  UseEcn_t m_useEcn{Off};          //!< Socket ECN capability
 
-  EcnCodePoint_t m_ectCodePoint{ Ect0 }; //!< ECT code point to use
+  EcnCodePoint_t m_ectCodePoint{Ect0}; //!< ECT code point to use
 
   uint32_t m_lastAckedSackedBytes{
-    0
-  }; //!< The number of bytes acked and sacked as indicated by the current ACK received. This is
-     //!< similar to acked_sacked variable in Linux
+      0}; //!< The number of bytes acked and sacked as indicated by the current ACK received. This
+          //!< is similar to acked_sacked variable in Linux
 
   /**
    * \brief Get cwnd in segments rather than bytes
    *
    * \return Congestion window in segments
    */
-  uint32_t
-  GetCwndInSegments () const
+  uint32_t GetCwndInSegments() const
   {
     return m_cWnd / m_segmentSize;
   }
@@ -241,8 +236,7 @@ public:
    *
    * \return Slow start threshold in segments
    */
-  uint32_t
-  GetSsThreshInSegments () const
+  uint32_t GetSsThreshInSegments() const
   {
     return m_ssThresh / m_segmentSize;
   }
@@ -263,8 +257,8 @@ namespace TracedValueCallback
  * \param [in] oldValue original value of the traced variable
  * \param [in] newValue new value of the traced variable
  */
-typedef void (*TcpCongState) (const TcpSocketState::TcpCongState_t oldValue,
-                              const TcpSocketState::TcpCongState_t newValue);
+typedef void (*TcpCongState)(const TcpSocketState::TcpCongState_t oldValue,
+                             const TcpSocketState::TcpCongState_t newValue);
 
 /**
  * \ingroup tcp
@@ -273,8 +267,8 @@ typedef void (*TcpCongState) (const TcpSocketState::TcpCongState_t oldValue,
  * \param [in] oldValue original value of the traced variable
  * \param [in] newValue new value of the traced variable
  */
-typedef void (*EcnState) (const TcpSocketState::EcnState_t oldValue,
-                          const TcpSocketState::EcnState_t newValue);
+typedef void (*EcnState)(const TcpSocketState::EcnState_t oldValue,
+                         const TcpSocketState::EcnState_t newValue);
 
 } // namespace TracedValueCallback
 

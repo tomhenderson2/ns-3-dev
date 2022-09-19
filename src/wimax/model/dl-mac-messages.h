@@ -40,59 +40,59 @@ namespace ns3
 class DcdChannelEncodings
 {
 public:
-  DcdChannelEncodings (void);
-  virtual ~DcdChannelEncodings (void);
+  DcdChannelEncodings(void);
+  virtual ~DcdChannelEncodings(void);
 
   /**
    * Set BS EIRP field
    * \param bs_eirp the BS EIRP
    */
-  void SetBsEirp (uint16_t bs_eirp);
+  void SetBsEirp(uint16_t bs_eirp);
   /**
    * Set EIRX IR MAX field
    * \param rss_ir_max the EIRRX IR MAX
    */
-  void SetEirxPIrMax (uint16_t rss_ir_max);
+  void SetEirxPIrMax(uint16_t rss_ir_max);
   /**
    * Set frequency field
    * \param frequency the frequency
    */
-  void SetFrequency (uint32_t frequency);
+  void SetFrequency(uint32_t frequency);
 
   /**
    * Get BS EIRP field
    * \returns the BS EIRP
    */
-  uint16_t GetBsEirp (void) const;
+  uint16_t GetBsEirp(void) const;
   /**
    * Get EIRX IR MAX field
    * \returns the EIRX IR MAX
    */
-  uint16_t GetEirxPIrMax (void) const;
+  uint16_t GetEirxPIrMax(void) const;
   /**
    * Get frequency function
    * \returns the frequency
    */
-  uint32_t GetFrequency (void) const;
+  uint32_t GetFrequency(void) const;
 
   /**
    * Get size field
    * \returns the size
    */
-  uint16_t GetSize (void) const;
+  uint16_t GetSize(void) const;
 
   /**
    * Write item
    * \param start the iterator
    * \returns the updated iterator
    */
-  Buffer::Iterator Write (Buffer::Iterator start) const;
+  Buffer::Iterator Write(Buffer::Iterator start) const;
   /**
    * Read item
    * \param start the iterator
    * \returns the updated iterator
    */
-  Buffer::Iterator Read (Buffer::Iterator start);
+  Buffer::Iterator Read(Buffer::Iterator start);
 
 private:
   /**
@@ -100,13 +100,13 @@ private:
    * \param start iterator
    * \returns the updated iterator
    */
-  virtual Buffer::Iterator DoWrite (Buffer::Iterator start) const = 0;
+  virtual Buffer::Iterator DoWrite(Buffer::Iterator start) const = 0;
   /**
    * Read item
    * \param start the iterator
    * \returns the updated iterator
    */
-  virtual Buffer::Iterator DoRead (Buffer::Iterator start) = 0;
+  virtual Buffer::Iterator DoRead(Buffer::Iterator start) = 0;
 
   uint16_t m_bsEirp;     ///< BS EIRP
   uint16_t m_eirXPIrMax; ///< EIRX IR MAX
@@ -137,78 +137,78 @@ namespace ns3
 class OfdmDcdChannelEncodings : public DcdChannelEncodings
 {
 public:
-  OfdmDcdChannelEncodings (void);
-  ~OfdmDcdChannelEncodings (void);
+  OfdmDcdChannelEncodings(void);
+  ~OfdmDcdChannelEncodings(void);
 
   /**
    * Set channel number field
    * \param channelNr the channel number
    */
-  void SetChannelNr (uint8_t channelNr);
+  void SetChannelNr(uint8_t channelNr);
   /**
    * Set TTG field
    * \param ttg the TTG
    */
-  void SetTtg (uint8_t ttg);
+  void SetTtg(uint8_t ttg);
   /**
    * Set RTG field
    * \param rtg the RTG
    */
-  void SetRtg (uint8_t rtg);
+  void SetRtg(uint8_t rtg);
 
   /**
    * Set base station ID field
    * \param baseStationId the base station ID
    */
-  void SetBaseStationId (Mac48Address baseStationId);
+  void SetBaseStationId(Mac48Address baseStationId);
   /**
    * Set frame duration code field
    * \param frameDurationCode the frame duration code
    */
-  void SetFrameDurationCode (uint8_t frameDurationCode);
+  void SetFrameDurationCode(uint8_t frameDurationCode);
   /**
    * Set frame number field
    * \param frameNumber the frame number
    */
-  void SetFrameNumber (uint32_t frameNumber);
+  void SetFrameNumber(uint32_t frameNumber);
 
   /**
    * Get channel number field
    * \returns the channel number
    */
-  uint8_t GetChannelNr (void) const;
+  uint8_t GetChannelNr(void) const;
   /**
    * Get TTG field
    * \returns the TTG
    */
-  uint8_t GetTtg (void) const;
+  uint8_t GetTtg(void) const;
   /**
    * Get RTG field
    * \returns the RTG
    */
-  uint8_t GetRtg (void) const;
+  uint8_t GetRtg(void) const;
 
   /**
    * Get base station ID field
    * \returns the base station MAC address
    */
-  Mac48Address GetBaseStationId (void) const;
+  Mac48Address GetBaseStationId(void) const;
   /**
    * Get frame duration code field
    * \returns the frame duration code
    */
-  uint8_t GetFrameDurationCode (void) const;
+  uint8_t GetFrameDurationCode(void) const;
   /**
    * Get frame number field
    * \returns the frame number
    */
-  uint32_t GetFrameNumber (void) const;
+  uint32_t GetFrameNumber(void) const;
 
   /**
    * Get size field
    * \returns the size
    */
-  uint16_t GetSize (void) const;
+  uint16_t GetSize(void) const;
 
 private:
   /**
@@ -216,13 +216,13 @@ private:
    * \param start the iterator
    * \returns the updated iterator
    */
-  virtual Buffer::Iterator DoWrite (Buffer::Iterator start) const;
+  virtual Buffer::Iterator DoWrite(Buffer::Iterator start) const;
   /**
    * Read item
    * \param start the iterator
    * \returns the updated iterator
    */
-  virtual Buffer::Iterator DoRead (Buffer::Iterator start);
+  virtual Buffer::Iterator DoRead(Buffer::Iterator start);
 
   uint8_t m_channelNr; ///< channel number
   uint8_t m_ttg;       ///< TTG
@@ -278,59 +278,59 @@ public:
     DIUC_END_OF_MAP
   };
 
-  OfdmDlBurstProfile (void);
-  ~OfdmDlBurstProfile (void);
+  OfdmDlBurstProfile(void);
+  ~OfdmDlBurstProfile(void);
 
   /**
    * Set type field
    * \param type the type to set
    */
-  void SetType (uint8_t type);
+  void SetType(uint8_t type);
   /**
    * Set length field
    * \param length the length to set
    */
-  void SetLength (uint8_t length);
+  void SetLength(uint8_t length);
   /**
    * Set DIUC field
    * \param diuc the DIUC
    */
-  void SetDiuc (uint8_t diuc);
+  void SetDiuc(uint8_t diuc);
 
   /**
    * Set FEC code type
    * \param fecCodeType the FEC code type
    */
-  void SetFecCodeType (uint8_t fecCodeType);
+  void SetFecCodeType(uint8_t fecCodeType);
 
   /**
    * Get type function
    * \returns the type
    */
-  uint8_t GetType (void) const;
+  uint8_t GetType(void) const;
   /** \returns the length field */
-  uint8_t GetLength (void) const;
+  uint8_t GetLength(void) const;
   /** \returns the DIUC field */
-  uint8_t GetDiuc (void) const;
+  uint8_t GetDiuc(void) const;
 
   /** \returns the FEC code type */
-  uint8_t GetFecCodeType (void) const;
+  uint8_t GetFecCodeType(void) const;
 
   /** \returns the size */
-  uint16_t GetSize (void) const;
+  uint16_t GetSize(void) const;
 
   /**
    * Write item
    * \param start the starting item iterator
    * \returns the iterator
    */
-  Buffer::Iterator Write (Buffer::Iterator start) const;
+  Buffer::Iterator Write(Buffer::Iterator start) const;
   /**
    * Read item
    * \param start the starting item iterator
    * \returns the iterator
    */
-  Buffer::Iterator Read (Buffer::Iterator start);
+  Buffer::Iterator Read(Buffer::Iterator start);
 
 private:
   uint8_t m_type;   ///< type
@@ -366,66 +366,66 @@ namespace ns3
 class Dcd : public Header
 {
 public:
-  Dcd (void);
-  virtual ~Dcd (void);
+  Dcd(void);
+  virtual ~Dcd(void);
 
   /**
    * Set configuration change count field
    * \param configurationChangeCount the configuration change count
    */
-  void SetConfigurationChangeCount (uint8_t configurationChangeCount);
+  void SetConfigurationChangeCount(uint8_t configurationChangeCount);
   /**
    * Set channel encodings field
    * \param channelEncodings the channel encodings
    */
-  void SetChannelEncodings (OfdmDcdChannelEncodings channelEncodings);
+  void SetChannelEncodings(OfdmDcdChannelEncodings channelEncodings);
   /**
    * Add DL burst profile field
    * \param dlBurstProfile the DL burst profile
    */
-  void AddDlBurstProfile (OfdmDlBurstProfile dlBurstProfile);
+  void AddDlBurstProfile(OfdmDlBurstProfile dlBurstProfile);
   /**
    * Set number DL burst profile field
    * \param nrDlBurstProfiles the number of DL burst profiles
    */
-  void SetNrDlBurstProfiles (uint8_t nrDlBurstProfiles);
+  void SetNrDlBurstProfiles(uint8_t nrDlBurstProfiles);
 
   /**
    * Get configuration change count field
    * \returns the configuration change count
    */
-  uint8_t GetConfigurationChangeCount (void) const;
+  uint8_t GetConfigurationChangeCount(void) const;
   /**
    * Get channel encodings field
    * \returns the channel encodings
    */
-  OfdmDcdChannelEncodings GetChannelEncodings (void) const;
+  OfdmDcdChannelEncodings GetChannelEncodings(void) const;
   /**
    * Get DL burst profile field
    * \returns the DL burst profiles
    */
-  std::vector<OfdmDlBurstProfile> GetDlBurstProfiles (void) const;
+  std::vector<OfdmDlBurstProfile> GetDlBurstProfiles(void) const;
   /**
    * Get number DL burst profiles field
    * \returns the number of DL burst profiles
    */
-  uint8_t GetNrDlBurstProfiles (void) const;
+  uint8_t GetNrDlBurstProfiles(void) const;
 
   /**
    * Get name field
    * \returns the name string
    */
-  std::string GetName (void) const;
+  std::string GetName(void) const;
   /**
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
-  virtual TypeId GetInstanceTypeId (void) const;
-  void Print (std::ostream& os) const;
-  uint32_t GetSerializedSize (void) const;
-  void Serialize (Buffer::Iterator start) const;
-  uint32_t Deserialize (Buffer::Iterator start);
+  static TypeId GetTypeId(void);
+  virtual TypeId GetInstanceTypeId(void) const;
+  void Print(std::ostream& os) const;
+  uint32_t GetSerializedSize(void) const;
+  void Serialize(Buffer::Iterator start) const;
+  uint32_t Deserialize(Buffer::Iterator start);
 
 private:
   uint8_t m_reserved;                         ///< changed as per the amendment 802.16e-2005
@@ -460,69 +460,69 @@ namespace ns3
 class OfdmDlMapIe
 {
 public:
-  OfdmDlMapIe (void);
-  ~OfdmDlMapIe (void);
+  OfdmDlMapIe(void);
+  ~OfdmDlMapIe(void);
 
   /**
    * Set CID function
    * \param cid the CID
    */
-  void SetCid (Cid cid);
+  void SetCid(Cid cid);
   /**
    * Set DIUC field
    * \param diuc the DIUC
    */
-  void SetDiuc (uint8_t diuc);
+  void SetDiuc(uint8_t diuc);
   /**
    * Set preamble present field
    * \param preamblePresent the preamble present
    */
-  void SetPreamblePresent (uint8_t preamblePresent);
+  void SetPreamblePresent(uint8_t preamblePresent);
   /**
    * Set start time field
    * \param startTime the start time value
    */
-  void SetStartTime (uint16_t startTime);
+  void SetStartTime(uint16_t startTime);
 
   /**
    * Set CID field
    * \returns the CID
    */
-  Cid GetCid (void) const;
+  Cid GetCid(void) const;
   /**
    * Get DIUC field
    * \returns the DIUC
    */
-  uint8_t GetDiuc (void) const;
+  uint8_t GetDiuc(void) const;
   /**
    * Get preamble present field
    * \returns the preamble present indicator
    */
-  uint8_t GetPreamblePresent (void) const;
+  uint8_t GetPreamblePresent(void) const;
   /**
    * Get start time field
    * \returns the start time
    */
-  uint16_t GetStartTime (void) const;
+  uint16_t GetStartTime(void) const;
 
   /**
    * Get size
    * \returns the size
    */
-  uint16_t GetSize (void) const;
+  uint16_t GetSize(void) const;
 
   /**
    * Wrtie item
    * \param start the iterator
    * \returns the updated iterator
    */
-  Buffer::Iterator Write (Buffer::Iterator start) const;
+  Buffer::Iterator Write(Buffer::Iterator start) const;
   /**
    * Read item
    * \param start the iterator
    * \returns the updated iterator
    */
-  Buffer::Iterator Read (Buffer::Iterator start);
+  Buffer::Iterator Read(Buffer::Iterator start);
 
 private:
   Cid m_cid;                 ///< CID
@@ -557,56 +557,56 @@ namespace ns3
 class DlMap : public Header
 {
 public:
-  DlMap (void);
-  virtual ~DlMap (void);
+  DlMap(void);
+  virtual ~DlMap(void);
 
   /**
    * Set DCD count field
    * \param dcdCount the DCD count
    */
-  void SetDcdCount (uint8_t dcdCount);
+  void SetDcdCount(uint8_t dcdCount);
   /**
    * Set base station ID field
    * \param baseStationID the base station ID
    */
-  void SetBaseStationId (Mac48Address baseStationID);
+  void SetBaseStationId(Mac48Address baseStationID);
   /**
    * Add DL Map element field
    * \param dlMapElement the DL map element
    */
-  void AddDlMapElement (OfdmDlMapIe dlMapElement);
+  void AddDlMapElement(OfdmDlMapIe dlMapElement);
 
   /**
    * Get DCD count field
    * \returns the DCD count
    */
-  uint8_t GetDcdCount (void) const;
+  uint8_t GetDcdCount(void) const;
   /**
    * Get base station ID field
    * \returns the MAC address
    */
-  Mac48Address GetBaseStationId (void) const;
+  Mac48Address GetBaseStationId(void) const;
   /**
    * Get DL Map elements field
    * \returns the DL map elements
    */
-  std::list<OfdmDlMapIe> GetDlMapElements (void) const;
+  std::list<OfdmDlMapIe> GetDlMapElements(void) const;
 
   /**
    * Get name field
    * \returns the name string
    */
-  std::string GetName (void) const;
+  std::string GetName(void) const;
   /**
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
-  virtual TypeId GetInstanceTypeId (void) const;
-  void Print (std::ostream& os) const;
-  uint32_t GetSerializedSize (void) const;
-  void Serialize (Buffer::Iterator start) const;
-  uint32_t Deserialize (Buffer::Iterator start);
+  static TypeId GetTypeId(void);
+  virtual TypeId GetInstanceTypeId(void) const;
+  void Print(std::ostream& os) const;
+  uint32_t GetSerializedSize(void) const;
+  void Serialize(Buffer::Iterator start) const;
+  uint32_t Deserialize(Buffer::Iterator start);
 
 private:
   uint8_t m_dcdCount;                     ///< DCD count

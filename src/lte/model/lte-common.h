@@ -40,16 +40,16 @@ struct LteFlowId_t
   uint8_t m_lcId;  ///< LCID
 
 public:
-  LteFlowId_t ();
+  LteFlowId_t();
   /**
    * Constructor
    *
    * \param a RNTI
    * \param b LCID
    */
-  LteFlowId_t (const uint16_t a, const uint8_t b);
+  LteFlowId_t(const uint16_t a, const uint8_t b);
 
-  friend bool operator== (const LteFlowId_t& a, const LteFlowId_t& b);
+  friend bool operator==(const LteFlowId_t& a, const LteFlowId_t& b);
   friend bool operator<(const LteFlowId_t& a, const LteFlowId_t& b);
 };
 
@@ -60,16 +60,16 @@ struct ImsiLcidPair_t
   uint8_t m_lcId;  ///< LCID
 
 public:
-  ImsiLcidPair_t ();
+  ImsiLcidPair_t();
   /**
    * Constructor
    *
    * \param a first pair
    * \param b second pair
    */
-  ImsiLcidPair_t (const uint64_t a, const uint8_t b);
+  ImsiLcidPair_t(const uint64_t a, const uint8_t b);
 
-  friend bool operator== (const ImsiLcidPair_t& a, const ImsiLcidPair_t& b);
+  friend bool operator==(const ImsiLcidPair_t& a, const ImsiLcidPair_t& b);
   friend bool operator<(const ImsiLcidPair_t& a, const ImsiLcidPair_t& b);
 };
 
@@ -96,7 +96,7 @@ struct LteUeConfig_t
   uint16_t m_srsConfigurationIndex;
 
 public:
-  LteUeConfig_t ();
+  LteUeConfig_t();
 
   /**
    * Equality operator
@@ -105,7 +105,7 @@ public:
    * \param b rhs
    * \returns true if "equal"
    */
-  friend bool operator== (const LteUeConfig_t& a, const LteUeConfig_t& b);
+  friend bool operator==(const LteUeConfig_t& a, const LteUeConfig_t& b);
   /**
    * Less than operator
    *
@@ -126,20 +126,20 @@ public:
    * \param val double value
    * \returns fixed point S11.3 value
    */
-  static uint16_t double2fpS11dot3 (double val);
+  static uint16_t double2fpS11dot3(double val);
   /**
    * Convert from fixed point S11.3 notation to double
    *
    * \param val fixed point S11.3 value
    * \returns double value
    */
-  static double fpS11dot3toDouble (uint16_t val);
+  static double fpS11dot3toDouble(uint16_t val);
   /**
    * Get minimum fixed point S11.3 value
    *
    * \returns double value for the minimum fixed point S11.3 value
    */
-  static double getMinFpS11dot3Value ();
+  static double getMinFpS11dot3Value();
 
   // static const double MIN_FP_S11DOT3_VALUE = -4096;
 };
@@ -154,14 +154,14 @@ public:
    * \param val BSR ID
    * \returns buffer size
    */
-  static uint32_t BsrId2BufferSize (uint8_t val);
+  static uint32_t BsrId2BufferSize(uint8_t val);
   /**
    * Convert Buffer size to BSR ID
    *
    * \param val buffer size
    * \returns BSR ID
    */
-  static uint8_t BufferSize2BsrId (uint32_t val);
+  static uint8_t BufferSize2BsrId(uint32_t val);
 
   static int m_bufferSizeLevelBsr[64]; ///< buffer size level BSR
 };
@@ -175,7 +175,7 @@ public:
    * \param txMode the transmit mode
    * \returns the layer 2 number
    */
-  static uint8_t TxMode2LayerNum (uint8_t txMode);
+  static uint8_t TxMode2LayerNum(uint8_t txMode);
 };
 
 /// PhyTransmissionStatParameters structure
@@ -199,7 +199,7 @@ struct PhyTransmissionStatParameters
    * \param [in] params Value of the PhyTransmissionionStatParameters.
    * \todo The argument should be passed by const reference, since it's large.
    */
-  typedef void (*TracedCallback) (const PhyTransmissionStatParameters params);
+  typedef void (*TracedCallback)(const PhyTransmissionStatParameters params);
 };
 
 /// PhyReceptionStatParameters structure
@@ -224,7 +224,7 @@ struct PhyReceptionStatParameters
    * \param [in] params Value of the PhyReceptionStatParameters.
    * \todo The argument should be passed by const reference, since it's large.
    */
-  typedef void (*TracedCallback) (const PhyReceptionStatParameters params);
+  typedef void (*TracedCallback)(const PhyReceptionStatParameters params);
 };
 
 /// DlSchedulingCallbackInfo structure
@@ -256,7 +256,7 @@ public:
    *
    * \return the corresponding RSRP value in dBm
    */
-  static double RsrpRange2Dbm (uint8_t range);
+  static double RsrpRange2Dbm(uint8_t range);
 
   /**
    * convert an RSRP value in dBm to the corresponding range as per
@@ -266,7 +266,7 @@ public:
    *
    * \return the corresponding range
    */
-  static uint8_t Dbm2RsrpRange (double dbm);
+  static uint8_t Dbm2RsrpRange(double dbm);
 
   /**
    * converts an RSRQ range to dB as per
@@ -276,7 +276,7 @@ public:
    *
    * \return the corresponding RSRQ value in dB
    */
-  static double RsrqRange2Db (uint8_t range);
+  static double RsrqRange2Db(uint8_t range);
 
   /**
    * convert an RSRQ value in dB to the corresponding range as per
@@ -286,7 +286,7 @@ public:
    *
    * \return the corresponding range
    */
-  static uint8_t Db2RsrqRange (double db);
+  static uint8_t Db2RsrqRange(double db);
 
   /**
    * Quantize an RSRP value according to the measurement mapping of TS 36.133
@@ -295,7 +295,7 @@ public:
    *
    * \return the quantized RSRP value in dBm
    */
-  static double QuantizeRsrp (double v);
+  static double QuantizeRsrp(double v);
 
   /**
    * Quantize an RSRQ value according to the measurement mapping of TS 36.133
@@ -304,7 +304,7 @@ public:
    *
    * \return the quantized RSRQ value in dB
    */
-  static double QuantizeRsrq (double v);
+  static double QuantizeRsrq(double v);
 
   /**
    * \brief Returns the actual value of a hysteresis parameter.
@@ -317,7 +317,7 @@ public:
    *
    * \sa LteRrcSap::ReportConfigEutra
    */
-  static double IeValue2ActualHysteresis (uint8_t hysteresisIeValue);
+  static double IeValue2ActualHysteresis(uint8_t hysteresisIeValue);
 
   /**
    * \brief Returns the IE value of hysteresis.
@@ -329,7 +329,7 @@ public:
    *
    * \sa LteRrcSap::ReportConfigEutra
    */
-  static uint8_t ActualHysteresis2IeValue (double hysteresisDb);
+  static uint8_t ActualHysteresis2IeValue(double hysteresisDb);
 
   /**
    * \brief Returns the actual value of an a3-Offset parameter.
@@ -342,7 +342,7 @@ public:
    *
    * \sa LteRrcSap::ReportConfigEutra
    */
-  static double IeValue2ActualA3Offset (int8_t a3OffsetIeValue);
+  static double IeValue2ActualA3Offset(int8_t a3OffsetIeValue);
 
   /**
    * \brief Returns the IE value of a3-Offset.
@@ -354,7 +354,7 @@ public:
    *
    * \sa LteRrcSap::ReportConfigEutra
    */
-  static int8_t ActualA3Offset2IeValue (double a3OffsetDb);
+  static int8_t ActualA3Offset2IeValue(double a3OffsetDb);
 
   /**
    * \brief Returns the actual value of an Q-RxLevMin parameter.
@@ -365,7 +365,7 @@ public:
    *
    * \sa LteRrcSap::CellSelectionInfo
    */
-  static double IeValue2ActualQRxLevMin (int8_t qRxLevMinIeValue);
+  static double IeValue2ActualQRxLevMin(int8_t qRxLevMinIeValue);
 
   /**
    * \brief Returns the actual value of an Q-QualMin parameter.
@@ -376,7 +376,7 @@ public:
    *
    * \sa LteRrcSap::CellSelectionInfo
    */
-  static double IeValue2ActualQQualMin (int8_t qQualMinIeValue);
+  static double IeValue2ActualQQualMin(int8_t qQualMinIeValue);
 
 }; // end of class EutranMeasurementMapping
 

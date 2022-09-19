@@ -69,22 +69,22 @@ enum WifiMacDropReason : uint8_t; // opaque enum declaration
 class Txop : public Object
 {
 public:
-  Txop ();
+  Txop();
 
   /**
    * Constructor
    *
    * \param queue the wifi MAC queue
    */
-  Txop (Ptr<WifiMacQueue> queue);
+  Txop(Ptr<WifiMacQueue> queue);
 
-  virtual ~Txop ();
+  virtual ~Txop();
 
   /**
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
   /**
    * typedef for a callback to invoke when an MPDU is dropped.
@@ -106,32 +106,32 @@ public:
    *
    * \returns true if QoS TXOP.
    */
-  virtual bool IsQosTxop () const;
+  virtual bool IsQosTxop() const;
 
   /**
    * Set the wifi MAC this Txop is associated to.
    *
    * \param mac associated wifi MAC
    */
-  virtual void SetWifiMac (const Ptr<WifiMac> mac);
+  virtual void SetWifiMac(const Ptr<WifiMac> mac);
   /**
    * Set MacTxMiddle this Txop is associated to.
    *
    * \param txMiddle MacTxMiddle to associate.
    */
-  void SetTxMiddle (const Ptr<MacTxMiddle> txMiddle);
+  void SetTxMiddle(const Ptr<MacTxMiddle> txMiddle);
 
   /**
    * \param callback the callback to invoke when an MPDU is dropped
    */
-  virtual void SetDroppedMpduCallback (DroppedMpdu callback);
+  virtual void SetDroppedMpduCallback(DroppedMpdu callback);
 
   /**
    * Return the packet queue associated with this Txop.
    *
    * \return the associated WifiMacQueue
    */
-  Ptr<WifiMacQueue> GetWifiMacQueue () const;
+  Ptr<WifiMacQueue> GetWifiMacQueue() const;
 
   /**
    * Set the minimum contention window size. For 11be multi-link devices,
@@ -139,7 +139,7 @@ public:
    *
    * \param minCw the minimum contention window size.
    */
-  void SetMinCw (uint32_t minCw);
+  void SetMinCw(uint32_t minCw);
   /**
    * Set the minimum contention window size for each link.
    * Note that the size of <i>minCws</i> must match the number
@@ -147,21 +147,21 @@ public:
    *
    * \param minCws the minimum contention window size values.
    */
-  void SetMinCws (std::vector<uint32_t> minCws);
+  void SetMinCws(std::vector<uint32_t> minCws);
   /**
    * Set the minimum contention window size for the given link.
    *
    * \param minCw the minimum contention window size.
    * \param linkId the ID of the given link
    */
-  void SetMinCw (uint32_t minCw, uint8_t linkId);
+  void SetMinCw(uint32_t minCw, uint8_t linkId);
   /**
    * Set the maximum contention window size. For 11be multi-link devices,
    * set the maximum contention window size on the first link.
    *
    * \param maxCw the maximum contention window size.
    */
-  void SetMaxCw (uint32_t maxCw);
+  void SetMaxCw(uint32_t maxCw);
   /**
    * Set the maximum contention window size for each link.
    * Note that the size of <i>maxCws</i> must match the number
@@ -169,21 +169,21 @@ public:
    *
    * \param maxCws the maximum contention window size values.
    */
-  void SetMaxCws (std::vector<uint32_t> maxCws);
+  void SetMaxCws(std::vector<uint32_t> maxCws);
   /**
    * Set the maximum contention window size for the given link.
    *
    * \param maxCw the maximum contention window size.
    * \param linkId the ID of the given link
    */
-  void SetMaxCw (uint32_t maxCw, uint8_t linkId);
+  void SetMaxCw(uint32_t maxCw, uint8_t linkId);
   /**
    * Set the number of slots that make up an AIFS. For 11be multi-link devices,
    * set the number of slots that make up an AIFS on the first link.
    *
    * \param aifsn the number of slots that make up an AIFS.
    */
-  void SetAifsn (uint8_t aifsn);
+  void SetAifsn(uint8_t aifsn);
   /**
    * Set the number of slots that make up an AIFS for each link.
    * Note that the size of <i>aifsns</i> must match the number
@@ -191,21 +191,21 @@ public:
    *
    * \param aifsns the number of slots that make up an AIFS for each link.
    */
-  void SetAifsns (std::vector<uint8_t> aifsns);
+  void SetAifsns(std::vector<uint8_t> aifsns);
   /**
    * Set the number of slots that make up an AIFS for the given link.
    *
    * \param aifsn the number of slots that make up an AIFS.
    * \param linkId the ID of the given link
    */
-  void SetAifsn (uint8_t aifsn, uint8_t linkId);
+  void SetAifsn(uint8_t aifsn, uint8_t linkId);
   /**
    * Set the TXOP limit.
    *
    * \param txopLimit the TXOP limit.
    *        Value zero corresponds to default Txop.
    */
-  void SetTxopLimit (Time txopLimit);
+  void SetTxopLimit(Time txopLimit);
   /**
    * Set the TXOP limit for each link.
    * Note that the size of <i>txopLimits</i> must match the number
@@ -213,7 +213,7 @@ public:
    *
    * \param txopLimits the TXOP limit for each link.
    */
-  void SetTxopLimits (const std::vector<Time>& txopLimits);
+  void SetTxopLimits(const std::vector<Time>& txopLimits);
   /**
    * Set the TXOP limit for the given link.
    *
@@ -221,86 +221,86 @@ public:
    *        Value zero corresponds to default Txop.
    * \param linkId the ID of the given link
    */
-  void SetTxopLimit (Time txopLimit, uint8_t linkId);
+  void SetTxopLimit(Time txopLimit, uint8_t linkId);
   /**
    * Return the minimum contention window size. For 11be multi-link devices,
    * return the minimum contention window size on the first link.
    *
    * \return the minimum contention window size.
    */
-  uint32_t GetMinCw (void) const;
+  uint32_t GetMinCw(void) const;
   /**
    * Return the minimum contention window size for each link.
    *
    * \return the minimum contention window size values.
    */
-  std::vector<uint32_t> GetMinCws (void) const;
+  std::vector<uint32_t> GetMinCws(void) const;
   /**
    * Return the minimum contention window size for the given link.
    *
    * \param linkId the ID of the given link
    * \return the minimum contention window size.
    */
-  virtual uint32_t GetMinCw (uint8_t linkId) const;
+  virtual uint32_t GetMinCw(uint8_t linkId) const;
   /**
    * Return the maximum contention window size. For 11be multi-link devices,
    * return the maximum contention window size on the first link.
    *
    * \return the maximum contention window size.
    */
-  uint32_t GetMaxCw (void) const;
+  uint32_t GetMaxCw(void) const;
   /**
    * Return the maximum contention window size for each link.
    *
    * \return the maximum contention window size values.
    */
-  std::vector<uint32_t> GetMaxCws (void) const;
+  std::vector<uint32_t> GetMaxCws(void) const;
   /**
    * Return the maximum contention window size for the given link.
    *
    * \param linkId the ID of the given link
    * \return the maximum contention window size.
    */
-  virtual uint32_t GetMaxCw (uint8_t linkId) const;
+  virtual uint32_t GetMaxCw(uint8_t linkId) const;
   /**
    * Return the number of slots that make up an AIFS. For 11be multi-link devices,
    * return the number of slots that make up an AIFS on the first link.
    *
    * \return the number of slots that make up an AIFS.
    */
-  uint8_t GetAifsn (void) const;
+  uint8_t GetAifsn(void) const;
   /**
    * Return the number of slots that make up an AIFS for each link.
    *
    * \return the number of slots that make up an AIFS for each link.
    */
-  std::vector<uint8_t> GetAifsns (void) const;
+  std::vector<uint8_t> GetAifsns(void) const;
   /**
    * Return the number of slots that make up an AIFS for the given link.
    *
    * \param linkId the ID of the given link
    * \return the number of slots that make up an AIFS.
    */
-  virtual uint8_t GetAifsn (uint8_t linkId) const;
+  virtual uint8_t GetAifsn(uint8_t linkId) const;
   /**
    * Return the TXOP limit.
    *
    * \return the TXOP limit.
    */
-  Time GetTxopLimit (void) const;
+  Time GetTxopLimit(void) const;
   /**
    * Return the TXOP limit for each link.
    *
    * \return the TXOP limit for each link.
    */
-  std::vector<Time> GetTxopLimits (void) const;
+  std::vector<Time> GetTxopLimits(void) const;
   /**
    * Return the TXOP limit for the given link.
    *
    * \param linkId the ID of the given link
    * \return the TXOP limit.
    */
-  Time GetTxopLimit (uint8_t linkId) const;
+  Time GetTxopLimit(uint8_t linkId) const;
   /**
    * Update the value of the CW variable for the given link to take into account
    * a transmission success or a transmission abort (stop transmission
@@ -309,7 +309,7 @@ public:
    *
    * \param linkId the ID of the given link
    */
-  void ResetCw (uint8_t linkId);
+  void ResetCw(uint8_t linkId);
   /**
    * Update the value of the CW variable for the given link to take into account
    * a transmission failure. By default, this triggers a doubling
@@ -317,29 +317,29 @@ public:
    *
    * \param linkId the ID of the given link
    */
-  void UpdateFailedCw (uint8_t linkId);
+  void UpdateFailedCw(uint8_t linkId);
 
   /**
    * Notify that the given link switched to sleep mode.
    *
    * \param linkId the ID of the given link
    */
-  virtual void NotifySleep (uint8_t linkId);
+  virtual void NotifySleep(uint8_t linkId);
   /**
    * When off operation occurs, the queue gets cleaned up.
    */
-  virtual void NotifyOff (void);
+  virtual void NotifyOff(void);
   /**
    * When wake up operation occurs on a link, channel access on that link
    * will be restarted.
    *
    * \param linkId the ID of the link
    */
-  virtual void NotifyWakeUp (uint8_t linkId);
+  virtual void NotifyWakeUp(uint8_t linkId);
   /**
    * When on operation occurs, channel access will be started.
    */
-  virtual void NotifyOn (void);
+  virtual void NotifyOn(void);
 
   /* Event handlers */
   /**
@@ -349,7 +349,7 @@ public:
    * Store the packet in the internal queue until it
    * can be sent safely.
    */
-  virtual void Queue (Ptr<Packet> packet, const WifiMacHeader& hdr);
+  virtual void Queue(Ptr<Packet> packet, const WifiMacHeader& hdr);
 
   /**
    * Called by the FrameExchangeManager to notify that channel access has
@@ -358,14 +358,14 @@ public:
    * \param linkId the ID of the given link
    * \param txopDuration the duration of the TXOP gained (zero for DCF)
    */
-  virtual void NotifyChannelAccessed (uint8_t linkId, Time txopDuration = Seconds (0));
+  virtual void NotifyChannelAccessed(uint8_t linkId, Time txopDuration = Seconds(0));
   /**
    * Called by the FrameExchangeManager to notify the completion of the transmissions.
    * This method generates a new backoff and restarts access if needed.
    *
    * \param linkId the ID of the link the FrameExchangeManager is operating on
    */
-  virtual void NotifyChannelReleased (uint8_t linkId);
+  virtual void NotifyChannelReleased(uint8_t linkId);
 
   /**
    * Assign a fixed random variable stream number to the random variables
@@ -376,13 +376,13 @@ public:
    *
    * \return the number of stream indices assigned by this model.
    */
-  int64_t AssignStreams (int64_t stream);
+  int64_t AssignStreams(int64_t stream);
 
   /**
    * \param linkId the ID of the given link
    * \return the current channel access status for the given link
    */
-  virtual ChannelAccessStatus GetAccessStatus (uint8_t linkId) const;
+  virtual ChannelAccessStatus GetAccessStatus(uint8_t linkId) const;
 
   /**
    * \param nSlots the number of slots of the backoff.
@@ -391,14 +391,14 @@ public:
    * Start a backoff for the given link by initializing the backoff counter to
    * the number of slots specified.
    */
-  void StartBackoffNow (uint32_t nSlots, uint8_t linkId);
+  void StartBackoffNow(uint32_t nSlots, uint8_t linkId);
 
 protected:
   ///< ChannelAccessManager associated class
   friend class ChannelAccessManager;
 
-  void DoDispose (void) override;
-  void DoInitialize (void) override;
+  void DoDispose(void) override;
+  void DoInitialize(void) override;
 
   /* Txop notifications forwarded here */
   /**
@@ -406,31 +406,31 @@ protected:
    *
    * \param linkId the ID of the given link
    */
-  virtual void NotifyAccessRequested (uint8_t linkId);
+  virtual void NotifyAccessRequested(uint8_t linkId);
 
   /**
    * Check if the Txop has frames to transmit.
    * \return true if the Txop has frames to transmit.
    */
-  virtual bool HasFramesToTransmit (void);
+  virtual bool HasFramesToTransmit(void);
   /**
    * Generate a new backoff for the given link now.
    *
    * \param linkId the ID of the given link
    */
-  virtual void GenerateBackoff (uint8_t linkId);
+  virtual void GenerateBackoff(uint8_t linkId);
   /**
    * Request access from Txop on the given link if needed.
    *
    * \param linkId the ID of the given link
    */
-  virtual void StartAccessIfNeeded (uint8_t linkId);
+  virtual void StartAccessIfNeeded(uint8_t linkId);
   /**
    * Request access to the ChannelAccessManager associated with the given link
    *
    * \param linkId the ID of the given link
    */
-  void RequestAccess (uint8_t linkId);
+  void RequestAccess(uint8_t linkId);
 
   /**
    * Get the current value of the CW variable for the given link. The initial
@@ -439,21 +439,21 @@ protected:
    * \param linkId the ID of the given link
    * \return the current value of the CW variable for the given link
    */
-  uint32_t GetCw (uint8_t linkId) const;
+  uint32_t GetCw(uint8_t linkId) const;
   /**
    * Return the current number of backoff slots on the given link.
    *
    * \param linkId the ID of the given link
    * \return the current number of backoff slots
    */
-  uint32_t GetBackoffSlots (uint8_t linkId) const;
+  uint32_t GetBackoffSlots(uint8_t linkId) const;
   /**
    * Return the time when the backoff procedure started on the given link.
    *
    * \param linkId the ID of the given link
    * \return the time when the backoff procedure started
    */
-  Time GetBackoffStart (uint8_t linkId) const;
+  Time GetBackoffStart(uint8_t linkId) const;
   /**
    * Update backoff slots for the given link that nSlots has passed.
    *
@@ -461,7 +461,7 @@ protected:
    * \param backoffUpdateBound the time at which backoff should start
    * \param linkId the ID of the given link
    */
-  void UpdateBackoffSlotsNow (uint32_t nSlots, Time backoffUpdateBound, uint8_t linkId);
+  void UpdateBackoffSlotsNow(uint32_t nSlots, Time backoffUpdateBound, uint8_t linkId);
 
   /**
    * Structure holding information specific to a single link. Here, the meaning of
@@ -471,20 +471,20 @@ protected:
   struct LinkEntity
   {
     /// Destructor (a virtual method is needed to make this struct polymorphic)
-    virtual ~LinkEntity () = default;
+    virtual ~LinkEntity() = default;
 
-    uint8_t id{ 0 };                             //!< Link ID (starting at 0)
-    uint32_t backoffSlots{ 0 };                  //!< the number of backoff slots
-    Time backoffStart{ 0 };                      /**< the backoffStart variable is used to keep
-                                                      track of the time at which a backoff was
-                                                      started or the time at which the backoff
-                                                      counter was last updated */
-    uint32_t cw{ 0 };                            //!< the current contention window
-    uint32_t cwMin{ 0 };                         //!< the minimum contention window
-    uint32_t cwMax{ 0 };                         //!< the maximum contention window
-    uint8_t aifsn{ 0 };                          //!< the AIFSN
-    Time txopLimit{ 0 };                         //!< the TXOP limit time
-    ChannelAccessStatus access{ NOT_REQUESTED }; //!< channel access status
+    uint8_t id{0};                             //!< Link ID (starting at 0)
+    uint32_t backoffSlots{0};                  //!< the number of backoff slots
+    Time backoffStart{0};                      /**< the backoffStart variable is used to keep
+                                                    track of the time at which a backoff was
+                                                    started or the time at which the backoff
+                                                    counter was last updated */
+    uint32_t cw{0};                            //!< the current contention window
+    uint32_t cwMin{0};                         //!< the minimum contention window
+    uint32_t cwMax{0};                         //!< the maximum contention window
+    uint8_t aifsn{0};                          //!< the AIFSN
+    Time txopLimit{0};                         //!< the TXOP limit time
+    ChannelAccessStatus access{NOT_REQUESTED}; //!< channel access status
   };
 
   /**
@@ -493,13 +493,13 @@ protected:
    * \param linkId the given link ID
    * \return a reference to the link associated with the given ID
    */
-  LinkEntity& GetLink (uint8_t linkId) const;
+  LinkEntity& GetLink(uint8_t linkId) const;
   /**
    * Get the number of links.
    *
    * \return the number of links
    */
-  uint8_t GetNLinks (void) const;
+  uint8_t GetNLinks(void) const;
 
   DroppedMpdu m_droppedMpduCallback; //!< the dropped MPDU callback
   Ptr<WifiMacQueue> m_queue;         //!< the wifi MAC queue
@@ -521,7 +521,7 @@ private:
    *
    * \return a unique pointer to the created LinkEntity object
    */
-  virtual std::unique_ptr<LinkEntity> CreateLinkEntity (void) const;
+  virtual std::unique_ptr<LinkEntity> CreateLinkEntity(void) const;
 
   std::vector<std::unique_ptr<LinkEntity>> m_links; //!< vector of LinkEntity objects
 };

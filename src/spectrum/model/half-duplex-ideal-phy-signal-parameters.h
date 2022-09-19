@@ -35,18 +35,18 @@ class Packet;
  */
 struct HalfDuplexIdealPhySignalParameters : public SpectrumSignalParameters
 {
-  Ptr<SpectrumSignalParameters> Copy () const override;
+  Ptr<SpectrumSignalParameters> Copy() const override;
 
   /**
    * default constructor
    */
-  HalfDuplexIdealPhySignalParameters ();
+  HalfDuplexIdealPhySignalParameters();
 
   /**
    * copy constructor
    * \param p object to copy
    */
-  HalfDuplexIdealPhySignalParameters (const HalfDuplexIdealPhySignalParameters& p);
+  HalfDuplexIdealPhySignalParameters(const HalfDuplexIdealPhySignalParameters& p);
 
   /**
    * The data packet being transmitted with this signal

@@ -54,20 +54,20 @@ public:
    * \param band the WifiPhyBand used for the transmission of this PPDU
    * \param uid the unique ID of this PPDU
    */
-  ErpOfdmPpdu (Ptr<const WifiPsdu> psdu,
-               const WifiTxVector& txVector,
-               uint16_t txCenterFreq,
-               WifiPhyBand band,
-               uint64_t uid);
+  ErpOfdmPpdu(Ptr<const WifiPsdu> psdu,
+              const WifiTxVector& txVector,
+              uint16_t txCenterFreq,
+              WifiPhyBand band,
+              uint64_t uid);
   /**
    * Destructor for ErpOfdmPpdu.
    */
-  virtual ~ErpOfdmPpdu ();
+  virtual ~ErpOfdmPpdu();
 
-  Ptr<WifiPpdu> Copy (void) const override;
+  Ptr<WifiPpdu> Copy(void) const override;
 
 private:
-  WifiTxVector DoGetTxVector (void) const override;
+  WifiTxVector DoGetTxVector(void) const override;
 }; // class ErpOfdmPpdu
 
 } // namespace ns3

@@ -49,19 +49,19 @@ public:
    *
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
   /**
    * Default constructor for a MAC trailer with disabled FCS calculation.
    */
-  LrWpanMacTrailer (void);
+  LrWpanMacTrailer(void);
 
   // Inherited from the Trailer class.
-  virtual TypeId GetInstanceTypeId (void) const;
-  virtual void Print (std::ostream& os) const;
-  virtual uint32_t GetSerializedSize (void) const;
-  virtual void Serialize (Buffer::Iterator start) const;
-  virtual uint32_t Deserialize (Buffer::Iterator start);
+  virtual TypeId GetInstanceTypeId(void) const;
+  virtual void Print(std::ostream& os) const;
+  virtual uint32_t GetSerializedSize(void) const;
+  virtual void Serialize(Buffer::Iterator start) const;
+  virtual uint32_t Deserialize(Buffer::Iterator start);
 
   /**
    * Get this trailers FCS value. If FCS calculation is disabled for this
@@ -69,14 +69,14 @@ public:
    *
    * \return the FCS value.
    */
-  uint16_t GetFcs (void) const;
+  uint16_t GetFcs(void) const;
 
   /**
    * Calculate and set the FCS value based on the given packet.
    *
    * \param p the packet for which the FCS should be calculated
    */
-  void SetFcs (Ptr<const Packet> p);
+  void SetFcs(Ptr<const Packet> p);
 
   /**
    * Check the FCS of a given packet against the FCS value stored in the
@@ -86,21 +86,21 @@ public:
    * \param p the packet to be checked
    * \return false, if the FCS values do not match, true otherwise
    */
-  bool CheckFcs (Ptr<const Packet> p);
+  bool CheckFcs(Ptr<const Packet> p);
 
   /**
    * Enable or disable FCS calculation for this trailer.
    *
    * \param enable flag, indicating if FCS calculation should be enabled or not
    */
-  void EnableFcs (bool enable);
+  void EnableFcs(bool enable);
 
   /**
    * Query if FCS calculation is enabled for this trailer.
    *
    * \return true, if FCS calculation is enabled, false otherwise.
    */
-  bool IsFcsEnabled (void);
+  bool IsFcsEnabled(void);
 
 private:
   /**
@@ -112,7 +112,7 @@ private:
    * \param length the length of the data
    * \return the checksum
    */
-  uint16_t GenerateCrc16 (uint8_t* data, int length);
+  uint16_t GenerateCrc16(uint8_t* data, int length);
 
   /**
    * The FCS value stored in this trailer.

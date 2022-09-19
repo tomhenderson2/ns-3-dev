@@ -40,13 +40,13 @@ public:
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
-  virtual TypeId GetInstanceTypeId (void) const;
+  static TypeId GetTypeId(void);
+  virtual TypeId GetInstanceTypeId(void) const;
 
   /**
    * Create an empty EpsBearerTag
    */
-  EpsBearerTag ();
+  EpsBearerTag();
 
   /**
    * Create a EpsBearerTag with the given RNTI and bearer id
@@ -54,37 +54,37 @@ public:
    * @param rnti the value of the RNTI to set
    * @param bid the value of the Bearer Id to set
    */
-  EpsBearerTag (uint16_t rnti, uint8_t bid);
+  EpsBearerTag(uint16_t rnti, uint8_t bid);
 
   /**
    * Set the RNTI to the given value.
    *
    * @param rnti the value of the RNTI to set
    */
-  void SetRnti (uint16_t rnti);
+  void SetRnti(uint16_t rnti);
 
   /**
    * Set the bearer id to the given value.
    *
    * @param bid the value of the Bearer Id to set
    */
-  void SetBid (uint8_t bid);
+  void SetBid(uint8_t bid);
 
-  virtual void Serialize (TagBuffer i) const;
-  virtual void Deserialize (TagBuffer i);
-  virtual uint32_t GetSerializedSize () const;
-  virtual void Print (std::ostream& os) const;
+  virtual void Serialize(TagBuffer i) const;
+  virtual void Deserialize(TagBuffer i);
+  virtual uint32_t GetSerializedSize() const;
+  virtual void Print(std::ostream& os) const;
 
   /**
    * Get RNTI function
    * \returns the RNTI
    */
-  uint16_t GetRnti (void) const;
+  uint16_t GetRnti(void) const;
   /**
    * Get Bearer Id function
    * \returns the Bearer Id
    */
-  uint8_t GetBid (void) const;
+  uint8_t GetBid(void) const;
 
 private:
   uint16_t m_rnti; ///< RNTI value

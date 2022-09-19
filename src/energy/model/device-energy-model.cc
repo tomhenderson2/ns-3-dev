@@ -25,43 +25,39 @@
 namespace ns3
 {
 
-NS_LOG_COMPONENT_DEFINE ("DeviceEnergyModel");
+NS_LOG_COMPONENT_DEFINE("DeviceEnergyModel");
 
-NS_OBJECT_ENSURE_REGISTERED (DeviceEnergyModel);
+NS_OBJECT_ENSURE_REGISTERED(DeviceEnergyModel);
 
-TypeId
-DeviceEnergyModel::GetTypeId (void)
+TypeId DeviceEnergyModel::GetTypeId(void)
 {
-  static TypeId tid
-      = TypeId ("ns3::DeviceEnergyModel").SetParent<Object> ().SetGroupName ("Energy");
+  static TypeId tid = TypeId("ns3::DeviceEnergyModel").SetParent<Object>().SetGroupName("Energy");
   return tid;
 }
 
-DeviceEnergyModel::DeviceEnergyModel ()
+DeviceEnergyModel::DeviceEnergyModel()
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
 }
 
-DeviceEnergyModel::~DeviceEnergyModel ()
+DeviceEnergyModel::~DeviceEnergyModel()
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
 }
 
-double
-DeviceEnergyModel::GetCurrentA (void) const
+double DeviceEnergyModel::GetCurrentA(void) const
 {
-  NS_LOG_FUNCTION (this);
-  return DoGetCurrentA ();
+  NS_LOG_FUNCTION(this);
+  return DoGetCurrentA();
 }
 
 /*
  * Private function starts here.
  */
 
-double
-DeviceEnergyModel::DoGetCurrentA (void) const
+double DeviceEnergyModel::DoGetCurrentA(void) const
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
   return 0.0;
 }
 

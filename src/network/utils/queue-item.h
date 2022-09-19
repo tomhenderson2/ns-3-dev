@@ -51,19 +51,19 @@ public:
    * \brief Create a queue item containing a packet.
    * \param p the packet included in the created item.
    */
-  QueueItem (Ptr<Packet> p);
+  QueueItem(Ptr<Packet> p);
 
-  virtual ~QueueItem ();
+  virtual ~QueueItem();
 
   // Delete default constructor, copy constructor and assignment operator to avoid misuse
-  QueueItem () = delete;
-  QueueItem (const QueueItem&) = delete;
-  QueueItem& operator= (const QueueItem&) = delete;
+  QueueItem() = delete;
+  QueueItem(const QueueItem&) = delete;
+  QueueItem& operator=(const QueueItem&) = delete;
 
   /**
    * \return the packet included in this item.
    */
-  Ptr<Packet> GetPacket (void) const;
+  Ptr<Packet> GetPacket(void) const;
 
   /**
    * \brief Use this method (instead of GetPacket ()->GetSize ()) to get the packet size
@@ -73,7 +73,7 @@ public:
    *
    * \return the size of the packet included in this item.
    */
-  virtual uint32_t GetSize (void) const;
+  virtual uint32_t GetSize(void) const;
 
   /**
    * \enum Uint8Values
@@ -91,20 +91,20 @@ public:
    *
    * \return true if the requested field is present in the packet, false otherwise.
    */
-  virtual bool GetUint8Value (Uint8Values field, uint8_t& value) const;
+  virtual bool GetUint8Value(Uint8Values field, uint8_t& value) const;
 
   /**
    * \brief Print the item contents.
    * \param os output stream in which the data should be printed.
    */
-  virtual void Print (std::ostream& os) const;
+  virtual void Print(std::ostream& os) const;
 
   /**
    * TracedCallback signature for Ptr<QueueItem>
    *
    * \param [in] item The queue item.
    */
-  typedef void (*TracedCallback) (Ptr<const QueueItem> item);
+  typedef void (*TracedCallback)(Ptr<const QueueItem> item);
 
 private:
   /**
@@ -120,7 +120,7 @@ private:
  * \param item the item
  * \returns a reference to the stream
  */
-std::ostream& operator<< (std::ostream& os, const QueueItem& item);
+std::ostream& operator<<(std::ostream& os, const QueueItem& item);
 
 /**
  * \ingroup network
@@ -139,50 +139,50 @@ public:
    * \param addr the destination MAC address
    * \param protocol the L3 protocol number
    */
-  QueueDiscItem (Ptr<Packet> p, const Address& addr, uint16_t protocol);
+  QueueDiscItem(Ptr<Packet> p, const Address& addr, uint16_t protocol);
 
-  virtual ~QueueDiscItem ();
+  virtual ~QueueDiscItem();
 
   // Delete default constructor, copy constructor and assignment operator to avoid misuse
-  QueueDiscItem () = delete;
-  QueueDiscItem (const QueueDiscItem&) = delete;
-  QueueDiscItem& operator= (const QueueDiscItem&) = delete;
+  QueueDiscItem() = delete;
+  QueueDiscItem(const QueueDiscItem&) = delete;
+  QueueDiscItem& operator=(const QueueDiscItem&) = delete;
 
   /**
    * \brief Get the MAC address included in this item
    * \return the MAC address included in this item.
    */
-  Address GetAddress (void) const;
+  Address GetAddress(void) const;
 
   /**
    * \brief Get the L3 protocol included in this item
    * \return the L3 protocol included in this item.
    */
-  uint16_t GetProtocol (void) const;
+  uint16_t GetProtocol(void) const;
 
   /**
    * \brief Get the transmission queue index included in this item
    * \return the transmission queue index included in this item.
    */
-  uint8_t GetTxQueueIndex (void) const;
+  uint8_t GetTxQueueIndex(void) const;
 
   /**
    * \brief Set the transmission queue index to store in this item
    * \param txq the transmission queue index to store in this item.
    */
-  void SetTxQueueIndex (uint8_t txq);
+  void SetTxQueueIndex(uint8_t txq);
 
   /**
    * \brief Get the timestamp included in this item
    * \return the timestamp included in this item.
    */
-  Time GetTimeStamp (void) const;
+  Time GetTimeStamp(void) const;
 
   /**
    * \brief Set the timestamp included in this item
    * \param t the timestamp to include in this item.
    */
-  void SetTimeStamp (Time t);
+  void SetTimeStamp(Time t);
 
   /**
    * \brief Add the header to the packet
@@ -191,13 +191,13 @@ public:
    * so this method allows to add the header to the packet before sending the packet
    * to the device.
    */
-  virtual void AddHeader (void) = 0;
+  virtual void AddHeader(void) = 0;
 
   /**
    * \brief Print the item contents.
    * \param os output stream in which the data should be printed.
    */
-  virtual void Print (std::ostream& os) const;
+  virtual void Print(std::ostream& os) const;
 
   /**
    * \brief Marks the packet as a substitute for dropping it, such as for Explicit Congestion
@@ -205,7 +205,7 @@ public:
    *
    * \return true if the packet is marked by this method or is already marked, false otherwise
    */
-  virtual bool Mark (void) = 0;
+  virtual bool Mark(void) = 0;
 
   /**
    * \brief Computes the hash of various fields of the packet header
@@ -216,7 +216,7 @@ public:
    * \param perturbation hash perturbation value
    * \return the hash of various fields of the packet header
    */
-  virtual uint32_t Hash (uint32_t perturbation = 0) const;
+  virtual uint32_t Hash(uint32_t perturbation = 0) const;
 
 private:
   Address m_address;   //!< MAC destination address

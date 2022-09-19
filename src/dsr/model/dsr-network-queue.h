@@ -67,16 +67,16 @@ public:
    * \param exp expiration time
    * \param r Route
    */
-  DsrNetworkQueueEntry (Ptr<const Packet> pa = 0,
-                        Ipv4Address s = Ipv4Address (),
-                        Ipv4Address n = Ipv4Address (),
-                        Time exp = Simulator::Now (),
-                        Ptr<Ipv4Route> r = 0)
-      : m_packet (pa),
-        m_srcAddr (s),
-        m_nextHopAddr (n),
-        tstamp (exp),
-        m_ipv4Route (r)
+  DsrNetworkQueueEntry(Ptr<const Packet> pa = 0,
+                       Ipv4Address s = Ipv4Address(),
+                       Ipv4Address n = Ipv4Address(),
+                       Time exp = Simulator::Now(),
+                       Ptr<Ipv4Route> r = 0)
+      : m_packet(pa),
+        m_srcAddr(s),
+        m_nextHopAddr(n),
+        tstamp(exp),
+        m_ipv4Route(r)
   {
   }
 
@@ -85,12 +85,11 @@ public:
    * \param o entry to compare
    * \return true if equal
    */
-  bool
-  operator== (const DsrNetworkQueueEntry& o) const
+  bool operator==(const DsrNetworkQueueEntry& o) const
   {
-    return ((m_packet == o.m_packet) && (m_srcAddr == o.m_srcAddr)
-            && (m_nextHopAddr == o.m_nextHopAddr) && (tstamp == o.tstamp)
-            && (m_ipv4Route == o.m_ipv4Route));
+    return ((m_packet == o.m_packet) && (m_srcAddr == o.m_srcAddr) &&
+            (m_nextHopAddr == o.m_nextHopAddr) && (tstamp == o.tstamp) &&
+            (m_ipv4Route == o.m_ipv4Route));
   }
 
   // Fields
@@ -98,8 +97,7 @@ public:
    * Get packet function
    * \returns the current packet
    */
-  Ptr<const Packet>
-  GetPacket () const
+  Ptr<const Packet> GetPacket() const
   {
     return m_packet;
   }
@@ -108,8 +106,7 @@ public:
    * Set packet function
    * \param p the current packet
    */
-  void
-  SetPacket (Ptr<const Packet> p)
+  void SetPacket(Ptr<const Packet> p)
   {
     m_packet = p;
   }
@@ -118,8 +115,7 @@ public:
    * Get IP route function
    * \returns the IP route
    */
-  Ptr<Ipv4Route>
-  GetIpv4Route () const
+  Ptr<Ipv4Route> GetIpv4Route() const
   {
     return m_ipv4Route;
   }
@@ -128,8 +124,7 @@ public:
    * Set IP route function
    * \param route
    */
-  void
-  SetIpv4Route (Ptr<Ipv4Route> route)
+  void SetIpv4Route(Ptr<Ipv4Route> route)
   {
     m_ipv4Route = route;
   }
@@ -138,8 +133,7 @@ public:
    * Get source address function
    * \returns the source IP address
    */
-  Ipv4Address
-  GetSourceAddress () const
+  Ipv4Address GetSourceAddress() const
   {
     return m_srcAddr;
   }
@@ -148,8 +142,7 @@ public:
    * Set source address function
    * \param addr the source IP address
    */
-  void
-  SetSourceAddress (Ipv4Address addr)
+  void SetSourceAddress(Ipv4Address addr)
   {
     m_srcAddr = addr;
   }
@@ -158,8 +151,7 @@ public:
    * Get next hop address function
    * \returns the next hop IP address
    */
-  Ipv4Address
-  GetNextHopAddress () const
+  Ipv4Address GetNextHopAddress() const
   {
     return m_nextHopAddr;
   }
@@ -168,8 +160,7 @@ public:
    * Set next hop address function
    * \param addr the next hop IP address
    */
-  void
-  SetNextHopAddress (Ipv4Address addr)
+  void SetNextHopAddress(Ipv4Address addr)
   {
     m_nextHopAddr = addr;
   }
@@ -178,8 +169,7 @@ public:
    * Get inserted time stamp function
    * \returns the inserted time stamp
    */
-  Time
-  GetInsertedTimeStamp (void) const
+  Time GetInsertedTimeStamp(void) const
   {
     return tstamp;
   }
@@ -188,8 +178,7 @@ public:
    * Set inserted time stamp function
    * \param time the inserted timestamp
    */
-  void
-  SetInsertedTimeStamp (Time time)
+  void SetInsertedTimeStamp(Time time)
   {
     tstamp = time;
   }
@@ -211,9 +200,9 @@ public:
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
-  DsrNetworkQueue ();
+  DsrNetworkQueue();
   /**
    * Construct a DsrNetworkQueue with the given
    * maximum length and maximum delay.
@@ -221,8 +210,8 @@ public:
    * \param maxLen Maximum queue size
    * \param maxDelay Maximum entry lifetime in the queue
    */
-  DsrNetworkQueue (uint32_t maxLen, Time maxDelay);
-  ~DsrNetworkQueue ();
+  DsrNetworkQueue(uint32_t maxLen, Time maxDelay);
+  ~DsrNetworkQueue();
 
   /**
    * Find the packet entry with a given next hop
@@ -230,13 +219,13 @@ public:
    * \param entry the DSR queue entry
    * \returns true if found
    */
-  bool FindPacketWithNexthop (Ipv4Address nextHop, DsrNetworkQueueEntry& entry);
+  bool FindPacketWithNexthop(Ipv4Address nextHop, DsrNetworkQueueEntry& entry);
   /**
    * Try to find an entry with a particular next hop, and return true if found
    * \param nextHop the next hop IP address
    * \returns true if found
    */
-  bool Find (Ipv4Address nextHop);
+  bool Find(Ipv4Address nextHop);
   /**
    * Push entry in queue, if there is no entry with the same
    * packet and destination address in queue.
@@ -245,7 +234,7 @@ public:
    * \return true if the given entry was put in the queue,
    *         false otherwise
    */
-  bool Enqueue (DsrNetworkQueueEntry& entry);
+  bool Enqueue(DsrNetworkQueueEntry& entry);
   /**
    * Return first found (the earliest) entry for given destination
    *
@@ -253,50 +242,49 @@ public:
    * \return true if an entry is returned,
    *         false otherwise
    */
-  bool Dequeue (DsrNetworkQueueEntry& entry);
+  bool Dequeue(DsrNetworkQueueEntry& entry);
   /**
    * Number of entries
    *
    * \return the current queue size/length
    */
-  uint32_t GetSize ();
+  uint32_t GetSize();
 
   /**
    * Set the maximum queue size
    *
    * \param maxSize the maximum queue size
    */
-  void SetMaxNetworkSize (uint32_t maxSize);
+  void SetMaxNetworkSize(uint32_t maxSize);
   /**
    * Set the maximum entry lifetime in the queue
    *
    * \param delay the maximum entry lifetime
    */
-  void SetMaxNetworkDelay (Time delay);
+  void SetMaxNetworkDelay(Time delay);
   /**
    * Return the maximum queue size
    *
    * \return the maximum queue size
    */
-  uint32_t GetMaxNetworkSize (void) const;
+  uint32_t GetMaxNetworkSize(void) const;
   /**
    * Return the maximum entry lifetime for this queue
    *
    * \return the maximum entry lifetime for this queue
    */
-  Time GetMaxNetworkDelay (void) const;
+  Time GetMaxNetworkDelay(void) const;
   /**
    * Clear the queue
    */
-  void Flush (void);
+  void Flush(void);
 
   /**
    * Return the current queue entry
    *
    * \return the current queue entry
    */
-  std::vector<DsrNetworkQueueEntry>&
-  GetQueue ()
+  std::vector<DsrNetworkQueueEntry>& GetQueue()
   {
     return m_dsrNetworkQueue;
   }
@@ -305,7 +293,7 @@ private:
   /**
    * Clean the queue by removing entries that exceeded lifetime.
    */
-  void Cleanup (void);
+  void Cleanup(void);
   std::vector<DsrNetworkQueueEntry> m_dsrNetworkQueue; //!< Queue (vector) of entries
   uint32_t m_size;                                     //!< Current queue size
   uint32_t m_maxSize;                                  //!< Maximum queue size

@@ -44,21 +44,21 @@ class UanMacAloha : public UanMac
 {
 public:
   /** Default constructor */
-  UanMacAloha ();
+  UanMacAloha();
   /** Dummy destructor, see DoDispose. */
-  virtual ~UanMacAloha ();
+  virtual ~UanMacAloha();
   /**
    * Register this type.
    * \return The TypeId.
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
   // Inherited methods
-  virtual bool Enqueue (Ptr<Packet> pkt, uint16_t protocolNumber, const Address& dest);
-  virtual void SetForwardUpCb (Callback<void, Ptr<Packet>, uint16_t, const Mac8Address&> cb);
-  virtual void AttachPhy (Ptr<UanPhy> phy);
-  virtual void Clear (void);
-  int64_t AssignStreams (int64_t stream);
+  virtual bool Enqueue(Ptr<Packet> pkt, uint16_t protocolNumber, const Address& dest);
+  virtual void SetForwardUpCb(Callback<void, Ptr<Packet>, uint16_t, const Mac8Address&> cb);
+  virtual void AttachPhy(Ptr<UanPhy> phy);
+  virtual void Clear(void);
+  int64_t AssignStreams(int64_t stream);
 
 private:
   /** PHY layer attached to this MAC. */
@@ -75,7 +75,7 @@ private:
    * \param sinr SINR of received packet.
    * \param txMode Mode of received packet.
    */
-  void RxPacketGood (Ptr<Packet> pkt, double sinr, UanTxMode txMode);
+  void RxPacketGood(Ptr<Packet> pkt, double sinr, UanTxMode txMode);
 
   /**
    * Packet received at lower layer in error.
@@ -83,10 +83,10 @@ private:
    * \param pkt Packet received in error.
    * \param sinr SINR of received packet.
    */
-  void RxPacketError (Ptr<Packet> pkt, double sinr);
+  void RxPacketError(Ptr<Packet> pkt, double sinr);
 
 protected:
-  virtual void DoDispose ();
+  virtual void DoDispose();
 
 }; // class UanMacAloha
 

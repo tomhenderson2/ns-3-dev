@@ -67,15 +67,15 @@ public:
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
-  virtual ~IpL4Protocol ();
+  virtual ~IpL4Protocol();
 
   /**
    * \brief Returns the protocol number of this protocol.
    * \returns the protocol number.
    */
-  virtual int GetProtocolNumber (void) const = 0;
+  virtual int GetProtocolNumber(void) const = 0;
 
   /**
    * \brief Called from lower-level layers to send the packet up in the stack.
@@ -84,9 +84,9 @@ public:
    * \param incomingInterface the Ipv4Interface on which the packet arrived
    * \returns Rx status code
    */
-  virtual enum RxStatus
-  Receive (Ptr<Packet> p, const Ipv4Header& header, Ptr<Ipv4Interface> incomingInterface)
-      = 0;
+  virtual enum RxStatus Receive(Ptr<Packet> p,
+                                const Ipv4Header& header,
+                                Ptr<Ipv4Interface> incomingInterface) = 0;
 
   /**
    * \brief Called from lower-level layers to send the packet up in the stack.
@@ -95,9 +95,9 @@ public:
    * \param incomingInterface the Ipv6Interface on which the packet arrived
    * \returns Rx status code
    */
-  virtual enum RxStatus
-  Receive (Ptr<Packet> p, const Ipv6Header& header, Ptr<Ipv6Interface> incomingInterface)
-      = 0;
+  virtual enum RxStatus Receive(Ptr<Packet> p,
+                                const Ipv6Header& header,
+                                Ptr<Ipv6Interface> incomingInterface) = 0;
 
   /**
    * \brief Called from lower-level layers to send the ICMP packet up in the stack.
@@ -114,14 +114,14 @@ public:
    * \param payload the first 8 bytes of the packet payload
    *        which triggered the icmp message.
    */
-  virtual void ReceiveIcmp (Ipv4Address icmpSource,
-                            uint8_t icmpTtl,
-                            uint8_t icmpType,
-                            uint8_t icmpCode,
-                            uint32_t icmpInfo,
-                            Ipv4Address payloadSource,
-                            Ipv4Address payloadDestination,
-                            const uint8_t payload[8]);
+  virtual void ReceiveIcmp(Ipv4Address icmpSource,
+                           uint8_t icmpTtl,
+                           uint8_t icmpType,
+                           uint8_t icmpCode,
+                           uint32_t icmpInfo,
+                           Ipv4Address payloadSource,
+                           Ipv4Address payloadDestination,
+                           const uint8_t payload[8]);
 
   /**
    * \brief Called from lower-level layers to send the ICMPv6 packet up in the stack.
@@ -138,14 +138,14 @@ public:
    * \param payload the first 8 bytes of the packet payload
    *        which triggered the icmp message.
    */
-  virtual void ReceiveIcmp (Ipv6Address icmpSource,
-                            uint8_t icmpTtl,
-                            uint8_t icmpType,
-                            uint8_t icmpCode,
-                            uint32_t icmpInfo,
-                            Ipv6Address payloadSource,
-                            Ipv6Address payloadDestination,
-                            const uint8_t payload[8]);
+  virtual void ReceiveIcmp(Ipv6Address icmpSource,
+                           uint8_t icmpTtl,
+                           uint8_t icmpType,
+                           uint8_t icmpCode,
+                           uint32_t icmpInfo,
+                           Ipv6Address payloadSource,
+                           Ipv6Address payloadDestination,
+                           const uint8_t payload[8]);
 
   /**
    * \brief callback to send packets over IPv4
@@ -164,7 +164,7 @@ public:
    *
    * \param cb current Callback for the L4 protocol
    */
-  virtual void SetDownTarget (DownTargetCallback cb) = 0;
+  virtual void SetDownTarget(DownTargetCallback cb) = 0;
 
   /**
    * This method allows a caller to set the current down target callback
@@ -172,7 +172,7 @@ public:
    *
    * \param cb current Callback for the L4 protocol
    */
-  virtual void SetDownTarget6 (DownTargetCallback6 cb) = 0;
+  virtual void SetDownTarget6(DownTargetCallback6 cb) = 0;
 
   /**
    * This method allows a caller to get the current down target callback
@@ -180,7 +180,7 @@ public:
    *
    * \return current Callback for the L4 protocol
    */
-  virtual DownTargetCallback GetDownTarget (void) const = 0;
+  virtual DownTargetCallback GetDownTarget(void) const = 0;
 
   /**
    * This method allows a caller to get the current down target callback
@@ -188,7 +188,7 @@ public:
    *
    * \return current Callback for the L4 protocol
    */
-  virtual DownTargetCallback6 GetDownTarget6 (void) const = 0;
+  virtual DownTargetCallback6 GetDownTarget6(void) const = 0;
 };
 
 } // Namespace ns3

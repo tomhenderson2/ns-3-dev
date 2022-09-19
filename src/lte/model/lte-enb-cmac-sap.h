@@ -42,28 +42,28 @@ class LteMacSapUser;
 class LteEnbCmacSapProvider
 {
 public:
-  virtual ~LteEnbCmacSapProvider ();
+  virtual ~LteEnbCmacSapProvider();
   /**
    *
    *
    * @param ulBandwidth
    * @param dlBandwidth
    */
-  virtual void ConfigureMac (uint16_t ulBandwidth, uint16_t dlBandwidth) = 0;
+  virtual void ConfigureMac(uint16_t ulBandwidth, uint16_t dlBandwidth) = 0;
 
   /**
    * Add UE function
    *
    * \param rnti
    */
-  virtual void AddUe (uint16_t rnti) = 0;
+  virtual void AddUe(uint16_t rnti) = 0;
 
   /**
    * remove the UE, e.g., after handover or termination of the RRC connection
    *
    * \param rnti
    */
-  virtual void RemoveUe (uint16_t rnti) = 0;
+  virtual void RemoveUe(uint16_t rnti) = 0;
 
   /**
    * Logical Channel information to be passed to CmacSapProvider::ConfigureLc
@@ -88,14 +88,14 @@ public:
    * \param lcinfo
    * \param msu
    */
-  virtual void AddLc (LcInfo lcinfo, LteMacSapUser* msu) = 0;
+  virtual void AddLc(LcInfo lcinfo, LteMacSapUser* msu) = 0;
 
   /**
    * Reconfigure an existing logical channel
    *
    * \param lcinfo
    */
-  virtual void ReconfigureLc (LcInfo lcinfo) = 0;
+  virtual void ReconfigureLc(LcInfo lcinfo) = 0;
 
   /**
    * release an existing logical channel
@@ -103,7 +103,7 @@ public:
    * \param rnti
    * \param lcid
    */
-  virtual void ReleaseLc (uint16_t rnti, uint8_t lcid) = 0;
+  virtual void ReleaseLc(uint16_t rnti, uint8_t lcid) = 0;
 
   /**
    * \brief Parameters for [re]configuring the UE
@@ -125,7 +125,7 @@ public:
    *
    * \param params
    */
-  virtual void UeUpdateConfigurationReq (UeConfig params) = 0;
+  virtual void UeUpdateConfigurationReq(UeConfig params) = 0;
 
   /**
    * struct defining the RACH configuration of the MAC
@@ -143,7 +143,7 @@ public:
    *
    * \return the current RACH configuration of the MAC
    */
-  virtual RachConfig GetRachConfig () = 0;
+  virtual RachConfig GetRachConfig() = 0;
 
   /**
    * \brief AllocateNcRaPreambleReturnValue structure
@@ -163,7 +163,7 @@ public:
    *
    * \return  the newly allocated random access preamble
    */
-  virtual AllocateNcRaPreambleReturnValue AllocateNcRaPreamble (uint16_t rnti) = 0;
+  virtual AllocateNcRaPreambleReturnValue AllocateNcRaPreamble(uint16_t rnti) = 0;
 };
 
 /**
@@ -176,14 +176,14 @@ public:
 class LteEnbCmacSapUser
 {
 public:
-  virtual ~LteEnbCmacSapUser ();
+  virtual ~LteEnbCmacSapUser();
 
   /**
    * request the allocation of a Temporary C-RNTI
    *
    * \return the T-C-RNTI
    */
-  virtual uint16_t AllocateTemporaryCellRnti () = 0;
+  virtual uint16_t AllocateTemporaryCellRnti() = 0;
 
   /**
    * notify the result of the last LC config operation
@@ -192,7 +192,7 @@ public:
    * \param lcid the logical channel id
    * \param success true if the operation was successful, false otherwise
    */
-  virtual void NotifyLcConfigResult (uint16_t rnti, uint8_t lcid, bool success) = 0;
+  virtual void NotifyLcConfigResult(uint16_t rnti, uint8_t lcid, bool success) = 0;
 
   /**
    * \brief Parameters for [re]configuring the UE
@@ -214,7 +214,7 @@ public:
    *
    * \param params
    */
-  virtual void RrcConfigurationUpdateInd (UeConfig params) = 0;
+  virtual void RrcConfigurationUpdateInd(UeConfig params) = 0;
 
   /**
    * \brief Is random access completed function
@@ -228,7 +228,7 @@ public:
    * \param rnti the C-RNTI identifying the user
    * \return true if the random access in connected mode is completed
    */
-  virtual bool IsRandomAccessCompleted (uint16_t rnti) = 0;
+  virtual bool IsRandomAccessCompleted(uint16_t rnti) = 0;
 };
 
 } // namespace ns3

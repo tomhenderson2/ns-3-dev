@@ -51,27 +51,27 @@ public:
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
   /**
    * Connect the WifiNetDevice and setup eventual callbacks.
    *
    * \param device the WifiNetDevice
    */
-  virtual void ConnectWifiNetDevice (const Ptr<WifiNetDevice> device);
+  virtual void ConnectWifiNetDevice(const Ptr<WifiNetDevice> device);
 
   /**
    * Reset PHY to IDLE.
    * \param params HeSigAParameters causing PHY reset
    */
-  void ResetPhy (HeSigAParameters params);
+  void ResetPhy(HeSigAParameters params);
 
   /**
    * \param params the HE-SIG-A parameters
    *
    * Evaluate the receipt of HE-SIG-A.
    */
-  virtual void ReceiveHeSigA (HeSigAParameters params) = 0;
+  virtual void ReceiveHeSigA(HeSigAParameters params) = 0;
 
   /**
    * TracedCallback signature for OBSS_PD reset events.
@@ -82,23 +82,23 @@ public:
    * \param [in] txPowerMaxDbmSiso The SISO TX power restricted level (dBm)
    * \param [in] txPowerMaxDbmMimo The MIMO TX power restricted level (dBm)
    */
-  typedef void (*ResetTracedCallback) (uint8_t bssColor,
-                                       double rssiDbm,
-                                       bool powerRestricted,
-                                       double txPowerMaxDbmSiso,
-                                       double txPowerMaxDbmMimo);
+  typedef void (*ResetTracedCallback)(uint8_t bssColor,
+                                      double rssiDbm,
+                                      bool powerRestricted,
+                                      double txPowerMaxDbmSiso,
+                                      double txPowerMaxDbmMimo);
 
   /**
    * \param level the current OBSS PD level in dBm
    */
-  void SetObssPdLevel (double level);
+  void SetObssPdLevel(double level);
   /**
    * \return the current OBSS PD level in dBm.
    */
-  double GetObssPdLevel (void) const;
+  double GetObssPdLevel(void) const;
 
 protected:
-  void DoDispose (void) override;
+  void DoDispose(void) override;
 
   Ptr<WifiNetDevice> m_device; ///< Pointer to the WifiNetDevice
 

@@ -35,7 +35,7 @@ using namespace ns3;
 class LteRlcAmE2eTestSuite : public TestSuite
 {
 public:
-  LteRlcAmE2eTestSuite ();
+  LteRlcAmE2eTestSuite();
 };
 
 /**
@@ -56,23 +56,23 @@ public:
    * \param losses the error rate
    * \param bulkSduArrival true if bulk SDU arrival
    */
-  LteRlcAmE2eTestCase (std::string name, uint32_t seed, double losses, bool bulkSduArrival);
-  LteRlcAmE2eTestCase ();
-  virtual ~LteRlcAmE2eTestCase ();
+  LteRlcAmE2eTestCase(std::string name, uint32_t seed, double losses, bool bulkSduArrival);
+  LteRlcAmE2eTestCase();
+  virtual ~LteRlcAmE2eTestCase();
 
 private:
-  virtual void DoRun (void);
+  virtual void DoRun(void);
 
   /**
    * DL drop event
    * \param p the packet
    */
-  void DlDropEvent (Ptr<const Packet> p);
+  void DlDropEvent(Ptr<const Packet> p);
   /**
    * UL drop event
    * \param p the packet
    */
-  void UlDropEvent (Ptr<const Packet> p);
+  void UlDropEvent(Ptr<const Packet> p);
 
   uint32_t m_run;        ///< rng run
   double m_losses;       ///< error rate

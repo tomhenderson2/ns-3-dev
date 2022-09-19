@@ -86,24 +86,24 @@ public:
    * Register this type with the TypeId system.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
-  GaussMarkovMobilityModel ();
+  static TypeId GetTypeId(void);
+  GaussMarkovMobilityModel();
 
 private:
   /**
    * Initialize the model and calculate new velocity, direction, and pitch
    */
-  void Start (void);
+  void Start(void);
   /**
    * Perform a walk operation
    * \param timeLeft time until Start method is called again
    */
-  void DoWalk (Time timeLeft);
-  virtual void DoDispose (void);
-  virtual Vector DoGetPosition (void) const;
-  virtual void DoSetPosition (const Vector& position);
-  virtual Vector DoGetVelocity (void) const;
-  virtual int64_t DoAssignStreams (int64_t);
+  void DoWalk(Time timeLeft);
+  virtual void DoDispose(void);
+  virtual Vector DoGetPosition(void) const;
+  virtual void DoSetPosition(const Vector& position);
+  virtual Vector DoGetVelocity(void) const;
+  virtual int64_t DoAssignStreams(int64_t);
   ConstantVelocityHelper m_helper; //!< constant velocity helper
   Time m_timeStep;                 //!< duraiton after which direction and speed should change
   double m_alpha;                  //!< tunable constant in the model

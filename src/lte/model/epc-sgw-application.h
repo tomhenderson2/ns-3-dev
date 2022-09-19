@@ -53,8 +53,8 @@ public:
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
-  virtual void DoDispose ();
+  static TypeId GetTypeId(void);
+  virtual void DoDispose();
 
   /**
    * Constructor that binds callback methods of sockets.
@@ -64,13 +64,13 @@ public:
    * \param s5uSocket socket used to send/receive GTP-U packets to/from the PGW
    * \param s5cSocket socket used to send/receive GTP-C packets to/from the PGW
    */
-  EpcSgwApplication (const Ptr<Socket> s1uSocket,
-                     Ipv4Address s5Addr,
-                     const Ptr<Socket> s5uSocket,
-                     const Ptr<Socket> s5cSocket);
+  EpcSgwApplication(const Ptr<Socket> s1uSocket,
+                    Ipv4Address s5Addr,
+                    const Ptr<Socket> s5uSocket,
+                    const Ptr<Socket> s5cSocket);
 
   /** Destructor */
-  virtual ~EpcSgwApplication (void);
+  virtual ~EpcSgwApplication(void);
 
   /**
    * Let the SGW be aware of an MME
@@ -78,14 +78,14 @@ public:
    * \param mmeS11Addr the address of the MME
    * \param s11Socket the socket to send/receive messages from the MME
    */
-  void AddMme (Ipv4Address mmeS11Addr, Ptr<Socket> s11Socket);
+  void AddMme(Ipv4Address mmeS11Addr, Ptr<Socket> s11Socket);
 
   /**
    * Let the SGW be aware of a PGW
    *
    * \param pgwAddr the address of the PGW
    */
-  void AddPgw (Ipv4Address pgwAddr);
+  void AddPgw(Ipv4Address pgwAddr);
 
   /**
    * Let the SGW be aware of a new eNB
@@ -94,7 +94,7 @@ public:
    * \param enbAddr the address of the eNB
    * \param sgwAddr the address of the SGW
    */
-  void AddEnb (uint16_t cellId, Ipv4Address enbAddr, Ipv4Address sgwAddr);
+  void AddEnb(uint16_t cellId, Ipv4Address enbAddr, Ipv4Address sgwAddr);
 
 private:
   /**
@@ -103,7 +103,7 @@ private:
    *
    * \param socket pointer to the S11 socket
    */
-  void RecvFromS11Socket (Ptr<Socket> socket);
+  void RecvFromS11Socket(Ptr<Socket> socket);
 
   /**
    * Method to be assigned to the recv callback of the S5-U socket.
@@ -112,7 +112,7 @@ private:
    *
    * \param socket pointer to the S5-U socket
    */
-  void RecvFromS5uSocket (Ptr<Socket> socket);
+  void RecvFromS5uSocket(Ptr<Socket> socket);
 
   /**
    * Method to be assigned to the recv callback of the S5-C socket.
@@ -120,7 +120,7 @@ private:
    *
    * \param socket pointer to the S5-C socket
    */
-  void RecvFromS5cSocket (Ptr<Socket> socket);
+  void RecvFromS5cSocket(Ptr<Socket> socket);
 
   /**
    * Method to be assigned to the recv callback of the S1-U socket.
@@ -129,7 +129,7 @@ private:
    *
    * \param socket pointer to the S1-U socket
    */
-  void RecvFromS1uSocket (Ptr<Socket> socket);
+  void RecvFromS1uSocket(Ptr<Socket> socket);
 
   /**
    * Send a data packet to the PGW via the S5 interface
@@ -138,7 +138,7 @@ private:
    * \param pgwAddr the address of the PGW
    * \param teid the Tunnel Enpoint Identifier
    */
-  void SendToS5uSocket (Ptr<Packet> packet, Ipv4Address pgwAddr, uint32_t teid);
+  void SendToS5uSocket(Ptr<Packet> packet, Ipv4Address pgwAddr, uint32_t teid);
 
   /**
    * Send a data packet to an eNB via the S1-U interface
@@ -147,7 +147,7 @@ private:
    * \param enbS1uAddress the address of the eNB
    * \param teid the Tunnel Enpoint IDentifier
    */
-  void SendToS1uSocket (Ptr<Packet> packet, Ipv4Address enbS1uAddress, uint32_t teid);
+  void SendToS1uSocket(Ptr<Packet> packet, Ipv4Address enbS1uAddress, uint32_t teid);
 
   // Process messages received from the MME
 
@@ -155,25 +155,25 @@ private:
    * Process GTP-C Create Session Request message
    * \param packet the packet containing the message
    */
-  void DoRecvCreateSessionRequest (Ptr<Packet> packet);
+  void DoRecvCreateSessionRequest(Ptr<Packet> packet);
 
   /**
    * Process GTP-C Modify Bearer Request message
    * \param packet the packet containing the message
    */
-  void DoRecvModifyBearerRequest (Ptr<Packet> packet);
+  void DoRecvModifyBearerRequest(Ptr<Packet> packet);
 
   /**
    * Process GTP-C Delete Bearer Command message
    * \param packet the packet containing the message
    */
-  void DoRecvDeleteBearerCommand (Ptr<Packet> packet);
+  void DoRecvDeleteBearerCommand(Ptr<Packet> packet);
 
   /**
    * Process GTP-C Delete Bearer Response message
    * \param packet the packet containing the message
    */
-  void DoRecvDeleteBearerResponse (Ptr<Packet> packet);
+  void DoRecvDeleteBearerResponse(Ptr<Packet> packet);
 
   // Process messages received from the PGW
 
@@ -181,19 +181,19 @@ private:
    * Process GTP-C Create Session Response message
    * \param packet the packet containing the message
    */
-  void DoRecvCreateSessionResponse (Ptr<Packet> packet);
+  void DoRecvCreateSessionResponse(Ptr<Packet> packet);
 
   /**
    * Process GTP-C Modify Bearer Response message
    * \param packet the packet containing the message
    */
-  void DoRecvModifyBearerResponse (Ptr<Packet> packet);
+  void DoRecvModifyBearerResponse(Ptr<Packet> packet);
 
   /**
    * Process GTP-C Delete Bearer Request message
    * \param packet the packet containing the message
    */
-  void DoRecvDeleteBearerRequest (Ptr<Packet> packet);
+  void DoRecvDeleteBearerRequest(Ptr<Packet> packet);
 
   /**
    * SGW address in the S5 interface

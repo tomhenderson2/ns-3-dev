@@ -72,42 +72,42 @@ public:
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
-  AlohaNoackNetDevice ();
-  virtual ~AlohaNoackNetDevice ();
+  AlohaNoackNetDevice();
+  virtual ~AlohaNoackNetDevice();
 
   /**
    * set the queue which is going to be used by this device
    *
    * @param queue
    */
-  virtual void SetQueue (Ptr<Queue<Packet>> queue);
+  virtual void SetQueue(Ptr<Queue<Packet>> queue);
 
   /**
    * Notify the MAC that the PHY has finished a previously started transmission
    *
    */
-  void NotifyTransmissionEnd (Ptr<const Packet>);
+  void NotifyTransmissionEnd(Ptr<const Packet>);
 
   /**
    * Notify the MAC that the PHY has started a reception
    *
    */
-  void NotifyReceptionStart ();
+  void NotifyReceptionStart();
 
   /**
    * Notify the MAC that the PHY finished a reception with an error
    *
    */
-  void NotifyReceptionEndError ();
+  void NotifyReceptionEndError();
 
   /**
    * Notify the MAC that the PHY finished a reception successfully
    *
    * @param p the received packet
    */
-  void NotifyReceptionEndOk (Ptr<Packet> p);
+  void NotifyReceptionEndOk(Ptr<Packet> p);
 
   /**
    * This class doesn't talk directly with the underlying channel (a
@@ -118,14 +118,14 @@ public:
    *
    * @param c the underlying channel
    */
-  void SetChannel (Ptr<Channel> c);
+  void SetChannel(Ptr<Channel> c);
 
   /**
    * set the callback used to instruct the lower layer to start a TX
    *
    * @param c
    */
-  void SetGenericPhyTxStartCallback (GenericPhyTxStartCallback c);
+  void SetGenericPhyTxStartCallback(GenericPhyTxStartCallback c);
 
   /**
    * Set the Phy object which is attached to this device.
@@ -138,53 +138,53 @@ public:
    * callbacks, so we do not require that the PHY inherits by any
    * specific class.
    */
-  void SetPhy (Ptr<Object> phy);
+  void SetPhy(Ptr<Object> phy);
 
   /**
    * @return a reference to the PHY object embedded in this NetDevice.
    */
-  Ptr<Object> GetPhy () const;
+  Ptr<Object> GetPhy() const;
 
   // inherited from NetDevice
-  virtual void SetIfIndex (const uint32_t index);
-  virtual uint32_t GetIfIndex (void) const;
-  virtual Ptr<Channel> GetChannel (void) const;
-  virtual bool SetMtu (const uint16_t mtu);
-  virtual uint16_t GetMtu (void) const;
-  virtual void SetAddress (Address address);
-  virtual Address GetAddress (void) const;
-  virtual bool IsLinkUp (void) const;
-  virtual void AddLinkChangeCallback (Callback<void> callback);
-  virtual bool IsBroadcast (void) const;
-  virtual Address GetBroadcast (void) const;
-  virtual bool IsMulticast (void) const;
-  virtual bool IsPointToPoint (void) const;
-  virtual bool IsBridge (void) const;
-  virtual bool Send (Ptr<Packet> packet, const Address& dest, uint16_t protocolNumber);
-  virtual bool SendFrom (Ptr<Packet> packet,
-                         const Address& source,
-                         const Address& dest,
-                         uint16_t protocolNumber);
-  virtual Ptr<Node> GetNode (void) const;
-  virtual void SetNode (Ptr<Node> node);
-  virtual bool NeedsArp (void) const;
-  virtual void SetReceiveCallback (NetDevice::ReceiveCallback cb);
-  virtual Address GetMulticast (Ipv4Address addr) const;
-  virtual Address GetMulticast (Ipv6Address addr) const;
-  virtual void SetPromiscReceiveCallback (PromiscReceiveCallback cb);
-  virtual bool SupportsSendFrom (void) const;
+  virtual void SetIfIndex(const uint32_t index);
+  virtual uint32_t GetIfIndex(void) const;
+  virtual Ptr<Channel> GetChannel(void) const;
+  virtual bool SetMtu(const uint16_t mtu);
+  virtual uint16_t GetMtu(void) const;
+  virtual void SetAddress(Address address);
+  virtual Address GetAddress(void) const;
+  virtual bool IsLinkUp(void) const;
+  virtual void AddLinkChangeCallback(Callback<void> callback);
+  virtual bool IsBroadcast(void) const;
+  virtual Address GetBroadcast(void) const;
+  virtual bool IsMulticast(void) const;
+  virtual bool IsPointToPoint(void) const;
+  virtual bool IsBridge(void) const;
+  virtual bool Send(Ptr<Packet> packet, const Address& dest, uint16_t protocolNumber);
+  virtual bool SendFrom(Ptr<Packet> packet,
+                        const Address& source,
+                        const Address& dest,
+                        uint16_t protocolNumber);
+  virtual Ptr<Node> GetNode(void) const;
+  virtual void SetNode(Ptr<Node> node);
+  virtual bool NeedsArp(void) const;
+  virtual void SetReceiveCallback(NetDevice::ReceiveCallback cb);
+  virtual Address GetMulticast(Ipv4Address addr) const;
+  virtual Address GetMulticast(Ipv6Address addr) const;
+  virtual void SetPromiscReceiveCallback(PromiscReceiveCallback cb);
+  virtual bool SupportsSendFrom(void) const;
 
 private:
   /**
    * Notification of Guard Interval end.
    */
-  void NotifyGuardIntervalEnd ();
-  virtual void DoDispose (void);
+  void NotifyGuardIntervalEnd();
+  virtual void DoDispose(void);
 
   /**
    * start the transmission of a packet by contacting the PHY layer
    */
-  void StartTransmission ();
+  void StartTransmission();
 
   Ptr<Queue<Packet>> m_queue; //!< packet queue
 

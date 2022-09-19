@@ -38,26 +38,25 @@
 
 using namespace ns3;
 
-int
-main (int argc, char* argv[])
+int main(int argc, char* argv[])
 {
   int c;
   char* path = NULL;
 
   opterr = 0;
 
-  while ((c = getopt (argc, argv, "vp:")) != -1)
+  while ((c = getopt(argc, argv, "vp:")) != -1)
+  {
+    switch (c)
     {
-      switch (c)
-        {
-        case 'v':
-          gVerbose = true;
-          break;
-        case 'p':
-          path = optarg;
-          break;
-        }
+    case 'v':
+      gVerbose = true;
+      break;
+    case 'p':
+      path = optarg;
+      break;
     }
+  }
 
   //
   // This program is spawned by an emu net device running in a simulation.  It
@@ -70,8 +69,8 @@ main (int argc, char* argv[])
   // us.  We see it here as the "path" string.  We can't do anything useful
   // unless we have that string.
   //
-  ABORT_IF (path == NULL, "path is a required argument", 0);
-  LOG ("Provided path is \"" << path << "\"");
+  ABORT_IF(path == NULL, "path is a required argument", 0);
+  LOG("Provided path is \"" << path << "\"");
   //
   // The whole reason for all of the hoops we went through to call out to this
   // program will pay off here.  We created this program to run as suid root
@@ -80,14 +79,14 @@ main (int argc, char* argv[])
   // though.  So all of these hoops are to allow us to execute the following
   // single line of code:
   //
-  LOG ("Creating netmap fd");
-  int sock = open ("/dev/netmap", O_RDWR);
-  ABORT_IF (sock == -1, "CreateSocket(): Unable to open netmap fd", 1);
+  LOG("Creating netmap fd");
+  int sock = open("/dev/netmap", O_RDWR);
+  ABORT_IF(sock == -1, "CreateSocket(): Unable to open netmap fd", 1);
 
   //
   // Send the socket back to the emu net device so it can go about its business
   //
-  SendSocket (path, sock, EMU_MAGIC);
+  SendSocket(path, sock, EMU_MAGIC);
 
   return 0;
 }

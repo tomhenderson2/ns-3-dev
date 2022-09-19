@@ -54,7 +54,7 @@ public:
    * \param address the address of the remote node to send traffic
    *        to.
    */
-  OnOffHelper (std::string protocol, Address address);
+  OnOffHelper(std::string protocol, Address address);
 
   /**
    * Helper function used to set the underlying application attributes.
@@ -62,7 +62,7 @@ public:
    * \param name the name of the application attribute to set
    * \param value the value of the application attribute to set
    */
-  void SetAttribute (std::string name, const AttributeValue& value);
+  void SetAttribute(std::string name, const AttributeValue& value);
 
   /**
    * Helper function to set a constant rate source.  Equivalent to
@@ -72,7 +72,7 @@ public:
    * \param dataRate DataRate object for the sending rate
    * \param packetSize size in bytes of the packet payloads generated
    */
-  void SetConstantRate (DataRate dataRate, uint32_t packetSize = 512);
+  void SetConstantRate(DataRate dataRate, uint32_t packetSize = 512);
 
   /**
    * Install an ns3::OnOffApplication on each node of the input container
@@ -82,7 +82,7 @@ public:
    * will be installed.
    * \returns Container of Ptr to the applications installed.
    */
-  ApplicationContainer Install (NodeContainer c) const;
+  ApplicationContainer Install(NodeContainer c) const;
 
   /**
    * Install an ns3::OnOffApplication on the node configured with all the
@@ -91,7 +91,7 @@ public:
    * \param node The node on which an OnOffApplication will be installed.
    * \returns Container of Ptr to the applications installed.
    */
-  ApplicationContainer Install (Ptr<Node> node) const;
+  ApplicationContainer Install(Ptr<Node> node) const;
 
   /**
    * Install an ns3::OnOffApplication on the node configured with all the
@@ -100,7 +100,7 @@ public:
    * \param nodeName The node on which an OnOffApplication will be installed.
    * \returns Container of Ptr to the applications installed.
    */
-  ApplicationContainer Install (std::string nodeName) const;
+  ApplicationContainer Install(std::string nodeName) const;
 
   /**
    * Assign a fixed random variable stream number to the random variables
@@ -113,7 +113,7 @@ public:
    *          should be modified to use a fixed stream
    * \return the number of stream indices assigned by this helper
    */
-  int64_t AssignStreams (NodeContainer c, int64_t stream);
+  int64_t AssignStreams(NodeContainer c, int64_t stream);
 
 private:
   /**
@@ -123,7 +123,7 @@ private:
    * \param node The node on which an OnOffApplication will be installed.
    * \returns Ptr to the application installed.
    */
-  Ptr<Application> InstallPriv (Ptr<Node> node) const;
+  Ptr<Application> InstallPriv(Ptr<Node> node) const;
 
   ObjectFactory m_factory; //!< Object factory.
 };

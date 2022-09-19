@@ -42,30 +42,30 @@ class NoOpHandoverAlgorithm : public LteHandoverAlgorithm
 {
 public:
   /// Creates a No-op handover algorithm instance.
-  NoOpHandoverAlgorithm ();
+  NoOpHandoverAlgorithm();
 
-  virtual ~NoOpHandoverAlgorithm ();
+  virtual ~NoOpHandoverAlgorithm();
 
   /**
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId ();
+  static TypeId GetTypeId();
 
   // inherited from LteHandoverAlgorithm
-  virtual void SetLteHandoverManagementSapUser (LteHandoverManagementSapUser* s);
-  virtual LteHandoverManagementSapProvider* GetLteHandoverManagementSapProvider ();
+  virtual void SetLteHandoverManagementSapUser(LteHandoverManagementSapUser* s);
+  virtual LteHandoverManagementSapProvider* GetLteHandoverManagementSapProvider();
 
   /// let the forwarder class access the protected and private members
   friend class MemberLteHandoverManagementSapProvider<NoOpHandoverAlgorithm>;
 
 protected:
   // inherited from Object
-  virtual void DoInitialize ();
-  virtual void DoDispose ();
+  virtual void DoInitialize();
+  virtual void DoDispose();
 
   // inherited from LteHandoverAlgorithm as a Handover Management SAP implementation
-  void DoReportUeMeas (uint16_t rnti, LteRrcSap::MeasResults measResults);
+  void DoReportUeMeas(uint16_t rnti, LteRrcSap::MeasResults measResults);
 
 private:
   /// Interface to the eNodeB RRC instance.

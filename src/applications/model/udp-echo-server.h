@@ -49,16 +49,16 @@ public:
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
-  UdpEchoServer ();
-  virtual ~UdpEchoServer ();
+  static TypeId GetTypeId(void);
+  UdpEchoServer();
+  virtual ~UdpEchoServer();
 
 protected:
-  virtual void DoDispose (void);
+  virtual void DoDispose(void);
 
 private:
-  virtual void StartApplication (void);
-  virtual void StopApplication (void);
+  virtual void StartApplication(void);
+  virtual void StopApplication(void);
 
   /**
    * \brief Handle a packet reception.
@@ -67,7 +67,7 @@ private:
    *
    * \param socket the socket the packet was received to.
    */
-  void HandleRead (Ptr<Socket> socket);
+  void HandleRead(Ptr<Socket> socket);
 
   uint16_t m_port;       //!< Port on which we listen for incoming packets.
   Ptr<Socket> m_socket;  //!< IPv4 Socket

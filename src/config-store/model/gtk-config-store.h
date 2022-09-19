@@ -31,16 +31,16 @@ namespace ns3
 class GtkConfigStore
 {
 public:
-  GtkConfigStore ();
+  GtkConfigStore();
 
   /**
    * Process default values
    */
-  void ConfigureDefaults (void);
+  void ConfigureDefaults(void);
   /**
    * Process attribute values
    */
-  void ConfigureAttributes (void);
+  void ConfigureAttributes(void);
 };
 
 } // namespace ns3

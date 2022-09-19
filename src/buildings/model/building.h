@@ -42,8 +42,8 @@ public:
    * \brief Get the type ID.
    * \return The object TypeId.
    */
-  static TypeId GetTypeId (void);
-  virtual void DoDispose ();
+  static TypeId GetTypeId(void);
+  virtual void DoDispose();
 
   /**
    * Building type enum
@@ -77,39 +77,39 @@ public:
    * \param zMax z coordinates of up boundary.
    *
    */
-  Building (double xMin, double xMax, double yMin, double yMax, double zMin, double zMax);
+  Building(double xMin, double xMax, double yMin, double yMax, double zMin, double zMax);
 
   /**
    * Create a zero-sized building located at coordinates (0.0,0.0,0.0)
    * and with 1 floors and 1 room.
    */
-  Building ();
+  Building();
 
   /**
    * Destructor
    *
    */
-  virtual ~Building ();
+  virtual ~Building();
 
   /**
    * \return the unique id of this Building. This unique id happens to
    * be also the index of the Building into the BuildingList.
    */
-  uint32_t GetId (void) const;
+  uint32_t GetId(void) const;
 
   /**
    * Set the boundaries of the building
    *
    * \param box the Box defining the boundaries of the building
    */
-  void SetBoundaries (Box box);
+  void SetBoundaries(Box box);
 
   /**
    * \param t the type of building (i.e., Residential, Office, Commercial)
    *
    * This method allows to set building type (default is Residential)
    */
-  void SetBuildingType (Building::BuildingType_t t);
+  void SetBuildingType(Building::BuildingType_t t);
 
   /**
    * \param t the type of external walls (i.e., Wood, ConcreteWithWindows,
@@ -118,7 +118,7 @@ public:
    *
    * This method allows to set external walls type (default is Residential)
    */
-  void SetExtWallsType (Building::ExtWallsType_t t);
+  void SetExtWallsType(Building::ExtWallsType_t t);
 
   /**
    * \param nfloors the number of floors in the building
@@ -126,52 +126,52 @@ public:
    * This method allows to set the number of floors in the building
    * (default is 1)
    */
-  void SetNFloors (uint16_t nfloors);
+  void SetNFloors(uint16_t nfloors);
 
   /**
    * \param nroomx the number of rooms along the x axis
    *
    * This method allows to set the number of rooms along the x-axis
    */
-  void SetNRoomsX (uint16_t nroomx);
+  void SetNRoomsX(uint16_t nroomx);
 
   /**
    * \param nroomy the number of floors in the building
    *
    * This method allows to set the number of rooms along the y-axis
    */
-  void SetNRoomsY (uint16_t nroomy);
+  void SetNRoomsY(uint16_t nroomy);
 
   /**
    *
    * \return the boundaries of the building
    */
-  Box GetBoundaries () const;
+  Box GetBoundaries() const;
 
   /**
    * \return the type of building
    */
-  BuildingType_t GetBuildingType () const;
+  BuildingType_t GetBuildingType() const;
 
   /**
    * \return the type of external walls of the building
    */
-  ExtWallsType_t GetExtWallsType () const;
+  ExtWallsType_t GetExtWallsType() const;
 
   /**
    * \return the number of floors of the building
    */
-  uint16_t GetNFloors () const;
+  uint16_t GetNFloors() const;
 
   /**
    * \return the number of rooms along the x-axis of the building
    */
-  uint16_t GetNRoomsX () const;
+  uint16_t GetNRoomsX() const;
 
   /**
    * \return the number of rooms along the y-axis
    */
-  uint16_t GetNRoomsY () const;
+  uint16_t GetNRoomsY() const;
 
   /**
    *
@@ -180,7 +180,7 @@ public:
    *
    * \return true if the position fall inside the building, false otherwise
    */
-  bool IsInside (Vector position) const;
+  bool IsInside(Vector position) const;
 
   /**
    *
@@ -190,7 +190,7 @@ public:
    * \return the number of the room along the X axis where the
    * position falls
    */
-  uint16_t GetRoomX (Vector position) const;
+  uint16_t GetRoomX(Vector position) const;
 
   /**
    *
@@ -200,7 +200,7 @@ public:
    * \return  the number of the room along the Y axis where the
    * position falls
    */
-  uint16_t GetRoomY (Vector position) const;
+  uint16_t GetRoomY(Vector position) const;
 
   /**
    *
@@ -208,7 +208,7 @@ public:
    *
    * \return  the floor where the position falls
    */
-  uint16_t GetFloor (Vector position) const;
+  uint16_t GetFloor(Vector position) const;
   /**
    * \brief Checks if a line-segment between position l1 and position l2
    *        intersects a building.
@@ -217,7 +217,7 @@ public:
    * \param l2 position
    * \return true if there is a intersection, false otherwise
    */
-  bool IsIntersect (const Vector& l1, const Vector& l2) const;
+  bool IsIntersect(const Vector& l1, const Vector& l2) const;
 
 private:
   Box m_buildingBounds; //!< Building boundaries

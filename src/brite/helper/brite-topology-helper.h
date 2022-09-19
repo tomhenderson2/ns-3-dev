@@ -73,16 +73,16 @@ public:
    * \param seedFile a BRITE seed file
    * \param newseedFile a BRITE seed file with newly generated values
    */
-  BriteTopologyHelper (std::string confFile, std::string seedFile, std::string newseedFile);
+  BriteTopologyHelper(std::string confFile, std::string seedFile, std::string newseedFile);
 
   /**
    * Construct a BriteTopologyHelper using NS3 to generate seed values
    * need by BRITE
    * \param confFile a BRITE configuration file
    */
-  BriteTopologyHelper (std::string confFile);
+  BriteTopologyHelper(std::string confFile);
 
-  ~BriteTopologyHelper ();
+  ~BriteTopologyHelper();
 
   /**
    * Assigns stream number to UniformRandomVariable used to
@@ -91,14 +91,14 @@ public:
    * \param streamNumber the stream number to assign
    *
    */
-  void AssignStreams (int64_t streamNumber);
+  void AssignStreams(int64_t streamNumber);
 
   /**
    *  Create NS3 topology using information generated from BRITE.
    *
    *  \param stack Internet stack to assign to nodes in topology
    */
-  void BuildBriteTopology (InternetStackHelper& stack);
+  void BuildBriteTopology(InternetStackHelper& stack);
 
   /**
    * Create NS3 topology using information generated from BRITE and configure topology for MPI use.
@@ -107,7 +107,7 @@ public:
    * \param systemCount The number of MPI instances to be used in the simulation.
    *
    */
-  void BuildBriteTopology (InternetStackHelper& stack, const uint32_t systemCount);
+  void BuildBriteTopology(InternetStackHelper& stack, const uint32_t systemCount);
 
   /**
    * Returns the number of router leaf nodes for a given AS
@@ -116,7 +116,7 @@ public:
    * \returns the number of leaf nodes in the specified AS
    *
    */
-  uint32_t GetNLeafNodesForAs (uint32_t asNum);
+  uint32_t GetNLeafNodesForAs(uint32_t asNum);
 
   /**
    * Returns a given router leaf node from a given AS
@@ -125,7 +125,7 @@ public:
    * \param leafNum the leaf number
    * \returns the specified node
    */
-  Ptr<Node> GetLeafNodeForAs (uint32_t asNum, uint32_t leafNum);
+  Ptr<Node> GetLeafNodeForAs(uint32_t asNum, uint32_t leafNum);
 
   /**
    * Returns the total number of nodes for a given AS
@@ -133,7 +133,7 @@ public:
    * \param asNum the AS number
    * \returns the total number of nodes in the given AS
    */
-  uint32_t GetNNodesForAs (uint32_t asNum);
+  uint32_t GetNNodesForAs(uint32_t asNum);
 
   /**
    * Returns a given router node for a given AS
@@ -143,14 +143,14 @@ public:
    * \return the specified node
    *
    */
-  Ptr<Node> GetNodeForAs (uint32_t asNum, uint32_t nodeNum);
+  Ptr<Node> GetNodeForAs(uint32_t asNum, uint32_t nodeNum);
 
   /**
    * Returns the number of AS created in the topology
    *
    * \returns the number of AS created in the topology
    */
-  uint32_t GetNAs (void) const;
+  uint32_t GetNAs(void) const;
 
   /**
    * Returns the system number for the MPI instance that this AS is assigned to.  Will always return
@@ -160,21 +160,21 @@ public:
    *
    * \param asNum The AS Number
    */
-  uint32_t GetSystemNumberForAs (uint32_t asNum) const;
+  uint32_t GetSystemNumberForAs(uint32_t asNum) const;
 
   /**
    * \param address an Ipv4AddressHelper which is used to install
    *                IPv4 addresses on all the node interfaces in
    *                the topology
    */
-  void AssignIpv4Addresses (Ipv4AddressHelper& address);
+  void AssignIpv4Addresses(Ipv4AddressHelper& address);
 
   /**
    * \param address an Ipv6AddressHelper which is used to install
    *                IPv6 addresses on all the node interfaces in
    *                the topology
    */
-  void AssignIpv6Addresses (Ipv6AddressHelper& address);
+  void AssignIpv6Addresses(Ipv6AddressHelper& address);
 
   /**
    * Returns the number of nodes created within
@@ -182,7 +182,7 @@ public:
    *
    * \returns the total number of nodes within the brite topology
    */
-  uint32_t GetNNodesTopology () const;
+  uint32_t GetNNodesTopology() const;
 
   /**
    * Returns the number of edges created within
@@ -190,7 +190,7 @@ public:
    *
    * \returns the total number of edges within the brite topology
    */
-  uint32_t GetNEdgesTopology () const;
+  uint32_t GetNEdgesTopology() const;
 
 private:
   /**
@@ -241,13 +241,13 @@ private:
   NodeContainer m_nodes;
 
   /// Build the Node Info list
-  void BuildBriteNodeInfoList (void);
+  void BuildBriteNodeInfoList(void);
   /// Build the Edge Info list
-  void BuildBriteEdgeInfoList (void);
+  void BuildBriteEdgeInfoList(void);
   /// Construct the topology.
-  void ConstructTopology (void);
+  void ConstructTopology(void);
   /// Generate the BRITE topology.
-  void GenerateBriteTopology (void);
+  void GenerateBriteTopology(void);
 
   /// brite configuration file to use
   std::string m_confFile;

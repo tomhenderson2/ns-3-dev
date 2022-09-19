@@ -51,53 +51,53 @@ public:
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
-  IdealWifiManager ();
-  virtual ~IdealWifiManager ();
+  static TypeId GetTypeId(void);
+  IdealWifiManager();
+  virtual ~IdealWifiManager();
 
-  void SetupPhy (const Ptr<WifiPhy> phy) override;
+  void SetupPhy(const Ptr<WifiPhy> phy) override;
 
 private:
-  void DoInitialize (void) override;
-  WifiRemoteStation* DoCreateStation (void) const override;
-  void DoReportRxOk (WifiRemoteStation* station, double rxSnr, WifiMode txMode) override;
-  void DoReportRtsFailed (WifiRemoteStation* station) override;
-  void DoReportDataFailed (WifiRemoteStation* station) override;
-  void DoReportRtsOk (WifiRemoteStation* station,
-                      double ctsSnr,
-                      WifiMode ctsMode,
-                      double rtsSnr) override;
-  void DoReportDataOk (WifiRemoteStation* station,
-                       double ackSnr,
-                       WifiMode ackMode,
-                       double dataSnr,
-                       uint16_t dataChannelWidth,
-                       uint8_t dataNss) override;
-  void DoReportAmpduTxStatus (WifiRemoteStation* station,
-                              uint16_t nSuccessfulMpdus,
-                              uint16_t nFailedMpdus,
-                              double rxSnr,
-                              double dataSnr,
-                              uint16_t dataChannelWidth,
-                              uint8_t dataNss) override;
-  void DoReportFinalRtsFailed (WifiRemoteStation* station) override;
-  void DoReportFinalDataFailed (WifiRemoteStation* station) override;
-  WifiTxVector DoGetDataTxVector (WifiRemoteStation* station, uint16_t allowedWidth) override;
-  WifiTxVector DoGetRtsTxVector (WifiRemoteStation* station) override;
+  void DoInitialize(void) override;
+  WifiRemoteStation* DoCreateStation(void) const override;
+  void DoReportRxOk(WifiRemoteStation* station, double rxSnr, WifiMode txMode) override;
+  void DoReportRtsFailed(WifiRemoteStation* station) override;
+  void DoReportDataFailed(WifiRemoteStation* station) override;
+  void DoReportRtsOk(WifiRemoteStation* station,
+                     double ctsSnr,
+                     WifiMode ctsMode,
+                     double rtsSnr) override;
+  void DoReportDataOk(WifiRemoteStation* station,
+                      double ackSnr,
+                      WifiMode ackMode,
+                      double dataSnr,
+                      uint16_t dataChannelWidth,
+                      uint8_t dataNss) override;
+  void DoReportAmpduTxStatus(WifiRemoteStation* station,
+                             uint16_t nSuccessfulMpdus,
+                             uint16_t nFailedMpdus,
+                             double rxSnr,
+                             double dataSnr,
+                             uint16_t dataChannelWidth,
+                             uint8_t dataNss) override;
+  void DoReportFinalRtsFailed(WifiRemoteStation* station) override;
+  void DoReportFinalDataFailed(WifiRemoteStation* station) override;
+  WifiTxVector DoGetDataTxVector(WifiRemoteStation* station, uint16_t allowedWidth) override;
+  WifiTxVector DoGetRtsTxVector(WifiRemoteStation* station) override;
 
   /**
    * Reset the station, invoked if the maximum amount of retries has failed.
    *
    * \param station the station for which statistics should be reset
    */
-  void Reset (WifiRemoteStation* station) const;
+  void Reset(WifiRemoteStation* station) const;
 
   /**
    * Construct the vector of minimum SNRs needed to successfully transmit for
    * all possible combinations (rate, channel width, nss) based on PHY capabilities.
    * This is called at initialization and if PHY capabilities changed.
    */
-  void BuildSnrThresholds (void);
+  void BuildSnrThresholds(void);
 
   /**
    * Return the minimum SNR needed to successfully transmit
@@ -107,7 +107,7 @@ private:
    *
    * \return the minimum SNR for the given WifiTxVector in linear scale
    */
-  double GetSnrThreshold (WifiTxVector txVector);
+  double GetSnrThreshold(WifiTxVector txVector);
   /**
    * Adds a pair of WifiTxVector and the minimum SNR for that given vector
    * to the list.
@@ -115,14 +115,14 @@ private:
    * \param txVector the WifiTxVector storing mode, channel width, and Nss
    * \param snr the minimum SNR for the given txVector in linear scale
    */
-  void AddSnrThreshold (WifiTxVector txVector, double snr);
+  void AddSnrThreshold(WifiTxVector txVector, double snr);
 
   /**
    * Convenience function for selecting a channel width for non-HT mode
    * \param mode non-HT WifiMode
    * \return the channel width (MHz) for the selected mode
    */
-  uint16_t GetChannelWidthForNonHtMode (WifiMode mode) const;
+  uint16_t GetChannelWidthForNonHtMode(WifiMode mode) const;
 
   /**
    * Convenience function to get the last observed SNR from a given station for a given channel
@@ -135,8 +135,9 @@ private:
    * \param nss the number of spatial streams
    * \return the SNR in linear scale
    */
-  double
-  GetLastObservedSnr (IdealWifiRemoteStation* station, uint16_t channelWidth, uint8_t nss) const;
+  double GetLastObservedSnr(IdealWifiRemoteStation* station,
+                            uint16_t channelWidth,
+                            uint8_t nss) const;
 
   /**
    * A vector of <snr, WifiTxVector> pair holding the minimum SNR for the

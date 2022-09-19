@@ -48,15 +48,14 @@ public:
    * \param rates is a set of supported rates
    * \param us beacon interval in microseconds
    */
-  MeshWifiBeacon (Ssid ssid, SupportedRates rates, uint64_t us);
+  MeshWifiBeacon(Ssid ssid, SupportedRates rates, uint64_t us);
 
   /**
    * Read standard Wifi beacon header
    *
    * \returns the management beacon header
    */
-  MgtBeaconHeader
-  BeaconHeader () const
+  MgtBeaconHeader BeaconHeader() const
   {
     return m_header;
   }
@@ -66,7 +65,7 @@ public:
    *
    * \param ie the Wifi information element
    */
-  void AddInformationElement (Ptr<WifiInformationElement> ie);
+  void AddInformationElement(Ptr<WifiInformationElement> ie);
 
   /**
    * Create Wifi header for beacon frame.
@@ -75,19 +74,19 @@ public:
    * \param mpAddress is mesh point address
    * \returns the WifiMacHeader
    */
-  WifiMacHeader CreateHeader (Mac48Address address, Mac48Address mpAddress);
+  WifiMacHeader CreateHeader(Mac48Address address, Mac48Address mpAddress);
   /**
    * Returns the beacon interval of Wifi beacon
    *
    * \returns the beacon interval time
    */
-  Time GetBeaconInterval () const;
+  Time GetBeaconInterval() const;
   /**
    * Create frame = { beacon header + all information elements sorted by ElementId () }
    *
    * \returns the frame
    */
-  Ptr<Packet> CreatePacket ();
+  Ptr<Packet> CreatePacket();
 
 private:
   /// Beacon header

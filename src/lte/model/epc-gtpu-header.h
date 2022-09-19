@@ -44,125 +44,125 @@ public:
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
-  GtpuHeader ();
-  virtual ~GtpuHeader ();
-  virtual TypeId GetInstanceTypeId (void) const;
-  virtual uint32_t GetSerializedSize (void) const;
-  virtual void Serialize (Buffer::Iterator start) const;
-  virtual uint32_t Deserialize (Buffer::Iterator start);
-  virtual void Print (std::ostream& os) const;
+  static TypeId GetTypeId(void);
+  GtpuHeader();
+  virtual ~GtpuHeader();
+  virtual TypeId GetInstanceTypeId(void) const;
+  virtual uint32_t GetSerializedSize(void) const;
+  virtual void Serialize(Buffer::Iterator start) const;
+  virtual uint32_t Deserialize(Buffer::Iterator start);
+  virtual void Print(std::ostream& os) const;
 
   /**
    * Get extension header flag function
    * \returns the extension header flag
    */
-  bool GetExtensionHeaderFlag () const;
+  bool GetExtensionHeaderFlag() const;
   /**
    * Get length function
    * \returns the length
    */
-  uint16_t GetLength () const;
+  uint16_t GetLength() const;
   /**
    * Get message type function
    * \returns the message type
    */
-  uint8_t GetMessageType () const;
+  uint8_t GetMessageType() const;
   /**
    * Get NPDU number function
    * \returns the NPDU number
    */
-  uint8_t GetNPduNumber () const;
+  uint8_t GetNPduNumber() const;
   /**
    * Get type of GTP-U message function
    * \returns the NPDU number flag
    */
-  bool GetNPduNumberFlag () const;
+  bool GetNPduNumberFlag() const;
   /**
    * Get next extension type function
    * \returns the next extension type
    */
-  uint8_t GetNextExtensionType () const;
+  uint8_t GetNextExtensionType() const;
   /**
    * Get protocol type function
    * \returns the protocol type
    */
-  bool GetProtocolType () const;
+  bool GetProtocolType() const;
   /**
    * Get protocol type function
    * \returns the sequence number
    */
-  uint16_t GetSequenceNumber () const;
+  uint16_t GetSequenceNumber() const;
   /**
    * Get sequence number flag function
    * \returns the sequence number flag
    */
-  bool GetSequenceNumberFlag () const;
+  bool GetSequenceNumberFlag() const;
   /**
    * Get a tunnel endpoint identificator (TEID)
    * \returns the TEID
    */
-  uint32_t GetTeid () const;
+  uint32_t GetTeid() const;
   /**
    * Get version function
    * \returns the version
    */
-  uint8_t GetVersion () const;
+  uint8_t GetVersion() const;
   /**
    * Set extension header flag function
    * \param extensionHeaderFlag
    */
-  void SetExtensionHeaderFlag (bool extensionHeaderFlag);
+  void SetExtensionHeaderFlag(bool extensionHeaderFlag);
   /**
    * Set the length in octets of the payload
    * \param length the length
    */
-  void SetLength (uint16_t length);
+  void SetLength(uint16_t length);
   /**
    * Set message type function
    * \param messageType the message type
    */
-  void SetMessageType (uint8_t messageType);
+  void SetMessageType(uint8_t messageType);
   /**
    * Set NPDU number function
    * \param nPduNumber the NPDU number
    */
-  void SetNPduNumber (uint8_t nPduNumber);
+  void SetNPduNumber(uint8_t nPduNumber);
   /**
    * Sets the flag that indicates the presence of a meaningful value of the N-PDU Number field.
    * \param nPduNumberFlag the NPDU number flag
    */
-  void SetNPduNumberFlag (bool nPduNumberFlag);
+  void SetNPduNumberFlag(bool nPduNumberFlag);
   /**
    * Set next extension type function
    * \param nextExtensionType the next extension type
    */
-  void SetNextExtensionType (uint8_t nextExtensionType);
+  void SetNextExtensionType(uint8_t nextExtensionType);
   /**
    * Set protocol type function
    * \param protocolType the protocol type
    */
-  void SetProtocolType (bool protocolType);
+  void SetProtocolType(bool protocolType);
   /**
    * Set sequence number function
    * \param sequenceNumber the sequence number
    */
-  void SetSequenceNumber (uint16_t sequenceNumber);
+  void SetSequenceNumber(uint16_t sequenceNumber);
   /**
    * Set sequence number flag function
    * \param sequenceNumberFlag the sequence number flag
    */
-  void SetSequenceNumberFlag (bool sequenceNumberFlag);
+  void SetSequenceNumberFlag(bool sequenceNumberFlag);
   /**
    * Set TEID function
    * \param teid the TEID
    */
-  void SetTeid (uint32_t teid);
+  void SetTeid(uint32_t teid);
   /**
    * Set version function
    * \param version the version
    */
-  void SetVersion (uint8_t version);
+  void SetVersion(uint8_t version);
 
   /**
    * Equality operator.
@@ -170,7 +170,7 @@ public:
    * \param b GtpuHeader object to compare
    * \returns true of equal
    */
-  bool operator== (const GtpuHeader& b) const;
+  bool operator==(const GtpuHeader& b) const;
 
 private:
   /**

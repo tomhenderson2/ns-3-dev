@@ -68,19 +68,19 @@ public:
    *  Register this type.
    *  \return The object TypeId.
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
   /** Constructor. */
-  MapScheduler ();
+  MapScheduler();
   /** Destructor. */
-  virtual ~MapScheduler ();
+  virtual ~MapScheduler();
 
   // Inherited
-  virtual void Insert (const Scheduler::Event& ev);
-  virtual bool IsEmpty (void) const;
-  virtual Scheduler::Event PeekNext (void) const;
-  virtual Scheduler::Event RemoveNext (void);
-  virtual void Remove (const Scheduler::Event& ev);
+  virtual void Insert(const Scheduler::Event& ev);
+  virtual bool IsEmpty(void) const;
+  virtual Scheduler::Event PeekNext(void) const;
+  virtual Scheduler::Event RemoveNext(void);
+  virtual void Remove(const Scheduler::Event& ev);
 
 private:
   /** Event list type: a Map from EventKey to EventImpl. */

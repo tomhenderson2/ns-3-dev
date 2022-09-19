@@ -58,97 +58,97 @@ public:
     HIGH
   };
 
-  UlJob (void);
-  virtual ~UlJob (void);
+  UlJob(void);
+  virtual ~UlJob(void);
   /**
    * Get SS record
    * \returns the SS record
    */
-  SSRecord* GetSsRecord (void);
+  SSRecord* GetSsRecord(void);
   /**
    * Set SS record
    * \param ssRecord the SS record
    */
-  void SetSsRecord (SSRecord* ssRecord);
+  void SetSsRecord(SSRecord* ssRecord);
   /**
    * Get scheduling type
    * \returns the scheduling type
    */
-  enum ServiceFlow::SchedulingType GetSchedulingType (void);
+  enum ServiceFlow::SchedulingType GetSchedulingType(void);
   /**
    * Set scheduling type
    * \param schedulingType the scheduling type
    */
-  void SetSchedulingType (ServiceFlow::SchedulingType schedulingType);
+  void SetSchedulingType(ServiceFlow::SchedulingType schedulingType);
   /**
    * Get service flow
    * \returns the service flow
    */
-  ServiceFlow* GetServiceFlow (void);
+  ServiceFlow* GetServiceFlow(void);
   /**
    * Set service flow
    * \param serviceFlow
    */
-  void SetServiceFlow (ServiceFlow* serviceFlow);
+  void SetServiceFlow(ServiceFlow* serviceFlow);
 
   /**
    * Get type
    * \returns the request type
    */
-  ReqType GetType (void);
+  ReqType GetType(void);
   /**
    * Set type
    * \param type the type
    */
-  void SetType (ReqType type);
+  void SetType(ReqType type);
 
   /**
    * Get release time
    * \returns the release time
    */
-  Time GetReleaseTime (void);
+  Time GetReleaseTime(void);
   /**
    * Set release time
    * \param releaseTime the release time
    */
-  void SetReleaseTime (Time releaseTime);
+  void SetReleaseTime(Time releaseTime);
 
   /**
    * Get period
    * \returns the period time
    */
-  Time GetPeriod (void);
+  Time GetPeriod(void);
   /**
    * Set period
    * \param period the period
    */
-  void SetPeriod (Time period);
+  void SetPeriod(Time period);
 
   /**
    * Get deadline
    * \returns the deadline time
    */
-  Time GetDeadline (void);
+  Time GetDeadline(void);
   /**
    * Set deadline
    * \param deadline the dead line
    */
-  void SetDeadline (Time deadline);
+  void SetDeadline(Time deadline);
 
   /**
    * Get size
    * \returns the size
    */
-  uint32_t GetSize (void);
+  uint32_t GetSize(void);
   /**
    * Set size
    * \param size the size
    */
-  void SetSize (uint32_t size);
+  void SetSize(uint32_t size);
 
 private:
   /// equality operator
-  friend bool operator== (const UlJob& a, const UlJob& b);
+  friend bool operator==(const UlJob& a, const UlJob& b);
 
   Time m_releaseTime; ///< The time after which the job can be processed
   Time m_period;      ///< For periodic jobs
@@ -173,28 +173,28 @@ class PriorityUlJob : public Object
    */
 
 public:
-  PriorityUlJob ();
+  PriorityUlJob();
   /**
    * Get priority
    * \returns the priority
    */
-  int GetPriority (void);
+  int GetPriority(void);
   /**
    * Set priority
    * \param priority the priority
    */
-  void SetPriority (int priority);
+  void SetPriority(int priority);
 
   /**
    * Get UL job functiion
    * \returns the UL job
    */
-  Ptr<UlJob> GetUlJob (void);
+  Ptr<UlJob> GetUlJob(void);
   /**
    * Set UL job
    * \param job the UL job
    */
-  void SetUlJob (Ptr<UlJob> job);
+  void SetUlJob(Ptr<UlJob> job);
 
 private:
   int m_priority;   ///< the priority
@@ -210,32 +210,29 @@ struct SortProcess
    * \param right right side input
    * \returns true if left is logically less then right for given comparison
    */
-  bool
-  operator() (PriorityUlJob& left, PriorityUlJob& right) const
+  bool operator()(PriorityUlJob& left, PriorityUlJob& right) const
   {
-    if (left.GetPriority () < right.GetPriority ())
+    if (left.GetPriority() < right.GetPriority())
+    {
+      return true;
+    }
+    else if (left.GetPriority() == right.GetPriority())
+    {
+      int32_t leftBacklogged = left.GetUlJob()->GetServiceFlow()->GetRecord()->GetBacklogged();
+      int32_t rightBacklogged = left.GetUlJob()->GetServiceFlow()->GetRecord()->GetBacklogged();
+      if (leftBacklogged <= rightBacklogged)
       {
         return true;
       }
-    else if (left.GetPriority () == right.GetPriority ())
-      {
-        int32_t leftBacklogged
-            = left.GetUlJob ()->GetServiceFlow ()->GetRecord ()->GetBacklogged ();
-        int32_t rightBacklogged
-            = left.GetUlJob ()->GetServiceFlow ()->GetRecord ()->GetBacklogged ();
-        if (leftBacklogged <= rightBacklogged)
-          {
-            return true;
-          }
-        else
-          {
-            return false;
-          }
-      }
-    else
+      else
       {
         return false;
       }
+    }
+    else
+    {
+      return false;
+    }
   }
 };
 
@@ -248,32 +245,29 @@ struct SortProcessPtr
    * \param right right side input
    * \returns true if left is logically less then right for given comparison
    */
-  bool
-  operator() (Ptr<PriorityUlJob>& left, Ptr<PriorityUlJob>& right) const
+  bool operator()(Ptr<PriorityUlJob>& left, Ptr<PriorityUlJob>& right) const
   {
-    if (left->GetPriority () < right->GetPriority ())
+    if (left->GetPriority() < right->GetPriority())
+    {
+      return true;
+    }
+    else if (left->GetPriority() == right->GetPriority())
+    {
+      int32_t leftBacklogged = left->GetUlJob()->GetServiceFlow()->GetRecord()->GetBacklogged();
+      int32_t rightBacklogged = left->GetUlJob()->GetServiceFlow()->GetRecord()->GetBacklogged();
+      if (leftBacklogged <= rightBacklogged)
       {
         return true;
       }
-    else if (left->GetPriority () == right->GetPriority ())
-      {
-        int32_t leftBacklogged
-            = left->GetUlJob ()->GetServiceFlow ()->GetRecord ()->GetBacklogged ();
-        int32_t rightBacklogged
-            = left->GetUlJob ()->GetServiceFlow ()->GetRecord ()->GetBacklogged ();
-        if (leftBacklogged <= rightBacklogged)
-          {
-            return true;
-          }
-        else
-          {
-            return false;
-          }
-      }
-    else
+      else
       {
         return false;
       }
+    }
+    else
+    {
+      return false;
+    }
   }
 };
 

@@ -49,59 +49,59 @@ public:
   /**
    * Create a cid factory with a default value for m of 0x5500.
    */
-  CidFactory (void);
+  CidFactory(void);
   /**
    * \brief This function returns the next basic CID.
    * \returns the next basic CID.
    */
-  Cid AllocateBasic (void);
+  Cid AllocateBasic(void);
   /**
    * \brief This function returns the next primary basic CID.
    * \returns the next primary CID.
    */
-  Cid AllocatePrimary (void);
+  Cid AllocatePrimary(void);
   /**
    * \brief This function returns the next Transport (or Secondary) CID.
    * \returns the next Transport (or Secondary) CID.
    */
-  Cid AllocateTransportOrSecondary (void);
+  Cid AllocateTransportOrSecondary(void);
   /**
    * \brief This function returns the next Multicast CID.
    * \returns the next Multicast CID.
    */
-  Cid AllocateMulticast (void);
+  Cid AllocateMulticast(void);
   /**
    * \brief This function returns the next CID for the specified type.
    * \param type CID type
    * \returns the next CID.
    */
-  Cid Allocate (enum Cid::Type type);
+  Cid Allocate(enum Cid::Type type);
 
   /**
    * \brief This function determines if the CID is a transport.
    * \param cid CID type
    * \returns true if the CID is a transport.
    */
-  bool IsTransport (Cid cid) const;
+  bool IsTransport(Cid cid) const;
   /**
    * \brief This function determines if the CID is primary.
    * \param cid CID type
    * \returns true if the CID is primary.
    */
-  bool IsPrimary (Cid cid) const;
+  bool IsPrimary(Cid cid) const;
   /**
    * \brief This function determines if the CID is basic.
    * \param cid CID type
    * \returns true if the CID is basic.
    */
-  bool IsBasic (Cid cid) const;
+  bool IsBasic(Cid cid) const;
 
   /**
    * Notify the factory that the connection associated to this
    * cid has been killed and that this cid can be reused.
    * \param cid CID type
    */
-  void FreeCid (Cid cid);
+  void FreeCid(Cid cid);
 
 private:
   uint16_t m_m; ///< m

@@ -38,40 +38,40 @@ public:
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
-  DefaultChannelScheduler ();
-  virtual ~DefaultChannelScheduler ();
+  static TypeId GetTypeId(void);
+  DefaultChannelScheduler();
+  virtual ~DefaultChannelScheduler();
 
   /**
    * \param device enable channel scheduler associated with WaveNetDevice
    */
-  virtual void SetWaveNetDevice (Ptr<WaveNetDevice> device);
+  virtual void SetWaveNetDevice(Ptr<WaveNetDevice> device);
   /**
    * \param channelNumber the specified channel number
    * \return  the type of current assigned channel access for the specific channel.
    */
-  virtual enum ChannelAccess GetAssignedAccessType (uint32_t channelNumber) const;
+  virtual enum ChannelAccess GetAssignedAccessType(uint32_t channelNumber) const;
 
   /**
    * Notify CCH slot start
    * \param duration the CCH slot duration
    */
-  void NotifyCchSlotStart (Time duration);
+  void NotifyCchSlotStart(Time duration);
   /**
    * Notify SCH slot start
    * \param duration the SCH slot duration
    */
-  void NotifySchSlotStart (Time duration);
+  void NotifySchSlotStart(Time duration);
   /**
    * Notify guard slot start
    * \param duration the CCH slot duration
    * \param cchi if true, switch to next channel
    */
-  void NotifyGuardSlotStart (Time duration, bool cchi);
+  void NotifyGuardSlotStart(Time duration, bool cchi);
 
 private:
-  virtual void DoInitialize (void);
-  virtual void DoDispose (void);
+  virtual void DoInitialize(void);
+  virtual void DoDispose(void);
   /**
    * \param channelNumber the specific channel
    * \param immediate indicate whether channel switch to channel
@@ -79,7 +79,7 @@ private:
    *
    * This method will assign alternating access for SCHs and CCH.
    */
-  virtual bool AssignAlternatingAccess (uint32_t channelNumber, bool immediate);
+  virtual bool AssignAlternatingAccess(uint32_t channelNumber, bool immediate);
   /**
    * \param channelNumber the specific channel
    * \param immediate indicate whether channel switch to channel
@@ -87,7 +87,7 @@ private:
    *
    * This method will assign continuous SCH access CCH.
    */
-  virtual bool AssignContinuousAccess (uint32_t channelNumber, bool immediate);
+  virtual bool AssignContinuousAccess(uint32_t channelNumber, bool immediate);
   /**
    * \param channelNumber the specific channel
    * \param extends extension duration
@@ -96,23 +96,23 @@ private:
    *
    * This method will assign extended SCH access for SCHs.
    */
-  virtual bool AssignExtendedAccess (uint32_t channelNumber, uint32_t extends, bool immediate);
+  virtual bool AssignExtendedAccess(uint32_t channelNumber, uint32_t extends, bool immediate);
   /**
    * This method will assign default CCH access for CCH.
    * \return whether the channel access is assigned successfully
    */
-  virtual bool AssignDefaultCchAccess (void);
+  virtual bool AssignDefaultCchAccess(void);
   /**
    * \param channelNumber indicating for which channel should release
    * the assigned channel access resource.
    * \return whether the channel access is released successfully
    */
-  virtual bool ReleaseAccess (uint32_t channelNumber);
+  virtual bool ReleaseAccess(uint32_t channelNumber);
   /**
    * \param curChannelNumber switch from MAC activity for current channel
    * \param nextChannelNumber switch to MAC activity for next channel
    */
-  void SwitchToNextChannel (uint32_t curChannelNumber, uint32_t nextChannelNumber);
+  void SwitchToNextChannel(uint32_t curChannelNumber, uint32_t nextChannelNumber);
 
   Ptr<ChannelManager> m_manager;         ///< channel manager
   Ptr<ChannelCoordinator> m_coordinator; ///< channel coordinator

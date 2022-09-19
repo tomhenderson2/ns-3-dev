@@ -74,7 +74,7 @@ class int64x64_t
    * when most of the implementation is inline.  Instead, we resort to
    * this define.
    */
-#define HP_MAX_64 (std::pow (2.0L, 64))
+#define HP_MAX_64 (std::pow(2.0L, 64))
 
 public:
   /**
@@ -95,8 +95,8 @@ public:
   static const enum impl_type implementation = int128_impl;
 
   /// Default constructor.
-  inline int64x64_t ()
-      : _v (0)
+  inline int64x64_t()
+      : _v(0)
   {
   }
 
@@ -109,19 +109,19 @@ public:
    *
    * \param [in] value Floating value to represent.
    */
-  inline int64x64_t (const double value)
+  inline int64x64_t(const double value)
   {
-    const int64x64_t tmp ((long double)value);
+    const int64x64_t tmp((long double)value);
     _v = tmp._v;
   }
 
-  inline int64x64_t (const long double value)
+  inline int64x64_t(const long double value)
   {
     const bool negative = value < 0;
     const long double v = negative ? -value : value;
 
     long double fhi;
-    long double flo = std::modf (v, &fhi);
+    long double flo = std::modf(v, &fhi);
     // Add 0.5 to round, which improves the last count
     // This breaks these tests:
     //   TestSuite devices-mesh-dot11s-regression
@@ -135,10 +135,10 @@ public:
     int128_t hi = fhi;
     const uint64_t lo = flo;
     if (flo >= HP_MAX_64)
-      {
-        // conversion to uint64 rolled over
-        ++hi;
-      }
+    {
+      // conversion to uint64 rolled over
+      ++hi;
+    }
     _v = hi << 64;
     _v |= lo;
     _v = negative ? -_v : _v;
@@ -155,44 +155,44 @@ public:
    *
    * \param [in] v Integer value to represent.
    */
-  inline int64x64_t (const int v)
-      : _v (v)
+  inline int64x64_t(const int v)
+      : _v(v)
   {
     _v <<= 64;
   }
 
-  inline int64x64_t (const long int v)
-      : _v (v)
+  inline int64x64_t(const long int v)
+      : _v(v)
   {
     _v <<= 64;
   }
 
-  inline int64x64_t (const long long int v)
-      : _v (v)
+  inline int64x64_t(const long long int v)
+      : _v(v)
   {
     _v <<= 64;
   }
 
-  inline int64x64_t (const unsigned int v)
-      : _v (v)
+  inline int64x64_t(const unsigned int v)
+      : _v(v)
   {
     _v <<= 64;
   }
 
-  inline int64x64_t (const unsigned long int v)
-      : _v (v)
+  inline int64x64_t(const unsigned long int v)
+      : _v(v)
   {
     _v <<= 64;
   }
 
-  inline int64x64_t (const unsigned long long int v)
-      : _v (v)
+  inline int64x64_t(const unsigned long long int v)
+      : _v(v)
   {
     _v <<= 64;
   }
 
-  inline int64x64_t (const int128_t v)
-      : _v (v)
+  inline int64x64_t(const int128_t v)
+      : _v(v)
   {
   }
 
@@ -204,7 +204,7 @@ public:
    * \param [in] hi Integer portion.
    * \param [in] lo Fractional portion, already scaled to HP_MAX_64.
    */
-  explicit inline int64x64_t (const int64_t hi, const uint64_t lo)
+  explicit inline int64x64_t(const int64_t hi, const uint64_t lo)
   {
     _v = (int128_t)hi << 64;
     _v |= lo;
@@ -215,8 +215,8 @@ public:
    *
    * \param [in] o Value to copy.
    */
-  inline int64x64_t (const int64x64_t& o)
-      : _v (o._v)
+  inline int64x64_t(const int64x64_t& o)
+      : _v(o._v)
   {
   }
 
@@ -226,15 +226,14 @@ public:
    * \param [in] o Value to assign to this int64x64_t.
    * \returns This int64x64_t.
    */
-  inline int64x64_t&
-  operator= (const int64x64_t& o)
+  inline int64x64_t& operator=(const int64x64_t& o)
   {
     _v = o._v;
     return *this;
   }
 
   /** Explicit bool conversion. */
-  inline explicit operator bool () const
+  inline explicit operator bool() const
   {
     return (_v != 0);
   }
@@ -244,8 +243,7 @@ public:
    *
    * \return This value in floating form.
    */
-  inline double
-  GetDouble (void) const
+  inline double GetDouble(void) const
   {
     const bool negative = _v < 0;
     const uint128_t value = negative ? -_v : _v;
@@ -262,8 +260,7 @@ public:
    *
    * \return The integer portion of this value.
    */
-  inline int64_t
-  GetHigh (void) const
+  inline int64_t GetHigh(void) const
   {
     const int128_t retval = _v >> 64;
     return retval;
@@ -274,8 +271,7 @@ public:
    *
    * \return The fractional portion, unscaled, as an integer.
    */
-  inline uint64_t
-  GetLow (void) const
+  inline uint64_t GetLow(void) const
   {
     const uint128_t retval = _v & HP_MASK_LO;
     return retval;
@@ -286,8 +282,7 @@ public:
    * Truncation is always toward zero,
    * \return The value truncated toward zero.
    */
-  int64_t
-  GetInt (void) const
+  int64_t GetInt(void) const
   {
     const bool negative = _v < 0;
     const uint128_t value = negative ? -_v : _v;
@@ -302,14 +297,13 @@ public:
    * regardless of the current (floating) rounding mode.
    * \return The value rounded to the nearest int.
    */
-  int64_t
-  Round (void) const
+  int64_t Round(void) const
   {
     const bool negative = _v < 0;
     int64x64_t value = (negative ? -(*this) : *this);
-    const int64x64_t half (0, 1LL << 63);
+    const int64x64_t half(0, 1LL << 63);
     value += half;
-    int64_t retval = value.GetHigh ();
+    int64_t retval = value.GetHigh();
     retval = negative ? -retval : retval;
     return retval;
   }
@@ -322,7 +316,7 @@ public:
    *
    * \see Invert()
    */
-  void MulByInvert (const int64x64_t& o);
+  void MulByInvert(const int64x64_t& o);
 
   /**
    * Compute the inverse of an integer value.
@@ -337,7 +331,7 @@ public:
    * \param [in] v The value to compute the inverse of.
    * \return A Q0.128 representation of the inverse.
    */
-  static int64x64_t Invert (const uint64_t v);
+  static int64x64_t Invert(const uint64_t v);
 
 private:
   /**
@@ -352,49 +346,42 @@ private:
    *  \return The result of the operator.
    */
   // *NS_CHECK_STYLE_OFF*
-  friend inline bool
-  operator== (const int64x64_t& lhs, const int64x64_t& rhs)
+  friend inline bool operator==(const int64x64_t& lhs, const int64x64_t& rhs)
   {
     return lhs._v == rhs._v;
   };
 
-  friend inline bool
-  operator<(const int64x64_t& lhs, const int64x64_t& rhs)
+  friend inline bool operator<(const int64x64_t& lhs, const int64x64_t& rhs)
   {
     return lhs._v < rhs._v;
   };
 
-  friend inline bool
-  operator> (const int64x64_t& lhs, const int64x64_t& rhs)
+  friend inline bool operator>(const int64x64_t& lhs, const int64x64_t& rhs)
   {
     return lhs._v > rhs._v;
   };
 
-  friend inline int64x64_t&
-  operator+= (int64x64_t& lhs, const int64x64_t& rhs)
+  friend inline int64x64_t& operator+=(int64x64_t& lhs, const int64x64_t& rhs)
   {
     lhs._v += rhs._v;
     return lhs;
   };
 
-  friend inline int64x64_t&
-  operator-= (int64x64_t& lhs, const int64x64_t& rhs)
+  friend inline int64x64_t& operator-=(int64x64_t& lhs, const int64x64_t& rhs)
   {
     lhs._v -= rhs._v;
     return lhs;
   };
 
-  friend inline int64x64_t&
-  operator*= (int64x64_t& lhs, const int64x64_t& rhs)
+  friend inline int64x64_t& operator*=(int64x64_t& lhs, const int64x64_t& rhs)
   {
-    lhs.Mul (rhs);
+    lhs.Mul(rhs);
     return lhs;
   };
 
-  friend inline int64x64_t&
-  operator/= (int64x64_t& lhs, const int64x64_t& rhs)
+  friend inline int64x64_t& operator/=(int64x64_t& lhs, const int64x64_t& rhs)
   {
-    lhs.Div (rhs);
+    lhs.Div(rhs);
     return lhs;
   };
 
@@ -411,22 +398,19 @@ private:
    *  \param [in] lhs Left hand argument
    *  \return The result of the operator.
    */
-  friend inline int64x64_t
-  operator+ (const int64x64_t& lhs)
+  friend inline int64x64_t operator+(const int64x64_t& lhs)
   {
     return lhs;
   }
 
-  friend inline int64x64_t
-  operator- (const int64x64_t& lhs)
+  friend inline int64x64_t operator-(const int64x64_t& lhs)
   {
-    return int64x64_t (-lhs._v);
+    return int64x64_t(-lhs._v);
   }
 
-  friend inline int64x64_t
-  operator!(const int64x64_t& lhs)
+  friend inline int64x64_t operator!(const int64x64_t& lhs)
   {
-    return int64x64_t (!lhs._v);
+    return int64x64_t(!lhs._v);
   }
 
   /**@}*/
@@ -436,13 +420,13 @@ private:
    *
    * \param [in] o The other factor.
    */
-  void Mul (const int64x64_t& o);
+  void Mul(const int64x64_t& o);
   /**
    * Implement `/=`.
    *
    * \param [in] o The divisor.
    */
-  void Div (const int64x64_t& o);
+  void Div(const int64x64_t& o);
   /**
    * Unsigned multiplication of Q64.64 values.
    *
@@ -467,7 +451,7 @@ private:
    * high and low 64 bits.  To achieve this, we carry out the multiplication
    * explicitly with 64-bit operands and 128-bit intermediate results.
    */
-  static uint128_t Umul (const uint128_t a, const uint128_t b);
+  static uint128_t Umul(const uint128_t a, const uint128_t b);
   /**
    * Unsigned division of Q64.64 values.
    *
@@ -475,7 +459,7 @@ private:
    * \param [in] b Denominator.
    * \return The Q64.64 representation of `a / b`.
    */
-  static uint128_t Udiv (const uint128_t a, const uint128_t b);
+  static uint128_t Udiv(const uint128_t a, const uint128_t b);
   /**
    * Unsigned multiplication of Q64.64 and Q0.128 values.
    *
@@ -485,7 +469,7 @@ private:
    *
    * \see Invert()
    */
-  static uint128_t UmulByInvert (const uint128_t a, const uint128_t b);
+  static uint128_t UmulByInvert(const uint128_t a, const uint128_t b);
 
   int128_t _v; //!< The Q64.64 value.
 

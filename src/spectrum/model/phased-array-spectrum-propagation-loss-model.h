@@ -45,21 +45,21 @@ struct SpectrumSignalParameters;
 class PhasedArraySpectrumPropagationLossModel : public Object
 {
 public:
-  PhasedArraySpectrumPropagationLossModel ();
-  virtual ~PhasedArraySpectrumPropagationLossModel ();
+  PhasedArraySpectrumPropagationLossModel();
+  virtual ~PhasedArraySpectrumPropagationLossModel();
 
   /**
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId ();
+  static TypeId GetTypeId();
 
   /**
    * Used to chain various instances of PhasedArraySpectrumPropagationLossModel
    *
    * @param next
    */
-  void SetNext (Ptr<PhasedArraySpectrumPropagationLossModel> next);
+  void SetNext(Ptr<PhasedArraySpectrumPropagationLossModel> next);
 
   /**
    * This method is to be called to calculate
@@ -73,15 +73,15 @@ public:
    * @return set of values Vs frequency representing the received
    * power in the same units used for the txPower parameter.
    */
-  Ptr<SpectrumValue>
-  CalcRxPowerSpectralDensity (Ptr<const SpectrumSignalParameters> txPsd,
-                              Ptr<const MobilityModel> a,
-                              Ptr<const MobilityModel> b,
-                              Ptr<const PhasedArrayModel> aPhasedArrayModel,
-                              Ptr<const PhasedArrayModel> bPhasedArrayModel) const;
+  Ptr<SpectrumValue> CalcRxPowerSpectralDensity(
+      Ptr<const SpectrumSignalParameters> txPsd,
+      Ptr<const MobilityModel> a,
+      Ptr<const MobilityModel> b,
+      Ptr<const PhasedArrayModel> aPhasedArrayModel,
+      Ptr<const PhasedArrayModel> bPhasedArrayModel) const;
 
 protected:
-  virtual void DoDispose ();
+  virtual void DoDispose();
 
 private:
   /**
@@ -95,12 +95,12 @@ private:
    * @return set of values Vs frequency representing the received
    * power in the same units used for the txPower parameter.
    */
-  virtual Ptr<SpectrumValue>
-  DoCalcRxPowerSpectralDensity (Ptr<const SpectrumSignalParameters> params,
-                                Ptr<const MobilityModel> a,
-                                Ptr<const MobilityModel> b,
-                                Ptr<const PhasedArrayModel> aPhasedArrayModel,
-                                Ptr<const PhasedArrayModel> bPhasedArrayModel) const = 0;
+  virtual Ptr<SpectrumValue> DoCalcRxPowerSpectralDensity(
+      Ptr<const SpectrumSignalParameters> params,
+      Ptr<const MobilityModel> a,
+      Ptr<const MobilityModel> b,
+      Ptr<const PhasedArrayModel> aPhasedArrayModel,
+      Ptr<const PhasedArrayModel> bPhasedArrayModel) const = 0;
 
   Ptr<PhasedArraySpectrumPropagationLossModel>
       m_next; //!< PhasedArraySpectrumPropagationLossModel chained to this one.

@@ -46,102 +46,102 @@ public:
    * \param autonomousFlag autonomous link flag
    * \param routerAddrFlag router address flag (for Mobile IPv6)
    */
-  RadvdPrefix (Ipv6Address network,
-               uint8_t prefixLength,
-               uint32_t preferredLifeTime = 604800,
-               uint32_t validLifeTime = 2592000,
-               bool onLinkFlag = true,
-               bool autonomousFlag = true,
-               bool routerAddrFlag = false);
+  RadvdPrefix(Ipv6Address network,
+              uint8_t prefixLength,
+              uint32_t preferredLifeTime = 604800,
+              uint32_t validLifeTime = 2592000,
+              bool onLinkFlag = true,
+              bool autonomousFlag = true,
+              bool routerAddrFlag = false);
 
   /**
    * \brief Destructor.
    */
-  ~RadvdPrefix ();
+  ~RadvdPrefix();
 
   /**
    * \brief Get network prefix.
    * \return network prefix
    */
-  Ipv6Address GetNetwork () const;
+  Ipv6Address GetNetwork() const;
 
   /**
    * \brief Set network prefix.
    * \param network network prefix
    */
-  void SetNetwork (Ipv6Address network);
+  void SetNetwork(Ipv6Address network);
 
   /**
    * \brief Get prefix length.
    * \return prefix length
    */
-  uint8_t GetPrefixLength () const;
+  uint8_t GetPrefixLength() const;
 
   /**
    * \brief Set prefix length.
    * \param prefixLength prefix length
    */
-  void SetPrefixLength (uint8_t prefixLength);
+  void SetPrefixLength(uint8_t prefixLength);
 
   /**
    * \brief Get preferred lifetime.
    * \return lifetime
    */
-  uint32_t GetPreferredLifeTime () const;
+  uint32_t GetPreferredLifeTime() const;
 
   /**
    * \brief Set preferred lifetime.
    * \param preferredLifeTime lifetime
    */
-  void SetPreferredLifeTime (uint32_t preferredLifeTime);
+  void SetPreferredLifeTime(uint32_t preferredLifeTime);
 
   /**
    * \brief Get valid lifetime.
    * \return lifetime
    */
-  uint32_t GetValidLifeTime () const;
+  uint32_t GetValidLifeTime() const;
 
   /**
    * \brief Set valid lifetime.
    * \param validLifeTime lifetime
    */
-  void SetValidLifeTime (uint32_t validLifeTime);
+  void SetValidLifeTime(uint32_t validLifeTime);
 
   /**
    * \brief Is on-link flag ?
    * \return true if on-link is activated, false otherwise
    */
-  bool IsOnLinkFlag () const;
+  bool IsOnLinkFlag() const;
 
   /**
    * \brief Set on-link flag.
    * \param onLinkFlag value
    */
-  void SetOnLinkFlag (bool onLinkFlag);
+  void SetOnLinkFlag(bool onLinkFlag);
 
   /**
    * \brief Is autonomous flag ?
    * \return true if autonomous is activated, false otherwise
    */
-  bool IsAutonomousFlag () const;
+  bool IsAutonomousFlag() const;
 
   /**
    * \brief Set autonomous flag.
    * \param autonomousFlag value
    */
-  void SetAutonomousFlag (bool autonomousFlag);
+  void SetAutonomousFlag(bool autonomousFlag);
 
   /**
    * \brief Is router address flag ?
    * \return true if router address is activated, false otherwise
    */
-  bool IsRouterAddrFlag () const;
+  bool IsRouterAddrFlag() const;
 
   /**
    * \brief Set router address flag.
    * \param routerAddrFlag value
    */
-  void SetRouterAddrFlag (bool routerAddrFlag);
+  void SetRouterAddrFlag(bool routerAddrFlag);
 
 private:
   /**

@@ -45,24 +45,24 @@ public:
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
   /**
    * Constructor
    *
    * \param device WIMAX device
    */
-  BurstProfileManager (Ptr<WimaxNetDevice> device);
-  ~BurstProfileManager (void);
+  BurstProfileManager(Ptr<WimaxNetDevice> device);
+  ~BurstProfileManager(void);
 
   // Delete copy constructor and assignment operator to avoid misuse
-  BurstProfileManager (const BurstProfileManager&) = delete;
-  BurstProfileManager& operator= (const BurstProfileManager&) = delete;
+  BurstProfileManager(const BurstProfileManager&) = delete;
+  BurstProfileManager& operator=(const BurstProfileManager&) = delete;
 
-  void DoDispose (void);
+  void DoDispose(void);
   /**
    * \returns the number of available burst profile
    */
-  uint16_t GetNrBurstProfilesToDefine (void);
+  uint16_t GetNrBurstProfilesToDefine(void);
 
   /**
    * \brief returns the modulation type of a given iuc
@@ -70,8 +70,8 @@ public:
    * \param iuc the iuc
    * \returns the modulation type of the selected iuc
    */
-  WimaxPhy::ModulationType GetModulationType (uint8_t iuc,
-                                              WimaxNetDevice::Direction direction) const;
+  WimaxPhy::ModulationType GetModulationType(uint8_t iuc,
+                                             WimaxNetDevice::Direction direction) const;
 
   /**
    * \brief returns the burst profile
@@ -79,8 +79,8 @@ public:
    * \param direction should be uplink or downlink
    * \returns the modulation type of the selected iuc
    */
-  uint8_t GetBurstProfile (WimaxPhy::ModulationType modulationType,
-                           WimaxNetDevice::Direction direction) const;
+  uint8_t GetBurstProfile(WimaxPhy::ModulationType modulationType,
+                          WimaxNetDevice::Direction direction) const;
 
   /**
    * \brief Get burst profile for SS
@@ -89,21 +89,21 @@ public:
    * \param rngreq
    * \returns the burst profile for SS
    */
-  uint8_t GetBurstProfileForSS (const SSRecord* ssRecord,
-                                const RngReq* rngreq,
-                                WimaxPhy::ModulationType& modulationType);
+  uint8_t GetBurstProfileForSS(const SSRecord* ssRecord,
+                               const RngReq* rngreq,
+                               WimaxPhy::ModulationType& modulationType);
   /**
    * \brief Get module ation type for SS
    * \param ssRecord
    * \param rngreq
    * \returns the burst profile for SS
    */
-  WimaxPhy::ModulationType GetModulationTypeForSS (const SSRecord* ssRecord, const RngReq* rngreq);
+  WimaxPhy::ModulationType GetModulationTypeForSS(const SSRecord* ssRecord, const RngReq* rngreq);
   /**
    * \brief Get burst profile to request
    * \returns the burst profile for SS
    */
-  uint8_t GetBurstProfileToRequest (void);
+  uint8_t GetBurstProfileToRequest(void);
 
 private:
   Ptr<WimaxNetDevice> m_device; ///< the device

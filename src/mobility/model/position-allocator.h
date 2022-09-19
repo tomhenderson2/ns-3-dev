@@ -40,15 +40,15 @@ public:
    * Register this type with the TypeId system.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
-  PositionAllocator ();
-  virtual ~PositionAllocator ();
+  static TypeId GetTypeId(void);
+  PositionAllocator();
+  virtual ~PositionAllocator();
   /**
    * \return the next chosen position.
    *
    * This method _must_ be implement in subclasses.
    */
-  virtual Vector GetNext (void) const = 0;
+  virtual Vector GetNext(void) const = 0;
   /**
    * Assign a fixed random variable stream number to the random variables
    * used by this model. Return the number of streams (possibly zero) that
@@ -59,7 +59,7 @@ public:
    * \param stream first stream index to use
    * \return the number of stream indices assigned by this model
    */
-  virtual int64_t AssignStreams (int64_t stream) = 0;
+  virtual int64_t AssignStreams(int64_t stream) = 0;
 };
 
 /**
@@ -76,14 +76,14 @@ public:
    * Register this type with the TypeId system.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
-  ListPositionAllocator ();
+  static TypeId GetTypeId(void);
+  ListPositionAllocator();
 
   /**
    * \brief Add a position to the list of positions
    * \param v the position to append at the end of the list of positions to return from GetNext.
    */
-  void Add (Vector v);
+  void Add(Vector v);
 
   /**
    * \brief Add the positions listed in a file.
@@ -99,7 +99,7 @@ public:
    *             with only X and Y positions.
    * \param [in] delimiter The delimiter character; see CsvReader.
    */
-  void Add (const std::string filePath, double defaultZ = 0, char delimiter = ',');
+  void Add(const std::string filePath, double defaultZ = 0, char delimiter = ',');
 
   /**
    * Return the number of positions stored.  Note that this will not change
@@ -108,9 +108,9 @@ public:
    *
    * \return the number of positions stored
    */
-  uint32_t GetSize (void) const;
-  virtual Vector GetNext (void) const;
-  virtual int64_t AssignStreams (int64_t stream);
+  uint32_t GetSize(void) const;
+  virtual Vector GetNext(void) const;
+  virtual int64_t AssignStreams(int64_t stream);
 
 private:
   std::vector<Vector> m_positions;                       //!< vector of positions
@@ -128,7 +128,7 @@ public:
    * Register this type with the TypeId system.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
   /**
    * Determine whether positions are allocated row first or column first.
@@ -149,65 +149,65 @@ public:
     COLUMN_FIRST
   };
 
-  GridPositionAllocator ();
+  GridPositionAllocator();
 
   /**
    * \param xMin the x coordinate where layout will start.
    */
-  void SetMinX (double xMin);
+  void SetMinX(double xMin);
   /**
    * \param yMin the y coordinate where layout will start
    */
-  void SetMinY (double yMin);
+  void SetMinY(double yMin);
   /**
    * \param z   the Z coordinate of all the positions allocated
    */
-  void SetZ (double z);
+  void SetZ(double z);
   /**
    * \param deltaX the x interval between two x-consecutive positions.
    */
-  void SetDeltaX (double deltaX);
+  void SetDeltaX(double deltaX);
   /**
    * \param deltaY the y interval between two y-consecutive positions.
    */
-  void SetDeltaY (double deltaY);
+  void SetDeltaY(double deltaY);
   /**
    * \param n the number of positions allocated on each row (or each column)
    *        before switching to the next column (or row).
    */
-  void SetN (uint32_t n);
+  void SetN(uint32_t n);
   /**
    * \param layoutType the type of layout to use (row first or column first).
    */
-  void SetLayoutType (enum LayoutType layoutType);
+  void SetLayoutType(enum LayoutType layoutType);
 
   /**
    * \return the x coordinate of the first allocated position.
    */
-  double GetMinX (void) const;
+  double GetMinX(void) const;
   /**
    * \return the y coordinate of the first allocated position.
    */
-  double GetMinY (void) const;
+  double GetMinY(void) const;
   /**
    * \return the x interval between two consecutive x-positions.
    */
-  double GetDeltaX (void) const;
+  double GetDeltaX(void) const;
   /**
    * \return the y interval between two consecutive y-positions.
    */
-  double GetDeltaY (void) const;
+  double GetDeltaY(void) const;
   /**
    * \return the number of positions to allocate on each row or each column.
    */
-  uint32_t GetN (void) const;
+  uint32_t GetN(void) const;
   /**
    * \return the currently-selected layout type.
    */
-  enum LayoutType GetLayoutType (void) const;
+  enum LayoutType GetLayoutType(void) const;
 
-  virtual Vector GetNext (void) const;
-  virtual int64_t AssignStreams (int64_t stream);
+  virtual Vector GetNext(void) const;
+  virtual int64_t AssignStreams(int64_t stream);
 
 private:
   mutable uint32_t m_current;   //!< currently position
@@ -231,27 +231,27 @@ public:
    * Register this type with the TypeId system.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
-  RandomRectanglePositionAllocator ();
-  virtual ~RandomRectanglePositionAllocator ();
+  static TypeId GetTypeId(void);
+  RandomRectanglePositionAllocator();
+  virtual ~RandomRectanglePositionAllocator();
 
   /**
    * \brief Set the random variable stream object that generates x-positions
    * \param x pointer to a RandomVariableStream object
    */
-  void SetX (Ptr<RandomVariableStream> x);
+  void SetX(Ptr<RandomVariableStream> x);
   /**
    * \brief Set the random variable stream object that generates y-positions
    * \param y pointer to a RandomVariableStream object
    */
-  void SetY (Ptr<RandomVariableStream> y);
+  void SetY(Ptr<RandomVariableStream> y);
   /**
    * \param z   the Z coordinate of all the positions allocated
    */
-  void SetZ (double z);
+  void SetZ(double z);
 
-  virtual Vector GetNext (void) const;
-  virtual int64_t AssignStreams (int64_t stream);
+  virtual Vector GetNext(void) const;
+  virtual int64_t AssignStreams(int64_t stream);
 
 private:
   Ptr<RandomVariableStream> m_x; //!< pointer to x's random variable stream
@@ -270,28 +270,28 @@ public:
    * Register this type with the TypeId system.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
-  RandomBoxPositionAllocator ();
-  virtual ~RandomBoxPositionAllocator ();
+  static TypeId GetTypeId(void);
+  RandomBoxPositionAllocator();
+  virtual ~RandomBoxPositionAllocator();
 
   /**
    * \brief Set the random variable stream object that generates x-positions
    * \param x pointer to a RandomVariableStream object
    */
-  void SetX (Ptr<RandomVariableStream> x);
+  void SetX(Ptr<RandomVariableStream> x);
   /**
    * \brief Set the random variable stream object that generates y-positions
    * \param y pointer to a RandomVariableStream object
    */
-  void SetY (Ptr<RandomVariableStream> y);
+  void SetY(Ptr<RandomVariableStream> y);
   /**
    * \brief Set the random variable stream object that generates z-positions
    * \param z pointer to a RandomVariableStream object
    */
-  void SetZ (Ptr<RandomVariableStream> z);
+  void SetZ(Ptr<RandomVariableStream> z);
 
-  virtual Vector GetNext (void) const;
-  virtual int64_t AssignStreams (int64_t stream);
+  virtual Vector GetNext(void) const;
+  virtual int64_t AssignStreams(int64_t stream);
 
 private:
   Ptr<RandomVariableStream> m_x; //!< pointer to x's random variable stream
@@ -319,37 +319,37 @@ public:
    * Register this type with the TypeId system.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
-  RandomDiscPositionAllocator ();
-  virtual ~RandomDiscPositionAllocator ();
+  static TypeId GetTypeId(void);
+  RandomDiscPositionAllocator();
+  virtual ~RandomDiscPositionAllocator();
 
   /**
    * \brief Set the random variable that generates position angle, in radians.
    * \param theta Random variable that represents the angle in radians of a position in a random
    * disc.
    */
-  void SetTheta (Ptr<RandomVariableStream> theta);
+  void SetTheta(Ptr<RandomVariableStream> theta);
   /**
    * \brief Set the random variable that generates position radius, in meters
    * \param rho Random variable that represents the radius of a position, in meters, in a random
    * disc.
    */
-  void SetRho (Ptr<RandomVariableStream> rho);
+  void SetRho(Ptr<RandomVariableStream> rho);
   /**
    * \param x  the X coordinate of the center of the disc
    */
-  void SetX (double x);
+  void SetX(double x);
   /**
    * \param y   the Y coordinate of the center of the disc
    */
-  void SetY (double y);
+  void SetY(double y);
   /**
    * \param z   the Z coordinate of all the positions allocated
    */
-  void SetZ (double z);
+  void SetZ(double z);
 
-  virtual Vector GetNext (void) const;
-  virtual int64_t AssignStreams (int64_t stream);
+  virtual Vector GetNext(void) const;
+  virtual int64_t AssignStreams(int64_t stream);
 
 private:
   Ptr<RandomVariableStream> m_theta; //!< pointer to theta's random variable stream
@@ -381,32 +381,32 @@ public:
    * Register this type with the TypeId system.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
-  UniformDiscPositionAllocator ();
-  virtual ~UniformDiscPositionAllocator ();
+  static TypeId GetTypeId(void);
+  UniformDiscPositionAllocator();
+  virtual ~UniformDiscPositionAllocator();
 
   /**
    * \param rho the value of the radius of the disc
    */
-  void SetRho (double rho);
+  void SetRho(double rho);
 
   /**
    * \param x  the X coordinate of the center of the disc
    */
-  void SetX (double x);
+  void SetX(double x);
 
   /**
    * \param y   the Y coordinate of the center of the disc
    */
-  void SetY (double y);
+  void SetY(double y);
 
   /**
    * \param z   the Z coordinate of all the positions allocated
    */
-  void SetZ (double z);
+  void SetZ(double z);
 
-  virtual Vector GetNext (void) const;
-  virtual int64_t AssignStreams (int64_t stream);
+  virtual Vector GetNext(void) const;
+  virtual int64_t AssignStreams(int64_t stream);
 
 private:
   Ptr<UniformRandomVariable> m_rv; //!< pointer to uniform random variable

@@ -57,12 +57,12 @@ public:
    * Get the registered TypeId for this class.
    * @returns The TypeId.
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
   /** Constructor. */
-  Synchronizer ();
+  Synchronizer();
   /** Destructor. */
-  virtual ~Synchronizer ();
+  virtual ~Synchronizer();
 
   /**
    * @brief Return true if this synchronizer is actually synchronizing to a
@@ -72,7 +72,7 @@ public:
    *
    * @returns @c true if locked with realtime, @c false if not.
    */
-  bool Realtime (void);
+  bool Realtime(void);
 
   /**
    * @brief Retrieve the value of the origin of the underlying normalized wall
@@ -81,7 +81,7 @@ public:
    * @returns The normalized wall clock time (in Time resolution units).
    * @see SetOrigin
    */
-  uint64_t GetCurrentRealtime (void);
+  uint64_t GetCurrentRealtime(void);
 
   /**
    * @brief Establish a correspondence between a simulation time and the
@@ -101,7 +101,7 @@ public:
    *     Time resolution units).
    * @see DoSetOrigin
    */
-  void SetOrigin (uint64_t ts);
+  void SetOrigin(uint64_t ts);
 
   /**
    * @brief Retrieve the value of the origin of the simulation time in
@@ -110,7 +110,7 @@ public:
    * @returns The simulation time used as the origin (in Time resolution units).
    * @see SetOrigin
    */
-  uint64_t GetOrigin (void);
+  uint64_t GetOrigin(void);
 
   /**
    * @brief Retrieve the difference between the real time clock used to
@@ -123,7 +123,7 @@ public:
    * @see SetOrigin
    * @see DoGetDrift
    */
-  int64_t GetDrift (uint64_t ts);
+  int64_t GetDrift(uint64_t ts);
 
   /**
    * @brief Wait until the real time is in sync with the specified simulation
@@ -148,7 +148,7 @@ public:
    * @see DoSynchronize
    * @see Signal
    */
-  bool Synchronize (uint64_t tsCurrent, uint64_t tsDelay);
+  bool Synchronize(uint64_t tsCurrent, uint64_t tsDelay);
 
   /**
    * @brief Tell a possible simulator thread waiting in the Synchronize method
@@ -160,7 +160,7 @@ public:
    * @see Synchronize
    * @see DoSignal
    */
-  void Signal (void);
+  void Signal(void);
 
   /**
    * @brief Set the condition variable that tells a possible simulator thread
@@ -171,7 +171,7 @@ public:
    *
    * @see Signal
    */
-  void SetCondition (bool cond);
+  void SetCondition(bool cond);
 
   /**
    * @brief Ask the synchronizer to remember what time it is.
@@ -181,7 +181,7 @@ public:
    *
    * @see EventEnd
    */
-  void EventStart (void);
+  void EventStart(void);
 
   /**
    * @brief Ask the synchronizer to return the time step between the instant
@@ -193,7 +193,7 @@ public:
    * @returns The elapsed real time, in ns.
    * @see EventStart
    */
-  uint64_t EventEnd (void);
+  uint64_t EventEnd(void);
 
 protected:
   /**
@@ -220,7 +220,7 @@ protected:
    *    nanosecond units).
    * @see SetOrigin
    */
-  virtual void DoSetOrigin (uint64_t ns) = 0;
+  virtual void DoSetOrigin(uint64_t ns) = 0;
 
   /**
    * @brief Return @c true if this synchronizer is actually synchronizing to a
@@ -233,7 +233,7 @@ protected:
    *
    * @returns @c true if locked with realtime, @c false if not.
    */
-  virtual bool DoRealtime (void) = 0;
+  virtual bool DoRealtime(void) = 0;
 
   /**
    * @brief Retrieve the value of the origin of the underlying normalized wall
@@ -245,7 +245,7 @@ protected:
    * @returns The normalized wall clock time (in nanosecond units).
    * @see SetOrigin
    */
-  virtual uint64_t DoGetCurrentRealtime (void) = 0;
+  virtual uint64_t DoGetCurrentRealtime(void) = 0;
 
   /**
    * @brief Wait until the real time is in sync with the specified simulation
@@ -270,7 +270,7 @@ protected:
    * @see Synchronize
    * @see Signal
    */
-  virtual bool DoSynchronize (uint64_t nsCurrent, uint64_t nsDelay) = 0;
+  virtual bool DoSynchronize(uint64_t nsCurrent, uint64_t nsDelay) = 0;
 
   /**
    * @brief Tell a possible simulator thread waiting in the
@@ -279,7 +279,7 @@ protected:
    *
    * @see Signal
    */
-  virtual void DoSignal (void) = 0;
+  virtual void DoSignal(void) = 0;
 
   /**
    * @brief Set the condition variable to tell a possible simulator thread
@@ -289,7 +289,7 @@ protected:
    * @param [in] cond The new value for the condition variable.
    * @see SetCondition
    */
-  virtual void DoSetCondition (bool cond) = 0;
+  virtual void DoSetCondition(bool cond) = 0;
 
   /**
    * @brief Get the drift between the real time clock used to synchronize
@@ -300,20 +300,20 @@ protected:
    * @see SetOrigin
    * @see GetDrift
    */
-  virtual int64_t DoGetDrift (uint64_t ns) = 0;
+  virtual int64_t DoGetDrift(uint64_t ns) = 0;
 
   /**
    * @brief Record the normalized real time at which the current
    * event is starting execution.
    */
-  virtual void DoEventStart (void) = 0;
+  virtual void DoEventStart(void) = 0;
   /**
    * @brief Return the amount of real time elapsed since the last call
    * to EventStart.
    *
    * @returns The elapsed real time, in ns.
    */
-  virtual uint64_t DoEventEnd (void) = 0;
+  virtual uint64_t DoEventEnd(void) = 0;
 
   /** The real time, in ns, when SetOrigin was called. */
   uint64_t m_realtimeOriginNano;
@@ -328,7 +328,7 @@ private:
    * @param [in] ts The simulation time step to be normalized.
    * @returns The simulation time step normalized to nanosecond units.
    */
-  uint64_t TimeStepToNanosecond (uint64_t ts);
+  uint64_t TimeStepToNanosecond(uint64_t ts);
 
   /**
    * @brief Convert a normalized nanosecond time step into a
@@ -337,7 +337,7 @@ private:
    * @param [in] ns The nanosecond count step to be converted
    * @returns The simulation time step to be interpreted in appropriate units.
    */
-  uint64_t NanosecondToTimeStep (uint64_t ns);
+  uint64_t NanosecondToTimeStep(uint64_t ns);
 };
 
 } // namespace ns3

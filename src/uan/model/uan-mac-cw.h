@@ -48,55 +48,55 @@ class UanMacCw : public UanMac, public UanPhyListener
 {
 public:
   /** Default constructor */
-  UanMacCw ();
+  UanMacCw();
   /** Dummy destructor, DoDispose. */
-  virtual ~UanMacCw ();
+  virtual ~UanMacCw();
   /**
    * Register this type.
    * \return The TypeId.
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
   /**
    * Set the contention window size.
    *
    * \param cw Contention window size.
    */
-  virtual void SetCw (uint32_t cw);
+  virtual void SetCw(uint32_t cw);
   /**
    * Set the slot time duration.
    *
    * \param duration Slot time duration.
    */
-  virtual void SetSlotTime (Time duration);
+  virtual void SetSlotTime(Time duration);
   /**
    * Get the contention window size.
    *
    * \return Contention window size.
    */
-  virtual uint32_t GetCw (void);
+  virtual uint32_t GetCw(void);
   /**
    * Get the slot time duration.
    *
    * \return Slot time duration.
    */
-  virtual Time GetSlotTime (void);
+  virtual Time GetSlotTime(void);
 
   // Inherited methods from UanMac
-  virtual bool Enqueue (Ptr<Packet> pkt, uint16_t protocolNumber, const Address& dest);
-  virtual void SetForwardUpCb (Callback<void, Ptr<Packet>, uint16_t, const Mac8Address&> cb);
-  virtual void AttachPhy (Ptr<UanPhy> phy);
-  virtual void Clear (void);
-  int64_t AssignStreams (int64_t stream);
+  virtual bool Enqueue(Ptr<Packet> pkt, uint16_t protocolNumber, const Address& dest);
+  virtual void SetForwardUpCb(Callback<void, Ptr<Packet>, uint16_t, const Mac8Address&> cb);
+  virtual void AttachPhy(Ptr<UanPhy> phy);
+  virtual void Clear(void);
+  int64_t AssignStreams(int64_t stream);
 
   // Inherited methods from UanPhyListener
-  virtual void NotifyRxStart (void);
-  virtual void NotifyRxEndOk (void);
-  virtual void NotifyRxEndError (void);
-  virtual void NotifyCcaStart (void);
-  virtual void NotifyCcaEnd (void);
-  virtual void NotifyTxStart (Time duration);
-  virtual void NotifyTxEnd (void);
+  virtual void NotifyRxStart(void);
+  virtual void NotifyRxEndOk(void);
+  virtual void NotifyRxEndError(void);
+  virtual void NotifyCcaStart(void);
+  virtual void NotifyCcaEnd(void);
+  virtual void NotifyTxStart(Time duration);
+  virtual void NotifyTxEnd(void);
 
   /**
    *  TracedCallback signature for enqueue/dequeue of a packet.
@@ -104,7 +104,7 @@ public:
    * \param [in] packet The Packet being received.
    * \param [in] proto The protocol number.
    */
-  typedef void (*QueueTracedCallback) (Ptr<const Packet> packet, uint16_t proto);
+  typedef void (*QueueTracedCallback)(Ptr<const Packet> packet, uint16_t proto);
 
 private:
   /** Enum defining possible Phy states. */
@@ -160,25 +160,25 @@ private:
    * \param sinr SINR of received packet.
    * \param mode Mode of received packet.
    */
-  void PhyRxPacketGood (Ptr<Packet> packet, double sinr, UanTxMode mode);
+  void PhyRxPacketGood(Ptr<Packet> packet, double sinr, UanTxMode mode);
   /**
    * Packet received at lower layer in error.
    *
    * \param packet Packet received in error.
    * \param sinr SINR of received packet.
    */
-  void PhyRxPacketError (Ptr<Packet> packet, double sinr);
+  void PhyRxPacketError(Ptr<Packet> packet, double sinr);
   /** Cancel SendEvent and save remaining delay. */
-  void SaveTimer (void);
+  void SaveTimer(void);
   /** Schedule SendPacket after delay. */
-  void StartTimer (void);
+  void StartTimer(void);
   /** Send packet on PHY. */
-  void SendPacket (void);
+  void SendPacket(void);
   /** End TX state. */
-  void EndTx (void);
+  void EndTx(void);
 
 protected:
-  virtual void DoDispose ();
+  virtual void DoDispose();
 
 }; // class UanMacCw
 

@@ -82,7 +82,7 @@ public:
    * specified TB \param sinr the perceived sinr values in the whole bandwidth in Watt \param map
    * the active RBs for the TB \param mcs the MCS of the TB \return the mmib
    */
-  static double Mib (const SpectrumValue& sinr, const std::vector<int>& map, uint8_t mcs);
+  static double Mib(const SpectrumValue& sinr, const std::vector<int>& map, uint8_t mcs);
   /**
    * \brief map the mmib (mean mutual information per bit) for different MCS
    * \param mib mean mutual information per bit of a code-block
@@ -90,7 +90,7 @@ public:
    * \param cbSize the size of the CB
    * \return the code block error rate
    */
-  static double MappingMiBler (double mib, uint8_t ecrId, uint16_t cbSize);
+  static double MappingMiBler(double mib, uint8_t ecrId, uint16_t cbSize);
 
   /**
    * \brief run the error-model algorithm for the specified TB
@@ -101,18 +101,18 @@ public:
    * \param miHistory MI of past transmissions (in case of retx)
    * \return the TB error rate and MI
    */
-  static TbStats_t GetTbDecodificationStats (const SpectrumValue& sinr,
-                                             const std::vector<int>& map,
-                                             uint16_t size,
-                                             uint8_t mcs,
-                                             HarqProcessInfoList_t miHistory);
+  static TbStats_t GetTbDecodificationStats(const SpectrumValue& sinr,
+                                            const std::vector<int>& map,
+                                            uint16_t size,
+                                            uint8_t mcs,
+                                            HarqProcessInfoList_t miHistory);
 
   /**
    * \brief run the error-model algorithm for the specified PCFICH+PDCCH channels
    * \param sinr the perceived sinr values in the whole bandwidth in Watt
    * \return the decodification error of the PCFICH+PDCCH channels
    */
-  static double GetPcfichPdcchError (const SpectrumValue& sinr);
+  static double GetPcfichPdcchError(const SpectrumValue& sinr);
 
   // private:
 };

@@ -40,18 +40,18 @@ namespace ns3
 class WifiInformationElementVector : public Header
 {
 public:
-  WifiInformationElementVector ();
-  virtual ~WifiInformationElementVector ();
+  WifiInformationElementVector();
+  virtual ~WifiInformationElementVector();
 
   /**
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId ();
+  static TypeId GetTypeId();
 
-  TypeId GetInstanceTypeId () const override;
-  uint32_t GetSerializedSize () const override;
-  void Serialize (Buffer::Iterator start) const override;
+  TypeId GetInstanceTypeId() const override;
+  uint32_t GetSerializedSize() const override;
+  void Serialize(Buffer::Iterator start) const override;
   /**
    * \attention This variant should not be used but is implemented due to
    * backward compatibility reasons
@@ -59,7 +59,7 @@ public:
    * \param start buffer location to start deserializing from
    * \return number of bytes deserialized
    */
-  uint32_t Deserialize (Buffer::Iterator start) override;
+  uint32_t Deserialize(Buffer::Iterator start) override;
   /**
    * Deserialize a number of WifiInformationElements
    *
@@ -69,8 +69,8 @@ public:
    * \param end ending buffer location
    * \return number of bytes deserialized
    */
-  uint32_t Deserialize (Buffer::Iterator start, Buffer::Iterator end) override;
-  void Print (std::ostream& os) const override;
+  uint32_t Deserialize(Buffer::Iterator start, Buffer::Iterator end) override;
+  void Print(std::ostream& os) const override;
 
   /**
    * \brief Needed when you try to deserialize a lonely IE inside other header
@@ -79,33 +79,33 @@ public:
    *
    * \return deserialized bytes
    */
-  virtual uint32_t DeserializeSingleIe (Buffer::Iterator start);
+  virtual uint32_t DeserializeSingleIe(Buffer::Iterator start);
   /// As soon as this is a vector, we define an Iterator
   typedef std::vector<Ptr<WifiInformationElement>>::iterator Iterator;
   /**
    * Returns Begin of the vector
    * \returns the begin of the vector
    */
-  Iterator Begin ();
+  Iterator Begin();
   /**
    * Returns End of the vector
    * \returns the end of the vector
    */
-  Iterator End ();
+  Iterator End();
   /**
    * add an IE, if maxSize has exceeded, returns false
    *
    * \param element wifi information element to add
    * \returns true is added
    */
-  bool AddInformationElement (Ptr<WifiInformationElement> element);
+  bool AddInformationElement(Ptr<WifiInformationElement> element);
   /**
    * vector of pointers to information elements is the body of IeVector
    *
    * \param id the element id to find
    * \returns the information element
    */
-  Ptr<WifiInformationElement> FindFirst (WifiInformationElementId id) const;
+  Ptr<WifiInformationElement> FindFirst(WifiInformationElementId id) const;
 
   /**
    * Check if the given WifiInformationElementVectors are equivalent.
@@ -115,7 +115,7 @@ public:
    * \return true if the given WifiInformationElementVectors are equivalent,
    *         false otherwise
    */
-  virtual bool operator== (const WifiInformationElementVector& a) const;
+  virtual bool operator==(const WifiInformationElementVector& a) const;
 
 protected:
   /**
@@ -126,7 +126,7 @@ protected:
    * Current number of bytes
    * \returns the number of bytes
    */
-  uint32_t GetSize () const;
+  uint32_t GetSize() const;
   IE_VECTOR m_elements; //!< Information element vector
   uint16_t m_maxSize;   //!< Size in bytes (actually, max packet length)
 };

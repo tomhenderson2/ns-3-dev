@@ -62,58 +62,58 @@ public:
   /**
    * Constructor
    */
-  PhyStatsCalculator ();
+  PhyStatsCalculator();
 
   /**
    * Destructor
    */
-  virtual ~PhyStatsCalculator ();
+  virtual ~PhyStatsCalculator();
 
   // Inherited from ns3::Object
   /**
    *  Register this type.
    *  @return The object TypeId.
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
   /**
    * Set the name of the file where the RSRP/SINR statistics will be stored.
    *
    * @param filename string with the name of the file
    */
-  void SetCurrentCellRsrpSinrFilename (std::string filename);
+  void SetCurrentCellRsrpSinrFilename(std::string filename);
 
   /**
    * Get the name of the file where the RSRP/SINR statistics will be stored.
    * @return the name of the file where the RSRP/SINR statistics will be stored
    */
-  std::string GetCurrentCellRsrpSinrFilename (void);
+  std::string GetCurrentCellRsrpSinrFilename(void);
 
   /**
    * Set the name of the file where the UE SINR statistics will be stored.
    *
    * @param filename string with the name of the file
    */
-  void SetUeSinrFilename (std::string filename);
+  void SetUeSinrFilename(std::string filename);
 
   /**
    * Get the name of the file where the UE SINR statistics will be stored.
    * @return the name of the file where the UE SINR statistics will be stored
    */
-  std::string GetUeSinrFilename (void);
+  std::string GetUeSinrFilename(void);
 
   /**
    * Set the name of the file where the interference statistics will be stored.
    *
    * @param filename string with the name of the file
    */
-  void SetInterferenceFilename (std::string filename);
+  void SetInterferenceFilename(std::string filename);
 
   /**
    * Get the name of the file where the interference statistics will be stored.
    * @return the name of the file where the interference statistics will be stored
    */
-  std::string GetInterferenceFilename (void);
+  std::string GetInterferenceFilename(void);
 
   /**
    * Notifies the stats calculator that an RSRP and SINR report has occurred.
@@ -124,12 +124,12 @@ public:
    * @param sinr SINR averaged among RBs
    * @param componentCarrierId
    */
-  void ReportCurrentCellRsrpSinr (uint16_t cellId,
-                                  uint64_t imsi,
-                                  uint16_t rnti,
-                                  double rsrp,
-                                  double sinr,
-                                  uint8_t componentCarrierId);
+  void ReportCurrentCellRsrpSinr(uint16_t cellId,
+                                 uint64_t imsi,
+                                 uint16_t rnti,
+                                 double rsrp,
+                                 double sinr,
+                                 uint8_t componentCarrierId);
 
   /**
    * Notifies the stats calculator that an UE SINR report has occurred.
@@ -139,18 +139,18 @@ public:
    * @param sinrLinear measured and reported SINR value in linear
    * @param componentCarrierId
    */
-  void ReportUeSinr (uint16_t cellId,
-                     uint64_t imsi,
-                     uint16_t rnti,
-                     double sinrLinear,
-                     uint8_t componentCarrierId);
+  void ReportUeSinr(uint16_t cellId,
+                    uint64_t imsi,
+                    uint16_t rnti,
+                    double sinrLinear,
+                    uint8_t componentCarrierId);
 
   /**
    * Notifies the stats calculator that an interference report has occurred.
    * @param cellId Cell ID of the reported Enb
    * @param interference Measured interference for each RB
    */
-  void ReportInterference (uint16_t cellId, Ptr<SpectrumValue> interference);
+  void ReportInterference(uint16_t cellId, Ptr<SpectrumValue> interference);
 
   /**
    * trace sink
@@ -163,13 +163,13 @@ public:
    * \param sinr
    * \param componentCarrierId
    */
-  static void ReportCurrentCellRsrpSinrCallback (Ptr<PhyStatsCalculator> phyStats,
-                                                 std::string path,
-                                                 uint16_t cellId,
-                                                 uint16_t rnti,
-                                                 double rsrp,
-                                                 double sinr,
-                                                 uint8_t componentCarrierId);
+  static void ReportCurrentCellRsrpSinrCallback(Ptr<PhyStatsCalculator> phyStats,
+                                                std::string path,
+                                                uint16_t cellId,
+                                                uint16_t rnti,
+                                                double rsrp,
+                                                double sinr,
+                                                uint8_t componentCarrierId);
 
   /**
    * trace sink
@@ -181,12 +181,12 @@ public:
    * \param sinrLinear
    * \param componentCarrierId
    */
-  static void ReportUeSinr (Ptr<PhyStatsCalculator> phyStats,
-                            std::string path,
-                            uint16_t cellId,
-                            uint16_t rnti,
-                            double sinrLinear,
-                            uint8_t componentCarrierId);
+  static void ReportUeSinr(Ptr<PhyStatsCalculator> phyStats,
+                           std::string path,
+                           uint16_t cellId,
+                           uint16_t rnti,
+                           double sinrLinear,
+                           uint8_t componentCarrierId);
 
   /**
    * trace sink
@@ -196,10 +196,10 @@ public:
    * \param cellId
    * \param interference
    */
-  static void ReportInterference (Ptr<PhyStatsCalculator> phyStats,
-                                  std::string path,
-                                  uint16_t cellId,
-                                  Ptr<SpectrumValue> interference);
+  static void ReportInterference(Ptr<PhyStatsCalculator> phyStats,
+                                 std::string path,
+                                 uint16_t cellId,
+                                 Ptr<SpectrumValue> interference);
 
 private:
   /**

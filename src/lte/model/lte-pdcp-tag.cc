@@ -27,70 +27,62 @@
 namespace ns3
 {
 
-NS_OBJECT_ENSURE_REGISTERED (PdcpTag);
+NS_OBJECT_ENSURE_REGISTERED(PdcpTag);
 
-PdcpTag::PdcpTag ()
-    : m_senderTimestamp (Seconds (0))
+PdcpTag::PdcpTag()
+    : m_senderTimestamp(Seconds(0))
 {
   // Nothing to do here
 }
 
-PdcpTag::PdcpTag (Time senderTimestamp)
-    : m_senderTimestamp (senderTimestamp)
+PdcpTag::PdcpTag(Time senderTimestamp)
+    : m_senderTimestamp(senderTimestamp)
 
 {
   // Nothing to do here
 }
 
-TypeId
-PdcpTag::GetTypeId (void)
+TypeId PdcpTag::GetTypeId(void)
 {
-  static TypeId tid
-      = TypeId ("ns3::PdcpTag").SetParent<Tag> ().SetGroupName ("Lte").AddConstructor<PdcpTag> ();
+  static TypeId tid =
+      TypeId("ns3::PdcpTag").SetParent<Tag>().SetGroupName("Lte").AddConstructor<PdcpTag>();
   return tid;
 }
 
-TypeId
-PdcpTag::GetInstanceTypeId (void) const
+TypeId PdcpTag::GetInstanceTypeId(void) const
 {
-  return GetTypeId ();
+  return GetTypeId();
 }
 
-uint32_t
-PdcpTag::GetSerializedSize (void) const
+uint32_t PdcpTag::GetSerializedSize(void) const
 {
-  return sizeof (Time);
+  return sizeof(Time);
 }
 
-void
-PdcpTag::Serialize (TagBuffer i) const
+void PdcpTag::Serialize(TagBuffer i) const
 {
-  int64_t senderTimestamp = m_senderTimestamp.GetNanoSeconds ();
-  i.Write ((const uint8_t*)&senderTimestamp, sizeof (int64_t));
+  int64_t senderTimestamp = m_senderTimestamp.GetNanoSeconds();
+  i.Write((const uint8_t*)&senderTimestamp, sizeof(int64_t));
 }
 
-void
-PdcpTag::Deserialize (TagBuffer i)
+void PdcpTag::Deserialize(TagBuffer i)
 {
   int64_t senderTimestamp;
-  i.Read ((uint8_t*)&senderTimestamp, 8);
-  m_senderTimestamp = NanoSeconds (senderTimestamp);
+  i.Read((uint8_t*)&senderTimestamp, 8);
+  m_senderTimestamp = NanoSeconds(senderTimestamp);
 }
 
-void
-PdcpTag::Print (std::ostream& os) const
+void PdcpTag::Print(std::ostream& os) const
 {
   os << m_senderTimestamp;
 }
 
-Time
-PdcpTag::GetSenderTimestamp (void) const
+Time PdcpTag::GetSenderTimestamp(void) const
 {
   return m_senderTimestamp;
 }
 
-void
-PdcpTag::SetSenderTimestamp (Time senderTimestamp)
+void PdcpTag::SetSenderTimestamp(Time senderTimestamp)
 {
   this->m_senderTimestamp = senderTimestamp;
 }

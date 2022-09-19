@@ -107,21 +107,21 @@ public:
     LOWPAN_NHCUNSUPPORTED = 0xFF
   };
 
-  SixLowPanDispatch (void);
+  SixLowPanDispatch(void);
 
   /**
    * \brief Get the Dispatch type.
    * \param [in] dispatch The dispatch value.
    * \return The Dispatch type.
    */
-  static Dispatch_e GetDispatchType (uint8_t dispatch);
+  static Dispatch_e GetDispatchType(uint8_t dispatch);
 
   /**
    * \brief Get the NhcDispatch type.
    * \param [in] dispatch The dispatch value.
    * \return The NhcDispatch type.
    */
-  static NhcDispatch_e GetNhcDispatchType (uint8_t dispatch);
+  static NhcDispatch_e GetNhcDispatchType(uint8_t dispatch);
 };
 
 /**
@@ -160,185 +160,185 @@ public:
     HC1_TCP = 0x03
   };
 
-  SixLowPanHc1 (void);
+  SixLowPanHc1(void);
 
   /**
    * \brief Get the type ID.
    * \return The object TypeId.
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
   /**
    * \brief Return the instance type identifier.
    * \return Instance type ID.
    */
 
-  virtual TypeId GetInstanceTypeId (void) const;
+  virtual TypeId GetInstanceTypeId(void) const;
 
-  virtual void Print (std::ostream& os) const;
+  virtual void Print(std::ostream& os) const;
 
   /**
    * \brief Get the serialized size of the packet.
    * \return Size.
    */
-  virtual uint32_t GetSerializedSize (void) const;
+  virtual uint32_t GetSerializedSize(void) const;
 
   /**
    * \brief Serialize the packet.
    * \param [in] start Buffer iterator.
    */
-  virtual void Serialize (Buffer::Iterator start) const;
+  virtual void Serialize(Buffer::Iterator start) const;
 
   /**
    * \brief Deserialize the packet.
    * \param [in] start Buffer iterator.
    * \return Size of the packet.
    */
-  virtual uint32_t Deserialize (Buffer::Iterator start);
+  virtual uint32_t Deserialize(Buffer::Iterator start);
 
   /**
    * \brief Set the "Hop limit" field (TTL).
    * \param [in] limit The hop limit value.
    */
-  void SetHopLimit (uint8_t limit);
+  void SetHopLimit(uint8_t limit);
 
   /**
    * \brief Get the "Hop limit" field (TTL).
    * \return The hop limit value.
    */
-  uint8_t GetHopLimit (void) const;
+  uint8_t GetHopLimit(void) const;
 
   /**
    * \brief Get Destination Compression type.
    * \returns The kind of address compression.
    */
-  LowPanHc1Addr_e GetDstCompression () const;
+  LowPanHc1Addr_e GetDstCompression() const;
 
   /**
    * \brief Get the destination interface.
    * \returns The destination interface.
    */
-  const uint8_t* GetDstInterface () const;
+  const uint8_t* GetDstInterface() const;
 
   /**
    * \brief Get the destination prefix.
    * \returns The destination prefix.
    */
-  const uint8_t* GetDstPrefix () const;
+  const uint8_t* GetDstPrefix() const;
 
   /**
    * \brief Get the Flow Label value.
    * \returns The Flow Label.
    */
-  uint32_t GetFlowLabel () const;
+  uint32_t GetFlowLabel() const;
 
   /**
    * \brief Get the Next Header value.
    * \returns The Next Header value.
    */
-  uint8_t GetNextHeader () const;
+  uint8_t GetNextHeader() const;
 
   /**
    * \brief Get Source Compression type.
    * \returns The kind of address compression.
    */
-  LowPanHc1Addr_e GetSrcCompression () const;
+  LowPanHc1Addr_e GetSrcCompression() const;
 
   /**
    * \brief Get the source interface.
    * \returns The source interface.
    */
-  const uint8_t* GetSrcInterface () const;
+  const uint8_t* GetSrcInterface() const;
 
   /**
    * \brief Get the source prefix.
    * \returns The source prefix.
    */
-  const uint8_t* GetSrcPrefix () const;
+  const uint8_t* GetSrcPrefix() const;
 
   /**
    * \brief Get the Traffic Class value.
    * \returns The Traffic Class value.
    */
-  uint8_t GetTrafficClass () const;
+  uint8_t GetTrafficClass() const;
 
   /**
    * \brief Check if the Traffic Class and Flow Labels are compressed.
    * \returns True if TC and FL are compressed.
    */
-  bool IsTcflCompression () const;
+  bool IsTcflCompression() const;
 
   /**
    * \brief Check if there is a HC2 compressed header.
    * \returns True if next header is HC2 compressed.
    */
-  bool IsHc2HeaderPresent () const;
+  bool IsHc2HeaderPresent() const;
 
   /**
    * \brief Set Destination Compression type.
    * \param [in] dstCompression The kind of address compression.
    */
-  void SetDstCompression (LowPanHc1Addr_e dstCompression);
+  void SetDstCompression(LowPanHc1Addr_e dstCompression);
 
   /**
    * \brief Set the destination interface.
    * \param [in] dstInterface The destination interface.
    */
-  void SetDstInterface (const uint8_t* dstInterface);
+  void SetDstInterface(const uint8_t* dstInterface);
 
   /**
    * \brief Set the destination prefix.
    * \param [in] dstPrefix The destination prefix.
    */
-  void SetDstPrefix (const uint8_t* dstPrefix);
+  void SetDstPrefix(const uint8_t* dstPrefix);
 
   /**
    * \brief Set the Flow Label value.
    * \param [in] flowLabel The Flow Label.
    */
-  void SetFlowLabel (uint32_t flowLabel);
+  void SetFlowLabel(uint32_t flowLabel);
 
   /**
    * \brief Set the Next Header value.
    * \param [in] nextHeader The Next Header value.
    */
-  void SetNextHeader (uint8_t nextHeader);
+  void SetNextHeader(uint8_t nextHeader);
 
   /**
    * \brief Set Source Compression type.
    * \param [in] srcCompression The kind of address compression.
    */
-  void SetSrcCompression (LowPanHc1Addr_e srcCompression);
+  void SetSrcCompression(LowPanHc1Addr_e srcCompression);
 
   /**
    * \brief Set the source interface.
    * \param [in] srcInterface The source interface.
    */
-  void SetSrcInterface (const uint8_t* srcInterface);
+  void SetSrcInterface(const uint8_t* srcInterface);
 
   /**
    * \brief Set the source prefix.
    * \param [in] srcPrefix The source prefix.
    */
-  void SetSrcPrefix (const uint8_t* srcPrefix);
+  void SetSrcPrefix(const uint8_t* srcPrefix);
 
   /**
    * \brief Set the Traffic Class and Flow Labels as compressed.
    * \param [in] tcflCompression True if TC and FL are compressed.
    */
-  void SetTcflCompression (bool tcflCompression);
+  void SetTcflCompression(bool tcflCompression);
 
   /**
    * \brief Set the next header a HC2 compressed header.
    * \param [in] hc2HeaderPresent True if next header is HC2 compressed.
    */
-  void SetHc2HeaderPresent (bool hc2HeaderPresent);
+  void SetHc2HeaderPresent(bool hc2HeaderPresent);
 
   /**
    * \brief Set the Traffic Class value.
    * \param [in] trafficClass The Traffic Class value.
    */
-  void SetTrafficClass (uint8_t trafficClass);
+  void SetTrafficClass(uint8_t trafficClass);
 
 private:
   uint8_t m_hopLimit;                            //!< Hop Limit.
@@ -363,7 +363,7 @@ private:
  * \param [in] header The HC1 Header.
  * \returns The reference to the output stream.
  */
-std::ostream& operator<< (std::ostream& os, const SixLowPanHc1& header);
+std::ostream& operator<<(std::ostream& os, const SixLowPanHc1& header);
 
 /**
  * \ingroup sixlowpan
@@ -372,64 +372,64 @@ std::ostream& operator<< (std::ostream& os, const SixLowPanHc1& header);
 class SixLowPanFrag1 : public Header
 {
 public:
-  SixLowPanFrag1 (void);
+  SixLowPanFrag1(void);
 
   /**
    * \brief Get the type ID.
    * \return The object TypeId.
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
   /**
    * \brief Return the instance type identifier.
    * \return Instance type ID.
    */
-  virtual TypeId GetInstanceTypeId (void) const;
+  virtual TypeId GetInstanceTypeId(void) const;
 
-  virtual void Print (std::ostream& os) const;
+  virtual void Print(std::ostream& os) const;
 
   /**
    * \brief Get the serialized size of the packet.
    * \return Size.
    */
-  virtual uint32_t GetSerializedSize (void) const;
+  virtual uint32_t GetSerializedSize(void) const;
 
   /**
    * \brief Serialize the packet.
    * \param [in] start Buffer iterator.
    */
-  virtual void Serialize (Buffer::Iterator start) const;
+  virtual void Serialize(Buffer::Iterator start) const;
 
   /**
    * \brief Deserialize the packet.
    * \param [in] start Buffer iterator.
    * \return Size of the packet.
    */
-  virtual uint32_t Deserialize (Buffer::Iterator start);
+  virtual uint32_t Deserialize(Buffer::Iterator start);
 
   /**
    * \brief Set the datagram size.
    * \param [in] datagramSize The datagram size.
    */
-  void SetDatagramSize (uint16_t datagramSize);
+  void SetDatagramSize(uint16_t datagramSize);
 
   /**
    * \brief Get the datagram size.
    * \returns The datagram size.
    */
-  uint16_t GetDatagramSize (void) const;
+  uint16_t GetDatagramSize(void) const;
 
   /**
    * \brief Set the datagram tag.
    * \param [in] datagramTag The datagram tag.
    */
-  void SetDatagramTag (uint16_t datagramTag);
+  void SetDatagramTag(uint16_t datagramTag);
 
   /**
    * \brief Get the datagram tag.
    * \returns The datagram tag.
    */
-  uint16_t GetDatagramTag (void) const;
+  uint16_t GetDatagramTag(void) const;
 
 private:
   uint16_t m_datagramSize; //!< Datagram size.
@@ -443,7 +443,7 @@ private:
  * \param [in] header The Frag1 Header.
  * \returns The reference to the output stream.
  */
-std::ostream& operator<< (std::ostream& os, const SixLowPanFrag1& header);
+std::ostream& operator<<(std::ostream& os, const SixLowPanFrag1& header);
 
 /**
  * \ingroup sixlowpan
@@ -452,76 +452,76 @@ std::ostream& operator<< (std::ostream& os, const SixLowPanFrag1& header);
 class SixLowPanFragN : public Header
 {
 public:
-  SixLowPanFragN (void);
+  SixLowPanFragN(void);
 
   /**
    * \brief Get the type ID.
    * \return The object TypeId.
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
   /**
    * \brief Return the instance type identifier.
    * \return Instance type ID.
    */
-  virtual TypeId GetInstanceTypeId (void) const;
+  virtual TypeId GetInstanceTypeId(void) const;
 
-  virtual void Print (std::ostream& os) const;
+  virtual void Print(std::ostream& os) const;
 
   /**
    * \brief Get the serialized size of the packet.
    * \return Size.
    */
-  virtual uint32_t GetSerializedSize (void) const;
+  virtual uint32_t GetSerializedSize(void) const;
 
   /**
    * \brief Serialize the packet.
    * \param [in] start Buffer iterator.
    */
-  virtual void Serialize (Buffer::Iterator start) const;
+  virtual void Serialize(Buffer::Iterator start) const;
 
   /**
    * \brief Deserialize the packet.
    * \param [in] start Buffer iterator.
    * \return Size of the packet.
    */
-  virtual uint32_t Deserialize (Buffer::Iterator start);
+  virtual uint32_t Deserialize(Buffer::Iterator start);
 
   /**
    * \brief Set the datagram size.
    * \param [in] datagramSize The datagram size.
    */
-  void SetDatagramSize (uint16_t datagramSize);
+  void SetDatagramSize(uint16_t datagramSize);
 
   /**
    * \brief Get the datagram size.
    * \returns The datagram size.
    */
-  uint16_t GetDatagramSize (void) const;
+  uint16_t GetDatagramSize(void) const;
 
   /**
    * \brief Set the datagram tag.
    * \param [in] datagramTag The datagram tag.
    */
-  void SetDatagramTag (uint16_t datagramTag);
+  void SetDatagramTag(uint16_t datagramTag);
 
   /**
    * \brief Get the datagram tag.
    * \returns The datagram tag.
    */
-  uint16_t GetDatagramTag (void) const;
+  uint16_t GetDatagramTag(void) const;
 
   /**
    * \brief Set the datagram offset.
    * \param [in] datagramOffset The datagram offset.
    */
-  void SetDatagramOffset (uint8_t datagramOffset);
+  void SetDatagramOffset(uint8_t datagramOffset);
 
   /**
    * \brief Get the datagram offset.
    * \returns The datagram offset.
    */
-  uint8_t GetDatagramOffset (void) const;
+  uint8_t GetDatagramOffset(void) const;
 
 private:
   uint16_t m_datagramSize;  //!< Datagram size.
@@ -536,7 +536,7 @@ private:
  * \param [in] header The FragN Header.
  * \returns The reference to the output stream.
  */
-std::ostream& operator<< (std::ostream& os, const SixLowPanFragN& header);
+std::ostream& operator<<(std::ostream& os, const SixLowPanFragN& header);
 
 /**
  * \ingroup sixlowpan
@@ -545,40 +545,40 @@ std::ostream& operator<< (std::ostream& os, const SixLowPanFragN& header);
 class SixLowPanIpv6 : public Header
 {
 public:
-  SixLowPanIpv6 (void);
+  SixLowPanIpv6(void);
 
   /**
    * \brief Get the type ID.
    * \return The object TypeId.
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
   /**
    * \brief Return the instance type identifier.
    * \return Instance type ID.
    */
-  virtual TypeId GetInstanceTypeId (void) const;
+  virtual TypeId GetInstanceTypeId(void) const;
 
-  virtual void Print (std::ostream& os) const;
+  virtual void Print(std::ostream& os) const;
 
   /**
    * \brief Get the serialized size of the packet.
    * \return Size.
    */
-  virtual uint32_t GetSerializedSize (void) const;
+  virtual uint32_t GetSerializedSize(void) const;
 
   /**
    * \brief Serialize the packet.
    * \param [in] start Buffer iterator.
    */
-  virtual void Serialize (Buffer::Iterator start) const;
+  virtual void Serialize(Buffer::Iterator start) const;
 
   /**
    * \brief Deserialize the packet.
    * \param [in] start Buffer iterator.
    * \return Size of the packet.
    */
-  virtual uint32_t Deserialize (Buffer::Iterator start);
+  virtual uint32_t Deserialize(Buffer::Iterator start);
 };
 
 /**
@@ -588,7 +588,7 @@ public:
  * \param [in] header The Frag1 Header.
  * \returns The reference to the output stream.
  */
-std::ostream& operator<< (std::ostream& os, const SixLowPanIpv6& header);
+std::ostream& operator<<(std::ostream& os, const SixLowPanIpv6& header);
 
 /**
 * \ingroup sixlowpan
@@ -653,263 +653,263 @@ public:
     HC_COMPR_0
   };
 
-  SixLowPanIphc (void);
+  SixLowPanIphc(void);
   /**
    * \brief Constructor.
    * \param [in] dispatch Dispatch value.
    */
-  SixLowPanIphc (uint8_t dispatch);
+  SixLowPanIphc(uint8_t dispatch);
 
   /**
    * \brief Get the type ID.
    * \return The object TypeId.
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
   /**
    * \brief Return the instance type identifier.
    * \return Instance type ID.
    */
-  virtual TypeId GetInstanceTypeId (void) const;
+  virtual TypeId GetInstanceTypeId(void) const;
 
-  virtual void Print (std::ostream& os) const;
+  virtual void Print(std::ostream& os) const;
 
   /**
    * \brief Get the serialized size of the packet.
    * \return Size.
    */
-  virtual uint32_t GetSerializedSize (void) const;
+  virtual uint32_t GetSerializedSize(void) const;
 
   /**
    * \brief Serialize the packet.
    * \param [in] start Buffer iterator.
    */
-  virtual void Serialize (Buffer::Iterator start) const;
+  virtual void Serialize(Buffer::Iterator start) const;
 
   /**
    * \brief Deserialize the packet.
    * \param [in] start Buffer iterator.
    * \return Size of the packet.
    */
-  virtual uint32_t Deserialize (Buffer::Iterator start);
+  virtual uint32_t Deserialize(Buffer::Iterator start);
 
   /**
    * \brief Set the TF (Traffic Class, Flow Label) compression.
    * \param [in] tfField ECN, DSCP, Flow Label compression type.
    */
-  void SetTf (TrafficClassFlowLabel_e tfField);
+  void SetTf(TrafficClassFlowLabel_e tfField);
 
   /**
    * \brief Get the TF (Traffic Class, Flow Label) compression.
    * \return The ECN, DSCP, Flow Label compression type.
    */
-  TrafficClassFlowLabel_e GetTf (void) const;
+  TrafficClassFlowLabel_e GetTf(void) const;
 
   /**
    * \brief Set the NH (Next Header) compression.
    * \param [in] nhField False (Next Header carried in-line), true (compressed NH).
    */
-  void SetNh (bool nhField);
+  void SetNh(bool nhField);
 
   /**
    * \brief Get the NH (Next Header) compression.
    * \return False (Next Header carried in-line), true (compressed NH).
    */
-  bool GetNh (void) const;
+  bool GetNh(void) const;
 
   /**
    * \brief Set the HLIM (Hop Limit) compression.
    * \param [in] hlimField Hop Limit compression type
    */
-  void SetHlim (Hlim_e hlimField);
+  void SetHlim(Hlim_e hlimField);
 
   /**
    * \brief Get the HLIM (Hop Limit) compression.
    * \return Hop Limit compression type.
    */
-  Hlim_e GetHlim (void) const;
+  Hlim_e GetHlim(void) const;
 
   /**
    * \brief Set the CID (Context Identifier Extension) compression.
    * \param [in] cidField False (no CID present), true (CID follows).
    */
-  void SetCid (bool cidField);
+  void SetCid(bool cidField);
 
   /**
    * \brief Get the CID (Context Identifier Extension) compression.
    * \return False (no CID present), true (CID follows).
    */
-  bool GetCid (void) const;
+  bool GetCid(void) const;
 
   /**
    * \brief Set the SAC (Source Address Compression) compression.
    * \param [in] sacField False (stateless), true (stateful).
    */
-  void SetSac (bool sacField);
+  void SetSac(bool sacField);
 
   /**
    * \brief Get the SAC (Source Address Compression) compression.
    * \return False (stateless), true (stateful).
    */
-  bool GetSac (void) const;
+  bool GetSac(void) const;
 
   /**
    * \brief Set the SAM (Source Address Mode) compression.
    * \param [in] samField Depends on the SAC.
    */
-  void SetSam (HeaderCompression_e samField);
+  void SetSam(HeaderCompression_e samField);
 
   /**
    * \brief Get the SAM (Source Address Mode) compression.
    * \return Depends on the SAC field.
    */
-  HeaderCompression_e GetSam (void) const;
+  HeaderCompression_e GetSam(void) const;
 
   /**
    * brief Set the source address inline part
    * \param srcInlinePart The inline portion of the compressed source address (16 bytes)
    * \param size The number of inline bytes
    */
-  void SetSrcInlinePart (uint8_t srcInlinePart[16], uint8_t size);
+  void SetSrcInlinePart(uint8_t srcInlinePart[16], uint8_t size);
 
   /**
    * brief Get the source address inline part
    * \return The inline portion of the compressed source address (16 bytes)
    */
-  const uint8_t* GetSrcInlinePart (void) const;
+  const uint8_t* GetSrcInlinePart(void) const;
 
   /**
    * \brief Set the M (Multicast) compression.
    * \param [in] mField True if destination is multicast.
    */
-  void SetM (bool mField);
+  void SetM(bool mField);
 
   /**
    * \brief Get the M (Multicast) compression.
    * \return True if destination is multicast.
    */
-  bool GetM (void) const;
+  bool GetM(void) const;
 
   /**
    * \brief Set the DAC (Destination Address Compression) compression.
    * \param [in] dacField False (stateless), true (stateful).
    */
-  void SetDac (bool dacField);
+  void SetDac(bool dacField);
 
   /**
    * \brief Get the DAC (Destination Address Compression) compression.
    * \return False (stateless), true (stateful).
    */
-  bool GetDac (void) const;
+  bool GetDac(void) const;
 
   /**
    * \brief Set the DAM (Destination Address Mode) compression.
    * \param [in] damField Depends on the DAC and M fields.
    */
-  void SetDam (HeaderCompression_e damField);
+  void SetDam(HeaderCompression_e damField);
 
   /**
    * \brief Get the DAM (Destination Address Mode) compression.
    * \return Depends on the DAC and M fields.
    */
-  HeaderCompression_e GetDam (void) const;
+  HeaderCompression_e GetDam(void) const;
 
   /**
    * brief Set the destination address inline part
    * \param dstInlinePart The inline portion of the compressed destination address (16 bytes)
    * \param size The number of inline bytes
    */
-  void SetDstInlinePart (uint8_t dstInlinePart[16], uint8_t size);
+  void SetDstInlinePart(uint8_t dstInlinePart[16], uint8_t size);
 
   /**
    * brief Get the destination address inline part
    * \return The inline portion of the compressed destination address (16 bytes)
    */
-  const uint8_t* GetDstInlinePart (void) const;
+  const uint8_t* GetDstInlinePart(void) const;
 
   /**
    * \brief Set the SrcContextId.
    * \param [in] srcContextId Valid values are [0:15].
    */
-  void SetSrcContextId (uint8_t srcContextId);
+  void SetSrcContextId(uint8_t srcContextId);
 
   /**
    * \brief Get the SrcContextId.
    * \return The SrcContextId.
    */
-  uint8_t GetSrcContextId (void) const;
+  uint8_t GetSrcContextId(void) const;
 
   /**
    * \brief Set the DstContextId.
    * \param [in] dstContextId Valid values are [0:15].
    */
-  void SetDstContextId (uint8_t dstContextId);
+  void SetDstContextId(uint8_t dstContextId);
 
   /**
    * \brief Get the DstContextId.
    * \return The DstContextId.
    */
-  uint8_t GetDstContextId (void) const;
+  uint8_t GetDstContextId(void) const;
 
   /**
    * \brief Set the ECN (2bits).
    * \param [in] ecn Valid values are [0:3].
    */
-  void SetEcn (uint8_t ecn);
+  void SetEcn(uint8_t ecn);
 
   /**
    * \brief Get the ECN.
    * \return The ECN.
    */
-  uint8_t GetEcn (void) const;
+  uint8_t GetEcn(void) const;
 
   /**
    * \brief Set the DSCP (6bits).
    * \param [in] dscp Valid values are [0:63].
    */
-  void SetDscp (uint8_t dscp);
+  void SetDscp(uint8_t dscp);
 
   /**
    * \brief Get the DSCP.
    * \return The DSCP.
    */
-  uint8_t GetDscp (void) const;
+  uint8_t GetDscp(void) const;
 
   /**
    * \brief Set the Flow Label (20bits).
    * \param [in] flowLabel Valid values are 20 bits long.
    */
-  void SetFlowLabel (uint32_t flowLabel);
+  void SetFlowLabel(uint32_t flowLabel);
 
   /**
    * \brief Get the Flow Label.
    * \return The Flow Label.
    */
-  uint32_t GetFlowLabel (void) const;
+  uint32_t GetFlowLabel(void) const;
 
   /**
    * \brief Set the Next Header field.
    * \param [in] nextHeader Next Header field.
    */
-  void SetNextHeader (uint8_t nextHeader);
+  void SetNextHeader(uint8_t nextHeader);
 
   /**
    * \brief Get the Next Header field.
    * \return The Next Header field.
    */
-  uint8_t GetNextHeader (void) const;
+  uint8_t GetNextHeader(void) const;
 
   /**
    * \brief Set the Hop Limit field.
    * \param [in] hopLimit Hop Limit field.
    */
-  void SetHopLimit (uint8_t hopLimit);
+  void SetHopLimit(uint8_t hopLimit);
 
   /**
    * \brief Get the Hop Limit field.
    * \return The Hop Limit field.
    */
-  uint8_t GetHopLimit (void) const;
+  uint8_t GetHopLimit(void) const;
 
 private:
   uint16_t m_baseFormat;       //!< Dispatch + encoding fields.
@@ -930,7 +930,7 @@ private:
  * \param [in] header The IPHC Header.
  * \returns The reference to the output stream.
  */
-std::ostream& operator<< (std::ostream& os, const SixLowPanIphc& header);
+std::ostream& operator<<(std::ostream& os, const SixLowPanIphc& header);
 
 /**
 * \ingroup sixlowpan
@@ -968,89 +968,89 @@ public:
     EID_IPv6_H = 7
   };
 
-  SixLowPanNhcExtension (void);
+  SixLowPanNhcExtension(void);
 
   /**
    * \brief Get the type ID.
    * \return The object TypeId.
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
   /**
    * \brief Return the instance type identifier.
    * \return Instance type ID.
    */
-  virtual TypeId GetInstanceTypeId (void) const;
+  virtual TypeId GetInstanceTypeId(void) const;
 
-  virtual void Print (std::ostream& os) const;
+  virtual void Print(std::ostream& os) const;
 
   /**
    * \brief Get the serialized size of the packet.
    * \return Size.
    */
-  virtual uint32_t GetSerializedSize (void) const;
+  virtual uint32_t GetSerializedSize(void) const;
 
   /**
    * \brief Serialize the packet.
    * \param [in] start Buffer iterator.
    */
-  virtual void Serialize (Buffer::Iterator start) const;
+  virtual void Serialize(Buffer::Iterator start) const;
 
   /**
    * \brief Deserialize the packet.
    * \param [in] start Buffer iterator.
    * \return Size of the packet.
    */
-  virtual uint32_t Deserialize (Buffer::Iterator start);
+  virtual uint32_t Deserialize(Buffer::Iterator start);
 
   /**
    * \brief Get the NhcDispatch type.
    * \return The NhcDispatch type.
    */
-  virtual SixLowPanDispatch::NhcDispatch_e GetNhcDispatchType (void) const;
+  virtual SixLowPanDispatch::NhcDispatch_e GetNhcDispatchType(void) const;
 
   /**
    * \brief Set the Extension Header Type.
    * \param [in] extensionHeaderType The Extension Header Type.
    */
-  void SetEid (Eid_e extensionHeaderType);
+  void SetEid(Eid_e extensionHeaderType);
 
   /**
    * \brief Get the Extension Header Type.
    * \return The Extension Header Type.
    */
-  Eid_e GetEid (void) const;
+  Eid_e GetEid(void) const;
 
   /**
    * \brief Set the Next Header field values.
    * \param [in] nextHeader The Next Header field value.
    */
-  void SetNextHeader (uint8_t nextHeader);
+  void SetNextHeader(uint8_t nextHeader);
 
   /**
    * \brief Get the Next Header field value.
    * \return The Next Header field value.
    */
-  uint8_t GetNextHeader (void) const;
+  uint8_t GetNextHeader(void) const;
 
   /**
    * \brief Set the NH field values.
    * \param [in] nhField The NH field value.
    */
-  void SetNh (bool nhField);
+  void SetNh(bool nhField);
 
   /**
    * \brief Get the Next Header field value.
    * \return The NH field value.
    */
-  bool GetNh (void) const;
+  bool GetNh(void) const;
 
   /**
    * \brief Set the option header data blob.
    * \param [in] blob A buffer holding the blob data.
    * \param [in] size The data blob size.
    */
-  void SetBlob (const uint8_t* blob, uint32_t size);
+  void SetBlob(const uint8_t* blob, uint32_t size);
 
   /**
    * \brief Get the option header data blob.
@@ -1058,7 +1058,7 @@ public:
    * \param [in] size The size of the buffer.
    * \return The length of the copied data.
    */
-  uint32_t CopyBlob (uint8_t* blob, uint32_t size) const;
+  uint32_t CopyBlob(uint8_t* blob, uint32_t size) const;
 
 private:
   uint8_t m_nhcExtensionHeader; //!< NHC extension header type.
@@ -1074,7 +1074,7 @@ private:
  * \param [in] header The NHC Extension Header.
  * \returns The reference to the output stream.
  */
-std::ostream& operator<< (std::ostream& os, const SixLowPanNhcExtension& header);
+std::ostream& operator<<(std::ostream& os, const SixLowPanNhcExtension& header);
 
 /**
 * \ingroup sixlowpan
@@ -1105,106 +1105,106 @@ public:
     PORTS_LAST_SRC_LAST_DST
   };
 
-  SixLowPanUdpNhcExtension (void);
+  SixLowPanUdpNhcExtension(void);
 
   /**
    * \brief Get the type ID.
    * \return The object TypeId.
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
   /**
    * \brief Return the instance type identifier.
    * \return Instance type ID.
    */
-  virtual TypeId GetInstanceTypeId (void) const;
+  virtual TypeId GetInstanceTypeId(void) const;
 
-  virtual void Print (std::ostream& os) const;
+  virtual void Print(std::ostream& os) const;
 
   /**
    * \brief Get the serialized size of the packet.
    * \return Size.
    */
-  virtual uint32_t GetSerializedSize (void) const;
+  virtual uint32_t GetSerializedSize(void) const;
 
   /**
    * \brief Serialize the packet.
    * \param [in] start Buffer iterator.
    */
-  virtual void Serialize (Buffer::Iterator start) const;
+  virtual void Serialize(Buffer::Iterator start) const;
 
   /**
    * \brief Deserialize the packet.
    * \param [in] start Buffer iterator.
    * \return Size of the packet.
    */
-  virtual uint32_t Deserialize (Buffer::Iterator start);
+  virtual uint32_t Deserialize(Buffer::Iterator start);
 
   /**
    * \brief Get the NhcDispatch type.
    * \return The NhcDispatch type.
    */
-  virtual SixLowPanDispatch::NhcDispatch_e GetNhcDispatchType (void) const;
+  virtual SixLowPanDispatch::NhcDispatch_e GetNhcDispatchType(void) const;
 
   /**
    * \brief Set the compressed Src and Dst Ports.
    * \param [in] port Src and Dst Ports.
    */
-  void SetPorts (Ports_e port);
+  void SetPorts(Ports_e port);
 
   /**
    * \brief Get the compressed Src and Dst Ports.
    * \return The Src and Dst Ports.
    */
-  Ports_e GetPorts (void) const;
+  Ports_e GetPorts(void) const;
 
   /**
    * \brief Set the Source Port.
    * \param [in] port The Source Port.
    */
-  void SetSrcPort (uint16_t port);
+  void SetSrcPort(uint16_t port);
 
   /**
    * \brief Get the Source Port.
    * \return The Source Port.
    */
-  uint16_t GetSrcPort () const;
+  uint16_t GetSrcPort() const;
 
   /**
    * \brief Set the Destination Port.
    * \param [in] port The Destination Port.
    */
-  void SetDstPort (uint16_t port);
+  void SetDstPort(uint16_t port);
 
   /**
    * \brief Get the Destination Port.
    * \return The Destination Port.
    */
-  uint16_t GetDstPort () const;
+  uint16_t GetDstPort() const;
 
   /**
    * \brief Set the C (Checksum).
    * \param [in] cField False (All checksum carried in-line), true (Checksum elided).
    */
-  void SetC (bool cField);
+  void SetC(bool cField);
 
   /**
    * \brief Get the C (Checksum).
    * \return False (All checksum carried in-line), true (Checksum elided).
    */
-  bool GetC (void) const;
+  bool GetC(void) const;
 
   /**
    * \brief Set the Checksum field values.
    * \param [in] checksum The Checksum field value.
    */
-  void SetChecksum (uint16_t checksum);
+  void SetChecksum(uint16_t checksum);
 
   /**
    * \brief Get the Checksum field value.
    * \return The Checksum field value.
    */
-  uint16_t GetChecksum (void) const;
+  uint16_t GetChecksum(void) const;
 
 private:
   uint8_t m_baseFormat; //!< Dispatch + encoding fields.
@@ -1220,7 +1220,7 @@ private:
  * \param [in] header The UDP NHC Extension Header.
  * \returns The reference to the output stream.
  */
-std::ostream& operator<< (std::ostream& os, const SixLowPanUdpNhcExtension& header);
+std::ostream& operator<<(std::ostream& os, const SixLowPanUdpNhcExtension& header);
 
 /**
  * \ingroup sixlowpan
@@ -1229,52 +1229,52 @@ std::ostream& operator<< (std::ostream& os, const SixLowPanUdpNhcExtension& head
 class SixLowPanBc0 : public Header
 {
 public:
-  SixLowPanBc0 (void);
+  SixLowPanBc0(void);
 
   /**
    * \brief Get the type ID.
    * \return The object TypeId.
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
   /**
    * \brief Return the instance type identifier.
    * \return Instance type ID.
    */
-  virtual TypeId GetInstanceTypeId (void) const;
+  virtual TypeId GetInstanceTypeId(void) const;
 
-  virtual void Print (std::ostream& os) const;
+  virtual void Print(std::ostream& os) const;
 
   /**
    * \brief Get the serialized size of the packet.
    * \return Size.
    */
-  virtual uint32_t GetSerializedSize (void) const;
+  virtual uint32_t GetSerializedSize(void) const;
 
   /**
    * \brief Serialize the packet.
    * \param [in] start Buffer iterator.
    */
-  virtual void Serialize (Buffer::Iterator start) const;
+  virtual void Serialize(Buffer::Iterator start) const;
 
   /**
    * \brief Deserialize the packet.
    * \param [in] start Buffer iterator.
    * \return Size of the packet.
    */
-  virtual uint32_t Deserialize (Buffer::Iterator start);
+  virtual uint32_t Deserialize(Buffer::Iterator start);
 
   /**
    * \brief Set the "Sequence Number" field.
    * \param [in] seqNumber The sequence number value.
    */
-  void SetSequenceNumber (uint8_t seqNumber);
+  void SetSequenceNumber(uint8_t seqNumber);
 
   /**
    * \brief Get the "Sequence Number" field.
    * \return The sequence number value.
    */
-  uint8_t GetSequenceNumber (void) const;
+  uint8_t GetSequenceNumber(void) const;
 
 private:
   uint8_t m_seqNumber; //!< Sequence number.
@@ -1287,7 +1287,7 @@ private:
  * \param [in] header The BC0 Extension Header.
  * \returns The reference to the output stream.
  */
-std::ostream& operator<< (std::ostream& os, const SixLowPanBc0& header);
+std::ostream& operator<<(std::ostream& os, const SixLowPanBc0& header);
 
 /**
  * \ingroup sixlowpan
@@ -1296,76 +1296,76 @@ std::ostream& operator<< (std::ostream& os, const SixLowPanBc0& header);
 class SixLowPanMesh : public Header
 {
 public:
-  SixLowPanMesh (void);
+  SixLowPanMesh(void);
 
   /**
    * \brief Get the type ID.
    * \return The object TypeId.
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
   /**
    * \brief Return the instance type identifier.
    * \return Instance type ID.
    */
-  virtual TypeId GetInstanceTypeId (void) const;
+  virtual TypeId GetInstanceTypeId(void) const;
 
-  virtual void Print (std::ostream& os) const;
+  virtual void Print(std::ostream& os) const;
 
   /**
    * \brief Get the serialized size of the packet.
    * \return Size.
    */
-  virtual uint32_t GetSerializedSize (void) const;
+  virtual uint32_t GetSerializedSize(void) const;
 
   /**
    * \brief Serialize the packet.
    * \param [in] start Buffer iterator.
    */
-  virtual void Serialize (Buffer::Iterator start) const;
+  virtual void Serialize(Buffer::Iterator start) const;
 
   /**
    * \brief Deserialize the packet.
    * \param [in] start Buffer iterator.
    * \return Size of the packet.
    */
-  virtual uint32_t Deserialize (Buffer::Iterator start);
+  virtual uint32_t Deserialize(Buffer::Iterator start);
 
   /**
    * \brief Set the "Hops Left" field.
    * \param [in] hopsLeft The number of hops left.
    */
-  void SetHopsLeft (uint8_t hopsLeft);
+  void SetHopsLeft(uint8_t hopsLeft);
 
   /**
    * \brief Get the "Hops Left" field.
    * \return The number of hops left.
    */
-  uint8_t GetHopsLeft (void) const;
+  uint8_t GetHopsLeft(void) const;
 
   /**
    * \brief Set the "Originator" address.
    * \param [in] originator The Originator address (Mac64Address or Mac16Address).
    */
-  void SetOriginator (Address originator);
+  void SetOriginator(Address originator);
 
   /**
    * \brief Get the "Originator" address.
    * \return The Originator address (Mac64Address or Mac16Address).
    */
-  Address GetOriginator (void) const;
+  Address GetOriginator(void) const;
 
   /**
    * \brief Set the "Final Destination" address.
    * \param [in] finalDst The Final Destination address (Mac64Address or Mac16Address).
    */
-  void SetFinalDst (Address finalDst);
+  void SetFinalDst(Address finalDst);
 
   /**
    * \brief Get the "Final Destination" address.
    * \return The Final Destination address (Mac64Address or Mac16Address).
    */
-  Address GetFinalDst (void) const;
+  Address GetFinalDst(void) const;
 
 private:
   uint8_t m_hopsLeft; //!< Hops left.
@@ -1382,7 +1382,7 @@ private:
  * \param [in] header The Mesh Extension Header.
  * \returns The reference to the output stream.
  */
-std::ostream& operator<< (std::ostream& os, const SixLowPanMesh& header);
+std::ostream& operator<<(std::ostream& os, const SixLowPanMesh& header);
 
 } // namespace ns3
 

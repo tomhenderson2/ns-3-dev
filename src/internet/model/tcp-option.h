@@ -38,16 +38,16 @@ namespace ns3
 class TcpOption : public Object
 {
 public:
-  TcpOption ();
-  virtual ~TcpOption ();
+  TcpOption();
+  virtual ~TcpOption();
 
   /**
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
-  virtual TypeId GetInstanceTypeId (void) const;
+  virtual TypeId GetInstanceTypeId(void) const;
 
   /**
    * The option Kind, as defined in the respective RFCs.
@@ -70,25 +70,25 @@ public:
    * \brief Print the Option contents
    * \param os the output stream
    */
-  virtual void Print (std::ostream& os) const = 0;
+  virtual void Print(std::ostream& os) const = 0;
   /**
    * \brief Serialize the Option to a buffer iterator
    * \param start the buffer iterator
    */
-  virtual void Serialize (Buffer::Iterator start) const = 0;
+  virtual void Serialize(Buffer::Iterator start) const = 0;
 
   /**
    * \brief Deserialize the Option from a buffer iterator
    * \param start the buffer iterator
    * \returns the number of deserialized bytes
    */
-  virtual uint32_t Deserialize (Buffer::Iterator start) = 0;
+  virtual uint32_t Deserialize(Buffer::Iterator start) = 0;
 
   /**
    * \brief Get the `kind' (as in \RFC{793}) of this option
    * \return the Option Kind
    */
-  virtual uint8_t GetKind (void) const = 0;
+  virtual uint8_t GetKind(void) const = 0;
   /**
    * \brief Returns number of bytes required for Option
    * serialization.
@@ -96,21 +96,21 @@ public:
    * \returns number of bytes required for Option
    * serialization
    */
-  virtual uint32_t GetSerializedSize (void) const = 0;
+  virtual uint32_t GetSerializedSize(void) const = 0;
 
   /**
    * \brief Creates an option
    * \param kind the option kind
    * \return the requested option or an ns3::UnknownOption if the option is not supported
    */
-  static Ptr<TcpOption> CreateOption (uint8_t kind);
+  static Ptr<TcpOption> CreateOption(uint8_t kind);
 
   /**
    * \brief Check if the option is implemented
    * \param kind the Option kind
    * \return true if the option is known
    */
-  static bool IsKindKnown (uint8_t kind);
+  static bool IsKindKnown(uint8_t kind);
 };
 
 /**
@@ -124,22 +124,22 @@ public:
 class TcpOptionUnknown : public TcpOption
 {
 public:
-  TcpOptionUnknown ();
-  virtual ~TcpOptionUnknown ();
+  TcpOptionUnknown();
+  virtual ~TcpOptionUnknown();
 
   /**
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
-  virtual TypeId GetInstanceTypeId (void) const;
+  static TypeId GetTypeId(void);
+  virtual TypeId GetInstanceTypeId(void) const;
 
-  virtual void Print (std::ostream& os) const;
-  virtual void Serialize (Buffer::Iterator start) const;
-  virtual uint32_t Deserialize (Buffer::Iterator start);
+  virtual void Print(std::ostream& os) const;
+  virtual void Serialize(Buffer::Iterator start) const;
+  virtual uint32_t Deserialize(Buffer::Iterator start);
 
-  virtual uint8_t GetKind (void) const;
-  virtual uint32_t GetSerializedSize (void) const;
+  virtual uint8_t GetKind(void) const;
+  virtual uint32_t GetSerializedSize(void) const;
 
 private:
   uint8_t m_kind;        //!< The unknown option kind

@@ -33,7 +33,7 @@
 
 using namespace ns3;
 
-NS_LOG_COMPONENT_DEFINE ("TcpHtcpTestSuite");
+NS_LOG_COMPONENT_DEFINE("TcpHtcpTestSuite");
 
 /**
  * \ingroup internet-test
@@ -55,17 +55,17 @@ public:
    * \param expectedCwnd Expected cWnd.
    * \param name Test description.
    */
-  TcpHtcpIncrementTest (uint32_t cWnd,
-                        uint32_t segmentSize,
-                        uint32_t segmentsAcked,
-                        Time lastCongestion,
-                        Time firstAck,
-                        Time secondAck,
-                        uint32_t expectedCwnd,
-                        const std::string& name);
+  TcpHtcpIncrementTest(uint32_t cWnd,
+                       uint32_t segmentSize,
+                       uint32_t segmentsAcked,
+                       Time lastCongestion,
+                       Time firstAck,
+                       Time secondAck,
+                       uint32_t expectedCwnd,
+                       const std::string& name);
 
 private:
-  virtual void DoRun (void);
+  virtual void DoRun(void);
 
   uint32_t m_cWnd;             //!< Congestion window.
   uint32_t m_segmentSize;      //!< Segment size.
@@ -77,22 +77,22 @@ private:
   Ptr<TcpSocketState> m_state; //!< TCP socket state.
 };
 
-TcpHtcpIncrementTest::TcpHtcpIncrementTest (uint32_t cWnd,
-                                            uint32_t segmentSize,
-                                            uint32_t segmentsAcked,
-                                            Time lastCongestion,
-                                            Time firstAck,
-                                            Time secondAck,
-                                            uint32_t expectedCwnd,
-                                            const std::string& name)
-    : TestCase (name),
-      m_cWnd (cWnd),
-      m_segmentSize (segmentSize),
-      m_segmentsAcked (segmentsAcked),
-      m_lastCongestion (lastCongestion),
-      m_firstAck (firstAck),
-      m_secondAck (secondAck),
-      m_expectedCwnd (expectedCwnd)
+TcpHtcpIncrementTest::TcpHtcpIncrementTest(uint32_t cWnd,
+                                           uint32_t segmentSize,
+                                           uint32_t segmentsAcked,
+                                           Time lastCongestion,
+                                           Time firstAck,
+                                           Time secondAck,
+                                           uint32_t expectedCwnd,
+                                           const std::string& name)
+    : TestCase(name),
+      m_cWnd(cWnd),
+      m_segmentSize(segmentSize),
+      m_segmentsAcked(segmentsAcked),
+      m_lastCongestion(lastCongestion),
+      m_firstAck(firstAck),
+      m_secondAck(secondAck),
+      m_expectedCwnd(expectedCwnd)
 {
 }
 
@@ -102,49 +102,48 @@ TcpHtcpIncrementTest::TcpHtcpIncrementTest (uint32_t cWnd,
  * during the simulation and compare them with their associated expected
  * values calculated from the algorithm by hand.
  */
-void
-TcpHtcpIncrementTest::DoRun ()
+void TcpHtcpIncrementTest::DoRun()
 {
-  NS_LOG_FUNCTION (this);
-  m_state = CreateObject<TcpSocketState> ();
+  NS_LOG_FUNCTION(this);
+  m_state = CreateObject<TcpSocketState>();
 
   m_state->m_cWnd = m_cWnd;
   m_state->m_segmentSize = m_segmentSize;
 
-  Ptr<TcpHtcp> cong = CreateObject<TcpHtcp> ();
+  Ptr<TcpHtcp> cong = CreateObject<TcpHtcp>();
   Time lastCongestion;
 
-  NS_LOG_DEBUG ("m_cWnd: " << m_cWnd << " m_segmentSize: " << m_segmentSize << " m_segmentsAcked: "
-                           << m_segmentsAcked << " m_lastCongestion" << m_lastCongestion);
-  Simulator::Schedule (Time (m_lastCongestion),
-                       &TcpHtcp::GetSsThresh,
-                       cong,
-                       m_state,
-                       m_state->m_cWnd);
+  NS_LOG_DEBUG("m_cWnd: " << m_cWnd << " m_segmentSize: " << m_segmentSize << " m_segmentsAcked: "
+                          << m_segmentsAcked << " m_lastCongestion" << m_lastCongestion);
+  Simulator::Schedule(Time(m_lastCongestion),
+                      &TcpHtcp::GetSsThresh,
+                      cong,
+                      m_state,
+                      m_state->m_cWnd);
   lastCongestion = m_lastCongestion;
-  Simulator::Schedule (Time (m_firstAck),
-                       &TcpHtcp::PktsAcked,
-                       cong,
-                       m_state,
-                       m_segmentsAcked,
-                       Time (ns3::MilliSeconds (80)));
-  Simulator::Schedule (Time (m_secondAck),
-                       &TcpHtcp::PktsAcked,
-                       cong,
-                       m_state,
-                       m_segmentsAcked,
-                       Time (ns3::MilliSeconds (100)));
+  Simulator::Schedule(Time(m_firstAck),
+                      &TcpHtcp::PktsAcked,
+                      cong,
+                      m_state,
+                      m_segmentsAcked,
+                      Time(ns3::MilliSeconds(80)));
+  Simulator::Schedule(Time(m_secondAck),
+                      &TcpHtcp::PktsAcked,
+                      cong,
+                      m_state,
+                      m_segmentsAcked,
+                      Time(ns3::MilliSeconds(100)));
 
-  Simulator::Run ();
-  NS_LOG_DEBUG ("Simulation ran for the scheduled events");
+  Simulator::Run();
+  NS_LOG_DEBUG("Simulation ran for the scheduled events");
 
-  cong->IncreaseWindow (m_state, m_segmentsAcked);
-  NS_LOG_DEBUG ("m_cwnd from function: " << m_state->m_cWnd
-                                         << " expected cWnd calculated: " << m_expectedCwnd);
+  cong->IncreaseWindow(m_state, m_segmentsAcked);
+  NS_LOG_DEBUG("m_cwnd from function: " << m_state->m_cWnd
+                                        << " expected cWnd calculated: " << m_expectedCwnd);
 
-  NS_TEST_ASSERT_MSG_EQ (m_state->m_cWnd.Get (), m_expectedCwnd, "CWnd has not updated correctly");
+  NS_TEST_ASSERT_MSG_EQ(m_state->m_cWnd.Get(), m_expectedCwnd, "CWnd has not updated correctly");
 
-  Simulator::Destroy ();
+  Simulator::Destroy();
 }
 
 /**
@@ -167,36 +166,36 @@ TcpHtcpIncrementTest::DoRun ()
 class TcpHtcpTestSuite : public TestSuite
 {
 public:
-  TcpHtcpTestSuite ()
-      : TestSuite ("tcp-htcp-test", UNIT)
+  TcpHtcpTestSuite()
+      : TestSuite("tcp-htcp-test", UNIT)
   {
-    AddTestCase (new TcpHtcpIncrementTest (38 * 536,
-                                           536,
-                                           38,
-                                           ns3::MilliSeconds (1),
-                                           ns3::MilliSeconds (900),
-                                           ns3::MilliSeconds (1000),
-                                           20383,
-                                           "TcpHtcp increment test on cWnd "),
-                 TestCase::QUICK);
-    AddTestCase (new TcpHtcpIncrementTest (38,
-                                           1,
-                                           100,
-                                           ns3::MilliSeconds (1),
-                                           ns3::MilliSeconds (900),
-                                           ns3::MilliSeconds (1100),
-                                           40,
-                                           "TcpHtcp increment test on cWnd "),
-                 TestCase::QUICK);
-    AddTestCase (new TcpHtcpIncrementTest (53 * 1446,
-                                           1446,
-                                           50,
-                                           ns3::MilliSeconds (1),
-                                           ns3::MilliSeconds (900),
-                                           ns3::MilliSeconds (1500),
-                                           76671,
-                                           "TcpHtcp increment test on cWnd "),
-                 TestCase::QUICK);
+    AddTestCase(new TcpHtcpIncrementTest(38 * 536,
+                                         536,
+                                         38,
+                                         ns3::MilliSeconds(1),
+                                         ns3::MilliSeconds(900),
+                                         ns3::MilliSeconds(1000),
+                                         20383,
+                                         "TcpHtcp increment test on cWnd "),
+                TestCase::QUICK);
+    AddTestCase(new TcpHtcpIncrementTest(38,
+                                         1,
+                                         100,
+                                         ns3::MilliSeconds(1),
+                                         ns3::MilliSeconds(900),
+                                         ns3::MilliSeconds(1100),
+                                         40,
+                                         "TcpHtcp increment test on cWnd "),
+                TestCase::QUICK);
+    AddTestCase(new TcpHtcpIncrementTest(53 * 1446,
+                                         1446,
+                                         50,
+                                         ns3::MilliSeconds(1),
+                                         ns3::MilliSeconds(900),
+                                         ns3::MilliSeconds(1500),
+                                         76671,
+                                         "TcpHtcp increment test on cWnd "),
+                TestCase::QUICK);
   }
 };
 

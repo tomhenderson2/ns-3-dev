@@ -24,11 +24,11 @@
 namespace ns3
 {
 
-LteUeCcmRrcSapProvider::~LteUeCcmRrcSapProvider ()
+LteUeCcmRrcSapProvider::~LteUeCcmRrcSapProvider()
 {
 }
 
-LteUeCcmRrcSapUser::~LteUeCcmRrcSapUser ()
+LteUeCcmRrcSapUser::~LteUeCcmRrcSapUser()
 {
 }
 

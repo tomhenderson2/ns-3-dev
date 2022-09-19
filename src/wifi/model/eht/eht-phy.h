@@ -54,22 +54,22 @@ public:
    * \param buildModeList flag used to add EHT modes to list (disabled
    *                      by child classes to only add child classes' modes)
    */
-  EhtPhy (bool buildModeList = true);
+  EhtPhy(bool buildModeList = true);
   /**
    * Destructor for EHT PHY
    */
-  virtual ~EhtPhy ();
+  virtual ~EhtPhy();
 
-  const PpduFormats& GetPpduFormats (void) const override;
-  Time GetDuration (WifiPpduField field, const WifiTxVector& txVector) const override;
-  Ptr<WifiPpdu> BuildPpdu (const WifiConstPsduMap& psdus,
-                           const WifiTxVector& txVector,
-                           Time ppduDuration) override;
+  const PpduFormats& GetPpduFormats(void) const override;
+  Time GetDuration(WifiPpduField field, const WifiTxVector& txVector) const override;
+  Ptr<WifiPpdu> BuildPpdu(const WifiConstPsduMap& psdus,
+                          const WifiTxVector& txVector,
+                          Time ppduDuration) override;
 
   /**
    * Initialize all EHT modes.
    */
-  static void InitializeModes (void);
+  static void InitializeModes(void);
 
   /**
    * Return the EHT MCS corresponding to
@@ -78,92 +78,92 @@ public:
    * \param index the index of the MCS
    * \return an EHT MCS
    */
-  static WifiMode GetEhtMcs (uint8_t index);
+  static WifiMode GetEhtMcs(uint8_t index);
 
   /**
    * Return MCS 0 from EHT MCS values.
    *
    * \return MCS 0 from EHT MCS values
    */
-  static WifiMode GetEhtMcs0 (void);
+  static WifiMode GetEhtMcs0(void);
   /**
    * Return MCS 1 from EHT MCS values.
    *
    * \return MCS 1 from EHT MCS values
    */
-  static WifiMode GetEhtMcs1 (void);
+  static WifiMode GetEhtMcs1(void);
   /**
    * Return MCS 2 from EHT MCS values.
    *
    * \return MCS 2 from EHT MCS values
    */
-  static WifiMode GetEhtMcs2 (void);
+  static WifiMode GetEhtMcs2(void);
   /**
    * Return MCS 3 from EHT MCS values.
    *
    * \return MCS 3 from EHT MCS values
    */
-  static WifiMode GetEhtMcs3 (void);
+  static WifiMode GetEhtMcs3(void);
   /**
    * Return MCS 4 from EHT MCS values.
    *
    * \return MCS 4 from EHT MCS values
    */
-  static WifiMode GetEhtMcs4 (void);
+  static WifiMode GetEhtMcs4(void);
   /**
    * Return MCS 5 from EHT MCS values.
    *
    * \return MCS 5 from EHT MCS values
    */
-  static WifiMode GetEhtMcs5 (void);
+  static WifiMode GetEhtMcs5(void);
   /**
    * Return MCS 6 from EHT MCS values.
    *
    * \return MCS 6 from EHT MCS values
    */
-  static WifiMode GetEhtMcs6 (void);
+  static WifiMode GetEhtMcs6(void);
   /**
    * Return MCS 7 from EHT MCS values.
    *
    * \return MCS 7 from EHT MCS values
    */
-  static WifiMode GetEhtMcs7 (void);
+  static WifiMode GetEhtMcs7(void);
   /**
    * Return MCS 8 from EHT MCS values.
    *
    * \return MCS 8 from EHT MCS values
    */
-  static WifiMode GetEhtMcs8 (void);
+  static WifiMode GetEhtMcs8(void);
   /**
    * Return MCS 9 from EHT MCS values.
    *
    * \return MCS 9 from EHT MCS values
    */
-  static WifiMode GetEhtMcs9 (void);
+  static WifiMode GetEhtMcs9(void);
   /**
    * Return MCS 10 from EHT MCS values.
    *
    * \return MCS 10 from EHT MCS values
    */
-  static WifiMode GetEhtMcs10 (void);
+  static WifiMode GetEhtMcs10(void);
   /**
    * Return MCS 11 from EHT MCS values.
    *
    * \return MCS 11 from EHT MCS values
    */
-  static WifiMode GetEhtMcs11 (void);
+  static WifiMode GetEhtMcs11(void);
   /**
    * Return MCS 12 from EHT MCS values.
    *
    * \return MCS 12 from EHT MCS values
    */
-  static WifiMode GetEhtMcs12 (void);
+  static WifiMode GetEhtMcs12(void);
   /**
    * Return MCS 13 from EHT MCS values.
    *
    * \return MCS 13 from EHT MCS values
    */
-  static WifiMode GetEhtMcs13 (void);
+  static WifiMode GetEhtMcs13(void);
 
   /**
    * Return the coding rate corresponding to
@@ -173,7 +173,7 @@ public:
    * \param mcsValue the MCS index
    * \return the coding rate.
    */
-  static WifiCodeRate GetCodeRate (uint8_t mcsValue);
+  static WifiCodeRate GetCodeRate(uint8_t mcsValue);
 
   /**
    * Return the constellation size corresponding
@@ -183,7 +183,7 @@ public:
    * \param mcsValue the MCS index
    * \return the size of modulation constellation.
    */
-  static uint16_t GetConstellationSize (uint8_t mcsValue);
+  static uint16_t GetConstellationSize(uint8_t mcsValue);
 
   /**
    * Return the PHY rate corresponding to the supplied EHT MCS
@@ -198,8 +198,10 @@ public:
    *
    * \return the physical bit rate of this signal in bps.
    */
-  static uint64_t
-  GetPhyRate (uint8_t mcsValue, uint16_t channelWidth, uint16_t guardInterval, uint8_t nss);
+  static uint64_t GetPhyRate(uint8_t mcsValue,
+                             uint16_t channelWidth,
+                             uint16_t guardInterval,
+                             uint8_t nss);
 
   /**
    * Return the PHY rate corresponding to
@@ -209,7 +211,7 @@ public:
    * \param staId the station ID for MU (unused if SU)
    * \return the physical bit rate of this signal in bps.
    */
-  static uint64_t GetPhyRateFromTxVector (const WifiTxVector& txVector, uint16_t staId = SU_STA_ID);
+  static uint64_t GetPhyRateFromTxVector(const WifiTxVector& txVector, uint16_t staId = SU_STA_ID);
 
   /**
    * Return the data rate corresponding to
@@ -219,8 +221,7 @@ public:
    * \param staId the station ID for MU (unused if SU)
    * \return the data bit rate in bps.
    */
-  static uint64_t GetDataRateFromTxVector (const WifiTxVector& txVector,
-                                           uint16_t staId = SU_STA_ID);
+  static uint64_t GetDataRateFromTxVector(const WifiTxVector& txVector, uint16_t staId = SU_STA_ID);
 
   /**
    * Return the data rate corresponding to
@@ -234,8 +235,10 @@ public:
    * \param nss the number of spatial streams
    * \return the data bit rate in bps.
    */
-  static uint64_t
-  GetDataRate (uint8_t mcsValue, uint16_t channelWidth, uint16_t guardInterval, uint8_t nss);
+  static uint64_t GetDataRate(uint8_t mcsValue,
+                              uint16_t channelWidth,
+                              uint16_t guardInterval,
+                              uint8_t nss);
 
   /**
    * Calculate the rate in bps of the non-HT Reference Rate corresponding
@@ -245,15 +248,16 @@ public:
    * \param mcsValue the HE MCS index
    * \return the rate in bps of the non-HT Reference Rate.
    */
-  static uint64_t GetNonHtReferenceRate (uint8_t mcsValue);
+  static uint64_t GetNonHtReferenceRate(uint8_t mcsValue);
 
 protected:
-  void BuildModeList (void) override;
-  WifiMode GetSigMode (WifiPpduField field, const WifiTxVector& txVector) const override;
-  PhyFieldRxStatus DoEndReceiveField (WifiPpduField field, Ptr<Event> event) override;
-  PhyFieldRxStatus
-  ProcessSig (Ptr<Event> event, PhyFieldRxStatus status, WifiPpduField field) override;
-  WifiPhyRxfailureReason GetFailureReason (WifiPpduField field) const override;
+  void BuildModeList(void) override;
+  WifiMode GetSigMode(WifiPpduField field, const WifiTxVector& txVector) const override;
+  PhyFieldRxStatus DoEndReceiveField(WifiPpduField field, Ptr<Event> event) override;
+  PhyFieldRxStatus ProcessSig(Ptr<Event> event,
+                              PhyFieldRxStatus status,
+                              WifiPpduField field) override;
+  WifiPhyRxfailureReason GetFailureReason(WifiPpduField field) const override;
   /**
    * Create and return the EHT MCS corresponding to
    * the provided index.
@@ -262,7 +266,7 @@ protected:
    * \param index the index of the MCS
    * \return an EHT MCS
    */
-  static WifiMode CreateEhtMcs (uint8_t index);
+  static WifiMode CreateEhtMcs(uint8_t index);
 
   /**
    * Return the rate (in bps) of the non-HT Reference Rate
@@ -277,7 +281,7 @@ protected:
    * use the modulation and coding rate of the HT MCS
    * and lookup in Table 10-10 of IEEE P802.11ax/D6.0.
    */
-  static uint64_t CalculateNonHtReferenceRate (WifiCodeRate codeRate, uint16_t constellationSize);
+  static uint64_t CalculateNonHtReferenceRate(WifiCodeRate codeRate, uint16_t constellationSize);
 
   static const PpduFormats m_ehtPpduFormats; //!< EHT PPDU formats
 };                                           // class EhtPhy

@@ -45,13 +45,13 @@ public:
    *
    * \param node the mobility model of the node to be updated
    */
-  static void Install (Ptr<Node> node); // for any nodes
+  static void Install(Ptr<Node> node); // for any nodes
   /**
    * Install the MobilityBuildingInfo to the set of nodes in a NodeContainer
    *
    * \param c the NodeContainer including the nodes to be updated
    */
-  static void Install (NodeContainer c); // for any nodes
+  static void Install(NodeContainer c); // for any nodes
 };
 
 } // namespace ns3

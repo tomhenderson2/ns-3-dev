@@ -68,25 +68,24 @@ public:
    * \param hopcount hop count
    * \param dstSeqNo destination sequence number
    */
-  DsdvHeader (Ipv4Address dst = Ipv4Address (), uint32_t hopcount = 0, uint32_t dstSeqNo = 0);
-  virtual ~DsdvHeader ();
+  DsdvHeader(Ipv4Address dst = Ipv4Address(), uint32_t hopcount = 0, uint32_t dstSeqNo = 0);
+  virtual ~DsdvHeader();
   /**
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
-  virtual TypeId GetInstanceTypeId (void) const;
-  virtual uint32_t GetSerializedSize () const;
-  virtual void Serialize (Buffer::Iterator start) const;
-  virtual uint32_t Deserialize (Buffer::Iterator start);
-  virtual void Print (std::ostream& os) const;
+  static TypeId GetTypeId(void);
+  virtual TypeId GetInstanceTypeId(void) const;
+  virtual uint32_t GetSerializedSize() const;
+  virtual void Serialize(Buffer::Iterator start) const;
+  virtual uint32_t Deserialize(Buffer::Iterator start);
+  virtual void Print(std::ostream& os) const;
 
   /**
    * Set destination address
    * \param destination the destination IPv4 address
    */
-  void
-  SetDst (Ipv4Address destination)
+  void SetDst(Ipv4Address destination)
   {
     m_dst = destination;
   }
@@ -95,8 +94,7 @@ public:
    * Get destination address
    * \returns the destination IPv4 address
    */
-  Ipv4Address
-  GetDst () const
+  Ipv4Address GetDst() const
   {
     return m_dst;
   }
@@ -105,8 +103,7 @@ public:
    * Set hop count
    * \param hopCount the hop count
    */
-  void
-  SetHopCount (uint32_t hopCount)
+  void SetHopCount(uint32_t hopCount)
   {
     m_hopCount = hopCount;
   }
@@ -115,8 +112,7 @@ public:
    * Get hop count
    * \returns the hop count
    */
-  uint32_t
-  GetHopCount () const
+  uint32_t GetHopCount() const
   {
     return m_hopCount;
   }
@@ -125,8 +121,7 @@ public:
    * Set destination sequence number
    * \param sequenceNumber The sequence number
    */
-  void
-  SetDstSeqno (uint32_t sequenceNumber)
+  void SetDstSeqno(uint32_t sequenceNumber)
   {
     m_dstSeqNo = sequenceNumber;
   }
@@ -135,8 +130,7 @@ public:
    * Get destination sequence number
    * \returns the destination sequence number
    */
-  uint32_t
-  GetDstSeqno () const
+  uint32_t GetDstSeqno() const
   {
     return m_dstSeqNo;
   }
@@ -147,10 +141,9 @@ private:
   uint32_t m_dstSeqNo; ///< Destination Sequence Number
 };
 
-static inline std::ostream&
-operator<< (std::ostream& os, const DsdvHeader& packet)
+static inline std::ostream& operator<<(std::ostream& os, const DsdvHeader& packet)
 {
-  packet.Print (os);
+  packet.Print(os);
   return os;
 }
 } // namespace dsdv

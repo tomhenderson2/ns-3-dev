@@ -47,20 +47,20 @@ public:
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
   /**
    * Create an unbound tcp socket.
    */
-  TcpPrrRecovery (void);
+  TcpPrrRecovery(void);
 
   /**
    * \brief Copy constructor
    * \param sock the object to copy
    */
-  TcpPrrRecovery (const TcpPrrRecovery& sock);
+  TcpPrrRecovery(const TcpPrrRecovery& sock);
 
-  virtual ~TcpPrrRecovery (void) override;
+  virtual ~TcpPrrRecovery(void) override;
 
   /**
    * \brief Reduction Bound variant (CRB or SSRB)
@@ -71,26 +71,26 @@ public:
     SSRB /**< Slow Start Reduction Bound */
   } ReductionBound_t;
 
-  std::string GetName () const override;
+  std::string GetName() const override;
 
-  virtual void EnterRecovery (Ptr<TcpSocketState> tcb,
-                              uint32_t dupAckCount,
-                              uint32_t unAckDataCount,
-                              uint32_t deliveredBytes) override;
+  virtual void EnterRecovery(Ptr<TcpSocketState> tcb,
+                             uint32_t dupAckCount,
+                             uint32_t unAckDataCount,
+                             uint32_t deliveredBytes) override;
 
-  virtual void DoRecovery (Ptr<TcpSocketState> tcb, uint32_t deliveredBytes) override;
+  virtual void DoRecovery(Ptr<TcpSocketState> tcb, uint32_t deliveredBytes) override;
 
-  virtual void ExitRecovery (Ptr<TcpSocketState> tcb) override;
+  virtual void ExitRecovery(Ptr<TcpSocketState> tcb) override;
 
-  virtual void UpdateBytesSent (uint32_t bytesSent) override;
+  virtual void UpdateBytesSent(uint32_t bytesSent) override;
 
-  virtual Ptr<TcpRecoveryOps> Fork () override;
+  virtual Ptr<TcpRecoveryOps> Fork() override;
 
 private:
-  uint32_t m_prrDelivered{ 0 };       //!< total bytes delivered during recovery phase
-  uint32_t m_prrOut{ 0 };             //!< total bytes sent during recovery phase
-  uint32_t m_recoveryFlightSize{ 0 }; //!< value of bytesInFlight at the start of recovery phase
-  ReductionBound_t m_reductionBoundMode{ SSRB }; //!< mode of Reduction Bound to be used
+  uint32_t m_prrDelivered{0};       //!< total bytes delivered during recovery phase
+  uint32_t m_prrOut{0};             //!< total bytes sent during recovery phase
+  uint32_t m_recoveryFlightSize{0}; //!< value of bytesInFlight at the start of recovery phase
+  ReductionBound_t m_reductionBoundMode{SSRB}; //!< mode of Reduction Bound to be used
 };
 } // namespace ns3
 

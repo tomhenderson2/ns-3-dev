@@ -52,16 +52,16 @@ public:
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId ();
-  PacketProbe ();
-  virtual ~PacketProbe ();
+  static TypeId GetTypeId();
+  PacketProbe();
+  virtual ~PacketProbe();
 
   /**
    * \brief Set a probe value
    *
    * \param packet set the traced packet equal to this
    */
-  void SetValue (Ptr<const Packet> packet);
+  void SetValue(Ptr<const Packet> packet);
 
   /**
    * \brief Set a probe value by its name in the Config system
@@ -69,7 +69,7 @@ public:
    * \param path config path to access the probe
    * \param packet set the traced packet equal to this
    */
-  static void SetValueByPath (std::string path, Ptr<const Packet> packet);
+  static void SetValueByPath(std::string path, Ptr<const Packet> packet);
 
   /**
    * \brief connect to a trace source attribute provided by a given object
@@ -78,7 +78,7 @@ public:
    * \param obj ns3::Object to connect to
    * \return true if the trace source was successfully connected
    */
-  virtual bool ConnectByObject (std::string traceSource, Ptr<Object> obj);
+  virtual bool ConnectByObject(std::string traceSource, Ptr<Object> obj);
 
   /**
    * \brief connect to a trace source provided by a config path
@@ -88,7 +88,7 @@ public:
    * Note, if an invalid path is provided, the probe will not be connected
    * to anything.
    */
-  virtual void ConnectByPath (std::string path);
+  virtual void ConnectByPath(std::string path);
 
 private:
   /**
@@ -97,7 +97,7 @@ private:
    *
    * \param packet the traced packet
    */
-  void TraceSink (Ptr<const Packet> packet);
+  void TraceSink(Ptr<const Packet> packet);
 
   /// Traced callback: packet received
   TracedCallback<Ptr<const Packet>> m_output;

@@ -25,27 +25,26 @@
 namespace ns3
 {
 
-NS_LOG_COMPONENT_DEFINE ("EhtConfiguration");
+NS_LOG_COMPONENT_DEFINE("EhtConfiguration");
 
-NS_OBJECT_ENSURE_REGISTERED (EhtConfiguration);
+NS_OBJECT_ENSURE_REGISTERED(EhtConfiguration);
 
-EhtConfiguration::EhtConfiguration ()
+EhtConfiguration::EhtConfiguration()
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
 }
 
-EhtConfiguration::~EhtConfiguration ()
+EhtConfiguration::~EhtConfiguration()
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
 }
 
-TypeId
-EhtConfiguration::GetTypeId (void)
+TypeId EhtConfiguration::GetTypeId(void)
 {
-  static ns3::TypeId tid = ns3::TypeId ("ns3::EhtConfiguration")
-                               .SetParent<Object> ()
-                               .SetGroupName ("Wifi")
-                               .AddConstructor<EhtConfiguration> ();
+  static ns3::TypeId tid = ns3::TypeId("ns3::EhtConfiguration")
+                               .SetParent<Object>()
+                               .SetGroupName("Wifi")
+                               .AddConstructor<EhtConfiguration>();
   return tid;
 }
 

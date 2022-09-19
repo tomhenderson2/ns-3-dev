@@ -28,83 +28,77 @@
 namespace ns3
 {
 
-NS_LOG_COMPONENT_DEFINE ("WifiAckManager");
+NS_LOG_COMPONENT_DEFINE("WifiAckManager");
 
-NS_OBJECT_ENSURE_REGISTERED (WifiAckManager);
+NS_OBJECT_ENSURE_REGISTERED(WifiAckManager);
 
-TypeId
-WifiAckManager::GetTypeId (void)
+TypeId WifiAckManager::GetTypeId(void)
 {
-  static TypeId tid = TypeId ("ns3::WifiAckManager").SetParent<Object> ().SetGroupName ("Wifi");
+  static TypeId tid = TypeId("ns3::WifiAckManager").SetParent<Object>().SetGroupName("Wifi");
   return tid;
 }
 
-WifiAckManager::WifiAckManager ()
-    : m_linkId (0)
+WifiAckManager::WifiAckManager()
+    : m_linkId(0)
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
 }
 
-WifiAckManager::~WifiAckManager ()
+WifiAckManager::~WifiAckManager()
 {
-  NS_LOG_FUNCTION_NOARGS ();
+  NS_LOG_FUNCTION_NOARGS();
 }
 
-void
-WifiAckManager::DoDispose (void)
+void WifiAckManager::DoDispose(void)
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
   m_mac = 0;
-  Object::DoDispose ();
+  Object::DoDispose();
 }
 
-void
-WifiAckManager::SetWifiMac (Ptr<WifiMac> mac)
+void WifiAckManager::SetWifiMac(Ptr<WifiMac> mac)
 {
-  NS_LOG_FUNCTION (this << mac);
+  NS_LOG_FUNCTION(this << mac);
   m_mac = mac;
 }
 
-void
-WifiAckManager::SetLinkId (uint8_t linkId)
+void WifiAckManager::SetLinkId(uint8_t linkId)
 {
-  NS_LOG_FUNCTION (this << +linkId);
+  NS_LOG_FUNCTION(this << +linkId);
   m_linkId = linkId;
 }
 
-void
-WifiAckManager::SetQosAckPolicy (Ptr<WifiMacQueueItem> item,
-                                 const WifiAcknowledgment* acknowledgment)
+void WifiAckManager::SetQosAckPolicy(Ptr<WifiMacQueueItem> item,
+                                     const WifiAcknowledgment* acknowledgment)
 {
-  NS_LOG_FUNCTION (*item << acknowledgment);
+  NS_LOG_FUNCTION(*item << acknowledgment);
 
-  WifiMacHeader& hdr = item->GetHeader ();
-  if (!hdr.IsQosData ())
-    {
-      return;
-    }
-  NS_ASSERT (acknowledgment);
+  WifiMacHeader& hdr = item->GetHeader();
+  if (!hdr.IsQosData())
+  {
+    return;
+  }
+  NS_ASSERT(acknowledgment);
 
-  hdr.SetQosAckPolicy (acknowledgment->GetQosAckPolicy (hdr.GetAddr1 (), hdr.GetQosTid ()));
+  hdr.SetQosAckPolicy(acknowledgment->GetQosAckPolicy(hdr.GetAddr1(), hdr.GetQosTid()));
 }
 
-void
-WifiAckManager::SetQosAckPolicy (Ptr<WifiPsdu> psdu, const WifiAcknowledgment* acknowledgment)
+void WifiAckManager::SetQosAckPolicy(Ptr<WifiPsdu> psdu, const WifiAcknowledgment* acknowledgment)
 {
-  NS_LOG_FUNCTION (*psdu << acknowledgment);
+  NS_LOG_FUNCTION(*psdu << acknowledgment);
 
-  if (psdu->GetNMpdus () == 1)
-    {
-      SetQosAckPolicy (*psdu->begin (), acknowledgment);
-      return;
-    }
+  if (psdu->GetNMpdus() == 1)
+  {
+    SetQosAckPolicy(*psdu->begin(), acknowledgment);
+    return;
+  }
 
-  NS_ASSERT (acknowledgment);
+  NS_ASSERT(acknowledgment);
 
-  for (const auto& tid : psdu->GetTids ())
-    {
-      psdu->SetAckPolicyForTid (tid, acknowledgment->GetQosAckPolicy (psdu->GetAddr1 (), tid));
-    }
+  for (const auto& tid : psdu->GetTids())
+  {
+    psdu->SetAckPolicyForTid(tid, acknowledgment->GetQosAckPolicy(psdu->GetAddr1(), tid));
+  }
 }
 
 } // namespace ns3

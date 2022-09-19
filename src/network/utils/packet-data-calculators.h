@@ -38,14 +38,14 @@ namespace ns3
 class PacketCounterCalculator : public CounterCalculator<uint32_t>
 {
 public:
-  PacketCounterCalculator ();
-  virtual ~PacketCounterCalculator ();
+  PacketCounterCalculator();
+  virtual ~PacketCounterCalculator();
 
   /**
    * Register this type.
    * \return The TypeId.
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
   /**
    * Increments the packet counter by one
@@ -53,7 +53,7 @@ public:
    * \param path not used in this method
    * \param packet not used in this method
    */
-  void PacketUpdate (std::string path, Ptr<const Packet> packet);
+  void PacketUpdate(std::string path, Ptr<const Packet> packet);
 
   /**
    * Increments the packet counter by one
@@ -63,10 +63,10 @@ public:
    * \param realto not used in this method
    */
 
-  void FrameUpdate (std::string path, Ptr<const Packet> packet, Mac48Address realto);
+  void FrameUpdate(std::string path, Ptr<const Packet> packet, Mac48Address realto);
 
 protected:
-  virtual void DoDispose (void);
+  virtual void DoDispose(void);
 
   // end class PacketCounterCalculator
 };
@@ -80,14 +80,14 @@ protected:
 class PacketSizeMinMaxAvgTotalCalculator : public MinMaxAvgTotalCalculator<uint32_t>
 {
 public:
-  PacketSizeMinMaxAvgTotalCalculator ();
-  virtual ~PacketSizeMinMaxAvgTotalCalculator ();
+  PacketSizeMinMaxAvgTotalCalculator();
+  virtual ~PacketSizeMinMaxAvgTotalCalculator();
 
   /**
    * Register this type.
    * \return The TypeId.
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
   /**
    * Increments the packet stats by the size of the packet
@@ -95,7 +95,7 @@ public:
    * \param path not used in this method
    * \param packet packet size used to update stats
    */
-  void PacketUpdate (std::string path, Ptr<const Packet> packet);
+  void PacketUpdate(std::string path, Ptr<const Packet> packet);
 
   /**
    * Increments the packet stats by the size of the packet
@@ -104,10 +104,10 @@ public:
    * \param packet packet size used to update stats
    * \param realto not used in this method
    */
-  void FrameUpdate (std::string path, Ptr<const Packet> packet, Mac48Address realto);
+  void FrameUpdate(std::string path, Ptr<const Packet> packet, Mac48Address realto);
 
 protected:
-  virtual void DoDispose (void);
+  virtual void DoDispose(void);
 
   // end class PacketSizeMinMaxAvgTotalCalculator
 };

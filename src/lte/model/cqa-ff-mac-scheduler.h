@@ -87,30 +87,30 @@ public:
    *
    * Creates the MAC Scheduler interface implementation
    */
-  CqaFfMacScheduler ();
+  CqaFfMacScheduler();
 
   /**
    * Destructor
    */
-  virtual ~CqaFfMacScheduler ();
+  virtual ~CqaFfMacScheduler();
 
   // inherited from Object
-  virtual void DoDispose (void);
+  virtual void DoDispose(void);
   /**
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
   // inherited from FfMacScheduler
-  virtual void SetFfMacCschedSapUser (FfMacCschedSapUser* s);
-  virtual void SetFfMacSchedSapUser (FfMacSchedSapUser* s);
-  virtual FfMacCschedSapProvider* GetFfMacCschedSapProvider ();
-  virtual FfMacSchedSapProvider* GetFfMacSchedSapProvider ();
+  virtual void SetFfMacCschedSapUser(FfMacCschedSapUser* s);
+  virtual void SetFfMacSchedSapUser(FfMacSchedSapUser* s);
+  virtual FfMacCschedSapProvider* GetFfMacCschedSapProvider();
+  virtual FfMacSchedSapProvider* GetFfMacSchedSapProvider();
 
   // FFR SAPs
-  virtual void SetLteFfrSapProvider (LteFfrSapProvider* s);
-  virtual LteFfrSapUser* GetLteFfrSapUser ();
+  virtual void SetLteFfrSapProvider(LteFfrSapProvider* s);
+  virtual LteFfrSapUser* GetLteFfrSapUser();
 
   /// allow MemberCschedSapProvider<CqaFfMacScheduler> class friend access
   friend class MemberCschedSapProvider<CqaFfMacScheduler>;
@@ -122,7 +122,7 @@ public:
    * \param rnti the RNTI
    * \param txMode the transmit mode
    */
-  void TransmissionModeConfigurationUpdate (uint16_t rnti, uint8_t txMode);
+  void TransmissionModeConfigurationUpdate(uint16_t rnti, uint8_t txMode);
 
 private:
   //
@@ -134,36 +134,36 @@ private:
    * Csched Cell Config Request
    * \param params CschedCellConfigReqParameters&
    */
-  void DoCschedCellConfigReq (
+  void DoCschedCellConfigReq(
       const struct FfMacCschedSapProvider::CschedCellConfigReqParameters& params);
 
   /**
    * Csched UE Config Request
    * \param params CschedUeConfigReqParameters&
    */
-  void
-  DoCschedUeConfigReq (const struct FfMacCschedSapProvider::CschedUeConfigReqParameters& params);
+  void DoCschedUeConfigReq(
+      const struct FfMacCschedSapProvider::CschedUeConfigReqParameters& params);
 
   /**
    * Csched LC Config Request
    * \param params CschedLcConfigReqParameters&
    */
-  void
-  DoCschedLcConfigReq (const struct FfMacCschedSapProvider::CschedLcConfigReqParameters& params);
+  void DoCschedLcConfigReq(
+      const struct FfMacCschedSapProvider::CschedLcConfigReqParameters& params);
 
   /**
    * Csched LC Release Request
    * \param params CschedLcReleaseReqParameters&
    */
-  void
-  DoCschedLcReleaseReq (const struct FfMacCschedSapProvider::CschedLcReleaseReqParameters& params);
+  void DoCschedLcReleaseReq(
+      const struct FfMacCschedSapProvider::CschedLcReleaseReqParameters& params);
 
   /**
    * Csched UE Release Request
    * \param params CschedUeReleaseReqParameters&
    */
-  void
-  DoCschedUeReleaseReq (const struct FfMacCschedSapProvider::CschedUeReleaseReqParameters& params);
+  void DoCschedUeReleaseReq(
+      const struct FfMacCschedSapProvider::CschedUeReleaseReqParameters& params);
 
   //
   // Implementation of the SCHED API primitives
@@ -174,91 +174,87 @@ private:
    * Sched DL RLC Buffer Request
    * \param params SchedDlRlcBufferReqParameters&
    */
-  void
-  DoSchedDlRlcBufferReq (const struct FfMacSchedSapProvider::SchedDlRlcBufferReqParameters& params);
+  void DoSchedDlRlcBufferReq(
+      const struct FfMacSchedSapProvider::SchedDlRlcBufferReqParameters& params);
 
   /**
    * Sched DL Paging Buffer Request
    * \param params SchedDlPagingBufferReqParameters&
    */
-  void DoSchedDlPagingBufferReq (
+  void DoSchedDlPagingBufferReq(
       const struct FfMacSchedSapProvider::SchedDlPagingBufferReqParameters& params);
 
   /**
    * Sched DL MAC Buffer Request
    * \param params SchedDlMacBufferReqParameters&
    */
-  void
-  DoSchedDlMacBufferReq (const struct FfMacSchedSapProvider::SchedDlMacBufferReqParameters& params);
+  void DoSchedDlMacBufferReq(
+      const struct FfMacSchedSapProvider::SchedDlMacBufferReqParameters& params);
 
   /**
    * Sched DL RLC Buffer Request
    * \param params SchedDlTriggerReqParameters&
    */
-  void
-  DoSchedDlTriggerReq (const struct FfMacSchedSapProvider::SchedDlTriggerReqParameters& params);
+  void DoSchedDlTriggerReq(const struct FfMacSchedSapProvider::SchedDlTriggerReqParameters& params);
 
   /**
    * Sched DL RACH Info Request
    * \param params SchedDlRachInfoReqParameters&
    */
-  void
-  DoSchedDlRachInfoReq (const struct FfMacSchedSapProvider::SchedDlRachInfoReqParameters& params);
+  void DoSchedDlRachInfoReq(
+      const struct FfMacSchedSapProvider::SchedDlRachInfoReqParameters& params);
 
   /**
    * Sched DL CGI Info Request
    * \param params SchedDlCqiInfoReqParameters&
    */
-  void
-  DoSchedDlCqiInfoReq (const struct FfMacSchedSapProvider::SchedDlCqiInfoReqParameters& params);
+  void DoSchedDlCqiInfoReq(const struct FfMacSchedSapProvider::SchedDlCqiInfoReqParameters& params);
 
   /**
    * Sched UL Trigger Request
    * \param params SchedUlTriggerReqParameters&
    */
-  void
-  DoSchedUlTriggerReq (const struct FfMacSchedSapProvider::SchedUlTriggerReqParameters& params);
+  void DoSchedUlTriggerReq(const struct FfMacSchedSapProvider::SchedUlTriggerReqParameters& params);
 
   /**
    * Sched UL Noise InterferenceRequest
    * \param params SchedUlNoiseInterferenceReqParameters&
    */
-  void DoSchedUlNoiseInterferenceReq (
+  void DoSchedUlNoiseInterferenceReq(
       const struct FfMacSchedSapProvider::SchedUlNoiseInterferenceReqParameters& params);
 
   /**
    * Sched UL Sr Info Request
    * \param params SchedUlSrInfoReqParameters&
    */
-  void DoSchedUlSrInfoReq (const struct FfMacSchedSapProvider::SchedUlSrInfoReqParameters& params);
+  void DoSchedUlSrInfoReq(const struct FfMacSchedSapProvider::SchedUlSrInfoReqParameters& params);
 
   /**
    * Sched UL MAC Control Info Request
    * \param params SchedUlMacCtrlInfoReqParameters&
    */
-  void DoSchedUlMacCtrlInfoReq (
+  void DoSchedUlMacCtrlInfoReq(
       const struct FfMacSchedSapProvider::SchedUlMacCtrlInfoReqParameters& params);
 
   /**
    * Sched UL CGI Info Request
    * \param params SchedUlCqiInfoReqParameters&
    */
-  void
-  DoSchedUlCqiInfoReq (const struct FfMacSchedSapProvider::SchedUlCqiInfoReqParameters& params);
+  void DoSchedUlCqiInfoReq(const struct FfMacSchedSapProvider::SchedUlCqiInfoReqParameters& params);
 
   /**
    * Get RGB Size
    * \param dlbandwidth the DL bandwidth
    * \returns the size
    */
-  int GetRbgSize (int dlbandwidth);
+  int GetRbgSize(int dlbandwidth);
 
   /**
    * LC Active per flow
    * \param rnti the RNTI
    * \returns the LC active per flow
    */
-  unsigned int LcActivePerFlow (uint16_t rnti);
+  unsigned int LcActivePerFlow(uint16_t rnti);
 
   /**
    * Estimate UL Sinr
@@ -266,12 +262,12 @@ private:
    * \param rb the RB
    * \returns the UL SINR
    */
-  double EstimateUlSinr (uint16_t rnti, uint16_t rb);
+  double EstimateUlSinr(uint16_t rnti, uint16_t rb);
 
   /// Refresh DL CGI maps
-  void RefreshDlCqiMaps (void);
+  void RefreshDlCqiMaps(void);
   /// Refresh UL CGI maps
-  void RefreshUlCqiMaps (void);
+  void RefreshUlCqiMaps(void);
 
   /**
    * Update DL RLC buffer info
@@ -279,13 +275,13 @@ private:
    * \param lcid the LCID
    * \param size the size
    */
-  void UpdateDlRlcBufferInfo (uint16_t rnti, uint8_t lcid, uint16_t size);
+  void UpdateDlRlcBufferInfo(uint16_t rnti, uint8_t lcid, uint16_t size);
   /**
    * Update UL RLC buffer info
    * \param rnti the RNTI
    * \param size the size
    */
-  void UpdateUlRlcBufferInfo (uint16_t rnti, uint16_t size);
+  void UpdateUlRlcBufferInfo(uint16_t rnti, uint16_t size);
 
   /**
    * \brief Update and return a new process Id for the RNTI specified
@@ -293,7 +289,7 @@ private:
    * \param rnti the RNTI of the UE to be updated
    * \return the process id  value
    */
-  uint8_t UpdateHarqProcessId (uint16_t rnti);
+  uint8_t UpdateHarqProcessId(uint16_t rnti);
 
   /**
    * \brief Return the availability of free process for the RNTI specified
@@ -301,13 +297,13 @@ private:
    * \param rnti the RNTI of the UE to be updated
    * \return the process id  value
    */
-  uint8_t HarqProcessAvailability (uint16_t rnti);
+  uint8_t HarqProcessAvailability(uint16_t rnti);
 
   /**
    * \brief Refresh HARQ processes according to the timers
    *
    */
-  void RefreshHarqProcesses ();
+  void RefreshHarqProcesses();
 
   Ptr<LteAmc> m_amc; ///< LTE AMC object
 

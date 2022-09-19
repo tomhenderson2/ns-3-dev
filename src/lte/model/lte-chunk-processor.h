@@ -46,8 +46,8 @@ typedef Callback<void, const SpectrumValue&> LteChunkProcessorCallback;
 class LteChunkProcessor : public SimpleRefCount<LteChunkProcessor>
 {
 public:
-  LteChunkProcessor ();
-  virtual ~LteChunkProcessor ();
+  LteChunkProcessor();
+  virtual ~LteChunkProcessor();
 
   /**
    * \brief Add callback to list
@@ -58,7 +58,7 @@ public:
    *
    * \param c callback function
    */
-  virtual void AddCallback (LteChunkProcessorCallback c);
+  virtual void AddCallback(LteChunkProcessorCallback c);
 
   /**
    * \brief Clear internal variables
@@ -66,7 +66,7 @@ public:
    * This function clears internal variables in the beginning of
    * calculation
    */
-  virtual void Start ();
+  virtual void Start();
 
   /**
    * \brief Collect SpectrumValue and duration of signal
@@ -76,7 +76,7 @@ public:
    * \param sinr the SINR
    * \param duration the duration
    */
-  virtual void EvaluateChunk (const SpectrumValue& sinr, Time duration);
+  virtual void EvaluateChunk(const SpectrumValue& sinr, Time duration);
 
   /**
    * \brief Finish calculation and inform interested objects about calculated value
@@ -85,7 +85,7 @@ public:
    * to inform interested object about calculated value. This
    * function is called at the end of calculation.
    */
-  virtual void End ();
+  virtual void End();
 
 private:
   Ptr<SpectrumValue> m_sumValues; ///< sum values
@@ -107,14 +107,14 @@ public:
    *
    * \param value
    */
-  void ReportValue (const SpectrumValue& value);
+  void ReportValue(const SpectrumValue& value);
 
   /**
    *
    *
    * \return the latest value reported by the LteChunkProcessor
    */
-  Ptr<SpectrumValue> GetValue ();
+  Ptr<SpectrumValue> GetValue();
 
 private:
   Ptr<SpectrumValue> m_value; ///< spectrum value

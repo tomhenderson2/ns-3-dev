@@ -44,48 +44,48 @@ public:
    * \brief The interface ID.
    * \return type ID
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
   /**
    * \brief Constructor.
    */
-  Ipv6OptionDemux ();
+  Ipv6OptionDemux();
 
   /**
    * \brief Destructor.
    */
-  virtual ~Ipv6OptionDemux ();
+  virtual ~Ipv6OptionDemux();
 
   /**
    * \brief Set the node.
    * \param node the node to set
    */
-  void SetNode (Ptr<Node> node);
+  void SetNode(Ptr<Node> node);
 
   /**
    * \brief Insert a new IPv6 Option.
    * \param option the option to insert
    */
-  void Insert (Ptr<Ipv6Option> option);
+  void Insert(Ptr<Ipv6Option> option);
 
   /**
    * \brief Get the option corresponding to optionNumber.
    * \param optionNumber the option number of the option to retrieve
    * \return a matching IPv6 option
    */
-  Ptr<Ipv6Option> GetOption (int optionNumber);
+  Ptr<Ipv6Option> GetOption(int optionNumber);
 
   /**
    * \brief Remove an option from this demux.
    * \param option pointer on the option to remove
    */
-  void Remove (Ptr<Ipv6Option> option);
+  void Remove(Ptr<Ipv6Option> option);
 
 protected:
   /**
    * \brief Dispose this object.
    */
-  virtual void DoDispose ();
+  virtual void DoDispose();
 
 private:
   /**

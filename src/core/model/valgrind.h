@@ -180,16 +180,15 @@
                                    _zzq_arg4,                                                      \
                                    _zzq_arg5)                                                      \
   do                                                                                               \
-    {                                                                                              \
-      (_zzq_rlval) = VALGRIND_DO_CLIENT_REQUEST_EXPR ((_zzq_default),                              \
-                                                      (_zzq_request),                              \
-                                                      (_zzq_arg1),                                 \
-                                                      (_zzq_arg2),                                 \
-                                                      (_zzq_arg3),                                 \
-                                                      (_zzq_arg4),                                 \
-                                                      (_zzq_arg5));                                \
-    }                                                                                              \
-  while (0)
+  {                                                                                                \
+    (_zzq_rlval) = VALGRIND_DO_CLIENT_REQUEST_EXPR((_zzq_default),                                 \
+                                                   (_zzq_request),                                 \
+                                                   (_zzq_arg1),                                    \
+                                                   (_zzq_arg2),                                    \
+                                                   (_zzq_arg3),                                    \
+                                                   (_zzq_arg4),                                    \
+                                                   (_zzq_arg5));                                   \
+  } while (0)
 
 #define VALGRIND_DO_CLIENT_REQUEST_STMT(_zzq_request,                                              \
                                         _zzq_arg1,                                                 \
@@ -198,16 +197,15 @@
                                         _zzq_arg4,                                                 \
                                         _zzq_arg5)                                                 \
   do                                                                                               \
-    {                                                                                              \
-      (void)VALGRIND_DO_CLIENT_REQUEST_EXPR (0,                                                    \
-                                             (_zzq_request),                                       \
-                                             (_zzq_arg1),                                          \
-                                             (_zzq_arg2),                                          \
-                                             (_zzq_arg3),                                          \
-                                             (_zzq_arg4),                                          \
-                                             (_zzq_arg5));                                         \
-    }                                                                                              \
-  while (0)
+  {                                                                                                \
+    (void)VALGRIND_DO_CLIENT_REQUEST_EXPR(0,                                                       \
+                                          (_zzq_request),                                          \
+                                          (_zzq_arg1),                                             \
+                                          (_zzq_arg2),                                             \
+                                          (_zzq_arg3),                                             \
+                                          (_zzq_arg4),                                             \
+                                          (_zzq_arg5));                                            \
+  } while (0)
 
 #if defined(NVALGRIND)
 
@@ -262,8 +260,8 @@
 
 /* ------------------------- x86-{linux,darwin} ---------------- */
 
-#if defined(PLAT_x86_linux) || defined(PLAT_x86_darwin)                                            \
-    || (defined(PLAT_x86_win32) && defined(__GNUC__))
+#if defined(PLAT_x86_linux) || defined(PLAT_x86_darwin) ||                                         \
+    (defined(PLAT_x86_win32) && defined(__GNUC__))
 
 typedef struct
 {
@@ -317,13 +315,9 @@ typedef struct
 
 #define VALGRIND_VEX_INJECT_IR()                                                                   \
   do                                                                                               \
-    {                                                                                              \
-      __asm__ volatile(__SPECIAL_INSTRUCTION_PREAMBLE "xchgl %%edi,%%edi\n\t"                      \
-                       :                                                                           \
-                       :                                                                           \
-                       : "cc", "memory");                                                          \
-    }                                                                                              \
-  while (0)
+  {                                                                                                \
+    __asm__ volatile(__SPECIAL_INSTRUCTION_PREAMBLE "xchgl %%edi,%%edi\n\t" : : : "cc", "memory"); \
+  } while (0)
 
 #endif /* PLAT_x86_linux || PLAT_x86_darwin || (PLAT_x86_win32 && __GNUC__) */
 
@@ -348,22 +342,21 @@ typedef struct
                                         _zzq_arg3,                                                 \
                                         _zzq_arg4,                                                 \
                                         _zzq_arg5)                                                 \
-  valgrind_do_client_request_expr ((uintptr_t)(_zzq_default),                                      \
-                                   (uintptr_t)(_zzq_request),                                      \
-                                   (uintptr_t)(_zzq_arg1),                                         \
-                                   (uintptr_t)(_zzq_arg2),                                         \
-                                   (uintptr_t)(_zzq_arg3),                                         \
-                                   (uintptr_t)(_zzq_arg4),                                         \
-                                   (uintptr_t)(_zzq_arg5))
+  valgrind_do_client_request_expr((uintptr_t)(_zzq_default),                                       \
+                                  (uintptr_t)(_zzq_request),                                       \
+                                  (uintptr_t)(_zzq_arg1),                                          \
+                                  (uintptr_t)(_zzq_arg2),                                          \
+                                  (uintptr_t)(_zzq_arg3),                                          \
+                                  (uintptr_t)(_zzq_arg4),                                          \
+                                  (uintptr_t)(_zzq_arg5))
 
-static __inline uintptr_t
-valgrind_do_client_request_expr (uintptr_t _zzq_default,
-                                 uintptr_t _zzq_request,
-                                 uintptr_t _zzq_arg1,
-                                 uintptr_t _zzq_arg2,
-                                 uintptr_t _zzq_arg3,
-                                 uintptr_t _zzq_arg4,
-                                 uintptr_t _zzq_arg5)
+static __inline uintptr_t valgrind_do_client_request_expr(uintptr_t _zzq_default,
+                                                          uintptr_t _zzq_request,
+                                                          uintptr_t _zzq_arg1,
+                                                          uintptr_t _zzq_arg2,
+                                                          uintptr_t _zzq_arg3,
+                                                          uintptr_t _zzq_arg4,
+                                                          uintptr_t _zzq_arg5)
 {
   volatile uintptr_t _zzq_args[6];
   volatile unsigned int _zzq_result;
@@ -388,7 +381,7 @@ valgrind_do_client_request_expr (uintptr_t _zzq_default,
     volatile unsigned int __addr;                                                                  \
     __asm { __SPECIAL_INSTRUCTION_PREAMBLE /* %EAX = guest_NRADDR */                             \
             __asm xchg ecx,ecx                                    \
-            __asm mov __addr, eax }                                                                                  \
+            __asm mov __addr, eax }                                                                                   \
     _zzq_orig->nraddr = __addr;                                                                    \
   }
 
@@ -396,11 +389,10 @@ valgrind_do_client_request_expr (uintptr_t _zzq_default,
 
 #define VALGRIND_VEX_INJECT_IR()                                                                   \
   do                                                                                               \
-    {                                                                                              \
-      __asm { __SPECIAL_INSTRUCTION_PREAMBLE                       \
-            __asm xchg edi,edi }                                  \
-    }                                                                                              \
-  while (0)
+  {                                                                                                \
+    __asm { __SPECIAL_INSTRUCTION_PREAMBLE                       \
+            __asm xchg edi,edi }                                     \
+  } while (0)
 
 #else
 #error Unsupported compiler.
@@ -464,13 +456,9 @@ typedef struct
 
 #define VALGRIND_VEX_INJECT_IR()                                                                   \
   do                                                                                               \
-    {                                                                                              \
-      __asm__ volatile(__SPECIAL_INSTRUCTION_PREAMBLE "xchgq %%rdi,%%rdi\n\t"                      \
-                       :                                                                           \
-                       :                                                                           \
-                       : "cc", "memory");                                                          \
-    }                                                                                              \
-  while (0)
+  {                                                                                                \
+    __asm__ volatile(__SPECIAL_INSTRUCTION_PREAMBLE "xchgq %%rdi,%%rdi\n\t" : : : "cc", "memory"); \
+  } while (0)
 
 #endif /* PLAT_amd64_linux || PLAT_amd64_darwin */
 
@@ -537,10 +525,9 @@ typedef struct
 
 #define VALGRIND_VEX_INJECT_IR()                                                                   \
   do                                                                                               \
-    {                                                                                              \
-      __asm__ volatile(__SPECIAL_INSTRUCTION_PREAMBLE "or 5,5,5\n\t");                             \
-    }                                                                                              \
-  while (0)
+  {                                                                                                \
+    __asm__ volatile(__SPECIAL_INSTRUCTION_PREAMBLE "or 5,5,5\n\t");                               \
+  } while (0)
 
 #endif /* PLAT_ppc32_linux */
 
@@ -615,10 +602,9 @@ typedef struct
 
 #define VALGRIND_VEX_INJECT_IR()                                                                   \
   do                                                                                               \
-    {                                                                                              \
-      __asm__ volatile(__SPECIAL_INSTRUCTION_PREAMBLE "or 5,5,5\n\t");                             \
-    }                                                                                              \
-  while (0)
+  {                                                                                                \
+    __asm__ volatile(__SPECIAL_INSTRUCTION_PREAMBLE "or 5,5,5\n\t");                               \
+  } while (0)
 
 #endif /* PLAT_ppc64_linux */
 
@@ -683,10 +669,9 @@ typedef struct
 
 #define VALGRIND_VEX_INJECT_IR()                                                                   \
   do                                                                                               \
-    {                                                                                              \
-      __asm__ volatile(__SPECIAL_INSTRUCTION_PREAMBLE "orr r9, r9, r9\n\t" : : : "cc", "memory");  \
-    }                                                                                              \
-  while (0)
+  {                                                                                                \
+    __asm__ volatile(__SPECIAL_INSTRUCTION_PREAMBLE "orr r9, r9, r9\n\t" : : : "cc", "memory");    \
+  } while (0)
 
 #endif /* PLAT_arm_linux */
 
@@ -751,10 +736,9 @@ typedef struct
 
 #define VALGRIND_VEX_INJECT_IR()                                                                   \
   do                                                                                               \
-    {                                                                                              \
-      __asm__ volatile(__SPECIAL_INSTRUCTION_PREAMBLE "orr x9, x9, x9\n\t" : : : "cc", "memory");  \
-    }                                                                                              \
-  while (0)
+  {                                                                                                \
+    __asm__ volatile(__SPECIAL_INSTRUCTION_PREAMBLE "orr x9, x9, x9\n\t" : : : "cc", "memory");    \
+  } while (0)
 
 #endif /* PLAT_arm64_linux */
 
@@ -826,10 +810,9 @@ typedef struct
 
 #define VALGRIND_VEX_INJECT_IR()                                                                   \
   do                                                                                               \
-    {                                                                                              \
-      __asm__ volatile(__SPECIAL_INSTRUCTION_PREAMBLE __VEX_INJECT_IR_CODE);                       \
-    }                                                                                              \
-  while (0)
+  {                                                                                                \
+    __asm__ volatile(__SPECIAL_INSTRUCTION_PREAMBLE __VEX_INJECT_IR_CODE);                         \
+  } while (0)
 
 #endif /* PLAT_s390x_linux */
 
@@ -899,10 +882,9 @@ typedef struct
 
 #define VALGRIND_VEX_INJECT_IR()                                                                   \
   do                                                                                               \
-    {                                                                                              \
-      __asm__ volatile(__SPECIAL_INSTRUCTION_PREAMBLE "or $11, $11, $11\n\t");                     \
-    }                                                                                              \
-  while (0)
+  {                                                                                                \
+    __asm__ volatile(__SPECIAL_INSTRUCTION_PREAMBLE "or $11, $11, $11\n\t");                       \
+  } while (0)
 
 #endif /* PLAT_mips32_linux */
 
@@ -970,10 +952,9 @@ typedef struct
 
 #define VALGRIND_VEX_INJECT_IR()                                                                   \
   do                                                                                               \
-    {                                                                                              \
-      __asm__ volatile(__SPECIAL_INSTRUCTION_PREAMBLE "or $11, $11, $11\n\t");                     \
-    }                                                                                              \
-  while (0)
+  {                                                                                                \
+    __asm__ volatile(__SPECIAL_INSTRUCTION_PREAMBLE "or $11, $11, $11\n\t");                       \
+  } while (0)
 
 #endif /* PLAT_mips64_linux */
 
@@ -1014,15 +995,15 @@ typedef struct
    args are fully macro-expanded before pasting them together. */
 #define VG_CONCAT4(_aa, _bb, _cc, _dd) _aa##_bb##_cc##_dd
 
-#define I_WRAP_SONAME_FNNAME_ZU(soname, fnname) VG_CONCAT4 (_vgw00000ZU_, soname, _, fnname)
+#define I_WRAP_SONAME_FNNAME_ZU(soname, fnname) VG_CONCAT4(_vgw00000ZU_, soname, _, fnname)
 
-#define I_WRAP_SONAME_FNNAME_ZZ(soname, fnname) VG_CONCAT4 (_vgw00000ZZ_, soname, _, fnname)
+#define I_WRAP_SONAME_FNNAME_ZZ(soname, fnname) VG_CONCAT4(_vgw00000ZZ_, soname, _, fnname)
 
 /* Use this macro from within a wrapper function to collect the
    context (address and possibly other info) of the original function.
    Once you have that you can then use it in one of the CALL_FN_
    macros.  The type of the argument _lval is OrigFn. */
-#define VALGRIND_GET_ORIG_FN(_lval) VALGRIND_GET_NR_CONTEXT (_lval)
+#define VALGRIND_GET_ORIG_FN(_lval) VALGRIND_GET_NR_CONTEXT(_lval)
 
 /* Also provide end-user facilities for function replacement, rather
    than wrapping.  A replacement function differs from a wrapper in
@@ -1030,76 +1011,68 @@ typedef struct
    called, and hence no way to call onwards to it.  In a replacement
    function, VALGRIND_GET_ORIG_FN always returns zero. */
 
-#define I_REPLACE_SONAME_FNNAME_ZU(soname, fnname) VG_CONCAT4 (_vgr00000ZU_, soname, _, fnname)
+#define I_REPLACE_SONAME_FNNAME_ZU(soname, fnname) VG_CONCAT4(_vgr00000ZU_, soname, _, fnname)
 
-#define I_REPLACE_SONAME_FNNAME_ZZ(soname, fnname) VG_CONCAT4 (_vgr00000ZZ_, soname, _, fnname)
+#define I_REPLACE_SONAME_FNNAME_ZZ(soname, fnname) VG_CONCAT4(_vgr00000ZZ_, soname, _, fnname)
 
 /* Derivatives of the main macros below, for calling functions
    returning void. */
 
 #define CALL_FN_v_v(fnptr)                                                                         \
   do                                                                                               \
-    {                                                                                              \
-      volatile unsigned long _junk;                                                                \
-      CALL_FN_W_v (_junk, fnptr);                                                                  \
-    }                                                                                              \
-  while (0)
+  {                                                                                                \
+    volatile unsigned long _junk;                                                                  \
+    CALL_FN_W_v(_junk, fnptr);                                                                     \
+  } while (0)
 
 #define CALL_FN_v_W(fnptr, arg1)                                                                   \
   do                                                                                               \
-    {                                                                                              \
-      volatile unsigned long _junk;                                                                \
-      CALL_FN_W_W (_junk, fnptr, arg1);                                                            \
-    }                                                                                              \
-  while (0)
+  {                                                                                                \
+    volatile unsigned long _junk;                                                                  \
+    CALL_FN_W_W(_junk, fnptr, arg1);                                                               \
+  } while (0)
 
 #define CALL_FN_v_WW(fnptr, arg1, arg2)                                                            \
   do                                                                                               \
-    {                                                                                              \
-      volatile unsigned long _junk;                                                                \
-      CALL_FN_W_WW (_junk, fnptr, arg1, arg2);                                                     \
-    }                                                                                              \
-  while (0)
+  {                                                                                                \
+    volatile unsigned long _junk;                                                                  \
+    CALL_FN_W_WW(_junk, fnptr, arg1, arg2);                                                        \
+  } while (0)
 
 #define CALL_FN_v_WWW(fnptr, arg1, arg2, arg3)                                                     \
   do                                                                                               \
-    {                                                                                              \
-      volatile unsigned long _junk;                                                                \
-      CALL_FN_W_WWW (_junk, fnptr, arg1, arg2, arg3);                                              \
-    }                                                                                              \
-  while (0)
+  {                                                                                                \
+    volatile unsigned long _junk;                                                                  \
+    CALL_FN_W_WWW(_junk, fnptr, arg1, arg2, arg3);                                                 \
+  } while (0)
 
 #define CALL_FN_v_WWWW(fnptr, arg1, arg2, arg3, arg4)                                              \
   do                                                                                               \
-    {                                                                                              \
-      volatile unsigned long _junk;                                                                \
-      CALL_FN_W_WWWW (_junk, fnptr, arg1, arg2, arg3, arg4);                                       \
-    }                                                                                              \
-  while (0)
+  {                                                                                                \
+    volatile unsigned long _junk;                                                                  \
+    CALL_FN_W_WWWW(_junk, fnptr, arg1, arg2, arg3, arg4);                                          \
+  } while (0)
 
 #define CALL_FN_v_5W(fnptr, arg1, arg2, arg3, arg4, arg5)                                          \
   do                                                                                               \
-    {                                                                                              \
-      volatile unsigned long _junk;                                                                \
-      CALL_FN_W_5W (_junk, fnptr, arg1, arg2, arg3, arg4, arg5);                                   \
-    }                                                                                              \
-  while (0)
+  {                                                                                                \
+    volatile unsigned long _junk;                                                                  \
+    CALL_FN_W_5W(_junk, fnptr, arg1, arg2, arg3, arg4, arg5);                                      \
+  } while (0)
 
 #define CALL_FN_v_6W(fnptr, arg1, arg2, arg3, arg4, arg5, arg6)                                    \
   do                                                                                               \
-    {                                                                                              \
-      volatile unsigned long _junk;                                                                \
-      CALL_FN_W_6W (_junk, fnptr, arg1, arg2, arg3, arg4, arg5, arg6);                             \
-    }                                                                                              \
-  while (0)
+  {                                                                                                \
+    volatile unsigned long _junk;                                                                  \
+    CALL_FN_W_6W(_junk, fnptr, arg1, arg2, arg3, arg4, arg5, arg6);                                \
+  } while (0)
 
 #define CALL_FN_v_7W(fnptr, arg1, arg2, arg3, arg4, arg5, arg6, arg7)                              \
   do                                                                                               \
-    {                                                                                              \
-      volatile unsigned long _junk;                                                                \
-      CALL_FN_W_7W (_junk, fnptr, arg1, arg2, arg3, arg4, arg5, arg6, arg7);                       \
-    }                                                                                              \
-  while (0)
+  {                                                                                                \
+    volatile unsigned long _junk;                                                                  \
+    CALL_FN_W_7W(_junk, fnptr, arg1, arg2, arg3, arg4, arg5, arg6, arg7);                          \
+  } while (0)
 
 /* ------------------------- x86-{linux,darwin} ---------------- */
 
@@ -1124,297 +1097,286 @@ typedef struct
 
 #define CALL_FN_W_v(lval, orig)                                                                    \
   do                                                                                               \
-    {                                                                                              \
-      volatile OrigFn _orig = (orig);                                                              \
-      volatile unsigned long _argvec[1];                                                           \
-      volatile unsigned long _res;                                                                 \
-      _argvec[0] = (unsigned long)_orig.nraddr;                                                    \
-      __asm__ volatile(VALGRIND_ALIGN_STACK "movl (%%eax), %%eax\n\t" /* target->%eax */           \
-                       VALGRIND_CALL_NOREDIR_EAX VALGRIND_RESTORE_STACK                            \
-                       : /*out*/ "=a"(_res)                                                        \
-                       : /*in*/ "a"(&_argvec[0])                                                   \
-                       : /*trash*/ "cc", "memory", __CALLER_SAVED_REGS, "edi");                    \
-      lval = (__typeof__ (lval))_res;                                                              \
-    }                                                                                              \
-  while (0)
+  {                                                                                                \
+    volatile OrigFn _orig = (orig);                                                                \
+    volatile unsigned long _argvec[1];                                                             \
+    volatile unsigned long _res;                                                                   \
+    _argvec[0] = (unsigned long)_orig.nraddr;                                                      \
+    __asm__ volatile(VALGRIND_ALIGN_STACK "movl (%%eax), %%eax\n\t" /* target->%eax */             \
+                     VALGRIND_CALL_NOREDIR_EAX VALGRIND_RESTORE_STACK                              \
+                     : /*out*/ "=a"(_res)                                                          \
+                     : /*in*/ "a"(&_argvec[0])                                                     \
+                     : /*trash*/ "cc", "memory", __CALLER_SAVED_REGS, "edi");                      \
+    lval = (__typeof__(lval))_res;                                                                 \
+  } while (0)
 
 #define CALL_FN_W_W(lval, orig, arg1)                                                              \
   do                                                                                               \
-    {                                                                                              \
-      volatile OrigFn _orig = (orig);                                                              \
-      volatile unsigned long _argvec[2];                                                           \
-      volatile unsigned long _res;                                                                 \
-      _argvec[0] = (unsigned long)_orig.nraddr;                                                    \
-      _argvec[1] = (unsigned long)(arg1);                                                          \
-      __asm__ volatile(VALGRIND_ALIGN_STACK "subl $12, %%esp\n\t"                                  \
-                                            "pushl 4(%%eax)\n\t"                                   \
-                                            "movl (%%eax), %%eax\n\t" /* target->%eax */           \
-                       VALGRIND_CALL_NOREDIR_EAX VALGRIND_RESTORE_STACK                            \
-                       : /*out*/ "=a"(_res)                                                        \
-                       : /*in*/ "a"(&_argvec[0])                                                   \
-                       : /*trash*/ "cc", "memory", __CALLER_SAVED_REGS, "edi");                    \
-      lval = (__typeof__ (lval))_res;                                                              \
-    }                                                                                              \
-  while (0)
+  {                                                                                                \
+    volatile OrigFn _orig = (orig);                                                                \
+    volatile unsigned long _argvec[2];                                                             \
+    volatile unsigned long _res;                                                                   \
+    _argvec[0] = (unsigned long)_orig.nraddr;                                                      \
+    _argvec[1] = (unsigned long)(arg1);                                                            \
+    __asm__ volatile(VALGRIND_ALIGN_STACK "subl $12, %%esp\n\t"                                    \
+                                          "pushl 4(%%eax)\n\t"                                     \
+                                          "movl (%%eax), %%eax\n\t" /* target->%eax */             \
+                     VALGRIND_CALL_NOREDIR_EAX VALGRIND_RESTORE_STACK                              \
+                     : /*out*/ "=a"(_res)                                                          \
+                     : /*in*/ "a"(&_argvec[0])                                                     \
+                     : /*trash*/ "cc", "memory", __CALLER_SAVED_REGS, "edi");                      \
+    lval = (__typeof__(lval))_res;                                                                 \
+  } while (0)
 
 #define CALL_FN_W_WW(lval, orig, arg1, arg2)                                                       \
   do                                                                                               \
-    {                                                                                              \
-      volatile OrigFn _orig = (orig);                                                              \
-      volatile unsigned long _argvec[3];                                                           \
-      volatile unsigned long _res;                                                                 \
-      _argvec[0] = (unsigned long)_orig.nraddr;                                                    \
-      _argvec[1] = (unsigned long)(arg1);                                                          \
-      _argvec[2] = (unsigned long)(arg2);                                                          \
-      __asm__ volatile(VALGRIND_ALIGN_STACK "subl $8, %%esp\n\t"                                   \
-                                            "pushl 8(%%eax)\n\t"                                   \
-                                            "pushl 4(%%eax)\n\t"                                   \
-                                            "movl (%%eax), %%eax\n\t" /* target->%eax */           \
-                       VALGRIND_CALL_NOREDIR_EAX VALGRIND_RESTORE_STACK                            \
-                       : /*out*/ "=a"(_res)                                                        \
-                       : /*in*/ "a"(&_argvec[0])                                                   \
-                       : /*trash*/ "cc", "memory", __CALLER_SAVED_REGS, "edi");                    \
-      lval = (__typeof__ (lval))_res;                                                              \
-    }                                                                                              \
-  while (0)
+  {                                                                                                \
+    volatile OrigFn _orig = (orig);                                                                \
+    volatile unsigned long _argvec[3];                                                             \
+    volatile unsigned long _res;                                                                   \
+    _argvec[0] = (unsigned long)_orig.nraddr;                                                      \
+    _argvec[1] = (unsigned long)(arg1);                                                            \
+    _argvec[2] = (unsigned long)(arg2);                                                            \
+    __asm__ volatile(VALGRIND_ALIGN_STACK "subl $8, %%esp\n\t"                                     \
+                                          "pushl 8(%%eax)\n\t"                                     \
+                                          "pushl 4(%%eax)\n\t"                                     \
+                                          "movl (%%eax), %%eax\n\t" /* target->%eax */             \
+                     VALGRIND_CALL_NOREDIR_EAX VALGRIND_RESTORE_STACK                              \
+                     : /*out*/ "=a"(_res)                                                          \
+                     : /*in*/ "a"(&_argvec[0])                                                     \
+                     : /*trash*/ "cc", "memory", __CALLER_SAVED_REGS, "edi");                      \
+    lval = (__typeof__(lval))_res;                                                                 \
+  } while (0)
 
 #define CALL_FN_W_WWW(lval, orig, arg1, arg2, arg3)                                                \
   do                                                                                               \
-    {                                                                                              \
-      volatile OrigFn _orig = (orig);                                                              \
-      volatile unsigned long _argvec[4];                                                           \
-      volatile unsigned long _res;                                                                 \
-      _argvec[0] = (unsigned long)_orig.nraddr;                                                    \
-      _argvec[1] = (unsigned long)(arg1);                                                          \
-      _argvec[2] = (unsigned long)(arg2);                                                          \
-      _argvec[3] = (unsigned long)(arg3);                                                          \
-      __asm__ volatile(VALGRIND_ALIGN_STACK "subl $4, %%esp\n\t"                                   \
-                                            "pushl 12(%%eax)\n\t"                                  \
-                                            "pushl 8(%%eax)\n\t"                                   \
-                                            "pushl 4(%%eax)\n\t"                                   \
-                                            "movl (%%eax), %%eax\n\t" /* target->%eax */           \
-                       VALGRIND_CALL_NOREDIR_EAX VALGRIND_RESTORE_STACK                            \
-                       : /*out*/ "=a"(_res)                                                        \
-                       : /*in*/ "a"(&_argvec[0])                                                   \
-                       : /*trash*/ "cc", "memory", __CALLER_SAVED_REGS, "edi");                    \
-      lval = (__typeof__ (lval))_res;                                                              \
-    }                                                                                              \
-  while (0)
+  {                                                                                                \
+    volatile OrigFn _orig = (orig);                                                                \
+    volatile unsigned long _argvec[4];                                                             \
+    volatile unsigned long _res;                                                                   \
+    _argvec[0] = (unsigned long)_orig.nraddr;                                                      \
+    _argvec[1] = (unsigned long)(arg1);                                                            \
+    _argvec[2] = (unsigned long)(arg2);                                                            \
+    _argvec[3] = (unsigned long)(arg3);                                                            \
+    __asm__ volatile(VALGRIND_ALIGN_STACK "subl $4, %%esp\n\t"                                     \
+                                          "pushl 12(%%eax)\n\t"                                    \
+                                          "pushl 8(%%eax)\n\t"                                     \
+                                          "pushl 4(%%eax)\n\t"                                     \
+                                          "movl (%%eax), %%eax\n\t" /* target->%eax */             \
+                     VALGRIND_CALL_NOREDIR_EAX VALGRIND_RESTORE_STACK                              \
+                     : /*out*/ "=a"(_res)                                                          \
+                     : /*in*/ "a"(&_argvec[0])                                                     \
+                     : /*trash*/ "cc", "memory", __CALLER_SAVED_REGS, "edi");                      \
+    lval = (__typeof__(lval))_res;                                                                 \
+  } while (0)
 
 #define CALL_FN_W_WWWW(lval, orig, arg1, arg2, arg3, arg4)                                         \
   do                                                                                               \
-    {                                                                                              \
-      volatile OrigFn _orig = (orig);                                                              \
-      volatile unsigned long _argvec[5];                                                           \
-      volatile unsigned long _res;                                                                 \
-      _argvec[0] = (unsigned long)_orig.nraddr;                                                    \
-      _argvec[1] = (unsigned long)(arg1);                                                          \
-      _argvec[2] = (unsigned long)(arg2);                                                          \
-      _argvec[3] = (unsigned long)(arg3);                                                          \
-      _argvec[4] = (unsigned long)(arg4);                                                          \
-      __asm__ volatile(VALGRIND_ALIGN_STACK "pushl 16(%%eax)\n\t"                                  \
-                                            "pushl 12(%%eax)\n\t"                                  \
-                                            "pushl 8(%%eax)\n\t"                                   \
-                                            "pushl 4(%%eax)\n\t"                                   \
-                                            "movl (%%eax), %%eax\n\t" /* target->%eax */           \
-                       VALGRIND_CALL_NOREDIR_EAX VALGRIND_RESTORE_STACK                            \
-                       : /*out*/ "=a"(_res)                                                        \
-                       : /*in*/ "a"(&_argvec[0])                                                   \
-                       : /*trash*/ "cc", "memory", __CALLER_SAVED_REGS, "edi");                    \
-      lval = (__typeof__ (lval))_res;                                                              \
-    }                                                                                              \
-  while (0)
+  {                                                                                                \
+    volatile OrigFn _orig = (orig);                                                                \
+    volatile unsigned long _argvec[5];                                                             \
+    volatile unsigned long _res;                                                                   \
+    _argvec[0] = (unsigned long)_orig.nraddr;                                                      \
+    _argvec[1] = (unsigned long)(arg1);                                                            \
+    _argvec[2] = (unsigned long)(arg2);                                                            \
+    _argvec[3] = (unsigned long)(arg3);                                                            \
+    _argvec[4] = (unsigned long)(arg4);                                                            \
+    __asm__ volatile(VALGRIND_ALIGN_STACK "pushl 16(%%eax)\n\t"                                    \
+                                          "pushl 12(%%eax)\n\t"                                    \
+                                          "pushl 8(%%eax)\n\t"                                     \
+                                          "pushl 4(%%eax)\n\t"                                     \
+                                          "movl (%%eax), %%eax\n\t" /* target->%eax */             \
+                     VALGRIND_CALL_NOREDIR_EAX VALGRIND_RESTORE_STACK                              \
+                     : /*out*/ "=a"(_res)                                                          \
+                     : /*in*/ "a"(&_argvec[0])                                                     \
+                     : /*trash*/ "cc", "memory", __CALLER_SAVED_REGS, "edi");                      \
+    lval = (__typeof__(lval))_res;                                                                 \
+  } while (0)
 
 #define CALL_FN_W_5W(lval, orig, arg1, arg2, arg3, arg4, arg5)                                     \
   do                                                                                               \
-    {                                                                                              \
-      volatile OrigFn _orig = (orig);                                                              \
-      volatile unsigned long _argvec[6];                                                           \
-      volatile unsigned long _res;                                                                 \
-      _argvec[0] = (unsigned long)_orig.nraddr;                                                    \
-      _argvec[1] = (unsigned long)(arg1);                                                          \
-      _argvec[2] = (unsigned long)(arg2);                                                          \
-      _argvec[3] = (unsigned long)(arg3);                                                          \
-      _argvec[4] = (unsigned long)(arg4);                                                          \
-      _argvec[5] = (unsigned long)(arg5);                                                          \
-      __asm__ volatile(VALGRIND_ALIGN_STACK "subl $12, %%esp\n\t"                                  \
-                                            "pushl 20(%%eax)\n\t"                                  \
-                                            "pushl 16(%%eax)\n\t"                                  \
-                                            "pushl 12(%%eax)\n\t"                                  \
-                                            "pushl 8(%%eax)\n\t"                                   \
-                                            "pushl 4(%%eax)\n\t"                                   \
-                                            "movl (%%eax), %%eax\n\t" /* target->%eax */           \
-                       VALGRIND_CALL_NOREDIR_EAX VALGRIND_RESTORE_STACK                            \
-                       : /*out*/ "=a"(_res)                                                        \
-                       : /*in*/ "a"(&_argvec[0])                                                   \
-                       : /*trash*/ "cc", "memory", __CALLER_SAVED_REGS, "edi");                    \
-      lval = (__typeof__ (lval))_res;                                                              \
-    }                                                                                              \
-  while (0)
+  {                                                                                                \
+    volatile OrigFn _orig = (orig);                                                                \
+    volatile unsigned long _argvec[6];                                                             \
+    volatile unsigned long _res;                                                                   \
+    _argvec[0] = (unsigned long)_orig.nraddr;                                                      \
+    _argvec[1] = (unsigned long)(arg1);                                                            \
+    _argvec[2] = (unsigned long)(arg2);                                                            \
+    _argvec[3] = (unsigned long)(arg3);                                                            \
+    _argvec[4] = (unsigned long)(arg4);                                                            \
+    _argvec[5] = (unsigned long)(arg5);                                                            \
+    __asm__ volatile(VALGRIND_ALIGN_STACK "subl $12, %%esp\n\t"                                    \
+                                          "pushl 20(%%eax)\n\t"                                    \
+                                          "pushl 16(%%eax)\n\t"                                    \
+                                          "pushl 12(%%eax)\n\t"                                    \
+                                          "pushl 8(%%eax)\n\t"                                     \
+                                          "pushl 4(%%eax)\n\t"                                     \
+                                          "movl (%%eax), %%eax\n\t" /* target->%eax */             \
+                     VALGRIND_CALL_NOREDIR_EAX VALGRIND_RESTORE_STACK                              \
+                     : /*out*/ "=a"(_res)                                                          \
+                     : /*in*/ "a"(&_argvec[0])                                                     \
+                     : /*trash*/ "cc", "memory", __CALLER_SAVED_REGS, "edi");                      \
+    lval = (__typeof__(lval))_res;                                                                 \
+  } while (0)
 
 #define CALL_FN_W_6W(lval, orig, arg1, arg2, arg3, arg4, arg5, arg6)                               \
   do                                                                                               \
-    {                                                                                              \
-      volatile OrigFn _orig = (orig);                                                              \
-      volatile unsigned long _argvec[7];                                                           \
-      volatile unsigned long _res;                                                                 \
-      _argvec[0] = (unsigned long)_orig.nraddr;                                                    \
-      _argvec[1] = (unsigned long)(arg1);                                                          \
-      _argvec[2] = (unsigned long)(arg2);                                                          \
-      _argvec[3] = (unsigned long)(arg3);                                                          \
-      _argvec[4] = (unsigned long)(arg4);                                                          \
-      _argvec[5] = (unsigned long)(arg5);                                                          \
-      _argvec[6] = (unsigned long)(arg6);                                                          \
-      __asm__ volatile(VALGRIND_ALIGN_STACK "subl $8, %%esp\n\t"                                   \
-                                            "pushl 24(%%eax)\n\t"                                  \
-                                            "pushl 20(%%eax)\n\t"                                  \
-                                            "pushl 16(%%eax)\n\t"                                  \
-                                            "pushl 12(%%eax)\n\t"                                  \
-                                            "pushl 8(%%eax)\n\t"                                   \
-                                            "pushl 4(%%eax)\n\t"                                   \
-                                            "movl (%%eax), %%eax\n\t" /* target->%eax */           \
-                       VALGRIND_CALL_NOREDIR_EAX VALGRIND_RESTORE_STACK                            \
-                       : /*out*/ "=a"(_res)                                                        \
-                       : /*in*/ "a"(&_argvec[0])                                                   \
-                       : /*trash*/ "cc", "memory", __CALLER_SAVED_REGS, "edi");                    \
-      lval = (__typeof__ (lval))_res;                                                              \
-    }                                                                                              \
-  while (0)
+  {                                                                                                \
+    volatile OrigFn _orig = (orig);                                                                \
+    volatile unsigned long _argvec[7];                                                             \
+    volatile unsigned long _res;                                                                   \
+    _argvec[0] = (unsigned long)_orig.nraddr;                                                      \
+    _argvec[1] = (unsigned long)(arg1);                                                            \
+    _argvec[2] = (unsigned long)(arg2);                                                            \
+    _argvec[3] = (unsigned long)(arg3);                                                            \
+    _argvec[4] = (unsigned long)(arg4);                                                            \
+    _argvec[5] = (unsigned long)(arg5);                                                            \
+    _argvec[6] = (unsigned long)(arg6);                                                            \
+    __asm__ volatile(VALGRIND_ALIGN_STACK "subl $8, %%esp\n\t"                                     \
+                                          "pushl 24(%%eax)\n\t"                                    \
+                                          "pushl 20(%%eax)\n\t"                                    \
+                                          "pushl 16(%%eax)\n\t"                                    \
+                                          "pushl 12(%%eax)\n\t"                                    \
+                                          "pushl 8(%%eax)\n\t"                                     \
+                                          "pushl 4(%%eax)\n\t"                                     \
+                                          "movl (%%eax), %%eax\n\t" /* target->%eax */             \
+                     VALGRIND_CALL_NOREDIR_EAX VALGRIND_RESTORE_STACK                              \
+                     : /*out*/ "=a"(_res)                                                          \
+                     : /*in*/ "a"(&_argvec[0])                                                     \
+                     : /*trash*/ "cc", "memory", __CALLER_SAVED_REGS, "edi");                      \
+    lval = (__typeof__(lval))_res;                                                                 \
+  } while (0)
 
 #define CALL_FN_W_7W(lval, orig, arg1, arg2, arg3, arg4, arg5, arg6, arg7)                         \
   do                                                                                               \
-    {                                                                                              \
-      volatile OrigFn _orig = (orig);                                                              \
-      volatile unsigned long _argvec[8];                                                           \
-      volatile unsigned long _res;                                                                 \
-      _argvec[0] = (unsigned long)_orig.nraddr;                                                    \
-      _argvec[1] = (unsigned long)(arg1);                                                          \
-      _argvec[2] = (unsigned long)(arg2);                                                          \
-      _argvec[3] = (unsigned long)(arg3);                                                          \
-      _argvec[4] = (unsigned long)(arg4);                                                          \
-      _argvec[5] = (unsigned long)(arg5);                                                          \
-      _argvec[6] = (unsigned long)(arg6);                                                          \
-      _argvec[7] = (unsigned long)(arg7);                                                          \
-      __asm__ volatile(VALGRIND_ALIGN_STACK "subl $4, %%esp\n\t"                                   \
-                                            "pushl 28(%%eax)\n\t"                                  \
-                                            "pushl 24(%%eax)\n\t"                                  \
-                                            "pushl 20(%%eax)\n\t"                                  \
-                                            "pushl 16(%%eax)\n\t"                                  \
-                                            "pushl 12(%%eax)\n\t"                                  \
-                                            "pushl 8(%%eax)\n\t"                                   \
-                                            "pushl 4(%%eax)\n\t"                                   \
-                                            "movl (%%eax), %%eax\n\t" /* target->%eax */           \
-                       VALGRIND_CALL_NOREDIR_EAX VALGRIND_RESTORE_STACK                            \
-                       : /*out*/ "=a"(_res)                                                        \
-                       : /*in*/ "a"(&_argvec[0])                                                   \
-                       : /*trash*/ "cc", "memory", __CALLER_SAVED_REGS, "edi");                    \
-      lval = (__typeof__ (lval))_res;                                                              \
-    }                                                                                              \
-  while (0)
+  {                                                                                                \
+    volatile OrigFn _orig = (orig);                                                                \
+    volatile unsigned long _argvec[8];                                                             \
+    volatile unsigned long _res;                                                                   \
+    _argvec[0] = (unsigned long)_orig.nraddr;                                                      \
+    _argvec[1] = (unsigned long)(arg1);                                                            \
+    _argvec[2] = (unsigned long)(arg2);                                                            \
+    _argvec[3] = (unsigned long)(arg3);                                                            \
+    _argvec[4] = (unsigned long)(arg4);                                                            \
+    _argvec[5] = (unsigned long)(arg5);                                                            \
+    _argvec[6] = (unsigned long)(arg6);                                                            \
+    _argvec[7] = (unsigned long)(arg7);                                                            \
+    __asm__ volatile(VALGRIND_ALIGN_STACK "subl $4, %%esp\n\t"                                     \
+                                          "pushl 28(%%eax)\n\t"                                    \
+                                          "pushl 24(%%eax)\n\t"                                    \
+                                          "pushl 20(%%eax)\n\t"                                    \
+                                          "pushl 16(%%eax)\n\t"                                    \
+                                          "pushl 12(%%eax)\n\t"                                    \
+                                          "pushl 8(%%eax)\n\t"                                     \
+                                          "pushl 4(%%eax)\n\t"                                     \
+                                          "movl (%%eax), %%eax\n\t" /* target->%eax */             \
+                     VALGRIND_CALL_NOREDIR_EAX VALGRIND_RESTORE_STACK                              \
+                     : /*out*/ "=a"(_res)                                                          \
+                     : /*in*/ "a"(&_argvec[0])                                                     \
+                     : /*trash*/ "cc", "memory", __CALLER_SAVED_REGS, "edi");                      \
+    lval = (__typeof__(lval))_res;                                                                 \
+  } while (0)
 
 #define CALL_FN_W_8W(lval, orig, arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8)                   \
   do                                                                                               \
-    {                                                                                              \
-      volatile OrigFn _orig = (orig);                                                              \
-      volatile unsigned long _argvec[9];                                                           \
-      volatile unsigned long _res;                                                                 \
-      _argvec[0] = (unsigned long)_orig.nraddr;                                                    \
-      _argvec[1] = (unsigned long)(arg1);                                                          \
-      _argvec[2] = (unsigned long)(arg2);                                                          \
-      _argvec[3] = (unsigned long)(arg3);                                                          \
-      _argvec[4] = (unsigned long)(arg4);                                                          \
-      _argvec[5] = (unsigned long)(arg5);                                                          \
-      _argvec[6] = (unsigned long)(arg6);                                                          \
-      _argvec[7] = (unsigned long)(arg7);                                                          \
-      _argvec[8] = (unsigned long)(arg8);                                                          \
-      __asm__ volatile(VALGRIND_ALIGN_STACK "pushl 32(%%eax)\n\t"                                  \
-                                            "pushl 28(%%eax)\n\t"                                  \
-                                            "pushl 24(%%eax)\n\t"                                  \
-                                            "pushl 20(%%eax)\n\t"                                  \
-                                            "pushl 16(%%eax)\n\t"                                  \
-                                            "pushl 12(%%eax)\n\t"                                  \
-                                            "pushl 8(%%eax)\n\t"                                   \
-                                            "pushl 4(%%eax)\n\t"                                   \
-                                            "movl (%%eax), %%eax\n\t" /* target->%eax */           \
-                       VALGRIND_CALL_NOREDIR_EAX VALGRIND_RESTORE_STACK                            \
-                       : /*out*/ "=a"(_res)                                                        \
-                       : /*in*/ "a"(&_argvec[0])                                                   \
-                       : /*trash*/ "cc", "memory", __CALLER_SAVED_REGS, "edi");                    \
-      lval = (__typeof__ (lval))_res;                                                              \
-    }                                                                                              \
-  while (0)
+  {                                                                                                \
+    volatile OrigFn _orig = (orig);                                                                \
+    volatile unsigned long _argvec[9];                                                             \
+    volatile unsigned long _res;                                                                   \
+    _argvec[0] = (unsigned long)_orig.nraddr;                                                      \
+    _argvec[1] = (unsigned long)(arg1);                                                            \
+    _argvec[2] = (unsigned long)(arg2);                                                            \
+    _argvec[3] = (unsigned long)(arg3);                                                            \
+    _argvec[4] = (unsigned long)(arg4);                                                            \
+    _argvec[5] = (unsigned long)(arg5);                                                            \
+    _argvec[6] = (unsigned long)(arg6);                                                            \
+    _argvec[7] = (unsigned long)(arg7);                                                            \
+    _argvec[8] = (unsigned long)(arg8);                                                            \
+    __asm__ volatile(VALGRIND_ALIGN_STACK "pushl 32(%%eax)\n\t"                                    \
+                                          "pushl 28(%%eax)\n\t"                                    \
+                                          "pushl 24(%%eax)\n\t"                                    \
+                                          "pushl 20(%%eax)\n\t"                                    \
+                                          "pushl 16(%%eax)\n\t"                                    \
+                                          "pushl 12(%%eax)\n\t"                                    \
+                                          "pushl 8(%%eax)\n\t"                                     \
+                                          "pushl 4(%%eax)\n\t"                                     \
+                                          "movl (%%eax), %%eax\n\t" /* target->%eax */             \
+                     VALGRIND_CALL_NOREDIR_EAX VALGRIND_RESTORE_STACK                              \
+                     : /*out*/ "=a"(_res)                                                          \
+                     : /*in*/ "a"(&_argvec[0])                                                     \
+                     : /*trash*/ "cc", "memory", __CALLER_SAVED_REGS, "edi");                      \
+    lval = (__typeof__(lval))_res;                                                                 \
+  } while (0)
 
 #define CALL_FN_W_9W(lval, orig, arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8, arg9)             \
   do                                                                                               \
-    {                                                                                              \
-      volatile OrigFn _orig = (orig);                                                              \
-      volatile unsigned long _argvec[10];                                                          \
-      volatile unsigned long _res;                                                                 \
-      _argvec[0] = (unsigned long)_orig.nraddr;                                                    \
-      _argvec[1] = (unsigned long)(arg1);                                                          \
-      _argvec[2] = (unsigned long)(arg2);                                                          \
-      _argvec[3] = (unsigned long)(arg3);                                                          \
-      _argvec[4] = (unsigned long)(arg4);                                                          \
-      _argvec[5] = (unsigned long)(arg5);                                                          \
-      _argvec[6] = (unsigned long)(arg6);                                                          \
-      _argvec[7] = (unsigned long)(arg7);                                                          \
-      _argvec[8] = (unsigned long)(arg8);                                                          \
-      _argvec[9] = (unsigned long)(arg9);                                                          \
-      __asm__ volatile(VALGRIND_ALIGN_STACK "subl $12, %%esp\n\t"                                  \
-                                            "pushl 36(%%eax)\n\t"                                  \
-                                            "pushl 32(%%eax)\n\t"                                  \
-                                            "pushl 28(%%eax)\n\t"                                  \
-                                            "pushl 24(%%eax)\n\t"                                  \
-                                            "pushl 20(%%eax)\n\t"                                  \
-                                            "pushl 16(%%eax)\n\t"                                  \
-                                            "pushl 12(%%eax)\n\t"                                  \
-                                            "pushl 8(%%eax)\n\t"                                   \
-                                            "pushl 4(%%eax)\n\t"                                   \
-                                            "movl (%%eax), %%eax\n\t" /* target->%eax */           \
-                       VALGRIND_CALL_NOREDIR_EAX VALGRIND_RESTORE_STACK                            \
-                       : /*out*/ "=a"(_res)                                                        \
-                       : /*in*/ "a"(&_argvec[0])                                                   \
-                       : /*trash*/ "cc", "memory", __CALLER_SAVED_REGS, "edi");                    \
-      lval = (__typeof__ (lval))_res;                                                              \
-    }                                                                                              \
-  while (0)
+  {                                                                                                \
+    volatile OrigFn _orig = (orig);                                                                \
+    volatile unsigned long _argvec[10];                                                            \
+    volatile unsigned long _res;                                                                   \
+    _argvec[0] = (unsigned long)_orig.nraddr;                                                      \
+    _argvec[1] = (unsigned long)(arg1);                                                            \
+    _argvec[2] = (unsigned long)(arg2);                                                            \
+    _argvec[3] = (unsigned long)(arg3);                                                            \
+    _argvec[4] = (unsigned long)(arg4);                                                            \
+    _argvec[5] = (unsigned long)(arg5);                                                            \
+    _argvec[6] = (unsigned long)(arg6);                                                            \
+    _argvec[7] = (unsigned long)(arg7);                                                            \
+    _argvec[8] = (unsigned long)(arg8);                                                            \
+    _argvec[9] = (unsigned long)(arg9);                                                            \
+    __asm__ volatile(VALGRIND_ALIGN_STACK "subl $12, %%esp\n\t"                                    \
+                                          "pushl 36(%%eax)\n\t"                                    \
+                                          "pushl 32(%%eax)\n\t"                                    \
+                                          "pushl 28(%%eax)\n\t"                                    \
+                                          "pushl 24(%%eax)\n\t"                                    \
+                                          "pushl 20(%%eax)\n\t"                                    \
+                                          "pushl 16(%%eax)\n\t"                                    \
+                                          "pushl 12(%%eax)\n\t"                                    \
+                                          "pushl 8(%%eax)\n\t"                                     \
+                                          "pushl 4(%%eax)\n\t"                                     \
+                                          "movl (%%eax), %%eax\n\t" /* target->%eax */             \
+                     VALGRIND_CALL_NOREDIR_EAX VALGRIND_RESTORE_STACK                              \
+                     : /*out*/ "=a"(_res)                                                          \
+                     : /*in*/ "a"(&_argvec[0])                                                     \
+                     : /*trash*/ "cc", "memory", __CALLER_SAVED_REGS, "edi");                      \
+    lval = (__typeof__(lval))_res;                                                                 \
+  } while (0)
 
 #define CALL_FN_W_10W(lval, orig, arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8, arg9, arg10)     \
   do                                                                                               \
-    {                                                                                              \
-      volatile OrigFn _orig = (orig);                                                              \
-      volatile unsigned long _argvec[11];                                                          \
-      volatile unsigned long _res;                                                                 \
-      _argvec[0] = (unsigned long)_orig.nraddr;                                                    \
-      _argvec[1] = (unsigned long)(arg1);                                                          \
-      _argvec[2] = (unsigned long)(arg2);                                                          \
-      _argvec[3] = (unsigned long)(arg3);                                                          \
-      _argvec[4] = (unsigned long)(arg4);                                                          \
-      _argvec[5] = (unsigned long)(arg5);                                                          \
-      _argvec[6] = (unsigned long)(arg6);                                                          \
-      _argvec[7] = (unsigned long)(arg7);                                                          \
-      _argvec[8] = (unsigned long)(arg8);                                                          \
-      _argvec[9] = (unsigned long)(arg9);                                                          \
-      _argvec[10] = (unsigned long)(arg10);                                                        \
-      __asm__ volatile(VALGRIND_ALIGN_STACK "subl $8, %%esp\n\t"                                   \
-                                            "pushl 40(%%eax)\n\t"                                  \
-                                            "pushl 36(%%eax)\n\t"                                  \
-                                            "pushl 32(%%eax)\n\t"                                  \
-                                            "pushl 28(%%eax)\n\t"                                  \
-                                            "pushl 24(%%eax)\n\t"                                  \
-                                            "pushl 20(%%eax)\n\t"                                  \
-                                            "pushl 16(%%eax)\n\t"                                  \
-                                            "pushl 12(%%eax)\n\t"                                  \
-                                            "pushl 8(%%eax)\n\t"                                   \
-                                            "pushl 4(%%eax)\n\t"                                   \
-                                            "movl (%%eax), %%eax\n\t" /* target->%eax */           \
-                       VALGRIND_CALL_NOREDIR_EAX VALGRIND_RESTORE_STACK                            \
-                       : /*out*/ "=a"(_res)                                                        \
-                       : /*in*/ "a"(&_argvec[0])                                                   \
-                       : /*trash*/ "cc", "memory", __CALLER_SAVED_REGS, "edi");                    \
-      lval = (__typeof__ (lval))_res;                                                              \
-    }                                                                                              \
-  while (0)
+  {                                                                                                \
+    volatile OrigFn _orig = (orig);                                                                \
+    volatile unsigned long _argvec[11];                                                            \
+    volatile unsigned long _res;                                                                   \
+    _argvec[0] = (unsigned long)_orig.nraddr;                                                      \
+    _argvec[1] = (unsigned long)(arg1);                                                            \
+    _argvec[2] = (unsigned long)(arg2);                                                            \
+    _argvec[3] = (unsigned long)(arg3);                                                            \
+    _argvec[4] = (unsigned long)(arg4);                                                            \
+    _argvec[5] = (unsigned long)(arg5);                                                            \
+    _argvec[6] = (unsigned long)(arg6);                                                            \
+    _argvec[7] = (unsigned long)(arg7);                                                            \
+    _argvec[8] = (unsigned long)(arg8);                                                            \
+    _argvec[9] = (unsigned long)(arg9);                                                            \
+    _argvec[10] = (unsigned long)(arg10);                                                          \
+    __asm__ volatile(VALGRIND_ALIGN_STACK "subl $8, %%esp\n\t"                                     \
+                                          "pushl 40(%%eax)\n\t"                                    \
+                                          "pushl 36(%%eax)\n\t"                                    \
+                                          "pushl 32(%%eax)\n\t"                                    \
+                                          "pushl 28(%%eax)\n\t"                                    \
+                                          "pushl 24(%%eax)\n\t"                                    \
+                                          "pushl 20(%%eax)\n\t"                                    \
+                                          "pushl 16(%%eax)\n\t"                                    \
+                                          "pushl 12(%%eax)\n\t"                                    \
+                                          "pushl 8(%%eax)\n\t"                                     \
+                                          "pushl 4(%%eax)\n\t"                                     \
+                                          "movl (%%eax), %%eax\n\t" /* target->%eax */             \
+                     VALGRIND_CALL_NOREDIR_EAX VALGRIND_RESTORE_STACK                              \
+                     : /*out*/ "=a"(_res)                                                          \
+                     : /*in*/ "a"(&_argvec[0])                                                     \
+                     : /*trash*/ "cc", "memory", __CALLER_SAVED_REGS, "edi");                      \
+    lval = (__typeof__(lval))_res;                                                                 \
+  } while (0)
 
 #define CALL_FN_W_11W(lval,                                                                        \
                       orig,                                                                        \
@@ -1430,42 +1392,41 @@ typedef struct
                       arg10,                                                                       \
                       arg11)                                                                       \
   do                                                                                               \
-    {                                                                                              \
-      volatile OrigFn _orig = (orig);                                                              \
-      volatile unsigned long _argvec[12];                                                          \
-      volatile unsigned long _res;                                                                 \
-      _argvec[0] = (unsigned long)_orig.nraddr;                                                    \
-      _argvec[1] = (unsigned long)(arg1);                                                          \
-      _argvec[2] = (unsigned long)(arg2);                                                          \
-      _argvec[3] = (unsigned long)(arg3);                                                          \
-      _argvec[4] = (unsigned long)(arg4);                                                          \
-      _argvec[5] = (unsigned long)(arg5);                                                          \
-      _argvec[6] = (unsigned long)(arg6);                                                          \
-      _argvec[7] = (unsigned long)(arg7);                                                          \
-      _argvec[8] = (unsigned long)(arg8);                                                          \
-      _argvec[9] = (unsigned long)(arg9);                                                          \
-      _argvec[10] = (unsigned long)(arg10);                                                        \
-      _argvec[11] = (unsigned long)(arg11);                                                        \
-      __asm__ volatile(VALGRIND_ALIGN_STACK "subl $4, %%esp\n\t"                                   \
-                                            "pushl 44(%%eax)\n\t"                                  \
-                                            "pushl 40(%%eax)\n\t"                                  \
-                                            "pushl 36(%%eax)\n\t"                                  \
-                                            "pushl 32(%%eax)\n\t"                                  \
-                                            "pushl 28(%%eax)\n\t"                                  \
-                                            "pushl 24(%%eax)\n\t"                                  \
-                                            "pushl 20(%%eax)\n\t"                                  \
-                                            "pushl 16(%%eax)\n\t"                                  \
-                                            "pushl 12(%%eax)\n\t"                                  \
-                                            "pushl 8(%%eax)\n\t"                                   \
-                                            "pushl 4(%%eax)\n\t"                                   \
-                                            "movl (%%eax), %%eax\n\t" /* target->%eax */           \
-                       VALGRIND_CALL_NOREDIR_EAX VALGRIND_RESTORE_STACK                            \
-                       : /*out*/ "=a"(_res)                                                        \
-                       : /*in*/ "a"(&_argvec[0])                                                   \
-                       : /*trash*/ "cc", "memory", __CALLER_SAVED_REGS, "edi");                    \
-      lval = (__typeof__ (lval))_res;                                                              \
-    }                                                                                              \
-  while (0)
+  {                                                                                                \
+    volatile OrigFn _orig = (orig);                                                                \
+    volatile unsigned long _argvec[12];                                                            \
+    volatile unsigned long _res;                                                                   \
+    _argvec[0] = (unsigned long)_orig.nraddr;                                                      \
+    _argvec[1] = (unsigned long)(arg1);                                                            \
+    _argvec[2] = (unsigned long)(arg2);                                                            \
+    _argvec[3] = (unsigned long)(arg3);                                                            \
+    _argvec[4] = (unsigned long)(arg4);                                                            \
+    _argvec[5] = (unsigned long)(arg5);                                                            \
+    _argvec[6] = (unsigned long)(arg6);                                                            \
+    _argvec[7] = (unsigned long)(arg7);                                                            \
+    _argvec[8] = (unsigned long)(arg8);                                                            \
+    _argvec[9] = (unsigned long)(arg9);                                                            \
+    _argvec[10] = (unsigned long)(arg10);                                                          \
+    _argvec[11] = (unsigned long)(arg11);                                                          \
+    __asm__ volatile(VALGRIND_ALIGN_STACK "subl $4, %%esp\n\t"                                     \
+                                          "pushl 44(%%eax)\n\t"                                    \
+                                          "pushl 40(%%eax)\n\t"                                    \
+                                          "pushl 36(%%eax)\n\t"                                    \
+                                          "pushl 32(%%eax)\n\t"                                    \
+                                          "pushl 28(%%eax)\n\t"                                    \
+                                          "pushl 24(%%eax)\n\t"                                    \
+                                          "pushl 20(%%eax)\n\t"                                    \
+                                          "pushl 16(%%eax)\n\t"                                    \
+                                          "pushl 12(%%eax)\n\t"                                    \
+                                          "pushl 8(%%eax)\n\t"                                     \
+                                          "pushl 4(%%eax)\n\t"                                     \
+                                          "movl (%%eax), %%eax\n\t" /* target->%eax */             \
+                     VALGRIND_CALL_NOREDIR_EAX VALGRIND_RESTORE_STACK                              \
+                     : /*out*/ "=a"(_res)                                                          \
+                     : /*in*/ "a"(&_argvec[0])                                                     \
+                     : /*trash*/ "cc", "memory", __CALLER_SAVED_REGS, "edi");                      \
+    lval = (__typeof__(lval))_res;                                                                 \
+  } while (0)
 
 #define CALL_FN_W_12W(lval,                                                                        \
                       orig,                                                                        \
@@ -1482,43 +1443,42 @@ typedef struct
                       arg11,                                                                       \
                       arg12)                                                                       \
   do                                                                                               \
-    {                                                                                              \
-      volatile OrigFn _orig = (orig);                                                              \
-      volatile unsigned long _argvec[13];                                                          \
-      volatile unsigned long _res;                                                                 \
-      _argvec[0] = (unsigned long)_orig.nraddr;                                                    \
-      _argvec[1] = (unsigned long)(arg1);                                                          \
-      _argvec[2] = (unsigned long)(arg2);                                                          \
-      _argvec[3] = (unsigned long)(arg3);                                                          \
-      _argvec[4] = (unsigned long)(arg4);                                                          \
-      _argvec[5] = (unsigned long)(arg5);                                                          \
-      _argvec[6] = (unsigned long)(arg6);                                                          \
-      _argvec[7] = (unsigned long)(arg7);                                                          \
-      _argvec[8] = (unsigned long)(arg8);                                                          \
-      _argvec[9] = (unsigned long)(arg9);                                                          \
-      _argvec[10] = (unsigned long)(arg10);                                                        \
-      _argvec[11] = (unsigned long)(arg11);                                                        \
-      _argvec[12] = (unsigned long)(arg12);                                                        \
-      __asm__ volatile(VALGRIND_ALIGN_STACK "pushl 48(%%eax)\n\t"                                  \
-                                            "pushl 44(%%eax)\n\t"                                  \
-                                            "pushl 40(%%eax)\n\t"                                  \
-                                            "pushl 36(%%eax)\n\t"                                  \
-                                            "pushl 32(%%eax)\n\t"                                  \
-                                            "pushl 28(%%eax)\n\t"                                  \
-                                            "pushl 24(%%eax)\n\t"                                  \
-                                            "pushl 20(%%eax)\n\t"                                  \
-                                            "pushl 16(%%eax)\n\t"                                  \
-                                            "pushl 12(%%eax)\n\t"                                  \
-                                            "pushl 8(%%eax)\n\t"                                   \
-                                            "pushl 4(%%eax)\n\t"                                   \
-                                            "movl (%%eax), %%eax\n\t" /* target->%eax */           \
-                       VALGRIND_CALL_NOREDIR_EAX VALGRIND_RESTORE_STACK                            \
-                       : /*out*/ "=a"(_res)                                                        \
-                       : /*in*/ "a"(&_argvec[0])                                                   \
-                       : /*trash*/ "cc", "memory", __CALLER_SAVED_REGS, "edi");                    \
-      lval = (__typeof__ (lval))_res;                                                              \
-    }                                                                                              \
-  while (0)
+  {                                                                                                \
+    volatile OrigFn _orig = (orig);                                                                \
+    volatile unsigned long _argvec[13];                                                            \
+    volatile unsigned long _res;                                                                   \
+    _argvec[0] = (unsigned long)_orig.nraddr;                                                      \
+    _argvec[1] = (unsigned long)(arg1);                                                            \
+    _argvec[2] = (unsigned long)(arg2);                                                            \
+    _argvec[3] = (unsigned long)(arg3);                                                            \
+    _argvec[4] = (unsigned long)(arg4);                                                            \
+    _argvec[5] = (unsigned long)(arg5);                                                            \
+    _argvec[6] = (unsigned long)(arg6);                                                            \
+    _argvec[7] = (unsigned long)(arg7);                                                            \
+    _argvec[8] = (unsigned long)(arg8);                                                            \
+    _argvec[9] = (unsigned long)(arg9);                                                            \
+    _argvec[10] = (unsigned long)(arg10);                                                          \
+    _argvec[11] = (unsigned long)(arg11);                                                          \
+    _argvec[12] = (unsigned long)(arg12);                                                          \
+    __asm__ volatile(VALGRIND_ALIGN_STACK "pushl 48(%%eax)\n\t"                                    \
+                                          "pushl 44(%%eax)\n\t"                                    \
+                                          "pushl 40(%%eax)\n\t"                                    \
+                                          "pushl 36(%%eax)\n\t"                                    \
+                                          "pushl 32(%%eax)\n\t"                                    \
+                                          "pushl 28(%%eax)\n\t"                                    \
+                                          "pushl 24(%%eax)\n\t"                                    \
+                                          "pushl 20(%%eax)\n\t"                                    \
+                                          "pushl 16(%%eax)\n\t"                                    \
+                                          "pushl 12(%%eax)\n\t"                                    \
+                                          "pushl 8(%%eax)\n\t"                                     \
+                                          "pushl 4(%%eax)\n\t"                                     \
+                                          "movl (%%eax), %%eax\n\t" /* target->%eax */             \
+                     VALGRIND_CALL_NOREDIR_EAX VALGRIND_RESTORE_STACK                              \
+                     : /*out*/ "=a"(_res)                                                          \
+                     : /*in*/ "a"(&_argvec[0])                                                     \
+                     : /*trash*/ "cc", "memory", __CALLER_SAVED_REGS, "edi");                      \
+    lval = (__typeof__(lval))_res;                                                                 \
+  } while (0)
 
 #endif /* PLAT_x86_linux || PLAT_x86_darwin */
 
@@ -1586,7 +1546,7 @@ typedef struct
    https://bugs.kde.org/show_bug.cgi?id=243270#c47
 */
 #if defined(__GNUC__) && defined(__GCC_HAVE_DWARF2_CFI_ASM)
-#define __FRAME_POINTER , "r"(__builtin_dwarf_cfa ())
+#define __FRAME_POINTER , "r"(__builtin_dwarf_cfa())
 #define VALGRIND_CFI_PROLOGUE                                                                      \
   "movq %%rbp, %%r15\n\t"                                                                          \
   "movq %2, %%rbp\n\t"                                                                             \
@@ -1637,311 +1597,300 @@ typedef struct
 
 #define CALL_FN_W_v(lval, orig)                                                                    \
   do                                                                                               \
-    {                                                                                              \
-      volatile OrigFn _orig = (orig);                                                              \
-      volatile unsigned long _argvec[1];                                                           \
-      volatile unsigned long _res;                                                                 \
-      _argvec[0] = (unsigned long)_orig.nraddr;                                                    \
-      __asm__ volatile(VALGRIND_CFI_PROLOGUE VALGRIND_ALIGN_STACK                                  \
-                       "subq $128,%%rsp\n\t"                                                       \
-                       "movq (%%rax), %%rax\n\t" /* target->%rax */                                \
-                       VALGRIND_CALL_NOREDIR_RAX VALGRIND_RESTORE_STACK VALGRIND_CFI_EPILOGUE      \
-                       : /*out*/ "=a"(_res)                                                        \
-                       : /*in*/ "a"(&_argvec[0])__FRAME_POINTER                                    \
-                       : /*trash*/ "cc", "memory", __CALLER_SAVED_REGS, "r14", "r15");             \
-      lval = (__typeof__ (lval))_res;                                                              \
-    }                                                                                              \
-  while (0)
+  {                                                                                                \
+    volatile OrigFn _orig = (orig);                                                                \
+    volatile unsigned long _argvec[1];                                                             \
+    volatile unsigned long _res;                                                                   \
+    _argvec[0] = (unsigned long)_orig.nraddr;                                                      \
+    __asm__ volatile(VALGRIND_CFI_PROLOGUE VALGRIND_ALIGN_STACK                                    \
+                     "subq $128,%%rsp\n\t"                                                         \
+                     "movq (%%rax), %%rax\n\t" /* target->%rax */                                  \
+                     VALGRIND_CALL_NOREDIR_RAX VALGRIND_RESTORE_STACK VALGRIND_CFI_EPILOGUE        \
+                     : /*out*/ "=a"(_res)                                                          \
+                     : /*in*/ "a"(&_argvec[0])__FRAME_POINTER                                      \
+                     : /*trash*/ "cc", "memory", __CALLER_SAVED_REGS, "r14", "r15");               \
+    lval = (__typeof__(lval))_res;                                                                 \
+  } while (0)
 
 #define CALL_FN_W_W(lval, orig, arg1)                                                              \
   do                                                                                               \
-    {                                                                                              \
-      volatile OrigFn _orig = (orig);                                                              \
-      volatile unsigned long _argvec[2];                                                           \
-      volatile unsigned long _res;                                                                 \
-      _argvec[0] = (unsigned long)_orig.nraddr;                                                    \
-      _argvec[1] = (unsigned long)(arg1);                                                          \
-      __asm__ volatile(VALGRIND_CFI_PROLOGUE VALGRIND_ALIGN_STACK                                  \
-                       "subq $128,%%rsp\n\t"                                                       \
-                       "movq 8(%%rax), %%rdi\n\t"                                                  \
-                       "movq (%%rax), %%rax\n\t" /* target->%rax */                                \
-                       VALGRIND_CALL_NOREDIR_RAX VALGRIND_RESTORE_STACK VALGRIND_CFI_EPILOGUE      \
-                       : /*out*/ "=a"(_res)                                                        \
-                       : /*in*/ "a"(&_argvec[0])__FRAME_POINTER                                    \
-                       : /*trash*/ "cc", "memory", __CALLER_SAVED_REGS, "r14", "r15");             \
-      lval = (__typeof__ (lval))_res;                                                              \
-    }                                                                                              \
-  while (0)
+  {                                                                                                \
+    volatile OrigFn _orig = (orig);                                                                \
+    volatile unsigned long _argvec[2];                                                             \
+    volatile unsigned long _res;                                                                   \
+    _argvec[0] = (unsigned long)_orig.nraddr;                                                      \
+    _argvec[1] = (unsigned long)(arg1);                                                            \
+    __asm__ volatile(VALGRIND_CFI_PROLOGUE VALGRIND_ALIGN_STACK                                    \
+                     "subq $128,%%rsp\n\t"                                                         \
+                     "movq 8(%%rax), %%rdi\n\t"                                                    \
+                     "movq (%%rax), %%rax\n\t" /* target->%rax */                                  \
+                     VALGRIND_CALL_NOREDIR_RAX VALGRIND_RESTORE_STACK VALGRIND_CFI_EPILOGUE        \
+                     : /*out*/ "=a"(_res)                                                          \
+                     : /*in*/ "a"(&_argvec[0])__FRAME_POINTER                                      \
+                     : /*trash*/ "cc", "memory", __CALLER_SAVED_REGS, "r14", "r15");               \
+    lval = (__typeof__(lval))_res;                                                                 \
+  } while (0)
 
 #define CALL_FN_W_WW(lval, orig, arg1, arg2)                                                       \
   do                                                                                               \
-    {                                                                                              \
-      volatile OrigFn _orig = (orig);                                                              \
-      volatile unsigned long _argvec[3];                                                           \
-      volatile unsigned long _res;                                                                 \
-      _argvec[0] = (unsigned long)_orig.nraddr;                                                    \
-      _argvec[1] = (unsigned long)(arg1);                                                          \
-      _argvec[2] = (unsigned long)(arg2);                                                          \
-      __asm__ volatile(VALGRIND_CFI_PROLOGUE VALGRIND_ALIGN_STACK                                  \
-                       "subq $128,%%rsp\n\t"                                                       \
-                       "movq 16(%%rax), %%rsi\n\t"                                                 \
-                       "movq 8(%%rax), %%rdi\n\t"                                                  \
-                       "movq (%%rax), %%rax\n\t" /* target->%rax */                                \
-                       VALGRIND_CALL_NOREDIR_RAX VALGRIND_RESTORE_STACK VALGRIND_CFI_EPILOGUE      \
-                       : /*out*/ "=a"(_res)                                                        \
-                       : /*in*/ "a"(&_argvec[0])__FRAME_POINTER                                    \
-                       : /*trash*/ "cc", "memory", __CALLER_SAVED_REGS, "r14", "r15");             \
-      lval = (__typeof__ (lval))_res;                                                              \
-    }                                                                                              \
-  while (0)
+  {                                                                                                \
+    volatile OrigFn _orig = (orig);                                                                \
+    volatile unsigned long _argvec[3];                                                             \
+    volatile unsigned long _res;                                                                   \
+    _argvec[0] = (unsigned long)_orig.nraddr;                                                      \
+    _argvec[1] = (unsigned long)(arg1);                                                            \
+    _argvec[2] = (unsigned long)(arg2);                                                            \
+    __asm__ volatile(VALGRIND_CFI_PROLOGUE VALGRIND_ALIGN_STACK                                    \
+                     "subq $128,%%rsp\n\t"                                                         \
+                     "movq 16(%%rax), %%rsi\n\t"                                                   \
+                     "movq 8(%%rax), %%rdi\n\t"                                                    \
+                     "movq (%%rax), %%rax\n\t" /* target->%rax */                                  \
+                     VALGRIND_CALL_NOREDIR_RAX VALGRIND_RESTORE_STACK VALGRIND_CFI_EPILOGUE        \
+                     : /*out*/ "=a"(_res)                                                          \
+                     : /*in*/ "a"(&_argvec[0])__FRAME_POINTER                                      \
+                     : /*trash*/ "cc", "memory", __CALLER_SAVED_REGS, "r14", "r15");               \
+    lval = (__typeof__(lval))_res;                                                                 \
+  } while (0)
 
 #define CALL_FN_W_WWW(lval, orig, arg1, arg2, arg3)                                                \
   do                                                                                               \
-    {                                                                                              \
-      volatile OrigFn _orig = (orig);                                                              \
-      volatile unsigned long _argvec[4];                                                           \
-      volatile unsigned long _res;                                                                 \
-      _argvec[0] = (unsigned long)_orig.nraddr;                                                    \
-      _argvec[1] = (unsigned long)(arg1);                                                          \
-      _argvec[2] = (unsigned long)(arg2);                                                          \
-      _argvec[3] = (unsigned long)(arg3);                                                          \
-      __asm__ volatile(VALGRIND_CFI_PROLOGUE VALGRIND_ALIGN_STACK                                  \
-                       "subq $128,%%rsp\n\t"                                                       \
-                       "movq 24(%%rax), %%rdx\n\t"                                                 \
-                       "movq 16(%%rax), %%rsi\n\t"                                                 \
-                       "movq 8(%%rax), %%rdi\n\t"                                                  \
-                       "movq (%%rax), %%rax\n\t" /* target->%rax */                                \
-                       VALGRIND_CALL_NOREDIR_RAX VALGRIND_RESTORE_STACK VALGRIND_CFI_EPILOGUE      \
-                       : /*out*/ "=a"(_res)                                                        \
-                       : /*in*/ "a"(&_argvec[0])__FRAME_POINTER                                    \
-                       : /*trash*/ "cc", "memory", __CALLER_SAVED_REGS, "r14", "r15");             \
-      lval = (__typeof__ (lval))_res;                                                              \
-    }                                                                                              \
-  while (0)
+  {                                                                                                \
+    volatile OrigFn _orig = (orig);                                                                \
+    volatile unsigned long _argvec[4];                                                             \
+    volatile unsigned long _res;                                                                   \
+    _argvec[0] = (unsigned long)_orig.nraddr;                                                      \
+    _argvec[1] = (unsigned long)(arg1);                                                            \
+    _argvec[2] = (unsigned long)(arg2);                                                            \
+    _argvec[3] = (unsigned long)(arg3);                                                            \
+    __asm__ volatile(VALGRIND_CFI_PROLOGUE VALGRIND_ALIGN_STACK                                    \
+                     "subq $128,%%rsp\n\t"                                                         \
+                     "movq 24(%%rax), %%rdx\n\t"                                                   \
+                     "movq 16(%%rax), %%rsi\n\t"                                                   \
+                     "movq 8(%%rax), %%rdi\n\t"                                                    \
+                     "movq (%%rax), %%rax\n\t" /* target->%rax */                                  \
+                     VALGRIND_CALL_NOREDIR_RAX VALGRIND_RESTORE_STACK VALGRIND_CFI_EPILOGUE        \
+                     : /*out*/ "=a"(_res)                                                          \
+                     : /*in*/ "a"(&_argvec[0])__FRAME_POINTER                                      \
+                     : /*trash*/ "cc", "memory", __CALLER_SAVED_REGS, "r14", "r15");               \
+    lval = (__typeof__(lval))_res;                                                                 \
+  } while (0)
 
 #define CALL_FN_W_WWWW(lval, orig, arg1, arg2, arg3, arg4)                                         \
   do                                                                                               \
-    {                                                                                              \
-      volatile OrigFn _orig = (orig);                                                              \
-      volatile unsigned long _argvec[5];                                                           \
-      volatile unsigned long _res;                                                                 \
-      _argvec[0] = (unsigned long)_orig.nraddr;                                                    \
-      _argvec[1] = (unsigned long)(arg1);                                                          \
-      _argvec[2] = (unsigned long)(arg2);                                                          \
-      _argvec[3] = (unsigned long)(arg3);                                                          \
-      _argvec[4] = (unsigned long)(arg4);                                                          \
-      __asm__ volatile(VALGRIND_CFI_PROLOGUE VALGRIND_ALIGN_STACK                                  \
-                       "subq $128,%%rsp\n\t"                                                       \
-                       "movq 32(%%rax), %%rcx\n\t"                                                 \
-                       "movq 24(%%rax), %%rdx\n\t"                                                 \
-                       "movq 16(%%rax), %%rsi\n\t"                                                 \
-                       "movq 8(%%rax), %%rdi\n\t"                                                  \
-                       "movq (%%rax), %%rax\n\t" /* target->%rax */                                \
-                       VALGRIND_CALL_NOREDIR_RAX VALGRIND_RESTORE_STACK VALGRIND_CFI_EPILOGUE      \
-                       : /*out*/ "=a"(_res)                                                        \
-                       : /*in*/ "a"(&_argvec[0])__FRAME_POINTER                                    \
-                       : /*trash*/ "cc", "memory", __CALLER_SAVED_REGS, "r14", "r15");             \
-      lval = (__typeof__ (lval))_res;                                                              \
-    }                                                                                              \
-  while (0)
+  {                                                                                                \
+    volatile OrigFn _orig = (orig);                                                                \
+    volatile unsigned long _argvec[5];                                                             \
+    volatile unsigned long _res;                                                                   \
+    _argvec[0] = (unsigned long)_orig.nraddr;                                                      \
+    _argvec[1] = (unsigned long)(arg1);                                                            \
+    _argvec[2] = (unsigned long)(arg2);                                                            \
+    _argvec[3] = (unsigned long)(arg3);                                                            \
+    _argvec[4] = (unsigned long)(arg4);                                                            \
+    __asm__ volatile(VALGRIND_CFI_PROLOGUE VALGRIND_ALIGN_STACK                                    \
+                     "subq $128,%%rsp\n\t"                                                         \
+                     "movq 32(%%rax), %%rcx\n\t"                                                   \
+                     "movq 24(%%rax), %%rdx\n\t"                                                   \
+                     "movq 16(%%rax), %%rsi\n\t"                                                   \
+                     "movq 8(%%rax), %%rdi\n\t"                                                    \
+                     "movq (%%rax), %%rax\n\t" /* target->%rax */                                  \
+                     VALGRIND_CALL_NOREDIR_RAX VALGRIND_RESTORE_STACK VALGRIND_CFI_EPILOGUE        \
+                     : /*out*/ "=a"(_res)                                                          \
+                     : /*in*/ "a"(&_argvec[0])__FRAME_POINTER                                      \
+                     : /*trash*/ "cc", "memory", __CALLER_SAVED_REGS, "r14", "r15");               \
+    lval = (__typeof__(lval))_res;                                                                 \
+  } while (0)
 
 #define CALL_FN_W_5W(lval, orig, arg1, arg2, arg3, arg4, arg5)                                     \
   do                                                                                               \
-    {                                                                                              \
-      volatile OrigFn _orig = (orig);                                                              \
-      volatile unsigned long _argvec[6];                                                           \
-      volatile unsigned long _res;                                                                 \
-      _argvec[0] = (unsigned long)_orig.nraddr;                                                    \
-      _argvec[1] = (unsigned long)(arg1);                                                          \
-      _argvec[2] = (unsigned long)(arg2);                                                          \
-      _argvec[3] = (unsigned long)(arg3);                                                          \
-      _argvec[4] = (unsigned long)(arg4);                                                          \
-      _argvec[5] = (unsigned long)(arg5);                                                          \
-      __asm__ volatile(VALGRIND_CFI_PROLOGUE VALGRIND_ALIGN_STACK                                  \
-                       "subq $128,%%rsp\n\t"                                                       \
-                       "movq 40(%%rax), %%r8\n\t"                                                  \
-                       "movq 32(%%rax), %%rcx\n\t"                                                 \
-                       "movq 24(%%rax), %%rdx\n\t"                                                 \
-                       "movq 16(%%rax), %%rsi\n\t"                                                 \
-                       "movq 8(%%rax), %%rdi\n\t"                                                  \
-                       "movq (%%rax), %%rax\n\t" /* target->%rax */                                \
-                       VALGRIND_CALL_NOREDIR_RAX VALGRIND_RESTORE_STACK VALGRIND_CFI_EPILOGUE      \
-                       : /*out*/ "=a"(_res)                                                        \
-                       : /*in*/ "a"(&_argvec[0])__FRAME_POINTER                                    \
-                       : /*trash*/ "cc", "memory", __CALLER_SAVED_REGS, "r14", "r15");             \
-      lval = (__typeof__ (lval))_res;                                                              \
-    }                                                                                              \
-  while (0)
+  {                                                                                                \
+    volatile OrigFn _orig = (orig);                                                                \
+    volatile unsigned long _argvec[6];                                                             \
+    volatile unsigned long _res;                                                                   \
+    _argvec[0] = (unsigned long)_orig.nraddr;                                                      \
+    _argvec[1] = (unsigned long)(arg1);                                                            \
+    _argvec[2] = (unsigned long)(arg2);                                                            \
+    _argvec[3] = (unsigned long)(arg3);                                                            \
+    _argvec[4] = (unsigned long)(arg4);                                                            \
+    _argvec[5] = (unsigned long)(arg5);                                                            \
+    __asm__ volatile(VALGRIND_CFI_PROLOGUE VALGRIND_ALIGN_STACK                                    \
+                     "subq $128,%%rsp\n\t"                                                         \
+                     "movq 40(%%rax), %%r8\n\t"                                                    \
+                     "movq 32(%%rax), %%rcx\n\t"                                                   \
+                     "movq 24(%%rax), %%rdx\n\t"                                                   \
+                     "movq 16(%%rax), %%rsi\n\t"                                                   \
+                     "movq 8(%%rax), %%rdi\n\t"                                                    \
+                     "movq (%%rax), %%rax\n\t" /* target->%rax */                                  \
+                     VALGRIND_CALL_NOREDIR_RAX VALGRIND_RESTORE_STACK VALGRIND_CFI_EPILOGUE        \
+                     : /*out*/ "=a"(_res)                                                          \
+                     : /*in*/ "a"(&_argvec[0])__FRAME_POINTER                                      \
+                     : /*trash*/ "cc", "memory", __CALLER_SAVED_REGS, "r14", "r15");               \
+    lval = (__typeof__(lval))_res;                                                                 \
+  } while (0)
 
 #define CALL_FN_W_6W(lval, orig, arg1, arg2, arg3, arg4, arg5, arg6)                               \
   do                                                                                               \
-    {                                                                                              \
-      volatile OrigFn _orig = (orig);                                                              \
-      volatile unsigned long _argvec[7];                                                           \
-      volatile unsigned long _res;                                                                 \
-      _argvec[0] = (unsigned long)_orig.nraddr;                                                    \
-      _argvec[1] = (unsigned long)(arg1);                                                          \
-      _argvec[2] = (unsigned long)(arg2);                                                          \
-      _argvec[3] = (unsigned long)(arg3);                                                          \
-      _argvec[4] = (unsigned long)(arg4);                                                          \
-      _argvec[5] = (unsigned long)(arg5);                                                          \
-      _argvec[6] = (unsigned long)(arg6);                                                          \
-      __asm__ volatile(VALGRIND_CFI_PROLOGUE VALGRIND_ALIGN_STACK                                  \
-                       "subq $128,%%rsp\n\t"                                                       \
-                       "movq 48(%%rax), %%r9\n\t"                                                  \
-                       "movq 40(%%rax), %%r8\n\t"                                                  \
-                       "movq 32(%%rax), %%rcx\n\t"                                                 \
-                       "movq 24(%%rax), %%rdx\n\t"                                                 \
-                       "movq 16(%%rax), %%rsi\n\t"                                                 \
-                       "movq 8(%%rax), %%rdi\n\t"                                                  \
-                       "movq (%%rax), %%rax\n\t" /* target->%rax */                                \
-                       VALGRIND_CALL_NOREDIR_RAX VALGRIND_RESTORE_STACK VALGRIND_CFI_EPILOGUE      \
-                       : /*out*/ "=a"(_res)                                                        \
-                       : /*in*/ "a"(&_argvec[0])__FRAME_POINTER                                    \
-                       : /*trash*/ "cc", "memory", __CALLER_SAVED_REGS, "r14", "r15");             \
-      lval = (__typeof__ (lval))_res;                                                              \
-    }                                                                                              \
-  while (0)
+  {                                                                                                \
+    volatile OrigFn _orig = (orig);                                                                \
+    volatile unsigned long _argvec[7];                                                             \
+    volatile unsigned long _res;                                                                   \
+    _argvec[0] = (unsigned long)_orig.nraddr;                                                      \
+    _argvec[1] = (unsigned long)(arg1);                                                            \
+    _argvec[2] = (unsigned long)(arg2);                                                            \
+    _argvec[3] = (unsigned long)(arg3);                                                            \
+    _argvec[4] = (unsigned long)(arg4);                                                            \
+    _argvec[5] = (unsigned long)(arg5);                                                            \
+    _argvec[6] = (unsigned long)(arg6);                                                            \
+    __asm__ volatile(VALGRIND_CFI_PROLOGUE VALGRIND_ALIGN_STACK                                    \
+                     "subq $128,%%rsp\n\t"                                                         \
+                     "movq 48(%%rax), %%r9\n\t"                                                    \
+                     "movq 40(%%rax), %%r8\n\t"                                                    \
+                     "movq 32(%%rax), %%rcx\n\t"                                                   \
+                     "movq 24(%%rax), %%rdx\n\t"                                                   \
+                     "movq 16(%%rax), %%rsi\n\t"                                                   \
+                     "movq 8(%%rax), %%rdi\n\t"                                                    \
+                     "movq (%%rax), %%rax\n\t" /* target->%rax */                                  \
+                     VALGRIND_CALL_NOREDIR_RAX VALGRIND_RESTORE_STACK VALGRIND_CFI_EPILOGUE        \
+                     : /*out*/ "=a"(_res)                                                          \
+                     : /*in*/ "a"(&_argvec[0])__FRAME_POINTER                                      \
+                     : /*trash*/ "cc", "memory", __CALLER_SAVED_REGS, "r14", "r15");               \
+    lval = (__typeof__(lval))_res;                                                                 \
+  } while (0)
 
 #define CALL_FN_W_7W(lval, orig, arg1, arg2, arg3, arg4, arg5, arg6, arg7)                         \
   do                                                                                               \
-    {                                                                                              \
-      volatile OrigFn _orig = (orig);                                                              \
-      volatile unsigned long _argvec[8];                                                           \
-      volatile unsigned long _res;                                                                 \
-      _argvec[0] = (unsigned long)_orig.nraddr;                                                    \
-      _argvec[1] = (unsigned long)(arg1);                                                          \
-      _argvec[2] = (unsigned long)(arg2);                                                          \
-      _argvec[3] = (unsigned long)(arg3);                                                          \
-      _argvec[4] = (unsigned long)(arg4);                                                          \
-      _argvec[5] = (unsigned long)(arg5);                                                          \
-      _argvec[6] = (unsigned long)(arg6);                                                          \
-      _argvec[7] = (unsigned long)(arg7);                                                          \
-      __asm__ volatile(VALGRIND_CFI_PROLOGUE VALGRIND_ALIGN_STACK                                  \
-                       "subq $136,%%rsp\n\t"                                                       \
-                       "pushq 56(%%rax)\n\t"                                                       \
-                       "movq 48(%%rax), %%r9\n\t"                                                  \
-                       "movq 40(%%rax), %%r8\n\t"                                                  \
-                       "movq 32(%%rax), %%rcx\n\t"                                                 \
-                       "movq 24(%%rax), %%rdx\n\t"                                                 \
-                       "movq 16(%%rax), %%rsi\n\t"                                                 \
-                       "movq 8(%%rax), %%rdi\n\t"                                                  \
-                       "movq (%%rax), %%rax\n\t" /* target->%rax */                                \
-                       VALGRIND_CALL_NOREDIR_RAX VALGRIND_RESTORE_STACK VALGRIND_CFI_EPILOGUE      \
-                       : /*out*/ "=a"(_res)                                                        \
-                       : /*in*/ "a"(&_argvec[0])__FRAME_POINTER                                    \
-                       : /*trash*/ "cc", "memory", __CALLER_SAVED_REGS, "r14", "r15");             \
-      lval = (__typeof__ (lval))_res;                                                              \
-    }                                                                                              \
-  while (0)
+  {                                                                                                \
+    volatile OrigFn _orig = (orig);                                                                \
+    volatile unsigned long _argvec[8];                                                             \
+    volatile unsigned long _res;                                                                   \
+    _argvec[0] = (unsigned long)_orig.nraddr;                                                      \
+    _argvec[1] = (unsigned long)(arg1);                                                            \
+    _argvec[2] = (unsigned long)(arg2);                                                            \
+    _argvec[3] = (unsigned long)(arg3);                                                            \
+    _argvec[4] = (unsigned long)(arg4);                                                            \
+    _argvec[5] = (unsigned long)(arg5);                                                            \
+    _argvec[6] = (unsigned long)(arg6);                                                            \
+    _argvec[7] = (unsigned long)(arg7);                                                            \
+    __asm__ volatile(VALGRIND_CFI_PROLOGUE VALGRIND_ALIGN_STACK                                    \
+                     "subq $136,%%rsp\n\t"                                                         \
+                     "pushq 56(%%rax)\n\t"                                                         \
+                     "movq 48(%%rax), %%r9\n\t"                                                    \
+                     "movq 40(%%rax), %%r8\n\t"                                                    \
+                     "movq 32(%%rax), %%rcx\n\t"                                                   \
+                     "movq 24(%%rax), %%rdx\n\t"                                                   \
+                     "movq 16(%%rax), %%rsi\n\t"                                                   \
+                     "movq 8(%%rax), %%rdi\n\t"                                                    \
+                     "movq (%%rax), %%rax\n\t" /* target->%rax */                                  \
+                     VALGRIND_CALL_NOREDIR_RAX VALGRIND_RESTORE_STACK VALGRIND_CFI_EPILOGUE        \
+                     : /*out*/ "=a"(_res)                                                          \
+                     : /*in*/ "a"(&_argvec[0])__FRAME_POINTER                                      \
+                     : /*trash*/ "cc", "memory", __CALLER_SAVED_REGS, "r14", "r15");               \
+    lval = (__typeof__(lval))_res;                                                                 \
+  } while (0)
 
 #define CALL_FN_W_8W(lval, orig, arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8)                   \
   do                                                                                               \
-    {                                                                                              \
-      volatile OrigFn _orig = (orig);                                                              \
-      volatile unsigned long _argvec[9];                                                           \
-      volatile unsigned long _res;                                                                 \
-      _argvec[0] = (unsigned long)_orig.nraddr;                                                    \
-      _argvec[1] = (unsigned long)(arg1);                                                          \
-      _argvec[2] = (unsigned long)(arg2);                                                          \
-      _argvec[3] = (unsigned long)(arg3);                                                          \
-      _argvec[4] = (unsigned long)(arg4);                                                          \
-      _argvec[5] = (unsigned long)(arg5);                                                          \
-      _argvec[6] = (unsigned long)(arg6);                                                          \
-      _argvec[7] = (unsigned long)(arg7);                                                          \
-      _argvec[8] = (unsigned long)(arg8);                                                          \
-      __asm__ volatile(VALGRIND_CFI_PROLOGUE VALGRIND_ALIGN_STACK                                  \
-                       "subq $128,%%rsp\n\t"                                                       \
-                       "pushq 64(%%rax)\n\t"                                                       \
-                       "pushq 56(%%rax)\n\t"                                                       \
-                       "movq 48(%%rax), %%r9\n\t"                                                  \
-                       "movq 40(%%rax), %%r8\n\t"                                                  \
-                       "movq 32(%%rax), %%rcx\n\t"                                                 \
-                       "movq 24(%%rax), %%rdx\n\t"                                                 \
-                       "movq 16(%%rax), %%rsi\n\t"                                                 \
-                       "movq 8(%%rax), %%rdi\n\t"                                                  \
-                       "movq (%%rax), %%rax\n\t" /* target->%rax */                                \
-                       VALGRIND_CALL_NOREDIR_RAX VALGRIND_RESTORE_STACK VALGRIND_CFI_EPILOGUE      \
-                       : /*out*/ "=a"(_res)                                                        \
-                       : /*in*/ "a"(&_argvec[0])__FRAME_POINTER                                    \
-                       : /*trash*/ "cc", "memory", __CALLER_SAVED_REGS, "r14", "r15");             \
-      lval = (__typeof__ (lval))_res;                                                              \
-    }                                                                                              \
-  while (0)
+  {                                                                                                \
+    volatile OrigFn _orig = (orig);                                                                \
+    volatile unsigned long _argvec[9];                                                             \
+    volatile unsigned long _res;                                                                   \
+    _argvec[0] = (unsigned long)_orig.nraddr;                                                      \
+    _argvec[1] = (unsigned long)(arg1);                                                            \
+    _argvec[2] = (unsigned long)(arg2);                                                            \
+    _argvec[3] = (unsigned long)(arg3);                                                            \
+    _argvec[4] = (unsigned long)(arg4);                                                            \
+    _argvec[5] = (unsigned long)(arg5);                                                            \
+    _argvec[6] = (unsigned long)(arg6);                                                            \
+    _argvec[7] = (unsigned long)(arg7);                                                            \
+    _argvec[8] = (unsigned long)(arg8);                                                            \
+    __asm__ volatile(VALGRIND_CFI_PROLOGUE VALGRIND_ALIGN_STACK                                    \
+                     "subq $128,%%rsp\n\t"                                                         \
+                     "pushq 64(%%rax)\n\t"                                                         \
+                     "pushq 56(%%rax)\n\t"                                                         \
+                     "movq 48(%%rax), %%r9\n\t"                                                    \
+                     "movq 40(%%rax), %%r8\n\t"                                                    \
+                     "movq 32(%%rax), %%rcx\n\t"                                                   \
+                     "movq 24(%%rax), %%rdx\n\t"                                                   \
+                     "movq 16(%%rax), %%rsi\n\t"                                                   \
+                     "movq 8(%%rax), %%rdi\n\t"                                                    \
+                     "movq (%%rax), %%rax\n\t" /* target->%rax */                                  \
+                     VALGRIND_CALL_NOREDIR_RAX VALGRIND_RESTORE_STACK VALGRIND_CFI_EPILOGUE        \
+                     : /*out*/ "=a"(_res)                                                          \
+                     : /*in*/ "a"(&_argvec[0])__FRAME_POINTER                                      \
+                     : /*trash*/ "cc", "memory", __CALLER_SAVED_REGS, "r14", "r15");               \
+    lval = (__typeof__(lval))_res;                                                                 \
+  } while (0)
 
 #define CALL_FN_W_9W(lval, orig, arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8, arg9)             \
   do                                                                                               \
-    {                                                                                              \
-      volatile OrigFn _orig = (orig);                                                              \
-      volatile unsigned long _argvec[10];                                                          \
-      volatile unsigned long _res;                                                                 \
-      _argvec[0] = (unsigned long)_orig.nraddr;                                                    \
-      _argvec[1] = (unsigned long)(arg1);                                                          \
-      _argvec[2] = (unsigned long)(arg2);                                                          \
-      _argvec[3] = (unsigned long)(arg3);                                                          \
-      _argvec[4] = (unsigned long)(arg4);                                                          \
-      _argvec[5] = (unsigned long)(arg5);                                                          \
-      _argvec[6] = (unsigned long)(arg6);                                                          \
-      _argvec[7] = (unsigned long)(arg7);                                                          \
-      _argvec[8] = (unsigned long)(arg8);                                                          \
-      _argvec[9] = (unsigned long)(arg9);                                                          \
-      __asm__ volatile(VALGRIND_CFI_PROLOGUE VALGRIND_ALIGN_STACK                                  \
-                       "subq $136,%%rsp\n\t"                                                       \
-                       "pushq 72(%%rax)\n\t"                                                       \
-                       "pushq 64(%%rax)\n\t"                                                       \
-                       "pushq 56(%%rax)\n\t"                                                       \
-                       "movq 48(%%rax), %%r9\n\t"                                                  \
-                       "movq 40(%%rax), %%r8\n\t"                                                  \
-                       "movq 32(%%rax), %%rcx\n\t"                                                 \
-                       "movq 24(%%rax), %%rdx\n\t"                                                 \
-                       "movq 16(%%rax), %%rsi\n\t"                                                 \
-                       "movq 8(%%rax), %%rdi\n\t"                                                  \
-                       "movq (%%rax), %%rax\n\t" /* target->%rax */                                \
-                       VALGRIND_CALL_NOREDIR_RAX VALGRIND_RESTORE_STACK VALGRIND_CFI_EPILOGUE      \
-                       : /*out*/ "=a"(_res)                                                        \
-                       : /*in*/ "a"(&_argvec[0])__FRAME_POINTER                                    \
-                       : /*trash*/ "cc", "memory", __CALLER_SAVED_REGS, "r14", "r15");             \
-      lval = (__typeof__ (lval))_res;                                                              \
-    }                                                                                              \
-  while (0)
+  {                                                                                                \
+    volatile OrigFn _orig = (orig);                                                                \
+    volatile unsigned long _argvec[10];                                                            \
+    volatile unsigned long _res;                                                                   \
+    _argvec[0] = (unsigned long)_orig.nraddr;                                                      \
+    _argvec[1] = (unsigned long)(arg1);                                                            \
+    _argvec[2] = (unsigned long)(arg2);                                                            \
+    _argvec[3] = (unsigned long)(arg3);                                                            \
+    _argvec[4] = (unsigned long)(arg4);                                                            \
+    _argvec[5] = (unsigned long)(arg5);                                                            \
+    _argvec[6] = (unsigned long)(arg6);                                                            \
+    _argvec[7] = (unsigned long)(arg7);                                                            \
+    _argvec[8] = (unsigned long)(arg8);                                                            \
+    _argvec[9] = (unsigned long)(arg9);                                                            \
+    __asm__ volatile(VALGRIND_CFI_PROLOGUE VALGRIND_ALIGN_STACK                                    \
+                     "subq $136,%%rsp\n\t"                                                         \
+                     "pushq 72(%%rax)\n\t"                                                         \
+                     "pushq 64(%%rax)\n\t"                                                         \
+                     "pushq 56(%%rax)\n\t"                                                         \
+                     "movq 48(%%rax), %%r9\n\t"                                                    \
+                     "movq 40(%%rax), %%r8\n\t"                                                    \
+                     "movq 32(%%rax), %%rcx\n\t"                                                   \
+                     "movq 24(%%rax), %%rdx\n\t"                                                   \
+                     "movq 16(%%rax), %%rsi\n\t"                                                   \
+                     "movq 8(%%rax), %%rdi\n\t"                                                    \
+                     "movq (%%rax), %%rax\n\t" /* target->%rax */                                  \
+                     VALGRIND_CALL_NOREDIR_RAX VALGRIND_RESTORE_STACK VALGRIND_CFI_EPILOGUE        \
+                     : /*out*/ "=a"(_res)                                                          \
+                     : /*in*/ "a"(&_argvec[0])__FRAME_POINTER                                      \
+                     : /*trash*/ "cc", "memory", __CALLER_SAVED_REGS, "r14", "r15");               \
+    lval = (__typeof__(lval))_res;                                                                 \
+  } while (0)
 
 #define CALL_FN_W_10W(lval, orig, arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8, arg9, arg10)     \
   do                                                                                               \
-    {                                                                                              \
-      volatile OrigFn _orig = (orig);                                                              \
-      volatile unsigned long _argvec[11];                                                          \
-      volatile unsigned long _res;                                                                 \
-      _argvec[0] = (unsigned long)_orig.nraddr;                                                    \
-      _argvec[1] = (unsigned long)(arg1);                                                          \
-      _argvec[2] = (unsigned long)(arg2);                                                          \
-      _argvec[3] = (unsigned long)(arg3);                                                          \
-      _argvec[4] = (unsigned long)(arg4);                                                          \
-      _argvec[5] = (unsigned long)(arg5);                                                          \
-      _argvec[6] = (unsigned long)(arg6);                                                          \
-      _argvec[7] = (unsigned long)(arg7);                                                          \
-      _argvec[8] = (unsigned long)(arg8);                                                          \
-      _argvec[9] = (unsigned long)(arg9);                                                          \
-      _argvec[10] = (unsigned long)(arg10);                                                        \
-      __asm__ volatile(VALGRIND_CFI_PROLOGUE VALGRIND_ALIGN_STACK                                  \
-                       "subq $128,%%rsp\n\t"                                                       \
-                       "pushq 80(%%rax)\n\t"                                                       \
-                       "pushq 72(%%rax)\n\t"                                                       \
-                       "pushq 64(%%rax)\n\t"                                                       \
-                       "pushq 56(%%rax)\n\t"                                                       \
-                       "movq 48(%%rax), %%r9\n\t"                                                  \
-                       "movq 40(%%rax), %%r8\n\t"                                                  \
-                       "movq 32(%%rax), %%rcx\n\t"                                                 \
-                       "movq 24(%%rax), %%rdx\n\t"                                                 \
-                       "movq 16(%%rax), %%rsi\n\t"                                                 \
-                       "movq 8(%%rax), %%rdi\n\t"                                                  \
-                       "movq (%%rax), %%rax\n\t" /* target->%rax */                                \
-                       VALGRIND_CALL_NOREDIR_RAX VALGRIND_RESTORE_STACK VALGRIND_CFI_EPILOGUE      \
-                       : /*out*/ "=a"(_res)                                                        \
-                       : /*in*/ "a"(&_argvec[0])__FRAME_POINTER                                    \
-                       : /*trash*/ "cc", "memory", __CALLER_SAVED_REGS, "r14", "r15");             \
-      lval = (__typeof__ (lval))_res;                                                              \
-    }                                                                                              \
-  while (0)
+  {                                                                                                \
+    volatile OrigFn _orig = (orig);                                                                \
+    volatile unsigned long _argvec[11];                                                            \
+    volatile unsigned long _res;                                                                   \
+    _argvec[0] = (unsigned long)_orig.nraddr;                                                      \
+    _argvec[1] = (unsigned long)(arg1);                                                            \
+    _argvec[2] = (unsigned long)(arg2);                                                            \
+    _argvec[3] = (unsigned long)(arg3);                                                            \
+    _argvec[4] = (unsigned long)(arg4);                                                            \
+    _argvec[5] = (unsigned long)(arg5);                                                            \
+    _argvec[6] = (unsigned long)(arg6);                                                            \
+    _argvec[7] = (unsigned long)(arg7);                                                            \
+    _argvec[8] = (unsigned long)(arg8);                                                            \
+    _argvec[9] = (unsigned long)(arg9);                                                            \
+    _argvec[10] = (unsigned long)(arg10);                                                          \
+    __asm__ volatile(VALGRIND_CFI_PROLOGUE VALGRIND_ALIGN_STACK                                    \
+                     "subq $128,%%rsp\n\t"                                                         \
+                     "pushq 80(%%rax)\n\t"                                                         \
+                     "pushq 72(%%rax)\n\t"                                                         \
+                     "pushq 64(%%rax)\n\t"                                                         \
+                     "pushq 56(%%rax)\n\t"                                                         \
+                     "movq 48(%%rax), %%r9\n\t"                                                    \
+                     "movq 40(%%rax), %%r8\n\t"                                                    \
+                     "movq 32(%%rax), %%rcx\n\t"                                                   \
+                     "movq 24(%%rax), %%rdx\n\t"                                                   \
+                     "movq 16(%%rax), %%rsi\n\t"                                                   \
+                     "movq 8(%%rax), %%rdi\n\t"                                                    \
+                     "movq (%%rax), %%rax\n\t" /* target->%rax */                                  \
+                     VALGRIND_CALL_NOREDIR_RAX VALGRIND_RESTORE_STACK VALGRIND_CFI_EPILOGUE        \
+                     : /*out*/ "=a"(_res)                                                          \
+                     : /*in*/ "a"(&_argvec[0])__FRAME_POINTER                                      \
+                     : /*trash*/ "cc", "memory", __CALLER_SAVED_REGS, "r14", "r15");               \
+    lval = (__typeof__(lval))_res;                                                                 \
+  } while (0)
 
 #define CALL_FN_W_11W(lval,                                                                        \
                       orig,                                                                        \
@@ -1957,43 +1906,42 @@ typedef struct
                       arg10,                                                                       \
                       arg11)                                                                       \
   do                                                                                               \
-    {                                                                                              \
-      volatile OrigFn _orig = (orig);                                                              \
-      volatile unsigned long _argvec[12];                                                          \
-      volatile unsigned long _res;                                                                 \
-      _argvec[0] = (unsigned long)_orig.nraddr;                                                    \
-      _argvec[1] = (unsigned long)(arg1);                                                          \
-      _argvec[2] = (unsigned long)(arg2);                                                          \
-      _argvec[3] = (unsigned long)(arg3);                                                          \
-      _argvec[4] = (unsigned long)(arg4);                                                          \
-      _argvec[5] = (unsigned long)(arg5);                                                          \
-      _argvec[6] = (unsigned long)(arg6);                                                          \
-      _argvec[7] = (unsigned long)(arg7);                                                          \
-      _argvec[8] = (unsigned long)(arg8);                                                          \
-      _argvec[9] = (unsigned long)(arg9);                                                          \
-      _argvec[10] = (unsigned long)(arg10);                                                        \
-      _argvec[11] = (unsigned long)(arg11);                                                        \
-      __asm__ volatile(VALGRIND_CFI_PROLOGUE VALGRIND_ALIGN_STACK                                  \
-                       "subq $136,%%rsp\n\t"                                                       \
-                       "pushq 88(%%rax)\n\t"                                                       \
-                       "pushq 80(%%rax)\n\t"                                                       \
-                       "pushq 72(%%rax)\n\t"                                                       \
-                       "pushq 64(%%rax)\n\t"                                                       \
-                       "pushq 56(%%rax)\n\t"                                                       \
-                       "movq 48(%%rax), %%r9\n\t"                                                  \
-                       "movq 40(%%rax), %%r8\n\t"                                                  \
-                       "movq 32(%%rax), %%rcx\n\t"                                                 \
-                       "movq 24(%%rax), %%rdx\n\t"                                                 \
-                       "movq 16(%%rax), %%rsi\n\t"                                                 \
-                       "movq 8(%%rax), %%rdi\n\t"                                                  \
-                       "movq (%%rax), %%rax\n\t" /* target->%rax */                                \
-                       VALGRIND_CALL_NOREDIR_RAX VALGRIND_RESTORE_STACK VALGRIND_CFI_EPILOGUE      \
-                       : /*out*/ "=a"(_res)                                                        \
-                       : /*in*/ "a"(&_argvec[0])__FRAME_POINTER                                    \
-                       : /*trash*/ "cc", "memory", __CALLER_SAVED_REGS, "r14", "r15");             \
-      lval = (__typeof__ (lval))_res;                                                              \
-    }                                                                                              \
-  while (0)
+  {                                                                                                \
+    volatile OrigFn _orig = (orig);                                                                \
+    volatile unsigned long _argvec[12];                                                            \
+    volatile unsigned long _res;                                                                   \
+    _argvec[0] = (unsigned long)_orig.nraddr;                                                      \
+    _argvec[1] = (unsigned long)(arg1);                                                            \
+    _argvec[2] = (unsigned long)(arg2);                                                            \
+    _argvec[3] = (unsigned long)(arg3);                                                            \
+    _argvec[4] = (unsigned long)(arg4);                                                            \
+    _argvec[5] = (unsigned long)(arg5);                                                            \
+    _argvec[6] = (unsigned long)(arg6);                                                            \
+    _argvec[7] = (unsigned long)(arg7);                                                            \
+    _argvec[8] = (unsigned long)(arg8);                                                            \
+    _argvec[9] = (unsigned long)(arg9);                                                            \
+    _argvec[10] = (unsigned long)(arg10);                                                          \
+    _argvec[11] = (unsigned long)(arg11);                                                          \
+    __asm__ volatile(VALGRIND_CFI_PROLOGUE VALGRIND_ALIGN_STACK                                    \
+                     "subq $136,%%rsp\n\t"                                                         \
+                     "pushq 88(%%rax)\n\t"                                                         \
+                     "pushq 80(%%rax)\n\t"                                                         \
+                     "pushq 72(%%rax)\n\t"                                                         \
+                     "pushq 64(%%rax)\n\t"                                                         \
+                     "pushq 56(%%rax)\n\t"                                                         \
+                     "movq 48(%%rax), %%r9\n\t"                                                    \
+                     "movq 40(%%rax), %%r8\n\t"                                                    \
+                     "movq 32(%%rax), %%rcx\n\t"                                                   \
+                     "movq 24(%%rax), %%rdx\n\t"                                                   \
+                     "movq 16(%%rax), %%rsi\n\t"                                                   \
+                     "movq 8(%%rax), %%rdi\n\t"                                                    \
+                     "movq (%%rax), %%rax\n\t" /* target->%rax */                                  \
+                     VALGRIND_CALL_NOREDIR_RAX VALGRIND_RESTORE_STACK VALGRIND_CFI_EPILOGUE        \
+                     : /*out*/ "=a"(_res)                                                          \
+                     : /*in*/ "a"(&_argvec[0])__FRAME_POINTER                                      \
+                     : /*trash*/ "cc", "memory", __CALLER_SAVED_REGS, "r14", "r15");               \
+    lval = (__typeof__(lval))_res;                                                                 \
+  } while (0)
 
 #define CALL_FN_W_12W(lval,                                                                        \
                       orig,                                                                        \
@@ -2010,45 +1958,44 @@ typedef struct
                       arg11,                                                                       \
                       arg12)                                                                       \
   do                                                                                               \
-    {                                                                                              \
-      volatile OrigFn _orig = (orig);                                                              \
-      volatile unsigned long _argvec[13];                                                          \
-      volatile unsigned long _res;                                                                 \
-      _argvec[0] = (unsigned long)_orig.nraddr;                                                    \
-      _argvec[1] = (unsigned long)(arg1);                                                          \
-      _argvec[2] = (unsigned long)(arg2);                                                          \
-      _argvec[3] = (unsigned long)(arg3);                                                          \
-      _argvec[4] = (unsigned long)(arg4);                                                          \
-      _argvec[5] = (unsigned long)(arg5);                                                          \
-      _argvec[6] = (unsigned long)(arg6);                                                          \
-      _argvec[7] = (unsigned long)(arg7);                                                          \
-      _argvec[8] = (unsigned long)(arg8);                                                          \
-      _argvec[9] = (unsigned long)(arg9);                                                          \
-      _argvec[10] = (unsigned long)(arg10);                                                        \
-      _argvec[11] = (unsigned long)(arg11);                                                        \
-      _argvec[12] = (unsigned long)(arg12);                                                        \
-      __asm__ volatile(VALGRIND_CFI_PROLOGUE VALGRIND_ALIGN_STACK                                  \
-                       "subq $128,%%rsp\n\t"                                                       \
-                       "pushq 96(%%rax)\n\t"                                                       \
-                       "pushq 88(%%rax)\n\t"                                                       \
-                       "pushq 80(%%rax)\n\t"                                                       \
-                       "pushq 72(%%rax)\n\t"                                                       \
-                       "pushq 64(%%rax)\n\t"                                                       \
-                       "pushq 56(%%rax)\n\t"                                                       \
-                       "movq 48(%%rax), %%r9\n\t"                                                  \
-                       "movq 40(%%rax), %%r8\n\t"                                                  \
-                       "movq 32(%%rax), %%rcx\n\t"                                                 \
-                       "movq 24(%%rax), %%rdx\n\t"                                                 \
-                       "movq 16(%%rax), %%rsi\n\t"                                                 \
-                       "movq 8(%%rax), %%rdi\n\t"                                                  \
-                       "movq (%%rax), %%rax\n\t" /* target->%rax */                                \
-                       VALGRIND_CALL_NOREDIR_RAX VALGRIND_RESTORE_STACK VALGRIND_CFI_EPILOGUE      \
-                       : /*out*/ "=a"(_res)                                                        \
-                       : /*in*/ "a"(&_argvec[0])__FRAME_POINTER                                    \
-                       : /*trash*/ "cc", "memory", __CALLER_SAVED_REGS, "r14", "r15");             \
-      lval = (__typeof__ (lval))_res;                                                              \
-    }                                                                                              \
-  while (0)
+  {                                                                                                \
+    volatile OrigFn _orig = (orig);                                                                \
+    volatile unsigned long _argvec[13];                                                            \
+    volatile unsigned long _res;                                                                   \
+    _argvec[0] = (unsigned long)_orig.nraddr;                                                      \
+    _argvec[1] = (unsigned long)(arg1);                                                            \
+    _argvec[2] = (unsigned long)(arg2);                                                            \
+    _argvec[3] = (unsigned long)(arg3);                                                            \
+    _argvec[4] = (unsigned long)(arg4);                                                            \
+    _argvec[5] = (unsigned long)(arg5);                                                            \
+    _argvec[6] = (unsigned long)(arg6);                                                            \
+    _argvec[7] = (unsigned long)(arg7);                                                            \
+    _argvec[8] = (unsigned long)(arg8);                                                            \
+    _argvec[9] = (unsigned long)(arg9);                                                            \
+    _argvec[10] = (unsigned long)(arg10);                                                          \
+    _argvec[11] = (unsigned long)(arg11);                                                          \
+    _argvec[12] = (unsigned long)(arg12);                                                          \
+    __asm__ volatile(VALGRIND_CFI_PROLOGUE VALGRIND_ALIGN_STACK                                    \
+                     "subq $128,%%rsp\n\t"                                                         \
+                     "pushq 96(%%rax)\n\t"                                                         \
+                     "pushq 88(%%rax)\n\t"                                                         \
+                     "pushq 80(%%rax)\n\t"                                                         \
+                     "pushq 72(%%rax)\n\t"                                                         \
+                     "pushq 64(%%rax)\n\t"                                                         \
+                     "pushq 56(%%rax)\n\t"                                                         \
+                     "movq 48(%%rax), %%r9\n\t"                                                    \
+                     "movq 40(%%rax), %%r8\n\t"                                                    \
+                     "movq 32(%%rax), %%rcx\n\t"                                                   \
+                     "movq 24(%%rax), %%rdx\n\t"                                                   \
+                     "movq 16(%%rax), %%rsi\n\t"                                                   \
+                     "movq 8(%%rax), %%rdi\n\t"                                                    \
+                     "movq (%%rax), %%rax\n\t" /* target->%rax */                                  \
+                     VALGRIND_CALL_NOREDIR_RAX VALGRIND_RESTORE_STACK VALGRIND_CFI_EPILOGUE        \
+                     : /*out*/ "=a"(_res)                                                          \
+                     : /*in*/ "a"(&_argvec[0])__FRAME_POINTER                                      \
+                     : /*trash*/ "cc", "memory", __CALLER_SAVED_REGS, "r14", "r15");               \
+    lval = (__typeof__(lval))_res;                                                                 \
+  } while (0)
 
 #endif /* PLAT_amd64_linux || PLAT_amd64_darwin */
 
@@ -2099,305 +2046,294 @@ typedef struct
 
 #define CALL_FN_W_v(lval, orig)                                                                    \
   do                                                                                               \
-    {                                                                                              \
-      volatile OrigFn _orig = (orig);                                                              \
-      volatile unsigned long _argvec[1];                                                           \
-      volatile unsigned long _res;                                                                 \
-      _argvec[0] = (unsigned long)_orig.nraddr;                                                    \
-      __asm__ volatile(VALGRIND_ALIGN_STACK "mr 11,%1\n\t"                                         \
-                                            "lwz 11,0(11)\n\t" /* target->r11 */                   \
-                       VALGRIND_BRANCH_AND_LINK_TO_NOREDIR_R11 VALGRIND_RESTORE_STACK "mr %0,3"    \
-                       : /*out*/ "=r"(_res)                                                        \
-                       : /*in*/ "r"(&_argvec[0])                                                   \
-                       : /*trash*/ "cc", "memory", __CALLER_SAVED_REGS, "r28");                    \
-      lval = (__typeof__ (lval))_res;                                                              \
-    }                                                                                              \
-  while (0)
+  {                                                                                                \
+    volatile OrigFn _orig = (orig);                                                                \
+    volatile unsigned long _argvec[1];                                                             \
+    volatile unsigned long _res;                                                                   \
+    _argvec[0] = (unsigned long)_orig.nraddr;                                                      \
+    __asm__ volatile(VALGRIND_ALIGN_STACK "mr 11,%1\n\t"                                           \
+                                          "lwz 11,0(11)\n\t" /* target->r11 */                     \
+                     VALGRIND_BRANCH_AND_LINK_TO_NOREDIR_R11 VALGRIND_RESTORE_STACK "mr %0,3"      \
+                     : /*out*/ "=r"(_res)                                                          \
+                     : /*in*/ "r"(&_argvec[0])                                                     \
+                     : /*trash*/ "cc", "memory", __CALLER_SAVED_REGS, "r28");                      \
+    lval = (__typeof__(lval))_res;                                                                 \
+  } while (0)
 
 #define CALL_FN_W_W(lval, orig, arg1)                                                              \
   do                                                                                               \
-    {                                                                                              \
-      volatile OrigFn _orig = (orig);                                                              \
-      volatile unsigned long _argvec[2];                                                           \
-      volatile unsigned long _res;                                                                 \
-      _argvec[0] = (unsigned long)_orig.nraddr;                                                    \
-      _argvec[1] = (unsigned long)arg1;                                                            \
-      __asm__ volatile(VALGRIND_ALIGN_STACK "mr 11,%1\n\t"                                         \
-                                            "lwz 3,4(11)\n\t"  /* arg1->r3 */                      \
-                                            "lwz 11,0(11)\n\t" /* target->r11 */                   \
-                       VALGRIND_BRANCH_AND_LINK_TO_NOREDIR_R11 VALGRIND_RESTORE_STACK "mr %0,3"    \
-                       : /*out*/ "=r"(_res)                                                        \
-                       : /*in*/ "r"(&_argvec[0])                                                   \
-                       : /*trash*/ "cc", "memory", __CALLER_SAVED_REGS, "r28");                    \
-      lval = (__typeof__ (lval))_res;                                                              \
-    }                                                                                              \
-  while (0)
+  {                                                                                                \
+    volatile OrigFn _orig = (orig);                                                                \
+    volatile unsigned long _argvec[2];                                                             \
+    volatile unsigned long _res;                                                                   \
+    _argvec[0] = (unsigned long)_orig.nraddr;                                                      \
+    _argvec[1] = (unsigned long)arg1;                                                              \
+    __asm__ volatile(VALGRIND_ALIGN_STACK "mr 11,%1\n\t"                                           \
+                                          "lwz 3,4(11)\n\t"  /* arg1->r3 */                        \
+                                          "lwz 11,0(11)\n\t" /* target->r11 */                     \
+                     VALGRIND_BRANCH_AND_LINK_TO_NOREDIR_R11 VALGRIND_RESTORE_STACK "mr %0,3"      \
+                     : /*out*/ "=r"(_res)                                                          \
+                     : /*in*/ "r"(&_argvec[0])                                                     \
+                     : /*trash*/ "cc", "memory", __CALLER_SAVED_REGS, "r28");                      \
+    lval = (__typeof__(lval))_res;                                                                 \
+  } while (0)
 
 #define CALL_FN_W_WW(lval, orig, arg1, arg2)                                                       \
   do                                                                                               \
-    {                                                                                              \
-      volatile OrigFn _orig = (orig);                                                              \
-      volatile unsigned long _argvec[3];                                                           \
-      volatile unsigned long _res;                                                                 \
-      _argvec[0] = (unsigned long)_orig.nraddr;                                                    \
-      _argvec[1] = (unsigned long)arg1;                                                            \
-      _argvec[2] = (unsigned long)arg2;                                                            \
-      __asm__ volatile(VALGRIND_ALIGN_STACK "mr 11,%1\n\t"                                         \
-                                            "lwz 3,4(11)\n\t" /* arg1->r3 */                       \
-                                            "lwz 4,8(11)\n\t"                                      \
-                                            "lwz 11,0(11)\n\t" /* target->r11 */                   \
-                       VALGRIND_BRANCH_AND_LINK_TO_NOREDIR_R11 VALGRIND_RESTORE_STACK "mr %0,3"    \
-                       : /*out*/ "=r"(_res)                                                        \
-                       : /*in*/ "r"(&_argvec[0])                                                   \
-                       : /*trash*/ "cc", "memory", __CALLER_SAVED_REGS, "r28");                    \
-      lval = (__typeof__ (lval))_res;                                                              \
-    }                                                                                              \
-  while (0)
+  {                                                                                                \
+    volatile OrigFn _orig = (orig);                                                                \
+    volatile unsigned long _argvec[3];                                                             \
+    volatile unsigned long _res;                                                                   \
+    _argvec[0] = (unsigned long)_orig.nraddr;                                                      \
+    _argvec[1] = (unsigned long)arg1;                                                              \
+    _argvec[2] = (unsigned long)arg2;                                                              \
+    __asm__ volatile(VALGRIND_ALIGN_STACK "mr 11,%1\n\t"                                           \
+                                          "lwz 3,4(11)\n\t" /* arg1->r3 */                         \
+                                          "lwz 4,8(11)\n\t"                                        \
+                                          "lwz 11,0(11)\n\t" /* target->r11 */                     \
+                     VALGRIND_BRANCH_AND_LINK_TO_NOREDIR_R11 VALGRIND_RESTORE_STACK "mr %0,3"      \
+                     : /*out*/ "=r"(_res)                                                          \
+                     : /*in*/ "r"(&_argvec[0])                                                     \
+                     : /*trash*/ "cc", "memory", __CALLER_SAVED_REGS, "r28");                      \
+    lval = (__typeof__(lval))_res;                                                                 \
+  } while (0)
 
 #define CALL_FN_W_WWW(lval, orig, arg1, arg2, arg3)                                                \
   do                                                                                               \
-    {                                                                                              \
-      volatile OrigFn _orig = (orig);                                                              \
-      volatile unsigned long _argvec[4];                                                           \
-      volatile unsigned long _res;                                                                 \
-      _argvec[0] = (unsigned long)_orig.nraddr;                                                    \
-      _argvec[1] = (unsigned long)arg1;                                                            \
-      _argvec[2] = (unsigned long)arg2;                                                            \
-      _argvec[3] = (unsigned long)arg3;                                                            \
-      __asm__ volatile(VALGRIND_ALIGN_STACK "mr 11,%1\n\t"                                         \
-                                            "lwz 3,4(11)\n\t" /* arg1->r3 */                       \
-                                            "lwz 4,8(11)\n\t"                                      \
-                                            "lwz 5,12(11)\n\t"                                     \
-                                            "lwz 11,0(11)\n\t" /* target->r11 */                   \
-                       VALGRIND_BRANCH_AND_LINK_TO_NOREDIR_R11 VALGRIND_RESTORE_STACK "mr %0,3"    \
-                       : /*out*/ "=r"(_res)                                                        \
-                       : /*in*/ "r"(&_argvec[0])                                                   \
-                       : /*trash*/ "cc", "memory", __CALLER_SAVED_REGS, "r28");                    \
-      lval = (__typeof__ (lval))_res;                                                              \
-    }                                                                                              \
-  while (0)
+  {                                                                                                \
+    volatile OrigFn _orig = (orig);                                                                \
+    volatile unsigned long _argvec[4];                                                             \
+    volatile unsigned long _res;                                                                   \
+    _argvec[0] = (unsigned long)_orig.nraddr;                                                      \
+    _argvec[1] = (unsigned long)arg1;                                                              \
+    _argvec[2] = (unsigned long)arg2;                                                              \
+    _argvec[3] = (unsigned long)arg3;                                                              \
+    __asm__ volatile(VALGRIND_ALIGN_STACK "mr 11,%1\n\t"                                           \
+                                          "lwz 3,4(11)\n\t" /* arg1->r3 */                         \
+                                          "lwz 4,8(11)\n\t"                                        \
+                                          "lwz 5,12(11)\n\t"                                       \
+                                          "lwz 11,0(11)\n\t" /* target->r11 */                     \
+                     VALGRIND_BRANCH_AND_LINK_TO_NOREDIR_R11 VALGRIND_RESTORE_STACK "mr %0,3"      \
+                     : /*out*/ "=r"(_res)                                                          \
+                     : /*in*/ "r"(&_argvec[0])                                                     \
+                     : /*trash*/ "cc", "memory", __CALLER_SAVED_REGS, "r28");                      \
+    lval = (__typeof__(lval))_res;                                                                 \
+  } while (0)
 
 #define CALL_FN_W_WWWW(lval, orig, arg1, arg2, arg3, arg4)                                         \
   do                                                                                               \
-    {                                                                                              \
-      volatile OrigFn _orig = (orig);                                                              \
-      volatile unsigned long _argvec[5];                                                           \
-      volatile unsigned long _res;                                                                 \
-      _argvec[0] = (unsigned long)_orig.nraddr;                                                    \
-      _argvec[1] = (unsigned long)arg1;                                                            \
-      _argvec[2] = (unsigned long)arg2;                                                            \
-      _argvec[3] = (unsigned long)arg3;                                                            \
-      _argvec[4] = (unsigned long)arg4;                                                            \
-      __asm__ volatile(VALGRIND_ALIGN_STACK "mr 11,%1\n\t"                                         \
-                                            "lwz 3,4(11)\n\t" /* arg1->r3 */                       \
-                                            "lwz 4,8(11)\n\t"                                      \
-                                            "lwz 5,12(11)\n\t"                                     \
-                                            "lwz 6,16(11)\n\t" /* arg4->r6 */                      \
-                                            "lwz 11,0(11)\n\t" /* target->r11 */                   \
-                       VALGRIND_BRANCH_AND_LINK_TO_NOREDIR_R11 VALGRIND_RESTORE_STACK "mr %0,3"    \
-                       : /*out*/ "=r"(_res)                                                        \
-                       : /*in*/ "r"(&_argvec[0])                                                   \
-                       : /*trash*/ "cc", "memory", __CALLER_SAVED_REGS, "r28");                    \
-      lval = (__typeof__ (lval))_res;                                                              \
-    }                                                                                              \
-  while (0)
+  {                                                                                                \
+    volatile OrigFn _orig = (orig);                                                                \
+    volatile unsigned long _argvec[5];                                                             \
+    volatile unsigned long _res;                                                                   \
+    _argvec[0] = (unsigned long)_orig.nraddr;                                                      \
+    _argvec[1] = (unsigned long)arg1;                                                              \
+    _argvec[2] = (unsigned long)arg2;                                                              \
+    _argvec[3] = (unsigned long)arg3;                                                              \
+    _argvec[4] = (unsigned long)arg4;                                                              \
+    __asm__ volatile(VALGRIND_ALIGN_STACK "mr 11,%1\n\t"                                           \
+                                          "lwz 3,4(11)\n\t" /* arg1->r3 */                         \
+                                          "lwz 4,8(11)\n\t"                                        \
+                                          "lwz 5,12(11)\n\t"                                       \
+                                          "lwz 6,16(11)\n\t" /* arg4->r6 */                        \
+                                          "lwz 11,0(11)\n\t" /* target->r11 */                     \
+                     VALGRIND_BRANCH_AND_LINK_TO_NOREDIR_R11 VALGRIND_RESTORE_STACK "mr %0,3"      \
+                     : /*out*/ "=r"(_res)                                                          \
+                     : /*in*/ "r"(&_argvec[0])                                                     \
+                     : /*trash*/ "cc", "memory", __CALLER_SAVED_REGS, "r28");                      \
+    lval = (__typeof__(lval))_res;                                                                 \
+  } while (0)
 
 #define CALL_FN_W_5W(lval, orig, arg1, arg2, arg3, arg4, arg5)                                     \
   do                                                                                               \
-    {                                                                                              \
-      volatile OrigFn _orig = (orig);                                                              \
-      volatile unsigned long _argvec[6];                                                           \
-      volatile unsigned long _res;                                                                 \
-      _argvec[0] = (unsigned long)_orig.nraddr;                                                    \
-      _argvec[1] = (unsigned long)arg1;                                                            \
-      _argvec[2] = (unsigned long)arg2;                                                            \
-      _argvec[3] = (unsigned long)arg3;                                                            \
-      _argvec[4] = (unsigned long)arg4;                                                            \
-      _argvec[5] = (unsigned long)arg5;                                                            \
-      __asm__ volatile(VALGRIND_ALIGN_STACK "mr 11,%1\n\t"                                         \
-                                            "lwz 3,4(11)\n\t" /* arg1->r3 */                       \
-                                            "lwz 4,8(11)\n\t"                                      \
-                                            "lwz 5,12(11)\n\t"                                     \
-                                            "lwz 6,16(11)\n\t" /* arg4->r6 */                      \
-                                            "lwz 7,20(11)\n\t"                                     \
-                                            "lwz 11,0(11)\n\t" /* target->r11 */                   \
-                       VALGRIND_BRANCH_AND_LINK_TO_NOREDIR_R11 VALGRIND_RESTORE_STACK "mr %0,3"    \
-                       : /*out*/ "=r"(_res)                                                        \
-                       : /*in*/ "r"(&_argvec[0])                                                   \
-                       : /*trash*/ "cc", "memory", __CALLER_SAVED_REGS, "r28");                    \
-      lval = (__typeof__ (lval))_res;                                                              \
-    }                                                                                              \
-  while (0)
+  {                                                                                                \
+    volatile OrigFn _orig = (orig);                                                                \
+    volatile unsigned long _argvec[6];                                                             \
+    volatile unsigned long _res;                                                                   \
+    _argvec[0] = (unsigned long)_orig.nraddr;                                                      \
+    _argvec[1] = (unsigned long)arg1;                                                              \
+    _argvec[2] = (unsigned long)arg2;                                                              \
+    _argvec[3] = (unsigned long)arg3;                                                              \
+    _argvec[4] = (unsigned long)arg4;                                                              \
+    _argvec[5] = (unsigned long)arg5;                                                              \
+    __asm__ volatile(VALGRIND_ALIGN_STACK "mr 11,%1\n\t"                                           \
+                                          "lwz 3,4(11)\n\t" /* arg1->r3 */                         \
+                                          "lwz 4,8(11)\n\t"                                        \
+                                          "lwz 5,12(11)\n\t"                                       \
+                                          "lwz 6,16(11)\n\t" /* arg4->r6 */                        \
+                                          "lwz 7,20(11)\n\t"                                       \
+                                          "lwz 11,0(11)\n\t" /* target->r11 */                     \
+                     VALGRIND_BRANCH_AND_LINK_TO_NOREDIR_R11 VALGRIND_RESTORE_STACK "mr %0,3"      \
+                     : /*out*/ "=r"(_res)                                                          \
+                     : /*in*/ "r"(&_argvec[0])                                                     \
+                     : /*trash*/ "cc", "memory", __CALLER_SAVED_REGS, "r28");                      \
+    lval = (__typeof__(lval))_res;                                                                 \
+  } while (0)
 
 #define CALL_FN_W_6W(lval, orig, arg1, arg2, arg3, arg4, arg5, arg6)                               \
   do                                                                                               \
-    {                                                                                              \
-      volatile OrigFn _orig = (orig);                                                              \
-      volatile unsigned long _argvec[7];                                                           \
-      volatile unsigned long _res;                                                                 \
-      _argvec[0] = (unsigned long)_orig.nraddr;                                                    \
-      _argvec[1] = (unsigned long)arg1;                                                            \
-      _argvec[2] = (unsigned long)arg2;                                                            \
-      _argvec[3] = (unsigned long)arg3;                                                            \
-      _argvec[4] = (unsigned long)arg4;                                                            \
-      _argvec[5] = (unsigned long)arg5;                                                            \
-      _argvec[6] = (unsigned long)arg6;                                                            \
-      __asm__ volatile(VALGRIND_ALIGN_STACK "mr 11,%1\n\t"                                         \
-                                            "lwz 3,4(11)\n\t" /* arg1->r3 */                       \
-                                            "lwz 4,8(11)\n\t"                                      \
-                                            "lwz 5,12(11)\n\t"                                     \
-                                            "lwz 6,16(11)\n\t" /* arg4->r6 */                      \
-                                            "lwz 7,20(11)\n\t"                                     \
-                                            "lwz 8,24(11)\n\t"                                     \
-                                            "lwz 11,0(11)\n\t" /* target->r11 */                   \
-                       VALGRIND_BRANCH_AND_LINK_TO_NOREDIR_R11 VALGRIND_RESTORE_STACK "mr %0,3"    \
-                       : /*out*/ "=r"(_res)                                                        \
-                       : /*in*/ "r"(&_argvec[0])                                                   \
-                       : /*trash*/ "cc", "memory", __CALLER_SAVED_REGS, "r28");                    \
-      lval = (__typeof__ (lval))_res;                                                              \
-    }                                                                                              \
-  while (0)
+  {                                                                                                \
+    volatile OrigFn _orig = (orig);                                                                \
+    volatile unsigned long _argvec[7];                                                             \
+    volatile unsigned long _res;                                                                   \
+    _argvec[0] = (unsigned long)_orig.nraddr;                                                      \
+    _argvec[1] = (unsigned long)arg1;                                                              \
+    _argvec[2] = (unsigned long)arg2;                                                              \
+    _argvec[3] = (unsigned long)arg3;                                                              \
+    _argvec[4] = (unsigned long)arg4;                                                              \
+    _argvec[5] = (unsigned long)arg5;                                                              \
+    _argvec[6] = (unsigned long)arg6;                                                              \
+    __asm__ volatile(VALGRIND_ALIGN_STACK "mr 11,%1\n\t"                                           \
+                                          "lwz 3,4(11)\n\t" /* arg1->r3 */                         \
+                                          "lwz 4,8(11)\n\t"                                        \
+                                          "lwz 5,12(11)\n\t"                                       \
+                                          "lwz 6,16(11)\n\t" /* arg4->r6 */                        \
+                                          "lwz 7,20(11)\n\t"                                       \
+                                          "lwz 8,24(11)\n\t"                                       \
+                                          "lwz 11,0(11)\n\t" /* target->r11 */                     \
+                     VALGRIND_BRANCH_AND_LINK_TO_NOREDIR_R11 VALGRIND_RESTORE_STACK "mr %0,3"      \
+                     : /*out*/ "=r"(_res)                                                          \
+                     : /*in*/ "r"(&_argvec[0])                                                     \
+                     : /*trash*/ "cc", "memory", __CALLER_SAVED_REGS, "r28");                      \
+    lval = (__typeof__(lval))_res;                                                                 \
+  } while (0)
 
 #define CALL_FN_W_7W(lval, orig, arg1, arg2, arg3, arg4, arg5, arg6, arg7)                         \
   do                                                                                               \
-    {                                                                                              \
-      volatile OrigFn _orig = (orig);                                                              \
-      volatile unsigned long _argvec[8];                                                           \
-      volatile unsigned long _res;                                                                 \
-      _argvec[0] = (unsigned long)_orig.nraddr;                                                    \
-      _argvec[1] = (unsigned long)arg1;                                                            \
-      _argvec[2] = (unsigned long)arg2;                                                            \
-      _argvec[3] = (unsigned long)arg3;                                                            \
-      _argvec[4] = (unsigned long)arg4;                                                            \
-      _argvec[5] = (unsigned long)arg5;                                                            \
-      _argvec[6] = (unsigned long)arg6;                                                            \
-      _argvec[7] = (unsigned long)arg7;                                                            \
-      __asm__ volatile(VALGRIND_ALIGN_STACK "mr 11,%1\n\t"                                         \
-                                            "lwz 3,4(11)\n\t" /* arg1->r3 */                       \
-                                            "lwz 4,8(11)\n\t"                                      \
-                                            "lwz 5,12(11)\n\t"                                     \
-                                            "lwz 6,16(11)\n\t" /* arg4->r6 */                      \
-                                            "lwz 7,20(11)\n\t"                                     \
-                                            "lwz 8,24(11)\n\t"                                     \
-                                            "lwz 9,28(11)\n\t"                                     \
-                                            "lwz 11,0(11)\n\t" /* target->r11 */                   \
-                       VALGRIND_BRANCH_AND_LINK_TO_NOREDIR_R11 VALGRIND_RESTORE_STACK "mr %0,3"    \
-                       : /*out*/ "=r"(_res)                                                        \
-                       : /*in*/ "r"(&_argvec[0])                                                   \
-                       : /*trash*/ "cc", "memory", __CALLER_SAVED_REGS, "r28");                    \
-      lval = (__typeof__ (lval))_res;                                                              \
-    }                                                                                              \
-  while (0)
+  {                                                                                                \
+    volatile OrigFn _orig = (orig);                                                                \
+    volatile unsigned long _argvec[8];                                                             \
+    volatile unsigned long _res;                                                                   \
+    _argvec[0] = (unsigned long)_orig.nraddr;                                                      \
+    _argvec[1] = (unsigned long)arg1;                                                              \
+    _argvec[2] = (unsigned long)arg2;                                                              \
+    _argvec[3] = (unsigned long)arg3;                                                              \
+    _argvec[4] = (unsigned long)arg4;                                                              \
+    _argvec[5] = (unsigned long)arg5;                                                              \
+    _argvec[6] = (unsigned long)arg6;                                                              \
+    _argvec[7] = (unsigned long)arg7;                                                              \
+    __asm__ volatile(VALGRIND_ALIGN_STACK "mr 11,%1\n\t"                                           \
+                                          "lwz 3,4(11)\n\t" /* arg1->r3 */                         \
+                                          "lwz 4,8(11)\n\t"                                        \
+                                          "lwz 5,12(11)\n\t"                                       \
+                                          "lwz 6,16(11)\n\t" /* arg4->r6 */                        \
+                                          "lwz 7,20(11)\n\t"                                       \
+                                          "lwz 8,24(11)\n\t"                                       \
+                                          "lwz 9,28(11)\n\t"                                       \
+                                          "lwz 11,0(11)\n\t" /* target->r11 */                     \
+                     VALGRIND_BRANCH_AND_LINK_TO_NOREDIR_R11 VALGRIND_RESTORE_STACK "mr %0,3"      \
+                     : /*out*/ "=r"(_res)                                                          \
+                     : /*in*/ "r"(&_argvec[0])                                                     \
+                     : /*trash*/ "cc", "memory", __CALLER_SAVED_REGS, "r28");                      \
+    lval = (__typeof__(lval))_res;                                                                 \
+  } while (0)
 
 #define CALL_FN_W_8W(lval, orig, arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8)                   \
   do                                                                                               \
-    {                                                                                              \
-      volatile OrigFn _orig = (orig);                                                              \
-      volatile unsigned long _argvec[9];                                                           \
-      volatile unsigned long _res;                                                                 \
-      _argvec[0] = (unsigned long)_orig.nraddr;                                                    \
-      _argvec[1] = (unsigned long)arg1;                                                            \
-      _argvec[2] = (unsigned long)arg2;                                                            \
-      _argvec[3] = (unsigned long)arg3;                                                            \
-      _argvec[4] = (unsigned long)arg4;                                                            \
-      _argvec[5] = (unsigned long)arg5;                                                            \
-      _argvec[6] = (unsigned long)arg6;                                                            \
-      _argvec[7] = (unsigned long)arg7;                                                            \
-      _argvec[8] = (unsigned long)arg8;                                                            \
-      __asm__ volatile(VALGRIND_ALIGN_STACK "mr 11,%1\n\t"                                         \
-                                            "lwz 3,4(11)\n\t" /* arg1->r3 */                       \
-                                            "lwz 4,8(11)\n\t"                                      \
-                                            "lwz 5,12(11)\n\t"                                     \
-                                            "lwz 6,16(11)\n\t" /* arg4->r6 */                      \
-                                            "lwz 7,20(11)\n\t"                                     \
-                                            "lwz 8,24(11)\n\t"                                     \
-                                            "lwz 9,28(11)\n\t"                                     \
-                                            "lwz 10,32(11)\n\t" /* arg8->r10 */                    \
-                                            "lwz 11,0(11)\n\t"  /* target->r11 */                  \
-                       VALGRIND_BRANCH_AND_LINK_TO_NOREDIR_R11 VALGRIND_RESTORE_STACK "mr %0,3"    \
-                       : /*out*/ "=r"(_res)                                                        \
-                       : /*in*/ "r"(&_argvec[0])                                                   \
-                       : /*trash*/ "cc", "memory", __CALLER_SAVED_REGS, "r28");                    \
-      lval = (__typeof__ (lval))_res;                                                              \
-    }                                                                                              \
-  while (0)
+  {                                                                                                \
+    volatile OrigFn _orig = (orig);                                                                \
+    volatile unsigned long _argvec[9];                                                             \
+    volatile unsigned long _res;                                                                   \
+    _argvec[0] = (unsigned long)_orig.nraddr;                                                      \
+    _argvec[1] = (unsigned long)arg1;                                                              \
+    _argvec[2] = (unsigned long)arg2;                                                              \
+    _argvec[3] = (unsigned long)arg3;                                                              \
+    _argvec[4] = (unsigned long)arg4;                                                              \
+    _argvec[5] = (unsigned long)arg5;                                                              \
+    _argvec[6] = (unsigned long)arg6;                                                              \
+    _argvec[7] = (unsigned long)arg7;                                                              \
+    _argvec[8] = (unsigned long)arg8;                                                              \
+    __asm__ volatile(VALGRIND_ALIGN_STACK "mr 11,%1\n\t"                                           \
+                                          "lwz 3,4(11)\n\t" /* arg1->r3 */                         \
+                                          "lwz 4,8(11)\n\t"                                        \
+                                          "lwz 5,12(11)\n\t"                                       \
+                                          "lwz 6,16(11)\n\t" /* arg4->r6 */                        \
+                                          "lwz 7,20(11)\n\t"                                       \
+                                          "lwz 8,24(11)\n\t"                                       \
+                                          "lwz 9,28(11)\n\t"                                       \
+                                          "lwz 10,32(11)\n\t" /* arg8->r10 */                      \
+                                          "lwz 11,0(11)\n\t"  /* target->r11 */                    \
+                     VALGRIND_BRANCH_AND_LINK_TO_NOREDIR_R11 VALGRIND_RESTORE_STACK "mr %0,3"      \
+                     : /*out*/ "=r"(_res)                                                          \
+                     : /*in*/ "r"(&_argvec[0])                                                     \
+                     : /*trash*/ "cc", "memory", __CALLER_SAVED_REGS, "r28");                      \
+    lval = (__typeof__(lval))_res;                                                                 \
+  } while (0)
 
 #define CALL_FN_W_9W(lval, orig, arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8, arg9)             \
   do                                                                                               \
-    {                                                                                              \
-      volatile OrigFn _orig = (orig);                                                              \
-      volatile unsigned long _argvec[10];                                                          \
-      volatile unsigned long _res;                                                                 \
-      _argvec[0] = (unsigned long)_orig.nraddr;                                                    \
-      _argvec[1] = (unsigned long)arg1;                                                            \
-      _argvec[2] = (unsigned long)arg2;                                                            \
-      _argvec[3] = (unsigned long)arg3;                                                            \
-      _argvec[4] = (unsigned long)arg4;                                                            \
-      _argvec[5] = (unsigned long)arg5;                                                            \
-      _argvec[6] = (unsigned long)arg6;                                                            \
-      _argvec[7] = (unsigned long)arg7;                                                            \
-      _argvec[8] = (unsigned long)arg8;                                                            \
-      _argvec[9] = (unsigned long)arg9;                                                            \
-      __asm__ volatile(VALGRIND_ALIGN_STACK "mr 11,%1\n\t"                                         \
-                                            "addi 1,1,-16\n\t" /* arg9 */                          \
-                                            "lwz 3,36(11)\n\t"                                     \
-                                            "stw 3,8(1)\n\t"  /* args1-8 */                        \
-                                            "lwz 3,4(11)\n\t" /* arg1->r3 */                       \
-                                            "lwz 4,8(11)\n\t"                                      \
-                                            "lwz 5,12(11)\n\t"                                     \
-                                            "lwz 6,16(11)\n\t" /* arg4->r6 */                      \
-                                            "lwz 7,20(11)\n\t"                                     \
-                                            "lwz 8,24(11)\n\t"                                     \
-                                            "lwz 9,28(11)\n\t"                                     \
-                                            "lwz 10,32(11)\n\t" /* arg8->r10 */                    \
-                                            "lwz 11,0(11)\n\t"  /* target->r11 */                  \
-                       VALGRIND_BRANCH_AND_LINK_TO_NOREDIR_R11 VALGRIND_RESTORE_STACK "mr %0,3"    \
-                       : /*out*/ "=r"(_res)                                                        \
-                       : /*in*/ "r"(&_argvec[0])                                                   \
-                       : /*trash*/ "cc", "memory", __CALLER_SAVED_REGS, "r28");                    \
-      lval = (__typeof__ (lval))_res;                                                              \
-    }                                                                                              \
-  while (0)
+  {                                                                                                \
+    volatile OrigFn _orig = (orig);                                                                \
+    volatile unsigned long _argvec[10];                                                            \
+    volatile unsigned long _res;                                                                   \
+    _argvec[0] = (unsigned long)_orig.nraddr;                                                      \
+    _argvec[1] = (unsigned long)arg1;                                                              \
+    _argvec[2] = (unsigned long)arg2;                                                              \
+    _argvec[3] = (unsigned long)arg3;                                                              \
+    _argvec[4] = (unsigned long)arg4;                                                              \
+    _argvec[5] = (unsigned long)arg5;                                                              \
+    _argvec[6] = (unsigned long)arg6;                                                              \
+    _argvec[7] = (unsigned long)arg7;                                                              \
+    _argvec[8] = (unsigned long)arg8;                                                              \
+    _argvec[9] = (unsigned long)arg9;                                                              \
+    __asm__ volatile(VALGRIND_ALIGN_STACK "mr 11,%1\n\t"                                           \
+                                          "addi 1,1,-16\n\t" /* arg9 */                            \
+                                          "lwz 3,36(11)\n\t"                                       \
+                                          "stw 3,8(1)\n\t"  /* args1-8 */                          \
+                                          "lwz 3,4(11)\n\t" /* arg1->r3 */                         \
+                                          "lwz 4,8(11)\n\t"                                        \
+                                          "lwz 5,12(11)\n\t"                                       \
+                                          "lwz 6,16(11)\n\t" /* arg4->r6 */                        \
+                                          "lwz 7,20(11)\n\t"                                       \
+                                          "lwz 8,24(11)\n\t"                                       \
+                                          "lwz 9,28(11)\n\t"                                       \
+                                          "lwz 10,32(11)\n\t" /* arg8->r10 */                      \
+                                          "lwz 11,0(11)\n\t"  /* target->r11 */                    \
+                     VALGRIND_BRANCH_AND_LINK_TO_NOREDIR_R11 VALGRIND_RESTORE_STACK "mr %0,3"      \
+                     : /*out*/ "=r"(_res)                                                          \
+                     : /*in*/ "r"(&_argvec[0])                                                     \
+                     : /*trash*/ "cc", "memory", __CALLER_SAVED_REGS, "r28");                      \
+    lval = (__typeof__(lval))_res;                                                                 \
+  } while (0)
 
 #define CALL_FN_W_10W(lval, orig, arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8, arg9, arg10)     \
   do                                                                                               \
-    {                                                                                              \
-      volatile OrigFn _orig = (orig);                                                              \
-      volatile unsigned long _argvec[11];                                                          \
-      volatile unsigned long _res;                                                                 \
-      _argvec[0] = (unsigned long)_orig.nraddr;                                                    \
-      _argvec[1] = (unsigned long)arg1;                                                            \
-      _argvec[2] = (unsigned long)arg2;                                                            \
-      _argvec[3] = (unsigned long)arg3;                                                            \
-      _argvec[4] = (unsigned long)arg4;                                                            \
-      _argvec[5] = (unsigned long)arg5;                                                            \
-      _argvec[6] = (unsigned long)arg6;                                                            \
-      _argvec[7] = (unsigned long)arg7;                                                            \
-      _argvec[8] = (unsigned long)arg8;                                                            \
-      _argvec[9] = (unsigned long)arg9;                                                            \
-      _argvec[10] = (unsigned long)arg10;                                                          \
-      __asm__ volatile(VALGRIND_ALIGN_STACK "mr 11,%1\n\t"                                         \
-                                            "addi 1,1,-16\n\t" /* arg10 */                         \
-                                            "lwz 3,40(11)\n\t"                                     \
-                                            "stw 3,12(1)\n\t" /* arg9 */                           \
-                                            "lwz 3,36(11)\n\t"                                     \
-                                            "stw 3,8(1)\n\t"  /* args1-8 */                        \
-                                            "lwz 3,4(11)\n\t" /* arg1->r3 */                       \
-                                            "lwz 4,8(11)\n\t"                                      \
-                                            "lwz 5,12(11)\n\t"                                     \
-                                            "lwz 6,16(11)\n\t" /* arg4->r6 */                      \
-                                            "lwz 7,20(11)\n\t"                                     \
-                                            "lwz 8,24(11)\n\t"                                     \
-                                            "lwz 9,28(11)\n\t"                                     \
-                                            "lwz 10,32(11)\n\t" /* arg8->r10 */                    \
-                                            "lwz 11,0(11)\n\t"  /* target->r11 */                  \
-                       VALGRIND_BRANCH_AND_LINK_TO_NOREDIR_R11 VALGRIND_RESTORE_STACK "mr %0,3"    \
-                       : /*out*/ "=r"(_res)                                                        \
-                       : /*in*/ "r"(&_argvec[0])                                                   \
-                       : /*trash*/ "cc", "memory", __CALLER_SAVED_REGS, "r28");                    \
-      lval = (__typeof__ (lval))_res;                                                              \
-    }                                                                                              \
-  while (0)
+  {                                                                                                \
+    volatile OrigFn _orig = (orig);                                                                \
+    volatile unsigned long _argvec[11];                                                            \
+    volatile unsigned long _res;                                                                   \
+    _argvec[0] = (unsigned long)_orig.nraddr;                                                      \
+    _argvec[1] = (unsigned long)arg1;                                                              \
+    _argvec[2] = (unsigned long)arg2;                                                              \
+    _argvec[3] = (unsigned long)arg3;                                                              \
+    _argvec[4] = (unsigned long)arg4;                                                              \
+    _argvec[5] = (unsigned long)arg5;                                                              \
+    _argvec[6] = (unsigned long)arg6;                                                              \
+    _argvec[7] = (unsigned long)arg7;                                                              \
+    _argvec[8] = (unsigned long)arg8;                                                              \
+    _argvec[9] = (unsigned long)arg9;                                                              \
+    _argvec[10] = (unsigned long)arg10;                                                            \
+    __asm__ volatile(VALGRIND_ALIGN_STACK "mr 11,%1\n\t"                                           \
+                                          "addi 1,1,-16\n\t" /* arg10 */                           \
+                                          "lwz 3,40(11)\n\t"                                       \
+                                          "stw 3,12(1)\n\t" /* arg9 */                             \
+                                          "lwz 3,36(11)\n\t"                                       \
+                                          "stw 3,8(1)\n\t"  /* args1-8 */                          \
+                                          "lwz 3,4(11)\n\t" /* arg1->r3 */                         \
+                                          "lwz 4,8(11)\n\t"                                        \
+                                          "lwz 5,12(11)\n\t"                                       \
+                                          "lwz 6,16(11)\n\t" /* arg4->r6 */                        \
+                                          "lwz 7,20(11)\n\t"                                       \
+                                          "lwz 8,24(11)\n\t"                                       \
+                                          "lwz 9,28(11)\n\t"                                       \
+                                          "lwz 10,32(11)\n\t" /* arg8->r10 */                      \
+                                          "lwz 11,0(11)\n\t"  /* target->r11 */                    \
+                     VALGRIND_BRANCH_AND_LINK_TO_NOREDIR_R11 VALGRIND_RESTORE_STACK "mr %0,3"      \
+                     : /*out*/ "=r"(_res)                                                          \
+                     : /*in*/ "r"(&_argvec[0])                                                     \
+                     : /*trash*/ "cc", "memory", __CALLER_SAVED_REGS, "r28");                      \
+    lval = (__typeof__(lval))_res;                                                                 \
+  } while (0)
 
 #define CALL_FN_W_11W(lval,                                                                        \
                       orig,                                                                        \
@@ -2413,46 +2349,45 @@ typedef struct
                       arg10,                                                                       \
                       arg11)                                                                       \
   do                                                                                               \
-    {                                                                                              \
-      volatile OrigFn _orig = (orig);                                                              \
-      volatile unsigned long _argvec[12];                                                          \
-      volatile unsigned long _res;                                                                 \
-      _argvec[0] = (unsigned long)_orig.nraddr;                                                    \
-      _argvec[1] = (unsigned long)arg1;                                                            \
-      _argvec[2] = (unsigned long)arg2;                                                            \
-      _argvec[3] = (unsigned long)arg3;                                                            \
-      _argvec[4] = (unsigned long)arg4;                                                            \
-      _argvec[5] = (unsigned long)arg5;                                                            \
-      _argvec[6] = (unsigned long)arg6;                                                            \
-      _argvec[7] = (unsigned long)arg7;                                                            \
-      _argvec[8] = (unsigned long)arg8;                                                            \
-      _argvec[9] = (unsigned long)arg9;                                                            \
-      _argvec[10] = (unsigned long)arg10;                                                          \
-      _argvec[11] = (unsigned long)arg11;                                                          \
-      __asm__ volatile(VALGRIND_ALIGN_STACK "mr 11,%1\n\t"                                         \
-                                            "addi 1,1,-32\n\t" /* arg11 */                         \
-                                            "lwz 3,44(11)\n\t"                                     \
-                                            "stw 3,16(1)\n\t" /* arg10 */                          \
-                                            "lwz 3,40(11)\n\t"                                     \
-                                            "stw 3,12(1)\n\t" /* arg9 */                           \
-                                            "lwz 3,36(11)\n\t"                                     \
-                                            "stw 3,8(1)\n\t"  /* args1-8 */                        \
-                                            "lwz 3,4(11)\n\t" /* arg1->r3 */                       \
-                                            "lwz 4,8(11)\n\t"                                      \
-                                            "lwz 5,12(11)\n\t"                                     \
-                                            "lwz 6,16(11)\n\t" /* arg4->r6 */                      \
-                                            "lwz 7,20(11)\n\t"                                     \
-                                            "lwz 8,24(11)\n\t"                                     \
-                                            "lwz 9,28(11)\n\t"                                     \
-                                            "lwz 10,32(11)\n\t" /* arg8->r10 */                    \
-                                            "lwz 11,0(11)\n\t"  /* target->r11 */                  \
-                       VALGRIND_BRANCH_AND_LINK_TO_NOREDIR_R11 VALGRIND_RESTORE_STACK "mr %0,3"    \
-                       : /*out*/ "=r"(_res)                                                        \
-                       : /*in*/ "r"(&_argvec[0])                                                   \
-                       : /*trash*/ "cc", "memory", __CALLER_SAVED_REGS, "r28");                    \
-      lval = (__typeof__ (lval))_res;                                                              \
-    }                                                                                              \
-  while (0)
+  {                                                                                                \
+    volatile OrigFn _orig = (orig);                                                                \
+    volatile unsigned long _argvec[12];                                                            \
+    volatile unsigned long _res;                                                                   \
+    _argvec[0] = (unsigned long)_orig.nraddr;                                                      \
+    _argvec[1] = (unsigned long)arg1;                                                              \
+    _argvec[2] = (unsigned long)arg2;                                                              \
+    _argvec[3] = (unsigned long)arg3;                                                              \
+    _argvec[4] = (unsigned long)arg4;                                                              \
+    _argvec[5] = (unsigned long)arg5;                                                              \
+    _argvec[6] = (unsigned long)arg6;                                                              \
+    _argvec[7] = (unsigned long)arg7;                                                              \
+    _argvec[8] = (unsigned long)arg8;                                                              \
+    _argvec[9] = (unsigned long)arg9;                                                              \
+    _argvec[10] = (unsigned long)arg10;                                                            \
+    _argvec[11] = (unsigned long)arg11;                                                            \
+    __asm__ volatile(VALGRIND_ALIGN_STACK "mr 11,%1\n\t"                                           \
+                                          "addi 1,1,-32\n\t" /* arg11 */                           \
+                                          "lwz 3,44(11)\n\t"                                       \
+                                          "stw 3,16(1)\n\t" /* arg10 */                            \
+                                          "lwz 3,40(11)\n\t"                                       \
+                                          "stw 3,12(1)\n\t" /* arg9 */                             \
+                                          "lwz 3,36(11)\n\t"                                       \
+                                          "stw 3,8(1)\n\t"  /* args1-8 */                          \
+                                          "lwz 3,4(11)\n\t" /* arg1->r3 */                         \
+                                          "lwz 4,8(11)\n\t"                                        \
+                                          "lwz 5,12(11)\n\t"                                       \
+                                          "lwz 6,16(11)\n\t" /* arg4->r6 */                        \
+                                          "lwz 7,20(11)\n\t"                                       \
+                                          "lwz 8,24(11)\n\t"                                       \
+                                          "lwz 9,28(11)\n\t"                                       \
+                                          "lwz 10,32(11)\n\t" /* arg8->r10 */                      \
+                                          "lwz 11,0(11)\n\t"  /* target->r11 */                    \
+                     VALGRIND_BRANCH_AND_LINK_TO_NOREDIR_R11 VALGRIND_RESTORE_STACK "mr %0,3"      \
+                     : /*out*/ "=r"(_res)                                                          \
+                     : /*in*/ "r"(&_argvec[0])                                                     \
+                     : /*trash*/ "cc", "memory", __CALLER_SAVED_REGS, "r28");                      \
+    lval = (__typeof__(lval))_res;                                                                 \
+  } while (0)
 
 #define CALL_FN_W_12W(lval,                                                                        \
                       orig,                                                                        \
@@ -2469,49 +2404,48 @@ typedef struct
                       arg11,                                                                       \
                       arg12)                                                                       \
   do                                                                                               \
-    {                                                                                              \
-      volatile OrigFn _orig = (orig);                                                              \
-      volatile unsigned long _argvec[13];                                                          \
-      volatile unsigned long _res;                                                                 \
-      _argvec[0] = (unsigned long)_orig.nraddr;                                                    \
-      _argvec[1] = (unsigned long)arg1;                                                            \
-      _argvec[2] = (unsigned long)arg2;                                                            \
-      _argvec[3] = (unsigned long)arg3;                                                            \
-      _argvec[4] = (unsigned long)arg4;                                                            \
-      _argvec[5] = (unsigned long)arg5;                                                            \
-      _argvec[6] = (unsigned long)arg6;                                                            \
-      _argvec[7] = (unsigned long)arg7;                                                            \
-      _argvec[8] = (unsigned long)arg8;                                                            \
-      _argvec[9] = (unsigned long)arg9;                                                            \
-      _argvec[10] = (unsigned long)arg10;                                                          \
-      _argvec[11] = (unsigned long)arg11;                                                          \
-      _argvec[12] = (unsigned long)arg12;                                                          \
-      __asm__ volatile(VALGRIND_ALIGN_STACK "mr 11,%1\n\t"                                         \
-                                            "addi 1,1,-32\n\t" /* arg12 */                         \
-                                            "lwz 3,48(11)\n\t"                                     \
-                                            "stw 3,20(1)\n\t" /* arg11 */                          \
-                                            "lwz 3,44(11)\n\t"                                     \
-                                            "stw 3,16(1)\n\t" /* arg10 */                          \
-                                            "lwz 3,40(11)\n\t"                                     \
-                                            "stw 3,12(1)\n\t" /* arg9 */                           \
-                                            "lwz 3,36(11)\n\t"                                     \
-                                            "stw 3,8(1)\n\t"  /* args1-8 */                        \
-                                            "lwz 3,4(11)\n\t" /* arg1->r3 */                       \
-                                            "lwz 4,8(11)\n\t"                                      \
-                                            "lwz 5,12(11)\n\t"                                     \
-                                            "lwz 6,16(11)\n\t" /* arg4->r6 */                      \
-                                            "lwz 7,20(11)\n\t"                                     \
-                                            "lwz 8,24(11)\n\t"                                     \
-                                            "lwz 9,28(11)\n\t"                                     \
-                                            "lwz 10,32(11)\n\t" /* arg8->r10 */                    \
-                                            "lwz 11,0(11)\n\t"  /* target->r11 */                  \
-                       VALGRIND_BRANCH_AND_LINK_TO_NOREDIR_R11 VALGRIND_RESTORE_STACK "mr %0,3"    \
-                       : /*out*/ "=r"(_res)                                                        \
-                       : /*in*/ "r"(&_argvec[0])                                                   \
-                       : /*trash*/ "cc", "memory", __CALLER_SAVED_REGS, "r28");                    \
-      lval = (__typeof__ (lval))_res;                                                              \
-    }                                                                                              \
-  while (0)
+  {                                                                                                \
+    volatile OrigFn _orig = (orig);                                                                \
+    volatile unsigned long _argvec[13];                                                            \
+    volatile unsigned long _res;                                                                   \
+    _argvec[0] = (unsigned long)_orig.nraddr;                                                      \
+    _argvec[1] = (unsigned long)arg1;                                                              \
+    _argvec[2] = (unsigned long)arg2;                                                              \
+    _argvec[3] = (unsigned long)arg3;                                                              \
+    _argvec[4] = (unsigned long)arg4;                                                              \
+    _argvec[5] = (unsigned long)arg5;                                                              \
+    _argvec[6] = (unsigned long)arg6;                                                              \
+    _argvec[7] = (unsigned long)arg7;                                                              \
+    _argvec[8] = (unsigned long)arg8;                                                              \
+    _argvec[9] = (unsigned long)arg9;                                                              \
+    _argvec[10] = (unsigned long)arg10;                                                            \
+    _argvec[11] = (unsigned long)arg11;                                                            \
+    _argvec[12] = (unsigned long)arg12;                                                            \
+    __asm__ volatile(VALGRIND_ALIGN_STACK "mr 11,%1\n\t"                                           \
+                                          "addi 1,1,-32\n\t" /* arg12 */                           \
+                                          "lwz 3,48(11)\n\t"                                       \
+                                          "stw 3,20(1)\n\t" /* arg11 */                            \
+                                          "lwz 3,44(11)\n\t"                                       \
+                                          "stw 3,16(1)\n\t" /* arg10 */                            \
+                                          "lwz 3,40(11)\n\t"                                       \
+                                          "stw 3,12(1)\n\t" /* arg9 */                             \
+                                          "lwz 3,36(11)\n\t"                                       \
+                                          "stw 3,8(1)\n\t"  /* args1-8 */                          \
+                                          "lwz 3,4(11)\n\t" /* arg1->r3 */                         \
+                                          "lwz 4,8(11)\n\t"                                        \
+                                          "lwz 5,12(11)\n\t"                                       \
+                                          "lwz 6,16(11)\n\t" /* arg4->r6 */                        \
+                                          "lwz 7,20(11)\n\t"                                       \
+                                          "lwz 8,24(11)\n\t"                                       \
+                                          "lwz 9,28(11)\n\t"                                       \
+                                          "lwz 10,32(11)\n\t" /* arg8->r10 */                      \
+                                          "lwz 11,0(11)\n\t"  /* target->r11 */                    \
+                     VALGRIND_BRANCH_AND_LINK_TO_NOREDIR_R11 VALGRIND_RESTORE_STACK "mr %0,3"      \
+                     : /*out*/ "=r"(_res)                                                          \
+                     : /*in*/ "r"(&_argvec[0])                                                     \
+                     : /*trash*/ "cc", "memory", __CALLER_SAVED_REGS, "r28");                      \
+    lval = (__typeof__(lval))_res;                                                                 \
+  } while (0)
 
 #endif /* PLAT_ppc32_linux */
 
@@ -2541,384 +2475,371 @@ typedef struct
 
 #define CALL_FN_W_v(lval, orig)                                                                    \
   do                                                                                               \
-    {                                                                                              \
-      volatile OrigFn _orig = (orig);                                                              \
-      volatile unsigned long _argvec[3 + 0];                                                       \
-      volatile unsigned long _res;                                                                 \
-      /* _argvec[0] holds current r2 across the call */                                            \
-      _argvec[1] = (unsigned long)_orig.r2;                                                        \
-      _argvec[2] = (unsigned long)_orig.nraddr;                                                    \
-      __asm__ volatile(VALGRIND_ALIGN_STACK "mr 11,%1\n\t"                                         \
-                                            "std 2,-16(11)\n\t" /* save tocptr */                  \
-                                            "ld   2,-8(11)\n\t" /* use nraddr's tocptr */          \
-                                            "ld  11, 0(11)\n\t" /* target->r11 */                  \
-                       VALGRIND_BRANCH_AND_LINK_TO_NOREDIR_R11 "mr 11,%1\n\t"                      \
-                                            "mr %0,3\n\t"                                          \
-                                            "ld 2,-16(11)\n\t" /* restore tocptr */                \
-                       VALGRIND_RESTORE_STACK                                                      \
-                       : /*out*/ "=r"(_res)                                                        \
-                       : /*in*/ "r"(&_argvec[2])                                                   \
-                       : /*trash*/ "cc", "memory", __CALLER_SAVED_REGS, "r28");                    \
-      lval = (__typeof__ (lval))_res;                                                              \
-    }                                                                                              \
-  while (0)
+  {                                                                                                \
+    volatile OrigFn _orig = (orig);                                                                \
+    volatile unsigned long _argvec[3 + 0];                                                         \
+    volatile unsigned long _res;                                                                   \
+    /* _argvec[0] holds current r2 across the call */                                              \
+    _argvec[1] = (unsigned long)_orig.r2;                                                          \
+    _argvec[2] = (unsigned long)_orig.nraddr;                                                      \
+    __asm__ volatile(VALGRIND_ALIGN_STACK "mr 11,%1\n\t"                                           \
+                                          "std 2,-16(11)\n\t" /* save tocptr */                    \
+                                          "ld   2,-8(11)\n\t" /* use nraddr's tocptr */            \
+                                          "ld  11, 0(11)\n\t" /* target->r11 */                    \
+                     VALGRIND_BRANCH_AND_LINK_TO_NOREDIR_R11 "mr 11,%1\n\t"                        \
+                                          "mr %0,3\n\t"                                            \
+                                          "ld 2,-16(11)\n\t" /* restore tocptr */                  \
+                     VALGRIND_RESTORE_STACK                                                        \
+                     : /*out*/ "=r"(_res)                                                          \
+                     : /*in*/ "r"(&_argvec[2])                                                     \
+                     : /*trash*/ "cc", "memory", __CALLER_SAVED_REGS, "r28");                      \
+    lval = (__typeof__(lval))_res;                                                                 \
+  } while (0)
 
 #define CALL_FN_W_W(lval, orig, arg1)                                                              \
   do                                                                                               \
-    {                                                                                              \
-      volatile OrigFn _orig = (orig);                                                              \
-      volatile unsigned long _argvec[3 + 1];                                                       \
-      volatile unsigned long _res;                                                                 \
-      /* _argvec[0] holds current r2 across the call */                                            \
-      _argvec[1] = (unsigned long)_orig.r2;                                                        \
-      _argvec[2] = (unsigned long)_orig.nraddr;                                                    \
-      _argvec[2 + 1] = (unsigned long)arg1;                                                        \
-      __asm__ volatile(VALGRIND_ALIGN_STACK "mr 11,%1\n\t"                                         \
-                                            "std 2,-16(11)\n\t" /* save tocptr */                  \
-                                            "ld   2,-8(11)\n\t" /* use nraddr's tocptr */          \
-                                            "ld   3, 8(11)\n\t" /* arg1->r3 */                     \
-                                            "ld  11, 0(11)\n\t" /* target->r11 */                  \
-                       VALGRIND_BRANCH_AND_LINK_TO_NOREDIR_R11 "mr 11,%1\n\t"                      \
-                                            "mr %0,3\n\t"                                          \
-                                            "ld 2,-16(11)\n\t" /* restore tocptr */                \
-                       VALGRIND_RESTORE_STACK                                                      \
-                       : /*out*/ "=r"(_res)                                                        \
-                       : /*in*/ "r"(&_argvec[2])                                                   \
-                       : /*trash*/ "cc", "memory", __CALLER_SAVED_REGS, "r28");                    \
-      lval = (__typeof__ (lval))_res;                                                              \
-    }                                                                                              \
-  while (0)
+  {                                                                                                \
+    volatile OrigFn _orig = (orig);                                                                \
+    volatile unsigned long _argvec[3 + 1];                                                         \
+    volatile unsigned long _res;                                                                   \
+    /* _argvec[0] holds current r2 across the call */                                              \
+    _argvec[1] = (unsigned long)_orig.r2;                                                          \
+    _argvec[2] = (unsigned long)_orig.nraddr;                                                      \
+    _argvec[2 + 1] = (unsigned long)arg1;                                                          \
+    __asm__ volatile(VALGRIND_ALIGN_STACK "mr 11,%1\n\t"                                           \
+                                          "std 2,-16(11)\n\t" /* save tocptr */                    \
+                                          "ld   2,-8(11)\n\t" /* use nraddr's tocptr */            \
+                                          "ld   3, 8(11)\n\t" /* arg1->r3 */                       \
+                                          "ld  11, 0(11)\n\t" /* target->r11 */                    \
+                     VALGRIND_BRANCH_AND_LINK_TO_NOREDIR_R11 "mr 11,%1\n\t"                        \
+                                          "mr %0,3\n\t"                                            \
+                                          "ld 2,-16(11)\n\t" /* restore tocptr */                  \
+                     VALGRIND_RESTORE_STACK                                                        \
+                     : /*out*/ "=r"(_res)                                                          \
+                     : /*in*/ "r"(&_argvec[2])                                                     \
+                     : /*trash*/ "cc", "memory", __CALLER_SAVED_REGS, "r28");                      \
+    lval = (__typeof__(lval))_res;                                                                 \
+  } while (0)
 
 #define CALL_FN_W_WW(lval, orig, arg1, arg2)                                                       \
   do                                                                                               \
-    {                                                                                              \
-      volatile OrigFn _orig = (orig);                                                              \
-      volatile unsigned long _argvec[3 + 2];                                                       \
-      volatile unsigned long _res;                                                                 \
-      /* _argvec[0] holds current r2 across the call */                                            \
-      _argvec[1] = (unsigned long)_orig.r2;                                                        \
-      _argvec[2] = (unsigned long)_orig.nraddr;                                                    \
-      _argvec[2 + 1] = (unsigned long)arg1;                                                        \
-      _argvec[2 + 2] = (unsigned long)arg2;                                                        \
-      __asm__ volatile(VALGRIND_ALIGN_STACK "mr 11,%1\n\t"                                         \
-                                            "std 2,-16(11)\n\t"  /* save tocptr */                 \
-                                            "ld   2,-8(11)\n\t"  /* use nraddr's tocptr */         \
-                                            "ld   3, 8(11)\n\t"  /* arg1->r3 */                    \
-                                            "ld   4, 16(11)\n\t" /* arg2->r4 */                    \
-                                            "ld  11, 0(11)\n\t"  /* target->r11 */                 \
-                       VALGRIND_BRANCH_AND_LINK_TO_NOREDIR_R11 "mr 11,%1\n\t"                      \
-                                            "mr %0,3\n\t"                                          \
-                                            "ld 2,-16(11)\n\t" /* restore tocptr */                \
-                       VALGRIND_RESTORE_STACK                                                      \
-                       : /*out*/ "=r"(_res)                                                        \
-                       : /*in*/ "r"(&_argvec[2])                                                   \
-                       : /*trash*/ "cc", "memory", __CALLER_SAVED_REGS, "r28");                    \
-      lval = (__typeof__ (lval))_res;                                                              \
-    }                                                                                              \
-  while (0)
+  {                                                                                                \
+    volatile OrigFn _orig = (orig);                                                                \
+    volatile unsigned long _argvec[3 + 2];                                                         \
+    volatile unsigned long _res;                                                                   \
+    /* _argvec[0] holds current r2 across the call */                                              \
+    _argvec[1] = (unsigned long)_orig.r2;                                                          \
+    _argvec[2] = (unsigned long)_orig.nraddr;                                                      \
+    _argvec[2 + 1] = (unsigned long)arg1;                                                          \
+    _argvec[2 + 2] = (unsigned long)arg2;                                                          \
+    __asm__ volatile(VALGRIND_ALIGN_STACK "mr 11,%1\n\t"                                           \
+                                          "std 2,-16(11)\n\t"  /* save tocptr */                   \
+                                          "ld   2,-8(11)\n\t"  /* use nraddr's tocptr */           \
+                                          "ld   3, 8(11)\n\t"  /* arg1->r3 */                      \
+                                          "ld   4, 16(11)\n\t" /* arg2->r4 */                      \
+                                          "ld  11, 0(11)\n\t"  /* target->r11 */                   \
+                     VALGRIND_BRANCH_AND_LINK_TO_NOREDIR_R11 "mr 11,%1\n\t"                        \
+                                          "mr %0,3\n\t"                                            \
+                                          "ld 2,-16(11)\n\t" /* restore tocptr */                  \
+                     VALGRIND_RESTORE_STACK                                                        \
+                     : /*out*/ "=r"(_res)                                                          \
+                     : /*in*/ "r"(&_argvec[2])                                                     \
+                     : /*trash*/ "cc", "memory", __CALLER_SAVED_REGS, "r28");                      \
+    lval = (__typeof__(lval))_res;                                                                 \
+  } while (0)
 
 #define CALL_FN_W_WWW(lval, orig, arg1, arg2, arg3)                                                \
   do                                                                                               \
-    {                                                                                              \
-      volatile OrigFn _orig = (orig);                                                              \
-      volatile unsigned long _argvec[3 + 3];                                                       \
-      volatile unsigned long _res;                                                                 \
-      /* _argvec[0] holds current r2 across the call */                                            \
-      _argvec[1] = (unsigned long)_orig.r2;                                                        \
-      _argvec[2] = (unsigned long)_orig.nraddr;                                                    \
-      _argvec[2 + 1] = (unsigned long)arg1;                                                        \
-      _argvec[2 + 2] = (unsigned long)arg2;                                                        \
-      _argvec[2 + 3] = (unsigned long)arg3;                                                        \
-      __asm__ volatile(VALGRIND_ALIGN_STACK "mr 11,%1\n\t"                                         \
-                                            "std 2,-16(11)\n\t"  /* save tocptr */                 \
-                                            "ld   2,-8(11)\n\t"  /* use nraddr's tocptr */         \
-                                            "ld   3, 8(11)\n\t"  /* arg1->r3 */                    \
-                                            "ld   4, 16(11)\n\t" /* arg2->r4 */                    \
-                                            "ld   5, 24(11)\n\t" /* arg3->r5 */                    \
-                                            "ld  11, 0(11)\n\t"  /* target->r11 */                 \
-                       VALGRIND_BRANCH_AND_LINK_TO_NOREDIR_R11 "mr 11,%1\n\t"                      \
-                                            "mr %0,3\n\t"                                          \
-                                            "ld 2,-16(11)\n\t" /* restore tocptr */                \
-                       VALGRIND_RESTORE_STACK                                                      \
-                       : /*out*/ "=r"(_res)                                                        \
-                       : /*in*/ "r"(&_argvec[2])                                                   \
-                       : /*trash*/ "cc", "memory", __CALLER_SAVED_REGS, "r28");                    \
-      lval = (__typeof__ (lval))_res;                                                              \
-    }                                                                                              \
-  while (0)
+  {                                                                                                \
+    volatile OrigFn _orig = (orig);                                                                \
+    volatile unsigned long _argvec[3 + 3];                                                         \
+    volatile unsigned long _res;                                                                   \
+    /* _argvec[0] holds current r2 across the call */                                              \
+    _argvec[1] = (unsigned long)_orig.r2;                                                          \
+    _argvec[2] = (unsigned long)_orig.nraddr;                                                      \
+    _argvec[2 + 1] = (unsigned long)arg1;                                                          \
+    _argvec[2 + 2] = (unsigned long)arg2;                                                          \
+    _argvec[2 + 3] = (unsigned long)arg3;                                                          \
+    __asm__ volatile(VALGRIND_ALIGN_STACK "mr 11,%1\n\t"                                           \
+                                          "std 2,-16(11)\n\t"  /* save tocptr */                   \
+                                          "ld   2,-8(11)\n\t"  /* use nraddr's tocptr */           \
+                                          "ld   3, 8(11)\n\t"  /* arg1->r3 */                      \
+                                          "ld   4, 16(11)\n\t" /* arg2->r4 */                      \
+                                          "ld   5, 24(11)\n\t" /* arg3->r5 */                      \
+                                          "ld  11, 0(11)\n\t"  /* target->r11 */                   \
+                     VALGRIND_BRANCH_AND_LINK_TO_NOREDIR_R11 "mr 11,%1\n\t"                        \
+                                          "mr %0,3\n\t"                                            \
+                                          "ld 2,-16(11)\n\t" /* restore tocptr */                  \
+                     VALGRIND_RESTORE_STACK                                                        \
+                     : /*out*/ "=r"(_res)                                                          \
+                     : /*in*/ "r"(&_argvec[2])                                                     \
+                     : /*trash*/ "cc", "memory", __CALLER_SAVED_REGS, "r28");                      \
+    lval = (__typeof__(lval))_res;                                                                 \
+  } while (0)
 
 #define CALL_FN_W_WWWW(lval, orig, arg1, arg2, arg3, arg4)                                         \
   do                                                                                               \
-    {                                                                                              \
-      volatile OrigFn _orig = (orig);                                                              \
-      volatile unsigned long _argvec[3 + 4];                                                       \
-      volatile unsigned long _res;                                                                 \
-      /* _argvec[0] holds current r2 across the call */                                            \
-      _argvec[1] = (unsigned long)_orig.r2;                                                        \
-      _argvec[2] = (unsigned long)_orig.nraddr;                                                    \
-      _argvec[2 + 1] = (unsigned long)arg1;                                                        \
-      _argvec[2 + 2] = (unsigned long)arg2;                                                        \
-      _argvec[2 + 3] = (unsigned long)arg3;                                                        \
-      _argvec[2 + 4] = (unsigned long)arg4;                                                        \
-      __asm__ volatile(VALGRIND_ALIGN_STACK "mr 11,%1\n\t"                                         \
-                                            "std 2,-16(11)\n\t"  /* save tocptr */                 \
-                                            "ld   2,-8(11)\n\t"  /* use nraddr's tocptr */         \
-                                            "ld   3, 8(11)\n\t"  /* arg1->r3 */                    \
-                                            "ld   4, 16(11)\n\t" /* arg2->r4 */                    \
-                                            "ld   5, 24(11)\n\t" /* arg3->r5 */                    \
-                                            "ld   6, 32(11)\n\t" /* arg4->r6 */                    \
-                                            "ld  11, 0(11)\n\t"  /* target->r11 */                 \
-                       VALGRIND_BRANCH_AND_LINK_TO_NOREDIR_R11 "mr 11,%1\n\t"                      \
-                                            "mr %0,3\n\t"                                          \
-                                            "ld 2,-16(11)\n\t" /* restore tocptr */                \
-                       VALGRIND_RESTORE_STACK                                                      \
-                       : /*out*/ "=r"(_res)                                                        \
-                       : /*in*/ "r"(&_argvec[2])                                                   \
-                       : /*trash*/ "cc", "memory", __CALLER_SAVED_REGS, "r28");                    \
-      lval = (__typeof__ (lval))_res;                                                              \
-    }                                                                                              \
-  while (0)
+  {                                                                                                \
+    volatile OrigFn _orig = (orig);                                                                \
+    volatile unsigned long _argvec[3 + 4];                                                         \
+    volatile unsigned long _res;                                                                   \
+    /* _argvec[0] holds current r2 across the call */                                              \
+    _argvec[1] = (unsigned long)_orig.r2;                                                          \
+    _argvec[2] = (unsigned long)_orig.nraddr;                                                      \
+    _argvec[2 + 1] = (unsigned long)arg1;                                                          \
+    _argvec[2 + 2] = (unsigned long)arg2;                                                          \
+    _argvec[2 + 3] = (unsigned long)arg3;                                                          \
+    _argvec[2 + 4] = (unsigned long)arg4;                                                          \
+    __asm__ volatile(VALGRIND_ALIGN_STACK "mr 11,%1\n\t"                                           \
+                                          "std 2,-16(11)\n\t"  /* save tocptr */                   \
+                                          "ld   2,-8(11)\n\t"  /* use nraddr's tocptr */           \
+                                          "ld   3, 8(11)\n\t"  /* arg1->r3 */                      \
+                                          "ld   4, 16(11)\n\t" /* arg2->r4 */                      \
+                                          "ld   5, 24(11)\n\t" /* arg3->r5 */                      \
+                                          "ld   6, 32(11)\n\t" /* arg4->r6 */                      \
+                                          "ld  11, 0(11)\n\t"  /* target->r11 */                   \
+                     VALGRIND_BRANCH_AND_LINK_TO_NOREDIR_R11 "mr 11,%1\n\t"                        \
+                                          "mr %0,3\n\t"                                            \
+                                          "ld 2,-16(11)\n\t" /* restore tocptr */                  \
+                     VALGRIND_RESTORE_STACK                                                        \
+                     : /*out*/ "=r"(_res)                                                          \
+                     : /*in*/ "r"(&_argvec[2])                                                     \
+                     : /*trash*/ "cc", "memory", __CALLER_SAVED_REGS, "r28");                      \
+    lval = (__typeof__(lval))_res;                                                                 \
+  } while (0)
 
 #define CALL_FN_W_5W(lval, orig, arg1, arg2, arg3, arg4, arg5)                                     \
   do                                                                                               \
-    {                                                                                              \
-      volatile OrigFn _orig = (orig);                                                              \
-      volatile unsigned long _argvec[3 + 5];                                                       \
-      volatile unsigned long _res;                                                                 \
-      /* _argvec[0] holds current r2 across the call */                                            \
-      _argvec[1] = (unsigned long)_orig.r2;                                                        \
-      _argvec[2] = (unsigned long)_orig.nraddr;                                                    \
-      _argvec[2 + 1] = (unsigned long)arg1;                                                        \
-      _argvec[2 + 2] = (unsigned long)arg2;                                                        \
-      _argvec[2 + 3] = (unsigned long)arg3;                                                        \
-      _argvec[2 + 4] = (unsigned long)arg4;                                                        \
-      _argvec[2 + 5] = (unsigned long)arg5;                                                        \
-      __asm__ volatile(VALGRIND_ALIGN_STACK "mr 11,%1\n\t"                                         \
-                                            "std 2,-16(11)\n\t"  /* save tocptr */                 \
-                                            "ld   2,-8(11)\n\t"  /* use nraddr's tocptr */         \
-                                            "ld   3, 8(11)\n\t"  /* arg1->r3 */                    \
-                                            "ld   4, 16(11)\n\t" /* arg2->r4 */                    \
-                                            "ld   5, 24(11)\n\t" /* arg3->r5 */                    \
-                                            "ld   6, 32(11)\n\t" /* arg4->r6 */                    \
-                                            "ld   7, 40(11)\n\t" /* arg5->r7 */                    \
-                                            "ld  11, 0(11)\n\t"  /* target->r11 */                 \
-                       VALGRIND_BRANCH_AND_LINK_TO_NOREDIR_R11 "mr 11,%1\n\t"                      \
-                                            "mr %0,3\n\t"                                          \
-                                            "ld 2,-16(11)\n\t" /* restore tocptr */                \
-                       VALGRIND_RESTORE_STACK                                                      \
-                       : /*out*/ "=r"(_res)                                                        \
-                       : /*in*/ "r"(&_argvec[2])                                                   \
-                       : /*trash*/ "cc", "memory", __CALLER_SAVED_REGS, "r28");                    \
-      lval = (__typeof__ (lval))_res;                                                              \
-    }                                                                                              \
-  while (0)
+  {                                                                                                \
+    volatile OrigFn _orig = (orig);                                                                \
+    volatile unsigned long _argvec[3 + 5];                                                         \
+    volatile unsigned long _res;                                                                   \
+    /* _argvec[0] holds current r2 across the call */                                              \
+    _argvec[1] = (unsigned long)_orig.r2;                                                          \
+    _argvec[2] = (unsigned long)_orig.nraddr;                                                      \
+    _argvec[2 + 1] = (unsigned long)arg1;                                                          \
+    _argvec[2 + 2] = (unsigned long)arg2;                                                          \
+    _argvec[2 + 3] = (unsigned long)arg3;                                                          \
+    _argvec[2 + 4] = (unsigned long)arg4;                                                          \
+    _argvec[2 + 5] = (unsigned long)arg5;                                                          \
+    __asm__ volatile(VALGRIND_ALIGN_STACK "mr 11,%1\n\t"                                           \
+                                          "std 2,-16(11)\n\t"  /* save tocptr */                   \
+                                          "ld   2,-8(11)\n\t"  /* use nraddr's tocptr */           \
+                                          "ld   3, 8(11)\n\t"  /* arg1->r3 */                      \
+                                          "ld   4, 16(11)\n\t" /* arg2->r4 */                      \
+                                          "ld   5, 24(11)\n\t" /* arg3->r5 */                      \
+                                          "ld   6, 32(11)\n\t" /* arg4->r6 */                      \
+                                          "ld   7, 40(11)\n\t" /* arg5->r7 */                      \
+                                          "ld  11, 0(11)\n\t"  /* target->r11 */                   \
+                     VALGRIND_BRANCH_AND_LINK_TO_NOREDIR_R11 "mr 11,%1\n\t"                        \
+                                          "mr %0,3\n\t"                                            \
+                                          "ld 2,-16(11)\n\t" /* restore tocptr */                  \
+                     VALGRIND_RESTORE_STACK                                                        \
+                     : /*out*/ "=r"(_res)                                                          \
+                     : /*in*/ "r"(&_argvec[2])                                                     \
+                     : /*trash*/ "cc", "memory", __CALLER_SAVED_REGS, "r28");                      \
+    lval = (__typeof__(lval))_res;                                                                 \
+  } while (0)
 
 #define CALL_FN_W_6W(lval, orig, arg1, arg2, arg3, arg4, arg5, arg6)                               \
   do                                                                                               \
-    {                                                                                              \
-      volatile OrigFn _orig = (orig);                                                              \
-      volatile unsigned long _argvec[3 + 6];                                                       \
-      volatile unsigned long _res;                                                                 \
-      /* _argvec[0] holds current r2 across the call */                                            \
-      _argvec[1] = (unsigned long)_orig.r2;                                                        \
-      _argvec[2] = (unsigned long)_orig.nraddr;                                                    \
-      _argvec[2 + 1] = (unsigned long)arg1;                                                        \
-      _argvec[2 + 2] = (unsigned long)arg2;                                                        \
-      _argvec[2 + 3] = (unsigned long)arg3;                                                        \
-      _argvec[2 + 4] = (unsigned long)arg4;                                                        \
-      _argvec[2 + 5] = (unsigned long)arg5;                                                        \
-      _argvec[2 + 6] = (unsigned long)arg6;                                                        \
-      __asm__ volatile(VALGRIND_ALIGN_STACK "mr 11,%1\n\t"                                         \
-                                            "std 2,-16(11)\n\t"  /* save tocptr */                 \
-                                            "ld   2,-8(11)\n\t"  /* use nraddr's tocptr */         \
-                                            "ld   3, 8(11)\n\t"  /* arg1->r3 */                    \
-                                            "ld   4, 16(11)\n\t" /* arg2->r4 */                    \
-                                            "ld   5, 24(11)\n\t" /* arg3->r5 */                    \
-                                            "ld   6, 32(11)\n\t" /* arg4->r6 */                    \
-                                            "ld   7, 40(11)\n\t" /* arg5->r7 */                    \
-                                            "ld   8, 48(11)\n\t" /* arg6->r8 */                    \
-                                            "ld  11, 0(11)\n\t"  /* target->r11 */                 \
-                       VALGRIND_BRANCH_AND_LINK_TO_NOREDIR_R11 "mr 11,%1\n\t"                      \
-                                            "mr %0,3\n\t"                                          \
-                                            "ld 2,-16(11)\n\t" /* restore tocptr */                \
-                       VALGRIND_RESTORE_STACK                                                      \
-                       : /*out*/ "=r"(_res)                                                        \
-                       : /*in*/ "r"(&_argvec[2])                                                   \
-                       : /*trash*/ "cc", "memory", __CALLER_SAVED_REGS, "r28");                    \
-      lval = (__typeof__ (lval))_res;                                                              \
-    }                                                                                              \
-  while (0)
+  {                                                                                                \
+    volatile OrigFn _orig = (orig);                                                                \
+    volatile unsigned long _argvec[3 + 6];                                                         \
+    volatile unsigned long _res;                                                                   \
+    /* _argvec[0] holds current r2 across the call */                                              \
+    _argvec[1] = (unsigned long)_orig.r2;                                                          \
+    _argvec[2] = (unsigned long)_orig.nraddr;                                                      \
+    _argvec[2 + 1] = (unsigned long)arg1;                                                          \
+    _argvec[2 + 2] = (unsigned long)arg2;                                                          \
+    _argvec[2 + 3] = (unsigned long)arg3;                                                          \
+    _argvec[2 + 4] = (unsigned long)arg4;                                                          \
+    _argvec[2 + 5] = (unsigned long)arg5;                                                          \
+    _argvec[2 + 6] = (unsigned long)arg6;                                                          \
+    __asm__ volatile(VALGRIND_ALIGN_STACK "mr 11,%1\n\t"                                           \
+                                          "std 2,-16(11)\n\t"  /* save tocptr */                   \
+                                          "ld   2,-8(11)\n\t"  /* use nraddr's tocptr */           \
+                                          "ld   3, 8(11)\n\t"  /* arg1->r3 */                      \
+                                          "ld   4, 16(11)\n\t" /* arg2->r4 */                      \
+                                          "ld   5, 24(11)\n\t" /* arg3->r5 */                      \
+                                          "ld   6, 32(11)\n\t" /* arg4->r6 */                      \
+                                          "ld   7, 40(11)\n\t" /* arg5->r7 */                      \
+                                          "ld   8, 48(11)\n\t" /* arg6->r8 */                      \
+                                          "ld  11, 0(11)\n\t"  /* target->r11 */                   \
+                     VALGRIND_BRANCH_AND_LINK_TO_NOREDIR_R11 "mr 11,%1\n\t"                        \
+                                          "mr %0,3\n\t"                                            \
+                                          "ld 2,-16(11)\n\t" /* restore tocptr */                  \
+                     VALGRIND_RESTORE_STACK                                                        \
+                     : /*out*/ "=r"(_res)                                                          \
+                     : /*in*/ "r"(&_argvec[2])                                                     \
+                     : /*trash*/ "cc", "memory", __CALLER_SAVED_REGS, "r28");                      \
+    lval = (__typeof__(lval))_res;                                                                 \
+  } while (0)
 
 #define CALL_FN_W_7W(lval, orig, arg1, arg2, arg3, arg4, arg5, arg6, arg7)                         \
   do                                                                                               \
-    {                                                                                              \
-      volatile OrigFn _orig = (orig);                                                              \
-      volatile unsigned long _argvec[3 + 7];                                                       \
-      volatile unsigned long _res;                                                                 \
-      /* _argvec[0] holds current r2 across the call */                                            \
-      _argvec[1] = (unsigned long)_orig.r2;                                                        \
-      _argvec[2] = (unsigned long)_orig.nraddr;                                                    \
-      _argvec[2 + 1] = (unsigned long)arg1;                                                        \
-      _argvec[2 + 2] = (unsigned long)arg2;                                                        \
-      _argvec[2 + 3] = (unsigned long)arg3;                                                        \
-      _argvec[2 + 4] = (unsigned long)arg4;                                                        \
-      _argvec[2 + 5] = (unsigned long)arg5;                                                        \
-      _argvec[2 + 6] = (unsigned long)arg6;                                                        \
-      _argvec[2 + 7] = (unsigned long)arg7;                                                        \
-      __asm__ volatile(VALGRIND_ALIGN_STACK "mr 11,%1\n\t"                                         \
-                                            "std 2,-16(11)\n\t"  /* save tocptr */                 \
-                                            "ld   2,-8(11)\n\t"  /* use nraddr's tocptr */         \
-                                            "ld   3, 8(11)\n\t"  /* arg1->r3 */                    \
-                                            "ld   4, 16(11)\n\t" /* arg2->r4 */                    \
-                                            "ld   5, 24(11)\n\t" /* arg3->r5 */                    \
-                                            "ld   6, 32(11)\n\t" /* arg4->r6 */                    \
-                                            "ld   7, 40(11)\n\t" /* arg5->r7 */                    \
-                                            "ld   8, 48(11)\n\t" /* arg6->r8 */                    \
-                                            "ld   9, 56(11)\n\t" /* arg7->r9 */                    \
-                                            "ld  11, 0(11)\n\t"  /* target->r11 */                 \
-                       VALGRIND_BRANCH_AND_LINK_TO_NOREDIR_R11 "mr 11,%1\n\t"                      \
-                                            "mr %0,3\n\t"                                          \
-                                            "ld 2,-16(11)\n\t" /* restore tocptr */                \
-                       VALGRIND_RESTORE_STACK                                                      \
-                       : /*out*/ "=r"(_res)                                                        \
-                       : /*in*/ "r"(&_argvec[2])                                                   \
-                       : /*trash*/ "cc", "memory", __CALLER_SAVED_REGS, "r28");                    \
-      lval = (__typeof__ (lval))_res;                                                              \
-    }                                                                                              \
-  while (0)
+  {                                                                                                \
+    volatile OrigFn _orig = (orig);                                                                \
+    volatile unsigned long _argvec[3 + 7];                                                         \
+    volatile unsigned long _res;                                                                   \
+    /* _argvec[0] holds current r2 across the call */                                              \
+    _argvec[1] = (unsigned long)_orig.r2;                                                          \
+    _argvec[2] = (unsigned long)_orig.nraddr;                                                      \
+    _argvec[2 + 1] = (unsigned long)arg1;                                                          \
+    _argvec[2 + 2] = (unsigned long)arg2;                                                          \
+    _argvec[2 + 3] = (unsigned long)arg3;                                                          \
+    _argvec[2 + 4] = (unsigned long)arg4;                                                          \
+    _argvec[2 + 5] = (unsigned long)arg5;                                                          \
+    _argvec[2 + 6] = (unsigned long)arg6;                                                          \
+    _argvec[2 + 7] = (unsigned long)arg7;                                                          \
+    __asm__ volatile(VALGRIND_ALIGN_STACK "mr 11,%1\n\t"                                           \
+                                          "std 2,-16(11)\n\t"  /* save tocptr */                   \
+                                          "ld   2,-8(11)\n\t"  /* use nraddr's tocptr */           \
+                                          "ld   3, 8(11)\n\t"  /* arg1->r3 */                      \
+                                          "ld   4, 16(11)\n\t" /* arg2->r4 */                      \
+                                          "ld   5, 24(11)\n\t" /* arg3->r5 */                      \
+                                          "ld   6, 32(11)\n\t" /* arg4->r6 */                      \
+                                          "ld   7, 40(11)\n\t" /* arg5->r7 */                      \
+                                          "ld   8, 48(11)\n\t" /* arg6->r8 */                      \
+                                          "ld   9, 56(11)\n\t" /* arg7->r9 */                      \
+                                          "ld  11, 0(11)\n\t"  /* target->r11 */                   \
+                     VALGRIND_BRANCH_AND_LINK_TO_NOREDIR_R11 "mr 11,%1\n\t"                        \
+                                          "mr %0,3\n\t"                                            \
+                                          "ld 2,-16(11)\n\t" /* restore tocptr */                  \
+                     VALGRIND_RESTORE_STACK                                                        \
+                     : /*out*/ "=r"(_res)                                                          \
+                     : /*in*/ "r"(&_argvec[2])                                                     \
+                     : /*trash*/ "cc", "memory", __CALLER_SAVED_REGS, "r28");                      \
+    lval = (__typeof__(lval))_res;                                                                 \
+  } while (0)
 
 #define CALL_FN_W_8W(lval, orig, arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8)                   \
   do                                                                                               \
-    {                                                                                              \
-      volatile OrigFn _orig = (orig);                                                              \
-      volatile unsigned long _argvec[3 + 8];                                                       \
-      volatile unsigned long _res;                                                                 \
-      /* _argvec[0] holds current r2 across the call */                                            \
-      _argvec[1] = (unsigned long)_orig.r2;                                                        \
-      _argvec[2] = (unsigned long)_orig.nraddr;                                                    \
-      _argvec[2 + 1] = (unsigned long)arg1;                                                        \
-      _argvec[2 + 2] = (unsigned long)arg2;                                                        \
-      _argvec[2 + 3] = (unsigned long)arg3;                                                        \
-      _argvec[2 + 4] = (unsigned long)arg4;                                                        \
-      _argvec[2 + 5] = (unsigned long)arg5;                                                        \
-      _argvec[2 + 6] = (unsigned long)arg6;                                                        \
-      _argvec[2 + 7] = (unsigned long)arg7;                                                        \
-      _argvec[2 + 8] = (unsigned long)arg8;                                                        \
-      __asm__ volatile(VALGRIND_ALIGN_STACK "mr 11,%1\n\t"                                         \
-                                            "std 2,-16(11)\n\t"  /* save tocptr */                 \
-                                            "ld   2,-8(11)\n\t"  /* use nraddr's tocptr */         \
-                                            "ld   3, 8(11)\n\t"  /* arg1->r3 */                    \
-                                            "ld   4, 16(11)\n\t" /* arg2->r4 */                    \
-                                            "ld   5, 24(11)\n\t" /* arg3->r5 */                    \
-                                            "ld   6, 32(11)\n\t" /* arg4->r6 */                    \
-                                            "ld   7, 40(11)\n\t" /* arg5->r7 */                    \
-                                            "ld   8, 48(11)\n\t" /* arg6->r8 */                    \
-                                            "ld   9, 56(11)\n\t" /* arg7->r9 */                    \
-                                            "ld  10, 64(11)\n\t" /* arg8->r10 */                   \
-                                            "ld  11, 0(11)\n\t"  /* target->r11 */                 \
-                       VALGRIND_BRANCH_AND_LINK_TO_NOREDIR_R11 "mr 11,%1\n\t"                      \
-                                            "mr %0,3\n\t"                                          \
-                                            "ld 2,-16(11)\n\t" /* restore tocptr */                \
-                       VALGRIND_RESTORE_STACK                                                      \
-                       : /*out*/ "=r"(_res)                                                        \
-                       : /*in*/ "r"(&_argvec[2])                                                   \
-                       : /*trash*/ "cc", "memory", __CALLER_SAVED_REGS, "r28");                    \
-      lval = (__typeof__ (lval))_res;                                                              \
-    }                                                                                              \
-  while (0)
+  {                                                                                                \
+    volatile OrigFn _orig = (orig);                                                                \
+    volatile unsigned long _argvec[3 + 8];                                                         \
+    volatile unsigned long _res;                                                                   \
+    /* _argvec[0] holds current r2 across the call */                                              \
+    _argvec[1] = (unsigned long)_orig.r2;                                                          \
+    _argvec[2] = (unsigned long)_orig.nraddr;                                                      \
+    _argvec[2 + 1] = (unsigned long)arg1;                                                          \
+    _argvec[2 + 2] = (unsigned long)arg2;                                                          \
+    _argvec[2 + 3] = (unsigned long)arg3;                                                          \
+    _argvec[2 + 4] = (unsigned long)arg4;                                                          \
+    _argvec[2 + 5] = (unsigned long)arg5;                                                          \
+    _argvec[2 + 6] = (unsigned long)arg6;                                                          \
+    _argvec[2 + 7] = (unsigned long)arg7;                                                          \
+    _argvec[2 + 8] = (unsigned long)arg8;                                                          \
+    __asm__ volatile(VALGRIND_ALIGN_STACK "mr 11,%1\n\t"                                           \
+                                          "std 2,-16(11)\n\t"  /* save tocptr */                   \
+                                          "ld   2,-8(11)\n\t"  /* use nraddr's tocptr */           \
+                                          "ld   3, 8(11)\n\t"  /* arg1->r3 */                      \
+                                          "ld   4, 16(11)\n\t" /* arg2->r4 */                      \
+                                          "ld   5, 24(11)\n\t" /* arg3->r5 */                      \
+                                          "ld   6, 32(11)\n\t" /* arg4->r6 */                      \
+                                          "ld   7, 40(11)\n\t" /* arg5->r7 */                      \
+                                          "ld   8, 48(11)\n\t" /* arg6->r8 */                      \
+                                          "ld   9, 56(11)\n\t" /* arg7->r9 */                      \
+                                          "ld  10, 64(11)\n\t" /* arg8->r10 */                     \
+                                          "ld  11, 0(11)\n\t"  /* target->r11 */                   \
+                     VALGRIND_BRANCH_AND_LINK_TO_NOREDIR_R11 "mr 11,%1\n\t"                        \
+                                          "mr %0,3\n\t"                                            \
+                                          "ld 2,-16(11)\n\t" /* restore tocptr */                  \
+                     VALGRIND_RESTORE_STACK                                                        \
+                     : /*out*/ "=r"(_res)                                                          \
+                     : /*in*/ "r"(&_argvec[2])                                                     \
+                     : /*trash*/ "cc", "memory", __CALLER_SAVED_REGS, "r28");                      \
+    lval = (__typeof__(lval))_res;                                                                 \
+  } while (0)
 
 #define CALL_FN_W_9W(lval, orig, arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8, arg9)             \
   do                                                                                               \
-    {                                                                                              \
-      volatile OrigFn _orig = (orig);                                                              \
-      volatile unsigned long _argvec[3 + 9];                                                       \
-      volatile unsigned long _res;                                                                 \
-      /* _argvec[0] holds current r2 across the call */                                            \
-      _argvec[1] = (unsigned long)_orig.r2;                                                        \
-      _argvec[2] = (unsigned long)_orig.nraddr;                                                    \
-      _argvec[2 + 1] = (unsigned long)arg1;                                                        \
-      _argvec[2 + 2] = (unsigned long)arg2;                                                        \
-      _argvec[2 + 3] = (unsigned long)arg3;                                                        \
-      _argvec[2 + 4] = (unsigned long)arg4;                                                        \
-      _argvec[2 + 5] = (unsigned long)arg5;                                                        \
-      _argvec[2 + 6] = (unsigned long)arg6;                                                        \
-      _argvec[2 + 7] = (unsigned long)arg7;                                                        \
-      _argvec[2 + 8] = (unsigned long)arg8;                                                        \
-      _argvec[2 + 9] = (unsigned long)arg9;                                                        \
-      __asm__ volatile(VALGRIND_ALIGN_STACK                                                        \
-                       "mr 11,%1\n\t"                                                              \
-                       "std 2,-16(11)\n\t"                          /* save tocptr */              \
-                       "ld   2,-8(11)\n\t"                          /* use nraddr's tocptr */      \
-                       "addi 1,1,-128\n\t" /* expand stack frame */ /* arg9 */                     \
-                       "ld  3,72(11)\n\t"                                                          \
-                       "std 3,112(1)\n\t"   /* args1-8 */                                          \
-                       "ld   3, 8(11)\n\t"  /* arg1->r3 */                                         \
-                       "ld   4, 16(11)\n\t" /* arg2->r4 */                                         \
-                       "ld   5, 24(11)\n\t" /* arg3->r5 */                                         \
-                       "ld   6, 32(11)\n\t" /* arg4->r6 */                                         \
-                       "ld   7, 40(11)\n\t" /* arg5->r7 */                                         \
-                       "ld   8, 48(11)\n\t" /* arg6->r8 */                                         \
-                       "ld   9, 56(11)\n\t" /* arg7->r9 */                                         \
-                       "ld  10, 64(11)\n\t" /* arg8->r10 */                                        \
-                       "ld  11, 0(11)\n\t"  /* target->r11 */                                      \
-                       VALGRIND_BRANCH_AND_LINK_TO_NOREDIR_R11 "mr 11,%1\n\t"                      \
-                       "mr %0,3\n\t"                                                               \
-                       "ld 2,-16(11)\n\t" /* restore tocptr */                                     \
-                       VALGRIND_RESTORE_STACK                                                      \
-                       : /*out*/ "=r"(_res)                                                        \
-                       : /*in*/ "r"(&_argvec[2])                                                   \
-                       : /*trash*/ "cc", "memory", __CALLER_SAVED_REGS, "r28");                    \
-      lval = (__typeof__ (lval))_res;                                                              \
-    }                                                                                              \
-  while (0)
+  {                                                                                                \
+    volatile OrigFn _orig = (orig);                                                                \
+    volatile unsigned long _argvec[3 + 9];                                                         \
+    volatile unsigned long _res;                                                                   \
+    /* _argvec[0] holds current r2 across the call */                                              \
+    _argvec[1] = (unsigned long)_orig.r2;                                                          \
+    _argvec[2] = (unsigned long)_orig.nraddr;                                                      \
+    _argvec[2 + 1] = (unsigned long)arg1;                                                          \
+    _argvec[2 + 2] = (unsigned long)arg2;                                                          \
+    _argvec[2 + 3] = (unsigned long)arg3;                                                          \
+    _argvec[2 + 4] = (unsigned long)arg4;                                                          \
+    _argvec[2 + 5] = (unsigned long)arg5;                                                          \
+    _argvec[2 + 6] = (unsigned long)arg6;                                                          \
+    _argvec[2 + 7] = (unsigned long)arg7;                                                          \
+    _argvec[2 + 8] = (unsigned long)arg8;                                                          \
+    _argvec[2 + 9] = (unsigned long)arg9;                                                          \
+    __asm__ volatile(VALGRIND_ALIGN_STACK "mr 11,%1\n\t"                                           \
+                                          "std 2,-16(11)\n\t" /* save tocptr */                    \
+                                          "ld   2,-8(11)\n\t" /* use nraddr's tocptr */            \
+                                          "addi 1,1,-128\n\t" /* expand stack frame */ /* arg9 */  \
+                                          "ld  3,72(11)\n\t"                                       \
+                                          "std 3,112(1)\n\t"   /* args1-8 */                       \
+                                          "ld   3, 8(11)\n\t"  /* arg1->r3 */                      \
+                                          "ld   4, 16(11)\n\t" /* arg2->r4 */                      \
+                                          "ld   5, 24(11)\n\t" /* arg3->r5 */                      \
+                                          "ld   6, 32(11)\n\t" /* arg4->r6 */                      \
+                                          "ld   7, 40(11)\n\t" /* arg5->r7 */                      \
+                                          "ld   8, 48(11)\n\t" /* arg6->r8 */                      \
+                                          "ld   9, 56(11)\n\t" /* arg7->r9 */                      \
+                                          "ld  10, 64(11)\n\t" /* arg8->r10 */                     \
+                                          "ld  11, 0(11)\n\t"  /* target->r11 */                   \
+                     VALGRIND_BRANCH_AND_LINK_TO_NOREDIR_R11 "mr 11,%1\n\t"                        \
+                                          "mr %0,3\n\t"                                            \
+                                          "ld 2,-16(11)\n\t" /* restore tocptr */                  \
+                     VALGRIND_RESTORE_STACK                                                        \
+                     : /*out*/ "=r"(_res)                                                          \
+                     : /*in*/ "r"(&_argvec[2])                                                     \
+                     : /*trash*/ "cc", "memory", __CALLER_SAVED_REGS, "r28");                      \
+    lval = (__typeof__(lval))_res;                                                                 \
+  } while (0)
 
 #define CALL_FN_W_10W(lval, orig, arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8, arg9, arg10)     \
   do                                                                                               \
-    {                                                                                              \
-      volatile OrigFn _orig = (orig);                                                              \
-      volatile unsigned long _argvec[3 + 10];                                                      \
-      volatile unsigned long _res;                                                                 \
-      /* _argvec[0] holds current r2 across the call */                                            \
-      _argvec[1] = (unsigned long)_orig.r2;                                                        \
-      _argvec[2] = (unsigned long)_orig.nraddr;                                                    \
-      _argvec[2 + 1] = (unsigned long)arg1;                                                        \
-      _argvec[2 + 2] = (unsigned long)arg2;                                                        \
-      _argvec[2 + 3] = (unsigned long)arg3;                                                        \
-      _argvec[2 + 4] = (unsigned long)arg4;                                                        \
-      _argvec[2 + 5] = (unsigned long)arg5;                                                        \
-      _argvec[2 + 6] = (unsigned long)arg6;                                                        \
-      _argvec[2 + 7] = (unsigned long)arg7;                                                        \
-      _argvec[2 + 8] = (unsigned long)arg8;                                                        \
-      _argvec[2 + 9] = (unsigned long)arg9;                                                        \
-      _argvec[2 + 10] = (unsigned long)arg10;                                                      \
-      __asm__ volatile(VALGRIND_ALIGN_STACK                                                        \
-                       "mr 11,%1\n\t"                                                              \
-                       "std 2,-16(11)\n\t"                          /* save tocptr */              \
-                       "ld   2,-8(11)\n\t"                          /* use nraddr's tocptr */      \
-                       "addi 1,1,-128\n\t" /* expand stack frame */ /* arg10 */                    \
-                       "ld  3,80(11)\n\t"                                                          \
-                       "std 3,120(1)\n\t" /* arg9 */                                               \
-                       "ld  3,72(11)\n\t"                                                          \
-                       "std 3,112(1)\n\t"   /* args1-8 */                                          \
-                       "ld   3, 8(11)\n\t"  /* arg1->r3 */                                         \
-                       "ld   4, 16(11)\n\t" /* arg2->r4 */                                         \
-                       "ld   5, 24(11)\n\t" /* arg3->r5 */                                         \
-                       "ld   6, 32(11)\n\t" /* arg4->r6 */                                         \
-                       "ld   7, 40(11)\n\t" /* arg5->r7 */                                         \
-                       "ld   8, 48(11)\n\t" /* arg6->r8 */                                         \
-                       "ld   9, 56(11)\n\t" /* arg7->r9 */                                         \
-                       "ld  10, 64(11)\n\t" /* arg8->r10 */                                        \
-                       "ld  11, 0(11)\n\t"  /* target->r11 */                                      \
-                       VALGRIND_BRANCH_AND_LINK_TO_NOREDIR_R11 "mr 11,%1\n\t"                      \
-                       "mr %0,3\n\t"                                                               \
-                       "ld 2,-16(11)\n\t" /* restore tocptr */                                     \
-                       VALGRIND_RESTORE_STACK                                                      \
-                       : /*out*/ "=r"(_res)                                                        \
-                       : /*in*/ "r"(&_argvec[2])                                                   \
-                       : /*trash*/ "cc", "memory", __CALLER_SAVED_REGS, "r28");                    \
-      lval = (__typeof__ (lval))_res;                                                              \
-    }                                                                                              \
-  while (0)
+  {                                                                                                \
+    volatile OrigFn _orig = (orig);                                                                \
+    volatile unsigned long _argvec[3 + 10];                                                        \
+    volatile unsigned long _res;                                                                   \
+    /* _argvec[0] holds current r2 across the call */                                              \
+    _argvec[1] = (unsigned long)_orig.r2;                                                          \
+    _argvec[2] = (unsigned long)_orig.nraddr;                                                      \
+    _argvec[2 + 1] = (unsigned long)arg1;                                                          \
+    _argvec[2 + 2] = (unsigned long)arg2;                                                          \
+    _argvec[2 + 3] = (unsigned long)arg3;                                                          \
+    _argvec[2 + 4] = (unsigned long)arg4;                                                          \
+    _argvec[2 + 5] = (unsigned long)arg5;                                                          \
+    _argvec[2 + 6] = (unsigned long)arg6;                                                          \
+    _argvec[2 + 7] = (unsigned long)arg7;                                                          \
+    _argvec[2 + 8] = (unsigned long)arg8;                                                          \
+    _argvec[2 + 9] = (unsigned long)arg9;                                                          \
+    _argvec[2 + 10] = (unsigned long)arg10;                                                        \
+    __asm__ volatile(VALGRIND_ALIGN_STACK "mr 11,%1\n\t"                                           \
+                                          "std 2,-16(11)\n\t" /* save tocptr */                    \
+                                          "ld   2,-8(11)\n\t" /* use nraddr's tocptr */            \
+                                          "addi 1,1,-128\n\t" /* expand stack frame */ /* arg10 */ \
+                                          "ld  3,80(11)\n\t"                                       \
+                                          "std 3,120(1)\n\t" /* arg9 */                            \
+                                          "ld  3,72(11)\n\t"                                       \
+                                          "std 3,112(1)\n\t"   /* args1-8 */                       \
+                                          "ld   3, 8(11)\n\t"  /* arg1->r3 */                      \
+                                          "ld   4, 16(11)\n\t" /* arg2->r4 */                      \
+                                          "ld   5, 24(11)\n\t" /* arg3->r5 */                      \
+                                          "ld   6, 32(11)\n\t" /* arg4->r6 */                      \
+                                          "ld   7, 40(11)\n\t" /* arg5->r7 */                      \
+                                          "ld   8, 48(11)\n\t" /* arg6->r8 */                      \
+                                          "ld   9, 56(11)\n\t" /* arg7->r9 */                      \
+                                          "ld  10, 64(11)\n\t" /* arg8->r10 */                     \
+                                          "ld  11, 0(11)\n\t"  /* target->r11 */                   \
+                     VALGRIND_BRANCH_AND_LINK_TO_NOREDIR_R11 "mr 11,%1\n\t"                        \
+                                          "mr %0,3\n\t"                                            \
+                                          "ld 2,-16(11)\n\t" /* restore tocptr */                  \
+                     VALGRIND_RESTORE_STACK                                                        \
+                     : /*out*/ "=r"(_res)                                                          \
+                     : /*in*/ "r"(&_argvec[2])                                                     \
+                     : /*trash*/ "cc", "memory", __CALLER_SAVED_REGS, "r28");                      \
+    lval = (__typeof__(lval))_res;                                                                 \
+  } while (0)
 
 #define CALL_FN_W_11W(lval,                                                                        \
                       orig,                                                                        \
@@ -2934,54 +2855,52 @@ typedef struct
                       arg10,                                                                       \
                       arg11)                                                                       \
   do                                                                                               \
-    {                                                                                              \
-      volatile OrigFn _orig = (orig);                                                              \
-      volatile unsigned long _argvec[3 + 11];                                                      \
-      volatile unsigned long _res;                                                                 \
-      /* _argvec[0] holds current r2 across the call */                                            \
-      _argvec[1] = (unsigned long)_orig.r2;                                                        \
-      _argvec[2] = (unsigned long)_orig.nraddr;                                                    \
-      _argvec[2 + 1] = (unsigned long)arg1;                                                        \
-      _argvec[2 + 2] = (unsigned long)arg2;                                                        \
-      _argvec[2 + 3] = (unsigned long)arg3;                                                        \
-      _argvec[2 + 4] = (unsigned long)arg4;                                                        \
-      _argvec[2 + 5] = (unsigned long)arg5;                                                        \
-      _argvec[2 + 6] = (unsigned long)arg6;                                                        \
-      _argvec[2 + 7] = (unsigned long)arg7;                                                        \
-      _argvec[2 + 8] = (unsigned long)arg8;                                                        \
-      _argvec[2 + 9] = (unsigned long)arg9;                                                        \
-      _argvec[2 + 10] = (unsigned long)arg10;                                                      \
-      _argvec[2 + 11] = (unsigned long)arg11;                                                      \
-      __asm__ volatile(VALGRIND_ALIGN_STACK                                                        \
-                       "mr 11,%1\n\t"                                                              \
-                       "std 2,-16(11)\n\t"                          /* save tocptr */              \
-                       "ld   2,-8(11)\n\t"                          /* use nraddr's tocptr */      \
-                       "addi 1,1,-144\n\t" /* expand stack frame */ /* arg11 */                    \
-                       "ld  3,88(11)\n\t"                                                          \
-                       "std 3,128(1)\n\t" /* arg10 */                                              \
-                       "ld  3,80(11)\n\t"                                                          \
-                       "std 3,120(1)\n\t" /* arg9 */                                               \
-                       "ld  3,72(11)\n\t"                                                          \
-                       "std 3,112(1)\n\t"   /* args1-8 */                                          \
-                       "ld   3, 8(11)\n\t"  /* arg1->r3 */                                         \
-                       "ld   4, 16(11)\n\t" /* arg2->r4 */                                         \
-                       "ld   5, 24(11)\n\t" /* arg3->r5 */                                         \
-                       "ld   6, 32(11)\n\t" /* arg4->r6 */                                         \
-                       "ld   7, 40(11)\n\t" /* arg5->r7 */                                         \
-                       "ld   8, 48(11)\n\t" /* arg6->r8 */                                         \
-                       "ld   9, 56(11)\n\t" /* arg7->r9 */                                         \
-                       "ld  10, 64(11)\n\t" /* arg8->r10 */                                        \
-                       "ld  11, 0(11)\n\t"  /* target->r11 */                                      \
-                       VALGRIND_BRANCH_AND_LINK_TO_NOREDIR_R11 "mr 11,%1\n\t"                      \
-                       "mr %0,3\n\t"                                                               \
-                       "ld 2,-16(11)\n\t" /* restore tocptr */                                     \
-                       VALGRIND_RESTORE_STACK                                                      \
-                       : /*out*/ "=r"(_res)                                                        \
-                       : /*in*/ "r"(&_argvec[2])                                                   \
-                       : /*trash*/ "cc", "memory", __CALLER_SAVED_REGS, "r28");                    \
-      lval = (__typeof__ (lval))_res;                                                              \
-    }                                                                                              \
-  while (0)
+  {                                                                                                \
+    volatile OrigFn _orig = (orig);                                                                \
+    volatile unsigned long _argvec[3 + 11];                                                        \
+    volatile unsigned long _res;                                                                   \
+    /* _argvec[0] holds current r2 across the call */                                              \
+    _argvec[1] = (unsigned long)_orig.r2;                                                          \
+    _argvec[2] = (unsigned long)_orig.nraddr;                                                      \
+    _argvec[2 + 1] = (unsigned long)arg1;                                                          \
+    _argvec[2 + 2] = (unsigned long)arg2;                                                          \
+    _argvec[2 + 3] = (unsigned long)arg3;                                                          \
+    _argvec[2 + 4] = (unsigned long)arg4;                                                          \
+    _argvec[2 + 5] = (unsigned long)arg5;                                                          \
+    _argvec[2 + 6] = (unsigned long)arg6;                                                          \
+    _argvec[2 + 7] = (unsigned long)arg7;                                                          \
+    _argvec[2 + 8] = (unsigned long)arg8;                                                          \
+    _argvec[2 + 9] = (unsigned long)arg9;                                                          \
+    _argvec[2 + 10] = (unsigned long)arg10;                                                        \
+    _argvec[2 + 11] = (unsigned long)arg11;                                                        \
+    __asm__ volatile(VALGRIND_ALIGN_STACK "mr 11,%1\n\t"                                           \
+                                          "std 2,-16(11)\n\t" /* save tocptr */                    \
+                                          "ld   2,-8(11)\n\t" /* use nraddr's tocptr */            \
+                                          "addi 1,1,-144\n\t" /* expand stack frame */ /* arg11 */ \
+                                          "ld  3,88(11)\n\t"                                       \
+                                          "std 3,128(1)\n\t" /* arg10 */                           \
+                                          "ld  3,80(11)\n\t"                                       \
+                                          "std 3,120(1)\n\t" /* arg9 */                            \
+                                          "ld  3,72(11)\n\t"                                       \
+                                          "std 3,112(1)\n\t"   /* args1-8 */                       \
+                                          "ld   3, 8(11)\n\t"  /* arg1->r3 */                      \
+                                          "ld   4, 16(11)\n\t" /* arg2->r4 */                      \
+                                          "ld   5, 24(11)\n\t" /* arg3->r5 */                      \
+                                          "ld   6, 32(11)\n\t" /* arg4->r6 */                      \
+                                          "ld   7, 40(11)\n\t" /* arg5->r7 */                      \
+                                          "ld   8, 48(11)\n\t" /* arg6->r8 */                      \
+                                          "ld   9, 56(11)\n\t" /* arg7->r9 */                      \
+                                          "ld  10, 64(11)\n\t" /* arg8->r10 */                     \
+                                          "ld  11, 0(11)\n\t"  /* target->r11 */                   \
+                     VALGRIND_BRANCH_AND_LINK_TO_NOREDIR_R11 "mr 11,%1\n\t"                        \
+                                          "mr %0,3\n\t"                                            \
+                                          "ld 2,-16(11)\n\t" /* restore tocptr */                  \
+                     VALGRIND_RESTORE_STACK                                                        \
+                     : /*out*/ "=r"(_res)                                                          \
+                     : /*in*/ "r"(&_argvec[2])                                                     \
+                     : /*trash*/ "cc", "memory", __CALLER_SAVED_REGS, "r28");                      \
+    lval = (__typeof__(lval))_res;                                                                 \
+  } while (0)
 
 #define CALL_FN_W_12W(lval,                                                                        \
                       orig,                                                                        \
@@ -2998,57 +2917,55 @@ typedef struct
                       arg11,                                                                       \
                       arg12)                                                                       \
   do                                                                                               \
-    {                                                                                              \
-      volatile OrigFn _orig = (orig);                                                              \
-      volatile unsigned long _argvec[3 + 12];                                                      \
-      volatile unsigned long _res;                                                                 \
-      /* _argvec[0] holds current r2 across the call */                                            \
-      _argvec[1] = (unsigned long)_orig.r2;                                                        \
-      _argvec[2] = (unsigned long)_orig.nraddr;                                                    \
-      _argvec[2 + 1] = (unsigned long)arg1;                                                        \
-      _argvec[2 + 2] = (unsigned long)arg2;                                                        \
-      _argvec[2 + 3] = (unsigned long)arg3;                                                        \
-      _argvec[2 + 4] = (unsigned long)arg4;                                                        \
-      _argvec[2 + 5] = (unsigned long)arg5;                                                        \
-      _argvec[2 + 6] = (unsigned long)arg6;                                                        \
-      _argvec[2 + 7] = (unsigned long)arg7;                                                        \
-      _argvec[2 + 8] = (unsigned long)arg8;                                                        \
-      _argvec[2 + 9] = (unsigned long)arg9;                                                        \
-      _argvec[2 + 10] = (unsigned long)arg10;                                                      \
-      _argvec[2 + 11] = (unsigned long)arg11;                                                      \
-      _argvec[2 + 12] = (unsigned long)arg12;                                                      \
-      __asm__ volatile(VALGRIND_ALIGN_STACK                                                        \
-                       "mr 11,%1\n\t"                                                              \
-                       "std 2,-16(11)\n\t"                          /* save tocptr */              \
-                       "ld   2,-8(11)\n\t"                          /* use nraddr's tocptr */      \
-                       "addi 1,1,-144\n\t" /* expand stack frame */ /* arg12 */                    \
-                       "ld  3,96(11)\n\t"                                                          \
-                       "std 3,136(1)\n\t" /* arg11 */                                              \
-                       "ld  3,88(11)\n\t"                                                          \
-                       "std 3,128(1)\n\t" /* arg10 */                                              \
-                       "ld  3,80(11)\n\t"                                                          \
-                       "std 3,120(1)\n\t" /* arg9 */                                               \
-                       "ld  3,72(11)\n\t"                                                          \
-                       "std 3,112(1)\n\t"   /* args1-8 */                                          \
-                       "ld   3, 8(11)\n\t"  /* arg1->r3 */                                         \
-                       "ld   4, 16(11)\n\t" /* arg2->r4 */                                         \
-                       "ld   5, 24(11)\n\t" /* arg3->r5 */                                         \
-                       "ld   6, 32(11)\n\t" /* arg4->r6 */                                         \
-                       "ld   7, 40(11)\n\t" /* arg5->r7 */                                         \
-                       "ld   8, 48(11)\n\t" /* arg6->r8 */                                         \
-                       "ld   9, 56(11)\n\t" /* arg7->r9 */                                         \
-                       "ld  10, 64(11)\n\t" /* arg8->r10 */                                        \
-                       "ld  11, 0(11)\n\t"  /* target->r11 */                                      \
-                       VALGRIND_BRANCH_AND_LINK_TO_NOREDIR_R11 "mr 11,%1\n\t"                      \
-                       "mr %0,3\n\t"                                                               \
-                       "ld 2,-16(11)\n\t" /* restore tocptr */                                     \
-                       VALGRIND_RESTORE_STACK                                                      \
-                       : /*out*/ "=r"(_res)                                                        \
-                       : /*in*/ "r"(&_argvec[2])                                                   \
-                       : /*trash*/ "cc", "memory", __CALLER_SAVED_REGS, "r28");                    \
-      lval = (__typeof__ (lval))_res;                                                              \
-    }                                                                                              \
-  while (0)
+  {                                                                                                \
+    volatile OrigFn _orig = (orig);                                                                \
+    volatile unsigned long _argvec[3 + 12];                                                        \
+    volatile unsigned long _res;                                                                   \
+    /* _argvec[0] holds current r2 across the call */                                              \
+    _argvec[1] = (unsigned long)_orig.r2;                                                          \
+    _argvec[2] = (unsigned long)_orig.nraddr;                                                      \
+    _argvec[2 + 1] = (unsigned long)arg1;                                                          \
+    _argvec[2 + 2] = (unsigned long)arg2;                                                          \
+    _argvec[2 + 3] = (unsigned long)arg3;                                                          \
+    _argvec[2 + 4] = (unsigned long)arg4;                                                          \
+    _argvec[2 + 5] = (unsigned long)arg5;                                                          \
+    _argvec[2 + 6] = (unsigned long)arg6;                                                          \
+    _argvec[2 + 7] = (unsigned long)arg7;                                                          \
+    _argvec[2 + 8] = (unsigned long)arg8;                                                          \
+    _argvec[2 + 9] = (unsigned long)arg9;                                                          \
+    _argvec[2 + 10] = (unsigned long)arg10;                                                        \
+    _argvec[2 + 11] = (unsigned long)arg11;                                                        \
+    _argvec[2 + 12] = (unsigned long)arg12;                                                        \
+    __asm__ volatile(VALGRIND_ALIGN_STACK "mr 11,%1\n\t"                                           \
+                                          "std 2,-16(11)\n\t" /* save tocptr */                    \
+                                          "ld   2,-8(11)\n\t" /* use nraddr's tocptr */            \
+                                          "addi 1,1,-144\n\t" /* expand stack frame */ /* arg12 */ \
+                                          "ld  3,96(11)\n\t"                                       \
+                                          "std 3,136(1)\n\t" /* arg11 */                           \
+                                          "ld  3,88(11)\n\t"                                       \
+                                          "std 3,128(1)\n\t" /* arg10 */                           \
+                                          "ld  3,80(11)\n\t"                                       \
+                                          "std 3,120(1)\n\t" /* arg9 */                            \
+                                          "ld  3,72(11)\n\t"                                       \
+                                          "std 3,112(1)\n\t"   /* args1-8 */                       \
+                                          "ld   3, 8(11)\n\t"  /* arg1->r3 */                      \
+                                          "ld   4, 16(11)\n\t" /* arg2->r4 */                      \
+                                          "ld   5, 24(11)\n\t" /* arg3->r5 */                      \
+                                          "ld   6, 32(11)\n\t" /* arg4->r6 */                      \
+                                          "ld   7, 40(11)\n\t" /* arg5->r7 */                      \
+                                          "ld   8, 48(11)\n\t" /* arg6->r8 */                      \
+                                          "ld   9, 56(11)\n\t" /* arg7->r9 */                      \
+                                          "ld  10, 64(11)\n\t" /* arg8->r10 */                     \
+                                          "ld  11, 0(11)\n\t"  /* target->r11 */                   \
+                     VALGRIND_BRANCH_AND_LINK_TO_NOREDIR_R11 "mr 11,%1\n\t"                        \
+                                          "mr %0,3\n\t"                                            \
+                                          "ld 2,-16(11)\n\t" /* restore tocptr */                  \
+                     VALGRIND_RESTORE_STACK                                                        \
+                     : /*out*/ "=r"(_res)                                                          \
+                     : /*in*/ "r"(&_argvec[2])                                                     \
+                     : /*trash*/ "cc", "memory", __CALLER_SAVED_REGS, "r28");                      \
+    lval = (__typeof__(lval))_res;                                                                 \
+  } while (0)
 
 #endif /* PLAT_ppc64_linux */
 
@@ -3084,303 +3001,288 @@ typedef struct
 
 #define CALL_FN_W_v(lval, orig)                                                                    \
   do                                                                                               \
-    {                                                                                              \
-      volatile OrigFn _orig = (orig);                                                              \
-      volatile unsigned long _argvec[1];                                                           \
-      volatile unsigned long _res;                                                                 \
-      _argvec[0] = (unsigned long)_orig.nraddr;                                                    \
-      __asm__ volatile(VALGRIND_ALIGN_STACK "ldr r4, [%1] \n\t" /* target->r4 */                   \
-                       VALGRIND_BRANCH_AND_LINK_TO_NOREDIR_R4 VALGRIND_RESTORE_STACK               \
-                                            "mov %0, r0\n"                                         \
-                       : /*out*/ "=r"(_res)                                                        \
-                       : /*in*/ "0"(&_argvec[0])                                                   \
-                       : /*trash*/ "cc", "memory", __CALLER_SAVED_REGS, "r10");                    \
-      lval = (__typeof__ (lval))_res;                                                              \
-    }                                                                                              \
-  while (0)
+  {                                                                                                \
+    volatile OrigFn _orig = (orig);                                                                \
+    volatile unsigned long _argvec[1];                                                             \
+    volatile unsigned long _res;                                                                   \
+    _argvec[0] = (unsigned long)_orig.nraddr;                                                      \
+    __asm__ volatile(VALGRIND_ALIGN_STACK "ldr r4, [%1] \n\t" /* target->r4 */                     \
+                     VALGRIND_BRANCH_AND_LINK_TO_NOREDIR_R4 VALGRIND_RESTORE_STACK "mov %0, r0\n"  \
+                     : /*out*/ "=r"(_res)                                                          \
+                     : /*in*/ "0"(&_argvec[0])                                                     \
+                     : /*trash*/ "cc", "memory", __CALLER_SAVED_REGS, "r10");                      \
+    lval = (__typeof__(lval))_res;                                                                 \
+  } while (0)
 
 #define CALL_FN_W_W(lval, orig, arg1)                                                              \
   do                                                                                               \
-    {                                                                                              \
-      volatile OrigFn _orig = (orig);                                                              \
-      volatile unsigned long _argvec[2];                                                           \
-      volatile unsigned long _res;                                                                 \
-      _argvec[0] = (unsigned long)_orig.nraddr;                                                    \
-      _argvec[1] = (unsigned long)(arg1);                                                          \
-      __asm__ volatile(VALGRIND_ALIGN_STACK "ldr r0, [%1, #4] \n\t"                                \
-                                            "ldr r4, [%1] \n\t" /* target->r4 */                   \
-                       VALGRIND_BRANCH_AND_LINK_TO_NOREDIR_R4 VALGRIND_RESTORE_STACK               \
-                                            "mov %0, r0\n"                                         \
-                       : /*out*/ "=r"(_res)                                                        \
-                       : /*in*/ "0"(&_argvec[0])                                                   \
-                       : /*trash*/ "cc", "memory", __CALLER_SAVED_REGS, "r10");                    \
-      lval = (__typeof__ (lval))_res;                                                              \
-    }                                                                                              \
-  while (0)
+  {                                                                                                \
+    volatile OrigFn _orig = (orig);                                                                \
+    volatile unsigned long _argvec[2];                                                             \
+    volatile unsigned long _res;                                                                   \
+    _argvec[0] = (unsigned long)_orig.nraddr;                                                      \
+    _argvec[1] = (unsigned long)(arg1);                                                            \
+    __asm__ volatile(VALGRIND_ALIGN_STACK "ldr r0, [%1, #4] \n\t"                                  \
+                                          "ldr r4, [%1] \n\t" /* target->r4 */                     \
+                     VALGRIND_BRANCH_AND_LINK_TO_NOREDIR_R4 VALGRIND_RESTORE_STACK "mov %0, r0\n"  \
+                     : /*out*/ "=r"(_res)                                                          \
+                     : /*in*/ "0"(&_argvec[0])                                                     \
+                     : /*trash*/ "cc", "memory", __CALLER_SAVED_REGS, "r10");                      \
+    lval = (__typeof__(lval))_res;                                                                 \
+  } while (0)
 
 #define CALL_FN_W_WW(lval, orig, arg1, arg2)                                                       \
   do                                                                                               \
-    {                                                                                              \
-      volatile OrigFn _orig = (orig);                                                              \
-      volatile unsigned long _argvec[3];                                                           \
-      volatile unsigned long _res;                                                                 \
-      _argvec[0] = (unsigned long)_orig.nraddr;                                                    \
-      _argvec[1] = (unsigned long)(arg1);                                                          \
-      _argvec[2] = (unsigned long)(arg2);                                                          \
-      __asm__ volatile(VALGRIND_ALIGN_STACK "ldr r0, [%1, #4] \n\t"                                \
-                                            "ldr r1, [%1, #8] \n\t"                                \
-                                            "ldr r4, [%1] \n\t" /* target->r4 */                   \
-                       VALGRIND_BRANCH_AND_LINK_TO_NOREDIR_R4 VALGRIND_RESTORE_STACK               \
-                                            "mov %0, r0\n"                                         \
-                       : /*out*/ "=r"(_res)                                                        \
-                       : /*in*/ "0"(&_argvec[0])                                                   \
-                       : /*trash*/ "cc", "memory", __CALLER_SAVED_REGS, "r10");                    \
-      lval = (__typeof__ (lval))_res;                                                              \
-    }                                                                                              \
-  while (0)
+  {                                                                                                \
+    volatile OrigFn _orig = (orig);                                                                \
+    volatile unsigned long _argvec[3];                                                             \
+    volatile unsigned long _res;                                                                   \
+    _argvec[0] = (unsigned long)_orig.nraddr;                                                      \
+    _argvec[1] = (unsigned long)(arg1);                                                            \
+    _argvec[2] = (unsigned long)(arg2);                                                            \
+    __asm__ volatile(VALGRIND_ALIGN_STACK "ldr r0, [%1, #4] \n\t"                                  \
+                                          "ldr r1, [%1, #8] \n\t"                                  \
+                                          "ldr r4, [%1] \n\t" /* target->r4 */                     \
+                     VALGRIND_BRANCH_AND_LINK_TO_NOREDIR_R4 VALGRIND_RESTORE_STACK "mov %0, r0\n"  \
+                     : /*out*/ "=r"(_res)                                                          \
+                     : /*in*/ "0"(&_argvec[0])                                                     \
+                     : /*trash*/ "cc", "memory", __CALLER_SAVED_REGS, "r10");                      \
+    lval = (__typeof__(lval))_res;                                                                 \
+  } while (0)
 
 #define CALL_FN_W_WWW(lval, orig, arg1, arg2, arg3)                                                \
   do                                                                                               \
-    {                                                                                              \
-      volatile OrigFn _orig = (orig);                                                              \
-      volatile unsigned long _argvec[4];                                                           \
-      volatile unsigned long _res;                                                                 \
-      _argvec[0] = (unsigned long)_orig.nraddr;                                                    \
-      _argvec[1] = (unsigned long)(arg1);                                                          \
-      _argvec[2] = (unsigned long)(arg2);                                                          \
-      _argvec[3] = (unsigned long)(arg3);                                                          \
-      __asm__ volatile(VALGRIND_ALIGN_STACK "ldr r0, [%1, #4] \n\t"                                \
-                                            "ldr r1, [%1, #8] \n\t"                                \
-                                            "ldr r2, [%1, #12] \n\t"                               \
-                                            "ldr r4, [%1] \n\t" /* target->r4 */                   \
-                       VALGRIND_BRANCH_AND_LINK_TO_NOREDIR_R4 VALGRIND_RESTORE_STACK               \
-                                            "mov %0, r0\n"                                         \
-                       : /*out*/ "=r"(_res)                                                        \
-                       : /*in*/ "0"(&_argvec[0])                                                   \
-                       : /*trash*/ "cc", "memory", __CALLER_SAVED_REGS, "r10");                    \
-      lval = (__typeof__ (lval))_res;                                                              \
-    }                                                                                              \
-  while (0)
+  {                                                                                                \
+    volatile OrigFn _orig = (orig);                                                                \
+    volatile unsigned long _argvec[4];                                                             \
+    volatile unsigned long _res;                                                                   \
+    _argvec[0] = (unsigned long)_orig.nraddr;                                                      \
+    _argvec[1] = (unsigned long)(arg1);                                                            \
+    _argvec[2] = (unsigned long)(arg2);                                                            \
+    _argvec[3] = (unsigned long)(arg3);                                                            \
+    __asm__ volatile(VALGRIND_ALIGN_STACK "ldr r0, [%1, #4] \n\t"                                  \
+                                          "ldr r1, [%1, #8] \n\t"                                  \
+                                          "ldr r2, [%1, #12] \n\t"                                 \
+                                          "ldr r4, [%1] \n\t" /* target->r4 */                     \
+                     VALGRIND_BRANCH_AND_LINK_TO_NOREDIR_R4 VALGRIND_RESTORE_STACK "mov %0, r0\n"  \
+                     : /*out*/ "=r"(_res)                                                          \
+                     : /*in*/ "0"(&_argvec[0])                                                     \
+                     : /*trash*/ "cc", "memory", __CALLER_SAVED_REGS, "r10");                      \
+    lval = (__typeof__(lval))_res;                                                                 \
+  } while (0)
 
 #define CALL_FN_W_WWWW(lval, orig, arg1, arg2, arg3, arg4)                                         \
   do                                                                                               \
-    {                                                                                              \
-      volatile OrigFn _orig = (orig);                                                              \
-      volatile unsigned long _argvec[5];                                                           \
-      volatile unsigned long _res;                                                                 \
-      _argvec[0] = (unsigned long)_orig.nraddr;                                                    \
-      _argvec[1] = (unsigned long)(arg1);                                                          \
-      _argvec[2] = (unsigned long)(arg2);                                                          \
-      _argvec[3] = (unsigned long)(arg3);                                                          \
-      _argvec[4] = (unsigned long)(arg4);                                                          \
-      __asm__ volatile(VALGRIND_ALIGN_STACK "ldr r0, [%1, #4] \n\t"                                \
-                                            "ldr r1, [%1, #8] \n\t"                                \
-                                            "ldr r2, [%1, #12] \n\t"                               \
-                                            "ldr r3, [%1, #16] \n\t"                               \
-                                            "ldr r4, [%1] \n\t" /* target->r4 */                   \
-                       VALGRIND_BRANCH_AND_LINK_TO_NOREDIR_R4 VALGRIND_RESTORE_STACK "mov %0, r0"  \
-                       : /*out*/ "=r"(_res)                                                        \
-                       : /*in*/ "0"(&_argvec[0])                                                   \
-                       : /*trash*/ "cc", "memory", __CALLER_SAVED_REGS, "r10");                    \
-      lval = (__typeof__ (lval))_res;                                                              \
-    }                                                                                              \
-  while (0)
+  {                                                                                                \
+    volatile OrigFn _orig = (orig);                                                                \
+    volatile unsigned long _argvec[5];                                                             \
+    volatile unsigned long _res;                                                                   \
+    _argvec[0] = (unsigned long)_orig.nraddr;                                                      \
+    _argvec[1] = (unsigned long)(arg1);                                                            \
+    _argvec[2] = (unsigned long)(arg2);                                                            \
+    _argvec[3] = (unsigned long)(arg3);                                                            \
+    _argvec[4] = (unsigned long)(arg4);                                                            \
+    __asm__ volatile(VALGRIND_ALIGN_STACK "ldr r0, [%1, #4] \n\t"                                  \
+                                          "ldr r1, [%1, #8] \n\t"                                  \
+                                          "ldr r2, [%1, #12] \n\t"                                 \
+                                          "ldr r3, [%1, #16] \n\t"                                 \
+                                          "ldr r4, [%1] \n\t" /* target->r4 */                     \
+                     VALGRIND_BRANCH_AND_LINK_TO_NOREDIR_R4 VALGRIND_RESTORE_STACK "mov %0, r0"    \
+                     : /*out*/ "=r"(_res)                                                          \
+                     : /*in*/ "0"(&_argvec[0])                                                     \
+                     : /*trash*/ "cc", "memory", __CALLER_SAVED_REGS, "r10");                      \
+    lval = (__typeof__(lval))_res;                                                                 \
+  } while (0)
 
 #define CALL_FN_W_5W(lval, orig, arg1, arg2, arg3, arg4, arg5)                                     \
   do                                                                                               \
-    {                                                                                              \
-      volatile OrigFn _orig = (orig);                                                              \
-      volatile unsigned long _argvec[6];                                                           \
-      volatile unsigned long _res;                                                                 \
-      _argvec[0] = (unsigned long)_orig.nraddr;                                                    \
-      _argvec[1] = (unsigned long)(arg1);                                                          \
-      _argvec[2] = (unsigned long)(arg2);                                                          \
-      _argvec[3] = (unsigned long)(arg3);                                                          \
-      _argvec[4] = (unsigned long)(arg4);                                                          \
-      _argvec[5] = (unsigned long)(arg5);                                                          \
-      __asm__ volatile(VALGRIND_ALIGN_STACK "sub sp, sp, #4 \n\t"                                  \
-                                            "ldr r0, [%1, #20] \n\t"                               \
-                                            "push {r0} \n\t"                                       \
-                                            "ldr r0, [%1, #4] \n\t"                                \
-                                            "ldr r1, [%1, #8] \n\t"                                \
-                                            "ldr r2, [%1, #12] \n\t"                               \
-                                            "ldr r3, [%1, #16] \n\t"                               \
-                                            "ldr r4, [%1] \n\t" /* target->r4 */                   \
-                       VALGRIND_BRANCH_AND_LINK_TO_NOREDIR_R4 VALGRIND_RESTORE_STACK "mov %0, r0"  \
-                       : /*out*/ "=r"(_res)                                                        \
-                       : /*in*/ "0"(&_argvec[0])                                                   \
-                       : /*trash*/ "cc", "memory", __CALLER_SAVED_REGS, "r10");                    \
-      lval = (__typeof__ (lval))_res;                                                              \
-    }                                                                                              \
-  while (0)
+  {                                                                                                \
+    volatile OrigFn _orig = (orig);                                                                \
+    volatile unsigned long _argvec[6];                                                             \
+    volatile unsigned long _res;                                                                   \
+    _argvec[0] = (unsigned long)_orig.nraddr;                                                      \
+    _argvec[1] = (unsigned long)(arg1);                                                            \
+    _argvec[2] = (unsigned long)(arg2);                                                            \
+    _argvec[3] = (unsigned long)(arg3);                                                            \
+    _argvec[4] = (unsigned long)(arg4);                                                            \
+    _argvec[5] = (unsigned long)(arg5);                                                            \
+    __asm__ volatile(VALGRIND_ALIGN_STACK "sub sp, sp, #4 \n\t"                                    \
+                                          "ldr r0, [%1, #20] \n\t"                                 \
+                                          "push {r0} \n\t"                                         \
+                                          "ldr r0, [%1, #4] \n\t"                                  \
+                                          "ldr r1, [%1, #8] \n\t"                                  \
+                                          "ldr r2, [%1, #12] \n\t"                                 \
+                                          "ldr r3, [%1, #16] \n\t"                                 \
+                                          "ldr r4, [%1] \n\t" /* target->r4 */                     \
+                     VALGRIND_BRANCH_AND_LINK_TO_NOREDIR_R4 VALGRIND_RESTORE_STACK "mov %0, r0"    \
+                     : /*out*/ "=r"(_res)                                                          \
+                     : /*in*/ "0"(&_argvec[0])                                                     \
+                     : /*trash*/ "cc", "memory", __CALLER_SAVED_REGS, "r10");                      \
+    lval = (__typeof__(lval))_res;                                                                 \
+  } while (0)
 
 #define CALL_FN_W_6W(lval, orig, arg1, arg2, arg3, arg4, arg5, arg6)                               \
   do                                                                                               \
-    {                                                                                              \
-      volatile OrigFn _orig = (orig);                                                              \
-      volatile unsigned long _argvec[7];                                                           \
-      volatile unsigned long _res;                                                                 \
-      _argvec[0] = (unsigned long)_orig.nraddr;                                                    \
-      _argvec[1] = (unsigned long)(arg1);                                                          \
-      _argvec[2] = (unsigned long)(arg2);                                                          \
-      _argvec[3] = (unsigned long)(arg3);                                                          \
-      _argvec[4] = (unsigned long)(arg4);                                                          \
-      _argvec[5] = (unsigned long)(arg5);                                                          \
-      _argvec[6] = (unsigned long)(arg6);                                                          \
-      __asm__ volatile(VALGRIND_ALIGN_STACK "ldr r0, [%1, #20] \n\t"                               \
-                                            "ldr r1, [%1, #24] \n\t"                               \
-                                            "push {r0, r1} \n\t"                                   \
-                                            "ldr r0, [%1, #4] \n\t"                                \
-                                            "ldr r1, [%1, #8] \n\t"                                \
-                                            "ldr r2, [%1, #12] \n\t"                               \
-                                            "ldr r3, [%1, #16] \n\t"                               \
-                                            "ldr r4, [%1] \n\t" /* target->r4 */                   \
-                       VALGRIND_BRANCH_AND_LINK_TO_NOREDIR_R4 VALGRIND_RESTORE_STACK "mov %0, r0"  \
-                       : /*out*/ "=r"(_res)                                                        \
-                       : /*in*/ "0"(&_argvec[0])                                                   \
-                       : /*trash*/ "cc", "memory", __CALLER_SAVED_REGS, "r10");                    \
-      lval = (__typeof__ (lval))_res;                                                              \
-    }                                                                                              \
-  while (0)
+  {                                                                                                \
+    volatile OrigFn _orig = (orig);                                                                \
+    volatile unsigned long _argvec[7];                                                             \
+    volatile unsigned long _res;                                                                   \
+    _argvec[0] = (unsigned long)_orig.nraddr;                                                      \
+    _argvec[1] = (unsigned long)(arg1);                                                            \
+    _argvec[2] = (unsigned long)(arg2);                                                            \
+    _argvec[3] = (unsigned long)(arg3);                                                            \
+    _argvec[4] = (unsigned long)(arg4);                                                            \
+    _argvec[5] = (unsigned long)(arg5);                                                            \
+    _argvec[6] = (unsigned long)(arg6);                                                            \
+    __asm__ volatile(VALGRIND_ALIGN_STACK "ldr r0, [%1, #20] \n\t"                                 \
+                                          "ldr r1, [%1, #24] \n\t"                                 \
+                                          "push {r0, r1} \n\t"                                     \
+                                          "ldr r0, [%1, #4] \n\t"                                  \
+                                          "ldr r1, [%1, #8] \n\t"                                  \
+                                          "ldr r2, [%1, #12] \n\t"                                 \
+                                          "ldr r3, [%1, #16] \n\t"                                 \
+                                          "ldr r4, [%1] \n\t" /* target->r4 */                     \
+                     VALGRIND_BRANCH_AND_LINK_TO_NOREDIR_R4 VALGRIND_RESTORE_STACK "mov %0, r0"    \
+                     : /*out*/ "=r"(_res)                                                          \
+                     : /*in*/ "0"(&_argvec[0])                                                     \
+                     : /*trash*/ "cc", "memory", __CALLER_SAVED_REGS, "r10");                      \
+    lval = (__typeof__(lval))_res;                                                                 \
+  } while (0)
 
 #define CALL_FN_W_7W(lval, orig, arg1, arg2, arg3, arg4, arg5, arg6, arg7)                         \
   do                                                                                               \
-    {                                                                                              \
-      volatile OrigFn _orig = (orig);                                                              \
-      volatile unsigned long _argvec[8];                                                           \
-      volatile unsigned long _res;                                                                 \
-      _argvec[0] = (unsigned long)_orig.nraddr;                                                    \
-      _argvec[1] = (unsigned long)(arg1);                                                          \
-      _argvec[2] = (unsigned long)(arg2);                                                          \
-      _argvec[3] = (unsigned long)(arg3);                                                          \
-      _argvec[4] = (unsigned long)(arg4);                                                          \
-      _argvec[5] = (unsigned long)(arg5);                                                          \
-      _argvec[6] = (unsigned long)(arg6);                                                          \
-      _argvec[7] = (unsigned long)(arg7);                                                          \
-      __asm__ volatile(VALGRIND_ALIGN_STACK "sub sp, sp, #4 \n\t"                                  \
-                                            "ldr r0, [%1, #20] \n\t"                               \
-                                            "ldr r1, [%1, #24] \n\t"                               \
-                                            "ldr r2, [%1, #28] \n\t"                               \
-                                            "push {r0, r1, r2} \n\t"                               \
-                                            "ldr r0, [%1, #4] \n\t"                                \
-                                            "ldr r1, [%1, #8] \n\t"                                \
-                                            "ldr r2, [%1, #12] \n\t"                               \
-                                            "ldr r3, [%1, #16] \n\t"                               \
-                                            "ldr r4, [%1] \n\t" /* target->r4 */                   \
-                       VALGRIND_BRANCH_AND_LINK_TO_NOREDIR_R4 VALGRIND_RESTORE_STACK "mov %0, r0"  \
-                       : /*out*/ "=r"(_res)                                                        \
-                       : /*in*/ "0"(&_argvec[0])                                                   \
-                       : /*trash*/ "cc", "memory", __CALLER_SAVED_REGS, "r10");                    \
-      lval = (__typeof__ (lval))_res;                                                              \
-    }                                                                                              \
-  while (0)
+  {                                                                                                \
+    volatile OrigFn _orig = (orig);                                                                \
+    volatile unsigned long _argvec[8];                                                             \
+    volatile unsigned long _res;                                                                   \
+    _argvec[0] = (unsigned long)_orig.nraddr;                                                      \
+    _argvec[1] = (unsigned long)(arg1);                                                            \
+    _argvec[2] = (unsigned long)(arg2);                                                            \
+    _argvec[3] = (unsigned long)(arg3);                                                            \
+    _argvec[4] = (unsigned long)(arg4);                                                            \
+    _argvec[5] = (unsigned long)(arg5);                                                            \
+    _argvec[6] = (unsigned long)(arg6);                                                            \
+    _argvec[7] = (unsigned long)(arg7);                                                            \
+    __asm__ volatile(VALGRIND_ALIGN_STACK "sub sp, sp, #4 \n\t"                                    \
+                                          "ldr r0, [%1, #20] \n\t"                                 \
+                                          "ldr r1, [%1, #24] \n\t"                                 \
+                                          "ldr r2, [%1, #28] \n\t"                                 \
+                                          "push {r0, r1, r2} \n\t"                                 \
+                                          "ldr r0, [%1, #4] \n\t"                                  \
+                                          "ldr r1, [%1, #8] \n\t"                                  \
+                                          "ldr r2, [%1, #12] \n\t"                                 \
+                                          "ldr r3, [%1, #16] \n\t"                                 \
+                                          "ldr r4, [%1] \n\t" /* target->r4 */                     \
+                     VALGRIND_BRANCH_AND_LINK_TO_NOREDIR_R4 VALGRIND_RESTORE_STACK "mov %0, r0"    \
+                     : /*out*/ "=r"(_res)                                                          \
+                     : /*in*/ "0"(&_argvec[0])                                                     \
+                     : /*trash*/ "cc", "memory", __CALLER_SAVED_REGS, "r10");                      \
+    lval = (__typeof__(lval))_res;                                                                 \
+  } while (0)
 
 #define CALL_FN_W_8W(lval, orig, arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8)                   \
   do                                                                                               \
-    {                                                                                              \
-      volatile OrigFn _orig = (orig);                                                              \
-      volatile unsigned long _argvec[9];                                                           \
-      volatile unsigned long _res;                                                                 \
-      _argvec[0] = (unsigned long)_orig.nraddr;                                                    \
-      _argvec[1] = (unsigned long)(arg1);                                                          \
-      _argvec[2] = (unsigned long)(arg2);                                                          \
-      _argvec[3] = (unsigned long)(arg3);                                                          \
-      _argvec[4] = (unsigned long)(arg4);                                                          \
-      _argvec[5] = (unsigned long)(arg5);                                                          \
-      _argvec[6] = (unsigned long)(arg6);                                                          \
-      _argvec[7] = (unsigned long)(arg7);                                                          \
-      _argvec[8] = (unsigned long)(arg8);                                                          \
-      __asm__ volatile(VALGRIND_ALIGN_STACK "ldr r0, [%1, #20] \n\t"                               \
-                                            "ldr r1, [%1, #24] \n\t"                               \
-                                            "ldr r2, [%1, #28] \n\t"                               \
-                                            "ldr r3, [%1, #32] \n\t"                               \
-                                            "push {r0, r1, r2, r3} \n\t"                           \
-                                            "ldr r0, [%1, #4] \n\t"                                \
-                                            "ldr r1, [%1, #8] \n\t"                                \
-                                            "ldr r2, [%1, #12] \n\t"                               \
-                                            "ldr r3, [%1, #16] \n\t"                               \
-                                            "ldr r4, [%1] \n\t" /* target->r4 */                   \
-                       VALGRIND_BRANCH_AND_LINK_TO_NOREDIR_R4 VALGRIND_RESTORE_STACK "mov %0, r0"  \
-                       : /*out*/ "=r"(_res)                                                        \
-                       : /*in*/ "0"(&_argvec[0])                                                   \
-                       : /*trash*/ "cc", "memory", __CALLER_SAVED_REGS, "r10");                    \
-      lval = (__typeof__ (lval))_res;                                                              \
-    }                                                                                              \
-  while (0)
+  {                                                                                                \
+    volatile OrigFn _orig = (orig);                                                                \
+    volatile unsigned long _argvec[9];                                                             \
+    volatile unsigned long _res;                                                                   \
+    _argvec[0] = (unsigned long)_orig.nraddr;                                                      \
+    _argvec[1] = (unsigned long)(arg1);                                                            \
+    _argvec[2] = (unsigned long)(arg2);                                                            \
+    _argvec[3] = (unsigned long)(arg3);                                                            \
+    _argvec[4] = (unsigned long)(arg4);                                                            \
+    _argvec[5] = (unsigned long)(arg5);                                                            \
+    _argvec[6] = (unsigned long)(arg6);                                                            \
+    _argvec[7] = (unsigned long)(arg7);                                                            \
+    _argvec[8] = (unsigned long)(arg8);                                                            \
+    __asm__ volatile(VALGRIND_ALIGN_STACK "ldr r0, [%1, #20] \n\t"                                 \
+                                          "ldr r1, [%1, #24] \n\t"                                 \
+                                          "ldr r2, [%1, #28] \n\t"                                 \
+                                          "ldr r3, [%1, #32] \n\t"                                 \
+                                          "push {r0, r1, r2, r3} \n\t"                             \
+                                          "ldr r0, [%1, #4] \n\t"                                  \
+                                          "ldr r1, [%1, #8] \n\t"                                  \
+                                          "ldr r2, [%1, #12] \n\t"                                 \
+                                          "ldr r3, [%1, #16] \n\t"                                 \
+                                          "ldr r4, [%1] \n\t" /* target->r4 */                     \
+                     VALGRIND_BRANCH_AND_LINK_TO_NOREDIR_R4 VALGRIND_RESTORE_STACK "mov %0, r0"    \
+                     : /*out*/ "=r"(_res)                                                          \
+                     : /*in*/ "0"(&_argvec[0])                                                     \
+                     : /*trash*/ "cc", "memory", __CALLER_SAVED_REGS, "r10");                      \
+    lval = (__typeof__(lval))_res;                                                                 \
+  } while (0)
 
 #define CALL_FN_W_9W(lval, orig, arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8, arg9)             \
   do                                                                                               \
-    {                                                                                              \
-      volatile OrigFn _orig = (orig);                                                              \
-      volatile unsigned long _argvec[10];                                                          \
-      volatile unsigned long _res;                                                                 \
-      _argvec[0] = (unsigned long)_orig.nraddr;                                                    \
-      _argvec[1] = (unsigned long)(arg1);                                                          \
-      _argvec[2] = (unsigned long)(arg2);                                                          \
-      _argvec[3] = (unsigned long)(arg3);                                                          \
-      _argvec[4] = (unsigned long)(arg4);                                                          \
-      _argvec[5] = (unsigned long)(arg5);                                                          \
-      _argvec[6] = (unsigned long)(arg6);                                                          \
-      _argvec[7] = (unsigned long)(arg7);                                                          \
-      _argvec[8] = (unsigned long)(arg8);                                                          \
-      _argvec[9] = (unsigned long)(arg9);                                                          \
-      __asm__ volatile(VALGRIND_ALIGN_STACK "sub sp, sp, #4 \n\t"                                  \
-                                            "ldr r0, [%1, #20] \n\t"                               \
-                                            "ldr r1, [%1, #24] \n\t"                               \
-                                            "ldr r2, [%1, #28] \n\t"                               \
-                                            "ldr r3, [%1, #32] \n\t"                               \
-                                            "ldr r4, [%1, #36] \n\t"                               \
-                                            "push {r0, r1, r2, r3, r4} \n\t"                       \
-                                            "ldr r0, [%1, #4] \n\t"                                \
-                                            "ldr r1, [%1, #8] \n\t"                                \
-                                            "ldr r2, [%1, #12] \n\t"                               \
-                                            "ldr r3, [%1, #16] \n\t"                               \
-                                            "ldr r4, [%1] \n\t" /* target->r4 */                   \
-                       VALGRIND_BRANCH_AND_LINK_TO_NOREDIR_R4 VALGRIND_RESTORE_STACK "mov %0, r0"  \
-                       : /*out*/ "=r"(_res)                                                        \
-                       : /*in*/ "0"(&_argvec[0])                                                   \
-                       : /*trash*/ "cc", "memory", __CALLER_SAVED_REGS, "r10");                    \
-      lval = (__typeof__ (lval))_res;                                                              \
-    }                                                                                              \
-  while (0)
+  {                                                                                                \
+    volatile OrigFn _orig = (orig);                                                                \
+    volatile unsigned long _argvec[10];                                                            \
+    volatile unsigned long _res;                                                                   \
+    _argvec[0] = (unsigned long)_orig.nraddr;                                                      \
+    _argvec[1] = (unsigned long)(arg1);                                                            \
+    _argvec[2] = (unsigned long)(arg2);                                                            \
+    _argvec[3] = (unsigned long)(arg3);                                                            \
+    _argvec[4] = (unsigned long)(arg4);                                                            \
+    _argvec[5] = (unsigned long)(arg5);                                                            \
+    _argvec[6] = (unsigned long)(arg6);                                                            \
+    _argvec[7] = (unsigned long)(arg7);                                                            \
+    _argvec[8] = (unsigned long)(arg8);                                                            \
+    _argvec[9] = (unsigned long)(arg9);                                                            \
+    __asm__ volatile(VALGRIND_ALIGN_STACK "sub sp, sp, #4 \n\t"                                    \
+                                          "ldr r0, [%1, #20] \n\t"                                 \
+                                          "ldr r1, [%1, #24] \n\t"                                 \
+                                          "ldr r2, [%1, #28] \n\t"                                 \
+                                          "ldr r3, [%1, #32] \n\t"                                 \
+                                          "ldr r4, [%1, #36] \n\t"                                 \
+                                          "push {r0, r1, r2, r3, r4} \n\t"                         \
+                                          "ldr r0, [%1, #4] \n\t"                                  \
+                                          "ldr r1, [%1, #8] \n\t"                                  \
+                                          "ldr r2, [%1, #12] \n\t"                                 \
+                                          "ldr r3, [%1, #16] \n\t"                                 \
+                                          "ldr r4, [%1] \n\t" /* target->r4 */                     \
+                     VALGRIND_BRANCH_AND_LINK_TO_NOREDIR_R4 VALGRIND_RESTORE_STACK "mov %0, r0"    \
+                     : /*out*/ "=r"(_res)                                                          \
+                     : /*in*/ "0"(&_argvec[0])                                                     \
+                     : /*trash*/ "cc", "memory", __CALLER_SAVED_REGS, "r10");                      \
+    lval = (__typeof__(lval))_res;                                                                 \
+  } while (0)
 
 #define CALL_FN_W_10W(lval, orig, arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8, arg9, arg10)     \
   do                                                                                               \
-    {                                                                                              \
-      volatile OrigFn _orig = (orig);                                                              \
-      volatile unsigned long _argvec[11];                                                          \
-      volatile unsigned long _res;                                                                 \
-      _argvec[0] = (unsigned long)_orig.nraddr;                                                    \
-      _argvec[1] = (unsigned long)(arg1);                                                          \
-      _argvec[2] = (unsigned long)(arg2);                                                          \
-      _argvec[3] = (unsigned long)(arg3);                                                          \
-      _argvec[4] = (unsigned long)(arg4);                                                          \
-      _argvec[5] = (unsigned long)(arg5);                                                          \
-      _argvec[6] = (unsigned long)(arg6);                                                          \
-      _argvec[7] = (unsigned long)(arg7);                                                          \
-      _argvec[8] = (unsigned long)(arg8);                                                          \
-      _argvec[9] = (unsigned long)(arg9);                                                          \
-      _argvec[10] = (unsigned long)(arg10);                                                        \
-      __asm__ volatile(VALGRIND_ALIGN_STACK "ldr r0, [%1, #40] \n\t"                               \
-                                            "push {r0} \n\t"                                       \
-                                            "ldr r0, [%1, #20] \n\t"                               \
-                                            "ldr r1, [%1, #24] \n\t"                               \
-                                            "ldr r2, [%1, #28] \n\t"                               \
-                                            "ldr r3, [%1, #32] \n\t"                               \
-                                            "ldr r4, [%1, #36] \n\t"                               \
-                                            "push {r0, r1, r2, r3, r4} \n\t"                       \
-                                            "ldr r0, [%1, #4] \n\t"                                \
-                                            "ldr r1, [%1, #8] \n\t"                                \
-                                            "ldr r2, [%1, #12] \n\t"                               \
-                                            "ldr r3, [%1, #16] \n\t"                               \
-                                            "ldr r4, [%1] \n\t" /* target->r4 */                   \
-                       VALGRIND_BRANCH_AND_LINK_TO_NOREDIR_R4 VALGRIND_RESTORE_STACK "mov %0, r0"  \
-                       : /*out*/ "=r"(_res)                                                        \
-                       : /*in*/ "0"(&_argvec[0])                                                   \
-                       : /*trash*/ "cc", "memory", __CALLER_SAVED_REGS, "r10");                    \
-      lval = (__typeof__ (lval))_res;                                                              \
-    }                                                                                              \
-  while (0)
+  {                                                                                                \
+    volatile OrigFn _orig = (orig);                                                                \
+    volatile unsigned long _argvec[11];                                                            \
+    volatile unsigned long _res;                                                                   \
+    _argvec[0] = (unsigned long)_orig.nraddr;                                                      \
+    _argvec[1] = (unsigned long)(arg1);                                                            \
+    _argvec[2] = (unsigned long)(arg2);                                                            \
+    _argvec[3] = (unsigned long)(arg3);                                                            \
+    _argvec[4] = (unsigned long)(arg4);                                                            \
+    _argvec[5] = (unsigned long)(arg5);                                                            \
+    _argvec[6] = (unsigned long)(arg6);                                                            \
+    _argvec[7] = (unsigned long)(arg7);                                                            \
+    _argvec[8] = (unsigned long)(arg8);                                                            \
+    _argvec[9] = (unsigned long)(arg9);                                                            \
+    _argvec[10] = (unsigned long)(arg10);                                                          \
+    __asm__ volatile(VALGRIND_ALIGN_STACK "ldr r0, [%1, #40] \n\t"                                 \
+                                          "push {r0} \n\t"                                         \
+                                          "ldr r0, [%1, #20] \n\t"                                 \
+                                          "ldr r1, [%1, #24] \n\t"                                 \
+                                          "ldr r2, [%1, #28] \n\t"                                 \
+                                          "ldr r3, [%1, #32] \n\t"                                 \
+                                          "ldr r4, [%1, #36] \n\t"                                 \
+                                          "push {r0, r1, r2, r3, r4} \n\t"                         \
+                                          "ldr r0, [%1, #4] \n\t"                                  \
+                                          "ldr r1, [%1, #8] \n\t"                                  \
+                                          "ldr r2, [%1, #12] \n\t"                                 \
+                                          "ldr r3, [%1, #16] \n\t"                                 \
+                                          "ldr r4, [%1] \n\t" /* target->r4 */                     \
+                     VALGRIND_BRANCH_AND_LINK_TO_NOREDIR_R4 VALGRIND_RESTORE_STACK "mov %0, r0"    \
+                     : /*out*/ "=r"(_res)                                                          \
+                     : /*in*/ "0"(&_argvec[0])                                                     \
+                     : /*trash*/ "cc", "memory", __CALLER_SAVED_REGS, "r10");                      \
+    lval = (__typeof__(lval))_res;                                                                 \
+  } while (0)
 
 #define CALL_FN_W_11W(lval,                                                                        \
                       orig,                                                                        \
@@ -3396,44 +3298,43 @@ typedef struct
                       arg10,                                                                       \
                       arg11)                                                                       \
   do                                                                                               \
-    {                                                                                              \
-      volatile OrigFn _orig = (orig);                                                              \
-      volatile unsigned long _argvec[12];                                                          \
-      volatile unsigned long _res;                                                                 \
-      _argvec[0] = (unsigned long)_orig.nraddr;                                                    \
-      _argvec[1] = (unsigned long)(arg1);                                                          \
-      _argvec[2] = (unsigned long)(arg2);                                                          \
-      _argvec[3] = (unsigned long)(arg3);                                                          \
-      _argvec[4] = (unsigned long)(arg4);                                                          \
-      _argvec[5] = (unsigned long)(arg5);                                                          \
-      _argvec[6] = (unsigned long)(arg6);                                                          \
-      _argvec[7] = (unsigned long)(arg7);                                                          \
-      _argvec[8] = (unsigned long)(arg8);                                                          \
-      _argvec[9] = (unsigned long)(arg9);                                                          \
-      _argvec[10] = (unsigned long)(arg10);                                                        \
-      _argvec[11] = (unsigned long)(arg11);                                                        \
-      __asm__ volatile(VALGRIND_ALIGN_STACK "sub sp, sp, #4 \n\t"                                  \
-                                            "ldr r0, [%1, #40] \n\t"                               \
-                                            "ldr r1, [%1, #44] \n\t"                               \
-                                            "push {r0, r1} \n\t"                                   \
-                                            "ldr r0, [%1, #20] \n\t"                               \
-                                            "ldr r1, [%1, #24] \n\t"                               \
-                                            "ldr r2, [%1, #28] \n\t"                               \
-                                            "ldr r3, [%1, #32] \n\t"                               \
-                                            "ldr r4, [%1, #36] \n\t"                               \
-                                            "push {r0, r1, r2, r3, r4} \n\t"                       \
-                                            "ldr r0, [%1, #4] \n\t"                                \
-                                            "ldr r1, [%1, #8] \n\t"                                \
-                                            "ldr r2, [%1, #12] \n\t"                               \
-                                            "ldr r3, [%1, #16] \n\t"                               \
-                                            "ldr r4, [%1] \n\t" /* target->r4 */                   \
-                       VALGRIND_BRANCH_AND_LINK_TO_NOREDIR_R4 VALGRIND_RESTORE_STACK "mov %0, r0"  \
-                       : /*out*/ "=r"(_res)                                                        \
-                       : /*in*/ "0"(&_argvec[0])                                                   \
-                       : /*trash*/ "cc", "memory", __CALLER_SAVED_REGS, "r10");                    \
-      lval = (__typeof__ (lval))_res;                                                              \
-    }                                                                                              \
-  while (0)
+  {                                                                                                \
+    volatile OrigFn _orig = (orig);                                                                \
+    volatile unsigned long _argvec[12];                                                            \
+    volatile unsigned long _res;                                                                   \
+    _argvec[0] = (unsigned long)_orig.nraddr;                                                      \
+    _argvec[1] = (unsigned long)(arg1);                                                            \
+    _argvec[2] = (unsigned long)(arg2);                                                            \
+    _argvec[3] = (unsigned long)(arg3);                                                            \
+    _argvec[4] = (unsigned long)(arg4);                                                            \
+    _argvec[5] = (unsigned long)(arg5);                                                            \
+    _argvec[6] = (unsigned long)(arg6);                                                            \
+    _argvec[7] = (unsigned long)(arg7);                                                            \
+    _argvec[8] = (unsigned long)(arg8);                                                            \
+    _argvec[9] = (unsigned long)(arg9);                                                            \
+    _argvec[10] = (unsigned long)(arg10);                                                          \
+    _argvec[11] = (unsigned long)(arg11);                                                          \
+    __asm__ volatile(VALGRIND_ALIGN_STACK "sub sp, sp, #4 \n\t"                                    \
+                                          "ldr r0, [%1, #40] \n\t"                                 \
+                                          "ldr r1, [%1, #44] \n\t"                                 \
+                                          "push {r0, r1} \n\t"                                     \
+                                          "ldr r0, [%1, #20] \n\t"                                 \
+                                          "ldr r1, [%1, #24] \n\t"                                 \
+                                          "ldr r2, [%1, #28] \n\t"                                 \
+                                          "ldr r3, [%1, #32] \n\t"                                 \
+                                          "ldr r4, [%1, #36] \n\t"                                 \
+                                          "push {r0, r1, r2, r3, r4} \n\t"                         \
+                                          "ldr r0, [%1, #4] \n\t"                                  \
+                                          "ldr r1, [%1, #8] \n\t"                                  \
+                                          "ldr r2, [%1, #12] \n\t"                                 \
+                                          "ldr r3, [%1, #16] \n\t"                                 \
+                                          "ldr r4, [%1] \n\t" /* target->r4 */                     \
+                     VALGRIND_BRANCH_AND_LINK_TO_NOREDIR_R4 VALGRIND_RESTORE_STACK "mov %0, r0"    \
+                     : /*out*/ "=r"(_res)                                                          \
+                     : /*in*/ "0"(&_argvec[0])                                                     \
+                     : /*trash*/ "cc", "memory", __CALLER_SAVED_REGS, "r10");                      \
+    lval = (__typeof__(lval))_res;                                                                 \
+  } while (0)
 
 #define CALL_FN_W_12W(lval,                                                                        \
                       orig,                                                                        \
@@ -3450,45 +3351,44 @@ typedef struct
                       arg11,                                                                       \
                       arg12)                                                                       \
   do                                                                                               \
-    {                                                                                              \
-      volatile OrigFn _orig = (orig);                                                              \
-      volatile unsigned long _argvec[13];                                                          \
-      volatile unsigned long _res;                                                                 \
-      _argvec[0] = (unsigned long)_orig.nraddr;                                                    \
-      _argvec[1] = (unsigned long)(arg1);                                                          \
-      _argvec[2] = (unsigned long)(arg2);                                                          \
-      _argvec[3] = (unsigned long)(arg3);                                                          \
-      _argvec[4] = (unsigned long)(arg4);                                                          \
-      _argvec[5] = (unsigned long)(arg5);                                                          \
-      _argvec[6] = (unsigned long)(arg6);                                                          \
-      _argvec[7] = (unsigned long)(arg7);                                                          \
-      _argvec[8] = (unsigned long)(arg8);                                                          \
-      _argvec[9] = (unsigned long)(arg9);                                                          \
-      _argvec[10] = (unsigned long)(arg10);                                                        \
-      _argvec[11] = (unsigned long)(arg11);                                                        \
-      _argvec[12] = (unsigned long)(arg12);                                                        \
-      __asm__ volatile(VALGRIND_ALIGN_STACK "ldr r0, [%1, #40] \n\t"                               \
-                                            "ldr r1, [%1, #44] \n\t"                               \
-                                            "ldr r2, [%1, #48] \n\t"                               \
-                                            "push {r0, r1, r2} \n\t"                               \
-                                            "ldr r0, [%1, #20] \n\t"                               \
-                                            "ldr r1, [%1, #24] \n\t"                               \
-                                            "ldr r2, [%1, #28] \n\t"                               \
-                                            "ldr r3, [%1, #32] \n\t"                               \
-                                            "ldr r4, [%1, #36] \n\t"                               \
-                                            "push {r0, r1, r2, r3, r4} \n\t"                       \
-                                            "ldr r0, [%1, #4] \n\t"                                \
-                                            "ldr r1, [%1, #8] \n\t"                                \
-                                            "ldr r2, [%1, #12] \n\t"                               \
-                                            "ldr r3, [%1, #16] \n\t"                               \
-                                            "ldr r4, [%1] \n\t" /* target->r4 */                   \
-                       VALGRIND_BRANCH_AND_LINK_TO_NOREDIR_R4 VALGRIND_RESTORE_STACK "mov %0, r0"  \
-                       : /*out*/ "=r"(_res)                                                        \
-                       : /*in*/ "0"(&_argvec[0])                                                   \
-                       : /*trash*/ "cc", "memory", __CALLER_SAVED_REGS, "r10");                    \
-      lval = (__typeof__ (lval))_res;                                                              \
-    }                                                                                              \
-  while (0)
+  {                                                                                                \
+    volatile OrigFn _orig = (orig);                                                                \
+    volatile unsigned long _argvec[13];                                                            \
+    volatile unsigned long _res;                                                                   \
+    _argvec[0] = (unsigned long)_orig.nraddr;                                                      \
+    _argvec[1] = (unsigned long)(arg1);                                                            \
+    _argvec[2] = (unsigned long)(arg2);                                                            \
+    _argvec[3] = (unsigned long)(arg3);                                                            \
+    _argvec[4] = (unsigned long)(arg4);                                                            \
+    _argvec[5] = (unsigned long)(arg5);                                                            \
+    _argvec[6] = (unsigned long)(arg6);                                                            \
+    _argvec[7] = (unsigned long)(arg7);                                                            \
+    _argvec[8] = (unsigned long)(arg8);                                                            \
+    _argvec[9] = (unsigned long)(arg9);                                                            \
+    _argvec[10] = (unsigned long)(arg10);                                                          \
+    _argvec[11] = (unsigned long)(arg11);                                                          \
+    _argvec[12] = (unsigned long)(arg12);                                                          \
+    __asm__ volatile(VALGRIND_ALIGN_STACK "ldr r0, [%1, #40] \n\t"                                 \
+                                          "ldr r1, [%1, #44] \n\t"                                 \
+                                          "ldr r2, [%1, #48] \n\t"                                 \
+                                          "push {r0, r1, r2} \n\t"                                 \
+                                          "ldr r0, [%1, #20] \n\t"                                 \
+                                          "ldr r1, [%1, #24] \n\t"                                 \
+                                          "ldr r2, [%1, #28] \n\t"                                 \
+                                          "ldr r3, [%1, #32] \n\t"                                 \
+                                          "ldr r4, [%1, #36] \n\t"                                 \
+                                          "push {r0, r1, r2, r3, r4} \n\t"                         \
+                                          "ldr r0, [%1, #4] \n\t"                                  \
+                                          "ldr r1, [%1, #8] \n\t"                                  \
+                                          "ldr r2, [%1, #12] \n\t"                                 \
+                                          "ldr r3, [%1, #16] \n\t"                                 \
+                                          "ldr r4, [%1] \n\t" /* target->r4 */                     \
+                     VALGRIND_BRANCH_AND_LINK_TO_NOREDIR_R4 VALGRIND_RESTORE_STACK "mov %0, r0"    \
+                     : /*out*/ "=r"(_res)                                                          \
+                     : /*in*/ "0"(&_argvec[0])                                                     \
+                     : /*trash*/ "cc", "memory", __CALLER_SAVED_REGS, "r10");                      \
+    lval = (__typeof__(lval))_res;                                                                 \
+  } while (0)
 
 #endif /* PLAT_arm_linux */
 
@@ -3515,110 +3415,101 @@ typedef struct
 
 #define CALL_FN_W_v(lval, orig)                                                                    \
   do                                                                                               \
-    {                                                                                              \
-      volatile OrigFn _orig = (orig);                                                              \
-      volatile unsigned long _argvec[1];                                                           \
-      volatile unsigned long _res;                                                                 \
-      _argvec[0] = (unsigned long)_orig.nraddr;                                                    \
-      __asm__ volatile(VALGRIND_ALIGN_STACK "ldr x8, [%1] \n\t" /* target->x8 */                   \
-                       VALGRIND_BRANCH_AND_LINK_TO_NOREDIR_X8 VALGRIND_RESTORE_STACK               \
-                                            "mov %0, x0\n"                                         \
-                       : /*out*/ "=r"(_res)                                                        \
-                       : /*in*/ "0"(&_argvec[0])                                                   \
-                       : /*trash*/ "cc", "memory", __CALLER_SAVED_REGS, "x21");                    \
-      lval = (__typeof__ (lval))_res;                                                              \
-    }                                                                                              \
-  while (0)
+  {                                                                                                \
+    volatile OrigFn _orig = (orig);                                                                \
+    volatile unsigned long _argvec[1];                                                             \
+    volatile unsigned long _res;                                                                   \
+    _argvec[0] = (unsigned long)_orig.nraddr;                                                      \
+    __asm__ volatile(VALGRIND_ALIGN_STACK "ldr x8, [%1] \n\t" /* target->x8 */                     \
+                     VALGRIND_BRANCH_AND_LINK_TO_NOREDIR_X8 VALGRIND_RESTORE_STACK "mov %0, x0\n"  \
+                     : /*out*/ "=r"(_res)                                                          \
+                     : /*in*/ "0"(&_argvec[0])                                                     \
+                     : /*trash*/ "cc", "memory", __CALLER_SAVED_REGS, "x21");                      \
+    lval = (__typeof__(lval))_res;                                                                 \
+  } while (0)
 
 #define CALL_FN_W_W(lval, orig, arg1)                                                              \
   do                                                                                               \
-    {                                                                                              \
-      volatile OrigFn _orig = (orig);                                                              \
-      volatile unsigned long _argvec[2];                                                           \
-      volatile unsigned long _res;                                                                 \
-      _argvec[0] = (unsigned long)_orig.nraddr;                                                    \
-      _argvec[1] = (unsigned long)(arg1);                                                          \
-      __asm__ volatile(VALGRIND_ALIGN_STACK "ldr x0, [%1, #8] \n\t"                                \
-                                            "ldr x8, [%1] \n\t" /* target->x8 */                   \
-                       VALGRIND_BRANCH_AND_LINK_TO_NOREDIR_X8 VALGRIND_RESTORE_STACK               \
-                                            "mov %0, x0\n"                                         \
-                       : /*out*/ "=r"(_res)                                                        \
-                       : /*in*/ "0"(&_argvec[0])                                                   \
-                       : /*trash*/ "cc", "memory", __CALLER_SAVED_REGS, "x21");                    \
-      lval = (__typeof__ (lval))_res;                                                              \
-    }                                                                                              \
-  while (0)
+  {                                                                                                \
+    volatile OrigFn _orig = (orig);                                                                \
+    volatile unsigned long _argvec[2];                                                             \
+    volatile unsigned long _res;                                                                   \
+    _argvec[0] = (unsigned long)_orig.nraddr;                                                      \
+    _argvec[1] = (unsigned long)(arg1);                                                            \
+    __asm__ volatile(VALGRIND_ALIGN_STACK "ldr x0, [%1, #8] \n\t"                                  \
+                                          "ldr x8, [%1] \n\t" /* target->x8 */                     \
+                     VALGRIND_BRANCH_AND_LINK_TO_NOREDIR_X8 VALGRIND_RESTORE_STACK "mov %0, x0\n"  \
+                     : /*out*/ "=r"(_res)                                                          \
+                     : /*in*/ "0"(&_argvec[0])                                                     \
+                     : /*trash*/ "cc", "memory", __CALLER_SAVED_REGS, "x21");                      \
+    lval = (__typeof__(lval))_res;                                                                 \
+  } while (0)
 
 #define CALL_FN_W_WW(lval, orig, arg1, arg2)                                                       \
   do                                                                                               \
-    {                                                                                              \
-      volatile OrigFn _orig = (orig);                                                              \
-      volatile unsigned long _argvec[3];                                                           \
-      volatile unsigned long _res;                                                                 \
-      _argvec[0] = (unsigned long)_orig.nraddr;                                                    \
-      _argvec[1] = (unsigned long)(arg1);                                                          \
-      _argvec[2] = (unsigned long)(arg2);                                                          \
-      __asm__ volatile(VALGRIND_ALIGN_STACK "ldr x0, [%1, #8] \n\t"                                \
-                                            "ldr x1, [%1, #16] \n\t"                               \
-                                            "ldr x8, [%1] \n\t" /* target->x8 */                   \
-                       VALGRIND_BRANCH_AND_LINK_TO_NOREDIR_X8 VALGRIND_RESTORE_STACK               \
-                                            "mov %0, x0\n"                                         \
-                       : /*out*/ "=r"(_res)                                                        \
-                       : /*in*/ "0"(&_argvec[0])                                                   \
-                       : /*trash*/ "cc", "memory", __CALLER_SAVED_REGS /*, "r10"*/                 \
-      );                                                                                           \
-      lval = (__typeof__ (lval))_res;                                                              \
-    }                                                                                              \
-  while (0)
+  {                                                                                                \
+    volatile OrigFn _orig = (orig);                                                                \
+    volatile unsigned long _argvec[3];                                                             \
+    volatile unsigned long _res;                                                                   \
+    _argvec[0] = (unsigned long)_orig.nraddr;                                                      \
+    _argvec[1] = (unsigned long)(arg1);                                                            \
+    _argvec[2] = (unsigned long)(arg2);                                                            \
+    __asm__ volatile(VALGRIND_ALIGN_STACK "ldr x0, [%1, #8] \n\t"                                  \
+                                          "ldr x1, [%1, #16] \n\t"                                 \
+                                          "ldr x8, [%1] \n\t" /* target->x8 */                     \
+                     VALGRIND_BRANCH_AND_LINK_TO_NOREDIR_X8 VALGRIND_RESTORE_STACK "mov %0, x0\n"  \
+                     : /*out*/ "=r"(_res)                                                          \
+                     : /*in*/ "0"(&_argvec[0])                                                     \
+                     : /*trash*/ "cc", "memory", __CALLER_SAVED_REGS /*, "r10"*/                   \
+    );                                                                                             \
+    lval = (__typeof__(lval))_res;                                                                 \
+  } while (0)
 
 #define CALL_FN_W_WWW(lval, orig, arg1, arg2, arg3)                                                \
   do                                                                                               \
-    {                                                                                              \
-      volatile OrigFn _orig = (orig);                                                              \
-      volatile unsigned long _argvec[4];                                                           \
-      volatile unsigned long _res;                                                                 \
-      _argvec[0] = (unsigned long)_orig.nraddr;                                                    \
-      _argvec[1] = (unsigned long)(arg1);                                                          \
-      _argvec[2] = (unsigned long)(arg2);                                                          \
-      _argvec[3] = (unsigned long)(arg3);                                                          \
-      __asm__ volatile(VALGRIND_ALIGN_STACK "ldr x0, [%1, #8] \n\t"                                \
-                                            "ldr x1, [%1, #16] \n\t"                               \
-                                            "ldr x2, [%1, #24] \n\t"                               \
-                                            "ldr x8, [%1] \n\t" /* target->x8 */                   \
-                       VALGRIND_BRANCH_AND_LINK_TO_NOREDIR_X8 VALGRIND_RESTORE_STACK               \
-                                            "mov %0, x0\n"                                         \
-                       : /*out*/ "=r"(_res)                                                        \
-                       : /*in*/ "0"(&_argvec[0])                                                   \
-                       : /*trash*/ "cc", "memory", __CALLER_SAVED_REGS /*, "r10"*/                 \
-      );                                                                                           \
-      lval = (__typeof__ (lval))_res;                                                              \
-    }                                                                                              \
-  while (0)
+  {                                                                                                \
+    volatile OrigFn _orig = (orig);                                                                \
+    volatile unsigned long _argvec[4];                                                             \
+    volatile unsigned long _res;                                                                   \
+    _argvec[0] = (unsigned long)_orig.nraddr;                                                      \
+    _argvec[1] = (unsigned long)(arg1);                                                            \
+    _argvec[2] = (unsigned long)(arg2);                                                            \
+    _argvec[3] = (unsigned long)(arg3);                                                            \
+    __asm__ volatile(VALGRIND_ALIGN_STACK "ldr x0, [%1, #8] \n\t"                                  \
+                                          "ldr x1, [%1, #16] \n\t"                                 \
+                                          "ldr x2, [%1, #24] \n\t"                                 \
+                                          "ldr x8, [%1] \n\t" /* target->x8 */                     \
+                     VALGRIND_BRANCH_AND_LINK_TO_NOREDIR_X8 VALGRIND_RESTORE_STACK "mov %0, x0\n"  \
+                     : /*out*/ "=r"(_res)                                                          \
+                     : /*in*/ "0"(&_argvec[0])                                                     \
+                     : /*trash*/ "cc", "memory", __CALLER_SAVED_REGS /*, "r10"*/                   \
+    );                                                                                             \
+    lval = (__typeof__(lval))_res;                                                                 \
+  } while (0)
 
 #define CALL_FN_W_WWWW(lval, orig, arg1, arg2, arg3, arg4)                                         \
   do                                                                                               \
-    {                                                                                              \
-      volatile OrigFn _orig = (orig);                                                              \
-      volatile unsigned long _argvec[5];                                                           \
-      volatile unsigned long _res;                                                                 \
-      _argvec[0] = (unsigned long)_orig.nraddr;                                                    \
-      _argvec[1] = (unsigned long)(arg1);                                                          \
-      _argvec[2] = (unsigned long)(arg2);                                                          \
-      _argvec[3] = (unsigned long)(arg3);                                                          \
-      _argvec[4] = (unsigned long)(arg4);                                                          \
-      __asm__ volatile(VALGRIND_ALIGN_STACK "ldr x0, [%1, #8] \n\t"                                \
-                                            "ldr x1, [%1, #16] \n\t"                               \
-                                            "ldr x2, [%1, #24] \n\t"                               \
-                                            "ldr x3, [%1, #32] \n\t"                               \
-                                            "ldr x8, [%1] \n\t" /* target->x8 */                   \
-                       VALGRIND_BRANCH_AND_LINK_TO_NOREDIR_X8 VALGRIND_RESTORE_STACK "mov %0, x0"  \
-                       : /*out*/ "=r"(_res)                                                        \
-                       : /*in*/ "0"(&_argvec[0])                                                   \
-                       : /*trash*/ "cc", "memory", __CALLER_SAVED_REGS /*, "r10"*/                 \
-      );                                                                                           \
-      lval = (__typeof__ (lval))_res;                                                              \
-    }                                                                                              \
-  while (0)
+  {                                                                                                \
+    volatile OrigFn _orig = (orig);                                                                \
+    volatile unsigned long _argvec[5];                                                             \
+    volatile unsigned long _res;                                                                   \
+    _argvec[0] = (unsigned long)_orig.nraddr;                                                      \
+    _argvec[1] = (unsigned long)(arg1);                                                            \
+    _argvec[2] = (unsigned long)(arg2);                                                            \
+    _argvec[3] = (unsigned long)(arg3);                                                            \
+    _argvec[4] = (unsigned long)(arg4);                                                            \
+    __asm__ volatile(VALGRIND_ALIGN_STACK "ldr x0, [%1, #8] \n\t"                                  \
+                                          "ldr x1, [%1, #16] \n\t"                                 \
+                                          "ldr x2, [%1, #24] \n\t"                                 \
+                                          "ldr x3, [%1, #32] \n\t"                                 \
+                                          "ldr x8, [%1] \n\t" /* target->x8 */                     \
+                     VALGRIND_BRANCH_AND_LINK_TO_NOREDIR_X8 VALGRIND_RESTORE_STACK "mov %0, x0"    \
+                     : /*out*/ "=r"(_res)                                                          \
+                     : /*in*/ "0"(&_argvec[0])                                                     \
+                     : /*trash*/ "cc", "memory", __CALLER_SAVED_REGS /*, "r10"*/                   \
+    );                                                                                             \
+    lval = (__typeof__(lval))_res;                                                                 \
+  } while (0)
 
 #endif /* PLAT_arm64_linux */
 
@@ -3631,7 +3522,7 @@ typedef struct
    argvec, therefore we copy argvec in r1 since r1 is clobbered
    after the call anyway.  */
 #if defined(__GNUC__) && defined(__GCC_HAVE_DWARF2_CFI_ASM)
-#define __FRAME_POINTER , "d"(__builtin_dwarf_cfa ())
+#define __FRAME_POINTER , "d"(__builtin_dwarf_cfa())
 #define VALGRIND_CFI_PROLOGUE                                                                      \
   ".cfi_remember_state\n\t"                                                                        \
   "lgr 1,%1\n\t" /* copy the argvec pointer in r1 */                                               \
@@ -3670,312 +3561,301 @@ typedef struct
 
 #define CALL_FN_W_v(lval, orig)                                                                    \
   do                                                                                               \
-    {                                                                                              \
-      volatile OrigFn _orig = (orig);                                                              \
-      volatile unsigned long _argvec[1];                                                           \
-      volatile unsigned long _res;                                                                 \
-      _argvec[0] = (unsigned long)_orig.nraddr;                                                    \
-      __asm__ volatile(VALGRIND_CFI_PROLOGUE "aghi 15,-160\n\t"                                    \
-                                             "lg 1, 0(1)\n\t" /* target->r1 */                     \
-                       VALGRIND_CALL_NOREDIR_R1 "lgr %0, 2\n\t"                                    \
-                                             "aghi 15,160\n\t" VALGRIND_CFI_EPILOGUE               \
-                       : /*out*/ "=d"(_res)                                                        \
-                       : /*in*/ "d"(&_argvec[0])__FRAME_POINTER                                    \
-                       : /*trash*/ "cc", "memory", __CALLER_SAVED_REGS, "7");                      \
-      lval = (__typeof__ (lval))_res;                                                              \
-    }                                                                                              \
-  while (0)
+  {                                                                                                \
+    volatile OrigFn _orig = (orig);                                                                \
+    volatile unsigned long _argvec[1];                                                             \
+    volatile unsigned long _res;                                                                   \
+    _argvec[0] = (unsigned long)_orig.nraddr;                                                      \
+    __asm__ volatile(VALGRIND_CFI_PROLOGUE "aghi 15,-160\n\t"                                      \
+                                           "lg 1, 0(1)\n\t" /* target->r1 */                       \
+                     VALGRIND_CALL_NOREDIR_R1 "lgr %0, 2\n\t"                                      \
+                                           "aghi 15,160\n\t" VALGRIND_CFI_EPILOGUE                 \
+                     : /*out*/ "=d"(_res)                                                          \
+                     : /*in*/ "d"(&_argvec[0])__FRAME_POINTER                                      \
+                     : /*trash*/ "cc", "memory", __CALLER_SAVED_REGS, "7");                        \
+    lval = (__typeof__(lval))_res;                                                                 \
+  } while (0)
 
 /* The call abi has the arguments in r2-r6 and stack */
 #define CALL_FN_W_W(lval, orig, arg1)                                                              \
   do                                                                                               \
-    {                                                                                              \
-      volatile OrigFn _orig = (orig);                                                              \
-      volatile unsigned long _argvec[2];                                                           \
-      volatile unsigned long _res;                                                                 \
-      _argvec[0] = (unsigned long)_orig.nraddr;                                                    \
-      _argvec[1] = (unsigned long)arg1;                                                            \
-      __asm__ volatile(VALGRIND_CFI_PROLOGUE "aghi 15,-160\n\t"                                    \
-                                             "lg 2, 8(1)\n\t"                                      \
-                                             "lg 1, 0(1)\n\t" VALGRIND_CALL_NOREDIR_R1             \
-                                             "lgr %0, 2\n\t"                                       \
-                                             "aghi 15,160\n\t" VALGRIND_CFI_EPILOGUE               \
-                       : /*out*/ "=d"(_res)                                                        \
-                       : /*in*/ "a"(&_argvec[0])__FRAME_POINTER                                    \
-                       : /*trash*/ "cc", "memory", __CALLER_SAVED_REGS, "7");                      \
-      lval = (__typeof__ (lval))_res;                                                              \
-    }                                                                                              \
-  while (0)
+  {                                                                                                \
+    volatile OrigFn _orig = (orig);                                                                \
+    volatile unsigned long _argvec[2];                                                             \
+    volatile unsigned long _res;                                                                   \
+    _argvec[0] = (unsigned long)_orig.nraddr;                                                      \
+    _argvec[1] = (unsigned long)arg1;                                                              \
+    __asm__ volatile(VALGRIND_CFI_PROLOGUE "aghi 15,-160\n\t"                                      \
+                                           "lg 2, 8(1)\n\t"                                        \
+                                           "lg 1, 0(1)\n\t" VALGRIND_CALL_NOREDIR_R1               \
+                                           "lgr %0, 2\n\t"                                         \
+                                           "aghi 15,160\n\t" VALGRIND_CFI_EPILOGUE                 \
+                     : /*out*/ "=d"(_res)                                                          \
+                     : /*in*/ "a"(&_argvec[0])__FRAME_POINTER                                      \
+                     : /*trash*/ "cc", "memory", __CALLER_SAVED_REGS, "7");                        \
+    lval = (__typeof__(lval))_res;                                                                 \
+  } while (0)
 
 #define CALL_FN_W_WW(lval, orig, arg1, arg2)                                                       \
   do                                                                                               \
-    {                                                                                              \
-      volatile OrigFn _orig = (orig);                                                              \
-      volatile unsigned long _argvec[3];                                                           \
-      volatile unsigned long _res;                                                                 \
-      _argvec[0] = (unsigned long)_orig.nraddr;                                                    \
-      _argvec[1] = (unsigned long)arg1;                                                            \
-      _argvec[2] = (unsigned long)arg2;                                                            \
-      __asm__ volatile(VALGRIND_CFI_PROLOGUE "aghi 15,-160\n\t"                                    \
-                                             "lg 2, 8(1)\n\t"                                      \
-                                             "lg 3,16(1)\n\t"                                      \
-                                             "lg 1, 0(1)\n\t" VALGRIND_CALL_NOREDIR_R1             \
-                                             "lgr %0, 2\n\t"                                       \
-                                             "aghi 15,160\n\t" VALGRIND_CFI_EPILOGUE               \
-                       : /*out*/ "=d"(_res)                                                        \
-                       : /*in*/ "a"(&_argvec[0])__FRAME_POINTER                                    \
-                       : /*trash*/ "cc", "memory", __CALLER_SAVED_REGS, "7");                      \
-      lval = (__typeof__ (lval))_res;                                                              \
-    }                                                                                              \
-  while (0)
+  {                                                                                                \
+    volatile OrigFn _orig = (orig);                                                                \
+    volatile unsigned long _argvec[3];                                                             \
+    volatile unsigned long _res;                                                                   \
+    _argvec[0] = (unsigned long)_orig.nraddr;                                                      \
+    _argvec[1] = (unsigned long)arg1;                                                              \
+    _argvec[2] = (unsigned long)arg2;                                                              \
+    __asm__ volatile(VALGRIND_CFI_PROLOGUE "aghi 15,-160\n\t"                                      \
+                                           "lg 2, 8(1)\n\t"                                        \
+                                           "lg 3,16(1)\n\t"                                        \
+                                           "lg 1, 0(1)\n\t" VALGRIND_CALL_NOREDIR_R1               \
+                                           "lgr %0, 2\n\t"                                         \
+                                           "aghi 15,160\n\t" VALGRIND_CFI_EPILOGUE                 \
+                     : /*out*/ "=d"(_res)                                                          \
+                     : /*in*/ "a"(&_argvec[0])__FRAME_POINTER                                      \
+                     : /*trash*/ "cc", "memory", __CALLER_SAVED_REGS, "7");                        \
+    lval = (__typeof__(lval))_res;                                                                 \
+  } while (0)
 
 #define CALL_FN_W_WWW(lval, orig, arg1, arg2, arg3)                                                \
   do                                                                                               \
-    {                                                                                              \
-      volatile OrigFn _orig = (orig);                                                              \
-      volatile unsigned long _argvec[4];                                                           \
-      volatile unsigned long _res;                                                                 \
-      _argvec[0] = (unsigned long)_orig.nraddr;                                                    \
-      _argvec[1] = (unsigned long)arg1;                                                            \
-      _argvec[2] = (unsigned long)arg2;                                                            \
-      _argvec[3] = (unsigned long)arg3;                                                            \
-      __asm__ volatile(VALGRIND_CFI_PROLOGUE "aghi 15,-160\n\t"                                    \
-                                             "lg 2, 8(1)\n\t"                                      \
-                                             "lg 3,16(1)\n\t"                                      \
-                                             "lg 4,24(1)\n\t"                                      \
-                                             "lg 1, 0(1)\n\t" VALGRIND_CALL_NOREDIR_R1             \
-                                             "lgr %0, 2\n\t"                                       \
-                                             "aghi 15,160\n\t" VALGRIND_CFI_EPILOGUE               \
-                       : /*out*/ "=d"(_res)                                                        \
-                       : /*in*/ "a"(&_argvec[0])__FRAME_POINTER                                    \
-                       : /*trash*/ "cc", "memory", __CALLER_SAVED_REGS, "7");                      \
-      lval = (__typeof__ (lval))_res;                                                              \
-    }                                                                                              \
-  while (0)
+  {                                                                                                \
+    volatile OrigFn _orig = (orig);                                                                \
+    volatile unsigned long _argvec[4];                                                             \
+    volatile unsigned long _res;                                                                   \
+    _argvec[0] = (unsigned long)_orig.nraddr;                                                      \
+    _argvec[1] = (unsigned long)arg1;                                                              \
+    _argvec[2] = (unsigned long)arg2;                                                              \
+    _argvec[3] = (unsigned long)arg3;                                                              \
+    __asm__ volatile(VALGRIND_CFI_PROLOGUE "aghi 15,-160\n\t"                                      \
+                                           "lg 2, 8(1)\n\t"                                        \
+                                           "lg 3,16(1)\n\t"                                        \
+                                           "lg 4,24(1)\n\t"                                        \
+                                           "lg 1, 0(1)\n\t" VALGRIND_CALL_NOREDIR_R1               \
+                                           "lgr %0, 2\n\t"                                         \
+                                           "aghi 15,160\n\t" VALGRIND_CFI_EPILOGUE                 \
+                     : /*out*/ "=d"(_res)                                                          \
+                     : /*in*/ "a"(&_argvec[0])__FRAME_POINTER                                      \
+                     : /*trash*/ "cc", "memory", __CALLER_SAVED_REGS, "7");                        \
+    lval = (__typeof__(lval))_res;                                                                 \
+  } while (0)
 
 #define CALL_FN_W_WWWW(lval, orig, arg1, arg2, arg3, arg4)                                         \
   do                                                                                               \
-    {                                                                                              \
-      volatile OrigFn _orig = (orig);                                                              \
-      volatile unsigned long _argvec[5];                                                           \
-      volatile unsigned long _res;                                                                 \
-      _argvec[0] = (unsigned long)_orig.nraddr;                                                    \
-      _argvec[1] = (unsigned long)arg1;                                                            \
-      _argvec[2] = (unsigned long)arg2;                                                            \
-      _argvec[3] = (unsigned long)arg3;                                                            \
-      _argvec[4] = (unsigned long)arg4;                                                            \
-      __asm__ volatile(VALGRIND_CFI_PROLOGUE "aghi 15,-160\n\t"                                    \
-                                             "lg 2, 8(1)\n\t"                                      \
-                                             "lg 3,16(1)\n\t"                                      \
-                                             "lg 4,24(1)\n\t"                                      \
-                                             "lg 5,32(1)\n\t"                                      \
-                                             "lg 1, 0(1)\n\t" VALGRIND_CALL_NOREDIR_R1             \
-                                             "lgr %0, 2\n\t"                                       \
-                                             "aghi 15,160\n\t" VALGRIND_CFI_EPILOGUE               \
-                       : /*out*/ "=d"(_res)                                                        \
-                       : /*in*/ "a"(&_argvec[0])__FRAME_POINTER                                    \
-                       : /*trash*/ "cc", "memory", __CALLER_SAVED_REGS, "7");                      \
-      lval = (__typeof__ (lval))_res;                                                              \
-    }                                                                                              \
-  while (0)
+  {                                                                                                \
+    volatile OrigFn _orig = (orig);                                                                \
+    volatile unsigned long _argvec[5];                                                             \
+    volatile unsigned long _res;                                                                   \
+    _argvec[0] = (unsigned long)_orig.nraddr;                                                      \
+    _argvec[1] = (unsigned long)arg1;                                                              \
+    _argvec[2] = (unsigned long)arg2;                                                              \
+    _argvec[3] = (unsigned long)arg3;                                                              \
+    _argvec[4] = (unsigned long)arg4;                                                              \
+    __asm__ volatile(VALGRIND_CFI_PROLOGUE "aghi 15,-160\n\t"                                      \
+                                           "lg 2, 8(1)\n\t"                                        \
+                                           "lg 3,16(1)\n\t"                                        \
+                                           "lg 4,24(1)\n\t"                                        \
+                                           "lg 5,32(1)\n\t"                                        \
+                                           "lg 1, 0(1)\n\t" VALGRIND_CALL_NOREDIR_R1               \
+                                           "lgr %0, 2\n\t"                                         \
+                                           "aghi 15,160\n\t" VALGRIND_CFI_EPILOGUE                 \
+                     : /*out*/ "=d"(_res)                                                          \
+                     : /*in*/ "a"(&_argvec[0])__FRAME_POINTER                                      \
+                     : /*trash*/ "cc", "memory", __CALLER_SAVED_REGS, "7");                        \
+    lval = (__typeof__(lval))_res;                                                                 \
+  } while (0)
 
 #define CALL_FN_W_5W(lval, orig, arg1, arg2, arg3, arg4, arg5)                                     \
   do                                                                                               \
-    {                                                                                              \
-      volatile OrigFn _orig = (orig);                                                              \
-      volatile unsigned long _argvec[6];                                                           \
-      volatile unsigned long _res;                                                                 \
-      _argvec[0] = (unsigned long)_orig.nraddr;                                                    \
-      _argvec[1] = (unsigned long)arg1;                                                            \
-      _argvec[2] = (unsigned long)arg2;                                                            \
-      _argvec[3] = (unsigned long)arg3;                                                            \
-      _argvec[4] = (unsigned long)arg4;                                                            \
-      _argvec[5] = (unsigned long)arg5;                                                            \
-      __asm__ volatile(VALGRIND_CFI_PROLOGUE "aghi 15,-160\n\t"                                    \
-                                             "lg 2, 8(1)\n\t"                                      \
-                                             "lg 3,16(1)\n\t"                                      \
-                                             "lg 4,24(1)\n\t"                                      \
-                                             "lg 5,32(1)\n\t"                                      \
-                                             "lg 6,40(1)\n\t"                                      \
-                                             "lg 1, 0(1)\n\t" VALGRIND_CALL_NOREDIR_R1             \
-                                             "lgr %0, 2\n\t"                                       \
-                                             "aghi 15,160\n\t" VALGRIND_CFI_EPILOGUE               \
-                       : /*out*/ "=d"(_res)                                                        \
-                       : /*in*/ "a"(&_argvec[0])__FRAME_POINTER                                    \
-                       : /*trash*/ "cc", "memory", __CALLER_SAVED_REGS, "6", "7");                 \
-      lval = (__typeof__ (lval))_res;                                                              \
-    }                                                                                              \
-  while (0)
+  {                                                                                                \
+    volatile OrigFn _orig = (orig);                                                                \
+    volatile unsigned long _argvec[6];                                                             \
+    volatile unsigned long _res;                                                                   \
+    _argvec[0] = (unsigned long)_orig.nraddr;                                                      \
+    _argvec[1] = (unsigned long)arg1;                                                              \
+    _argvec[2] = (unsigned long)arg2;                                                              \
+    _argvec[3] = (unsigned long)arg3;                                                              \
+    _argvec[4] = (unsigned long)arg4;                                                              \
+    _argvec[5] = (unsigned long)arg5;                                                              \
+    __asm__ volatile(VALGRIND_CFI_PROLOGUE "aghi 15,-160\n\t"                                      \
+                                           "lg 2, 8(1)\n\t"                                        \
+                                           "lg 3,16(1)\n\t"                                        \
+                                           "lg 4,24(1)\n\t"                                        \
+                                           "lg 5,32(1)\n\t"                                        \
+                                           "lg 6,40(1)\n\t"                                        \
+                                           "lg 1, 0(1)\n\t" VALGRIND_CALL_NOREDIR_R1               \
+                                           "lgr %0, 2\n\t"                                         \
+                                           "aghi 15,160\n\t" VALGRIND_CFI_EPILOGUE                 \
+                     : /*out*/ "=d"(_res)                                                          \
+                     : /*in*/ "a"(&_argvec[0])__FRAME_POINTER                                      \
+                     : /*trash*/ "cc", "memory", __CALLER_SAVED_REGS, "6", "7");                   \
+    lval = (__typeof__(lval))_res;                                                                 \
+  } while (0)
 
 #define CALL_FN_W_6W(lval, orig, arg1, arg2, arg3, arg4, arg5, arg6)                               \
   do                                                                                               \
-    {                                                                                              \
-      volatile OrigFn _orig = (orig);                                                              \
-      volatile unsigned long _argvec[7];                                                           \
-      volatile unsigned long _res;                                                                 \
-      _argvec[0] = (unsigned long)_orig.nraddr;                                                    \
-      _argvec[1] = (unsigned long)arg1;                                                            \
-      _argvec[2] = (unsigned long)arg2;                                                            \
-      _argvec[3] = (unsigned long)arg3;                                                            \
-      _argvec[4] = (unsigned long)arg4;                                                            \
-      _argvec[5] = (unsigned long)arg5;                                                            \
-      _argvec[6] = (unsigned long)arg6;                                                            \
-      __asm__ volatile(VALGRIND_CFI_PROLOGUE "aghi 15,-168\n\t"                                    \
-                                             "lg 2, 8(1)\n\t"                                      \
-                                             "lg 3,16(1)\n\t"                                      \
-                                             "lg 4,24(1)\n\t"                                      \
-                                             "lg 5,32(1)\n\t"                                      \
-                                             "lg 6,40(1)\n\t"                                      \
-                                             "mvc 160(8,15), 48(1)\n\t"                            \
-                                             "lg 1, 0(1)\n\t" VALGRIND_CALL_NOREDIR_R1             \
-                                             "lgr %0, 2\n\t"                                       \
-                                             "aghi 15,168\n\t" VALGRIND_CFI_EPILOGUE               \
-                       : /*out*/ "=d"(_res)                                                        \
-                       : /*in*/ "a"(&_argvec[0])__FRAME_POINTER                                    \
-                       : /*trash*/ "cc", "memory", __CALLER_SAVED_REGS, "6", "7");                 \
-      lval = (__typeof__ (lval))_res;                                                              \
-    }                                                                                              \
-  while (0)
+  {                                                                                                \
+    volatile OrigFn _orig = (orig);                                                                \
+    volatile unsigned long _argvec[7];                                                             \
+    volatile unsigned long _res;                                                                   \
+    _argvec[0] = (unsigned long)_orig.nraddr;                                                      \
+    _argvec[1] = (unsigned long)arg1;                                                              \
+    _argvec[2] = (unsigned long)arg2;                                                              \
+    _argvec[3] = (unsigned long)arg3;                                                              \
+    _argvec[4] = (unsigned long)arg4;                                                              \
+    _argvec[5] = (unsigned long)arg5;                                                              \
+    _argvec[6] = (unsigned long)arg6;                                                              \
+    __asm__ volatile(VALGRIND_CFI_PROLOGUE "aghi 15,-168\n\t"                                      \
+                                           "lg 2, 8(1)\n\t"                                        \
+                                           "lg 3,16(1)\n\t"                                        \
+                                           "lg 4,24(1)\n\t"                                        \
+                                           "lg 5,32(1)\n\t"                                        \
+                                           "lg 6,40(1)\n\t"                                        \
+                                           "mvc 160(8,15), 48(1)\n\t"                              \
+                                           "lg 1, 0(1)\n\t" VALGRIND_CALL_NOREDIR_R1               \
+                                           "lgr %0, 2\n\t"                                         \
+                                           "aghi 15,168\n\t" VALGRIND_CFI_EPILOGUE                 \
+                     : /*out*/ "=d"(_res)                                                          \
+                     : /*in*/ "a"(&_argvec[0])__FRAME_POINTER                                      \
+                     : /*trash*/ "cc", "memory", __CALLER_SAVED_REGS, "6", "7");                   \
+    lval = (__typeof__(lval))_res;                                                                 \
+  } while (0)
 
 #define CALL_FN_W_7W(lval, orig, arg1, arg2, arg3, arg4, arg5, arg6, arg7)                         \
   do                                                                                               \
-    {                                                                                              \
-      volatile OrigFn _orig = (orig);                                                              \
-      volatile unsigned long _argvec[8];                                                           \
-      volatile unsigned long _res;                                                                 \
-      _argvec[0] = (unsigned long)_orig.nraddr;                                                    \
-      _argvec[1] = (unsigned long)arg1;                                                            \
-      _argvec[2] = (unsigned long)arg2;                                                            \
-      _argvec[3] = (unsigned long)arg3;                                                            \
-      _argvec[4] = (unsigned long)arg4;                                                            \
-      _argvec[5] = (unsigned long)arg5;                                                            \
-      _argvec[6] = (unsigned long)arg6;                                                            \
-      _argvec[7] = (unsigned long)arg7;                                                            \
-      __asm__ volatile(VALGRIND_CFI_PROLOGUE "aghi 15,-176\n\t"                                    \
-                                             "lg 2, 8(1)\n\t"                                      \
-                                             "lg 3,16(1)\n\t"                                      \
-                                             "lg 4,24(1)\n\t"                                      \
-                                             "lg 5,32(1)\n\t"                                      \
-                                             "lg 6,40(1)\n\t"                                      \
-                                             "mvc 160(8,15), 48(1)\n\t"                            \
-                                             "mvc 168(8,15), 56(1)\n\t"                            \
-                                             "lg 1, 0(1)\n\t" VALGRIND_CALL_NOREDIR_R1             \
-                                             "lgr %0, 2\n\t"                                       \
-                                             "aghi 15,176\n\t" VALGRIND_CFI_EPILOGUE               \
-                       : /*out*/ "=d"(_res)                                                        \
-                       : /*in*/ "a"(&_argvec[0])__FRAME_POINTER                                    \
-                       : /*trash*/ "cc", "memory", __CALLER_SAVED_REGS, "6", "7");                 \
-      lval = (__typeof__ (lval))_res;                                                              \
-    }                                                                                              \
-  while (0)
+  {                                                                                                \
+    volatile OrigFn _orig = (orig);                                                                \
+    volatile unsigned long _argvec[8];                                                             \
+    volatile unsigned long _res;                                                                   \
+    _argvec[0] = (unsigned long)_orig.nraddr;                                                      \
+    _argvec[1] = (unsigned long)arg1;                                                              \
+    _argvec[2] = (unsigned long)arg2;                                                              \
+    _argvec[3] = (unsigned long)arg3;                                                              \
+    _argvec[4] = (unsigned long)arg4;                                                              \
+    _argvec[5] = (unsigned long)arg5;                                                              \
+    _argvec[6] = (unsigned long)arg6;                                                              \
+    _argvec[7] = (unsigned long)arg7;                                                              \
+    __asm__ volatile(VALGRIND_CFI_PROLOGUE "aghi 15,-176\n\t"                                      \
+                                           "lg 2, 8(1)\n\t"                                        \
+                                           "lg 3,16(1)\n\t"                                        \
+                                           "lg 4,24(1)\n\t"                                        \
+                                           "lg 5,32(1)\n\t"                                        \
+                                           "lg 6,40(1)\n\t"                                        \
+                                           "mvc 160(8,15), 48(1)\n\t"                              \
+                                           "mvc 168(8,15), 56(1)\n\t"                              \
+                                           "lg 1, 0(1)\n\t" VALGRIND_CALL_NOREDIR_R1               \
+                                           "lgr %0, 2\n\t"                                         \
+                                           "aghi 15,176\n\t" VALGRIND_CFI_EPILOGUE                 \
+                     : /*out*/ "=d"(_res)                                                          \
+                     : /*in*/ "a"(&_argvec[0])__FRAME_POINTER                                      \
+                     : /*trash*/ "cc", "memory", __CALLER_SAVED_REGS, "6", "7");                   \
+    lval = (__typeof__(lval))_res;                                                                 \
+  } while (0)
 
 #define CALL_FN_W_8W(lval, orig, arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8)                   \
   do                                                                                               \
-    {                                                                                              \
-      volatile OrigFn _orig = (orig);                                                              \
-      volatile unsigned long _argvec[9];                                                           \
-      volatile unsigned long _res;                                                                 \
-      _argvec[0] = (unsigned long)_orig.nraddr;                                                    \
-      _argvec[1] = (unsigned long)arg1;                                                            \
-      _argvec[2] = (unsigned long)arg2;                                                            \
-      _argvec[3] = (unsigned long)arg3;                                                            \
-      _argvec[4] = (unsigned long)arg4;                                                            \
-      _argvec[5] = (unsigned long)arg5;                                                            \
-      _argvec[6] = (unsigned long)arg6;                                                            \
-      _argvec[7] = (unsigned long)arg7;                                                            \
-      _argvec[8] = (unsigned long)arg8;                                                            \
-      __asm__ volatile(VALGRIND_CFI_PROLOGUE "aghi 15,-184\n\t"                                    \
-                                             "lg 2, 8(1)\n\t"                                      \
-                                             "lg 3,16(1)\n\t"                                      \
-                                             "lg 4,24(1)\n\t"                                      \
-                                             "lg 5,32(1)\n\t"                                      \
-                                             "lg 6,40(1)\n\t"                                      \
-                                             "mvc 160(8,15), 48(1)\n\t"                            \
-                                             "mvc 168(8,15), 56(1)\n\t"                            \
-                                             "mvc 176(8,15), 64(1)\n\t"                            \
-                                             "lg 1, 0(1)\n\t" VALGRIND_CALL_NOREDIR_R1             \
-                                             "lgr %0, 2\n\t"                                       \
-                                             "aghi 15,184\n\t" VALGRIND_CFI_EPILOGUE               \
-                       : /*out*/ "=d"(_res)                                                        \
-                       : /*in*/ "a"(&_argvec[0])__FRAME_POINTER                                    \
-                       : /*trash*/ "cc", "memory", __CALLER_SAVED_REGS, "6", "7");                 \
-      lval = (__typeof__ (lval))_res;                                                              \
-    }                                                                                              \
-  while (0)
+  {                                                                                                \
+    volatile OrigFn _orig = (orig);                                                                \
+    volatile unsigned long _argvec[9];                                                             \
+    volatile unsigned long _res;                                                                   \
+    _argvec[0] = (unsigned long)_orig.nraddr;                                                      \
+    _argvec[1] = (unsigned long)arg1;                                                              \
+    _argvec[2] = (unsigned long)arg2;                                                              \
+    _argvec[3] = (unsigned long)arg3;                                                              \
+    _argvec[4] = (unsigned long)arg4;                                                              \
+    _argvec[5] = (unsigned long)arg5;                                                              \
+    _argvec[6] = (unsigned long)arg6;                                                              \
+    _argvec[7] = (unsigned long)arg7;                                                              \
+    _argvec[8] = (unsigned long)arg8;                                                              \
+    __asm__ volatile(VALGRIND_CFI_PROLOGUE "aghi 15,-184\n\t"                                      \
+                                           "lg 2, 8(1)\n\t"                                        \
+                                           "lg 3,16(1)\n\t"                                        \
+                                           "lg 4,24(1)\n\t"                                        \
+                                           "lg 5,32(1)\n\t"                                        \
+                                           "lg 6,40(1)\n\t"                                        \
+                                           "mvc 160(8,15), 48(1)\n\t"                              \
+                                           "mvc 168(8,15), 56(1)\n\t"                              \
+                                           "mvc 176(8,15), 64(1)\n\t"                              \
+                                           "lg 1, 0(1)\n\t" VALGRIND_CALL_NOREDIR_R1               \
+                                           "lgr %0, 2\n\t"                                         \
+                                           "aghi 15,184\n\t" VALGRIND_CFI_EPILOGUE                 \
+                     : /*out*/ "=d"(_res)                                                          \
+                     : /*in*/ "a"(&_argvec[0])__FRAME_POINTER                                      \
+                     : /*trash*/ "cc", "memory", __CALLER_SAVED_REGS, "6", "7");                   \
+    lval = (__typeof__(lval))_res;                                                                 \
+  } while (0)
 
 #define CALL_FN_W_9W(lval, orig, arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8, arg9)             \
   do                                                                                               \
-    {                                                                                              \
-      volatile OrigFn _orig = (orig);                                                              \
-      volatile unsigned long _argvec[10];                                                          \
-      volatile unsigned long _res;                                                                 \
-      _argvec[0] = (unsigned long)_orig.nraddr;                                                    \
-      _argvec[1] = (unsigned long)arg1;                                                            \
-      _argvec[2] = (unsigned long)arg2;                                                            \
-      _argvec[3] = (unsigned long)arg3;                                                            \
-      _argvec[4] = (unsigned long)arg4;                                                            \
-      _argvec[5] = (unsigned long)arg5;                                                            \
-      _argvec[6] = (unsigned long)arg6;                                                            \
-      _argvec[7] = (unsigned long)arg7;                                                            \
-      _argvec[8] = (unsigned long)arg8;                                                            \
-      _argvec[9] = (unsigned long)arg9;                                                            \
-      __asm__ volatile(VALGRIND_CFI_PROLOGUE "aghi 15,-192\n\t"                                    \
-                                             "lg 2, 8(1)\n\t"                                      \
-                                             "lg 3,16(1)\n\t"                                      \
-                                             "lg 4,24(1)\n\t"                                      \
-                                             "lg 5,32(1)\n\t"                                      \
-                                             "lg 6,40(1)\n\t"                                      \
-                                             "mvc 160(8,15), 48(1)\n\t"                            \
-                                             "mvc 168(8,15), 56(1)\n\t"                            \
-                                             "mvc 176(8,15), 64(1)\n\t"                            \
-                                             "mvc 184(8,15), 72(1)\n\t"                            \
-                                             "lg 1, 0(1)\n\t" VALGRIND_CALL_NOREDIR_R1             \
-                                             "lgr %0, 2\n\t"                                       \
-                                             "aghi 15,192\n\t" VALGRIND_CFI_EPILOGUE               \
-                       : /*out*/ "=d"(_res)                                                        \
-                       : /*in*/ "a"(&_argvec[0])__FRAME_POINTER                                    \
-                       : /*trash*/ "cc", "memory", __CALLER_SAVED_REGS, "6", "7");                 \
-      lval = (__typeof__ (lval))_res;                                                              \
-    }                                                                                              \
-  while (0)
+  {                                                                                                \
+    volatile OrigFn _orig = (orig);                                                                \
+    volatile unsigned long _argvec[10];                                                            \
+    volatile unsigned long _res;                                                                   \
+    _argvec[0] = (unsigned long)_orig.nraddr;                                                      \
+    _argvec[1] = (unsigned long)arg1;                                                              \
+    _argvec[2] = (unsigned long)arg2;                                                              \
+    _argvec[3] = (unsigned long)arg3;                                                              \
+    _argvec[4] = (unsigned long)arg4;                                                              \
+    _argvec[5] = (unsigned long)arg5;                                                              \
+    _argvec[6] = (unsigned long)arg6;                                                              \
+    _argvec[7] = (unsigned long)arg7;                                                              \
+    _argvec[8] = (unsigned long)arg8;                                                              \
+    _argvec[9] = (unsigned long)arg9;                                                              \
+    __asm__ volatile(VALGRIND_CFI_PROLOGUE "aghi 15,-192\n\t"                                      \
+                                           "lg 2, 8(1)\n\t"                                        \
+                                           "lg 3,16(1)\n\t"                                        \
+                                           "lg 4,24(1)\n\t"                                        \
+                                           "lg 5,32(1)\n\t"                                        \
+                                           "lg 6,40(1)\n\t"                                        \
+                                           "mvc 160(8,15), 48(1)\n\t"                              \
+                                           "mvc 168(8,15), 56(1)\n\t"                              \
+                                           "mvc 176(8,15), 64(1)\n\t"                              \
+                                           "mvc 184(8,15), 72(1)\n\t"                              \
+                                           "lg 1, 0(1)\n\t" VALGRIND_CALL_NOREDIR_R1               \
+                                           "lgr %0, 2\n\t"                                         \
+                                           "aghi 15,192\n\t" VALGRIND_CFI_EPILOGUE                 \
+                     : /*out*/ "=d"(_res)                                                          \
+                     : /*in*/ "a"(&_argvec[0])__FRAME_POINTER                                      \
+                     : /*trash*/ "cc", "memory", __CALLER_SAVED_REGS, "6", "7");                   \
+    lval = (__typeof__(lval))_res;                                                                 \
+  } while (0)
 
 #define CALL_FN_W_10W(lval, orig, arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8, arg9, arg10)     \
   do                                                                                               \
-    {                                                                                              \
-      volatile OrigFn _orig = (orig);                                                              \
-      volatile unsigned long _argvec[11];                                                          \
-      volatile unsigned long _res;                                                                 \
-      _argvec[0] = (unsigned long)_orig.nraddr;                                                    \
-      _argvec[1] = (unsigned long)arg1;                                                            \
-      _argvec[2] = (unsigned long)arg2;                                                            \
-      _argvec[3] = (unsigned long)arg3;                                                            \
-      _argvec[4] = (unsigned long)arg4;                                                            \
-      _argvec[5] = (unsigned long)arg5;                                                            \
-      _argvec[6] = (unsigned long)arg6;                                                            \
-      _argvec[7] = (unsigned long)arg7;                                                            \
-      _argvec[8] = (unsigned long)arg8;                                                            \
-      _argvec[9] = (unsigned long)arg9;                                                            \
-      _argvec[10] = (unsigned long)arg10;                                                          \
-      __asm__ volatile(VALGRIND_CFI_PROLOGUE "aghi 15,-200\n\t"                                    \
-                                             "lg 2, 8(1)\n\t"                                      \
-                                             "lg 3,16(1)\n\t"                                      \
-                                             "lg 4,24(1)\n\t"                                      \
-                                             "lg 5,32(1)\n\t"                                      \
-                                             "lg 6,40(1)\n\t"                                      \
-                                             "mvc 160(8,15), 48(1)\n\t"                            \
-                                             "mvc 168(8,15), 56(1)\n\t"                            \
-                                             "mvc 176(8,15), 64(1)\n\t"                            \
-                                             "mvc 184(8,15), 72(1)\n\t"                            \
-                                             "mvc 192(8,15), 80(1)\n\t"                            \
-                                             "lg 1, 0(1)\n\t" VALGRIND_CALL_NOREDIR_R1             \
-                                             "lgr %0, 2\n\t"                                       \
-                                             "aghi 15,200\n\t" VALGRIND_CFI_EPILOGUE               \
-                       : /*out*/ "=d"(_res)                                                        \
-                       : /*in*/ "a"(&_argvec[0])__FRAME_POINTER                                    \
-                       : /*trash*/ "cc", "memory", __CALLER_SAVED_REGS, "6", "7");                 \
-      lval = (__typeof__ (lval))_res;                                                              \
-    }                                                                                              \
-  while (0)
+  {                                                                                                \
+    volatile OrigFn _orig = (orig);                                                                \
+    volatile unsigned long _argvec[11];                                                            \
+    volatile unsigned long _res;                                                                   \
+    _argvec[0] = (unsigned long)_orig.nraddr;                                                      \
+    _argvec[1] = (unsigned long)arg1;                                                              \
+    _argvec[2] = (unsigned long)arg2;                                                              \
+    _argvec[3] = (unsigned long)arg3;                                                              \
+    _argvec[4] = (unsigned long)arg4;                                                              \
+    _argvec[5] = (unsigned long)arg5;                                                              \
+    _argvec[6] = (unsigned long)arg6;                                                              \
+    _argvec[7] = (unsigned long)arg7;                                                              \
+    _argvec[8] = (unsigned long)arg8;                                                              \
+    _argvec[9] = (unsigned long)arg9;                                                              \
+    _argvec[10] = (unsigned long)arg10;                                                            \
+    __asm__ volatile(VALGRIND_CFI_PROLOGUE "aghi 15,-200\n\t"                                      \
+                                           "lg 2, 8(1)\n\t"                                        \
+                                           "lg 3,16(1)\n\t"                                        \
+                                           "lg 4,24(1)\n\t"                                        \
+                                           "lg 5,32(1)\n\t"                                        \
+                                           "lg 6,40(1)\n\t"                                        \
+                                           "mvc 160(8,15), 48(1)\n\t"                              \
+                                           "mvc 168(8,15), 56(1)\n\t"                              \
+                                           "mvc 176(8,15), 64(1)\n\t"                              \
+                                           "mvc 184(8,15), 72(1)\n\t"                              \
+                                           "mvc 192(8,15), 80(1)\n\t"                              \
+                                           "lg 1, 0(1)\n\t" VALGRIND_CALL_NOREDIR_R1               \
+                                           "lgr %0, 2\n\t"                                         \
+                                           "aghi 15,200\n\t" VALGRIND_CFI_EPILOGUE                 \
+                     : /*out*/ "=d"(_res)                                                          \
+                     : /*in*/ "a"(&_argvec[0])__FRAME_POINTER                                      \
+                     : /*trash*/ "cc", "memory", __CALLER_SAVED_REGS, "6", "7");                   \
+    lval = (__typeof__(lval))_res;                                                                 \
+  } while (0)
 
 #define CALL_FN_W_11W(lval,                                                                        \
                       orig,                                                                        \
@@ -3991,43 +3871,42 @@ typedef struct
                       arg10,                                                                       \
                       arg11)                                                                       \
   do                                                                                               \
-    {                                                                                              \
-      volatile OrigFn _orig = (orig);                                                              \
-      volatile unsigned long _argvec[12];                                                          \
-      volatile unsigned long _res;                                                                 \
-      _argvec[0] = (unsigned long)_orig.nraddr;                                                    \
-      _argvec[1] = (unsigned long)arg1;                                                            \
-      _argvec[2] = (unsigned long)arg2;                                                            \
-      _argvec[3] = (unsigned long)arg3;                                                            \
-      _argvec[4] = (unsigned long)arg4;                                                            \
-      _argvec[5] = (unsigned long)arg5;                                                            \
-      _argvec[6] = (unsigned long)arg6;                                                            \
-      _argvec[7] = (unsigned long)arg7;                                                            \
-      _argvec[8] = (unsigned long)arg8;                                                            \
-      _argvec[9] = (unsigned long)arg9;                                                            \
-      _argvec[10] = (unsigned long)arg10;                                                          \
-      _argvec[11] = (unsigned long)arg11;                                                          \
-      __asm__ volatile(VALGRIND_CFI_PROLOGUE "aghi 15,-208\n\t"                                    \
-                                             "lg 2, 8(1)\n\t"                                      \
-                                             "lg 3,16(1)\n\t"                                      \
-                                             "lg 4,24(1)\n\t"                                      \
-                                             "lg 5,32(1)\n\t"                                      \
-                                             "lg 6,40(1)\n\t"                                      \
-                                             "mvc 160(8,15), 48(1)\n\t"                            \
-                                             "mvc 168(8,15), 56(1)\n\t"                            \
-                                             "mvc 176(8,15), 64(1)\n\t"                            \
-                                             "mvc 184(8,15), 72(1)\n\t"                            \
-                                             "mvc 192(8,15), 80(1)\n\t"                            \
-                                             "mvc 200(8,15), 88(1)\n\t"                            \
-                                             "lg 1, 0(1)\n\t" VALGRIND_CALL_NOREDIR_R1             \
-                                             "lgr %0, 2\n\t"                                       \
-                                             "aghi 15,208\n\t" VALGRIND_CFI_EPILOGUE               \
-                       : /*out*/ "=d"(_res)                                                        \
-                       : /*in*/ "a"(&_argvec[0])__FRAME_POINTER                                    \
-                       : /*trash*/ "cc", "memory", __CALLER_SAVED_REGS, "6", "7");                 \
-      lval = (__typeof__ (lval))_res;                                                              \
-    }                                                                                              \
-  while (0)
+  {                                                                                                \
+    volatile OrigFn _orig = (orig);                                                                \
+    volatile unsigned long _argvec[12];                                                            \
+    volatile unsigned long _res;                                                                   \
+    _argvec[0] = (unsigned long)_orig.nraddr;                                                      \
+    _argvec[1] = (unsigned long)arg1;                                                              \
+    _argvec[2] = (unsigned long)arg2;                                                              \
+    _argvec[3] = (unsigned long)arg3;                                                              \
+    _argvec[4] = (unsigned long)arg4;                                                              \
+    _argvec[5] = (unsigned long)arg5;                                                              \
+    _argvec[6] = (unsigned long)arg6;                                                              \
+    _argvec[7] = (unsigned long)arg7;                                                              \
+    _argvec[8] = (unsigned long)arg8;                                                              \
+    _argvec[9] = (unsigned long)arg9;                                                              \
+    _argvec[10] = (unsigned long)arg10;                                                            \
+    _argvec[11] = (unsigned long)arg11;                                                            \
+    __asm__ volatile(VALGRIND_CFI_PROLOGUE "aghi 15,-208\n\t"                                      \
+                                           "lg 2, 8(1)\n\t"                                        \
+                                           "lg 3,16(1)\n\t"                                        \
+                                           "lg 4,24(1)\n\t"                                        \
+                                           "lg 5,32(1)\n\t"                                        \
+                                           "lg 6,40(1)\n\t"                                        \
+                                           "mvc 160(8,15), 48(1)\n\t"                              \
+                                           "mvc 168(8,15), 56(1)\n\t"                              \
+                                           "mvc 176(8,15), 64(1)\n\t"                              \
+                                           "mvc 184(8,15), 72(1)\n\t"                              \
+                                           "mvc 192(8,15), 80(1)\n\t"                              \
+                                           "mvc 200(8,15), 88(1)\n\t"                              \
+                                           "lg 1, 0(1)\n\t" VALGRIND_CALL_NOREDIR_R1               \
+                                           "lgr %0, 2\n\t"                                         \
+                                           "aghi 15,208\n\t" VALGRIND_CFI_EPILOGUE                 \
+                     : /*out*/ "=d"(_res)                                                          \
+                     : /*in*/ "a"(&_argvec[0])__FRAME_POINTER                                      \
+                     : /*trash*/ "cc", "memory", __CALLER_SAVED_REGS, "6", "7");                   \
+    lval = (__typeof__(lval))_res;                                                                 \
+  } while (0)
 
 #define CALL_FN_W_12W(lval,                                                                        \
                       orig,                                                                        \
@@ -4044,45 +3923,44 @@ typedef struct
                       arg11,                                                                       \
                       arg12)                                                                       \
   do                                                                                               \
-    {                                                                                              \
-      volatile OrigFn _orig = (orig);                                                              \
-      volatile unsigned long _argvec[13];                                                          \
-      volatile unsigned long _res;                                                                 \
-      _argvec[0] = (unsigned long)_orig.nraddr;                                                    \
-      _argvec[1] = (unsigned long)arg1;                                                            \
-      _argvec[2] = (unsigned long)arg2;                                                            \
-      _argvec[3] = (unsigned long)arg3;                                                            \
-      _argvec[4] = (unsigned long)arg4;                                                            \
-      _argvec[5] = (unsigned long)arg5;                                                            \
-      _argvec[6] = (unsigned long)arg6;                                                            \
-      _argvec[7] = (unsigned long)arg7;                                                            \
-      _argvec[8] = (unsigned long)arg8;                                                            \
-      _argvec[9] = (unsigned long)arg9;                                                            \
-      _argvec[10] = (unsigned long)arg10;                                                          \
-      _argvec[11] = (unsigned long)arg11;                                                          \
-      _argvec[12] = (unsigned long)arg12;                                                          \
-      __asm__ volatile(VALGRIND_CFI_PROLOGUE "aghi 15,-216\n\t"                                    \
-                                             "lg 2, 8(1)\n\t"                                      \
-                                             "lg 3,16(1)\n\t"                                      \
-                                             "lg 4,24(1)\n\t"                                      \
-                                             "lg 5,32(1)\n\t"                                      \
-                                             "lg 6,40(1)\n\t"                                      \
-                                             "mvc 160(8,15), 48(1)\n\t"                            \
-                                             "mvc 168(8,15), 56(1)\n\t"                            \
-                                             "mvc 176(8,15), 64(1)\n\t"                            \
-                                             "mvc 184(8,15), 72(1)\n\t"                            \
-                                             "mvc 192(8,15), 80(1)\n\t"                            \
-                                             "mvc 200(8,15), 88(1)\n\t"                            \
-                                             "mvc 208(8,15), 96(1)\n\t"                            \
-                                             "lg 1, 0(1)\n\t" VALGRIND_CALL_NOREDIR_R1             \
-                                             "lgr %0, 2\n\t"                                       \
-                                             "aghi 15,216\n\t" VALGRIND_CFI_EPILOGUE               \
-                       : /*out*/ "=d"(_res)                                                        \
-                       : /*in*/ "a"(&_argvec[0])__FRAME_POINTER                                    \
-                       : /*trash*/ "cc", "memory", __CALLER_SAVED_REGS, "6", "7");                 \
-      lval = (__typeof__ (lval))_res;                                                              \
-    }                                                                                              \
-  while (0)
+  {                                                                                                \
+    volatile OrigFn _orig = (orig);                                                                \
+    volatile unsigned long _argvec[13];                                                            \
+    volatile unsigned long _res;                                                                   \
+    _argvec[0] = (unsigned long)_orig.nraddr;                                                      \
+    _argvec[1] = (unsigned long)arg1;                                                              \
+    _argvec[2] = (unsigned long)arg2;                                                              \
+    _argvec[3] = (unsigned long)arg3;                                                              \
+    _argvec[4] = (unsigned long)arg4;                                                              \
+    _argvec[5] = (unsigned long)arg5;                                                              \
+    _argvec[6] = (unsigned long)arg6;                                                              \
+    _argvec[7] = (unsigned long)arg7;                                                              \
+    _argvec[8] = (unsigned long)arg8;                                                              \
+    _argvec[9] = (unsigned long)arg9;                                                              \
+    _argvec[10] = (unsigned long)arg10;                                                            \
+    _argvec[11] = (unsigned long)arg11;                                                            \
+    _argvec[12] = (unsigned long)arg12;                                                            \
+    __asm__ volatile(VALGRIND_CFI_PROLOGUE "aghi 15,-216\n\t"                                      \
+                                           "lg 2, 8(1)\n\t"                                        \
+                                           "lg 3,16(1)\n\t"                                        \
+                                           "lg 4,24(1)\n\t"                                        \
+                                           "lg 5,32(1)\n\t"                                        \
+                                           "lg 6,40(1)\n\t"                                        \
+                                           "mvc 160(8,15), 48(1)\n\t"                              \
+                                           "mvc 168(8,15), 56(1)\n\t"                              \
+                                           "mvc 176(8,15), 64(1)\n\t"                              \
+                                           "mvc 184(8,15), 72(1)\n\t"                              \
+                                           "mvc 192(8,15), 80(1)\n\t"                              \
+                                           "mvc 200(8,15), 88(1)\n\t"                              \
+                                           "mvc 208(8,15), 96(1)\n\t"                              \
+                                           "lg 1, 0(1)\n\t" VALGRIND_CALL_NOREDIR_R1               \
+                                           "lgr %0, 2\n\t"                                         \
+                                           "aghi 15,216\n\t" VALGRIND_CFI_EPILOGUE                 \
+                     : /*out*/ "=d"(_res)                                                          \
+                     : /*in*/ "a"(&_argvec[0])__FRAME_POINTER                                      \
+                     : /*trash*/ "cc", "memory", __CALLER_SAVED_REGS, "6", "7");                   \
+    lval = (__typeof__(lval))_res;                                                                 \
+  } while (0)
 
 #endif /* PLAT_s390x_linux */
 
@@ -4100,398 +3978,387 @@ typedef struct
 
 #define CALL_FN_W_v(lval, orig)                                                                    \
   do                                                                                               \
-    {                                                                                              \
-      volatile OrigFn _orig = (orig);                                                              \
-      volatile unsigned long _argvec[1];                                                           \
-      volatile unsigned long _res;                                                                 \
-      _argvec[0] = (unsigned long)_orig.nraddr;                                                    \
-      __asm__ volatile("subu $29, $29, 8 \n\t"                                                     \
-                       "sw $28, 0($29) \n\t"                                                       \
-                       "sw $31, 4($29) \n\t"                                                       \
-                       "subu $29, $29, 16 \n\t"                                                    \
-                       "lw $25, 0(%1) \n\t" /* target->t9 */                                       \
-                       VALGRIND_CALL_NOREDIR_T9 "addu $29, $29, 16\n\t"                            \
-                       "lw $28, 0($29) \n\t"                                                       \
-                       "lw $31, 4($29) \n\t"                                                       \
-                       "addu $29, $29, 8 \n\t"                                                     \
-                       "move %0, $2\n"                                                             \
-                       : /*out*/ "=r"(_res)                                                        \
-                       : /*in*/ "0"(&_argvec[0])                                                   \
-                       : /*trash*/ "memory", __CALLER_SAVED_REGS);                                 \
-      lval = (__typeof__ (lval))_res;                                                              \
-    }                                                                                              \
-  while (0)
+  {                                                                                                \
+    volatile OrigFn _orig = (orig);                                                                \
+    volatile unsigned long _argvec[1];                                                             \
+    volatile unsigned long _res;                                                                   \
+    _argvec[0] = (unsigned long)_orig.nraddr;                                                      \
+    __asm__ volatile("subu $29, $29, 8 \n\t"                                                       \
+                     "sw $28, 0($29) \n\t"                                                         \
+                     "sw $31, 4($29) \n\t"                                                         \
+                     "subu $29, $29, 16 \n\t"                                                      \
+                     "lw $25, 0(%1) \n\t" /* target->t9 */                                         \
+                     VALGRIND_CALL_NOREDIR_T9 "addu $29, $29, 16\n\t"                              \
+                     "lw $28, 0($29) \n\t"                                                         \
+                     "lw $31, 4($29) \n\t"                                                         \
+                     "addu $29, $29, 8 \n\t"                                                       \
+                     "move %0, $2\n"                                                               \
+                     : /*out*/ "=r"(_res)                                                          \
+                     : /*in*/ "0"(&_argvec[0])                                                     \
+                     : /*trash*/ "memory", __CALLER_SAVED_REGS);                                   \
+    lval = (__typeof__(lval))_res;                                                                 \
+  } while (0)
 
 #define CALL_FN_W_W(lval, orig, arg1)                                                              \
   do                                                                                               \
-    {                                                                                              \
-      volatile OrigFn _orig = (orig);                                                              \
-      volatile unsigned long _argvec[2];                                                           \
-      volatile unsigned long _res;                                                                 \
-      _argvec[0] = (unsigned long)_orig.nraddr;                                                    \
-      _argvec[1] = (unsigned long)(arg1);                                                          \
-      __asm__ volatile("subu $29, $29, 8 \n\t"                                                     \
-                       "sw $28, 0($29) \n\t"                                                       \
-                       "sw $31, 4($29) \n\t"                                                       \
-                       "subu $29, $29, 16 \n\t"                                                    \
-                       "lw $4, 4(%1) \n\t"  /* arg1*/                                              \
-                       "lw $25, 0(%1) \n\t" /* target->t9 */                                       \
-                       VALGRIND_CALL_NOREDIR_T9 "addu $29, $29, 16 \n\t"                           \
-                       "lw $28, 0($29) \n\t"                                                       \
-                       "lw $31, 4($29) \n\t"                                                       \
-                       "addu $29, $29, 8 \n\t"                                                     \
-                       "move %0, $2\n"                                                             \
-                       : /*out*/ "=r"(_res)                                                        \
-                       : /*in*/ "0"(&_argvec[0])                                                   \
-                       : /*trash*/ "memory", __CALLER_SAVED_REGS);                                 \
-      lval = (__typeof__ (lval))_res;                                                              \
-    }                                                                                              \
-  while (0)
+  {                                                                                                \
+    volatile OrigFn _orig = (orig);                                                                \
+    volatile unsigned long _argvec[2];                                                             \
+    volatile unsigned long _res;                                                                   \
+    _argvec[0] = (unsigned long)_orig.nraddr;                                                      \
+    _argvec[1] = (unsigned long)(arg1);                                                            \
+    __asm__ volatile("subu $29, $29, 8 \n\t"                                                       \
+                     "sw $28, 0($29) \n\t"                                                         \
+                     "sw $31, 4($29) \n\t"                                                         \
+                     "subu $29, $29, 16 \n\t"                                                      \
+                     "lw $4, 4(%1) \n\t"  /* arg1*/                                                \
+                     "lw $25, 0(%1) \n\t" /* target->t9 */                                         \
+                     VALGRIND_CALL_NOREDIR_T9 "addu $29, $29, 16 \n\t"                             \
+                     "lw $28, 0($29) \n\t"                                                         \
+                     "lw $31, 4($29) \n\t"                                                         \
+                     "addu $29, $29, 8 \n\t"                                                       \
+                     "move %0, $2\n"                                                               \
+                     : /*out*/ "=r"(_res)                                                          \
+                     : /*in*/ "0"(&_argvec[0])                                                     \
+                     : /*trash*/ "memory", __CALLER_SAVED_REGS);                                   \
+    lval = (__typeof__(lval))_res;                                                                 \
+  } while (0)
 
 #define CALL_FN_W_WW(lval, orig, arg1, arg2)                                                       \
   do                                                                                               \
-    {                                                                                              \
-      volatile OrigFn _orig = (orig);                                                              \
-      volatile unsigned long _argvec[3];                                                           \
-      volatile unsigned long _res;                                                                 \
-      _argvec[0] = (unsigned long)_orig.nraddr;                                                    \
-      _argvec[1] = (unsigned long)(arg1);                                                          \
-      _argvec[2] = (unsigned long)(arg2);                                                          \
-      __asm__ volatile("subu $29, $29, 8 \n\t"                                                     \
-                       "sw $28, 0($29) \n\t"                                                       \
-                       "sw $31, 4($29) \n\t"                                                       \
-                       "subu $29, $29, 16 \n\t"                                                    \
-                       "lw $4, 4(%1) \n\t"                                                         \
-                       "lw $5, 8(%1) \n\t"                                                         \
-                       "lw $25, 0(%1) \n\t" /* target->t9 */                                       \
-                       VALGRIND_CALL_NOREDIR_T9 "addu $29, $29, 16 \n\t"                           \
-                       "lw $28, 0($29) \n\t"                                                       \
-                       "lw $31, 4($29) \n\t"                                                       \
-                       "addu $29, $29, 8 \n\t"                                                     \
-                       "move %0, $2\n"                                                             \
-                       : /*out*/ "=r"(_res)                                                        \
-                       : /*in*/ "0"(&_argvec[0])                                                   \
-                       : /*trash*/ "memory", __CALLER_SAVED_REGS);                                 \
-      lval = (__typeof__ (lval))_res;                                                              \
-    }                                                                                              \
-  while (0)
+  {                                                                                                \
+    volatile OrigFn _orig = (orig);                                                                \
+    volatile unsigned long _argvec[3];                                                             \
+    volatile unsigned long _res;                                                                   \
+    _argvec[0] = (unsigned long)_orig.nraddr;                                                      \
+    _argvec[1] = (unsigned long)(arg1);                                                            \
+    _argvec[2] = (unsigned long)(arg2);                                                            \
+    __asm__ volatile("subu $29, $29, 8 \n\t"                                                       \
+                     "sw $28, 0($29) \n\t"                                                         \
+                     "sw $31, 4($29) \n\t"                                                         \
+                     "subu $29, $29, 16 \n\t"                                                      \
+                     "lw $4, 4(%1) \n\t"                                                           \
+                     "lw $5, 8(%1) \n\t"                                                           \
+                     "lw $25, 0(%1) \n\t" /* target->t9 */                                         \
+                     VALGRIND_CALL_NOREDIR_T9 "addu $29, $29, 16 \n\t"                             \
+                     "lw $28, 0($29) \n\t"                                                         \
+                     "lw $31, 4($29) \n\t"                                                         \
+                     "addu $29, $29, 8 \n\t"                                                       \
+                     "move %0, $2\n"                                                               \
+                     : /*out*/ "=r"(_res)                                                          \
+                     : /*in*/ "0"(&_argvec[0])                                                     \
+                     : /*trash*/ "memory", __CALLER_SAVED_REGS);                                   \
+    lval = (__typeof__(lval))_res;                                                                 \
+  } while (0)
 
 #define CALL_FN_W_WWW(lval, orig, arg1, arg2, arg3)                                                \
   do                                                                                               \
-    {                                                                                              \
-      volatile OrigFn _orig = (orig);                                                              \
-      volatile unsigned long _argvec[4];                                                           \
-      volatile unsigned long _res;                                                                 \
-      _argvec[0] = (unsigned long)_orig.nraddr;                                                    \
-      _argvec[1] = (unsigned long)(arg1);                                                          \
-      _argvec[2] = (unsigned long)(arg2);                                                          \
-      _argvec[3] = (unsigned long)(arg3);                                                          \
-      __asm__ volatile("subu $29, $29, 8 \n\t"                                                     \
-                       "sw $28, 0($29) \n\t"                                                       \
-                       "sw $31, 4($29) \n\t"                                                       \
-                       "subu $29, $29, 16 \n\t"                                                    \
-                       "lw $4, 4(%1) \n\t"                                                         \
-                       "lw $5, 8(%1) \n\t"                                                         \
-                       "lw $6, 12(%1) \n\t"                                                        \
-                       "lw $25, 0(%1) \n\t" /* target->t9 */                                       \
-                       VALGRIND_CALL_NOREDIR_T9 "addu $29, $29, 16 \n\t"                           \
-                       "lw $28, 0($29) \n\t"                                                       \
-                       "lw $31, 4($29) \n\t"                                                       \
-                       "addu $29, $29, 8 \n\t"                                                     \
-                       "move %0, $2\n"                                                             \
-                       : /*out*/ "=r"(_res)                                                        \
-                       : /*in*/ "0"(&_argvec[0])                                                   \
-                       : /*trash*/ "memory", __CALLER_SAVED_REGS);                                 \
-      lval = (__typeof__ (lval))_res;                                                              \
-    }                                                                                              \
-  while (0)
+  {                                                                                                \
+    volatile OrigFn _orig = (orig);                                                                \
+    volatile unsigned long _argvec[4];                                                             \
+    volatile unsigned long _res;                                                                   \
+    _argvec[0] = (unsigned long)_orig.nraddr;                                                      \
+    _argvec[1] = (unsigned long)(arg1);                                                            \
+    _argvec[2] = (unsigned long)(arg2);                                                            \
+    _argvec[3] = (unsigned long)(arg3);                                                            \
+    __asm__ volatile("subu $29, $29, 8 \n\t"                                                       \
+                     "sw $28, 0($29) \n\t"                                                         \
+                     "sw $31, 4($29) \n\t"                                                         \
+                     "subu $29, $29, 16 \n\t"                                                      \
+                     "lw $4, 4(%1) \n\t"                                                           \
+                     "lw $5, 8(%1) \n\t"                                                           \
+                     "lw $6, 12(%1) \n\t"                                                          \
+                     "lw $25, 0(%1) \n\t" /* target->t9 */                                         \
+                     VALGRIND_CALL_NOREDIR_T9 "addu $29, $29, 16 \n\t"                             \
+                     "lw $28, 0($29) \n\t"                                                         \
+                     "lw $31, 4($29) \n\t"                                                         \
+                     "addu $29, $29, 8 \n\t"                                                       \
+                     "move %0, $2\n"                                                               \
+                     : /*out*/ "=r"(_res)                                                          \
+                     : /*in*/ "0"(&_argvec[0])                                                     \
+                     : /*trash*/ "memory", __CALLER_SAVED_REGS);                                   \
+    lval = (__typeof__(lval))_res;                                                                 \
+  } while (0)
 
 #define CALL_FN_W_WWWW(lval, orig, arg1, arg2, arg3, arg4)                                         \
   do                                                                                               \
-    {                                                                                              \
-      volatile OrigFn _orig = (orig);                                                              \
-      volatile unsigned long _argvec[5];                                                           \
-      volatile unsigned long _res;                                                                 \
-      _argvec[0] = (unsigned long)_orig.nraddr;                                                    \
-      _argvec[1] = (unsigned long)(arg1);                                                          \
-      _argvec[2] = (unsigned long)(arg2);                                                          \
-      _argvec[3] = (unsigned long)(arg3);                                                          \
-      _argvec[4] = (unsigned long)(arg4);                                                          \
-      __asm__ volatile("subu $29, $29, 8 \n\t"                                                     \
-                       "sw $28, 0($29) \n\t"                                                       \
-                       "sw $31, 4($29) \n\t"                                                       \
-                       "subu $29, $29, 16 \n\t"                                                    \
-                       "lw $4, 4(%1) \n\t"                                                         \
-                       "lw $5, 8(%1) \n\t"                                                         \
-                       "lw $6, 12(%1) \n\t"                                                        \
-                       "lw $7, 16(%1) \n\t"                                                        \
-                       "lw $25, 0(%1) \n\t" /* target->t9 */                                       \
-                       VALGRIND_CALL_NOREDIR_T9 "addu $29, $29, 16 \n\t"                           \
-                       "lw $28, 0($29) \n\t"                                                       \
-                       "lw $31, 4($29) \n\t"                                                       \
-                       "addu $29, $29, 8 \n\t"                                                     \
-                       "move %0, $2\n"                                                             \
-                       : /*out*/ "=r"(_res)                                                        \
-                       : /*in*/ "0"(&_argvec[0])                                                   \
-                       : /*trash*/ "memory", __CALLER_SAVED_REGS);                                 \
-      lval = (__typeof__ (lval))_res;                                                              \
-    }                                                                                              \
-  while (0)
+  {                                                                                                \
+    volatile OrigFn _orig = (orig);                                                                \
+    volatile unsigned long _argvec[5];                                                             \
+    volatile unsigned long _res;                                                                   \
+    _argvec[0] = (unsigned long)_orig.nraddr;                                                      \
+    _argvec[1] = (unsigned long)(arg1);                                                            \
+    _argvec[2] = (unsigned long)(arg2);                                                            \
+    _argvec[3] = (unsigned long)(arg3);                                                            \
+    _argvec[4] = (unsigned long)(arg4);                                                            \
+    __asm__ volatile("subu $29, $29, 8 \n\t"                                                       \
+                     "sw $28, 0($29) \n\t"                                                         \
+                     "sw $31, 4($29) \n\t"                                                         \
+                     "subu $29, $29, 16 \n\t"                                                      \
+                     "lw $4, 4(%1) \n\t"                                                           \
+                     "lw $5, 8(%1) \n\t"                                                           \
+                     "lw $6, 12(%1) \n\t"                                                          \
+                     "lw $7, 16(%1) \n\t"                                                          \
+                     "lw $25, 0(%1) \n\t" /* target->t9 */                                         \
+                     VALGRIND_CALL_NOREDIR_T9 "addu $29, $29, 16 \n\t"                             \
+                     "lw $28, 0($29) \n\t"                                                         \
+                     "lw $31, 4($29) \n\t"                                                         \
+                     "addu $29, $29, 8 \n\t"                                                       \
+                     "move %0, $2\n"                                                               \
+                     : /*out*/ "=r"(_res)                                                          \
+                     : /*in*/ "0"(&_argvec[0])                                                     \
+                     : /*trash*/ "memory", __CALLER_SAVED_REGS);                                   \
+    lval = (__typeof__(lval))_res;                                                                 \
+  } while (0)
 
 #define CALL_FN_W_5W(lval, orig, arg1, arg2, arg3, arg4, arg5)                                     \
   do                                                                                               \
-    {                                                                                              \
-      volatile OrigFn _orig = (orig);                                                              \
-      volatile unsigned long _argvec[6];                                                           \
-      volatile unsigned long _res;                                                                 \
-      _argvec[0] = (unsigned long)_orig.nraddr;                                                    \
-      _argvec[1] = (unsigned long)(arg1);                                                          \
-      _argvec[2] = (unsigned long)(arg2);                                                          \
-      _argvec[3] = (unsigned long)(arg3);                                                          \
-      _argvec[4] = (unsigned long)(arg4);                                                          \
-      _argvec[5] = (unsigned long)(arg5);                                                          \
-      __asm__ volatile("subu $29, $29, 8 \n\t"                                                     \
-                       "sw $28, 0($29) \n\t"                                                       \
-                       "sw $31, 4($29) \n\t"                                                       \
-                       "lw $4, 20(%1) \n\t"                                                        \
-                       "subu $29, $29, 24\n\t"                                                     \
-                       "sw $4, 16($29) \n\t"                                                       \
-                       "lw $4, 4(%1) \n\t"                                                         \
-                       "lw $5, 8(%1) \n\t"                                                         \
-                       "lw $6, 12(%1) \n\t"                                                        \
-                       "lw $7, 16(%1) \n\t"                                                        \
-                       "lw $25, 0(%1) \n\t" /* target->t9 */                                       \
-                       VALGRIND_CALL_NOREDIR_T9 "addu $29, $29, 24 \n\t"                           \
-                       "lw $28, 0($29) \n\t"                                                       \
-                       "lw $31, 4($29) \n\t"                                                       \
-                       "addu $29, $29, 8 \n\t"                                                     \
-                       "move %0, $2\n"                                                             \
-                       : /*out*/ "=r"(_res)                                                        \
-                       : /*in*/ "0"(&_argvec[0])                                                   \
-                       : /*trash*/ "memory", __CALLER_SAVED_REGS);                                 \
-      lval = (__typeof__ (lval))_res;                                                              \
-    }                                                                                              \
-  while (0)
+  {                                                                                                \
+    volatile OrigFn _orig = (orig);                                                                \
+    volatile unsigned long _argvec[6];                                                             \
+    volatile unsigned long _res;                                                                   \
+    _argvec[0] = (unsigned long)_orig.nraddr;                                                      \
+    _argvec[1] = (unsigned long)(arg1);                                                            \
+    _argvec[2] = (unsigned long)(arg2);                                                            \
+    _argvec[3] = (unsigned long)(arg3);                                                            \
+    _argvec[4] = (unsigned long)(arg4);                                                            \
+    _argvec[5] = (unsigned long)(arg5);                                                            \
+    __asm__ volatile("subu $29, $29, 8 \n\t"                                                       \
+                     "sw $28, 0($29) \n\t"                                                         \
+                     "sw $31, 4($29) \n\t"                                                         \
+                     "lw $4, 20(%1) \n\t"                                                          \
+                     "subu $29, $29, 24\n\t"                                                       \
+                     "sw $4, 16($29) \n\t"                                                         \
+                     "lw $4, 4(%1) \n\t"                                                           \
+                     "lw $5, 8(%1) \n\t"                                                           \
+                     "lw $6, 12(%1) \n\t"                                                          \
+                     "lw $7, 16(%1) \n\t"                                                          \
+                     "lw $25, 0(%1) \n\t" /* target->t9 */                                         \
+                     VALGRIND_CALL_NOREDIR_T9 "addu $29, $29, 24 \n\t"                             \
+                     "lw $28, 0($29) \n\t"                                                         \
+                     "lw $31, 4($29) \n\t"                                                         \
+                     "addu $29, $29, 8 \n\t"                                                       \
+                     "move %0, $2\n"                                                               \
+                     : /*out*/ "=r"(_res)                                                          \
+                     : /*in*/ "0"(&_argvec[0])                                                     \
+                     : /*trash*/ "memory", __CALLER_SAVED_REGS);                                   \
+    lval = (__typeof__(lval))_res;                                                                 \
+  } while (0)
 #define CALL_FN_W_6W(lval, orig, arg1, arg2, arg3, arg4, arg5, arg6)                               \
   do                                                                                               \
-    {                                                                                              \
-      volatile OrigFn _orig = (orig);                                                              \
-      volatile unsigned long _argvec[7];                                                           \
-      volatile unsigned long _res;                                                                 \
-      _argvec[0] = (unsigned long)_orig.nraddr;                                                    \
-      _argvec[1] = (unsigned long)(arg1);                                                          \
-      _argvec[2] = (unsigned long)(arg2);                                                          \
-      _argvec[3] = (unsigned long)(arg3);                                                          \
-      _argvec[4] = (unsigned long)(arg4);                                                          \
-      _argvec[5] = (unsigned long)(arg5);                                                          \
-      _argvec[6] = (unsigned long)(arg6);                                                          \
-      __asm__ volatile("subu $29, $29, 8 \n\t"                                                     \
-                       "sw $28, 0($29) \n\t"                                                       \
-                       "sw $31, 4($29) \n\t"                                                       \
-                       "lw $4, 20(%1) \n\t"                                                        \
-                       "subu $29, $29, 32\n\t"                                                     \
-                       "sw $4, 16($29) \n\t"                                                       \
-                       "lw $4, 24(%1) \n\t"                                                        \
-                       "nop\n\t"                                                                   \
-                       "sw $4, 20($29) \n\t"                                                       \
-                       "lw $4, 4(%1) \n\t"                                                         \
-                       "lw $5, 8(%1) \n\t"                                                         \
-                       "lw $6, 12(%1) \n\t"                                                        \
-                       "lw $7, 16(%1) \n\t"                                                        \
-                       "lw $25, 0(%1) \n\t" /* target->t9 */                                       \
-                       VALGRIND_CALL_NOREDIR_T9 "addu $29, $29, 32 \n\t"                           \
-                       "lw $28, 0($29) \n\t"                                                       \
-                       "lw $31, 4($29) \n\t"                                                       \
-                       "addu $29, $29, 8 \n\t"                                                     \
-                       "move %0, $2\n"                                                             \
-                       : /*out*/ "=r"(_res)                                                        \
-                       : /*in*/ "0"(&_argvec[0])                                                   \
-                       : /*trash*/ "memory", __CALLER_SAVED_REGS);                                 \
-      lval = (__typeof__ (lval))_res;                                                              \
-    }                                                                                              \
-  while (0)
+  {                                                                                                \
+    volatile OrigFn _orig = (orig);                                                                \
+    volatile unsigned long _argvec[7];                                                             \
+    volatile unsigned long _res;                                                                   \
+    _argvec[0] = (unsigned long)_orig.nraddr;                                                      \
+    _argvec[1] = (unsigned long)(arg1);                                                            \
+    _argvec[2] = (unsigned long)(arg2);                                                            \
+    _argvec[3] = (unsigned long)(arg3);                                                            \
+    _argvec[4] = (unsigned long)(arg4);                                                            \
+    _argvec[5] = (unsigned long)(arg5);                                                            \
+    _argvec[6] = (unsigned long)(arg6);                                                            \
+    __asm__ volatile("subu $29, $29, 8 \n\t"                                                       \
+                     "sw $28, 0($29) \n\t"                                                         \
+                     "sw $31, 4($29) \n\t"                                                         \
+                     "lw $4, 20(%1) \n\t"                                                          \
+                     "subu $29, $29, 32\n\t"                                                       \
+                     "sw $4, 16($29) \n\t"                                                         \
+                     "lw $4, 24(%1) \n\t"                                                          \
+                     "nop\n\t"                                                                     \
+                     "sw $4, 20($29) \n\t"                                                         \
+                     "lw $4, 4(%1) \n\t"                                                           \
+                     "lw $5, 8(%1) \n\t"                                                           \
+                     "lw $6, 12(%1) \n\t"                                                          \
+                     "lw $7, 16(%1) \n\t"                                                          \
+                     "lw $25, 0(%1) \n\t" /* target->t9 */                                         \
+                     VALGRIND_CALL_NOREDIR_T9 "addu $29, $29, 32 \n\t"                             \
+                     "lw $28, 0($29) \n\t"                                                         \
+                     "lw $31, 4($29) \n\t"                                                         \
+                     "addu $29, $29, 8 \n\t"                                                       \
+                     "move %0, $2\n"                                                               \
+                     : /*out*/ "=r"(_res)                                                          \
+                     : /*in*/ "0"(&_argvec[0])                                                     \
+                     : /*trash*/ "memory", __CALLER_SAVED_REGS);                                   \
+    lval = (__typeof__(lval))_res;                                                                 \
+  } while (0)
 
 #define CALL_FN_W_7W(lval, orig, arg1, arg2, arg3, arg4, arg5, arg6, arg7)                         \
   do                                                                                               \
-    {                                                                                              \
-      volatile OrigFn _orig = (orig);                                                              \
-      volatile unsigned long _argvec[8];                                                           \
-      volatile unsigned long _res;                                                                 \
-      _argvec[0] = (unsigned long)_orig.nraddr;                                                    \
-      _argvec[1] = (unsigned long)(arg1);                                                          \
-      _argvec[2] = (unsigned long)(arg2);                                                          \
-      _argvec[3] = (unsigned long)(arg3);                                                          \
-      _argvec[4] = (unsigned long)(arg4);                                                          \
-      _argvec[5] = (unsigned long)(arg5);                                                          \
-      _argvec[6] = (unsigned long)(arg6);                                                          \
-      _argvec[7] = (unsigned long)(arg7);                                                          \
-      __asm__ volatile("subu $29, $29, 8 \n\t"                                                     \
-                       "sw $28, 0($29) \n\t"                                                       \
-                       "sw $31, 4($29) \n\t"                                                       \
-                       "lw $4, 20(%1) \n\t"                                                        \
-                       "subu $29, $29, 32\n\t"                                                     \
-                       "sw $4, 16($29) \n\t"                                                       \
-                       "lw $4, 24(%1) \n\t"                                                        \
-                       "sw $4, 20($29) \n\t"                                                       \
-                       "lw $4, 28(%1) \n\t"                                                        \
-                       "sw $4, 24($29) \n\t"                                                       \
-                       "lw $4, 4(%1) \n\t"                                                         \
-                       "lw $5, 8(%1) \n\t"                                                         \
-                       "lw $6, 12(%1) \n\t"                                                        \
-                       "lw $7, 16(%1) \n\t"                                                        \
-                       "lw $25, 0(%1) \n\t" /* target->t9 */                                       \
-                       VALGRIND_CALL_NOREDIR_T9 "addu $29, $29, 32 \n\t"                           \
-                       "lw $28, 0($29) \n\t"                                                       \
-                       "lw $31, 4($29) \n\t"                                                       \
-                       "addu $29, $29, 8 \n\t"                                                     \
-                       "move %0, $2\n"                                                             \
-                       : /*out*/ "=r"(_res)                                                        \
-                       : /*in*/ "0"(&_argvec[0])                                                   \
-                       : /*trash*/ "memory", __CALLER_SAVED_REGS);                                 \
-      lval = (__typeof__ (lval))_res;                                                              \
-    }                                                                                              \
-  while (0)
+  {                                                                                                \
+    volatile OrigFn _orig = (orig);                                                                \
+    volatile unsigned long _argvec[8];                                                             \
+    volatile unsigned long _res;                                                                   \
+    _argvec[0] = (unsigned long)_orig.nraddr;                                                      \
+    _argvec[1] = (unsigned long)(arg1);                                                            \
+    _argvec[2] = (unsigned long)(arg2);                                                            \
+    _argvec[3] = (unsigned long)(arg3);                                                            \
+    _argvec[4] = (unsigned long)(arg4);                                                            \
+    _argvec[5] = (unsigned long)(arg5);                                                            \
+    _argvec[6] = (unsigned long)(arg6);                                                            \
+    _argvec[7] = (unsigned long)(arg7);                                                            \
+    __asm__ volatile("subu $29, $29, 8 \n\t"                                                       \
+                     "sw $28, 0($29) \n\t"                                                         \
+                     "sw $31, 4($29) \n\t"                                                         \
+                     "lw $4, 20(%1) \n\t"                                                          \
+                     "subu $29, $29, 32\n\t"                                                       \
+                     "sw $4, 16($29) \n\t"                                                         \
+                     "lw $4, 24(%1) \n\t"                                                          \
+                     "sw $4, 20($29) \n\t"                                                         \
+                     "lw $4, 28(%1) \n\t"                                                          \
+                     "sw $4, 24($29) \n\t"                                                         \
+                     "lw $4, 4(%1) \n\t"                                                           \
+                     "lw $5, 8(%1) \n\t"                                                           \
+                     "lw $6, 12(%1) \n\t"                                                          \
+                     "lw $7, 16(%1) \n\t"                                                          \
+                     "lw $25, 0(%1) \n\t" /* target->t9 */                                         \
+                     VALGRIND_CALL_NOREDIR_T9 "addu $29, $29, 32 \n\t"                             \
+                     "lw $28, 0($29) \n\t"                                                         \
+                     "lw $31, 4($29) \n\t"                                                         \
+                     "addu $29, $29, 8 \n\t"                                                       \
+                     "move %0, $2\n"                                                               \
+                     : /*out*/ "=r"(_res)                                                          \
+                     : /*in*/ "0"(&_argvec[0])                                                     \
+                     : /*trash*/ "memory", __CALLER_SAVED_REGS);                                   \
+    lval = (__typeof__(lval))_res;                                                                 \
+  } while (0)
 
 #define CALL_FN_W_8W(lval, orig, arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8)                   \
   do                                                                                               \
-    {                                                                                              \
-      volatile OrigFn _orig = (orig);                                                              \
-      volatile unsigned long _argvec[9];                                                           \
-      volatile unsigned long _res;                                                                 \
-      _argvec[0] = (unsigned long)_orig.nraddr;                                                    \
-      _argvec[1] = (unsigned long)(arg1);                                                          \
-      _argvec[2] = (unsigned long)(arg2);                                                          \
-      _argvec[3] = (unsigned long)(arg3);                                                          \
-      _argvec[4] = (unsigned long)(arg4);                                                          \
-      _argvec[5] = (unsigned long)(arg5);                                                          \
-      _argvec[6] = (unsigned long)(arg6);                                                          \
-      _argvec[7] = (unsigned long)(arg7);                                                          \
-      _argvec[8] = (unsigned long)(arg8);                                                          \
-      __asm__ volatile("subu $29, $29, 8 \n\t"                                                     \
-                       "sw $28, 0($29) \n\t"                                                       \
-                       "sw $31, 4($29) \n\t"                                                       \
-                       "lw $4, 20(%1) \n\t"                                                        \
-                       "subu $29, $29, 40\n\t"                                                     \
-                       "sw $4, 16($29) \n\t"                                                       \
-                       "lw $4, 24(%1) \n\t"                                                        \
-                       "sw $4, 20($29) \n\t"                                                       \
-                       "lw $4, 28(%1) \n\t"                                                        \
-                       "sw $4, 24($29) \n\t"                                                       \
-                       "lw $4, 32(%1) \n\t"                                                        \
-                       "sw $4, 28($29) \n\t"                                                       \
-                       "lw $4, 4(%1) \n\t"                                                         \
-                       "lw $5, 8(%1) \n\t"                                                         \
-                       "lw $6, 12(%1) \n\t"                                                        \
-                       "lw $7, 16(%1) \n\t"                                                        \
-                       "lw $25, 0(%1) \n\t" /* target->t9 */                                       \
-                       VALGRIND_CALL_NOREDIR_T9 "addu $29, $29, 40 \n\t"                           \
-                       "lw $28, 0($29) \n\t"                                                       \
-                       "lw $31, 4($29) \n\t"                                                       \
-                       "addu $29, $29, 8 \n\t"                                                     \
-                       "move %0, $2\n"                                                             \
-                       : /*out*/ "=r"(_res)                                                        \
-                       : /*in*/ "0"(&_argvec[0])                                                   \
-                       : /*trash*/ "memory", __CALLER_SAVED_REGS);                                 \
-      lval = (__typeof__ (lval))_res;                                                              \
-    }                                                                                              \
-  while (0)
+  {                                                                                                \
+    volatile OrigFn _orig = (orig);                                                                \
+    volatile unsigned long _argvec[9];                                                             \
+    volatile unsigned long _res;                                                                   \
+    _argvec[0] = (unsigned long)_orig.nraddr;                                                      \
+    _argvec[1] = (unsigned long)(arg1);                                                            \
+    _argvec[2] = (unsigned long)(arg2);                                                            \
+    _argvec[3] = (unsigned long)(arg3);                                                            \
+    _argvec[4] = (unsigned long)(arg4);                                                            \
+    _argvec[5] = (unsigned long)(arg5);                                                            \
+    _argvec[6] = (unsigned long)(arg6);                                                            \
+    _argvec[7] = (unsigned long)(arg7);                                                            \
+    _argvec[8] = (unsigned long)(arg8);                                                            \
+    __asm__ volatile("subu $29, $29, 8 \n\t"                                                       \
+                     "sw $28, 0($29) \n\t"                                                         \
+                     "sw $31, 4($29) \n\t"                                                         \
+                     "lw $4, 20(%1) \n\t"                                                          \
+                     "subu $29, $29, 40\n\t"                                                       \
+                     "sw $4, 16($29) \n\t"                                                         \
+                     "lw $4, 24(%1) \n\t"                                                          \
+                     "sw $4, 20($29) \n\t"                                                         \
+                     "lw $4, 28(%1) \n\t"                                                          \
+                     "sw $4, 24($29) \n\t"                                                         \
+                     "lw $4, 32(%1) \n\t"                                                          \
+                     "sw $4, 28($29) \n\t"                                                         \
+                     "lw $4, 4(%1) \n\t"                                                           \
+                     "lw $5, 8(%1) \n\t"                                                           \
+                     "lw $6, 12(%1) \n\t"                                                          \
+                     "lw $7, 16(%1) \n\t"                                                          \
+                     "lw $25, 0(%1) \n\t" /* target->t9 */                                         \
+                     VALGRIND_CALL_NOREDIR_T9 "addu $29, $29, 40 \n\t"                             \
+                     "lw $28, 0($29) \n\t"                                                         \
+                     "lw $31, 4($29) \n\t"                                                         \
+                     "addu $29, $29, 8 \n\t"                                                       \
+                     "move %0, $2\n"                                                               \
+                     : /*out*/ "=r"(_res)                                                          \
+                     : /*in*/ "0"(&_argvec[0])                                                     \
+                     : /*trash*/ "memory", __CALLER_SAVED_REGS);                                   \
+    lval = (__typeof__(lval))_res;                                                                 \
+  } while (0)
 
 #define CALL_FN_W_9W(lval, orig, arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8, arg9)             \
   do                                                                                               \
-    {                                                                                              \
-      volatile OrigFn _orig = (orig);                                                              \
-      volatile unsigned long _argvec[10];                                                          \
-      volatile unsigned long _res;                                                                 \
-      _argvec[0] = (unsigned long)_orig.nraddr;                                                    \
-      _argvec[1] = (unsigned long)(arg1);                                                          \
-      _argvec[2] = (unsigned long)(arg2);                                                          \
-      _argvec[3] = (unsigned long)(arg3);                                                          \
-      _argvec[4] = (unsigned long)(arg4);                                                          \
-      _argvec[5] = (unsigned long)(arg5);                                                          \
-      _argvec[6] = (unsigned long)(arg6);                                                          \
-      _argvec[7] = (unsigned long)(arg7);                                                          \
-      _argvec[8] = (unsigned long)(arg8);                                                          \
-      _argvec[9] = (unsigned long)(arg9);                                                          \
-      __asm__ volatile("subu $29, $29, 8 \n\t"                                                     \
-                       "sw $28, 0($29) \n\t"                                                       \
-                       "sw $31, 4($29) \n\t"                                                       \
-                       "lw $4, 20(%1) \n\t"                                                        \
-                       "subu $29, $29, 40\n\t"                                                     \
-                       "sw $4, 16($29) \n\t"                                                       \
-                       "lw $4, 24(%1) \n\t"                                                        \
-                       "sw $4, 20($29) \n\t"                                                       \
-                       "lw $4, 28(%1) \n\t"                                                        \
-                       "sw $4, 24($29) \n\t"                                                       \
-                       "lw $4, 32(%1) \n\t"                                                        \
-                       "sw $4, 28($29) \n\t"                                                       \
-                       "lw $4, 36(%1) \n\t"                                                        \
-                       "sw $4, 32($29) \n\t"                                                       \
-                       "lw $4, 4(%1) \n\t"                                                         \
-                       "lw $5, 8(%1) \n\t"                                                         \
-                       "lw $6, 12(%1) \n\t"                                                        \
-                       "lw $7, 16(%1) \n\t"                                                        \
-                       "lw $25, 0(%1) \n\t" /* target->t9 */                                       \
-                       VALGRIND_CALL_NOREDIR_T9 "addu $29, $29, 40 \n\t"                           \
-                       "lw $28, 0($29) \n\t"                                                       \
-                       "lw $31, 4($29) \n\t"                                                       \
-                       "addu $29, $29, 8 \n\t"                                                     \
-                       "move %0, $2\n"                                                             \
-                       : /*out*/ "=r"(_res)                                                        \
-                       : /*in*/ "0"(&_argvec[0])                                                   \
-                       : /*trash*/ "memory", __CALLER_SAVED_REGS);                                 \
-      lval = (__typeof__ (lval))_res;                                                              \
-    }                                                                                              \
-  while (0)
+  {                                                                                                \
+    volatile OrigFn _orig = (orig);                                                                \
+    volatile unsigned long _argvec[10];                                                            \
+    volatile unsigned long _res;                                                                   \
+    _argvec[0] = (unsigned long)_orig.nraddr;                                                      \
+    _argvec[1] = (unsigned long)(arg1);                                                            \
+    _argvec[2] = (unsigned long)(arg2);                                                            \
+    _argvec[3] = (unsigned long)(arg3);                                                            \
+    _argvec[4] = (unsigned long)(arg4);                                                            \
+    _argvec[5] = (unsigned long)(arg5);                                                            \
+    _argvec[6] = (unsigned long)(arg6);                                                            \
+    _argvec[7] = (unsigned long)(arg7);                                                            \
+    _argvec[8] = (unsigned long)(arg8);                                                            \
+    _argvec[9] = (unsigned long)(arg9);                                                            \
+    __asm__ volatile("subu $29, $29, 8 \n\t"                                                       \
+                     "sw $28, 0($29) \n\t"                                                         \
+                     "sw $31, 4($29) \n\t"                                                         \
+                     "lw $4, 20(%1) \n\t"                                                          \
+                     "subu $29, $29, 40\n\t"                                                       \
+                     "sw $4, 16($29) \n\t"                                                         \
+                     "lw $4, 24(%1) \n\t"                                                          \
+                     "sw $4, 20($29) \n\t"                                                         \
+                     "lw $4, 28(%1) \n\t"                                                          \
+                     "sw $4, 24($29) \n\t"                                                         \
+                     "lw $4, 32(%1) \n\t"                                                          \
+                     "sw $4, 28($29) \n\t"                                                         \
+                     "lw $4, 36(%1) \n\t"                                                          \
+                     "sw $4, 32($29) \n\t"                                                         \
+                     "lw $4, 4(%1) \n\t"                                                           \
+                     "lw $5, 8(%1) \n\t"                                                           \
+                     "lw $6, 12(%1) \n\t"                                                          \
+                     "lw $7, 16(%1) \n\t"                                                          \
+                     "lw $25, 0(%1) \n\t" /* target->t9 */                                         \
+                     VALGRIND_CALL_NOREDIR_T9 "addu $29, $29, 40 \n\t"                             \
+                     "lw $28, 0($29) \n\t"                                                         \
+                     "lw $31, 4($29) \n\t"                                                         \
+                     "addu $29, $29, 8 \n\t"                                                       \
+                     "move %0, $2\n"                                                               \
+                     : /*out*/ "=r"(_res)                                                          \
+                     : /*in*/ "0"(&_argvec[0])                                                     \
+                     : /*trash*/ "memory", __CALLER_SAVED_REGS);                                   \
+    lval = (__typeof__(lval))_res;                                                                 \
+  } while (0)
 
 #define CALL_FN_W_10W(lval, orig, arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8, arg9, arg10)     \
   do                                                                                               \
-    {                                                                                              \
-      volatile OrigFn _orig = (orig);                                                              \
-      volatile unsigned long _argvec[11];                                                          \
-      volatile unsigned long _res;                                                                 \
-      _argvec[0] = (unsigned long)_orig.nraddr;                                                    \
-      _argvec[1] = (unsigned long)(arg1);                                                          \
-      _argvec[2] = (unsigned long)(arg2);                                                          \
-      _argvec[3] = (unsigned long)(arg3);                                                          \
-      _argvec[4] = (unsigned long)(arg4);                                                          \
-      _argvec[5] = (unsigned long)(arg5);                                                          \
-      _argvec[6] = (unsigned long)(arg6);                                                          \
-      _argvec[7] = (unsigned long)(arg7);                                                          \
-      _argvec[8] = (unsigned long)(arg8);                                                          \
-      _argvec[9] = (unsigned long)(arg9);                                                          \
-      _argvec[10] = (unsigned long)(arg10);                                                        \
-      __asm__ volatile("subu $29, $29, 8 \n\t"                                                     \
-                       "sw $28, 0($29) \n\t"                                                       \
-                       "sw $31, 4($29) \n\t"                                                       \
-                       "lw $4, 20(%1) \n\t"                                                        \
-                       "subu $29, $29, 48\n\t"                                                     \
-                       "sw $4, 16($29) \n\t"                                                       \
-                       "lw $4, 24(%1) \n\t"                                                        \
-                       "sw $4, 20($29) \n\t"                                                       \
-                       "lw $4, 28(%1) \n\t"                                                        \
-                       "sw $4, 24($29) \n\t"                                                       \
-                       "lw $4, 32(%1) \n\t"                                                        \
-                       "sw $4, 28($29) \n\t"                                                       \
-                       "lw $4, 36(%1) \n\t"                                                        \
-                       "sw $4, 32($29) \n\t"                                                       \
-                       "lw $4, 40(%1) \n\t"                                                        \
-                       "sw $4, 36($29) \n\t"                                                       \
-                       "lw $4, 4(%1) \n\t"                                                         \
-                       "lw $5, 8(%1) \n\t"                                                         \
-                       "lw $6, 12(%1) \n\t"                                                        \
-                       "lw $7, 16(%1) \n\t"                                                        \
-                       "lw $25, 0(%1) \n\t" /* target->t9 */                                       \
-                       VALGRIND_CALL_NOREDIR_T9 "addu $29, $29, 48 \n\t"                           \
-                       "lw $28, 0($29) \n\t"                                                       \
-                       "lw $31, 4($29) \n\t"                                                       \
-                       "addu $29, $29, 8 \n\t"                                                     \
-                       "move %0, $2\n"                                                             \
-                       : /*out*/ "=r"(_res)                                                        \
-                       : /*in*/ "0"(&_argvec[0])                                                   \
-                       : /*trash*/ "memory", __CALLER_SAVED_REGS);                                 \
-      lval = (__typeof__ (lval))_res;                                                              \
-    }                                                                                              \
-  while (0)
+  {                                                                                                \
+    volatile OrigFn _orig = (orig);                                                                \
+    volatile unsigned long _argvec[11];                                                            \
+    volatile unsigned long _res;                                                                   \
+    _argvec[0] = (unsigned long)_orig.nraddr;                                                      \
+    _argvec[1] = (unsigned long)(arg1);                                                            \
+    _argvec[2] = (unsigned long)(arg2);                                                            \
+    _argvec[3] = (unsigned long)(arg3);                                                            \
+    _argvec[4] = (unsigned long)(arg4);                                                            \
+    _argvec[5] = (unsigned long)(arg5);                                                            \
+    _argvec[6] = (unsigned long)(arg6);                                                            \
+    _argvec[7] = (unsigned long)(arg7);                                                            \
+    _argvec[8] = (unsigned long)(arg8);                                                            \
+    _argvec[9] = (unsigned long)(arg9);                                                            \
+    _argvec[10] = (unsigned long)(arg10);                                                          \
+    __asm__ volatile("subu $29, $29, 8 \n\t"                                                       \
+                     "sw $28, 0($29) \n\t"                                                         \
+                     "sw $31, 4($29) \n\t"                                                         \
+                     "lw $4, 20(%1) \n\t"                                                          \
+                     "subu $29, $29, 48\n\t"                                                       \
+                     "sw $4, 16($29) \n\t"                                                         \
+                     "lw $4, 24(%1) \n\t"                                                          \
+                     "sw $4, 20($29) \n\t"                                                         \
+                     "lw $4, 28(%1) \n\t"                                                          \
+                     "sw $4, 24($29) \n\t"                                                         \
+                     "lw $4, 32(%1) \n\t"                                                          \
+                     "sw $4, 28($29) \n\t"                                                         \
+                     "lw $4, 36(%1) \n\t"                                                          \
+                     "sw $4, 32($29) \n\t"                                                         \
+                     "lw $4, 40(%1) \n\t"                                                          \
+                     "sw $4, 36($29) \n\t"                                                         \
+                     "lw $4, 4(%1) \n\t"                                                           \
+                     "lw $5, 8(%1) \n\t"                                                           \
+                     "lw $6, 12(%1) \n\t"                                                          \
+                     "lw $7, 16(%1) \n\t"                                                          \
+                     "lw $25, 0(%1) \n\t" /* target->t9 */                                         \
+                     VALGRIND_CALL_NOREDIR_T9 "addu $29, $29, 48 \n\t"                             \
+                     "lw $28, 0($29) \n\t"                                                         \
+                     "lw $31, 4($29) \n\t"                                                         \
+                     "addu $29, $29, 8 \n\t"                                                       \
+                     "move %0, $2\n"                                                               \
+                     : /*out*/ "=r"(_res)                                                          \
+                     : /*in*/ "0"(&_argvec[0])                                                     \
+                     : /*trash*/ "memory", __CALLER_SAVED_REGS);                                   \
+    lval = (__typeof__(lval))_res;                                                                 \
+  } while (0)
 
 #define CALL_FN_W_11W(lval,                                                                        \
                       orig,                                                                        \
@@ -4507,56 +4374,55 @@ typedef struct
                       arg10,                                                                       \
                       arg11)                                                                       \
   do                                                                                               \
-    {                                                                                              \
-      volatile OrigFn _orig = (orig);                                                              \
-      volatile unsigned long _argvec[12];                                                          \
-      volatile unsigned long _res;                                                                 \
-      _argvec[0] = (unsigned long)_orig.nraddr;                                                    \
-      _argvec[1] = (unsigned long)(arg1);                                                          \
-      _argvec[2] = (unsigned long)(arg2);                                                          \
-      _argvec[3] = (unsigned long)(arg3);                                                          \
-      _argvec[4] = (unsigned long)(arg4);                                                          \
-      _argvec[5] = (unsigned long)(arg5);                                                          \
-      _argvec[6] = (unsigned long)(arg6);                                                          \
-      _argvec[7] = (unsigned long)(arg7);                                                          \
-      _argvec[8] = (unsigned long)(arg8);                                                          \
-      _argvec[9] = (unsigned long)(arg9);                                                          \
-      _argvec[10] = (unsigned long)(arg10);                                                        \
-      _argvec[11] = (unsigned long)(arg11);                                                        \
-      __asm__ volatile("subu $29, $29, 8 \n\t"                                                     \
-                       "sw $28, 0($29) \n\t"                                                       \
-                       "sw $31, 4($29) \n\t"                                                       \
-                       "lw $4, 20(%1) \n\t"                                                        \
-                       "subu $29, $29, 48\n\t"                                                     \
-                       "sw $4, 16($29) \n\t"                                                       \
-                       "lw $4, 24(%1) \n\t"                                                        \
-                       "sw $4, 20($29) \n\t"                                                       \
-                       "lw $4, 28(%1) \n\t"                                                        \
-                       "sw $4, 24($29) \n\t"                                                       \
-                       "lw $4, 32(%1) \n\t"                                                        \
-                       "sw $4, 28($29) \n\t"                                                       \
-                       "lw $4, 36(%1) \n\t"                                                        \
-                       "sw $4, 32($29) \n\t"                                                       \
-                       "lw $4, 40(%1) \n\t"                                                        \
-                       "sw $4, 36($29) \n\t"                                                       \
-                       "lw $4, 44(%1) \n\t"                                                        \
-                       "sw $4, 40($29) \n\t"                                                       \
-                       "lw $4, 4(%1) \n\t"                                                         \
-                       "lw $5, 8(%1) \n\t"                                                         \
-                       "lw $6, 12(%1) \n\t"                                                        \
-                       "lw $7, 16(%1) \n\t"                                                        \
-                       "lw $25, 0(%1) \n\t" /* target->t9 */                                       \
-                       VALGRIND_CALL_NOREDIR_T9 "addu $29, $29, 48 \n\t"                           \
-                       "lw $28, 0($29) \n\t"                                                       \
-                       "lw $31, 4($29) \n\t"                                                       \
-                       "addu $29, $29, 8 \n\t"                                                     \
-                       "move %0, $2\n"                                                             \
-                       : /*out*/ "=r"(_res)                                                        \
-                       : /*in*/ "0"(&_argvec[0])                                                   \
-                       : /*trash*/ "memory", __CALLER_SAVED_REGS);                                 \
-      lval = (__typeof__ (lval))_res;                                                              \
-    }                                                                                              \
-  while (0)
+  {                                                                                                \
+    volatile OrigFn _orig = (orig);                                                                \
+    volatile unsigned long _argvec[12];                                                            \
+    volatile unsigned long _res;                                                                   \
+    _argvec[0] = (unsigned long)_orig.nraddr;                                                      \
+    _argvec[1] = (unsigned long)(arg1);                                                            \
+    _argvec[2] = (unsigned long)(arg2);                                                            \
+    _argvec[3] = (unsigned long)(arg3);                                                            \
+    _argvec[4] = (unsigned long)(arg4);                                                            \
+    _argvec[5] = (unsigned long)(arg5);                                                            \
+    _argvec[6] = (unsigned long)(arg6);                                                            \
+    _argvec[7] = (unsigned long)(arg7);                                                            \
+    _argvec[8] = (unsigned long)(arg8);                                                            \
+    _argvec[9] = (unsigned long)(arg9);                                                            \
+    _argvec[10] = (unsigned long)(arg10);                                                          \
+    _argvec[11] = (unsigned long)(arg11);                                                          \
+    __asm__ volatile("subu $29, $29, 8 \n\t"                                                       \
+                     "sw $28, 0($29) \n\t"                                                         \
+                     "sw $31, 4($29) \n\t"                                                         \
+                     "lw $4, 20(%1) \n\t"                                                          \
+                     "subu $29, $29, 48\n\t"                                                       \
+                     "sw $4, 16($29) \n\t"                                                         \
+                     "lw $4, 24(%1) \n\t"                                                          \
+                     "sw $4, 20($29) \n\t"                                                         \
+                     "lw $4, 28(%1) \n\t"                                                          \
+                     "sw $4, 24($29) \n\t"                                                         \
+                     "lw $4, 32(%1) \n\t"                                                          \
+                     "sw $4, 28($29) \n\t"                                                         \
+                     "lw $4, 36(%1) \n\t"                                                          \
+                     "sw $4, 32($29) \n\t"                                                         \
+                     "lw $4, 40(%1) \n\t"                                                          \
+                     "sw $4, 36($29) \n\t"                                                         \
+                     "lw $4, 44(%1) \n\t"                                                          \
+                     "sw $4, 40($29) \n\t"                                                         \
+                     "lw $4, 4(%1) \n\t"                                                           \
+                     "lw $5, 8(%1) \n\t"                                                           \
+                     "lw $6, 12(%1) \n\t"                                                          \
+                     "lw $7, 16(%1) \n\t"                                                          \
+                     "lw $25, 0(%1) \n\t" /* target->t9 */                                         \
+                     VALGRIND_CALL_NOREDIR_T9 "addu $29, $29, 48 \n\t"                             \
+                     "lw $28, 0($29) \n\t"                                                         \
+                     "lw $31, 4($29) \n\t"                                                         \
+                     "addu $29, $29, 8 \n\t"                                                       \
+                     "move %0, $2\n"                                                               \
+                     : /*out*/ "=r"(_res)                                                          \
+                     : /*in*/ "0"(&_argvec[0])                                                     \
+                     : /*trash*/ "memory", __CALLER_SAVED_REGS);                                   \
+    lval = (__typeof__(lval))_res;                                                                 \
+  } while (0)
 
 #define CALL_FN_W_12W(lval,                                                                        \
                       orig,                                                                        \
@@ -4573,59 +4439,58 @@ typedef struct
                       arg11,                                                                       \
                       arg12)                                                                       \
   do                                                                                               \
-    {                                                                                              \
-      volatile OrigFn _orig = (orig);                                                              \
-      volatile unsigned long _argvec[13];                                                          \
-      volatile unsigned long _res;                                                                 \
-      _argvec[0] = (unsigned long)_orig.nraddr;                                                    \
-      _argvec[1] = (unsigned long)(arg1);                                                          \
-      _argvec[2] = (unsigned long)(arg2);                                                          \
-      _argvec[3] = (unsigned long)(arg3);                                                          \
-      _argvec[4] = (unsigned long)(arg4);                                                          \
-      _argvec[5] = (unsigned long)(arg5);                                                          \
-      _argvec[6] = (unsigned long)(arg6);                                                          \
-      _argvec[7] = (unsigned long)(arg7);                                                          \
-      _argvec[8] = (unsigned long)(arg8);                                                          \
-      _argvec[9] = (unsigned long)(arg9);                                                          \
-      _argvec[10] = (unsigned long)(arg10);                                                        \
-      _argvec[11] = (unsigned long)(arg11);                                                        \
-      _argvec[12] = (unsigned long)(arg12);                                                        \
-      __asm__ volatile("subu $29, $29, 8 \n\t"                                                     \
-                       "sw $28, 0($29) \n\t"                                                       \
-                       "sw $31, 4($29) \n\t"                                                       \
-                       "lw $4, 20(%1) \n\t"                                                        \
-                       "subu $29, $29, 56\n\t"                                                     \
-                       "sw $4, 16($29) \n\t"                                                       \
-                       "lw $4, 24(%1) \n\t"                                                        \
-                       "sw $4, 20($29) \n\t"                                                       \
-                       "lw $4, 28(%1) \n\t"                                                        \
-                       "sw $4, 24($29) \n\t"                                                       \
-                       "lw $4, 32(%1) \n\t"                                                        \
-                       "sw $4, 28($29) \n\t"                                                       \
-                       "lw $4, 36(%1) \n\t"                                                        \
-                       "sw $4, 32($29) \n\t"                                                       \
-                       "lw $4, 40(%1) \n\t"                                                        \
-                       "sw $4, 36($29) \n\t"                                                       \
-                       "lw $4, 44(%1) \n\t"                                                        \
-                       "sw $4, 40($29) \n\t"                                                       \
-                       "lw $4, 48(%1) \n\t"                                                        \
-                       "sw $4, 44($29) \n\t"                                                       \
-                       "lw $4, 4(%1) \n\t"                                                         \
-                       "lw $5, 8(%1) \n\t"                                                         \
-                       "lw $6, 12(%1) \n\t"                                                        \
-                       "lw $7, 16(%1) \n\t"                                                        \
-                       "lw $25, 0(%1) \n\t" /* target->t9 */                                       \
-                       VALGRIND_CALL_NOREDIR_T9 "addu $29, $29, 56 \n\t"                           \
-                       "lw $28, 0($29) \n\t"                                                       \
-                       "lw $31, 4($29) \n\t"                                                       \
-                       "addu $29, $29, 8 \n\t"                                                     \
-                       "move %0, $2\n"                                                             \
-                       : /*out*/ "=r"(_res)                                                        \
-                       : /*in*/ "r"(&_argvec[0])                                                   \
-                       : /*trash*/ "memory", __CALLER_SAVED_REGS);                                 \
-      lval = (__typeof__ (lval))_res;                                                              \
-    }                                                                                              \
-  while (0)
+  {                                                                                                \
+    volatile OrigFn _orig = (orig);                                                                \
+    volatile unsigned long _argvec[13];                                                            \
+    volatile unsigned long _res;                                                                   \
+    _argvec[0] = (unsigned long)_orig.nraddr;                                                      \
+    _argvec[1] = (unsigned long)(arg1);                                                            \
+    _argvec[2] = (unsigned long)(arg2);                                                            \
+    _argvec[3] = (unsigned long)(arg3);                                                            \
+    _argvec[4] = (unsigned long)(arg4);                                                            \
+    _argvec[5] = (unsigned long)(arg5);                                                            \
+    _argvec[6] = (unsigned long)(arg6);                                                            \
+    _argvec[7] = (unsigned long)(arg7);                                                            \
+    _argvec[8] = (unsigned long)(arg8);                                                            \
+    _argvec[9] = (unsigned long)(arg9);                                                            \
+    _argvec[10] = (unsigned long)(arg10);                                                          \
+    _argvec[11] = (unsigned long)(arg11);                                                          \
+    _argvec[12] = (unsigned long)(arg12);                                                          \
+    __asm__ volatile("subu $29, $29, 8 \n\t"                                                       \
+                     "sw $28, 0($29) \n\t"                                                         \
+                     "sw $31, 4($29) \n\t"                                                         \
+                     "lw $4, 20(%1) \n\t"                                                          \
+                     "subu $29, $29, 56\n\t"                                                       \
+                     "sw $4, 16($29) \n\t"                                                         \
+                     "lw $4, 24(%1) \n\t"                                                          \
+                     "sw $4, 20($29) \n\t"                                                         \
+                     "lw $4, 28(%1) \n\t"                                                          \
+                     "sw $4, 24($29) \n\t"                                                         \
+                     "lw $4, 32(%1) \n\t"                                                          \
+                     "sw $4, 28($29) \n\t"                                                         \
+                     "lw $4, 36(%1) \n\t"                                                          \
+                     "sw $4, 32($29) \n\t"                                                         \
+                     "lw $4, 40(%1) \n\t"                                                          \
+                     "sw $4, 36($29) \n\t"                                                         \
+                     "lw $4, 44(%1) \n\t"                                                          \
+                     "sw $4, 40($29) \n\t"                                                         \
+                     "lw $4, 48(%1) \n\t"                                                          \
+                     "sw $4, 44($29) \n\t"                                                         \
+                     "lw $4, 4(%1) \n\t"                                                           \
+                     "lw $5, 8(%1) \n\t"                                                           \
+                     "lw $6, 12(%1) \n\t"                                                          \
+                     "lw $7, 16(%1) \n\t"                                                          \
+                     "lw $25, 0(%1) \n\t" /* target->t9 */                                         \
+                     VALGRIND_CALL_NOREDIR_T9 "addu $29, $29, 56 \n\t"                             \
+                     "lw $28, 0($29) \n\t"                                                         \
+                     "lw $31, 4($29) \n\t"                                                         \
+                     "addu $29, $29, 8 \n\t"                                                       \
+                     "move %0, $2\n"                                                               \
+                     : /*out*/ "=r"(_res)                                                          \
+                     : /*in*/ "r"(&_argvec[0])                                                     \
+                     : /*trash*/ "memory", __CALLER_SAVED_REGS);                                   \
+    lval = (__typeof__(lval))_res;                                                                 \
+  } while (0)
 
 #endif /* PLAT_mips32_linux */
 
@@ -4643,296 +4508,285 @@ typedef struct
 
 #define CALL_FN_W_v(lval, orig)                                                                    \
   do                                                                                               \
-    {                                                                                              \
-      volatile OrigFn _orig = (orig);                                                              \
-      volatile unsigned long _argvec[1];                                                           \
-      volatile unsigned long _res;                                                                 \
-      _argvec[0] = (unsigned long)_orig.nraddr;                                                    \
-      __asm__ volatile("ld $25, 0(%1)\n\t" /* target->t9 */                                        \
-                       VALGRIND_CALL_NOREDIR_T9 "move %0, $2\n"                                    \
-                       : /*out*/ "=r"(_res)                                                        \
-                       : /*in*/ "0"(&_argvec[0])                                                   \
-                       : /*trash*/ "memory", __CALLER_SAVED_REGS);                                 \
-      lval = (__typeof__ (lval))_res;                                                              \
-    }                                                                                              \
-  while (0)
+  {                                                                                                \
+    volatile OrigFn _orig = (orig);                                                                \
+    volatile unsigned long _argvec[1];                                                             \
+    volatile unsigned long _res;                                                                   \
+    _argvec[0] = (unsigned long)_orig.nraddr;                                                      \
+    __asm__ volatile("ld $25, 0(%1)\n\t" /* target->t9 */                                          \
+                     VALGRIND_CALL_NOREDIR_T9 "move %0, $2\n"                                      \
+                     : /*out*/ "=r"(_res)                                                          \
+                     : /*in*/ "0"(&_argvec[0])                                                     \
+                     : /*trash*/ "memory", __CALLER_SAVED_REGS);                                   \
+    lval = (__typeof__(lval))_res;                                                                 \
+  } while (0)
 
 #define CALL_FN_W_W(lval, orig, arg1)                                                              \
   do                                                                                               \
-    {                                                                                              \
-      volatile OrigFn _orig = (orig);                                                              \
-      volatile unsigned long _argvec[2];                                                           \
-      volatile unsigned long _res;                                                                 \
-      _argvec[0] = (unsigned long)_orig.nraddr;                                                    \
-      _argvec[1] = (unsigned long)(arg1);                                                          \
-      __asm__ volatile("ld $4, 8(%1)\n\t"  /* arg1*/                                               \
-                       "ld $25, 0(%1)\n\t" /* target->t9 */                                        \
-                       VALGRIND_CALL_NOREDIR_T9 "move %0, $2\n"                                    \
-                       : /*out*/ "=r"(_res)                                                        \
-                       : /*in*/ "r"(&_argvec[0])                                                   \
-                       : /*trash*/ "memory", __CALLER_SAVED_REGS);                                 \
-      lval = (__typeof__ (lval))_res;                                                              \
-    }                                                                                              \
-  while (0)
+  {                                                                                                \
+    volatile OrigFn _orig = (orig);                                                                \
+    volatile unsigned long _argvec[2];                                                             \
+    volatile unsigned long _res;                                                                   \
+    _argvec[0] = (unsigned long)_orig.nraddr;                                                      \
+    _argvec[1] = (unsigned long)(arg1);                                                            \
+    __asm__ volatile("ld $4, 8(%1)\n\t"  /* arg1*/                                                 \
+                     "ld $25, 0(%1)\n\t" /* target->t9 */                                          \
+                     VALGRIND_CALL_NOREDIR_T9 "move %0, $2\n"                                      \
+                     : /*out*/ "=r"(_res)                                                          \
+                     : /*in*/ "r"(&_argvec[0])                                                     \
+                     : /*trash*/ "memory", __CALLER_SAVED_REGS);                                   \
+    lval = (__typeof__(lval))_res;                                                                 \
+  } while (0)
 
 #define CALL_FN_W_WW(lval, orig, arg1, arg2)                                                       \
   do                                                                                               \
-    {                                                                                              \
-      volatile OrigFn _orig = (orig);                                                              \
-      volatile unsigned long _argvec[3];                                                           \
-      volatile unsigned long _res;                                                                 \
-      _argvec[0] = (unsigned long)_orig.nraddr;                                                    \
-      _argvec[1] = (unsigned long)(arg1);                                                          \
-      _argvec[2] = (unsigned long)(arg2);                                                          \
-      __asm__ volatile("ld $4, 8(%1)\n\t"                                                          \
-                       "ld $5, 16(%1)\n\t"                                                         \
-                       "ld $25, 0(%1)\n\t" /* target->t9 */                                        \
-                       VALGRIND_CALL_NOREDIR_T9 "move %0, $2\n"                                    \
-                       : /*out*/ "=r"(_res)                                                        \
-                       : /*in*/ "r"(&_argvec[0])                                                   \
-                       : /*trash*/ "memory", __CALLER_SAVED_REGS);                                 \
-      lval = (__typeof__ (lval))_res;                                                              \
-    }                                                                                              \
-  while (0)
+  {                                                                                                \
+    volatile OrigFn _orig = (orig);                                                                \
+    volatile unsigned long _argvec[3];                                                             \
+    volatile unsigned long _res;                                                                   \
+    _argvec[0] = (unsigned long)_orig.nraddr;                                                      \
+    _argvec[1] = (unsigned long)(arg1);                                                            \
+    _argvec[2] = (unsigned long)(arg2);                                                            \
+    __asm__ volatile("ld $4, 8(%1)\n\t"                                                            \
+                     "ld $5, 16(%1)\n\t"                                                           \
+                     "ld $25, 0(%1)\n\t" /* target->t9 */                                          \
+                     VALGRIND_CALL_NOREDIR_T9 "move %0, $2\n"                                      \
+                     : /*out*/ "=r"(_res)                                                          \
+                     : /*in*/ "r"(&_argvec[0])                                                     \
+                     : /*trash*/ "memory", __CALLER_SAVED_REGS);                                   \
+    lval = (__typeof__(lval))_res;                                                                 \
+  } while (0)
 
 #define CALL_FN_W_WWW(lval, orig, arg1, arg2, arg3)                                                \
   do                                                                                               \
-    {                                                                                              \
-      volatile OrigFn _orig = (orig);                                                              \
-      volatile unsigned long _argvec[4];                                                           \
-      volatile unsigned long _res;                                                                 \
-      _argvec[0] = (unsigned long)_orig.nraddr;                                                    \
-      _argvec[1] = (unsigned long)(arg1);                                                          \
-      _argvec[2] = (unsigned long)(arg2);                                                          \
-      _argvec[3] = (unsigned long)(arg3);                                                          \
-      __asm__ volatile("ld $4, 8(%1)\n\t"                                                          \
-                       "ld $5, 16(%1)\n\t"                                                         \
-                       "ld $6, 24(%1)\n\t"                                                         \
-                       "ld $25, 0(%1)\n\t" /* target->t9 */                                        \
-                       VALGRIND_CALL_NOREDIR_T9 "move %0, $2\n"                                    \
-                       : /*out*/ "=r"(_res)                                                        \
-                       : /*in*/ "r"(&_argvec[0])                                                   \
-                       : /*trash*/ "memory", __CALLER_SAVED_REGS);                                 \
-      lval = (__typeof__ (lval))_res;                                                              \
-    }                                                                                              \
-  while (0)
+  {                                                                                                \
+    volatile OrigFn _orig = (orig);                                                                \
+    volatile unsigned long _argvec[4];                                                             \
+    volatile unsigned long _res;                                                                   \
+    _argvec[0] = (unsigned long)_orig.nraddr;                                                      \
+    _argvec[1] = (unsigned long)(arg1);                                                            \
+    _argvec[2] = (unsigned long)(arg2);                                                            \
+    _argvec[3] = (unsigned long)(arg3);                                                            \
+    __asm__ volatile("ld $4, 8(%1)\n\t"                                                            \
+                     "ld $5, 16(%1)\n\t"                                                           \
+                     "ld $6, 24(%1)\n\t"                                                           \
+                     "ld $25, 0(%1)\n\t" /* target->t9 */                                          \
+                     VALGRIND_CALL_NOREDIR_T9 "move %0, $2\n"                                      \
+                     : /*out*/ "=r"(_res)                                                          \
+                     : /*in*/ "r"(&_argvec[0])                                                     \
+                     : /*trash*/ "memory", __CALLER_SAVED_REGS);                                   \
+    lval = (__typeof__(lval))_res;                                                                 \
+  } while (0)
 
 #define CALL_FN_W_WWWW(lval, orig, arg1, arg2, arg3, arg4)                                         \
   do                                                                                               \
-    {                                                                                              \
-      volatile OrigFn _orig = (orig);                                                              \
-      volatile unsigned long _argvec[5];                                                           \
-      volatile unsigned long _res;                                                                 \
-      _argvec[0] = (unsigned long)_orig.nraddr;                                                    \
-      _argvec[1] = (unsigned long)(arg1);                                                          \
-      _argvec[2] = (unsigned long)(arg2);                                                          \
-      _argvec[3] = (unsigned long)(arg3);                                                          \
-      _argvec[4] = (unsigned long)(arg4);                                                          \
-      __asm__ volatile("ld $4, 8(%1)\n\t"                                                          \
-                       "ld $5, 16(%1)\n\t"                                                         \
-                       "ld $6, 24(%1)\n\t"                                                         \
-                       "ld $7, 32(%1)\n\t"                                                         \
-                       "ld $25, 0(%1)\n\t" /* target->t9 */                                        \
-                       VALGRIND_CALL_NOREDIR_T9 "move %0, $2\n"                                    \
-                       : /*out*/ "=r"(_res)                                                        \
-                       : /*in*/ "r"(&_argvec[0])                                                   \
-                       : /*trash*/ "memory", __CALLER_SAVED_REGS);                                 \
-      lval = (__typeof__ (lval))_res;                                                              \
-    }                                                                                              \
-  while (0)
+  {                                                                                                \
+    volatile OrigFn _orig = (orig);                                                                \
+    volatile unsigned long _argvec[5];                                                             \
+    volatile unsigned long _res;                                                                   \
+    _argvec[0] = (unsigned long)_orig.nraddr;                                                      \
+    _argvec[1] = (unsigned long)(arg1);                                                            \
+    _argvec[2] = (unsigned long)(arg2);                                                            \
+    _argvec[3] = (unsigned long)(arg3);                                                            \
+    _argvec[4] = (unsigned long)(arg4);                                                            \
+    __asm__ volatile("ld $4, 8(%1)\n\t"                                                            \
+                     "ld $5, 16(%1)\n\t"                                                           \
+                     "ld $6, 24(%1)\n\t"                                                           \
+                     "ld $7, 32(%1)\n\t"                                                           \
+                     "ld $25, 0(%1)\n\t" /* target->t9 */                                          \
+                     VALGRIND_CALL_NOREDIR_T9 "move %0, $2\n"                                      \
+                     : /*out*/ "=r"(_res)                                                          \
+                     : /*in*/ "r"(&_argvec[0])                                                     \
+                     : /*trash*/ "memory", __CALLER_SAVED_REGS);                                   \
+    lval = (__typeof__(lval))_res;                                                                 \
+  } while (0)
 
 #define CALL_FN_W_5W(lval, orig, arg1, arg2, arg3, arg4, arg5)                                     \
   do                                                                                               \
-    {                                                                                              \
-      volatile OrigFn _orig = (orig);                                                              \
-      volatile unsigned long _argvec[6];                                                           \
-      volatile unsigned long _res;                                                                 \
-      _argvec[0] = (unsigned long)_orig.nraddr;                                                    \
-      _argvec[1] = (unsigned long)(arg1);                                                          \
-      _argvec[2] = (unsigned long)(arg2);                                                          \
-      _argvec[3] = (unsigned long)(arg3);                                                          \
-      _argvec[4] = (unsigned long)(arg4);                                                          \
-      _argvec[5] = (unsigned long)(arg5);                                                          \
-      __asm__ volatile("ld $4, 8(%1)\n\t"                                                          \
-                       "ld $5, 16(%1)\n\t"                                                         \
-                       "ld $6, 24(%1)\n\t"                                                         \
-                       "ld $7, 32(%1)\n\t"                                                         \
-                       "ld $8, 40(%1)\n\t"                                                         \
-                       "ld $25, 0(%1)\n\t" /* target->t9 */                                        \
-                       VALGRIND_CALL_NOREDIR_T9 "move %0, $2\n"                                    \
-                       : /*out*/ "=r"(_res)                                                        \
-                       : /*in*/ "r"(&_argvec[0])                                                   \
-                       : /*trash*/ "memory", __CALLER_SAVED_REGS);                                 \
-      lval = (__typeof__ (lval))_res;                                                              \
-    }                                                                                              \
-  while (0)
+  {                                                                                                \
+    volatile OrigFn _orig = (orig);                                                                \
+    volatile unsigned long _argvec[6];                                                             \
+    volatile unsigned long _res;                                                                   \
+    _argvec[0] = (unsigned long)_orig.nraddr;                                                      \
+    _argvec[1] = (unsigned long)(arg1);                                                            \
+    _argvec[2] = (unsigned long)(arg2);                                                            \
+    _argvec[3] = (unsigned long)(arg3);                                                            \
+    _argvec[4] = (unsigned long)(arg4);                                                            \
+    _argvec[5] = (unsigned long)(arg5);                                                            \
+    __asm__ volatile("ld $4, 8(%1)\n\t"                                                            \
+                     "ld $5, 16(%1)\n\t"                                                           \
+                     "ld $6, 24(%1)\n\t"                                                           \
+                     "ld $7, 32(%1)\n\t"                                                           \
+                     "ld $8, 40(%1)\n\t"                                                           \
+                     "ld $25, 0(%1)\n\t" /* target->t9 */                                          \
+                     VALGRIND_CALL_NOREDIR_T9 "move %0, $2\n"                                      \
+                     : /*out*/ "=r"(_res)                                                          \
+                     : /*in*/ "r"(&_argvec[0])                                                     \
+                     : /*trash*/ "memory", __CALLER_SAVED_REGS);                                   \
+    lval = (__typeof__(lval))_res;                                                                 \
+  } while (0)
 
 #define CALL_FN_W_6W(lval, orig, arg1, arg2, arg3, arg4, arg5, arg6)                               \
   do                                                                                               \
-    {                                                                                              \
-      volatile OrigFn _orig = (orig);                                                              \
-      volatile unsigned long _argvec[7];                                                           \
-      volatile unsigned long _res;                                                                 \
-      _argvec[0] = (unsigned long)_orig.nraddr;                                                    \
-      _argvec[1] = (unsigned long)(arg1);                                                          \
-      _argvec[2] = (unsigned long)(arg2);                                                          \
-      _argvec[3] = (unsigned long)(arg3);                                                          \
-      _argvec[4] = (unsigned long)(arg4);                                                          \
-      _argvec[5] = (unsigned long)(arg5);                                                          \
-      _argvec[6] = (unsigned long)(arg6);                                                          \
-      __asm__ volatile("ld $4, 8(%1)\n\t"                                                          \
-                       "ld $5, 16(%1)\n\t"                                                         \
-                       "ld $6, 24(%1)\n\t"                                                         \
-                       "ld $7, 32(%1)\n\t"                                                         \
-                       "ld $8, 40(%1)\n\t"                                                         \
-                       "ld $9, 48(%1)\n\t"                                                         \
-                       "ld $25, 0(%1)\n\t" /* target->t9 */                                        \
-                       VALGRIND_CALL_NOREDIR_T9 "move %0, $2\n"                                    \
-                       : /*out*/ "=r"(_res)                                                        \
-                       : /*in*/ "r"(&_argvec[0])                                                   \
-                       : /*trash*/ "memory", __CALLER_SAVED_REGS);                                 \
-      lval = (__typeof__ (lval))_res;                                                              \
-    }                                                                                              \
-  while (0)
+  {                                                                                                \
+    volatile OrigFn _orig = (orig);                                                                \
+    volatile unsigned long _argvec[7];                                                             \
+    volatile unsigned long _res;                                                                   \
+    _argvec[0] = (unsigned long)_orig.nraddr;                                                      \
+    _argvec[1] = (unsigned long)(arg1);                                                            \
+    _argvec[2] = (unsigned long)(arg2);                                                            \
+    _argvec[3] = (unsigned long)(arg3);                                                            \
+    _argvec[4] = (unsigned long)(arg4);                                                            \
+    _argvec[5] = (unsigned long)(arg5);                                                            \
+    _argvec[6] = (unsigned long)(arg6);                                                            \
+    __asm__ volatile("ld $4, 8(%1)\n\t"                                                            \
+                     "ld $5, 16(%1)\n\t"                                                           \
+                     "ld $6, 24(%1)\n\t"                                                           \
+                     "ld $7, 32(%1)\n\t"                                                           \
+                     "ld $8, 40(%1)\n\t"                                                           \
+                     "ld $9, 48(%1)\n\t"                                                           \
+                     "ld $25, 0(%1)\n\t" /* target->t9 */                                          \
+                     VALGRIND_CALL_NOREDIR_T9 "move %0, $2\n"                                      \
+                     : /*out*/ "=r"(_res)                                                          \
+                     : /*in*/ "r"(&_argvec[0])                                                     \
+                     : /*trash*/ "memory", __CALLER_SAVED_REGS);                                   \
+    lval = (__typeof__(lval))_res;                                                                 \
+  } while (0)
 
 #define CALL_FN_W_7W(lval, orig, arg1, arg2, arg3, arg4, arg5, arg6, arg7)                         \
   do                                                                                               \
-    {                                                                                              \
-      volatile OrigFn _orig = (orig);                                                              \
-      volatile unsigned long _argvec[8];                                                           \
-      volatile unsigned long _res;                                                                 \
-      _argvec[0] = (unsigned long)_orig.nraddr;                                                    \
-      _argvec[1] = (unsigned long)(arg1);                                                          \
-      _argvec[2] = (unsigned long)(arg2);                                                          \
-      _argvec[3] = (unsigned long)(arg3);                                                          \
-      _argvec[4] = (unsigned long)(arg4);                                                          \
-      _argvec[5] = (unsigned long)(arg5);                                                          \
-      _argvec[6] = (unsigned long)(arg6);                                                          \
-      _argvec[7] = (unsigned long)(arg7);                                                          \
-      __asm__ volatile("ld $4, 8(%1)\n\t"                                                          \
-                       "ld $5, 16(%1)\n\t"                                                         \
-                       "ld $6, 24(%1)\n\t"                                                         \
-                       "ld $7, 32(%1)\n\t"                                                         \
-                       "ld $8, 40(%1)\n\t"                                                         \
-                       "ld $9, 48(%1)\n\t"                                                         \
-                       "ld $10, 56(%1)\n\t"                                                        \
-                       "ld $25, 0(%1) \n\t" /* target->t9 */                                       \
-                       VALGRIND_CALL_NOREDIR_T9 "move %0, $2\n"                                    \
-                       : /*out*/ "=r"(_res)                                                        \
-                       : /*in*/ "r"(&_argvec[0])                                                   \
-                       : /*trash*/ "memory", __CALLER_SAVED_REGS);                                 \
-      lval = (__typeof__ (lval))_res;                                                              \
-    }                                                                                              \
-  while (0)
+  {                                                                                                \
+    volatile OrigFn _orig = (orig);                                                                \
+    volatile unsigned long _argvec[8];                                                             \
+    volatile unsigned long _res;                                                                   \
+    _argvec[0] = (unsigned long)_orig.nraddr;                                                      \
+    _argvec[1] = (unsigned long)(arg1);                                                            \
+    _argvec[2] = (unsigned long)(arg2);                                                            \
+    _argvec[3] = (unsigned long)(arg3);                                                            \
+    _argvec[4] = (unsigned long)(arg4);                                                            \
+    _argvec[5] = (unsigned long)(arg5);                                                            \
+    _argvec[6] = (unsigned long)(arg6);                                                            \
+    _argvec[7] = (unsigned long)(arg7);                                                            \
+    __asm__ volatile("ld $4, 8(%1)\n\t"                                                            \
+                     "ld $5, 16(%1)\n\t"                                                           \
+                     "ld $6, 24(%1)\n\t"                                                           \
+                     "ld $7, 32(%1)\n\t"                                                           \
+                     "ld $8, 40(%1)\n\t"                                                           \
+                     "ld $9, 48(%1)\n\t"                                                           \
+                     "ld $10, 56(%1)\n\t"                                                          \
+                     "ld $25, 0(%1) \n\t" /* target->t9 */                                         \
+                     VALGRIND_CALL_NOREDIR_T9 "move %0, $2\n"                                      \
+                     : /*out*/ "=r"(_res)                                                          \
+                     : /*in*/ "r"(&_argvec[0])                                                     \
+                     : /*trash*/ "memory", __CALLER_SAVED_REGS);                                   \
+    lval = (__typeof__(lval))_res;                                                                 \
+  } while (0)
 
 #define CALL_FN_W_8W(lval, orig, arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8)                   \
   do                                                                                               \
-    {                                                                                              \
-      volatile OrigFn _orig = (orig);                                                              \
-      volatile unsigned long _argvec[9];                                                           \
-      volatile unsigned long _res;                                                                 \
-      _argvec[0] = (unsigned long)_orig.nraddr;                                                    \
-      _argvec[1] = (unsigned long)(arg1);                                                          \
-      _argvec[2] = (unsigned long)(arg2);                                                          \
-      _argvec[3] = (unsigned long)(arg3);                                                          \
-      _argvec[4] = (unsigned long)(arg4);                                                          \
-      _argvec[5] = (unsigned long)(arg5);                                                          \
-      _argvec[6] = (unsigned long)(arg6);                                                          \
-      _argvec[7] = (unsigned long)(arg7);                                                          \
-      _argvec[8] = (unsigned long)(arg8);                                                          \
-      __asm__ volatile("ld $4, 8(%1)\n\t"                                                          \
-                       "ld $5, 16(%1)\n\t"                                                         \
-                       "ld $6, 24(%1)\n\t"                                                         \
-                       "ld $7, 32(%1)\n\t"                                                         \
-                       "ld $8, 40(%1)\n\t"                                                         \
-                       "ld $9, 48(%1)\n\t"                                                         \
-                       "ld $10, 56(%1)\n\t"                                                        \
-                       "ld $11, 64(%1)\n\t"                                                        \
-                       "ld $25, 0(%1) \n\t" /* target->t9 */                                       \
-                       VALGRIND_CALL_NOREDIR_T9 "move %0, $2\n"                                    \
-                       : /*out*/ "=r"(_res)                                                        \
-                       : /*in*/ "r"(&_argvec[0])                                                   \
-                       : /*trash*/ "memory", __CALLER_SAVED_REGS);                                 \
-      lval = (__typeof__ (lval))_res;                                                              \
-    }                                                                                              \
-  while (0)
+  {                                                                                                \
+    volatile OrigFn _orig = (orig);                                                                \
+    volatile unsigned long _argvec[9];                                                             \
+    volatile unsigned long _res;                                                                   \
+    _argvec[0] = (unsigned long)_orig.nraddr;                                                      \
+    _argvec[1] = (unsigned long)(arg1);                                                            \
+    _argvec[2] = (unsigned long)(arg2);                                                            \
+    _argvec[3] = (unsigned long)(arg3);                                                            \
+    _argvec[4] = (unsigned long)(arg4);                                                            \
+    _argvec[5] = (unsigned long)(arg5);                                                            \
+    _argvec[6] = (unsigned long)(arg6);                                                            \
+    _argvec[7] = (unsigned long)(arg7);                                                            \
+    _argvec[8] = (unsigned long)(arg8);                                                            \
+    __asm__ volatile("ld $4, 8(%1)\n\t"                                                            \
+                     "ld $5, 16(%1)\n\t"                                                           \
+                     "ld $6, 24(%1)\n\t"                                                           \
+                     "ld $7, 32(%1)\n\t"                                                           \
+                     "ld $8, 40(%1)\n\t"                                                           \
+                     "ld $9, 48(%1)\n\t"                                                           \
+                     "ld $10, 56(%1)\n\t"                                                          \
+                     "ld $11, 64(%1)\n\t"                                                          \
+                     "ld $25, 0(%1) \n\t" /* target->t9 */                                         \
+                     VALGRIND_CALL_NOREDIR_T9 "move %0, $2\n"                                      \
+                     : /*out*/ "=r"(_res)                                                          \
+                     : /*in*/ "r"(&_argvec[0])                                                     \
+                     : /*trash*/ "memory", __CALLER_SAVED_REGS);                                   \
+    lval = (__typeof__(lval))_res;                                                                 \
+  } while (0)
 
 #define CALL_FN_W_9W(lval, orig, arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8, arg9)             \
   do                                                                                               \
-    {                                                                                              \
-      volatile OrigFn _orig = (orig);                                                              \
-      volatile unsigned long _argvec[10];                                                          \
-      volatile unsigned long _res;                                                                 \
-      _argvec[0] = (unsigned long)_orig.nraddr;                                                    \
-      _argvec[1] = (unsigned long)(arg1);                                                          \
-      _argvec[2] = (unsigned long)(arg2);                                                          \
-      _argvec[3] = (unsigned long)(arg3);                                                          \
-      _argvec[4] = (unsigned long)(arg4);                                                          \
-      _argvec[5] = (unsigned long)(arg5);                                                          \
-      _argvec[6] = (unsigned long)(arg6);                                                          \
-      _argvec[7] = (unsigned long)(arg7);                                                          \
-      _argvec[8] = (unsigned long)(arg8);                                                          \
-      _argvec[9] = (unsigned long)(arg9);                                                          \
-      __asm__ volatile("dsubu $29, $29, 8\n\t"                                                     \
-                       "ld $4, 72(%1)\n\t"                                                         \
-                       "sd $4, 0($29)\n\t"                                                         \
-                       "ld $4, 8(%1)\n\t"                                                          \
-                       "ld $5, 16(%1)\n\t"                                                         \
-                       "ld $6, 24(%1)\n\t"                                                         \
-                       "ld $7, 32(%1)\n\t"                                                         \
-                       "ld $8, 40(%1)\n\t"                                                         \
-                       "ld $9, 48(%1)\n\t"                                                         \
-                       "ld $10, 56(%1)\n\t"                                                        \
-                       "ld $11, 64(%1)\n\t"                                                        \
-                       "ld $25, 0(%1)\n\t" /* target->t9 */                                        \
-                       VALGRIND_CALL_NOREDIR_T9 "daddu $29, $29, 8\n\t"                            \
-                       "move %0, $2\n"                                                             \
-                       : /*out*/ "=r"(_res)                                                        \
-                       : /*in*/ "r"(&_argvec[0])                                                   \
-                       : /*trash*/ "memory", __CALLER_SAVED_REGS);                                 \
-      lval = (__typeof__ (lval))_res;                                                              \
-    }                                                                                              \
-  while (0)
+  {                                                                                                \
+    volatile OrigFn _orig = (orig);                                                                \
+    volatile unsigned long _argvec[10];                                                            \
+    volatile unsigned long _res;                                                                   \
+    _argvec[0] = (unsigned long)_orig.nraddr;                                                      \
+    _argvec[1] = (unsigned long)(arg1);                                                            \
+    _argvec[2] = (unsigned long)(arg2);                                                            \
+    _argvec[3] = (unsigned long)(arg3);                                                            \
+    _argvec[4] = (unsigned long)(arg4);                                                            \
+    _argvec[5] = (unsigned long)(arg5);                                                            \
+    _argvec[6] = (unsigned long)(arg6);                                                            \
+    _argvec[7] = (unsigned long)(arg7);                                                            \
+    _argvec[8] = (unsigned long)(arg8);                                                            \
+    _argvec[9] = (unsigned long)(arg9);                                                            \
+    __asm__ volatile("dsubu $29, $29, 8\n\t"                                                       \
+                     "ld $4, 72(%1)\n\t"                                                           \
+                     "sd $4, 0($29)\n\t"                                                           \
+                     "ld $4, 8(%1)\n\t"                                                            \
+                     "ld $5, 16(%1)\n\t"                                                           \
+                     "ld $6, 24(%1)\n\t"                                                           \
+                     "ld $7, 32(%1)\n\t"                                                           \
+                     "ld $8, 40(%1)\n\t"                                                           \
+                     "ld $9, 48(%1)\n\t"                                                           \
+                     "ld $10, 56(%1)\n\t"                                                          \
+                     "ld $11, 64(%1)\n\t"                                                          \
+                     "ld $25, 0(%1)\n\t" /* target->t9 */                                          \
+                     VALGRIND_CALL_NOREDIR_T9 "daddu $29, $29, 8\n\t"                              \
+                     "move %0, $2\n"                                                               \
+                     : /*out*/ "=r"(_res)                                                          \
+                     : /*in*/ "r"(&_argvec[0])                                                     \
+                     : /*trash*/ "memory", __CALLER_SAVED_REGS);                                   \
+    lval = (__typeof__(lval))_res;                                                                 \
+  } while (0)
 
 #define CALL_FN_W_10W(lval, orig, arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8, arg9, arg10)     \
   do                                                                                               \
-    {                                                                                              \
-      volatile OrigFn _orig = (orig);                                                              \
-      volatile unsigned long _argvec[11];                                                          \
-      volatile unsigned long _res;                                                                 \
-      _argvec[0] = (unsigned long)_orig.nraddr;                                                    \
-      _argvec[1] = (unsigned long)(arg1);                                                          \
-      _argvec[2] = (unsigned long)(arg2);                                                          \
-      _argvec[3] = (unsigned long)(arg3);                                                          \
-      _argvec[4] = (unsigned long)(arg4);                                                          \
-      _argvec[5] = (unsigned long)(arg5);                                                          \
-      _argvec[6] = (unsigned long)(arg6);                                                          \
-      _argvec[7] = (unsigned long)(arg7);                                                          \
-      _argvec[8] = (unsigned long)(arg8);                                                          \
-      _argvec[9] = (unsigned long)(arg9);                                                          \
-      _argvec[10] = (unsigned long)(arg10);                                                        \
-      __asm__ volatile("dsubu $29, $29, 16\n\t"                                                    \
-                       "ld $4, 72(%1)\n\t"                                                         \
-                       "sd $4, 0($29)\n\t"                                                         \
-                       "ld $4, 80(%1)\n\t"                                                         \
-                       "sd $4, 8($29)\n\t"                                                         \
-                       "ld $4, 8(%1)\n\t"                                                          \
-                       "ld $5, 16(%1)\n\t"                                                         \
-                       "ld $6, 24(%1)\n\t"                                                         \
-                       "ld $7, 32(%1)\n\t"                                                         \
-                       "ld $8, 40(%1)\n\t"                                                         \
-                       "ld $9, 48(%1)\n\t"                                                         \
-                       "ld $10, 56(%1)\n\t"                                                        \
-                       "ld $11, 64(%1)\n\t"                                                        \
-                       "ld $25, 0(%1)\n\t" /* target->t9 */                                        \
-                       VALGRIND_CALL_NOREDIR_T9 "daddu $29, $29, 16\n\t"                           \
-                       "move %0, $2\n"                                                             \
-                       : /*out*/ "=r"(_res)                                                        \
-                       : /*in*/ "r"(&_argvec[0])                                                   \
-                       : /*trash*/ "memory", __CALLER_SAVED_REGS);                                 \
-      lval = (__typeof__ (lval))_res;                                                              \
-    }                                                                                              \
-  while (0)
+  {                                                                                                \
+    volatile OrigFn _orig = (orig);                                                                \
+    volatile unsigned long _argvec[11];                                                            \
+    volatile unsigned long _res;                                                                   \
+    _argvec[0] = (unsigned long)_orig.nraddr;                                                      \
+    _argvec[1] = (unsigned long)(arg1);                                                            \
+    _argvec[2] = (unsigned long)(arg2);                                                            \
+    _argvec[3] = (unsigned long)(arg3);                                                            \
+    _argvec[4] = (unsigned long)(arg4);                                                            \
+    _argvec[5] = (unsigned long)(arg5);                                                            \
+    _argvec[6] = (unsigned long)(arg6);                                                            \
+    _argvec[7] = (unsigned long)(arg7);                                                            \
+    _argvec[8] = (unsigned long)(arg8);                                                            \
+    _argvec[9] = (unsigned long)(arg9);                                                            \
+    _argvec[10] = (unsigned long)(arg10);                                                          \
+    __asm__ volatile("dsubu $29, $29, 16\n\t"                                                      \
+                     "ld $4, 72(%1)\n\t"                                                           \
+                     "sd $4, 0($29)\n\t"                                                           \
+                     "ld $4, 80(%1)\n\t"                                                           \
+                     "sd $4, 8($29)\n\t"                                                           \
+                     "ld $4, 8(%1)\n\t"                                                            \
+                     "ld $5, 16(%1)\n\t"                                                           \
+                     "ld $6, 24(%1)\n\t"                                                           \
+                     "ld $7, 32(%1)\n\t"                                                           \
+                     "ld $8, 40(%1)\n\t"                                                           \
+                     "ld $9, 48(%1)\n\t"                                                           \
+                     "ld $10, 56(%1)\n\t"                                                          \
+                     "ld $11, 64(%1)\n\t"                                                          \
+                     "ld $25, 0(%1)\n\t" /* target->t9 */                                          \
+                     VALGRIND_CALL_NOREDIR_T9 "daddu $29, $29, 16\n\t"                             \
+                     "move %0, $2\n"                                                               \
+                     : /*out*/ "=r"(_res)                                                          \
+                     : /*in*/ "r"(&_argvec[0])                                                     \
+                     : /*trash*/ "memory", __CALLER_SAVED_REGS);                                   \
+    lval = (__typeof__(lval))_res;                                                                 \
+  } while (0)
 
 #define CALL_FN_W_11W(lval,                                                                        \
                       orig,                                                                        \
@@ -4948,46 +4802,45 @@ typedef struct
                       arg10,                                                                       \
                       arg11)                                                                       \
   do                                                                                               \
-    {                                                                                              \
-      volatile OrigFn _orig = (orig);                                                              \
-      volatile unsigned long _argvec[12];                                                          \
-      volatile unsigned long _res;                                                                 \
-      _argvec[0] = (unsigned long)_orig.nraddr;                                                    \
-      _argvec[1] = (unsigned long)(arg1);                                                          \
-      _argvec[2] = (unsigned long)(arg2);                                                          \
-      _argvec[3] = (unsigned long)(arg3);                                                          \
-      _argvec[4] = (unsigned long)(arg4);                                                          \
-      _argvec[5] = (unsigned long)(arg5);                                                          \
-      _argvec[6] = (unsigned long)(arg6);                                                          \
-      _argvec[7] = (unsigned long)(arg7);                                                          \
-      _argvec[8] = (unsigned long)(arg8);                                                          \
-      _argvec[9] = (unsigned long)(arg9);                                                          \
-      _argvec[10] = (unsigned long)(arg10);                                                        \
-      _argvec[11] = (unsigned long)(arg11);                                                        \
-      __asm__ volatile("dsubu $29, $29, 24\n\t"                                                    \
-                       "ld $4, 72(%1)\n\t"                                                         \
-                       "sd $4, 0($29)\n\t"                                                         \
-                       "ld $4, 80(%1)\n\t"                                                         \
-                       "sd $4, 8($29)\n\t"                                                         \
-                       "ld $4, 88(%1)\n\t"                                                         \
-                       "sd $4, 16($29)\n\t"                                                        \
-                       "ld $4, 8(%1)\n\t"                                                          \
-                       "ld $5, 16(%1)\n\t"                                                         \
-                       "ld $6, 24(%1)\n\t"                                                         \
-                       "ld $7, 32(%1)\n\t"                                                         \
-                       "ld $8, 40(%1)\n\t"                                                         \
-                       "ld $9, 48(%1)\n\t"                                                         \
-                       "ld $10, 56(%1)\n\t"                                                        \
-                       "ld $11, 64(%1)\n\t"                                                        \
-                       "ld $25, 0(%1)\n\t" /* target->t9 */                                        \
-                       VALGRIND_CALL_NOREDIR_T9 "daddu $29, $29, 24\n\t"                           \
-                       "move %0, $2\n"                                                             \
-                       : /*out*/ "=r"(_res)                                                        \
-                       : /*in*/ "r"(&_argvec[0])                                                   \
-                       : /*trash*/ "memory", __CALLER_SAVED_REGS);                                 \
-      lval = (__typeof__ (lval))_res;                                                              \
-    }                                                                                              \
-  while (0)
+  {                                                                                                \
+    volatile OrigFn _orig = (orig);                                                                \
+    volatile unsigned long _argvec[12];                                                            \
+    volatile unsigned long _res;                                                                   \
+    _argvec[0] = (unsigned long)_orig.nraddr;                                                      \
+    _argvec[1] = (unsigned long)(arg1);                                                            \
+    _argvec[2] = (unsigned long)(arg2);                                                            \
+    _argvec[3] = (unsigned long)(arg3);                                                            \
+    _argvec[4] = (unsigned long)(arg4);                                                            \
+    _argvec[5] = (unsigned long)(arg5);                                                            \
+    _argvec[6] = (unsigned long)(arg6);                                                            \
+    _argvec[7] = (unsigned long)(arg7);                                                            \
+    _argvec[8] = (unsigned long)(arg8);                                                            \
+    _argvec[9] = (unsigned long)(arg9);                                                            \
+    _argvec[10] = (unsigned long)(arg10);                                                          \
+    _argvec[11] = (unsigned long)(arg11);                                                          \
+    __asm__ volatile("dsubu $29, $29, 24\n\t"                                                      \
+                     "ld $4, 72(%1)\n\t"                                                           \
+                     "sd $4, 0($29)\n\t"                                                           \
+                     "ld $4, 80(%1)\n\t"                                                           \
+                     "sd $4, 8($29)\n\t"                                                           \
+                     "ld $4, 88(%1)\n\t"                                                           \
+                     "sd $4, 16($29)\n\t"                                                          \
+                     "ld $4, 8(%1)\n\t"                                                            \
+                     "ld $5, 16(%1)\n\t"                                                           \
+                     "ld $6, 24(%1)\n\t"                                                           \
+                     "ld $7, 32(%1)\n\t"                                                           \
+                     "ld $8, 40(%1)\n\t"                                                           \
+                     "ld $9, 48(%1)\n\t"                                                           \
+                     "ld $10, 56(%1)\n\t"                                                          \
+                     "ld $11, 64(%1)\n\t"                                                          \
+                     "ld $25, 0(%1)\n\t" /* target->t9 */                                          \
+                     VALGRIND_CALL_NOREDIR_T9 "daddu $29, $29, 24\n\t"                             \
+                     "move %0, $2\n"                                                               \
+                     : /*out*/ "=r"(_res)                                                          \
+                     : /*in*/ "r"(&_argvec[0])                                                     \
+                     : /*trash*/ "memory", __CALLER_SAVED_REGS);                                   \
+    lval = (__typeof__(lval))_res;                                                                 \
+  } while (0)
 
 #define CALL_FN_W_12W(lval,                                                                        \
                       orig,                                                                        \
@@ -5004,49 +4857,48 @@ typedef struct
                       arg11,                                                                       \
                       arg12)                                                                       \
   do                                                                                               \
-    {                                                                                              \
-      volatile OrigFn _orig = (orig);                                                              \
-      volatile unsigned long _argvec[13];                                                          \
-      volatile unsigned long _res;                                                                 \
-      _argvec[0] = (unsigned long)_orig.nraddr;                                                    \
-      _argvec[1] = (unsigned long)(arg1);                                                          \
-      _argvec[2] = (unsigned long)(arg2);                                                          \
-      _argvec[3] = (unsigned long)(arg3);                                                          \
-      _argvec[4] = (unsigned long)(arg4);                                                          \
-      _argvec[5] = (unsigned long)(arg5);                                                          \
-      _argvec[6] = (unsigned long)(arg6);                                                          \
-      _argvec[7] = (unsigned long)(arg7);                                                          \
-      _argvec[8] = (unsigned long)(arg8);                                                          \
-      _argvec[9] = (unsigned long)(arg9);                                                          \
-      _argvec[10] = (unsigned long)(arg10);                                                        \
-      _argvec[11] = (unsigned long)(arg11);                                                        \
-      _argvec[12] = (unsigned long)(arg12);                                                        \
-      __asm__ volatile("dsubu $29, $29, 32\n\t"                                                    \
-                       "ld $4, 72(%1)\n\t"                                                         \
-                       "sd $4, 0($29)\n\t"                                                         \
-                       "ld $4, 80(%1)\n\t"                                                         \
-                       "sd $4, 8($29)\n\t"                                                         \
-                       "ld $4, 88(%1)\n\t"                                                         \
-                       "sd $4, 16($29)\n\t"                                                        \
-                       "ld $4, 96(%1)\n\t"                                                         \
-                       "sd $4, 24($29)\n\t"                                                        \
-                       "ld $4, 8(%1)\n\t"                                                          \
-                       "ld $5, 16(%1)\n\t"                                                         \
-                       "ld $6, 24(%1)\n\t"                                                         \
-                       "ld $7, 32(%1)\n\t"                                                         \
-                       "ld $8, 40(%1)\n\t"                                                         \
-                       "ld $9, 48(%1)\n\t"                                                         \
-                       "ld $10, 56(%1)\n\t"                                                        \
-                       "ld $11, 64(%1)\n\t"                                                        \
-                       "ld $25, 0(%1)\n\t" /* target->t9 */                                        \
-                       VALGRIND_CALL_NOREDIR_T9 "daddu $29, $29, 32\n\t"                           \
-                       "move %0, $2\n"                                                             \
-                       : /*out*/ "=r"(_res)                                                        \
-                       : /*in*/ "r"(&_argvec[0])                                                   \
-                       : /*trash*/ "memory", __CALLER_SAVED_REGS);                                 \
-      lval = (__typeof__ (lval))_res;                                                              \
-    }                                                                                              \
-  while (0)
+  {                                                                                                \
+    volatile OrigFn _orig = (orig);                                                                \
+    volatile unsigned long _argvec[13];                                                            \
+    volatile unsigned long _res;                                                                   \
+    _argvec[0] = (unsigned long)_orig.nraddr;                                                      \
+    _argvec[1] = (unsigned long)(arg1);                                                            \
+    _argvec[2] = (unsigned long)(arg2);                                                            \
+    _argvec[3] = (unsigned long)(arg3);                                                            \
+    _argvec[4] = (unsigned long)(arg4);                                                            \
+    _argvec[5] = (unsigned long)(arg5);                                                            \
+    _argvec[6] = (unsigned long)(arg6);                                                            \
+    _argvec[7] = (unsigned long)(arg7);                                                            \
+    _argvec[8] = (unsigned long)(arg8);                                                            \
+    _argvec[9] = (unsigned long)(arg9);                                                            \
+    _argvec[10] = (unsigned long)(arg10);                                                          \
+    _argvec[11] = (unsigned long)(arg11);                                                          \
+    _argvec[12] = (unsigned long)(arg12);                                                          \
+    __asm__ volatile("dsubu $29, $29, 32\n\t"                                                      \
+                     "ld $4, 72(%1)\n\t"                                                           \
+                     "sd $4, 0($29)\n\t"                                                           \
+                     "ld $4, 80(%1)\n\t"                                                           \
+                     "sd $4, 8($29)\n\t"                                                           \
+                     "ld $4, 88(%1)\n\t"                                                           \
+                     "sd $4, 16($29)\n\t"                                                          \
+                     "ld $4, 96(%1)\n\t"                                                           \
+                     "sd $4, 24($29)\n\t"                                                          \
+                     "ld $4, 8(%1)\n\t"                                                            \
+                     "ld $5, 16(%1)\n\t"                                                           \
+                     "ld $6, 24(%1)\n\t"                                                           \
+                     "ld $7, 32(%1)\n\t"                                                           \
+                     "ld $8, 40(%1)\n\t"                                                           \
+                     "ld $9, 48(%1)\n\t"                                                           \
+                     "ld $10, 56(%1)\n\t"                                                          \
+                     "ld $11, 64(%1)\n\t"                                                          \
+                     "ld $25, 0(%1)\n\t" /* target->t9 */                                          \
+                     VALGRIND_CALL_NOREDIR_T9 "daddu $29, $29, 32\n\t"                             \
+                     "move %0, $2\n"                                                               \
+                     : /*out*/ "=r"(_res)                                                          \
+                     : /*in*/ "r"(&_argvec[0])                                                     \
+                     : /*trash*/ "memory", __CALLER_SAVED_REGS);                                   \
+    lval = (__typeof__(lval))_res;                                                                 \
+  } while (0)
 
 #endif /* PLAT_mips64_linux */
 
@@ -5066,7 +4918,7 @@ typedef struct
 /* These macros are used by tools -- they must be public, but don't
    embed them into other programs. */
 #define VG_USERREQ_TOOL_BASE(a, b) ((unsigned int)(((a)&0xff) << 24 | ((b)&0xff) << 16))
-#define VG_IS_TOOL_USERREQ(a, b, v) (VG_USERREQ_TOOL_BASE (a, b) == ((v)&0xffff0000))
+#define VG_IS_TOOL_USERREQ(a, b, v) (VG_USERREQ_TOOL_BASE(a, b) == ((v)&0xffff0000))
 
 /* !! ABIWARNING !! ABIWARNING !! ABIWARNING !! ABIWARNING !!
    This enum comprises an ABI exported by Valgrind to programs
@@ -5155,20 +5007,20 @@ typedef enum
    running under Valgrind which is running under another Valgrind,
    etc. */
 #define RUNNING_ON_VALGRIND                                                                        \
-  (unsigned)VALGRIND_DO_CLIENT_REQUEST_EXPR (0 /* if not */,                                       \
-                                             VG_USERREQ__RUNNING_ON_VALGRIND,                      \
-                                             0,                                                    \
-                                             0,                                                    \
-                                             0,                                                    \
-                                             0,                                                    \
-                                             0)
+  (unsigned)VALGRIND_DO_CLIENT_REQUEST_EXPR(0 /* if not */,                                        \
+                                            VG_USERREQ__RUNNING_ON_VALGRIND,                       \
+                                            0,                                                     \
+                                            0,                                                     \
+                                            0,                                                     \
+                                            0,                                                     \
+                                            0)
 
 /* Discard translation of code in the range [_qzz_addr .. _qzz_addr +
    _qzz_len - 1].  Useful if you are debugging a JITter or some such,
    since it provides a way to make sure valgrind will retranslate the
    invalidated area.  Returns no value. */
 #define VALGRIND_DISCARD_TRANSLATIONS(_qzz_addr, _qzz_len)                                         \
-  VALGRIND_DO_CLIENT_REQUEST_STMT (VG_USERREQ__DISCARD_TRANSLATIONS, _qzz_addr, _qzz_len, 0, 0, 0)
+  VALGRIND_DO_CLIENT_REQUEST_STMT(VG_USERREQ__DISCARD_TRANSLATIONS, _qzz_addr, _qzz_len, 0, 0, 0)
 
 /* These requests are for getting Valgrind itself to print something.
    Possibly with a backtrace.  This is a really ugly hack.  The return value
@@ -5178,14 +5030,14 @@ typedef enum
 #if defined(__GNUC__) || defined(__INTEL_COMPILER) && !defined(_MSC_VER)
 /* Modern GCC will optimize the static routine out if unused,
    and unused attribute will shut down warnings about it.  */
-static int VALGRIND_PRINTF (const char* format, ...)
-    __attribute__ ((format (__printf__, 1, 2), __unused__));
+static int VALGRIND_PRINTF(const char* format, ...)
+    __attribute__((format(__printf__, 1, 2), __unused__));
 #endif
 static int
 #if defined(_MSC_VER)
     __inline
 #endif
-    VALGRIND_PRINTF (const char* format, ...)
+    VALGRIND_PRINTF(const char* format, ...)
 {
 #if defined(NVALGRIND)
   return 0;
@@ -5196,38 +5048,38 @@ static int
   unsigned long _qzz_res;
 #endif
   va_list vargs;
-  va_start (vargs, format);
+  va_start(vargs, format);
 #if defined(_MSC_VER) || defined(__MINGW64__)
-  _qzz_res = VALGRIND_DO_CLIENT_REQUEST_EXPR (0,
-                                              VG_USERREQ__PRINTF_VALIST_BY_REF,
-                                              (uintptr_t)format,
-                                              (uintptr_t)&vargs,
-                                              0,
-                                              0,
-                                              0);
+  _qzz_res = VALGRIND_DO_CLIENT_REQUEST_EXPR(0,
+                                             VG_USERREQ__PRINTF_VALIST_BY_REF,
+                                             (uintptr_t)format,
+                                             (uintptr_t)&vargs,
+                                             0,
+                                             0,
+                                             0);
 #else
-  _qzz_res = VALGRIND_DO_CLIENT_REQUEST_EXPR (0,
-                                              VG_USERREQ__PRINTF_VALIST_BY_REF,
-                                              (unsigned long)format,
-                                              (unsigned long)&vargs,
-                                              0,
-                                              0,
-                                              0);
+  _qzz_res = VALGRIND_DO_CLIENT_REQUEST_EXPR(0,
+                                             VG_USERREQ__PRINTF_VALIST_BY_REF,
+                                             (unsigned long)format,
+                                             (unsigned long)&vargs,
+                                             0,
+                                             0,
+                                             0);
 #endif
-  va_end (vargs);
+  va_end(vargs);
   return (int)_qzz_res;
 #endif /* NVALGRIND */
 }
 
 #if defined(__GNUC__) || defined(__INTEL_COMPILER) && !defined(_MSC_VER)
-static int VALGRIND_PRINTF_BACKTRACE (const char* format, ...)
-    __attribute__ ((format (__printf__, 1, 2), __unused__));
+static int VALGRIND_PRINTF_BACKTRACE(const char* format, ...)
+    __attribute__((format(__printf__, 1, 2), __unused__));
 #endif
 static int
 #if defined(_MSC_VER)
     __inline
 #endif
-    VALGRIND_PRINTF_BACKTRACE (const char* format, ...)
+    VALGRIND_PRINTF_BACKTRACE(const char* format, ...)
 {
 #if defined(NVALGRIND)
   return 0;
@@ -5238,25 +5090,25 @@ static int
   unsigned long _qzz_res;
 #endif
   va_list vargs;
-  va_start (vargs, format);
+  va_start(vargs, format);
 #if defined(_MSC_VER) || defined(__MINGW64__)
-  _qzz_res = VALGRIND_DO_CLIENT_REQUEST_EXPR (0,
-                                              VG_USERREQ__PRINTF_BACKTRACE_VALIST_BY_REF,
-                                              (uintptr_t)format,
-                                              (uintptr_t)&vargs,
-                                              0,
-                                              0,
-                                              0);
+  _qzz_res = VALGRIND_DO_CLIENT_REQUEST_EXPR(0,
+                                             VG_USERREQ__PRINTF_BACKTRACE_VALIST_BY_REF,
+                                             (uintptr_t)format,
+                                             (uintptr_t)&vargs,
+                                             0,
+                                             0,
+                                             0);
 #else
-  _qzz_res = VALGRIND_DO_CLIENT_REQUEST_EXPR (0,
-                                              VG_USERREQ__PRINTF_BACKTRACE_VALIST_BY_REF,
-                                              (unsigned long)format,
-                                              (unsigned long)&vargs,
-                                              0,
-                                              0,
-                                              0);
+  _qzz_res = VALGRIND_DO_CLIENT_REQUEST_EXPR(0,
+                                             VG_USERREQ__PRINTF_BACKTRACE_VALIST_BY_REF,
+                                             (unsigned long)format,
+                                             (unsigned long)&vargs,
+                                             0,
+                                             0,
+                                             0);
 #endif
-  va_end (vargs);
+  va_end(vargs);
   return (int)_qzz_res;
 #endif /* NVALGRIND */
 }
@@ -5285,52 +5137,52 @@ static int
    with a lot in the past.
 */
 #define VALGRIND_NON_SIMD_CALL0(_qyy_fn)                                                           \
-  VALGRIND_DO_CLIENT_REQUEST_EXPR (0 /* default return */,                                         \
-                                   VG_USERREQ__CLIENT_CALL0,                                       \
-                                   _qyy_fn,                                                        \
-                                   0,                                                              \
-                                   0,                                                              \
-                                   0,                                                              \
-                                   0)
+  VALGRIND_DO_CLIENT_REQUEST_EXPR(0 /* default return */,                                          \
+                                  VG_USERREQ__CLIENT_CALL0,                                        \
+                                  _qyy_fn,                                                         \
+                                  0,                                                               \
+                                  0,                                                               \
+                                  0,                                                               \
+                                  0)
 
 #define VALGRIND_NON_SIMD_CALL1(_qyy_fn, _qyy_arg1)                                                \
-  VALGRIND_DO_CLIENT_REQUEST_EXPR (0 /* default return */,                                         \
-                                   VG_USERREQ__CLIENT_CALL1,                                       \
-                                   _qyy_fn,                                                        \
-                                   _qyy_arg1,                                                      \
-                                   0,                                                              \
-                                   0,                                                              \
-                                   0)
+  VALGRIND_DO_CLIENT_REQUEST_EXPR(0 /* default return */,                                          \
+                                  VG_USERREQ__CLIENT_CALL1,                                        \
+                                  _qyy_fn,                                                         \
+                                  _qyy_arg1,                                                       \
+                                  0,                                                               \
+                                  0,                                                               \
+                                  0)
 
 #define VALGRIND_NON_SIMD_CALL2(_qyy_fn, _qyy_arg1, _qyy_arg2)                                     \
-  VALGRIND_DO_CLIENT_REQUEST_EXPR (0 /* default return */,                                         \
-                                   VG_USERREQ__CLIENT_CALL2,                                       \
-                                   _qyy_fn,                                                        \
-                                   _qyy_arg1,                                                      \
-                                   _qyy_arg2,                                                      \
-                                   0,                                                              \
-                                   0)
+  VALGRIND_DO_CLIENT_REQUEST_EXPR(0 /* default return */,                                          \
+                                  VG_USERREQ__CLIENT_CALL2,                                        \
+                                  _qyy_fn,                                                         \
+                                  _qyy_arg1,                                                       \
+                                  _qyy_arg2,                                                       \
+                                  0,                                                               \
+                                  0)
 
 #define VALGRIND_NON_SIMD_CALL3(_qyy_fn, _qyy_arg1, _qyy_arg2, _qyy_arg3)                          \
-  VALGRIND_DO_CLIENT_REQUEST_EXPR (0 /* default return */,                                         \
-                                   VG_USERREQ__CLIENT_CALL3,                                       \
-                                   _qyy_fn,                                                        \
-                                   _qyy_arg1,                                                      \
-                                   _qyy_arg2,                                                      \
-                                   _qyy_arg3,                                                      \
-                                   0)
+  VALGRIND_DO_CLIENT_REQUEST_EXPR(0 /* default return */,                                          \
+                                  VG_USERREQ__CLIENT_CALL3,                                        \
+                                  _qyy_fn,                                                         \
+                                  _qyy_arg1,                                                       \
+                                  _qyy_arg2,                                                       \
+                                  _qyy_arg3,                                                       \
+                                  0)
 
 /* Counts the number of errors that have been recorded by a tool.  Nb:
    the tool must record the errors with VG_(maybe_record_error)() or
    VG_(unique_error)() for them to be counted. */
 #define VALGRIND_COUNT_ERRORS                                                                      \
-  (unsigned)VALGRIND_DO_CLIENT_REQUEST_EXPR (0 /* default return */,                               \
-                                             VG_USERREQ__COUNT_ERRORS,                             \
-                                             0,                                                    \
-                                             0,                                                    \
-                                             0,                                                    \
-                                             0,                                                    \
-                                             0)
+  (unsigned)VALGRIND_DO_CLIENT_REQUEST_EXPR(0 /* default return */,                                \
+                                            VG_USERREQ__COUNT_ERRORS,                              \
+                                            0,                                                     \
+                                            0,                                                     \
+                                            0,                                                     \
+                                            0,                                                     \
+                                            0)
 
 /* Several Valgrind tools (Memcheck, Massif, Helgrind, DRD) rely on knowing
    when heap blocks are allocated in order to give accurate results.  This
@@ -5434,80 +5286,75 @@ static int
    Ignored if addr == 0.
 */
 #define VALGRIND_MALLOCLIKE_BLOCK(addr, sizeB, rzB, is_zeroed)                                     \
-  VALGRIND_DO_CLIENT_REQUEST_STMT (VG_USERREQ__MALLOCLIKE_BLOCK, addr, sizeB, rzB, is_zeroed, 0)
+  VALGRIND_DO_CLIENT_REQUEST_STMT(VG_USERREQ__MALLOCLIKE_BLOCK, addr, sizeB, rzB, is_zeroed, 0)
 
 /* See the comment for VALGRIND_MALLOCLIKE_BLOCK for details.
    Ignored if addr == 0.
 */
 #define VALGRIND_RESIZEINPLACE_BLOCK(addr, oldSizeB, newSizeB, rzB)                                \
-  VALGRIND_DO_CLIENT_REQUEST_STMT (VG_USERREQ__RESIZEINPLACE_BLOCK,                                \
-                                   addr,                                                           \
-                                   oldSizeB,                                                       \
-                                   newSizeB,                                                       \
-                                   rzB,                                                            \
-                                   0)
+  VALGRIND_DO_CLIENT_REQUEST_STMT(VG_USERREQ__RESIZEINPLACE_BLOCK, addr, oldSizeB, newSizeB, rzB, 0)
 
 /* See the comment for VALGRIND_MALLOCLIKE_BLOCK for details.
    Ignored if addr == 0.
 */
 #define VALGRIND_FREELIKE_BLOCK(addr, rzB)                                                         \
-  VALGRIND_DO_CLIENT_REQUEST_STMT (VG_USERREQ__FREELIKE_BLOCK, addr, rzB, 0, 0, 0)
+  VALGRIND_DO_CLIENT_REQUEST_STMT(VG_USERREQ__FREELIKE_BLOCK, addr, rzB, 0, 0, 0)
 
 /* Create a memory pool. */
 #define VALGRIND_CREATE_MEMPOOL(pool, rzB, is_zeroed)                                              \
-  VALGRIND_DO_CLIENT_REQUEST_STMT (VG_USERREQ__CREATE_MEMPOOL, pool, rzB, is_zeroed, 0, 0)
+  VALGRIND_DO_CLIENT_REQUEST_STMT(VG_USERREQ__CREATE_MEMPOOL, pool, rzB, is_zeroed, 0, 0)
 
 /* Destroy a memory pool. */
 #define VALGRIND_DESTROY_MEMPOOL(pool)                                                             \
-  VALGRIND_DO_CLIENT_REQUEST_STMT (VG_USERREQ__DESTROY_MEMPOOL, pool, 0, 0, 0, 0)
+  VALGRIND_DO_CLIENT_REQUEST_STMT(VG_USERREQ__DESTROY_MEMPOOL, pool, 0, 0, 0, 0)
 
 /* Associate a piece of memory with a memory pool. */
 #define VALGRIND_MEMPOOL_ALLOC(pool, addr, size)                                                   \
-  VALGRIND_DO_CLIENT_REQUEST_STMT (VG_USERREQ__MEMPOOL_ALLOC, pool, addr, size, 0, 0)
+  VALGRIND_DO_CLIENT_REQUEST_STMT(VG_USERREQ__MEMPOOL_ALLOC, pool, addr, size, 0, 0)
 
 /* Disassociate a piece of memory from a memory pool. */
 #define VALGRIND_MEMPOOL_FREE(pool, addr)                                                          \
-  VALGRIND_DO_CLIENT_REQUEST_STMT (VG_USERREQ__MEMPOOL_FREE, pool, addr, 0, 0, 0)
+  VALGRIND_DO_CLIENT_REQUEST_STMT(VG_USERREQ__MEMPOOL_FREE, pool, addr, 0, 0, 0)
 
 /* Disassociate any pieces outside a particular range. */
 #define VALGRIND_MEMPOOL_TRIM(pool, addr, size)                                                    \
-  VALGRIND_DO_CLIENT_REQUEST_STMT (VG_USERREQ__MEMPOOL_TRIM, pool, addr, size, 0, 0)
+  VALGRIND_DO_CLIENT_REQUEST_STMT(VG_USERREQ__MEMPOOL_TRIM, pool, addr, size, 0, 0)
 
 /* Resize and/or move a piece associated with a memory pool. */
 #define VALGRIND_MOVE_MEMPOOL(poolA, poolB)                                                        \
-  VALGRIND_DO_CLIENT_REQUEST_STMT (VG_USERREQ__MOVE_MEMPOOL, poolA, poolB, 0, 0, 0)
+  VALGRIND_DO_CLIENT_REQUEST_STMT(VG_USERREQ__MOVE_MEMPOOL, poolA, poolB, 0, 0, 0)
 
 /* Resize and/or move a piece associated with a memory pool. */
 #define VALGRIND_MEMPOOL_CHANGE(pool, addrA, addrB, size)                                          \
-  VALGRIND_DO_CLIENT_REQUEST_STMT (VG_USERREQ__MEMPOOL_CHANGE, pool, addrA, addrB, size, 0)
+  VALGRIND_DO_CLIENT_REQUEST_STMT(VG_USERREQ__MEMPOOL_CHANGE, pool, addrA, addrB, size, 0)
 
 /* Return 1 if a mempool exists, else 0. */
 #define VALGRIND_MEMPOOL_EXISTS(pool)                                                              \
-  (unsigned)VALGRIND_DO_CLIENT_REQUEST_EXPR (0, VG_USERREQ__MEMPOOL_EXISTS, pool, 0, 0, 0, 0)
+  (unsigned)VALGRIND_DO_CLIENT_REQUEST_EXPR(0, VG_USERREQ__MEMPOOL_EXISTS, pool, 0, 0, 0, 0)
 
 /* Mark a piece of memory as being a stack. Returns a stack id. */
 #define VALGRIND_STACK_REGISTER(start, end)                                                        \
-  (unsigned)VALGRIND_DO_CLIENT_REQUEST_EXPR (0, VG_USERREQ__STACK_REGISTER, start, end, 0, 0, 0)
+  (unsigned)VALGRIND_DO_CLIENT_REQUEST_EXPR(0, VG_USERREQ__STACK_REGISTER, start, end, 0, 0, 0)
 
 /* Unmark the piece of memory associated with a stack id as being a
    stack. */
 #define VALGRIND_STACK_DEREGISTER(id)                                                              \
-  VALGRIND_DO_CLIENT_REQUEST_STMT (VG_USERREQ__STACK_DEREGISTER, id, 0, 0, 0, 0)
+  VALGRIND_DO_CLIENT_REQUEST_STMT(VG_USERREQ__STACK_DEREGISTER, id, 0, 0, 0, 0)
 
 /* Change the start and end address of the stack id. */
 #define VALGRIND_STACK_CHANGE(id, start, end)                                                      \
-  VALGRIND_DO_CLIENT_REQUEST_STMT (VG_USERREQ__STACK_CHANGE, id, start, end, 0, 0)
+  VALGRIND_DO_CLIENT_REQUEST_STMT(VG_USERREQ__STACK_CHANGE, id, start, end, 0, 0)
 
 /* Load PDB debug info for Wine PE image_map. */
 #define VALGRIND_LOAD_PDB_DEBUGINFO(fd, ptr, total_size, delta)                                    \
-  VALGRIND_DO_CLIENT_REQUEST_STMT (VG_USERREQ__LOAD_PDB_DEBUGINFO, fd, ptr, total_size, delta, 0)
+  VALGRIND_DO_CLIENT_REQUEST_STMT(VG_USERREQ__LOAD_PDB_DEBUGINFO, fd, ptr, total_size, delta, 0)
 
 /* Map a code address to a source file name and line number.  buf64
    must point to a 64-byte buffer in the caller's address space.  The
    result will be dumped in there and is guaranteed to be zero
    terminated.  If no info is found, the first byte is set to zero. */
 #define VALGRIND_MAP_IP_TO_SRCLOC(addr, buf64)                                                     \
-  (unsigned)VALGRIND_DO_CLIENT_REQUEST_EXPR (0, VG_USERREQ__MAP_IP_TO_SRCLOC, addr, buf64, 0, 0, 0)
+  (unsigned)VALGRIND_DO_CLIENT_REQUEST_EXPR(0, VG_USERREQ__MAP_IP_TO_SRCLOC, addr, buf64, 0, 0, 0)
 
 /* Disable error reporting for this thread.  Behaves in a stack like
    way, so you can safely call this multiple times provided that
@@ -5518,12 +5365,12 @@ static int
    reporting.  Child threads do not inherit this setting from their
    parents -- they are always created with reporting enabled. */
 #define VALGRIND_DISABLE_ERROR_REPORTING                                                           \
-  VALGRIND_DO_CLIENT_REQUEST_STMT (VG_USERREQ__CHANGE_ERR_DISABLEMENT, 1, 0, 0, 0, 0)
+  VALGRIND_DO_CLIENT_REQUEST_STMT(VG_USERREQ__CHANGE_ERR_DISABLEMENT, 1, 0, 0, 0, 0)
 
 /* Re-enable error reporting, as per comments on
    VALGRIND_DISABLE_ERROR_REPORTING. */
 #define VALGRIND_ENABLE_ERROR_REPORTING                                                            \
-  VALGRIND_DO_CLIENT_REQUEST_STMT (VG_USERREQ__CHANGE_ERR_DISABLEMENT, -1, 0, 0, 0, 0)
+  VALGRIND_DO_CLIENT_REQUEST_STMT(VG_USERREQ__CHANGE_ERR_DISABLEMENT, -1, 0, 0, 0, 0)
 
 /* Execute a monitor command from the client program.
    If a connection is opened with GDB, the output will be sent
@@ -5531,7 +5378,7 @@ static int
    If no connection is opened, output will go to the log output.
    Returns 1 if command not recognised, 0 otherwise. */
 #define VALGRIND_MONITOR_COMMAND(command)                                                          \
-  VALGRIND_DO_CLIENT_REQUEST_EXPR (0, VG_USERREQ__GDB_MONITOR_COMMAND, command, 0, 0, 0, 0)
+  VALGRIND_DO_CLIENT_REQUEST_EXPR(0, VG_USERREQ__GDB_MONITOR_COMMAND, command, 0, 0, 0, 0)
 
 #undef PLAT_x86_darwin
 #undef PLAT_amd64_darwin

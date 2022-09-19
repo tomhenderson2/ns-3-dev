@@ -61,15 +61,15 @@ public:
    * \param ucb the UnicastForwardCallback function
    * \param ecb the ErrorCallback function
    */
-  QueueEntry (Ptr<const Packet> pa = 0,
-              const Ipv4Header& h = Ipv4Header (),
-              UnicastForwardCallback ucb = UnicastForwardCallback (),
-              ErrorCallback ecb = ErrorCallback ())
-      : m_packet (pa),
-        m_header (h),
-        m_ucb (ucb),
-        m_ecb (ecb),
-        m_expire (Seconds (0))
+  QueueEntry(Ptr<const Packet> pa = 0,
+             const Ipv4Header& h = Ipv4Header(),
+             UnicastForwardCallback ucb = UnicastForwardCallback(),
+             ErrorCallback ecb = ErrorCallback())
+      : m_packet(pa),
+        m_header(h),
+        m_ucb(ucb),
+        m_ecb(ecb),
+        m_expire(Seconds(0))
   {
   }
 
@@ -78,11 +78,10 @@ public:
    * \param o QueueEntry to compare
    * \return true if equal
    */
-  bool
-  operator== (const QueueEntry& o) const
+  bool operator==(const QueueEntry& o) const
   {
-    return ((m_packet == o.m_packet) && (m_header.GetDestination () == o.m_header.GetDestination ())
-            && (m_expire == o.m_expire));
+    return ((m_packet == o.m_packet) &&
+            (m_header.GetDestination() == o.m_header.GetDestination()) && (m_expire == o.m_expire));
   }
 
   // Fields
@@ -90,8 +89,7 @@ public:
    * Get unicast forward callback function
    * \returns the unicast forward callback
    */
-  UnicastForwardCallback
-  GetUnicastForwardCallback () const
+  UnicastForwardCallback GetUnicastForwardCallback() const
   {
     return m_ucb;
   }
@@ -100,8 +98,7 @@ public:
    * Set unicast forward callback function
    * \param ucb the unicast forward callback
    */
-  void
-  SetUnicastForwardCallback (UnicastForwardCallback ucb)
+  void SetUnicastForwardCallback(UnicastForwardCallback ucb)
   {
     m_ucb = ucb;
   }
@@ -110,8 +107,7 @@ public:
    * Get error callback function
    * \returns the error callback
    */
-  ErrorCallback
-  GetErrorCallback () const
+  ErrorCallback GetErrorCallback() const
   {
     return m_ecb;
   }
@@ -120,8 +116,7 @@ public:
    * Set error callback function
    * \param ecb the error callback
    */
-  void
-  SetErrorCallback (ErrorCallback ecb)
+  void SetErrorCallback(ErrorCallback ecb)
   {
     m_ecb = ecb;
   }
@@ -130,8 +125,7 @@ public:
    * Get packet
    * \returns the current packet
    */
-  Ptr<const Packet>
-  GetPacket () const
+  Ptr<const Packet> GetPacket() const
   {
     return m_packet;
   }
@@ -140,8 +134,7 @@ public:
    * Set packet
    * \param p The current packet
    */
-  void
-  SetPacket (Ptr<const Packet> p)
+  void SetPacket(Ptr<const Packet> p)
   {
     m_packet = p;
   }
@@ -150,8 +143,7 @@ public:
    * Get IP header
    * \returns the IPv4 header
    */
-  Ipv4Header
-  GetIpv4Header () const
+  Ipv4Header GetIpv4Header() const
   {
     return m_header;
   }
@@ -160,8 +152,7 @@ public:
    * Set IP header
    * \param h The IPv4 header
    */
-  void
-  SetIpv4Header (Ipv4Header h)
+  void SetIpv4Header(Ipv4Header h)
   {
     m_header = h;
   }
@@ -170,20 +161,18 @@ public:
    * Set expire time
    * \param exp
    */
-  void
-  SetExpireTime (Time exp)
+  void SetExpireTime(Time exp)
   {
-    m_expire = exp + Simulator::Now ();
+    m_expire = exp + Simulator::Now();
   }
 
   /**
    * Get expire time
    * \returns the expire time
    */
-  Time
-  GetExpireTime () const
+  Time GetExpireTime() const
   {
-    return m_expire - Simulator::Now ();
+    return m_expire - Simulator::Now();
   }
 
 private:
@@ -211,7 +200,7 @@ class PacketQueue
 {
 public:
   /// Default c-tor
-  PacketQueue ()
+  PacketQueue()
   {
   }
 
@@ -219,7 +208,7 @@ public:
    * Push entry in queue, if there is no entry with the same packet and destination address in
    * queue. \param entry QueueEntry to compare \return true if successful
    */
-  bool Enqueue (QueueEntry& entry);
+  bool Enqueue(QueueEntry& entry);
   /**
    * Return first found (the earliest) entry for given destination
    *
@@ -227,37 +216,36 @@ public:
    * \param entry the queue entry
    * \returns true if successful
    */
-  bool Dequeue (Ipv4Address dst, QueueEntry& entry);
+  bool Dequeue(Ipv4Address dst, QueueEntry& entry);
   /**
    * Remove all packets with destination IP address dst
    * \param dst the destination IP address
    */
-  void DropPacketWithDst (Ipv4Address dst);
+  void DropPacketWithDst(Ipv4Address dst);
   /**
    * Finds whether a packet with destination dst exists in the queue
    * \param dst the destination IP address
    * \returns true if a packet found
    */
-  bool Find (Ipv4Address dst);
+  bool Find(Ipv4Address dst);
   /**
    * Get count of packets with destination dst in the queue
    * \param dst the destination IP address
    * \returns the count
    */
-  uint32_t GetCountForPacketsWithDst (Ipv4Address dst);
+  uint32_t GetCountForPacketsWithDst(Ipv4Address dst);
   /**
    * Get the number of entries
    * \returns the number of entries
    */
-  uint32_t GetSize ();
+  uint32_t GetSize();
 
   // Fields
   /**
    * Get maximum queue length
    * \returns the maximum queue length
    */
-  uint32_t
-  GetMaxQueueLen () const
+  uint32_t GetMaxQueueLen() const
   {
     return m_maxLen;
   }
@@ -266,8 +254,7 @@ public:
    * Set maximum queue length
    * \param len the maximum queue length
    */
-  void
-  SetMaxQueueLen (uint32_t len)
+  void SetMaxQueueLen(uint32_t len)
   {
     m_maxLen = len;
   }
@@ -276,8 +263,7 @@ public:
    * Get maximum packets per destination
    * \returns the maximum packets per destination
    */
-  uint32_t
-  GetMaxPacketsPerDst () const
+  uint32_t GetMaxPacketsPerDst() const
   {
     return m_maxLenPerDst;
   }
@@ -286,8 +272,7 @@ public:
    * Set maximum packets per destination
    * \param len The maximum packets per destination
    */
-  void
-  SetMaxPacketsPerDst (uint32_t len)
+  void SetMaxPacketsPerDst(uint32_t len)
   {
     m_maxLenPerDst = len;
   }
@@ -296,8 +281,7 @@ public:
    * Get queue timeout
    * \returns the queue timeout
    */
-  Time
-  GetQueueTimeout () const
+  Time GetQueueTimeout() const
   {
     return m_queueTimeout;
   }
@@ -306,8 +290,7 @@ public:
    * Set queue timeout
    * \param t The queue timeout
    */
-  void
-  SetQueueTimeout (Time t)
+  void SetQueueTimeout(Time t)
   {
     m_queueTimeout = t;
   }
@@ -315,13 +298,13 @@ public:
 private:
   std::vector<QueueEntry> m_queue; ///< the queue
   /// Remove all expired entries
-  void Purge ();
+  void Purge();
   /**
    * Notify that the packet is dropped from queue due to timeout
    * \param en the queue entry
    * \param reason the reason for the packet drop
    */
-  void Drop (QueueEntry en, std::string reason);
+  void Drop(QueueEntry en, std::string reason);
   /// The maximum number of packets that we allow a routing protocol to buffer.
   uint32_t m_maxLen;
   /// The maximum number of packets that we allow per destination to buffer.

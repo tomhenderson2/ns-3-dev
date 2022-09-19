@@ -78,8 +78,8 @@ namespace ns3
 class HalfDuplexIdealPhy : public SpectrumPhy
 {
 public:
-  HalfDuplexIdealPhy ();
-  virtual ~HalfDuplexIdealPhy ();
+  HalfDuplexIdealPhy();
+  virtual ~HalfDuplexIdealPhy();
 
   /**
    *  PHY states
@@ -95,17 +95,17 @@ public:
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
   // inherited from SpectrumPhy
-  void SetChannel (Ptr<SpectrumChannel> c);
-  void SetMobility (Ptr<MobilityModel> m);
-  void SetDevice (Ptr<NetDevice> d);
-  Ptr<MobilityModel> GetMobility () const;
-  Ptr<NetDevice> GetDevice () const;
-  Ptr<const SpectrumModel> GetRxSpectrumModel () const;
-  Ptr<Object> GetAntenna () const;
-  void StartRx (Ptr<SpectrumSignalParameters> params);
+  void SetChannel(Ptr<SpectrumChannel> c);
+  void SetMobility(Ptr<MobilityModel> m);
+  void SetDevice(Ptr<NetDevice> d);
+  Ptr<MobilityModel> GetMobility() const;
+  Ptr<NetDevice> GetDevice() const;
+  Ptr<const SpectrumModel> GetRxSpectrumModel() const;
+  Ptr<Object> GetAntenna() const;
+  void StartRx(Ptr<SpectrumSignalParameters> params);
 
   /**
    * \brief Set the Power Spectral Density of outgoing signals in power units
@@ -113,14 +113,14 @@ public:
    *
    * @param txPsd Tx Power Spectral Density
    */
-  void SetTxPowerSpectralDensity (Ptr<SpectrumValue> txPsd);
+  void SetTxPowerSpectralDensity(Ptr<SpectrumValue> txPsd);
 
   /**
    * \brief Set the Noise Power Spectral Density in power units
    * (Watt, Pascal...) per Hz.
    * @param noisePsd the Noise Power Spectral Density
    */
-  void SetNoisePowerSpectralDensity (Ptr<const SpectrumValue> noisePsd);
+  void SetNoisePowerSpectralDensity(Ptr<const SpectrumValue> noisePsd);
 
   /**
    * Start a transmission
@@ -131,21 +131,21 @@ public:
    * @return true if an error occurred and the transmission was not
    * started, false otherwise.
    */
-  bool StartTx (Ptr<Packet> p);
+  bool StartTx(Ptr<Packet> p);
 
   /**
    * Set the PHY rate to be used by this PHY.
    *
    * @param rate DataRate
    */
-  void SetRate (DataRate rate);
+  void SetRate(DataRate rate);
 
   /**
    * Get the PHY rate to be used by this PHY.
    *
    * @return the PHY rate used by this PHY.
    */
-  DataRate GetRate () const;
+  DataRate GetRate() const;
 
   /**
    * Set the callback for the end of a TX, as part of the
@@ -153,7 +153,7 @@ public:
    *
    * @param c the callback
    */
-  void SetGenericPhyTxEndCallback (GenericPhyTxEndCallback c);
+  void SetGenericPhyTxEndCallback(GenericPhyTxEndCallback c);
 
   /**
    * Set the callback for the start of RX, as part of the
@@ -161,7 +161,7 @@ public:
    *
    * @param c the callback
    */
-  void SetGenericPhyRxStartCallback (GenericPhyRxStartCallback c);
+  void SetGenericPhyRxStartCallback(GenericPhyRxStartCallback c);
 
   /**
    * set the callback for the end of a RX in error, as part of the
@@ -169,7 +169,7 @@ public:
    *
    * @param c the callback
    */
-  void SetGenericPhyRxEndErrorCallback (GenericPhyRxEndErrorCallback c);
+  void SetGenericPhyRxEndErrorCallback(GenericPhyRxEndErrorCallback c);
 
   /**
    * set the callback for the successful end of a RX, as part of the
@@ -177,35 +177,35 @@ public:
    *
    * @param c the callback
    */
-  void SetGenericPhyRxEndOkCallback (GenericPhyRxEndOkCallback c);
+  void SetGenericPhyRxEndOkCallback(GenericPhyRxEndOkCallback c);
 
   /**
    * set the AntennaModel to be used
    *
    * \param a the Antenna Model
    */
-  void SetAntenna (Ptr<AntennaModel> a);
+  void SetAntenna(Ptr<AntennaModel> a);
 
 private:
-  virtual void DoDispose (void);
+  virtual void DoDispose(void);
 
   /**
    * Change the PHY state
    * \param newState new state
    */
-  void ChangeState (State newState);
+  void ChangeState(State newState);
   /**
    * End the current Tx
    */
-  void EndTx ();
+  void EndTx();
   /**
    * About current Rx
    */
-  void AbortRx ();
+  void AbortRx();
   /**
    * End current Rx
    */
-  void EndRx ();
+  void EndRx();
 
   EventId m_endRxEventId; //!< End Rx event
 

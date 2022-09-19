@@ -45,42 +45,42 @@ public:
    * \param protocol the protocol number
    * \param header the ARP header
    */
-  ArpQueueDiscItem (Ptr<Packet> p, const Address& addr, uint16_t protocol, const ArpHeader& header);
+  ArpQueueDiscItem(Ptr<Packet> p, const Address& addr, uint16_t protocol, const ArpHeader& header);
 
   /** Destructor. */
-  virtual ~ArpQueueDiscItem ();
+  virtual ~ArpQueueDiscItem();
 
   // Delete default constructor, copy constructor and assignment operator to avoid misuse
-  ArpQueueDiscItem () = delete;
-  ArpQueueDiscItem (const ArpQueueDiscItem&) = delete;
-  ArpQueueDiscItem& operator= (const ArpQueueDiscItem&) = delete;
+  ArpQueueDiscItem() = delete;
+  ArpQueueDiscItem(const ArpQueueDiscItem&) = delete;
+  ArpQueueDiscItem& operator=(const ArpQueueDiscItem&) = delete;
 
   /**
    * \return the correct packet size (header plus payload).
    */
-  virtual uint32_t GetSize (void) const;
+  virtual uint32_t GetSize(void) const;
 
   /**
    * \return the header stored in this item..
    */
-  const ArpHeader& GetHeader (void) const;
+  const ArpHeader& GetHeader(void) const;
 
   /**
    * \brief Add the header to the packet
    */
-  virtual void AddHeader (void);
+  virtual void AddHeader(void);
 
   /**
    * \brief Print the item contents.
    * \param os output stream in which the data should be printed.
    */
-  virtual void Print (std::ostream& os) const;
+  virtual void Print(std::ostream& os) const;
 
   /**
    * \brief Inherited from the base class, but we cannot mark ARP packets
    * \return false
    */
-  virtual bool Mark (void);
+  virtual bool Mark(void);
 
   /**
    * \brief Computes the hash of the packet's 5-tuple
@@ -88,7 +88,7 @@ public:
    * \param perturbation hash perturbation value
    * \return the hash of the packet's 5-tuple
    */
-  virtual uint32_t Hash (uint32_t perturbation) const;
+  virtual uint32_t Hash(uint32_t perturbation) const;
 
 private:
   ArpHeader m_header; //!< The ARP header.

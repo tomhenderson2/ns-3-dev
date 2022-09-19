@@ -48,7 +48,7 @@ class LteUeCcmRrcSapProvider
   friend class LteMacSapUser;
 
 public:
-  virtual ~LteUeCcmRrcSapProvider ();
+  virtual ~LteUeCcmRrcSapProvider();
 
   /// LcsConfig structure
   struct LcsConfig
@@ -71,8 +71,10 @@ public:
    * The Logical Channel configurations for each component carrier depend on the
    * algorithm used to split the traffic between the component carriers themself.
    */
-  virtual std::vector<LteUeCcmRrcSapProvider::LcsConfig>
-  AddLc (uint8_t lcId, LteUeCmacSapProvider::LogicalChannelConfig lcConfig, LteMacSapUser* msu) = 0;
+  virtual std::vector<LteUeCcmRrcSapProvider::LcsConfig> AddLc(
+      uint8_t lcId,
+      LteUeCmacSapProvider::LogicalChannelConfig lcConfig,
+      LteMacSapUser* msu) = 0;
 
   /**
    * \brief Remove an existing Logical Channel for a Ue in the LteUeComponentCarrierManager
@@ -80,14 +82,14 @@ public:
    * \return vector of integer the componentCarrierId of the componentCarrier
    *                where the bearer is enabled
    */
-  virtual std::vector<uint16_t> RemoveLc (uint8_t lcid) = 0;
+  virtual std::vector<uint16_t> RemoveLc(uint8_t lcid) = 0;
   /**
    * \brief Reset LC maps
    *
    */
-  virtual void Reset () = 0;
+  virtual void Reset() = 0;
   /// Notify reconfiguration msg function
-  virtual void NotifyConnectionReconfigurationMsg () = 0;
+  virtual void NotifyConnectionReconfigurationMsg() = 0;
 
   /**
    * \brief Add the Signal Bearer for a specific Ue in LteUeComponenCarrierManager
@@ -97,10 +99,9 @@ public:
    * \return the LteMacSapUser of the ComponentCarrierManager
    *
    */
-  virtual LteMacSapUser* ConfigureSignalBearer (uint8_t lcid,
-                                                LteUeCmacSapProvider::LogicalChannelConfig lcConfig,
-                                                LteMacSapUser* msu)
-      = 0;
+  virtual LteMacSapUser* ConfigureSignalBearer(uint8_t lcid,
+                                               LteUeCmacSapProvider::LogicalChannelConfig lcConfig,
+                                               LteMacSapUser* msu) = 0;
 
 }; // end of class LteUeCcmRrcSapProvider
 
@@ -114,67 +115,65 @@ public:
    *
    * \param owner the owner class
    */
-  MemberLteUeCcmRrcSapProvider (C* owner);
+  MemberLteUeCcmRrcSapProvider(C* owner);
 
   // inherited from LteUeCcmRrcSapProvider
-  virtual std::vector<uint16_t> RemoveLc (uint8_t lcid);
-  virtual void Reset ();
-  virtual std::vector<LteUeCcmRrcSapProvider::LcsConfig>
-  AddLc (uint8_t lcId, LteUeCmacSapProvider::LogicalChannelConfig lcConfig, LteMacSapUser* msu);
-  virtual void NotifyConnectionReconfigurationMsg ();
-  virtual LteMacSapUser* ConfigureSignalBearer (uint8_t lcid,
-                                                LteUeCmacSapProvider::LogicalChannelConfig lcConfig,
-                                                LteMacSapUser* msu);
+  virtual std::vector<uint16_t> RemoveLc(uint8_t lcid);
+  virtual void Reset();
+  virtual std::vector<LteUeCcmRrcSapProvider::LcsConfig> AddLc(
+      uint8_t lcId,
+      LteUeCmacSapProvider::LogicalChannelConfig lcConfig,
+      LteMacSapUser* msu);
+  virtual void NotifyConnectionReconfigurationMsg();
+  virtual LteMacSapUser* ConfigureSignalBearer(uint8_t lcid,
+                                               LteUeCmacSapProvider::LogicalChannelConfig lcConfig,
+                                               LteMacSapUser* msu);
 
 private:
   C* m_owner; ///< the owner class
 };
 
 template <class C>
-MemberLteUeCcmRrcSapProvider<C>::MemberLteUeCcmRrcSapProvider (C* owner)
-    : m_owner (owner)
+MemberLteUeCcmRrcSapProvider<C>::MemberLteUeCcmRrcSapProvider(C* owner)
+    : m_owner(owner)
 {
 }
 
 template <class C>
-std::vector<uint16_t>
-MemberLteUeCcmRrcSapProvider<C>::RemoveLc (uint8_t lcid)
+std::vector<uint16_t> MemberLteUeCcmRrcSapProvider<C>::RemoveLc(uint8_t lcid)
 {
-  return m_owner->DoRemoveLc (lcid);
+  return m_owner->DoRemoveLc(lcid);
 }
 
 template <class C>
-void
-MemberLteUeCcmRrcSapProvider<C>::Reset ()
+void MemberLteUeCcmRrcSapProvider<C>::Reset()
 {
-  return m_owner->DoReset ();
+  return m_owner->DoReset();
 }
 
 template <class C>
-std::vector<LteUeCcmRrcSapProvider::LcsConfig>
-MemberLteUeCcmRrcSapProvider<C>::AddLc (uint8_t lcId,
-                                        LteUeCmacSapProvider::LogicalChannelConfig lcConfig,
-                                        LteMacSapUser* msu)
+std::vector<LteUeCcmRrcSapProvider::LcsConfig> MemberLteUeCcmRrcSapProvider<C>::AddLc(
+    uint8_t lcId,
+    LteUeCmacSapProvider::LogicalChannelConfig lcConfig,
+    LteMacSapUser* msu)
 {
-  return m_owner->DoAddLc (lcId, lcConfig, msu);
+  return m_owner->DoAddLc(lcId, lcConfig, msu);
 }
 
 template <class C>
-void
-MemberLteUeCcmRrcSapProvider<C>::NotifyConnectionReconfigurationMsg ()
+void MemberLteUeCcmRrcSapProvider<C>::NotifyConnectionReconfigurationMsg()
 {
-  NS_FATAL_ERROR ("Function should not be called because it is not implemented.");
+  NS_FATAL_ERROR("Function should not be called because it is not implemented.");
   // m_owner->DoNotifyConnectionReconfigurationMsg ();
 }
 
 template <class C>
-LteMacSapUser*
-MemberLteUeCcmRrcSapProvider<C>::ConfigureSignalBearer (
+LteMacSapUser* MemberLteUeCcmRrcSapProvider<C>::ConfigureSignalBearer(
     uint8_t lcid,
     LteUeCmacSapProvider::LogicalChannelConfig lcConfig,
     LteMacSapUser* msu)
 {
-  return m_owner->DoConfigureSignalBearer (lcid, lcConfig, msu);
+  return m_owner->DoConfigureSignalBearer(lcid, lcConfig, msu);
 }
 
 /**
@@ -186,7 +185,7 @@ MemberLteUeCcmRrcSapProvider<C>::ConfigureSignalBearer (
 class LteUeCcmRrcSapUser
 {
 public:
-  virtual ~LteUeCcmRrcSapUser ();
+  virtual ~LteUeCcmRrcSapUser();
 
   /**
    * this function will be used after the RRC notify to ComponentCarrierManager
@@ -194,13 +193,13 @@ public:
    * the method it is called only if the SCc wasn't set up
    * \param componentCarrierList component carrier list
    */
-  virtual void ComponentCarrierEnabling (std::vector<uint8_t> componentCarrierList) = 0;
+  virtual void ComponentCarrierEnabling(std::vector<uint8_t> componentCarrierList) = 0;
   /**
    * \brief Set the number of component carriers
    *
    * \param noOfComponentCarriers The number of component carriers
    */
-  virtual void SetNumberOfComponentCarriers (uint16_t noOfComponentCarriers) = 0;
+  virtual void SetNumberOfComponentCarriers(uint16_t noOfComponentCarriers) = 0;
 
 }; // end of class LteUeCcmRrcSapUser
 
@@ -214,34 +213,33 @@ public:
    *
    * \param owner the owner class
    */
-  MemberLteUeCcmRrcSapUser (C* owner);
+  MemberLteUeCcmRrcSapUser(C* owner);
   // inherited from LteUeCcmRrcSapUser
-  virtual void ComponentCarrierEnabling (std::vector<uint8_t> componentCarrierList);
-  virtual void SetNumberOfComponentCarriers (uint16_t noOfComponentCarriers);
+  virtual void ComponentCarrierEnabling(std::vector<uint8_t> componentCarrierList);
+  virtual void SetNumberOfComponentCarriers(uint16_t noOfComponentCarriers);
 
 private:
   C* m_owner; ///< the owner class
 };
 
 template <class C>
-MemberLteUeCcmRrcSapUser<C>::MemberLteUeCcmRrcSapUser (C* owner)
-    : m_owner (owner)
+MemberLteUeCcmRrcSapUser<C>::MemberLteUeCcmRrcSapUser(C* owner)
+    : m_owner(owner)
 {
 }
 
 template <class C>
-void
-MemberLteUeCcmRrcSapUser<C>::ComponentCarrierEnabling (std::vector<uint8_t> componentCarrierList)
+void MemberLteUeCcmRrcSapUser<C>::ComponentCarrierEnabling(
+    std::vector<uint8_t> componentCarrierList)
 {
-  NS_FATAL_ERROR ("Function should not be called because it is not implemented.");
+  NS_FATAL_ERROR("Function should not be called because it is not implemented.");
   // m_owner->DoComponentCarrierEnabling (componentCarrierList);
 }
 
 template <class C>
-void
-MemberLteUeCcmRrcSapUser<C>::SetNumberOfComponentCarriers (uint16_t noOfComponentCarriers)
+void MemberLteUeCcmRrcSapUser<C>::SetNumberOfComponentCarriers(uint16_t noOfComponentCarriers)
 {
-  m_owner->DoSetNumberOfComponentCarriers (noOfComponentCarriers);
+  m_owner->DoSetNumberOfComponentCarriers(noOfComponentCarriers);
 }
 
 } // end of namespace ns3

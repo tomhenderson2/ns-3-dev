@@ -41,12 +41,12 @@ public:
   /**
    * \brief Create the test
    */
-  PointToPointTest ();
+  PointToPointTest();
 
   /**
    * \brief Run the test
    */
-  virtual void DoRun (void);
+  virtual void DoRun(void);
 
 private:
   Ptr<const Packet> m_recvdPacket; //!< received packet
@@ -57,7 +57,7 @@ private:
    * \param buffer Payload content of the packet.
    * \param size Size of the payload.
    */
-  void SendOnePacket (Ptr<PointToPointNetDevice> device, const uint8_t* buffer, uint32_t size);
+  void SendOnePacket(Ptr<PointToPointNetDevice> device, const uint8_t* buffer, uint32_t size);
   /**
    * \brief Callback function which sets the recvdPacket parameter
    *
@@ -68,75 +68,72 @@ private:
    *
    * \return A boolean indicating packet handled properly.
    */
-  bool RxPacket (Ptr<NetDevice> dev, Ptr<const Packet> pkt, uint16_t mode, const Address& sender);
+  bool RxPacket(Ptr<NetDevice> dev, Ptr<const Packet> pkt, uint16_t mode, const Address& sender);
 };
 
-PointToPointTest::PointToPointTest ()
-    : TestCase ("PointToPoint")
+PointToPointTest::PointToPointTest()
+    : TestCase("PointToPoint")
 {
 }
 
-void
-PointToPointTest::SendOnePacket (Ptr<PointToPointNetDevice> device,
-                                 const uint8_t* buffer,
-                                 uint32_t size)
+void PointToPointTest::SendOnePacket(Ptr<PointToPointNetDevice> device,
+                                     const uint8_t* buffer,
+                                     uint32_t size)
 {
-  Ptr<Packet> p = Create<Packet> (buffer, size);
-  device->Send (p, device->GetBroadcast (), 0x800);
+  Ptr<Packet> p = Create<Packet>(buffer, size);
+  device->Send(p, device->GetBroadcast(), 0x800);
 }
 
-bool
-PointToPointTest::RxPacket (Ptr<NetDevice> dev,
-                            Ptr<const Packet> pkt,
-                            uint16_t mode,
-                            const Address& sender)
+bool PointToPointTest::RxPacket(Ptr<NetDevice> dev,
+                                Ptr<const Packet> pkt,
+                                uint16_t mode,
+                                const Address& sender)
 {
   m_recvdPacket = pkt;
   return true;
 }
 
-void
-PointToPointTest::DoRun (void)
+void PointToPointTest::DoRun(void)
 {
-  Ptr<Node> a = CreateObject<Node> ();
-  Ptr<Node> b = CreateObject<Node> ();
-  Ptr<PointToPointNetDevice> devA = CreateObject<PointToPointNetDevice> ();
-  Ptr<PointToPointNetDevice> devB = CreateObject<PointToPointNetDevice> ();
-  Ptr<PointToPointChannel> channel = CreateObject<PointToPointChannel> ();
+  Ptr<Node> a = CreateObject<Node>();
+  Ptr<Node> b = CreateObject<Node>();
+  Ptr<PointToPointNetDevice> devA = CreateObject<PointToPointNetDevice>();
+  Ptr<PointToPointNetDevice> devB = CreateObject<PointToPointNetDevice>();
+  Ptr<PointToPointChannel> channel = CreateObject<PointToPointChannel>();
 
-  devA->Attach (channel);
-  devA->SetAddress (Mac48Address::Allocate ());
-  devA->SetQueue (CreateObject<DropTailQueue<Packet>> ());
-  devB->Attach (channel);
-  devB->SetAddress (Mac48Address::Allocate ());
-  devB->SetQueue (CreateObject<DropTailQueue<Packet>> ());
+  devA->Attach(channel);
+  devA->SetAddress(Mac48Address::Allocate());
+  devA->SetQueue(CreateObject<DropTailQueue<Packet>>());
+  devB->Attach(channel);
+  devB->SetAddress(Mac48Address::Allocate());
+  devB->SetQueue(CreateObject<DropTailQueue<Packet>>());
 
-  a->AddDevice (devA);
-  b->AddDevice (devB);
+  a->AddDevice(devA);
+  b->AddDevice(devB);
 
-  devB->SetReceiveCallback (MakeCallback (&PointToPointTest::RxPacket, this));
+  devB->SetReceiveCallback(MakeCallback(&PointToPointTest::RxPacket, this));
   uint8_t txBuffer[] = "\"Can you tell me where my country lies?\" \\ said the unifaun to his true "
                        "love's eyes. \\ \"It lies with me!\" cried the Queen of Maybe \\ - for her "
                        "merchandise, he traded in his prize.";
-  size_t txBufferSize = sizeof (txBuffer);
+  size_t txBufferSize = sizeof(txBuffer);
 
-  Simulator::Schedule (Seconds (1.0),
-                       &PointToPointTest::SendOnePacket,
-                       this,
-                       devA,
-                       txBuffer,
-                       txBufferSize);
+  Simulator::Schedule(Seconds(1.0),
+                      &PointToPointTest::SendOnePacket,
+                      this,
+                      devA,
+                      txBuffer,
+                      txBufferSize);
 
-  Simulator::Run ();
+  Simulator::Run();
 
-  NS_TEST_EXPECT_MSG_EQ (m_recvdPacket->GetSize (), txBufferSize, "trivial");
+  NS_TEST_EXPECT_MSG_EQ(m_recvdPacket->GetSize(), txBufferSize, "trivial");
 
   uint8_t rxBuffer[1500]; // As large as the P2P MTU size, assuming that the user didn't change it.
 
-  m_recvdPacket->CopyData (rxBuffer, txBufferSize);
-  NS_TEST_EXPECT_MSG_EQ (memcmp (rxBuffer, txBuffer, txBufferSize), 0, "trivial");
+  m_recvdPacket->CopyData(rxBuffer, txBufferSize);
+  NS_TEST_EXPECT_MSG_EQ(memcmp(rxBuffer, txBuffer, txBufferSize), 0, "trivial");
 
-  Simulator::Destroy ();
+  Simulator::Destroy();
 }
 
 /**
@@ -148,13 +145,13 @@ public:
   /**
    * \brief Constructor
    */
-  PointToPointTestSuite ();
+  PointToPointTestSuite();
 };
 
-PointToPointTestSuite::PointToPointTestSuite ()
-    : TestSuite ("devices-point-to-point", UNIT)
+PointToPointTestSuite::PointToPointTestSuite()
+    : TestSuite("devices-point-to-point", UNIT)
 {
-  AddTestCase (new PointToPointTest, TestCase::QUICK);
+  AddTestCase(new PointToPointTest, TestCase::QUICK);
 }
 
 static PointToPointTestSuite g_pointToPointTestSuite; //!< The testsuite

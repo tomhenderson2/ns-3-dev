@@ -57,37 +57,36 @@ private:
   FlowId m_lastNewFlowId; //!< Last known Flow ID
 
 public:
-  FlowClassifier ();
-  virtual ~FlowClassifier ();
+  FlowClassifier();
+  virtual ~FlowClassifier();
 
   // Delete copy constructor and assignment operator to avoid misuse
-  FlowClassifier (const FlowClassifier&) = delete;
-  FlowClassifier& operator= (const FlowClassifier&) = delete;
+  FlowClassifier(const FlowClassifier&) = delete;
+  FlowClassifier& operator=(const FlowClassifier&) = delete;
 
   /// Serializes the results to an std::ostream in XML format
   /// \param os the output stream
   /// \param indent number of spaces to use as base indentation level
-  virtual void SerializeToXmlStream (std::ostream& os, uint16_t indent) const = 0;
+  virtual void SerializeToXmlStream(std::ostream& os, uint16_t indent) const = 0;
 
 protected:
   /// Returns a new, unique Flow Identifier
   /// \returns a new FlowId
-  FlowId GetNewFlowId ();
+  FlowId GetNewFlowId();
 
   ///
   /// \brief Add a number of spaces for indentation purposes.
   /// \param os The stream to write to.
   /// \param level The number of spaces to add.
-  void Indent (std::ostream& os, uint16_t level) const;
+  void Indent(std::ostream& os, uint16_t level) const;
 };
 
-inline void
-FlowClassifier::Indent (std::ostream& os, uint16_t level) const
+inline void FlowClassifier::Indent(std::ostream& os, uint16_t level) const
 {
   for (uint16_t __xpto = 0; __xpto < level; __xpto++)
-    {
-      os << ' ';
-    }
+  {
+    os << ' ';
+  }
 }
 
 } // namespace ns3

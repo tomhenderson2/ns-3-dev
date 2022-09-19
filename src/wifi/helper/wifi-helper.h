@@ -55,8 +55,8 @@ public:
    *
    * \param nLinks the number of links to configure (>1 only for 11be devices)
    */
-  WifiPhyHelper (uint8_t nLinks = 1);
-  virtual ~WifiPhyHelper ();
+  WifiPhyHelper(uint8_t nLinks = 1);
+  virtual ~WifiPhyHelper();
 
   /**
    * \param node the node on which the PHY object(s) will reside
@@ -67,7 +67,7 @@ public:
    * Subclasses must implement this method to allow the ns3::WifiHelper class
    * to create PHY objects from ns3::WifiHelper::Install.
    */
-  virtual std::vector<Ptr<WifiPhy>> Create (Ptr<Node> node, Ptr<WifiNetDevice> device) const = 0;
+  virtual std::vector<Ptr<WifiPhy>> Create(Ptr<Node> node, Ptr<WifiNetDevice> device) const = 0;
 
   /**
    * \param name the name of the attribute to set
@@ -75,7 +75,7 @@ public:
    *
    * Set an attribute of all the underlying PHY object.
    */
-  void Set (std::string name, const AttributeValue& v);
+  void Set(std::string name, const AttributeValue& v);
 
   /**
    * \param name the name of the attribute to set
@@ -84,7 +84,7 @@ public:
    *
    * Set an attribute of the given underlying PHY object.
    */
-  void Set (uint8_t linkId, std::string name, const AttributeValue& v);
+  void Set(uint8_t linkId, std::string name, const AttributeValue& v);
 
   /**
    * Helper function used to set the interference helper.
@@ -94,7 +94,7 @@ public:
    * \param args A sequence of name-value pairs of the attributes to set.
    */
   template <typename... Args>
-  void SetInterferenceHelper (std::string type, Args&&... args);
+  void SetInterferenceHelper(std::string type, Args&&... args);
 
   /**
    * Helper function used to set the error rate model.
@@ -104,7 +104,7 @@ public:
    * \param args A sequence of name-value pairs of the attributes to set.
    */
   template <typename... Args>
-  void SetErrorRateModel (std::string type, Args&&... args);
+  void SetErrorRateModel(std::string type, Args&&... args);
 
   /**
    * \tparam Args \deduced Template type parameter pack for the sequence of name-value pairs.
@@ -115,7 +115,7 @@ public:
    * Set the error rate model and its attributes to use for the given link when Install is called.
    */
   template <typename... Args>
-  void SetErrorRateModel (uint8_t linkId, std::string type, Args&&... args);
+  void SetErrorRateModel(uint8_t linkId, std::string type, Args&&... args);
 
   /**
    * Helper function used to set the frame capture model.
@@ -125,7 +125,7 @@ public:
    * \param args A sequence of name-value pairs of the attributes to set.
    */
   template <typename... Args>
-  void SetFrameCaptureModel (std::string type, Args&&... args);
+  void SetFrameCaptureModel(std::string type, Args&&... args);
 
   /**
    * \tparam Args \deduced Template type parameter pack for the sequence of name-value pairs.
@@ -137,7 +137,7 @@ public:
    * called.
    */
   template <typename... Args>
-  void SetFrameCaptureModel (uint8_t linkId, std::string type, Args&&... args);
+  void SetFrameCaptureModel(uint8_t linkId, std::string type, Args&&... args);
 
   /**
    * Helper function used to set the preamble detection model.
@@ -147,7 +147,7 @@ public:
    * \param args A sequence of name-value pairs of the attributes to set.
    */
   template <typename... Args>
-  void SetPreambleDetectionModel (std::string type, Args&&... args);
+  void SetPreambleDetectionModel(std::string type, Args&&... args);
 
   /**
    * \tparam Args \deduced Template type parameter pack for the sequence of name-value pairs.
@@ -159,12 +159,12 @@ public:
    * called.
    */
   template <typename... Args>
-  void SetPreambleDetectionModel (uint8_t linkId, std::string type, Args&&... args);
+  void SetPreambleDetectionModel(uint8_t linkId, std::string type, Args&&... args);
 
   /**
    * Disable the preamble detection model on all links.
    */
-  void DisablePreambleDetectionModel ();
+  void DisablePreambleDetectionModel();
 
   /**
    * An enumeration of the pcap data link types (DLTs) which this helper
@@ -175,8 +175,8 @@ public:
   {
     DLT_IEEE802_11 = PcapHelper::DLT_IEEE802_11, /**< IEEE 802.11 Wireless LAN headers on packets */
     DLT_PRISM_HEADER = PcapHelper::DLT_PRISM_HEADER, /**< Include Prism monitor mode information */
-    DLT_IEEE802_11_RADIO
-    = PcapHelper::DLT_IEEE802_11_RADIO /**< Include Radiotap link layer information */
+    DLT_IEEE802_11_RADIO =
+        PcapHelper::DLT_IEEE802_11_RADIO /**< Include Radiotap link layer information */
   };
 
   /**
@@ -188,7 +188,7 @@ public:
    *
    * \param dlt The data link type of the pcap file (and packets) to be used
    */
-  void SetPcapDataLinkType (SupportedPcapDataLinkTypes dlt);
+  void SetPcapDataLinkType(SupportedPcapDataLinkTypes dlt);
 
   /**
    * Get the data link type of PCAP traces to be used.
@@ -197,7 +197,7 @@ public:
    *
    * \returns The data link type of the pcap file (and packets) to be used
    */
-  PcapHelper::DataLinkType GetPcapDataLinkType (void) const;
+  PcapHelper::DataLinkType GetPcapDataLinkType(void) const;
 
 protected:
   /**
@@ -210,12 +210,12 @@ protected:
    *
    * Handle TX pcap.
    */
-  static void PcapSniffTxEvent (Ptr<PcapFileWrapper> file,
-                                Ptr<const Packet> packet,
-                                uint16_t channelFreqMhz,
-                                WifiTxVector txVector,
-                                MpduInfo aMpdu,
-                                uint16_t staId = SU_STA_ID);
+  static void PcapSniffTxEvent(Ptr<PcapFileWrapper> file,
+                               Ptr<const Packet> packet,
+                               uint16_t channelFreqMhz,
+                               WifiTxVector txVector,
+                               MpduInfo aMpdu,
+                               uint16_t staId = SU_STA_ID);
   /**
    * \param file the pcap file wrapper
    * \param packet the packet
@@ -227,13 +227,13 @@ protected:
    *
    * Handle RX pcap.
    */
-  static void PcapSniffRxEvent (Ptr<PcapFileWrapper> file,
-                                Ptr<const Packet> packet,
-                                uint16_t channelFreqMhz,
-                                WifiTxVector txVector,
-                                MpduInfo aMpdu,
-                                SignalNoiseDbm signalNoise,
-                                uint16_t staId = SU_STA_ID);
+  static void PcapSniffRxEvent(Ptr<PcapFileWrapper> file,
+                               Ptr<const Packet> packet,
+                               uint16_t channelFreqMhz,
+                               WifiTxVector txVector,
+                               MpduInfo aMpdu,
+                               SignalNoiseDbm signalNoise,
+                               uint16_t staId = SU_STA_ID);
 
   std::vector<ObjectFactory> m_phy;                    ///< PHY object
   ObjectFactory m_interferenceHelper;                  ///< interference helper
@@ -252,12 +252,12 @@ private:
    * \param aMpdu the A-MPDU information
    * \param staId the STA-ID
    */
-  static void GetRadiotapHeader (RadiotapHeader& header,
-                                 Ptr<Packet> packet,
-                                 uint16_t channelFreqMhz,
-                                 WifiTxVector txVector,
-                                 MpduInfo aMpdu,
-                                 uint16_t staId);
+  static void GetRadiotapHeader(RadiotapHeader& header,
+                                Ptr<Packet> packet,
+                                uint16_t channelFreqMhz,
+                                WifiTxVector txVector,
+                                MpduInfo aMpdu,
+                                uint16_t staId);
 
   /**
    * Get the Radiotap header for a received packet.
@@ -270,13 +270,13 @@ private:
    * \param staId the STA-ID
    * \param signalNoise the rx signal and noise information
    */
-  static void GetRadiotapHeader (RadiotapHeader& header,
-                                 Ptr<Packet> packet,
-                                 uint16_t channelFreqMhz,
-                                 WifiTxVector txVector,
-                                 MpduInfo aMpdu,
-                                 uint16_t staId,
-                                 SignalNoiseDbm signalNoise);
+  static void GetRadiotapHeader(RadiotapHeader& header,
+                                Ptr<Packet> packet,
+                                uint16_t channelFreqMhz,
+                                WifiTxVector txVector,
+                                MpduInfo aMpdu,
+                                uint16_t staId,
+                                SignalNoiseDbm signalNoise);
 
   /**
    * \brief Enable pcap output the indicated net device.
@@ -289,10 +289,10 @@ private:
    * \param promiscuous If true capture all possible packets available at the device.
    * \param explicitFilename Treat the prefix as an explicit filename if true
    */
-  virtual void EnablePcapInternal (std::string prefix,
-                                   Ptr<NetDevice> nd,
-                                   bool promiscuous,
-                                   bool explicitFilename) override;
+  virtual void EnablePcapInternal(std::string prefix,
+                                  Ptr<NetDevice> nd,
+                                  bool promiscuous,
+                                  bool explicitFilename) override;
 
   /**
    * \brief Enable ASCII trace output on the indicated net device.
@@ -305,10 +305,10 @@ private:
    * \param nd Net device for which you want to enable tracing.
    * \param explicitFilename Treat the prefix as an explicit filename if true
    */
-  virtual void EnableAsciiInternal (Ptr<OutputStreamWrapper> stream,
-                                    std::string prefix,
-                                    Ptr<NetDevice> nd,
-                                    bool explicitFilename) override;
+  virtual void EnableAsciiInternal(Ptr<OutputStreamWrapper> stream,
+                                   std::string prefix,
+                                   Ptr<NetDevice> nd,
+                                   bool explicitFilename) override;
 
   PcapHelper::DataLinkType m_pcapDlt; ///< PCAP data link type
 };
@@ -323,7 +323,7 @@ private:
 class WifiHelper
 {
 public:
-  virtual ~WifiHelper ();
+  virtual ~WifiHelper();
 
   /**
    * Create a Wifi helper in an empty state: all its parameters
@@ -333,7 +333,7 @@ public:
    * and both objects using their default attribute values.
    * By default, configure MAC and PHY for 802.11a.
    */
-  WifiHelper ();
+  WifiHelper();
 
   /**
    * Helper function used to set the station manager
@@ -343,7 +343,7 @@ public:
    * \param args A sequence of name-value pairs of the attributes to set.
    */
   template <typename... Args>
-  void SetRemoteStationManager (std::string type, Args&&... args);
+  void SetRemoteStationManager(std::string type, Args&&... args);
 
   /**
    * Helper function used to set the OBSS-PD algorithm
@@ -353,10 +353,10 @@ public:
    * \param args A sequence of name-value pairs of the attributes to set.
    */
   template <typename... Args>
-  void SetObssPdAlgorithm (std::string type, Args&&... args);
+  void SetObssPdAlgorithm(std::string type, Args&&... args);
 
   /// Callback invoked to determine the MAC queue selected for a given packet
-  typedef std::function<std::size_t (Ptr<QueueItem>)> SelectQueueCallback;
+  typedef std::function<std::size_t(Ptr<QueueItem>)> SelectQueueCallback;
 
   /**
    * \param f the select queue callback
@@ -364,7 +364,7 @@ public:
    * Set the select queue callback to set on the NetDevice queue interface aggregated
    * to the WifiNetDevice, in case WifiMac with QoS enabled is used
    */
-  void SetSelectQueueCallback (SelectQueueCallback f);
+  void SetSelectQueueCallback(SelectQueueCallback f);
 
   /**
    * Disable flow control only if you know what you are doing. By disabling
@@ -374,7 +374,7 @@ public:
    * as every packet enqueued to the traffic control layer queue disc will
    * be immediately dequeued.
    */
-  void DisableFlowControl (void);
+  void DisableFlowControl(void);
 
   /**
    * \param phy the PHY helper to create PHY objects
@@ -383,34 +383,37 @@ public:
    * \param last upper bound on the set of nodes on which a wifi device must be created
    * \returns a device container which contains all the devices created by this method.
    */
-  NetDeviceContainer virtual Install (const WifiPhyHelper& phy,
-                                      const WifiMacHelper& mac,
-                                      NodeContainer::Iterator first,
-                                      NodeContainer::Iterator last) const;
+  NetDeviceContainer virtual Install(const WifiPhyHelper& phy,
+                                     const WifiMacHelper& mac,
+                                     NodeContainer::Iterator first,
+                                     NodeContainer::Iterator last) const;
   /**
    * \param phy the PHY helper to create PHY objects
    * \param mac the MAC helper to create MAC objects
    * \param c the set of nodes on which a wifi device must be created
    * \returns a device container which contains all the devices created by this method.
    */
-  virtual NetDeviceContainer
-  Install (const WifiPhyHelper& phy, const WifiMacHelper& mac, NodeContainer c) const;
+  virtual NetDeviceContainer Install(const WifiPhyHelper& phy,
+                                     const WifiMacHelper& mac,
+                                     NodeContainer c) const;
   /**
    * \param phy the PHY helper to create PHY objects
    * \param mac the MAC helper to create MAC objects
    * \param node the node on which a wifi device must be created
    * \returns a device container which contains all the devices created by this method.
    */
-  virtual NetDeviceContainer
-  Install (const WifiPhyHelper& phy, const WifiMacHelper& mac, Ptr<Node> node) const;
+  virtual NetDeviceContainer Install(const WifiPhyHelper& phy,
+                                     const WifiMacHelper& mac,
+                                     Ptr<Node> node) const;
   /**
    * \param phy the PHY helper to create PHY objects
    * \param mac the MAC helper to create MAC objects
    * \param nodeName the name of node on which a wifi device must be created
    * \returns a device container which contains all the devices created by this method.
    */
-  virtual NetDeviceContainer
-  Install (const WifiPhyHelper& phy, const WifiMacHelper& mac, std::string nodeName) const;
+  virtual NetDeviceContainer Install(const WifiPhyHelper& phy,
+                                     const WifiMacHelper& mac,
+                                     std::string nodeName) const;
   /**
    * \param standard the standard to configure during installation
    *
@@ -435,7 +438,7 @@ public:
    * \sa WifiMac::ConfigureStandard
    * \sa Config::Set
    */
-  virtual void SetStandard (WifiStandard standard);
+  virtual void SetStandard(WifiStandard standard);
 
   /**
    * Helper function used to configure the HT options listed as attributes of
@@ -445,7 +448,7 @@ public:
    * \param args A sequence of name-value pairs of the attributes to set.
    */
   template <typename... Args>
-  void ConfigHtOptions (Args&&... args);
+  void ConfigHtOptions(Args&&... args);
 
   /**
    * Helper function used to configure the VHT options listed as attributes of
@@ -455,7 +458,7 @@ public:
    * \param args A sequence of name-value pairs of the attributes to set.
    */
   template <typename... Args>
-  void ConfigVhtOptions (Args&&... args);
+  void ConfigVhtOptions(Args&&... args);
 
   /**
    * Helper function used to configure the HE options listed as attributes of
@@ -465,7 +468,7 @@ public:
    * \param args A sequence of name-value pairs of the attributes to set.
    */
   template <typename... Args>
-  void ConfigHeOptions (Args&&... args);
+  void ConfigHeOptions(Args&&... args);
 
   /**
    * Helper function used to configure the EHT options listed as attributes of
@@ -475,12 +478,12 @@ public:
    * \param args A sequence of name-value pairs of the attributes to set.
    */
   template <typename... Args>
-  void ConfigEhtOptions (Args&&... args);
+  void ConfigEhtOptions(Args&&... args);
 
   /**
    * Helper to enable all WifiNetDevice log components with one statement
    */
-  static void EnableLogComponents (void);
+  static void EnableLogComponents(void);
 
   /**
    * Assign a fixed random variable stream number to the random variables
@@ -496,7 +499,7 @@ public:
    * \param stream first stream index to use
    * \return the number of stream indices assigned by this helper
    */
-  int64_t AssignStreams (NetDeviceContainer c, int64_t stream);
+  int64_t AssignStreams(NetDeviceContainer c, int64_t stream);
 
 protected:
   ObjectFactory m_stationManager;            ///< station manager
@@ -520,109 +523,96 @@ namespace ns3
 {
 
 template <typename... Args>
-void
-WifiPhyHelper::SetInterferenceHelper (std::string type, Args&&... args)
+void WifiPhyHelper::SetInterferenceHelper(std::string type, Args&&... args)
 {
-  m_interferenceHelper.SetTypeId (type);
-  m_interferenceHelper.Set (args...);
+  m_interferenceHelper.SetTypeId(type);
+  m_interferenceHelper.Set(args...);
 }
 
 template <typename... Args>
-void
-WifiPhyHelper::SetErrorRateModel (std::string type, Args&&... args)
+void WifiPhyHelper::SetErrorRateModel(std::string type, Args&&... args)
 {
-  for (uint8_t linkId = 0; linkId < m_phy.size (); linkId++)
-    {
-      SetErrorRateModel (linkId, type, std::forward<Args> (args)...);
-    }
+  for (uint8_t linkId = 0; linkId < m_phy.size(); linkId++)
+  {
+    SetErrorRateModel(linkId, type, std::forward<Args>(args)...);
+  }
 }
 
 template <typename... Args>
-void
-WifiPhyHelper::SetErrorRateModel (uint8_t linkId, std::string type, Args&&... args)
+void WifiPhyHelper::SetErrorRateModel(uint8_t linkId, std::string type, Args&&... args)
 {
-  m_errorRateModel.at (linkId).SetTypeId (type);
-  m_errorRateModel.at (linkId).Set (args...);
+  m_errorRateModel.at(linkId).SetTypeId(type);
+  m_errorRateModel.at(linkId).Set(args...);
 }
 
 template <typename... Args>
-void
-WifiPhyHelper::SetFrameCaptureModel (std::string type, Args&&... args)
+void WifiPhyHelper::SetFrameCaptureModel(std::string type, Args&&... args)
 {
-  for (uint8_t linkId = 0; linkId < m_phy.size (); linkId++)
-    {
-      SetFrameCaptureModel (linkId, type, std::forward<Args> (args)...);
-    }
+  for (uint8_t linkId = 0; linkId < m_phy.size(); linkId++)
+  {
+    SetFrameCaptureModel(linkId, type, std::forward<Args>(args)...);
+  }
 }
 
 template <typename... Args>
-void
-WifiPhyHelper::SetFrameCaptureModel (uint8_t linkId, std::string type, Args&&... args)
+void WifiPhyHelper::SetFrameCaptureModel(uint8_t linkId, std::string type, Args&&... args)
 {
-  m_frameCaptureModel.at (linkId).SetTypeId (type);
-  m_frameCaptureModel.at (linkId).Set (args...);
+  m_frameCaptureModel.at(linkId).SetTypeId(type);
+  m_frameCaptureModel.at(linkId).Set(args...);
 }
 
 template <typename... Args>
-void
-WifiPhyHelper::SetPreambleDetectionModel (std::string type, Args&&... args)
+void WifiPhyHelper::SetPreambleDetectionModel(std::string type, Args&&... args)
 {
-  for (uint8_t linkId = 0; linkId < m_phy.size (); linkId++)
-    {
-      SetPreambleDetectionModel (linkId, type, std::forward<Args> (args)...);
-    }
+  for (uint8_t linkId = 0; linkId < m_phy.size(); linkId++)
+  {
+    SetPreambleDetectionModel(linkId, type, std::forward<Args>(args)...);
+  }
 }
 
 template <typename... Args>
-void
-WifiPhyHelper::SetPreambleDetectionModel (uint8_t linkId, std::string type, Args&&... args)
+void WifiPhyHelper::SetPreambleDetectionModel(uint8_t linkId, std::string type, Args&&... args)
 {
-  m_preambleDetectionModel.at (linkId).SetTypeId (type);
-  m_preambleDetectionModel.at (linkId).Set (args...);
+  m_preambleDetectionModel.at(linkId).SetTypeId(type);
+  m_preambleDetectionModel.at(linkId).Set(args...);
 }
 
 template <typename... Args>
-void
-WifiHelper::SetRemoteStationManager (std::string type, Args&&... args)
+void WifiHelper::SetRemoteStationManager(std::string type, Args&&... args)
 {
-  m_stationManager.SetTypeId (type);
-  m_stationManager.Set (args...);
+  m_stationManager.SetTypeId(type);
+  m_stationManager.Set(args...);
 }
 
 template <typename... Args>
-void
-WifiHelper::SetObssPdAlgorithm (std::string type, Args&&... args)
+void WifiHelper::SetObssPdAlgorithm(std::string type, Args&&... args)
 {
-  m_obssPdAlgorithm.SetTypeId (type);
-  m_obssPdAlgorithm.Set (args...);
+  m_obssPdAlgorithm.SetTypeId(type);
+  m_obssPdAlgorithm.Set(args...);
 }
 
 template <typename... Args>
-void
-WifiHelper::ConfigHtOptions (Args&&... args)
+void WifiHelper::ConfigHtOptions(Args&&... args)
 {
-  m_htConfig.Set (args...);
+  m_htConfig.Set(args...);
 }
 
 template <typename... Args>
-void
-WifiHelper::ConfigVhtOptions (Args&&... args)
+void WifiHelper::ConfigVhtOptions(Args&&... args)
 {
-  m_vhtConfig.Set (args...);
+  m_vhtConfig.Set(args...);
 }
 
 template <typename... Args>
-void
-WifiHelper::ConfigHeOptions (Args&&... args)
+void WifiHelper::ConfigHeOptions(Args&&... args)
 {
-  m_heConfig.Set (args...);
+  m_heConfig.Set(args...);
 }
 
 template <typename... Args>
-void
-WifiHelper::ConfigEhtOptions (Args&&... args)
+void WifiHelper::ConfigEhtOptions(Args&&... args)
 {
-  m_ehtConfig.Set (args...);
+  m_ehtConfig.Set(args...);
 }
 
 } // namespace ns3

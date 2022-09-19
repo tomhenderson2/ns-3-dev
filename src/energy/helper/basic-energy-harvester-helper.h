@@ -37,13 +37,13 @@ namespace ns3
 class BasicEnergyHarvesterHelper : public EnergyHarvesterHelper
 {
 public:
-  BasicEnergyHarvesterHelper ();
-  ~BasicEnergyHarvesterHelper ();
+  BasicEnergyHarvesterHelper();
+  ~BasicEnergyHarvesterHelper();
 
-  void Set (std::string name, const AttributeValue& v);
+  void Set(std::string name, const AttributeValue& v);
 
 private:
-  virtual Ptr<EnergyHarvester> DoInstall (Ptr<EnergySource> source) const;
+  virtual Ptr<EnergyHarvester> DoInstall(Ptr<EnergySource> source) const;
 
 private:
   ObjectFactory m_basicEnergyHarvester; //!< Energy source factory

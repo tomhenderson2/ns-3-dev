@@ -52,12 +52,12 @@ public:
    * \param thrRefUl UL reference throughput
    * \param errorModelEnabled indicates whether the error model is enabled
    */
-  LenaTdBetFfMacSchedulerTestCase1 (uint16_t nUser,
-                                    double dist,
-                                    double thrRefDl,
-                                    double thrRefUl,
-                                    bool errorModelEnabled);
-  virtual ~LenaTdBetFfMacSchedulerTestCase1 ();
+  LenaTdBetFfMacSchedulerTestCase1(uint16_t nUser,
+                                   double dist,
+                                   double thrRefDl,
+                                   double thrRefUl,
+                                   bool errorModelEnabled);
+  virtual ~LenaTdBetFfMacSchedulerTestCase1();
 
 private:
   /**
@@ -66,8 +66,8 @@ private:
    * \param dist the distnace between UE nodes and eNodeB
    * \returns the name string
    */
-  static std::string BuildNameString (uint16_t nUser, double dist);
-  virtual void DoRun (void);
+  static std::string BuildNameString(uint16_t nUser, double dist);
+  virtual void DoRun(void);
   uint16_t m_nUser;         ///< number of UE nodes
   double m_dist;            ///< the distance between UE nodes and eNodeB
   double m_thrRefDl;        ///< the DL throughput reference
@@ -92,11 +92,11 @@ public:
    * \param estThrTdBetUl UL reference throughput
    * \param errorModelEnabled indicates whether the error model is enabled
    */
-  LenaTdBetFfMacSchedulerTestCase2 (std::vector<double> dist,
-                                    std::vector<uint32_t> achievableRateDl,
-                                    std::vector<uint32_t> estThrTdBetUl,
-                                    bool errorModelEnabled);
-  virtual ~LenaTdBetFfMacSchedulerTestCase2 ();
+  LenaTdBetFfMacSchedulerTestCase2(std::vector<double> dist,
+                                   std::vector<uint32_t> achievableRateDl,
+                                   std::vector<uint32_t> estThrTdBetUl,
+                                   bool errorModelEnabled);
+  virtual ~LenaTdBetFfMacSchedulerTestCase2();
 
 private:
   /**
@@ -105,8 +105,8 @@ private:
    * \param dist the distance between nodes
    * \returns the name string
    */
-  static std::string BuildNameString (uint16_t nUser, std::vector<double> dist);
-  virtual void DoRun (void);
+  static std::string BuildNameString(uint16_t nUser, std::vector<double> dist);
+  virtual void DoRun(void);
   uint16_t m_nUser;                         ///< number of UE nodes
   std::vector<double> m_dist;               ///< the distance between nodes
   std::vector<uint32_t> m_achievableRateDl; ///< DL achievable rate
@@ -123,7 +123,7 @@ private:
 class LenaTestTdBetFfMacSchedulerSuite : public TestSuite
 {
 public:
-  LenaTestTdBetFfMacSchedulerSuite ();
+  LenaTestTdBetFfMacSchedulerSuite();
 };
 
 #endif /* LENA_TEST_TDBET_FF_MAC_SCHEDULER_H */

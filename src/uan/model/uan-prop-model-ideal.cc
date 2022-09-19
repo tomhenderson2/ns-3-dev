@@ -27,42 +27,38 @@
 namespace ns3
 {
 
-NS_OBJECT_ENSURE_REGISTERED (UanPropModelIdeal);
+NS_OBJECT_ENSURE_REGISTERED(UanPropModelIdeal);
 
-UanPropModelIdeal::UanPropModelIdeal ()
+UanPropModelIdeal::UanPropModelIdeal()
 {
 }
 
-UanPropModelIdeal::~UanPropModelIdeal ()
+UanPropModelIdeal::~UanPropModelIdeal()
 {
 }
 
-TypeId
-UanPropModelIdeal::GetTypeId (void)
+TypeId UanPropModelIdeal::GetTypeId(void)
 {
-  static TypeId tid = TypeId ("ns3::UanPropModelIdeal")
-                          .SetParent<UanPropModel> ()
-                          .SetGroupName ("Uan")
-                          .AddConstructor<UanPropModelIdeal> ();
+  static TypeId tid = TypeId("ns3::UanPropModelIdeal")
+                          .SetParent<UanPropModel>()
+                          .SetGroupName("Uan")
+                          .AddConstructor<UanPropModelIdeal>();
   return tid;
 }
 
-double
-UanPropModelIdeal::GetPathLossDb (Ptr<MobilityModel> a, Ptr<MobilityModel> b, UanTxMode mode)
+double UanPropModelIdeal::GetPathLossDb(Ptr<MobilityModel> a, Ptr<MobilityModel> b, UanTxMode mode)
 {
   return 0;
 }
 
-UanPdp
-UanPropModelIdeal::GetPdp (Ptr<MobilityModel> a, Ptr<MobilityModel> b, UanTxMode mode)
+UanPdp UanPropModelIdeal::GetPdp(Ptr<MobilityModel> a, Ptr<MobilityModel> b, UanTxMode mode)
 {
-  return UanPdp::CreateImpulsePdp ();
+  return UanPdp::CreateImpulsePdp();
 }
 
-Time
-UanPropModelIdeal::GetDelay (Ptr<MobilityModel> a, Ptr<MobilityModel> b, UanTxMode mode)
+Time UanPropModelIdeal::GetDelay(Ptr<MobilityModel> a, Ptr<MobilityModel> b, UanTxMode mode)
 {
-  return Seconds (a->GetDistanceFrom (b) / 1500.0);
+  return Seconds(a->GetDistanceFrom(b) / 1500.0);
 }
 
 } // namespace ns3

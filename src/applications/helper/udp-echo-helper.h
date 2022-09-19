@@ -45,7 +45,7 @@ public:
    *
    * \param port The port the server will wait on for incoming packets
    */
-  UdpEchoServerHelper (uint16_t port);
+  UdpEchoServerHelper(uint16_t port);
 
   /**
    * Record an attribute to be set in each Application after it is is created.
@@ -53,7 +53,7 @@ public:
    * \param name the name of the attribute to set
    * \param value the value of the attribute to set
    */
-  void SetAttribute (std::string name, const AttributeValue& value);
+  void SetAttribute(std::string name, const AttributeValue& value);
 
   /**
    * Create a UdpEchoServerApplication on the specified Node.
@@ -63,7 +63,7 @@ public:
    *
    * \returns An ApplicationContainer holding the Application created,
    */
-  ApplicationContainer Install (Ptr<Node> node) const;
+  ApplicationContainer Install(Ptr<Node> node) const;
 
   /**
    * Create a UdpEchoServerApplication on specified node
@@ -74,7 +74,7 @@ public:
    *
    * \returns An ApplicationContainer holding the Application created.
    */
-  ApplicationContainer Install (std::string nodeName) const;
+  ApplicationContainer Install(std::string nodeName) const;
 
   /**
    * \param c The nodes on which to create the Applications.  The nodes
@@ -86,7 +86,7 @@ public:
    * \returns The applications created, one Application per Node in the
    *          NodeContainer.
    */
-  ApplicationContainer Install (NodeContainer c) const;
+  ApplicationContainer Install(NodeContainer c) const;
 
 private:
   /**
@@ -96,7 +96,7 @@ private:
    * \param node The node on which an UdpEchoServer will be installed.
    * \returns Ptr to the application installed.
    */
-  Ptr<Application> InstallPriv (Ptr<Node> node) const;
+  Ptr<Application> InstallPriv(Ptr<Node> node) const;
 
   ObjectFactory m_factory; //!< Object factory.
 };
@@ -116,7 +116,7 @@ public:
    * \param ip The IP address of the remote udp echo server
    * \param port The port number of the remote udp echo server
    */
-  UdpEchoClientHelper (Address ip, uint16_t port);
+  UdpEchoClientHelper(Address ip, uint16_t port);
   /**
    * Create UdpEchoClientHelper which will make life easier for people trying
    * to set up simulations with echos. Use this variant with addresses that do
@@ -124,7 +124,7 @@ public:
    *
    * \param addr The address of the remote udp echo server
    */
-  UdpEchoClientHelper (Address addr);
+  UdpEchoClientHelper(Address addr);
 
   /**
    * Record an attribute to be set in each Application after it is is created.
@@ -132,7 +132,7 @@ public:
    * \param name the name of the attribute to set
    * \param value the value of the attribute to set
    */
-  void SetAttribute (std::string name, const AttributeValue& value);
+  void SetAttribute(std::string name, const AttributeValue& value);
 
   /**
    * Given a pointer to a UdpEchoClient application, set the data fill of the
@@ -146,7 +146,7 @@ public:
    * \param app Smart pointer to the application (real type must be UdpEchoClient).
    * \param fill The string to use as the actual echo data bytes.
    */
-  void SetFill (Ptr<Application> app, std::string fill);
+  void SetFill(Ptr<Application> app, std::string fill);
 
   /**
    * Given a pointer to a UdpEchoClient application, set the data fill of the
@@ -163,7 +163,7 @@ public:
    * \param fill The byte to be repeated in constructing the packet data..
    * \param dataLength The desired length of the resulting echo packet data.
    */
-  void SetFill (Ptr<Application> app, uint8_t fill, uint32_t dataLength);
+  void SetFill(Ptr<Application> app, uint8_t fill, uint32_t dataLength);
 
   /**
    * Given a pointer to a UdpEchoClient application, set the data fill of the
@@ -183,7 +183,7 @@ public:
    * \param fillLength The number of bytes in the provided fill pattern.
    * \param dataLength The desired length of the final echo data.
    */
-  void SetFill (Ptr<Application> app, uint8_t* fill, uint32_t fillLength, uint32_t dataLength);
+  void SetFill(Ptr<Application> app, uint8_t* fill, uint32_t fillLength, uint32_t dataLength);
 
   /**
    * Create a udp echo client application on the specified node.  The Node
@@ -194,7 +194,7 @@ public:
    * \returns An ApplicationContainer that holds a Ptr<Application> to the
    *          application created
    */
-  ApplicationContainer Install (Ptr<Node> node) const;
+  ApplicationContainer Install(Ptr<Node> node) const;
 
   /**
    * Create a udp echo client application on the specified node.  The Node
@@ -206,7 +206,7 @@ public:
    * \returns An ApplicationContainer that holds a Ptr<Application> to the
    *          application created
    */
-  ApplicationContainer Install (std::string nodeName) const;
+  ApplicationContainer Install(std::string nodeName) const;
 
   /**
    * \param c the nodes
@@ -215,7 +215,7 @@ public:
    *
    * \returns the applications created, one application per input node.
    */
-  ApplicationContainer Install (NodeContainer c) const;
+  ApplicationContainer Install(NodeContainer c) const;
 
 private:
   /**
@@ -225,7 +225,7 @@ private:
    * \param node The node on which an UdpEchoClient will be installed.
    * \returns Ptr to the application installed.
    */
-  Ptr<Application> InstallPriv (Ptr<Node> node) const;
+  Ptr<Application> InstallPriv(Ptr<Node> node) const;
   ObjectFactory m_factory; //!< Object factory.
 };
 

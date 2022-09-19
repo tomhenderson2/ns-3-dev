@@ -38,47 +38,47 @@ namespace ns3
 class BeaconPayloadHeader : public Header
 {
 public:
-  BeaconPayloadHeader ();
+  BeaconPayloadHeader();
   /**
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
-  TypeId GetInstanceTypeId (void) const;
-  uint32_t GetSerializedSize (void) const;
-  virtual void Serialize (Buffer::Iterator start) const;
-  uint32_t Deserialize (Buffer::Iterator start);
-  void Print (std::ostream& os) const;
+  static TypeId GetTypeId(void);
+  TypeId GetInstanceTypeId(void) const;
+  uint32_t GetSerializedSize(void) const;
+  virtual void Serialize(Buffer::Iterator start) const;
+  uint32_t Deserialize(Buffer::Iterator start);
+  void Print(std::ostream& os) const;
   /**
    * Set the superframe specification field to the beacon payload header.
    * \param sfrmField The superframe specification field
    */
-  void SetSuperframeSpecField (SuperframeField sfrmField);
+  void SetSuperframeSpecField(SuperframeField sfrmField);
   /**
    * Set the superframe Guaranteed Time Slot (GTS) fields to the beacon payload header.
    * \param gtsFields The GTS fields.
    */
-  void SetGtsFields (GtsFields gtsFields);
+  void SetGtsFields(GtsFields gtsFields);
   /**
    * Set the superframe Pending Address fields to the beacon payload header.
    * \param pndAddrFields The Pending Address fields.
    */
-  void SetPndAddrFields (PendingAddrFields pndAddrFields);
+  void SetPndAddrFields(PendingAddrFields pndAddrFields);
   /**
    * Get the superframe specification field from the beacon payload header.
    * \return The superframe specification field
    */
-  SuperframeField GetSuperframeSpecField (void) const;
+  SuperframeField GetSuperframeSpecField(void) const;
   /**
    * Get the Guaranteed Time Slots (GTS) fields from the beacon payload header.
    * \return The GTS fields.
    */
-  GtsFields GetGtsFields (void) const;
+  GtsFields GetGtsFields(void) const;
   /**
    * Get the pending address fields from the beacon payload header.
    * \return The Pending Address fields.
    */
-  PendingAddrFields GetPndAddrFields (void) const;
+  PendingAddrFields GetPndAddrFields(void) const;
 
 private:
   /**
@@ -132,63 +132,63 @@ public:
     ACCESS_DENIED = 0x02  //!< PAN access denied
   };
 
-  CommandPayloadHeader (void);
+  CommandPayloadHeader(void);
   /**
    * Constructor
    * \param macCmd the command type of this command header
    */
-  CommandPayloadHeader (enum MacCommand macCmd);
+  CommandPayloadHeader(enum MacCommand macCmd);
   /**
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
-  TypeId GetInstanceTypeId (void) const;
-  uint32_t GetSerializedSize (void) const;
-  virtual void Serialize (Buffer::Iterator start) const;
-  uint32_t Deserialize (Buffer::Iterator start);
-  void Print (std::ostream& os) const;
+  static TypeId GetTypeId(void);
+  TypeId GetInstanceTypeId(void) const;
+  uint32_t GetSerializedSize(void) const;
+  virtual void Serialize(Buffer::Iterator start) const;
+  uint32_t Deserialize(Buffer::Iterator start);
+  void Print(std::ostream& os) const;
 
   /**
    * Set the command frame type
    * \param macCmd the command frame type
    */
-  void SetCommandFrameType (MacCommand macCmd);
+  void SetCommandFrameType(MacCommand macCmd);
   /**
    * Set the Capability Information Field to the command payload header (Association Request
    * Command). \param cap The capability Information field
    */
-  void SetCapabilityField (CapabilityField cap);
+  void SetCapabilityField(CapabilityField cap);
   /**
    * Set the Short Address Assigned by the coordinator (Association Response Command).
    * \param shortAddr The short address assigned by the coordinator
    */
-  void SetShortAddr (Mac16Address shortAddr);
+  void SetShortAddr(Mac16Address shortAddr);
   /**
    * Set status resulting from the association attempt (Association Response Command).
    * \param status The status resulting from the association attempt
    */
-  void SetAssociationStatus (AssocStatus status);
+  void SetAssociationStatus(AssocStatus status);
   /**
    * Get the Short address assigned by the coordinator (Association Response Command).
    * \return The Mac16Address assigned by the coordinator
    */
-  Mac16Address GetShortAddr (void) const;
+  Mac16Address GetShortAddr(void) const;
   /**
    * Get the status resulting from an association request (Association Response Command).
    * \return The resulting status from an association request
    */
-  AssocStatus GetAssociationStatus (void) const;
+  AssocStatus GetAssociationStatus(void) const;
   /**
    * Get the command frame type ID
    * \return The command type ID from the command payload header
    */
-  MacCommand GetCommandFrameType (void) const;
+  MacCommand GetCommandFrameType(void) const;
   /**
    * Get the Capability Information Field from the command payload header. (Association Request
    * Command) \return The Capability Information Field
    */
-  CapabilityField GetCapabilityField (void) const;
+  CapabilityField GetCapabilityField(void) const;
 
 private:
   MacCommand m_cmdFrameId; //!< The command Frame Identifier

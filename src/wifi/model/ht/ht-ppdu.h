@@ -52,81 +52,81 @@ public:
   class HtSigHeader : public Header
   {
   public:
-    HtSigHeader ();
-    virtual ~HtSigHeader ();
+    HtSigHeader();
+    virtual ~HtSigHeader();
 
     /**
      * \brief Get the type ID.
      * \return the object TypeId
      */
-    static TypeId GetTypeId (void);
+    static TypeId GetTypeId(void);
 
-    TypeId GetInstanceTypeId (void) const override;
-    void Print (std::ostream& os) const override;
-    uint32_t GetSerializedSize (void) const override;
-    void Serialize (Buffer::Iterator start) const override;
-    uint32_t Deserialize (Buffer::Iterator start) override;
+    TypeId GetInstanceTypeId(void) const override;
+    void Print(std::ostream& os) const override;
+    uint32_t GetSerializedSize(void) const override;
+    void Serialize(Buffer::Iterator start) const override;
+    uint32_t Deserialize(Buffer::Iterator start) override;
 
     /**
      * Fill the MCS field of HT-SIG.
      *
      * \param mcs the MCS field of HT-SIG
      */
-    void SetMcs (uint8_t mcs);
+    void SetMcs(uint8_t mcs);
     /**
      * Return the MCS field of HT-SIG.
      *
      * \return the MCS field of HT-SIG
      */
-    uint8_t GetMcs (void) const;
+    uint8_t GetMcs(void) const;
     /**
      * Fill the channel width field of HT-SIG (in MHz).
      *
      * \param channelWidth the channel width (in MHz)
      */
-    void SetChannelWidth (uint16_t channelWidth);
+    void SetChannelWidth(uint16_t channelWidth);
     /**
      * Return the channel width (in MHz).
      *
      * \return the channel width (in MHz)
      */
-    uint16_t GetChannelWidth (void) const;
+    uint16_t GetChannelWidth(void) const;
     /**
      * Fill the aggregation field of HT-SIG.
      *
      * \param aggregation whether the PSDU contains A-MPDU or not
      */
-    void SetAggregation (bool aggregation);
+    void SetAggregation(bool aggregation);
     /**
      * Return the aggregation field of HT-SIG.
      *
      * \return the aggregation field of HT-SIG
      */
-    bool GetAggregation (void) const;
+    bool GetAggregation(void) const;
     /**
      * Fill the short guard interval field of HT-SIG.
      *
      * \param sgi whether short guard interval is used or not
      */
-    void SetShortGuardInterval (bool sgi);
+    void SetShortGuardInterval(bool sgi);
     /**
      * Return the short guard interval field of HT-SIG.
      *
      * \return the short guard interval field of HT-SIG
      */
-    bool GetShortGuardInterval (void) const;
+    bool GetShortGuardInterval(void) const;
     /**
      * Fill the HT length field of HT-SIG (in bytes).
      *
      * \param length the HT length field of HT-SIG (in bytes)
      */
-    void SetHtLength (uint16_t length);
+    void SetHtLength(uint16_t length);
     /**
      * Return the HT length field of HT-SIG (in bytes).
      *
      * \return the HT length field of HT-SIG (in bytes)
      */
-    uint16_t GetHtLength (void) const;
+    uint16_t GetHtLength(void) const;
 
   private:
     uint8_t m_mcs;         ///< Modulation and Coding Scheme index
@@ -146,22 +146,22 @@ public:
    * \param band the WifiPhyBand used for the transmission of this PPDU
    * \param uid the unique ID of this PPDU
    */
-  HtPpdu (Ptr<const WifiPsdu> psdu,
-          const WifiTxVector& txVector,
-          uint16_t txCenterFreq,
-          Time ppduDuration,
-          WifiPhyBand band,
-          uint64_t uid);
+  HtPpdu(Ptr<const WifiPsdu> psdu,
+         const WifiTxVector& txVector,
+         uint16_t txCenterFreq,
+         Time ppduDuration,
+         WifiPhyBand band,
+         uint64_t uid);
   /**
    * Destructor for HtPpdu.
    */
-  virtual ~HtPpdu ();
+  virtual ~HtPpdu();
 
-  Time GetTxDuration (void) const override;
-  Ptr<WifiPpdu> Copy (void) const override;
+  Time GetTxDuration(void) const override;
+  Ptr<WifiPpdu> Copy(void) const override;
 
 private:
-  WifiTxVector DoGetTxVector (void) const override;
+  WifiTxVector DoGetTxVector(void) const override;
 
   HtSigHeader m_htSig; //!< the HT-SIG PHY header
 };                     // class HtPpdu

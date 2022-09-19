@@ -89,15 +89,15 @@ public:
     DENSITY_HIGH
   };
 
-  TvSpectrumTransmitterHelper ();          //!< Default constructor
-  virtual ~TvSpectrumTransmitterHelper (); //!< Destructor
+  TvSpectrumTransmitterHelper();          //!< Default constructor
+  virtual ~TvSpectrumTransmitterHelper(); //!< Destructor
 
   /**
    * Set the spectrum channel for the device(s) to transmit on
    *
    * @param c a pointer to the spectrum channel
    */
-  void SetChannel (Ptr<SpectrumChannel> c);
+  void SetChannel(Ptr<SpectrumChannel> c);
 
   /**
    * Set attribute for each TvSpectrumTransmitter instance to be created
@@ -105,7 +105,7 @@ public:
    * @param name the name of the attribute to set
    * @param val the value of the attribute to set
    */
-  void SetAttribute (std::string name, const AttributeValue& val);
+  void SetAttribute(std::string name, const AttributeValue& val);
 
   /**
    * Set up and start the TV Transmitter's transmission on the spectrum channel.
@@ -122,7 +122,7 @@ public:
    * @return a device container which contains all the devices created by this
    * method
    */
-  NetDeviceContainer Install (NodeContainer nodes);
+  NetDeviceContainer Install(NodeContainer nodes);
 
   /**
    * Set up and start the TV Transmitter's transmission on the spectrum channel.
@@ -144,7 +144,7 @@ public:
    * @return a device container which contains all the devices created by this
    * method
    */
-  NetDeviceContainer Install (NodeContainer nodes, Region region, uint16_t channelNumber);
+  NetDeviceContainer Install(NodeContainer nodes, Region region, uint16_t channelNumber);
 
   /**
    * Set up and start the TV Transmitter's transmission on the spectrum channel.
@@ -170,7 +170,7 @@ public:
    * @return a device container which contains all the devices created by this
    * method
    */
-  NetDeviceContainer InstallAdjacent (NodeContainer nodes);
+  NetDeviceContainer InstallAdjacent(NodeContainer nodes);
 
   /**
    * Set up and start the TV Transmitter's transmission on the spectrum channel.
@@ -199,7 +199,7 @@ public:
    * @return a device container which contains all the devices created by this
    * method
    */
-  NetDeviceContainer InstallAdjacent (NodeContainer nodes, Region region, uint16_t channelNumber);
+  NetDeviceContainer InstallAdjacent(NodeContainer nodes, Region region, uint16_t channelNumber);
 
   /**
    * Assigns the stream number for the uniform random number generator to use
@@ -207,7 +207,7 @@ public:
    * @param streamNum first stream index to use
    * @return the number of stream indices assigned by this helper
    */
-  int64_t AssignStreams (int64_t streamNum);
+  int64_t AssignStreams(int64_t streamNum);
 
   /**
    * Generates and installs (starts transmission on the spectrum channel) a
@@ -243,12 +243,12 @@ public:
    * transmitters can be generated (all transmitters are less than or equal to
    * this distance from the origin, relative to points being on earth's surface)
    */
-  void CreateRegionalTvTransmitters (Region region,
-                                     Density density,
-                                     double originLatitude,
-                                     double originLongitude,
-                                     double maxAltitude,
-                                     double maxRadius);
+  void CreateRegionalTvTransmitters(Region region,
+                                    Density density,
+                                    double originLatitude,
+                                    double originLongitude,
+                                    double maxAltitude,
+                                    double maxRadius);
 
 private:
   Ptr<SpectrumChannel> m_channel; //!< Pointer to spectrum channel object
@@ -270,9 +270,9 @@ private:
    * @return a list containing the indices in startFrequencies that transmitters
    * will be created for
    */
-  std::list<int> GenerateRegionalTransmitterIndices (const double startFrequencies[],
-                                                     const int startFrequenciesLength,
-                                                     Density density);
+  std::list<int> GenerateRegionalTransmitterIndices(const double startFrequencies[],
+                                                    const int startFrequenciesLength,
+                                                    Density density);
 
   /**
    * Randomly generates the number of TV transmitters to be created based on
@@ -297,7 +297,7 @@ private:
    *
    * @return the number of TV transmitters that will be created
    */
-  int GetRandomNumTransmitters (Density density, uint32_t numChannels);
+  int GetRandomNumTransmitters(Density density, uint32_t numChannels);
 
   /**
    * Installs each randomly generated regional TV transmitter
@@ -310,9 +310,9 @@ private:
    * (x, y, z location) of each TV transmitter to be generated; this is
    * returned from RandGeographicCoordsAroundPoint()
    */
-  void InstallRandomRegionalTransmitters (Region region,
-                                          std::list<int> transmitterIndicesToCreate,
-                                          std::list<Vector> transmitterLocations);
+  void InstallRandomRegionalTransmitters(Region region,
+                                         std::list<int> transmitterIndicesToCreate,
+                                         std::list<Vector> transmitterLocations);
 
   ObjectFactory m_factory;              //!< Object factory for attribute setting
   Ptr<UniformRandomVariable> m_uniRand; //!< Object to generate uniform random numbers

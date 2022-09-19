@@ -44,7 +44,7 @@ namespace ns3
 class TapBridgeFdReader : public FdReader
 {
 private:
-  FdReader::Data DoRead (void);
+  FdReader::Data DoRead(void);
 };
 
 class Node;
@@ -113,7 +113,7 @@ public:
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
   /**
    * Enumeration of the operating modes supported in the class.
@@ -127,8 +127,8 @@ public:
     USE_BRIDGE,      /**< ns-3 uses a pre-created tap, and bridges to a bridging net device */
   };
 
-  TapBridge ();
-  virtual ~TapBridge ();
+  TapBridge();
+  virtual ~TapBridge();
 
   /**
    * \brief Get the bridged net device.
@@ -137,7 +137,7 @@ public:
    *
    * \returns the bridged net device.
    */
-  Ptr<NetDevice> GetBridgedNetDevice (void);
+  Ptr<NetDevice> GetBridgedNetDevice(void);
 
   /**
    * \brief Set the ns-3 net device to bridge.
@@ -151,7 +151,7 @@ public:
    * an IP address assigned to it before the simulation is run.  This address
    * will be used to set the hardware address of the host Linux device.
    */
-  void SetBridgedNetDevice (Ptr<NetDevice> bridgedDevice);
+  void SetBridgedNetDevice(Ptr<NetDevice> bridgedDevice);
 
   /**
    * \brief Set a start time for the device.
@@ -165,7 +165,7 @@ public:
    *
    * \param tStart the start time
    */
-  void Start (Time tStart);
+  void Start(Time tStart);
 
   /**
    * Set a stop time for the device.
@@ -174,53 +174,53 @@ public:
    *
    * \see TapBridge::Start
    */
-  void Stop (Time tStop);
+  void Stop(Time tStop);
 
   /**
    * Set the operating mode of this device.
    *
    * \param mode The operating mode of this device.
    */
-  void SetMode (TapBridge::Mode mode);
+  void SetMode(TapBridge::Mode mode);
 
   /**
    * Get the operating mode of this device.
    *
    * \returns The operating mode of this device.
    */
-  TapBridge::Mode GetMode (void);
+  TapBridge::Mode GetMode(void);
 
   //
   // The following methods are inherited from NetDevice base class and are
   // documented there.
   //
-  virtual void SetIfIndex (const uint32_t index);
-  virtual uint32_t GetIfIndex (void) const;
-  virtual Ptr<Channel> GetChannel (void) const;
-  virtual void SetAddress (Address address);
-  virtual Address GetAddress (void) const;
-  virtual bool SetMtu (const uint16_t mtu);
-  virtual uint16_t GetMtu (void) const;
-  virtual bool IsLinkUp (void) const;
-  virtual void AddLinkChangeCallback (Callback<void> callback);
-  virtual bool IsBroadcast (void) const;
-  virtual Address GetBroadcast (void) const;
-  virtual bool IsMulticast (void) const;
-  virtual Address GetMulticast (Ipv4Address multicastGroup) const;
-  virtual bool IsPointToPoint (void) const;
-  virtual bool IsBridge (void) const;
-  virtual bool Send (Ptr<Packet> packet, const Address& dest, uint16_t protocolNumber);
-  virtual bool SendFrom (Ptr<Packet> packet,
-                         const Address& source,
-                         const Address& dest,
-                         uint16_t protocolNumber);
-  virtual Ptr<Node> GetNode (void) const;
-  virtual void SetNode (Ptr<Node> node);
-  virtual bool NeedsArp (void) const;
-  virtual void SetReceiveCallback (NetDevice::ReceiveCallback cb);
-  virtual void SetPromiscReceiveCallback (NetDevice::PromiscReceiveCallback cb);
-  virtual bool SupportsSendFrom () const;
-  virtual Address GetMulticast (Ipv6Address addr) const;
+  virtual void SetIfIndex(const uint32_t index);
+  virtual uint32_t GetIfIndex(void) const;
+  virtual Ptr<Channel> GetChannel(void) const;
+  virtual void SetAddress(Address address);
+  virtual Address GetAddress(void) const;
+  virtual bool SetMtu(const uint16_t mtu);
+  virtual uint16_t GetMtu(void) const;
+  virtual bool IsLinkUp(void) const;
+  virtual void AddLinkChangeCallback(Callback<void> callback);
+  virtual bool IsBroadcast(void) const;
+  virtual Address GetBroadcast(void) const;
+  virtual bool IsMulticast(void) const;
+  virtual Address GetMulticast(Ipv4Address multicastGroup) const;
+  virtual bool IsPointToPoint(void) const;
+  virtual bool IsBridge(void) const;
+  virtual bool Send(Ptr<Packet> packet, const Address& dest, uint16_t protocolNumber);
+  virtual bool SendFrom(Ptr<Packet> packet,
+                        const Address& source,
+                        const Address& dest,
+                        uint16_t protocolNumber);
+  virtual Ptr<Node> GetNode(void) const;
+  virtual void SetNode(Ptr<Node> node);
+  virtual bool NeedsArp(void) const;
+  virtual void SetReceiveCallback(NetDevice::ReceiveCallback cb);
+  virtual void SetPromiscReceiveCallback(NetDevice::PromiscReceiveCallback cb);
+  virtual bool SupportsSendFrom() const;
+  virtual Address GetMulticast(Ipv6Address addr) const;
 
 protected:
   /**
@@ -229,7 +229,7 @@ protected:
    * running as root.  If this method returns, we'll have a socket waiting
    * for us in m_sock that we can use to talk to the tap device.
    */
-  virtual void DoDispose (void);
+  virtual void DoDispose(void);
 
   /**
    * Receives a packet from a bridged Device
@@ -241,12 +241,12 @@ protected:
    * \param packetType the packet type (e.g., host, broadcast, etc.)
    * \returns true on success
    */
-  bool ReceiveFromBridgedDevice (Ptr<NetDevice> device,
-                                 Ptr<const Packet> packet,
-                                 uint16_t protocol,
-                                 const Address& src,
-                                 const Address& dst,
-                                 PacketType packetType);
+  bool ReceiveFromBridgedDevice(Ptr<NetDevice> device,
+                                Ptr<const Packet> packet,
+                                uint16_t protocol,
+                                const Address& src,
+                                const Address& dst,
+                                PacketType packetType);
 
   /**
    * Receives a packet from a bridged Device
@@ -256,10 +256,10 @@ protected:
    * \param src the packet source
    * \returns true on success
    */
-  bool DiscardFromBridgedDevice (Ptr<NetDevice> device,
-                                 Ptr<const Packet> packet,
-                                 uint16_t protocol,
-                                 const Address& src);
+  bool DiscardFromBridgedDevice(Ptr<NetDevice> device,
+                                Ptr<const Packet> packet,
+                                uint16_t protocol,
+                                const Address& src);
 
 private:
   /**
@@ -268,24 +268,24 @@ private:
    * running as root.  If this method returns, we'll have a socket waiting
    * for us in m_sock that we can use to talk to the tap device.
    */
-  void CreateTap (void);
+  void CreateTap(void);
 
   /**
    * Spin up the device
    */
-  void StartTapDevice (void);
+  void StartTapDevice(void);
 
   /**
    * Tear down the device
    */
-  void StopTapDevice (void);
+  void StopTapDevice(void);
 
   /**
    * Callback to process packets that are read
    * \param buf input buffer
    * \param len input buffer length
    */
-  void ReadCallback (uint8_t* buf, ssize_t len);
+  void ReadCallback(uint8_t* buf, ssize_t len);
 
   /**
    * Forward a packet received from the tap device to the bridged ns-3
@@ -295,7 +295,7 @@ private:
    *            received from the host.
    * \param len The length of the buffer.
    */
-  void ForwardToBridgedDevice (uint8_t* buf, ssize_t len);
+  void ForwardToBridgedDevice(uint8_t* buf, ssize_t len);
 
   /**
    * The host we are bridged to is in the evil real world.  Do some sanity
@@ -316,12 +316,12 @@ private:
    *               length interpretation (802.3 framing).
    * \returns the packet, or null if the packet has been filtered.
    */
-  Ptr<Packet> Filter (Ptr<Packet> packet, Address* src, Address* dst, uint16_t* type);
+  Ptr<Packet> Filter(Ptr<Packet> packet, Address* src, Address* dst, uint16_t* type);
 
   /**
    * Notifies that the link is up and ready.
    */
-  void NotifyLinkUp (void);
+  void NotifyLinkUp(void);
 
   /**
    * Callback used to hook the standard packet receive callback of the TapBridge

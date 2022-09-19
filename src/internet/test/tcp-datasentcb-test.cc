@@ -25,7 +25,7 @@
 
 using namespace ns3;
 
-NS_LOG_COMPONENT_DEFINE ("TcpDatSentCbTest");
+NS_LOG_COMPONENT_DEFINE("TcpDatSentCbTest");
 
 /**
  * \ingroup internet-test
@@ -41,52 +41,49 @@ public:
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
-  TcpSocketHalfAck ()
-      : TcpSocketMsgBase ()
+  TcpSocketHalfAck()
+      : TcpSocketMsgBase()
   {
   }
 
 protected:
-  virtual Ptr<TcpSocketBase> Fork ();
-  virtual void ReceivedData (Ptr<Packet> packet, const TcpHeader& tcpHeader);
+  virtual Ptr<TcpSocketBase> Fork();
+  virtual void ReceivedData(Ptr<Packet> packet, const TcpHeader& tcpHeader);
 };
 
-NS_OBJECT_ENSURE_REGISTERED (TcpSocketHalfAck);
+NS_OBJECT_ENSURE_REGISTERED(TcpSocketHalfAck);
 
-TypeId
-TcpSocketHalfAck::GetTypeId (void)
+TypeId TcpSocketHalfAck::GetTypeId(void)
 {
-  static TypeId tid = TypeId ("ns3::TcpSocketHalfAck")
-                          .SetParent<TcpSocketMsgBase> ()
-                          .SetGroupName ("Internet")
-                          .AddConstructor<TcpSocketHalfAck> ();
+  static TypeId tid = TypeId("ns3::TcpSocketHalfAck")
+                          .SetParent<TcpSocketMsgBase>()
+                          .SetGroupName("Internet")
+                          .AddConstructor<TcpSocketHalfAck>();
   return tid;
 }
 
-Ptr<TcpSocketBase>
-TcpSocketHalfAck::Fork (void)
+Ptr<TcpSocketBase> TcpSocketHalfAck::Fork(void)
 {
-  return CopyObject<TcpSocketHalfAck> (this);
+  return CopyObject<TcpSocketHalfAck>(this);
 }
 
-void
-TcpSocketHalfAck::ReceivedData (Ptr<Packet> packet, const TcpHeader& tcpHeader)
+void TcpSocketHalfAck::ReceivedData(Ptr<Packet> packet, const TcpHeader& tcpHeader)
 {
-  NS_LOG_FUNCTION (this << packet << tcpHeader);
+  NS_LOG_FUNCTION(this << packet << tcpHeader);
   static uint32_t times = 1;
 
-  Ptr<Packet> halved = packet->Copy ();
+  Ptr<Packet> halved = packet->Copy();
 
   if (times % 2 == 0)
-    {
-      halved->RemoveAtEnd (packet->GetSize () / 2);
-    }
+  {
+    halved->RemoveAtEnd(packet->GetSize() / 2);
+  }
 
   times++;
 
-  TcpSocketMsgBase::ReceivedData (halved, tcpHeader);
+  TcpSocketMsgBase::ReceivedData(halved, tcpHeader);
 }
 
 /**
@@ -110,20 +107,20 @@ public:
    * \param size Packet size.
    * \param packets Number of packets.
    */
-  TcpDataSentCbTestCase (const std::string& desc, uint32_t size, uint32_t packets)
-      : TcpGeneralTest (desc),
-        m_pktSize (size),
-        m_pktCount (packets),
-        m_notifiedData (0)
+  TcpDataSentCbTestCase(const std::string& desc, uint32_t size, uint32_t packets)
+      : TcpGeneralTest(desc),
+        m_pktSize(size),
+        m_pktCount(packets),
+        m_notifiedData(0)
   {
   }
 
 protected:
-  virtual Ptr<TcpSocketMsgBase> CreateReceiverSocket (Ptr<Node> node);
+  virtual Ptr<TcpSocketMsgBase> CreateReceiverSocket(Ptr<Node> node);
 
-  virtual void DataSent (uint32_t size, SocketWho who);
-  virtual void ConfigureEnvironment ();
-  virtual void FinalChecks ();
+  virtual void DataSent(uint32_t size, SocketWho who);
+  virtual void ConfigureEnvironment();
+  virtual void FinalChecks();
 
 private:
   uint32_t m_pktSize;      //!< Packet size.
@@ -131,36 +128,32 @@ private:
   uint32_t m_notifiedData; //!< Amount of data notified.
 };
 
-void
-TcpDataSentCbTestCase::ConfigureEnvironment ()
+void TcpDataSentCbTestCase::ConfigureEnvironment()
 {
-  TcpGeneralTest::ConfigureEnvironment ();
-  SetAppPktCount (m_pktCount);
-  SetAppPktSize (m_pktSize);
+  TcpGeneralTest::ConfigureEnvironment();
+  SetAppPktCount(m_pktCount);
+  SetAppPktSize(m_pktSize);
 }
 
-void
-TcpDataSentCbTestCase::DataSent (uint32_t size, SocketWho who)
+void TcpDataSentCbTestCase::DataSent(uint32_t size, SocketWho who)
 {
-  NS_LOG_FUNCTION (this << who << size);
+  NS_LOG_FUNCTION(this << who << size);
 
   m_notifiedData += size;
 }
 
-void
-TcpDataSentCbTestCase::FinalChecks ()
+void TcpDataSentCbTestCase::FinalChecks()
 {
-  NS_TEST_ASSERT_MSG_EQ (m_notifiedData,
-                         GetPktSize () * GetPktCount (),
-                         "Notified more data than application sent");
+  NS_TEST_ASSERT_MSG_EQ(m_notifiedData,
+                        GetPktSize() * GetPktCount(),
+                        "Notified more data than application sent");
 }
 
-Ptr<TcpSocketMsgBase>
-TcpDataSentCbTestCase::CreateReceiverSocket (Ptr<Node> node)
+Ptr<TcpSocketMsgBase> TcpDataSentCbTestCase::CreateReceiverSocket(Ptr<Node> node)
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
 
-  return CreateSocket (node, TcpSocketHalfAck::GetTypeId (), m_congControlTypeId);
+  return CreateSocket(node, TcpSocketHalfAck::GetTypeId(), m_congControlTypeId);
 }
 
 /**
@@ -172,19 +165,19 @@ TcpDataSentCbTestCase::CreateReceiverSocket (Ptr<Node> node)
 class TcpDataSentCbTestSuite : public TestSuite
 {
 public:
-  TcpDataSentCbTestSuite ()
-      : TestSuite ("tcp-datasentcb", UNIT)
+  TcpDataSentCbTestSuite()
+      : TestSuite("tcp-datasentcb", UNIT)
   {
-    AddTestCase (new TcpDataSentCbTestCase ("Check the data sent callback", 500, 10),
-                 TestCase::QUICK);
-    AddTestCase (new TcpDataSentCbTestCase ("Check the data sent callback", 100, 100),
-                 TestCase::QUICK);
-    AddTestCase (new TcpDataSentCbTestCase ("Check the data sent callback", 1000, 50),
-                 TestCase::QUICK);
-    AddTestCase (new TcpDataSentCbTestCase ("Check the data sent callback", 855, 18),
-                 TestCase::QUICK);
-    AddTestCase (new TcpDataSentCbTestCase ("Check the data sent callback", 1243, 59),
-                 TestCase::QUICK);
+    AddTestCase(new TcpDataSentCbTestCase("Check the data sent callback", 500, 10),
+                TestCase::QUICK);
+    AddTestCase(new TcpDataSentCbTestCase("Check the data sent callback", 100, 100),
+                TestCase::QUICK);
+    AddTestCase(new TcpDataSentCbTestCase("Check the data sent callback", 1000, 50),
+                TestCase::QUICK);
+    AddTestCase(new TcpDataSentCbTestCase("Check the data sent callback", 855, 18),
+                TestCase::QUICK);
+    AddTestCase(new TcpDataSentCbTestCase("Check the data sent callback", 1243, 59),
+                TestCase::QUICK);
   }
 };
 

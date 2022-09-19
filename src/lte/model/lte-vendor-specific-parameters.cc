@@ -24,19 +24,18 @@
 namespace ns3
 {
 
-NS_LOG_COMPONENT_DEFINE ("LteVendorSpecificParameters");
+NS_LOG_COMPONENT_DEFINE("LteVendorSpecificParameters");
 
-SrsCqiRntiVsp::SrsCqiRntiVsp (uint16_t rnti)
-    : m_rnti (rnti)
+SrsCqiRntiVsp::SrsCqiRntiVsp(uint16_t rnti)
+    : m_rnti(rnti)
 {
 }
 
-SrsCqiRntiVsp::~SrsCqiRntiVsp ()
+SrsCqiRntiVsp::~SrsCqiRntiVsp()
 {
 }
 
-uint16_t
-SrsCqiRntiVsp::GetRnti ()
+uint16_t SrsCqiRntiVsp::GetRnti()
 {
   return (m_rnti);
 }

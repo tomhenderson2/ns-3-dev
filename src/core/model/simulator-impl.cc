@@ -30,14 +30,13 @@
 namespace ns3
 {
 
-NS_LOG_COMPONENT_DEFINE ("SimulatorImpl");
+NS_LOG_COMPONENT_DEFINE("SimulatorImpl");
 
-NS_OBJECT_ENSURE_REGISTERED (SimulatorImpl);
+NS_OBJECT_ENSURE_REGISTERED(SimulatorImpl);
 
-TypeId
-SimulatorImpl::GetTypeId (void)
+TypeId SimulatorImpl::GetTypeId(void)
 {
-  static TypeId tid = TypeId ("ns3::SimulatorImpl").SetParent<Object> ().SetGroupName ("Core");
+  static TypeId tid = TypeId("ns3::SimulatorImpl").SetParent<Object>().SetGroupName("Core");
   return tid;
 }
 

@@ -43,14 +43,14 @@ namespace ns3
 class LteCcmMacSapProvider
 {
 public:
-  virtual ~LteCcmMacSapProvider ();
+  virtual ~LteCcmMacSapProvider();
 
   /**
    * \brief Add the Buffer Status Report to the list.
    * \param bsr LteEnbComponentCarrierManager used this function to
    *  send back an uplink BSR to some of the MAC instances
    */
-  virtual void ReportMacCeToScheduler (MacCeListElement_s bsr) = 0;
+  virtual void ReportMacCeToScheduler(MacCeListElement_s bsr) = 0;
 
   /**
    * \brief Report SR to the right scheduler
@@ -58,7 +58,7 @@ public:
    *
    * \see LteCcmMacSapUser::UlReceiveSr
    */
-  virtual void ReportSrToScheduler (uint16_t rnti) = 0;
+  virtual void ReportSrToScheduler(uint16_t rnti) = 0;
 
 }; // end of class LteCcmMacSapProvider
 
@@ -76,14 +76,14 @@ public:
 class LteCcmMacSapUser : public LteMacSapUser
 {
 public:
-  virtual ~LteCcmMacSapUser ();
+  virtual ~LteCcmMacSapUser();
   /**
    * \brief When the Primary Component carrier receive a buffer status report
    *  it is sent to the CCM.
    * \param bsr Buffer Status Report received from a Ue
    * \param componentCarrierId
    */
-  virtual void UlReceiveMacCe (MacCeListElement_s bsr, uint8_t componentCarrierId) = 0;
+  virtual void UlReceiveMacCe(MacCeListElement_s bsr, uint8_t componentCarrierId) = 0;
 
   /**
    * \brief The MAC received a SR
@@ -97,14 +97,14 @@ public:
    * that, we limit the function to the only thing that the module have in
    * common: the RNTI.
    */
-  virtual void UlReceiveSr (uint16_t rnti, uint8_t componentCarrierId) = 0;
+  virtual void UlReceiveSr(uint16_t rnti, uint8_t componentCarrierId) = 0;
 
   /**
    * \brief Notifies component carrier manager about physical resource block occupancy
    * \param prbOccupancy The physical resource block occupancy
    * \param componentCarrierId The component carrier id
    */
-  virtual void NotifyPrbOccupancy (double prbOccupancy, uint8_t componentCarrierId) = 0;
+  virtual void NotifyPrbOccupancy(double prbOccupancy, uint8_t componentCarrierId) = 0;
 
 }; // end of class LteCcmMacSapUser
 
@@ -118,33 +118,31 @@ public:
    *
    * \param owner the owner class
    */
-  MemberLteCcmMacSapProvider (C* owner);
+  MemberLteCcmMacSapProvider(C* owner);
   // inherited from LteCcmRrcSapProvider
-  virtual void ReportMacCeToScheduler (MacCeListElement_s bsr) override;
-  virtual void ReportSrToScheduler (uint16_t rnti) override;
+  virtual void ReportMacCeToScheduler(MacCeListElement_s bsr) override;
+  virtual void ReportSrToScheduler(uint16_t rnti) override;
 
 private:
   C* m_owner; ///< the owner class
 };
 
 template <class C>
-MemberLteCcmMacSapProvider<C>::MemberLteCcmMacSapProvider (C* owner)
-    : m_owner (owner)
+MemberLteCcmMacSapProvider<C>::MemberLteCcmMacSapProvider(C* owner)
+    : m_owner(owner)
 {
 }
 
 template <class C>
-void
-MemberLteCcmMacSapProvider<C>::ReportMacCeToScheduler (MacCeListElement_s bsr)
+void MemberLteCcmMacSapProvider<C>::ReportMacCeToScheduler(MacCeListElement_s bsr)
 {
-  m_owner->DoReportMacCeToScheduler (bsr);
+  m_owner->DoReportMacCeToScheduler(bsr);
 }
 
 template <class C>
-void
-MemberLteCcmMacSapProvider<C>::ReportSrToScheduler (uint16_t rnti)
+void MemberLteCcmMacSapProvider<C>::ReportSrToScheduler(uint16_t rnti)
 {
-  m_owner->DoReportSrToScheduler (rnti);
+  m_owner->DoReportSrToScheduler(rnti);
 }
 
 /// MemberLteCcmMacSapUser class
@@ -157,66 +155,61 @@ public:
    *
    * \param owner the owner class
    */
-  MemberLteCcmMacSapUser (C* owner);
+  MemberLteCcmMacSapUser(C* owner);
   // inherited from LteCcmRrcSapUser
-  virtual void UlReceiveMacCe (MacCeListElement_s bsr, uint8_t componentCarrierId);
-  virtual void UlReceiveSr (uint16_t rnti, uint8_t componentCarrierId);
-  virtual void NotifyPrbOccupancy (double prbOccupancy, uint8_t componentCarrierId);
+  virtual void UlReceiveMacCe(MacCeListElement_s bsr, uint8_t componentCarrierId);
+  virtual void UlReceiveSr(uint16_t rnti, uint8_t componentCarrierId);
+  virtual void NotifyPrbOccupancy(double prbOccupancy, uint8_t componentCarrierId);
   // inherited from LteMacSapUser
-  virtual void NotifyTxOpportunity (LteMacSapUser::TxOpportunityParameters txOpParams);
-  virtual void ReceivePdu (LteMacSapUser::ReceivePduParameters rxPduParams);
-  virtual void NotifyHarqDeliveryFailure ();
+  virtual void NotifyTxOpportunity(LteMacSapUser::TxOpportunityParameters txOpParams);
+  virtual void ReceivePdu(LteMacSapUser::ReceivePduParameters rxPduParams);
+  virtual void NotifyHarqDeliveryFailure();
 
 private:
   C* m_owner; ///< the owner class
 };
 
 template <class C>
-MemberLteCcmMacSapUser<C>::MemberLteCcmMacSapUser (C* owner)
-    : m_owner (owner)
+MemberLteCcmMacSapUser<C>::MemberLteCcmMacSapUser(C* owner)
+    : m_owner(owner)
 {
 }
 
 template <class C>
-void
-MemberLteCcmMacSapUser<C>::UlReceiveMacCe (MacCeListElement_s bsr, uint8_t componentCarrierId)
+void MemberLteCcmMacSapUser<C>::UlReceiveMacCe(MacCeListElement_s bsr, uint8_t componentCarrierId)
 {
-  m_owner->DoUlReceiveMacCe (bsr, componentCarrierId);
+  m_owner->DoUlReceiveMacCe(bsr, componentCarrierId);
 }
 
 template <class C>
-void
-MemberLteCcmMacSapUser<C>::UlReceiveSr (uint16_t rnti, uint8_t componentCarrierId)
+void MemberLteCcmMacSapUser<C>::UlReceiveSr(uint16_t rnti, uint8_t componentCarrierId)
 {
-  m_owner->DoUlReceiveSr (rnti, componentCarrierId);
+  m_owner->DoUlReceiveSr(rnti, componentCarrierId);
 }
 
 template <class C>
-void
-MemberLteCcmMacSapUser<C>::NotifyPrbOccupancy (double prbOccupancy, uint8_t componentCarrierId)
+void MemberLteCcmMacSapUser<C>::NotifyPrbOccupancy(double prbOccupancy, uint8_t componentCarrierId)
 {
-  m_owner->DoNotifyPrbOccupancy (prbOccupancy, componentCarrierId);
+  m_owner->DoNotifyPrbOccupancy(prbOccupancy, componentCarrierId);
 }
 
 template <class C>
-void
-MemberLteCcmMacSapUser<C>::NotifyTxOpportunity (LteMacSapUser::TxOpportunityParameters txOpParams)
+void MemberLteCcmMacSapUser<C>::NotifyTxOpportunity(
+    LteMacSapUser::TxOpportunityParameters txOpParams)
 {
-  m_owner->DoNotifyTxOpportunity (txOpParams);
+  m_owner->DoNotifyTxOpportunity(txOpParams);
 }
 
 template <class C>
-void
-MemberLteCcmMacSapUser<C>::ReceivePdu (LteMacSapUser::ReceivePduParameters rxPduParams)
+void MemberLteCcmMacSapUser<C>::ReceivePdu(LteMacSapUser::ReceivePduParameters rxPduParams)
 {
-  m_owner->DoReceivePdu (rxPduParams);
+  m_owner->DoReceivePdu(rxPduParams);
 }
 
 template <class C>
-void
-MemberLteCcmMacSapUser<C>::NotifyHarqDeliveryFailure ()
+void MemberLteCcmMacSapUser<C>::NotifyHarqDeliveryFailure()
 {
-  m_owner->DoNotifyHarqDeliveryFailure ();
+  m_owner->DoNotifyHarqDeliveryFailure();
 }
 
 } // end of namespace ns3

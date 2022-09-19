@@ -40,29 +40,29 @@ public:
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
-  ConstantRateWifiManager ();
-  virtual ~ConstantRateWifiManager ();
+  static TypeId GetTypeId(void);
+  ConstantRateWifiManager();
+  virtual ~ConstantRateWifiManager();
 
 private:
-  WifiRemoteStation* DoCreateStation (void) const override;
-  void DoReportRxOk (WifiRemoteStation* station, double rxSnr, WifiMode txMode) override;
-  void DoReportRtsFailed (WifiRemoteStation* station) override;
-  void DoReportDataFailed (WifiRemoteStation* station) override;
-  void DoReportRtsOk (WifiRemoteStation* station,
-                      double ctsSnr,
-                      WifiMode ctsMode,
-                      double rtsSnr) override;
-  void DoReportDataOk (WifiRemoteStation* station,
-                       double ackSnr,
-                       WifiMode ackMode,
-                       double dataSnr,
-                       uint16_t dataChannelWidth,
-                       uint8_t dataNss) override;
-  void DoReportFinalRtsFailed (WifiRemoteStation* station) override;
-  void DoReportFinalDataFailed (WifiRemoteStation* station) override;
-  WifiTxVector DoGetDataTxVector (WifiRemoteStation* station, uint16_t allowedWidth) override;
-  WifiTxVector DoGetRtsTxVector (WifiRemoteStation* station) override;
+  WifiRemoteStation* DoCreateStation(void) const override;
+  void DoReportRxOk(WifiRemoteStation* station, double rxSnr, WifiMode txMode) override;
+  void DoReportRtsFailed(WifiRemoteStation* station) override;
+  void DoReportDataFailed(WifiRemoteStation* station) override;
+  void DoReportRtsOk(WifiRemoteStation* station,
+                     double ctsSnr,
+                     WifiMode ctsMode,
+                     double rtsSnr) override;
+  void DoReportDataOk(WifiRemoteStation* station,
+                      double ackSnr,
+                      WifiMode ackMode,
+                      double dataSnr,
+                      uint16_t dataChannelWidth,
+                      uint8_t dataNss) override;
+  void DoReportFinalRtsFailed(WifiRemoteStation* station) override;
+  void DoReportFinalDataFailed(WifiRemoteStation* station) override;
+  WifiTxVector DoGetDataTxVector(WifiRemoteStation* station, uint16_t allowedWidth) override;
+  WifiTxVector DoGetRtsTxVector(WifiRemoteStation* station) override;
 
   WifiMode m_dataMode; //!< Wifi mode for unicast Data frames
   WifiMode m_ctlMode;  //!< Wifi mode for RTS frames

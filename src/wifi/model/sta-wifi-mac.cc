@@ -39,167 +39,159 @@
 namespace ns3
 {
 
-NS_LOG_COMPONENT_DEFINE ("StaWifiMac");
+NS_LOG_COMPONENT_DEFINE("StaWifiMac");
 
-NS_OBJECT_ENSURE_REGISTERED (StaWifiMac);
+NS_OBJECT_ENSURE_REGISTERED(StaWifiMac);
 
-TypeId
-StaWifiMac::GetTypeId (void)
+TypeId StaWifiMac::GetTypeId(void)
 {
-  static TypeId tid
-      = TypeId ("ns3::StaWifiMac")
-            .SetParent<WifiMac> ()
-            .SetGroupName ("Wifi")
-            .AddConstructor<StaWifiMac> ()
-            .AddAttribute ("ProbeRequestTimeout",
-                           "The duration to actively probe the channel.",
-                           TimeValue (Seconds (0.05)),
-                           MakeTimeAccessor (&StaWifiMac::m_probeRequestTimeout),
-                           MakeTimeChecker ())
-            .AddAttribute ("WaitBeaconTimeout",
-                           "The duration to dwell on a channel while passively scanning for beacon",
-                           TimeValue (MilliSeconds (120)),
-                           MakeTimeAccessor (&StaWifiMac::m_waitBeaconTimeout),
-                           MakeTimeChecker ())
-            .AddAttribute ("AssocRequestTimeout",
-                           "The interval between two consecutive association request attempts.",
-                           TimeValue (Seconds (0.5)),
-                           MakeTimeAccessor (&StaWifiMac::m_assocRequestTimeout),
-                           MakeTimeChecker ())
-            .AddAttribute ("MaxMissedBeacons",
-                           "Number of beacons which much be consecutively missed before "
-                           "we attempt to restart association.",
-                           UintegerValue (10),
-                           MakeUintegerAccessor (&StaWifiMac::m_maxMissedBeacons),
-                           MakeUintegerChecker<uint32_t> ())
-            .AddAttribute (
-                "ActiveProbing",
-                "If true, we send probe requests. If false, we don't."
-                "NOTE: if more than one STA in your simulation is using active probing, "
-                "you should enable it at a different simulation time for each STA, "
-                "otherwise all the STAs will start sending probes at the same time resulting in "
-                "collisions. "
-                "See bug 1060 for more info.",
-                BooleanValue (false),
-                MakeBooleanAccessor (&StaWifiMac::SetActiveProbing, &StaWifiMac::GetActiveProbing),
-                MakeBooleanChecker ())
-            .AddTraceSource ("Assoc",
-                             "Associated with an access point.",
-                             MakeTraceSourceAccessor (&StaWifiMac::m_assocLogger),
-                             "ns3::Mac48Address::TracedCallback")
-            .AddTraceSource ("DeAssoc",
-                             "Association with an access point lost.",
-                             MakeTraceSourceAccessor (&StaWifiMac::m_deAssocLogger),
-                             "ns3::Mac48Address::TracedCallback")
-            .AddTraceSource ("BeaconArrival",
-                             "Time of beacons arrival from associated AP",
-                             MakeTraceSourceAccessor (&StaWifiMac::m_beaconArrival),
-                             "ns3::Time::TracedCallback");
+  static TypeId tid =
+      TypeId("ns3::StaWifiMac")
+          .SetParent<WifiMac>()
+          .SetGroupName("Wifi")
+          .AddConstructor<StaWifiMac>()
+          .AddAttribute("ProbeRequestTimeout",
+                        "The duration to actively probe the channel.",
+                        TimeValue(Seconds(0.05)),
+                        MakeTimeAccessor(&StaWifiMac::m_probeRequestTimeout),
+                        MakeTimeChecker())
+          .AddAttribute("WaitBeaconTimeout",
+                        "The duration to dwell on a channel while passively scanning for beacon",
+                        TimeValue(MilliSeconds(120)),
+                        MakeTimeAccessor(&StaWifiMac::m_waitBeaconTimeout),
+                        MakeTimeChecker())
+          .AddAttribute("AssocRequestTimeout",
+                        "The interval between two consecutive association request attempts.",
+                        TimeValue(Seconds(0.5)),
+                        MakeTimeAccessor(&StaWifiMac::m_assocRequestTimeout),
+                        MakeTimeChecker())
+          .AddAttribute("MaxMissedBeacons",
+                        "Number of beacons which much be consecutively missed before "
+                        "we attempt to restart association.",
+                        UintegerValue(10),
+                        MakeUintegerAccessor(&StaWifiMac::m_maxMissedBeacons),
+                        MakeUintegerChecker<uint32_t>())
+          .AddAttribute(
+              "ActiveProbing",
+              "If true, we send probe requests. If false, we don't."
+              "NOTE: if more than one STA in your simulation is using active probing, "
+              "you should enable it at a different simulation time for each STA, "
+              "otherwise all the STAs will start sending probes at the same time resulting in "
+              "collisions. "
+              "See bug 1060 for more info.",
+              BooleanValue(false),
+              MakeBooleanAccessor(&StaWifiMac::SetActiveProbing, &StaWifiMac::GetActiveProbing),
+              MakeBooleanChecker())
+          .AddTraceSource("Assoc",
+                          "Associated with an access point.",
+                          MakeTraceSourceAccessor(&StaWifiMac::m_assocLogger),
+                          "ns3::Mac48Address::TracedCallback")
+          .AddTraceSource("DeAssoc",
+                          "Association with an access point lost.",
+                          MakeTraceSourceAccessor(&StaWifiMac::m_deAssocLogger),
+                          "ns3::Mac48Address::TracedCallback")
+          .AddTraceSource("BeaconArrival",
+                          "Time of beacons arrival from associated AP",
+                          MakeTraceSourceAccessor(&StaWifiMac::m_beaconArrival),
+                          "ns3::Time::TracedCallback");
   return tid;
 }
 
-StaWifiMac::StaWifiMac ()
-    : m_state (UNASSOCIATED),
-      m_aid (0),
-      m_waitBeaconEvent (),
-      m_probeRequestEvent (),
-      m_assocRequestEvent (),
-      m_beaconWatchdogEnd (Seconds (0))
+StaWifiMac::StaWifiMac()
+    : m_state(UNASSOCIATED),
+      m_aid(0),
+      m_waitBeaconEvent(),
+      m_probeRequestEvent(),
+      m_assocRequestEvent(),
+      m_beaconWatchdogEnd(Seconds(0))
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
 
   // Let the lower layers know that we are acting as a non-AP STA in
   // an infrastructure BSS.
-  SetTypeOfStation (STA);
+  SetTypeOfStation(STA);
 }
 
-void
-StaWifiMac::DoInitialize (void)
+void StaWifiMac::DoInitialize(void)
 {
-  NS_LOG_FUNCTION (this);
-  StartScanning ();
+  NS_LOG_FUNCTION(this);
+  StartScanning();
 }
 
-StaWifiMac::~StaWifiMac ()
+StaWifiMac::~StaWifiMac()
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
 }
 
-uint16_t
-StaWifiMac::GetAssociationId (void) const
+uint16_t StaWifiMac::GetAssociationId(void) const
 {
-  NS_ASSERT_MSG (IsAssociated (), "This station is not associated to any AP");
+  NS_ASSERT_MSG(IsAssociated(), "This station is not associated to any AP");
   return m_aid;
 }
 
-void
-StaWifiMac::SetActiveProbing (bool enable)
+void StaWifiMac::SetActiveProbing(bool enable)
 {
-  NS_LOG_FUNCTION (this << enable);
+  NS_LOG_FUNCTION(this << enable);
   m_activeProbing = enable;
   if (m_state == WAIT_PROBE_RESP || m_state == WAIT_BEACON)
-    {
-      NS_LOG_DEBUG ("STA is still scanning, reset scanning process");
-      StartScanning ();
-    }
+  {
+    NS_LOG_DEBUG("STA is still scanning, reset scanning process");
+    StartScanning();
+  }
 }
 
-bool
-StaWifiMac::GetActiveProbing (void) const
+bool StaWifiMac::GetActiveProbing(void) const
 {
   return m_activeProbing;
 }
 
-void
-StaWifiMac::SetWifiPhys (const std::vector<Ptr<WifiPhy>>& phys)
+void StaWifiMac::SetWifiPhys(const std::vector<Ptr<WifiPhy>>& phys)
 {
-  NS_LOG_FUNCTION (this);
-  WifiMac::SetWifiPhys (phys);
+  NS_LOG_FUNCTION(this);
+  WifiMac::SetWifiPhys(phys);
   for (auto& phy : phys)
-    {
-      phy->SetCapabilitiesChangedCallback (
-          MakeCallback (&StaWifiMac::PhyCapabilitiesChanged, this));
-    }
+  {
+    phy->SetCapabilitiesChangedCallback(MakeCallback(&StaWifiMac::PhyCapabilitiesChanged, this));
+  }
 }
 
-void
-StaWifiMac::SendProbeRequest (void)
+void StaWifiMac::SendProbeRequest(void)
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
   WifiMacHeader hdr;
-  hdr.SetType (WIFI_MAC_MGT_PROBE_REQUEST);
-  hdr.SetAddr1 (Mac48Address::GetBroadcast ());
-  hdr.SetAddr2 (GetAddress ());
-  hdr.SetAddr3 (Mac48Address::GetBroadcast ());
-  hdr.SetDsNotFrom ();
-  hdr.SetDsNotTo ();
-  Ptr<Packet> packet = Create<Packet> ();
+  hdr.SetType(WIFI_MAC_MGT_PROBE_REQUEST);
+  hdr.SetAddr1(Mac48Address::GetBroadcast());
+  hdr.SetAddr2(GetAddress());
+  hdr.SetAddr3(Mac48Address::GetBroadcast());
+  hdr.SetDsNotFrom();
+  hdr.SetDsNotTo();
+  Ptr<Packet> packet = Create<Packet>();
   MgtProbeRequestHeader probe;
-  probe.SetSsid (GetSsid ());
-  probe.SetSupportedRates (GetSupportedRates ());
-  if (GetHtSupported ())
-    {
-      probe.SetExtendedCapabilities (GetExtendedCapabilities ());
-      probe.SetHtCapabilities (GetHtCapabilities ());
-    }
-  if (GetVhtSupported ())
-    {
-      probe.SetVhtCapabilities (GetVhtCapabilities ());
-    }
-  if (GetHeSupported ())
-    {
-      probe.SetHeCapabilities (GetHeCapabilities ());
-    }
-  if (GetEhtSupported ())
-    {
-      probe.SetEhtCapabilities (GetEhtCapabilities ());
-    }
-  packet->AddHeader (probe);
+  probe.SetSsid(GetSsid());
+  probe.SetSupportedRates(GetSupportedRates());
+  if (GetHtSupported())
+  {
+    probe.SetExtendedCapabilities(GetExtendedCapabilities());
+    probe.SetHtCapabilities(GetHtCapabilities());
+  }
+  if (GetVhtSupported())
+  {
+    probe.SetVhtCapabilities(GetVhtCapabilities());
+  }
+  if (GetHeSupported())
+  {
+    probe.SetHeCapabilities(GetHeCapabilities());
+  }
+  if (GetEhtSupported())
+  {
+    probe.SetEhtCapabilities(GetEhtCapabilities());
+  }
+  packet->AddHeader(probe);
 
-  if (!GetQosSupported ())
-    {
-      GetTxop ()->Queue (packet, hdr);
-    }
+  if (!GetQosSupported())
+  {
+    GetTxop()->Queue(packet, hdr);
+  }
   // "A QoS STA that transmits a Management frame determines access category used
   // for medium access in transmission of the Management frame as follows
   // (If dot11QMFActivated is false or not present)
@@ -208,81 +200,80 @@ StaWifiMac::SendProbeRequest (void)
   // — If category AC_BE was not selected by the previous step, category AC_VO
   //   shall be selected." (Sec. 10.2.3.2 of 802.11-2020)
   else
-    {
-      GetVOQueue ()->Queue (packet, hdr);
-    }
+  {
+    GetVOQueue()->Queue(packet, hdr);
+  }
 }
 
-void
-StaWifiMac::SendAssociationRequest (bool isReassoc)
+void StaWifiMac::SendAssociationRequest(bool isReassoc)
 {
-  NS_LOG_FUNCTION (this << GetBssid () << isReassoc);
+  NS_LOG_FUNCTION(this << GetBssid() << isReassoc);
   WifiMacHeader hdr;
-  hdr.SetType (isReassoc ? WIFI_MAC_MGT_REASSOCIATION_REQUEST : WIFI_MAC_MGT_ASSOCIATION_REQUEST);
-  hdr.SetAddr1 (GetBssid ());
-  hdr.SetAddr2 (GetAddress ());
-  hdr.SetAddr3 (GetBssid ());
-  hdr.SetDsNotFrom ();
-  hdr.SetDsNotTo ();
-  Ptr<Packet> packet = Create<Packet> ();
+  hdr.SetType(isReassoc ? WIFI_MAC_MGT_REASSOCIATION_REQUEST : WIFI_MAC_MGT_ASSOCIATION_REQUEST);
+  hdr.SetAddr1(GetBssid());
+  hdr.SetAddr2(GetAddress());
+  hdr.SetAddr3(GetBssid());
+  hdr.SetDsNotFrom();
+  hdr.SetDsNotTo();
+  Ptr<Packet> packet = Create<Packet>();
   if (!isReassoc)
+  {
+    MgtAssocRequestHeader assoc;
+    assoc.SetSsid(GetSsid());
+    assoc.SetSupportedRates(GetSupportedRates());
+    assoc.SetCapabilities(GetCapabilities());
+    assoc.SetListenInterval(0);
+    if (GetHtSupported())
     {
-      MgtAssocRequestHeader assoc;
-      assoc.SetSsid (GetSsid ());
-      assoc.SetSupportedRates (GetSupportedRates ());
-      assoc.SetCapabilities (GetCapabilities ());
-      assoc.SetListenInterval (0);
-      if (GetHtSupported ())
-        {
-          assoc.SetExtendedCapabilities (GetExtendedCapabilities ());
-          assoc.SetHtCapabilities (GetHtCapabilities ());
-        }
-      if (GetVhtSupported ())
-        {
-          assoc.SetVhtCapabilities (GetVhtCapabilities ());
-        }
-      if (GetHeSupported ())
-        {
-          assoc.SetHeCapabilities (GetHeCapabilities ());
-        }
-      if (GetEhtSupported ())
-        {
-          assoc.SetEhtCapabilities (GetEhtCapabilities ());
-        }
-      packet->AddHeader (assoc);
+      assoc.SetExtendedCapabilities(GetExtendedCapabilities());
+      assoc.SetHtCapabilities(GetHtCapabilities());
     }
+    if (GetVhtSupported())
+    {
+      assoc.SetVhtCapabilities(GetVhtCapabilities());
+    }
+    if (GetHeSupported())
+    {
+      assoc.SetHeCapabilities(GetHeCapabilities());
+    }
+    if (GetEhtSupported())
+    {
+      assoc.SetEhtCapabilities(GetEhtCapabilities());
+    }
+    packet->AddHeader(assoc);
+  }
   else
+  {
+    MgtReassocRequestHeader reassoc;
+    reassoc.SetCurrentApAddress(GetBssid());
+    reassoc.SetSsid(GetSsid());
+    reassoc.SetSupportedRates(GetSupportedRates());
+    reassoc.SetCapabilities(GetCapabilities());
+    reassoc.SetListenInterval(0);
+    if (GetHtSupported())
     {
-      MgtReassocRequestHeader reassoc;
-      reassoc.SetCurrentApAddress (GetBssid ());
-      reassoc.SetSsid (GetSsid ());
-      reassoc.SetSupportedRates (GetSupportedRates ());
-      reassoc.SetCapabilities (GetCapabilities ());
-      reassoc.SetListenInterval (0);
-      if (GetHtSupported ())
-        {
-          reassoc.SetExtendedCapabilities (GetExtendedCapabilities ());
-          reassoc.SetHtCapabilities (GetHtCapabilities ());
-        }
-      if (GetVhtSupported ())
-        {
-          reassoc.SetVhtCapabilities (GetVhtCapabilities ());
-        }
-      if (GetHeSupported ())
-        {
-          reassoc.SetHeCapabilities (GetHeCapabilities ());
-        }
-      if (GetEhtSupported ())
-        {
-          reassoc.SetEhtCapabilities (GetEhtCapabilities ());
-        }
-      packet->AddHeader (reassoc);
+      reassoc.SetExtendedCapabilities(GetExtendedCapabilities());
+      reassoc.SetHtCapabilities(GetHtCapabilities());
     }
+    if (GetVhtSupported())
+    {
+      reassoc.SetVhtCapabilities(GetVhtCapabilities());
+    }
+    if (GetHeSupported())
+    {
+      reassoc.SetHeCapabilities(GetHeCapabilities());
+    }
+    if (GetEhtSupported())
+    {
+      reassoc.SetEhtCapabilities(GetEhtCapabilities());
+    }
+    packet->AddHeader(reassoc);
+  }
 
-  if (!GetQosSupported ())
-    {
-      GetTxop ()->Queue (packet, hdr);
-    }
+  if (!GetQosSupported())
+  {
+    GetTxop()->Queue(packet, hdr);
+  }
   // "A QoS STA that transmits a Management frame determines access category used
   // for medium access in transmission of the Management frame as follows
   // (If dot11QMFActivated is false or not present)
@@ -290,219 +281,205 @@ StaWifiMac::SendAssociationRequest (bool isReassoc)
   //   AC_BE should be selected.
   // — If category AC_BE was not selected by the previous step, category AC_VO
   //   shall be selected." (Sec. 10.2.3.2 of 802.11-2020)
-  else if (!GetWifiRemoteStationManager ()->GetQosSupported (GetBssid ()))
-    {
-      GetBEQueue ()->Queue (packet, hdr);
-    }
+  else if (!GetWifiRemoteStationManager()->GetQosSupported(GetBssid()))
+  {
+    GetBEQueue()->Queue(packet, hdr);
+  }
   else
-    {
-      GetVOQueue ()->Queue (packet, hdr);
-    }
+  {
+    GetVOQueue()->Queue(packet, hdr);
+  }
 
-  if (m_assocRequestEvent.IsRunning ())
-    {
-      m_assocRequestEvent.Cancel ();
-    }
-  m_assocRequestEvent
-      = Simulator::Schedule (m_assocRequestTimeout, &StaWifiMac::AssocRequestTimeout, this);
+  if (m_assocRequestEvent.IsRunning())
+  {
+    m_assocRequestEvent.Cancel();
+  }
+  m_assocRequestEvent =
+      Simulator::Schedule(m_assocRequestTimeout, &StaWifiMac::AssocRequestTimeout, this);
 }
 
-void
-StaWifiMac::TryToEnsureAssociated (void)
+void StaWifiMac::TryToEnsureAssociated(void)
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
   switch (m_state)
-    {
-    case ASSOCIATED:
-      return;
-      break;
-    case WAIT_PROBE_RESP:
-      /* we have sent a probe request earlier so we
-         do not need to re-send a probe request immediately.
-         We just need to wait until probe-request-timeout
-         or until we get a probe response
-       */
-      break;
-    case WAIT_BEACON:
-      /* we have initiated passive scanning, continue to wait
-         and gather beacons
-       */
-      break;
-    case UNASSOCIATED:
-      /* we were associated but we missed a bunch of beacons
-       * so we should assume we are not associated anymore.
-       * We try to initiate a scan now.
-       */
-      m_linkDown ();
-      StartScanning ();
-      break;
-    case WAIT_ASSOC_RESP:
-      /* we have sent an association request so we do not need to
-         re-send an association request right now. We just need to
-         wait until either assoc-request-timeout or until
-         we get an association response.
-       */
-      break;
-    case REFUSED:
-      /* we have sent an association request and received a negative
-         association response. We wait until someone restarts an
-         association with a given SSID.
-       */
-      break;
-    }
+  {
+  case ASSOCIATED:
+    return;
+    break;
+  case WAIT_PROBE_RESP:
+    /* we have sent a probe request earlier so we
+       do not need to re-send a probe request immediately.
+       We just need to wait until probe-request-timeout
+       or until we get a probe response
+     */
+    break;
+  case WAIT_BEACON:
+    /* we have initiated passive scanning, continue to wait
+       and gather beacons
+     */
+    break;
+  case UNASSOCIATED:
+    /* we were associated but we missed a bunch of beacons
+     * so we should assume we are not associated anymore.
+     * We try to initiate a scan now.
+     */
+    m_linkDown();
+    StartScanning();
+    break;
+  case WAIT_ASSOC_RESP:
+    /* we have sent an association request so we do not need to
+       re-send an association request right now. We just need to
+       wait until either assoc-request-timeout or until
+       we get an association response.
+     */
+    break;
+  case REFUSED:
+    /* we have sent an association request and received a negative
+       association response. We wait until someone restarts an
+       association with a given SSID.
+     */
+    break;
+  }
 }
 
-void
-StaWifiMac::StartScanning (void)
+void StaWifiMac::StartScanning(void)
 {
-  NS_LOG_FUNCTION (this);
-  m_candidateAps.clear ();
-  if (m_probeRequestEvent.IsRunning ())
-    {
-      m_probeRequestEvent.Cancel ();
-    }
-  if (m_waitBeaconEvent.IsRunning ())
-    {
-      m_waitBeaconEvent.Cancel ();
-    }
-  if (GetActiveProbing ())
-    {
-      SetState (WAIT_PROBE_RESP);
-      SendProbeRequest ();
-      m_probeRequestEvent
-          = Simulator::Schedule (m_probeRequestTimeout, &StaWifiMac::ScanningTimeout, this);
-    }
+  NS_LOG_FUNCTION(this);
+  m_candidateAps.clear();
+  if (m_probeRequestEvent.IsRunning())
+  {
+    m_probeRequestEvent.Cancel();
+  }
+  if (m_waitBeaconEvent.IsRunning())
+  {
+    m_waitBeaconEvent.Cancel();
+  }
+  if (GetActiveProbing())
+  {
+    SetState(WAIT_PROBE_RESP);
+    SendProbeRequest();
+    m_probeRequestEvent =
+        Simulator::Schedule(m_probeRequestTimeout, &StaWifiMac::ScanningTimeout, this);
+  }
   else
-    {
-      SetState (WAIT_BEACON);
-      m_waitBeaconEvent
-          = Simulator::Schedule (m_waitBeaconTimeout, &StaWifiMac::ScanningTimeout, this);
-    }
+  {
+    SetState(WAIT_BEACON);
+    m_waitBeaconEvent =
+        Simulator::Schedule(m_waitBeaconTimeout, &StaWifiMac::ScanningTimeout, this);
+  }
 }
 
-void
-StaWifiMac::ScanningTimeout (void)
+void StaWifiMac::ScanningTimeout(void)
 {
-  NS_LOG_FUNCTION (this);
-  if (!m_candidateAps.empty ())
+  NS_LOG_FUNCTION(this);
+  if (!m_candidateAps.empty())
+  {
+    ApInfo bestAp = m_candidateAps.front();
+    m_candidateAps.erase(m_candidateAps.begin());
+    NS_LOG_DEBUG("Attempting to associate with BSSID " << bestAp.m_bssid);
+    Time beaconInterval;
+    if (bestAp.m_activeProbing)
     {
-      ApInfo bestAp = m_candidateAps.front ();
-      m_candidateAps.erase (m_candidateAps.begin ());
-      NS_LOG_DEBUG ("Attempting to associate with BSSID " << bestAp.m_bssid);
-      Time beaconInterval;
-      if (bestAp.m_activeProbing)
-        {
-          UpdateApInfoFromProbeResp (bestAp.m_probeResp,
-                                     bestAp.m_apAddr,
-                                     bestAp.m_bssid,
-                                     bestAp.m_linkId);
-          beaconInterval = MicroSeconds (bestAp.m_probeResp.GetBeaconIntervalUs ());
-        }
-      else
-        {
-          UpdateApInfoFromBeacon (bestAp.m_beacon,
-                                  bestAp.m_apAddr,
-                                  bestAp.m_bssid,
-                                  bestAp.m_linkId);
-          beaconInterval = MicroSeconds (bestAp.m_beacon.GetBeaconIntervalUs ());
-        }
-
-      Time delay = beaconInterval * m_maxMissedBeacons;
-      RestartBeaconWatchdog (delay);
-      SetState (WAIT_ASSOC_RESP);
-      SendAssociationRequest (false);
+      UpdateApInfoFromProbeResp(bestAp.m_probeResp,
+                                bestAp.m_apAddr,
+                                bestAp.m_bssid,
+                                bestAp.m_linkId);
+      beaconInterval = MicroSeconds(bestAp.m_probeResp.GetBeaconIntervalUs());
     }
+    else
+    {
+      UpdateApInfoFromBeacon(bestAp.m_beacon, bestAp.m_apAddr, bestAp.m_bssid, bestAp.m_linkId);
+      beaconInterval = MicroSeconds(bestAp.m_beacon.GetBeaconIntervalUs());
+    }
+
+    Time delay = beaconInterval * m_maxMissedBeacons;
+    RestartBeaconWatchdog(delay);
+    SetState(WAIT_ASSOC_RESP);
+    SendAssociationRequest(false);
+  }
   else
-    {
-      NS_LOG_DEBUG ("Exhausted list of candidate AP; restart scanning");
-      StartScanning ();
-    }
+  {
+    NS_LOG_DEBUG("Exhausted list of candidate AP; restart scanning");
+    StartScanning();
+  }
 }
 
-void
-StaWifiMac::AssocRequestTimeout (void)
+void StaWifiMac::AssocRequestTimeout(void)
 {
-  NS_LOG_FUNCTION (this);
-  SetState (WAIT_ASSOC_RESP);
-  SendAssociationRequest (false);
+  NS_LOG_FUNCTION(this);
+  SetState(WAIT_ASSOC_RESP);
+  SendAssociationRequest(false);
 }
 
-void
-StaWifiMac::MissedBeacons (void)
+void StaWifiMac::MissedBeacons(void)
 {
-  NS_LOG_FUNCTION (this);
-  if (m_beaconWatchdogEnd > Simulator::Now ())
+  NS_LOG_FUNCTION(this);
+  if (m_beaconWatchdogEnd > Simulator::Now())
+  {
+    if (m_beaconWatchdog.IsRunning())
     {
-      if (m_beaconWatchdog.IsRunning ())
-        {
-          m_beaconWatchdog.Cancel ();
-        }
-      m_beaconWatchdog = Simulator::Schedule (m_beaconWatchdogEnd - Simulator::Now (),
-                                              &StaWifiMac::MissedBeacons,
-                                              this);
-      return;
+      m_beaconWatchdog.Cancel();
     }
-  NS_LOG_DEBUG ("beacon missed");
+    m_beaconWatchdog = Simulator::Schedule(m_beaconWatchdogEnd - Simulator::Now(),
+                                           &StaWifiMac::MissedBeacons,
+                                           this);
+    return;
+  }
+  NS_LOG_DEBUG("beacon missed");
   // We need to switch to the UNASSOCIATED state. However, if we are receiving
   // a frame, wait until the RX is completed (otherwise, crashes may occur if
   // we are receiving a MU frame because its reception requires the STA-ID)
-  Time delay = Seconds (0);
-  if (GetWifiPhy ()->IsStateRx ())
-    {
-      delay = GetWifiPhy ()->GetDelayUntilIdle ();
-    }
-  Simulator::Schedule (delay, &StaWifiMac::Disassociated, this);
+  Time delay = Seconds(0);
+  if (GetWifiPhy()->IsStateRx())
+  {
+    delay = GetWifiPhy()->GetDelayUntilIdle();
+  }
+  Simulator::Schedule(delay, &StaWifiMac::Disassociated, this);
 }
 
-void
-StaWifiMac::Disassociated (void)
+void StaWifiMac::Disassociated(void)
 {
-  NS_LOG_FUNCTION (this);
-  NS_LOG_DEBUG ("Set state to UNASSOCIATED and start scanning");
-  SetState (UNASSOCIATED);
-  TryToEnsureAssociated ();
+  NS_LOG_FUNCTION(this);
+  NS_LOG_DEBUG("Set state to UNASSOCIATED and start scanning");
+  SetState(UNASSOCIATED);
+  TryToEnsureAssociated();
 }
 
-void
-StaWifiMac::RestartBeaconWatchdog (Time delay)
+void StaWifiMac::RestartBeaconWatchdog(Time delay)
 {
-  NS_LOG_FUNCTION (this << delay);
-  m_beaconWatchdogEnd = std::max (Simulator::Now () + delay, m_beaconWatchdogEnd);
-  if (Simulator::GetDelayLeft (m_beaconWatchdog) < delay && m_beaconWatchdog.IsExpired ())
-    {
-      NS_LOG_DEBUG ("really restart watchdog.");
-      m_beaconWatchdog = Simulator::Schedule (delay, &StaWifiMac::MissedBeacons, this);
-    }
+  NS_LOG_FUNCTION(this << delay);
+  m_beaconWatchdogEnd = std::max(Simulator::Now() + delay, m_beaconWatchdogEnd);
+  if (Simulator::GetDelayLeft(m_beaconWatchdog) < delay && m_beaconWatchdog.IsExpired())
+  {
+    NS_LOG_DEBUG("really restart watchdog.");
+    m_beaconWatchdog = Simulator::Schedule(delay, &StaWifiMac::MissedBeacons, this);
+  }
 }
 
-bool
-StaWifiMac::IsAssociated (void) const
+bool StaWifiMac::IsAssociated(void) const
 {
   return m_state == ASSOCIATED;
 }
 
-bool
-StaWifiMac::IsWaitAssocResp (void) const
+bool StaWifiMac::IsWaitAssocResp(void) const
 {
   return m_state == WAIT_ASSOC_RESP;
 }
 
-bool
-StaWifiMac::CanForwardPacketsTo (Mac48Address to) const
+bool StaWifiMac::CanForwardPacketsTo(Mac48Address to) const
 {
-  return (IsAssociated ());
+  return (IsAssociated());
 }
 
-void
-StaWifiMac::Enqueue (Ptr<Packet> packet, Mac48Address to)
+void StaWifiMac::Enqueue(Ptr<Packet> packet, Mac48Address to)
 {
-  NS_LOG_FUNCTION (this << packet << to);
-  if (!CanForwardPacketsTo (to))
-    {
-      NotifyTxDrop (packet);
-      TryToEnsureAssociated ();
-      return;
-    }
+  NS_LOG_FUNCTION(this << packet << to);
+  if (!CanForwardPacketsTo(to))
+  {
+    NotifyTxDrop(packet);
+    TryToEnsureAssociated();
+    return;
+  }
   WifiMacHeader hdr;
 
   // If we are not a QoS AP then we definitely want to use AC_BE to
@@ -515,805 +492,791 @@ StaWifiMac::Enqueue (Ptr<Packet> packet, Mac48Address to)
   // support simultaneously associated QoS and non-QoS STAs, at which
   // point there will need to be per-association QoS state maintained
   // by the association state machine, and consulted here.
-  if (GetQosSupported ())
-    {
-      hdr.SetType (WIFI_MAC_QOSDATA);
-      hdr.SetQosAckPolicy (WifiMacHeader::NORMAL_ACK);
-      hdr.SetQosNoEosp ();
-      hdr.SetQosNoAmsdu ();
-      // Transmission of multiple frames in the same TXOP is not
-      // supported for now
-      hdr.SetQosTxopLimit (0);
+  if (GetQosSupported())
+  {
+    hdr.SetType(WIFI_MAC_QOSDATA);
+    hdr.SetQosAckPolicy(WifiMacHeader::NORMAL_ACK);
+    hdr.SetQosNoEosp();
+    hdr.SetQosNoAmsdu();
+    // Transmission of multiple frames in the same TXOP is not
+    // supported for now
+    hdr.SetQosTxopLimit(0);
 
-      // Fill in the QoS control field in the MAC header
-      tid = QosUtilsGetTidForPacket (packet);
-      // Any value greater than 7 is invalid and likely indicates that
-      // the packet had no QoS tag, so we revert to zero, which'll
-      // mean that AC_BE is used.
-      if (tid > 7)
-        {
-          tid = 0;
-        }
-      hdr.SetQosTid (tid);
+    // Fill in the QoS control field in the MAC header
+    tid = QosUtilsGetTidForPacket(packet);
+    // Any value greater than 7 is invalid and likely indicates that
+    // the packet had no QoS tag, so we revert to zero, which'll
+    // mean that AC_BE is used.
+    if (tid > 7)
+    {
+      tid = 0;
     }
+    hdr.SetQosTid(tid);
+  }
   else
-    {
-      hdr.SetType (WIFI_MAC_DATA);
-    }
-  if (GetQosSupported ())
-    {
-      hdr.SetNoOrder (); // explicitly set to 0 for the time being since HT control field is not yet
-                         // implemented (set it to 1 when implemented)
-    }
+  {
+    hdr.SetType(WIFI_MAC_DATA);
+  }
+  if (GetQosSupported())
+  {
+    hdr.SetNoOrder(); // explicitly set to 0 for the time being since HT control field is not yet
+                      // implemented (set it to 1 when implemented)
+  }
 
-  hdr.SetAddr1 (GetBssid ());
-  hdr.SetAddr2 (GetAddress ());
-  hdr.SetAddr3 (to);
-  hdr.SetDsNotFrom ();
-  hdr.SetDsTo ();
+  hdr.SetAddr1(GetBssid());
+  hdr.SetAddr2(GetAddress());
+  hdr.SetAddr3(to);
+  hdr.SetDsNotFrom();
+  hdr.SetDsTo();
 
-  if (GetQosSupported ())
-    {
-      // Sanity check that the TID is valid
-      NS_ASSERT (tid < 8);
-      GetQosTxop (tid)->Queue (packet, hdr);
-    }
+  if (GetQosSupported())
+  {
+    // Sanity check that the TID is valid
+    NS_ASSERT(tid < 8);
+    GetQosTxop(tid)->Queue(packet, hdr);
+  }
   else
-    {
-      GetTxop ()->Queue (packet, hdr);
-    }
+  {
+    GetTxop()->Queue(packet, hdr);
+  }
 }
 
-void
-StaWifiMac::Receive (Ptr<WifiMacQueueItem> mpdu, uint8_t linkId)
+void StaWifiMac::Receive(Ptr<WifiMacQueueItem> mpdu, uint8_t linkId)
 {
-  NS_LOG_FUNCTION (this << *mpdu << +linkId);
-  const WifiMacHeader* hdr = &mpdu->GetHeader ();
-  Ptr<const Packet> packet = mpdu->GetPacket ();
-  NS_ASSERT (!hdr->IsCtl ());
-  if (hdr->GetAddr3 () == GetAddress ())
+  NS_LOG_FUNCTION(this << *mpdu << +linkId);
+  const WifiMacHeader* hdr = &mpdu->GetHeader();
+  Ptr<const Packet> packet = mpdu->GetPacket();
+  NS_ASSERT(!hdr->IsCtl());
+  if (hdr->GetAddr3() == GetAddress())
+  {
+    NS_LOG_LOGIC("packet sent by us.");
+    return;
+  }
+  else if (hdr->GetAddr1() != GetAddress() && !hdr->GetAddr1().IsGroup())
+  {
+    NS_LOG_LOGIC("packet is not for us");
+    NotifyRxDrop(packet);
+    return;
+  }
+  if (hdr->IsData())
+  {
+    if (!IsAssociated())
     {
-      NS_LOG_LOGIC ("packet sent by us.");
+      NS_LOG_LOGIC("Received data frame while not associated: ignore");
+      NotifyRxDrop(packet);
       return;
     }
-  else if (hdr->GetAddr1 () != GetAddress () && !hdr->GetAddr1 ().IsGroup ())
+    if (!(hdr->IsFromDs() && !hdr->IsToDs()))
     {
-      NS_LOG_LOGIC ("packet is not for us");
-      NotifyRxDrop (packet);
+      NS_LOG_LOGIC("Received data frame not from the DS: ignore");
+      NotifyRxDrop(packet);
       return;
     }
-  if (hdr->IsData ())
+    if (hdr->GetAddr2() != GetBssid())
     {
-      if (!IsAssociated ())
-        {
-          NS_LOG_LOGIC ("Received data frame while not associated: ignore");
-          NotifyRxDrop (packet);
-          return;
-        }
-      if (!(hdr->IsFromDs () && !hdr->IsToDs ()))
-        {
-          NS_LOG_LOGIC ("Received data frame not from the DS: ignore");
-          NotifyRxDrop (packet);
-          return;
-        }
-      if (hdr->GetAddr2 () != GetBssid ())
-        {
-          NS_LOG_LOGIC ("Received data frame not from the BSS we are associated with: ignore");
-          NotifyRxDrop (packet);
-          return;
-        }
-      if (hdr->IsQosData ())
-        {
-          if (hdr->IsQosAmsdu ())
-            {
-              NS_ASSERT (hdr->GetAddr3 () == GetBssid ());
-              DeaggregateAmsduAndForward (mpdu);
-              packet = 0;
-            }
-          else
-            {
-              ForwardUp (packet, hdr->GetAddr3 (), hdr->GetAddr1 ());
-            }
-        }
-      else if (hdr->HasData ())
-        {
-          ForwardUp (packet, hdr->GetAddr3 (), hdr->GetAddr1 ());
-        }
+      NS_LOG_LOGIC("Received data frame not from the BSS we are associated with: ignore");
+      NotifyRxDrop(packet);
       return;
     }
-  else if (hdr->IsProbeReq () || hdr->IsAssocReq () || hdr->IsReassocReq ())
+    if (hdr->IsQosData())
     {
-      // This is a frame aimed at an AP, so we can safely ignore it.
-      NotifyRxDrop (packet);
-      return;
+      if (hdr->IsQosAmsdu())
+      {
+        NS_ASSERT(hdr->GetAddr3() == GetBssid());
+        DeaggregateAmsduAndForward(mpdu);
+        packet = 0;
+      }
+      else
+      {
+        ForwardUp(packet, hdr->GetAddr3(), hdr->GetAddr1());
+      }
     }
-  else if (hdr->IsBeacon ())
+    else if (hdr->HasData())
     {
-      NS_LOG_DEBUG ("Beacon received");
-      MgtBeaconHeader beacon;
-      Ptr<Packet> copy = packet->Copy ();
-      copy->RemoveHeader (beacon);
-      const CapabilityInformation& capabilities = beacon.GetCapabilities ();
-      NS_ASSERT (capabilities.IsEss ());
-      bool goodBeacon = false;
-      if (GetSsid ().IsBroadcast () || beacon.GetSsid ().IsEqual (GetSsid ()))
-        {
-          NS_LOG_LOGIC ("Beacon is for our SSID");
-          goodBeacon = true;
-        }
-      const SupportedRates& rates = beacon.GetSupportedRates ();
-      bool bssMembershipSelectorMatch = false;
-      auto selectorList = GetWifiPhy (linkId)->GetBssMembershipSelectorList ();
-      for (const auto& selector : selectorList)
-        {
-          if (rates.IsBssMembershipSelectorRate (selector))
-            {
-              NS_LOG_LOGIC ("Beacon is matched to our BSS membership selector");
-              bssMembershipSelectorMatch = true;
-            }
-        }
-      if (selectorList.size () > 0 && bssMembershipSelectorMatch == false)
-        {
-          NS_LOG_LOGIC ("No match for BSS membership selector");
-          goodBeacon = false;
-        }
-      if ((IsWaitAssocResp () || IsAssociated ()) && hdr->GetAddr3 () != GetBssid ())
-        {
-          NS_LOG_LOGIC ("Beacon is not for us");
-          goodBeacon = false;
-        }
-      if (goodBeacon && m_state == ASSOCIATED)
-        {
-          m_beaconArrival (Simulator::Now ());
-          Time delay = MicroSeconds (beacon.GetBeaconIntervalUs () * m_maxMissedBeacons);
-          RestartBeaconWatchdog (delay);
-          UpdateApInfoFromBeacon (beacon, hdr->GetAddr2 (), hdr->GetAddr3 (), linkId);
-        }
-      if (goodBeacon && m_state == WAIT_BEACON)
-        {
-          NS_LOG_DEBUG ("Beacon received while scanning from " << hdr->GetAddr2 ());
-          SnrTag snrTag;
-          bool removed = copy->RemovePacketTag (snrTag);
-          NS_ASSERT (removed);
-          ApInfo apInfo;
-          apInfo.m_apAddr = hdr->GetAddr2 ();
-          apInfo.m_bssid = hdr->GetAddr3 ();
-          apInfo.m_activeProbing = false;
-          apInfo.m_snr = snrTag.Get ();
-          apInfo.m_beacon = beacon;
-          apInfo.m_linkId = linkId;
-          UpdateCandidateApList (apInfo);
-        }
-      return;
+      ForwardUp(packet, hdr->GetAddr3(), hdr->GetAddr1());
     }
-  else if (hdr->IsProbeResp ())
+    return;
+  }
+  else if (hdr->IsProbeReq() || hdr->IsAssocReq() || hdr->IsReassocReq())
+  {
+    // This is a frame aimed at an AP, so we can safely ignore it.
+    NotifyRxDrop(packet);
+    return;
+  }
+  else if (hdr->IsBeacon())
+  {
+    NS_LOG_DEBUG("Beacon received");
+    MgtBeaconHeader beacon;
+    Ptr<Packet> copy = packet->Copy();
+    copy->RemoveHeader(beacon);
+    const CapabilityInformation& capabilities = beacon.GetCapabilities();
+    NS_ASSERT(capabilities.IsEss());
+    bool goodBeacon = false;
+    if (GetSsid().IsBroadcast() || beacon.GetSsid().IsEqual(GetSsid()))
     {
-      if (m_state == WAIT_PROBE_RESP)
-        {
-          NS_LOG_DEBUG ("Probe response received while scanning from " << hdr->GetAddr2 ());
-          MgtProbeResponseHeader probeResp;
-          Ptr<Packet> copy = packet->Copy ();
-          copy->RemoveHeader (probeResp);
-          if (!probeResp.GetSsid ().IsEqual (GetSsid ()))
-            {
-              NS_LOG_DEBUG ("Probe response is not for our SSID");
-              return;
-            }
-          SnrTag snrTag;
-          bool removed = copy->RemovePacketTag (snrTag);
-          NS_ASSERT (removed);
-          ApInfo apInfo;
-          apInfo.m_apAddr = hdr->GetAddr2 ();
-          apInfo.m_bssid = hdr->GetAddr3 ();
-          apInfo.m_activeProbing = true;
-          apInfo.m_snr = snrTag.Get ();
-          apInfo.m_probeResp = probeResp;
-          apInfo.m_linkId = linkId;
-          UpdateCandidateApList (apInfo);
-        }
-      return;
+      NS_LOG_LOGIC("Beacon is for our SSID");
+      goodBeacon = true;
     }
-  else if (hdr->IsAssocResp () || hdr->IsReassocResp ())
+    const SupportedRates& rates = beacon.GetSupportedRates();
+    bool bssMembershipSelectorMatch = false;
+    auto selectorList = GetWifiPhy(linkId)->GetBssMembershipSelectorList();
+    for (const auto& selector : selectorList)
     {
-      if (m_state == WAIT_ASSOC_RESP)
-        {
-          MgtAssocResponseHeader assocResp;
-          packet->PeekHeader (assocResp);
-          if (m_assocRequestEvent.IsRunning ())
-            {
-              m_assocRequestEvent.Cancel ();
-            }
-          if (assocResp.GetStatusCode ().IsSuccess ())
-            {
-              SetState (ASSOCIATED);
-              m_aid = assocResp.GetAssociationId ();
-              if (hdr->IsReassocResp ())
-                {
-                  NS_LOG_DEBUG ("reassociation done");
-                }
-              else
-                {
-                  NS_LOG_DEBUG ("association completed");
-                }
-              UpdateApInfoFromAssocResp (assocResp, hdr->GetAddr2 ());
-              if (!m_linkUp.IsNull ())
-                {
-                  m_linkUp ();
-                }
-            }
-          else
-            {
-              NS_LOG_DEBUG ("association refused");
-              if (m_candidateAps.empty ())
-                {
-                  SetState (REFUSED);
-                }
-              else
-                {
-                  ScanningTimeout ();
-                }
-            }
-        }
-      return;
+      if (rates.IsBssMembershipSelectorRate(selector))
+      {
+        NS_LOG_LOGIC("Beacon is matched to our BSS membership selector");
+        bssMembershipSelectorMatch = true;
+      }
     }
+    if (selectorList.size() > 0 && bssMembershipSelectorMatch == false)
+    {
+      NS_LOG_LOGIC("No match for BSS membership selector");
+      goodBeacon = false;
+    }
+    if ((IsWaitAssocResp() || IsAssociated()) && hdr->GetAddr3() != GetBssid())
+    {
+      NS_LOG_LOGIC("Beacon is not for us");
+      goodBeacon = false;
+    }
+    if (goodBeacon && m_state == ASSOCIATED)
+    {
+      m_beaconArrival(Simulator::Now());
+      Time delay = MicroSeconds(beacon.GetBeaconIntervalUs() * m_maxMissedBeacons);
+      RestartBeaconWatchdog(delay);
+      UpdateApInfoFromBeacon(beacon, hdr->GetAddr2(), hdr->GetAddr3(), linkId);
+    }
+    if (goodBeacon && m_state == WAIT_BEACON)
+    {
+      NS_LOG_DEBUG("Beacon received while scanning from " << hdr->GetAddr2());
+      SnrTag snrTag;
+      bool removed = copy->RemovePacketTag(snrTag);
+      NS_ASSERT(removed);
+      ApInfo apInfo;
+      apInfo.m_apAddr = hdr->GetAddr2();
+      apInfo.m_bssid = hdr->GetAddr3();
+      apInfo.m_activeProbing = false;
+      apInfo.m_snr = snrTag.Get();
+      apInfo.m_beacon = beacon;
+      apInfo.m_linkId = linkId;
+      UpdateCandidateApList(apInfo);
+    }
+    return;
+  }
+  else if (hdr->IsProbeResp())
+  {
+    if (m_state == WAIT_PROBE_RESP)
+    {
+      NS_LOG_DEBUG("Probe response received while scanning from " << hdr->GetAddr2());
+      MgtProbeResponseHeader probeResp;
+      Ptr<Packet> copy = packet->Copy();
+      copy->RemoveHeader(probeResp);
+      if (!probeResp.GetSsid().IsEqual(GetSsid()))
+      {
+        NS_LOG_DEBUG("Probe response is not for our SSID");
+        return;
+      }
+      SnrTag snrTag;
+      bool removed = copy->RemovePacketTag(snrTag);
+      NS_ASSERT(removed);
+      ApInfo apInfo;
+      apInfo.m_apAddr = hdr->GetAddr2();
+      apInfo.m_bssid = hdr->GetAddr3();
+      apInfo.m_activeProbing = true;
+      apInfo.m_snr = snrTag.Get();
+      apInfo.m_probeResp = probeResp;
+      apInfo.m_linkId = linkId;
+      UpdateCandidateApList(apInfo);
+    }
+    return;
+  }
+  else if (hdr->IsAssocResp() || hdr->IsReassocResp())
+  {
+    if (m_state == WAIT_ASSOC_RESP)
+    {
+      MgtAssocResponseHeader assocResp;
+      packet->PeekHeader(assocResp);
+      if (m_assocRequestEvent.IsRunning())
+      {
+        m_assocRequestEvent.Cancel();
+      }
+      if (assocResp.GetStatusCode().IsSuccess())
+      {
+        SetState(ASSOCIATED);
+        m_aid = assocResp.GetAssociationId();
+        if (hdr->IsReassocResp())
+        {
+          NS_LOG_DEBUG("reassociation done");
+        }
+        else
+        {
+          NS_LOG_DEBUG("association completed");
+        }
+        UpdateApInfoFromAssocResp(assocResp, hdr->GetAddr2());
+        if (!m_linkUp.IsNull())
+        {
+          m_linkUp();
+        }
+      }
+      else
+      {
+        NS_LOG_DEBUG("association refused");
+        if (m_candidateAps.empty())
+        {
+          SetState(REFUSED);
+        }
+        else
+        {
+          ScanningTimeout();
+        }
+      }
+    }
+    return;
+  }
 
   // Invoke the receive handler of our parent class to deal with any
   // other frames. Specifically, this will handle Block Ack-related
   // Management Action frames.
-  WifiMac::Receive (Create<WifiMacQueueItem> (packet, *hdr), linkId);
+  WifiMac::Receive(Create<WifiMacQueueItem>(packet, *hdr), linkId);
 }
 
-void
-StaWifiMac::UpdateCandidateApList (ApInfo newApInfo)
+void StaWifiMac::UpdateCandidateApList(ApInfo newApInfo)
 {
-  NS_LOG_FUNCTION (this << newApInfo.m_bssid << newApInfo.m_apAddr << newApInfo.m_snr
-                        << newApInfo.m_activeProbing << newApInfo.m_beacon << newApInfo.m_probeResp
-                        << +newApInfo.m_linkId);
+  NS_LOG_FUNCTION(this << newApInfo.m_bssid << newApInfo.m_apAddr << newApInfo.m_snr
+                       << newApInfo.m_activeProbing << newApInfo.m_beacon << newApInfo.m_probeResp
+                       << +newApInfo.m_linkId);
   // Remove duplicate ApInfo entry
-  for (std::vector<ApInfo>::iterator i = m_candidateAps.begin (); i != m_candidateAps.end (); ++i)
+  for (std::vector<ApInfo>::iterator i = m_candidateAps.begin(); i != m_candidateAps.end(); ++i)
+  {
+    if (newApInfo.m_bssid == (*i).m_bssid)
     {
-      if (newApInfo.m_bssid == (*i).m_bssid)
-        {
-          m_candidateAps.erase (i);
-          break;
-        }
+      m_candidateAps.erase(i);
+      break;
     }
+  }
   // Insert before the entry with lower SNR
-  for (std::vector<ApInfo>::iterator i = m_candidateAps.begin (); i != m_candidateAps.end (); ++i)
+  for (std::vector<ApInfo>::iterator i = m_candidateAps.begin(); i != m_candidateAps.end(); ++i)
+  {
+    if (newApInfo.m_snr > (*i).m_snr)
     {
-      if (newApInfo.m_snr > (*i).m_snr)
-        {
-          m_candidateAps.insert (i, newApInfo);
-          return;
-        }
+      m_candidateAps.insert(i, newApInfo);
+      return;
     }
+  }
   // If new ApInfo is the lowest, insert at back
-  m_candidateAps.push_back (newApInfo);
+  m_candidateAps.push_back(newApInfo);
 }
 
-void
-StaWifiMac::UpdateApInfoFromBeacon (MgtBeaconHeader beacon,
-                                    Mac48Address apAddr,
-                                    Mac48Address bssid,
-                                    uint8_t linkId)
+void StaWifiMac::UpdateApInfoFromBeacon(MgtBeaconHeader beacon,
+                                        Mac48Address apAddr,
+                                        Mac48Address bssid,
+                                        uint8_t linkId)
 {
-  NS_LOG_FUNCTION (this << beacon << apAddr << bssid << +linkId);
-  SetBssid (bssid);
-  const CapabilityInformation& capabilities = beacon.GetCapabilities ();
-  const SupportedRates& rates = beacon.GetSupportedRates ();
-  for (const auto& mode : GetWifiPhy (linkId)->GetModeList ())
+  NS_LOG_FUNCTION(this << beacon << apAddr << bssid << +linkId);
+  SetBssid(bssid);
+  const CapabilityInformation& capabilities = beacon.GetCapabilities();
+  const SupportedRates& rates = beacon.GetSupportedRates();
+  for (const auto& mode : GetWifiPhy(linkId)->GetModeList())
+  {
+    if (rates.IsSupportedRate(mode.GetDataRate(GetWifiPhy(linkId)->GetChannelWidth())))
     {
-      if (rates.IsSupportedRate (mode.GetDataRate (GetWifiPhy (linkId)->GetChannelWidth ())))
-        {
-          GetWifiRemoteStationManager (linkId)->AddSupportedMode (apAddr, mode);
-        }
+      GetWifiRemoteStationManager(linkId)->AddSupportedMode(apAddr, mode);
     }
-  bool isShortPreambleEnabled = capabilities.IsShortPreamble ();
-  if (GetErpSupported (linkId))
+  }
+  bool isShortPreambleEnabled = capabilities.IsShortPreamble();
+  if (GetErpSupported(linkId))
+  {
+    const ErpInformation& erpInformation = beacon.GetErpInformation();
+    isShortPreambleEnabled &= !erpInformation.GetBarkerPreambleMode();
+    if (erpInformation.GetUseProtection() != 0)
     {
-      const ErpInformation& erpInformation = beacon.GetErpInformation ();
-      isShortPreambleEnabled &= !erpInformation.GetBarkerPreambleMode ();
-      if (erpInformation.GetUseProtection () != 0)
-        {
-          GetWifiRemoteStationManager (linkId)->SetUseNonErpProtection (true);
-        }
-      else
-        {
-          GetWifiRemoteStationManager (linkId)->SetUseNonErpProtection (false);
-        }
-      if (capabilities.IsShortSlotTime () == true)
-        {
-          // enable short slot time
-          GetWifiPhy (linkId)->SetSlot (MicroSeconds (9));
-        }
-      else
-        {
-          // disable short slot time
-          GetWifiPhy (linkId)->SetSlot (MicroSeconds (20));
-        }
+      GetWifiRemoteStationManager(linkId)->SetUseNonErpProtection(true);
     }
-  if (GetQosSupported ())
+    else
     {
-      bool qosSupported = false;
-      const EdcaParameterSet& edcaParameters = beacon.GetEdcaParameterSet ();
-      if (edcaParameters.IsQosSupported ())
-        {
-          qosSupported = true;
-          // The value of the TXOP Limit field is specified as an unsigned integer, with the least
-          // significant octet transmitted first, in units of 32 μs.
-          SetEdcaParameters (AC_BE,
-                             edcaParameters.GetBeCWmin (),
-                             edcaParameters.GetBeCWmax (),
-                             edcaParameters.GetBeAifsn (),
-                             32 * MicroSeconds (edcaParameters.GetBeTxopLimit ()));
-          SetEdcaParameters (AC_BK,
-                             edcaParameters.GetBkCWmin (),
-                             edcaParameters.GetBkCWmax (),
-                             edcaParameters.GetBkAifsn (),
-                             32 * MicroSeconds (edcaParameters.GetBkTxopLimit ()));
-          SetEdcaParameters (AC_VI,
-                             edcaParameters.GetViCWmin (),
-                             edcaParameters.GetViCWmax (),
-                             edcaParameters.GetViAifsn (),
-                             32 * MicroSeconds (edcaParameters.GetViTxopLimit ()));
-          SetEdcaParameters (AC_VO,
-                             edcaParameters.GetVoCWmin (),
-                             edcaParameters.GetVoCWmax (),
-                             edcaParameters.GetVoAifsn (),
-                             32 * MicroSeconds (edcaParameters.GetVoTxopLimit ()));
-        }
-      GetWifiRemoteStationManager (linkId)->SetQosSupport (apAddr, qosSupported);
+      GetWifiRemoteStationManager(linkId)->SetUseNonErpProtection(false);
     }
-  if (GetHtSupported ())
+    if (capabilities.IsShortSlotTime() == true)
     {
-      const HtCapabilities& htCapabilities = beacon.GetHtCapabilities ();
-      if (!htCapabilities.IsSupportedMcs (0))
-        {
-          GetWifiRemoteStationManager (linkId)->RemoveAllSupportedMcs (apAddr);
-        }
-      else
-        {
-          GetWifiRemoteStationManager (linkId)->AddStationHtCapabilities (apAddr, htCapabilities);
-        }
+      // enable short slot time
+      GetWifiPhy(linkId)->SetSlot(MicroSeconds(9));
     }
-  if (GetVhtSupported ())
+    else
     {
-      const VhtCapabilities& vhtCapabilities = beacon.GetVhtCapabilities ();
-      // we will always fill in RxHighestSupportedLgiDataRate field at TX, so this can be used to
-      // check whether it supports VHT
-      if (vhtCapabilities.GetRxHighestSupportedLgiDataRate () > 0)
-        {
-          GetWifiRemoteStationManager (linkId)->AddStationVhtCapabilities (apAddr, vhtCapabilities);
-          for (const auto& mcs : GetWifiPhy (linkId)->GetMcsList (WIFI_MOD_CLASS_VHT))
-            {
-              if (vhtCapabilities.IsSupportedRxMcs (mcs.GetMcsValue ()))
-                {
-                  GetWifiRemoteStationManager (linkId)->AddSupportedMcs (apAddr, mcs);
-                }
-            }
-        }
+      // disable short slot time
+      GetWifiPhy(linkId)->SetSlot(MicroSeconds(20));
     }
-  if (GetHtSupported ())
+  }
+  if (GetQosSupported())
+  {
+    bool qosSupported = false;
+    const EdcaParameterSet& edcaParameters = beacon.GetEdcaParameterSet();
+    if (edcaParameters.IsQosSupported())
     {
-      // const ExtendedCapabilities& extendedCapabilities = beacon.GetExtendedCapabilities ();
-      // TODO: to be completed
+      qosSupported = true;
+      // The value of the TXOP Limit field is specified as an unsigned integer, with the least
+      // significant octet transmitted first, in units of 32 μs.
+      SetEdcaParameters(AC_BE,
+                        edcaParameters.GetBeCWmin(),
+                        edcaParameters.GetBeCWmax(),
+                        edcaParameters.GetBeAifsn(),
+                        32 * MicroSeconds(edcaParameters.GetBeTxopLimit()));
+      SetEdcaParameters(AC_BK,
+                        edcaParameters.GetBkCWmin(),
+                        edcaParameters.GetBkCWmax(),
+                        edcaParameters.GetBkAifsn(),
+                        32 * MicroSeconds(edcaParameters.GetBkTxopLimit()));
+      SetEdcaParameters(AC_VI,
+                        edcaParameters.GetViCWmin(),
+                        edcaParameters.GetViCWmax(),
+                        edcaParameters.GetViAifsn(),
+                        32 * MicroSeconds(edcaParameters.GetViTxopLimit()));
+      SetEdcaParameters(AC_VO,
+                        edcaParameters.GetVoCWmin(),
+                        edcaParameters.GetVoCWmax(),
+                        edcaParameters.GetVoAifsn(),
+                        32 * MicroSeconds(edcaParameters.GetVoTxopLimit()));
     }
-  if (GetHeSupported ())
+    GetWifiRemoteStationManager(linkId)->SetQosSupport(apAddr, qosSupported);
+  }
+  if (GetHtSupported())
+  {
+    const HtCapabilities& htCapabilities = beacon.GetHtCapabilities();
+    if (!htCapabilities.IsSupportedMcs(0))
     {
-      const HeCapabilities& heCapabilities = beacon.GetHeCapabilities ();
-      if (heCapabilities.GetSupportedMcsAndNss () != 0)
+      GetWifiRemoteStationManager(linkId)->RemoveAllSupportedMcs(apAddr);
+    }
+    else
+    {
+      GetWifiRemoteStationManager(linkId)->AddStationHtCapabilities(apAddr, htCapabilities);
+    }
+  }
+  if (GetVhtSupported())
+  {
+    const VhtCapabilities& vhtCapabilities = beacon.GetVhtCapabilities();
+    // we will always fill in RxHighestSupportedLgiDataRate field at TX, so this can be used to
+    // check whether it supports VHT
+    if (vhtCapabilities.GetRxHighestSupportedLgiDataRate() > 0)
+    {
+      GetWifiRemoteStationManager(linkId)->AddStationVhtCapabilities(apAddr, vhtCapabilities);
+      for (const auto& mcs : GetWifiPhy(linkId)->GetMcsList(WIFI_MOD_CLASS_VHT))
+      {
+        if (vhtCapabilities.IsSupportedRxMcs(mcs.GetMcsValue()))
         {
-          GetWifiRemoteStationManager (linkId)->AddStationHeCapabilities (apAddr, heCapabilities);
-          for (const auto& mcs : GetWifiPhy (linkId)->GetMcsList (WIFI_MOD_CLASS_HE))
-            {
-              if (heCapabilities.IsSupportedRxMcs (mcs.GetMcsValue ()))
-                {
-                  GetWifiRemoteStationManager (linkId)->AddSupportedMcs (apAddr, mcs);
-                }
-            }
+          GetWifiRemoteStationManager(linkId)->AddSupportedMcs(apAddr, mcs);
         }
+      }
+    }
+  }
+  if (GetHtSupported())
+  {
+    // const ExtendedCapabilities& extendedCapabilities = beacon.GetExtendedCapabilities ();
+    // TODO: to be completed
+  }
+  if (GetHeSupported())
+  {
+    const HeCapabilities& heCapabilities = beacon.GetHeCapabilities();
+    if (heCapabilities.GetSupportedMcsAndNss() != 0)
+    {
+      GetWifiRemoteStationManager(linkId)->AddStationHeCapabilities(apAddr, heCapabilities);
+      for (const auto& mcs : GetWifiPhy(linkId)->GetMcsList(WIFI_MOD_CLASS_HE))
+      {
+        if (heCapabilities.IsSupportedRxMcs(mcs.GetMcsValue()))
+        {
+          GetWifiRemoteStationManager(linkId)->AddSupportedMcs(apAddr, mcs);
+        }
+      }
+    }
 
-      const MuEdcaParameterSet& muEdcaParameters = beacon.GetMuEdcaParameterSet ();
-      if (muEdcaParameters.IsPresent ())
-        {
-          SetMuEdcaParameters (AC_BE,
-                               muEdcaParameters.GetMuCwMin (AC_BE),
-                               muEdcaParameters.GetMuCwMax (AC_BE),
-                               muEdcaParameters.GetMuAifsn (AC_BE),
-                               muEdcaParameters.GetMuEdcaTimer (AC_BE));
-          SetMuEdcaParameters (AC_BK,
-                               muEdcaParameters.GetMuCwMin (AC_BK),
-                               muEdcaParameters.GetMuCwMax (AC_BK),
-                               muEdcaParameters.GetMuAifsn (AC_BK),
-                               muEdcaParameters.GetMuEdcaTimer (AC_BK));
-          SetMuEdcaParameters (AC_VI,
-                               muEdcaParameters.GetMuCwMin (AC_VI),
-                               muEdcaParameters.GetMuCwMax (AC_VI),
-                               muEdcaParameters.GetMuAifsn (AC_VI),
-                               muEdcaParameters.GetMuEdcaTimer (AC_VI));
-          SetMuEdcaParameters (AC_VO,
-                               muEdcaParameters.GetMuCwMin (AC_VO),
-                               muEdcaParameters.GetMuCwMax (AC_VO),
-                               muEdcaParameters.GetMuAifsn (AC_VO),
-                               muEdcaParameters.GetMuEdcaTimer (AC_VO));
-        }
-    }
-  if (GetEhtSupported ())
+    const MuEdcaParameterSet& muEdcaParameters = beacon.GetMuEdcaParameterSet();
+    if (muEdcaParameters.IsPresent())
     {
-      const EhtCapabilities& ehtCapabilities = beacon.GetEhtCapabilities ();
-      // TODO: once we support non constant rate managers, we should add checks here whether EHT is
-      // supported by the peer
-      GetWifiRemoteStationManager ()->AddStationEhtCapabilities (apAddr, ehtCapabilities);
+      SetMuEdcaParameters(AC_BE,
+                          muEdcaParameters.GetMuCwMin(AC_BE),
+                          muEdcaParameters.GetMuCwMax(AC_BE),
+                          muEdcaParameters.GetMuAifsn(AC_BE),
+                          muEdcaParameters.GetMuEdcaTimer(AC_BE));
+      SetMuEdcaParameters(AC_BK,
+                          muEdcaParameters.GetMuCwMin(AC_BK),
+                          muEdcaParameters.GetMuCwMax(AC_BK),
+                          muEdcaParameters.GetMuAifsn(AC_BK),
+                          muEdcaParameters.GetMuEdcaTimer(AC_BK));
+      SetMuEdcaParameters(AC_VI,
+                          muEdcaParameters.GetMuCwMin(AC_VI),
+                          muEdcaParameters.GetMuCwMax(AC_VI),
+                          muEdcaParameters.GetMuAifsn(AC_VI),
+                          muEdcaParameters.GetMuEdcaTimer(AC_VI));
+      SetMuEdcaParameters(AC_VO,
+                          muEdcaParameters.GetMuCwMin(AC_VO),
+                          muEdcaParameters.GetMuCwMax(AC_VO),
+                          muEdcaParameters.GetMuAifsn(AC_VO),
+                          muEdcaParameters.GetMuEdcaTimer(AC_VO));
     }
-  GetWifiRemoteStationManager (linkId)->SetShortPreambleEnabled (isShortPreambleEnabled);
-  GetWifiRemoteStationManager (linkId)->SetShortSlotTimeEnabled (capabilities.IsShortSlotTime ());
+  }
+  if (GetEhtSupported())
+  {
+    const EhtCapabilities& ehtCapabilities = beacon.GetEhtCapabilities();
+    // TODO: once we support non constant rate managers, we should add checks here whether EHT is
+    // supported by the peer
+    GetWifiRemoteStationManager()->AddStationEhtCapabilities(apAddr, ehtCapabilities);
+  }
+  GetWifiRemoteStationManager(linkId)->SetShortPreambleEnabled(isShortPreambleEnabled);
+  GetWifiRemoteStationManager(linkId)->SetShortSlotTimeEnabled(capabilities.IsShortSlotTime());
 }
 
-void
-StaWifiMac::UpdateApInfoFromProbeResp (MgtProbeResponseHeader probeResp,
-                                       Mac48Address apAddr,
-                                       Mac48Address bssid,
-                                       uint8_t linkId)
+void StaWifiMac::UpdateApInfoFromProbeResp(MgtProbeResponseHeader probeResp,
+                                           Mac48Address apAddr,
+                                           Mac48Address bssid,
+                                           uint8_t linkId)
 {
-  NS_LOG_FUNCTION (this << probeResp << apAddr << bssid << +linkId);
-  const CapabilityInformation& capabilities = probeResp.GetCapabilities ();
-  const SupportedRates& rates = probeResp.GetSupportedRates ();
-  for (const auto& selector : GetWifiPhy (linkId)->GetBssMembershipSelectorList ())
+  NS_LOG_FUNCTION(this << probeResp << apAddr << bssid << +linkId);
+  const CapabilityInformation& capabilities = probeResp.GetCapabilities();
+  const SupportedRates& rates = probeResp.GetSupportedRates();
+  for (const auto& selector : GetWifiPhy(linkId)->GetBssMembershipSelectorList())
+  {
+    if (!rates.IsBssMembershipSelectorRate(selector))
     {
-      if (!rates.IsBssMembershipSelectorRate (selector))
-        {
-          NS_LOG_DEBUG ("Supported rates do not fit with the BSS membership selector");
-          return;
-        }
+      NS_LOG_DEBUG("Supported rates do not fit with the BSS membership selector");
+      return;
     }
-  for (const auto& mode : GetWifiPhy (linkId)->GetModeList ())
+  }
+  for (const auto& mode : GetWifiPhy(linkId)->GetModeList())
+  {
+    if (rates.IsSupportedRate(mode.GetDataRate(GetWifiPhy(linkId)->GetChannelWidth())))
     {
-      if (rates.IsSupportedRate (mode.GetDataRate (GetWifiPhy (linkId)->GetChannelWidth ())))
-        {
-          GetWifiRemoteStationManager (linkId)->AddSupportedMode (apAddr, mode);
-          if (rates.IsBasicRate (mode.GetDataRate (GetWifiPhy (linkId)->GetChannelWidth ())))
-            {
-              GetWifiRemoteStationManager (linkId)->AddBasicMode (mode);
-            }
-        }
+      GetWifiRemoteStationManager(linkId)->AddSupportedMode(apAddr, mode);
+      if (rates.IsBasicRate(mode.GetDataRate(GetWifiPhy(linkId)->GetChannelWidth())))
+      {
+        GetWifiRemoteStationManager(linkId)->AddBasicMode(mode);
+      }
     }
+  }
 
-  bool isShortPreambleEnabled = capabilities.IsShortPreamble ();
-  if (GetErpSupported (linkId))
+  bool isShortPreambleEnabled = capabilities.IsShortPreamble();
+  if (GetErpSupported(linkId))
+  {
+    bool isErpAllowed = false;
+    for (const auto& mode : GetWifiPhy(linkId)->GetModeList(WIFI_MOD_CLASS_ERP_OFDM))
     {
-      bool isErpAllowed = false;
-      for (const auto& mode : GetWifiPhy (linkId)->GetModeList (WIFI_MOD_CLASS_ERP_OFDM))
-        {
-          if (rates.IsSupportedRate (mode.GetDataRate (GetWifiPhy (linkId)->GetChannelWidth ())))
-            {
-              isErpAllowed = true;
-              break;
-            }
-        }
-      if (!isErpAllowed)
-        {
-          // disable short slot time and set cwMin to 31
-          GetWifiPhy (linkId)->SetSlot (MicroSeconds (20));
-          ConfigureContentionWindow (31, 1023);
-        }
-      else
-        {
-          const ErpInformation& erpInformation = probeResp.GetErpInformation ();
-          isShortPreambleEnabled &= !erpInformation.GetBarkerPreambleMode ();
-          if (GetWifiRemoteStationManager (linkId)->GetShortSlotTimeEnabled ())
-            {
-              // enable short slot time
-              GetWifiPhy (linkId)->SetSlot (MicroSeconds (9));
-            }
-          else
-            {
-              // disable short slot time
-              GetWifiPhy (linkId)->SetSlot (MicroSeconds (20));
-            }
-          ConfigureContentionWindow (15, 1023);
-        }
+      if (rates.IsSupportedRate(mode.GetDataRate(GetWifiPhy(linkId)->GetChannelWidth())))
+      {
+        isErpAllowed = true;
+        break;
+      }
     }
-  GetWifiRemoteStationManager (linkId)->SetShortPreambleEnabled (isShortPreambleEnabled);
-  GetWifiRemoteStationManager (linkId)->SetShortSlotTimeEnabled (capabilities.IsShortSlotTime ());
-  SetBssid (bssid);
+    if (!isErpAllowed)
+    {
+      // disable short slot time and set cwMin to 31
+      GetWifiPhy(linkId)->SetSlot(MicroSeconds(20));
+      ConfigureContentionWindow(31, 1023);
+    }
+    else
+    {
+      const ErpInformation& erpInformation = probeResp.GetErpInformation();
+      isShortPreambleEnabled &= !erpInformation.GetBarkerPreambleMode();
+      if (GetWifiRemoteStationManager(linkId)->GetShortSlotTimeEnabled())
+      {
+        // enable short slot time
+        GetWifiPhy(linkId)->SetSlot(MicroSeconds(9));
+      }
+      else
+      {
+        // disable short slot time
+        GetWifiPhy(linkId)->SetSlot(MicroSeconds(20));
+      }
+      ConfigureContentionWindow(15, 1023);
+    }
+  }
+  GetWifiRemoteStationManager(linkId)->SetShortPreambleEnabled(isShortPreambleEnabled);
+  GetWifiRemoteStationManager(linkId)->SetShortSlotTimeEnabled(capabilities.IsShortSlotTime());
+  SetBssid(bssid);
 }
 
-void
-StaWifiMac::UpdateApInfoFromAssocResp (MgtAssocResponseHeader assocResp, Mac48Address apAddr)
+void StaWifiMac::UpdateApInfoFromAssocResp(MgtAssocResponseHeader assocResp, Mac48Address apAddr)
 {
-  NS_LOG_FUNCTION (this << assocResp << apAddr);
-  const CapabilityInformation& capabilities = assocResp.GetCapabilities ();
-  const SupportedRates& rates = assocResp.GetSupportedRates ();
-  bool isShortPreambleEnabled = capabilities.IsShortPreamble ();
-  if (GetErpSupported (SINGLE_LINK_OP_ID))
+  NS_LOG_FUNCTION(this << assocResp << apAddr);
+  const CapabilityInformation& capabilities = assocResp.GetCapabilities();
+  const SupportedRates& rates = assocResp.GetSupportedRates();
+  bool isShortPreambleEnabled = capabilities.IsShortPreamble();
+  if (GetErpSupported(SINGLE_LINK_OP_ID))
+  {
+    bool isErpAllowed = false;
+    for (const auto& mode : GetWifiPhy()->GetModeList(WIFI_MOD_CLASS_ERP_OFDM))
     {
-      bool isErpAllowed = false;
-      for (const auto& mode : GetWifiPhy ()->GetModeList (WIFI_MOD_CLASS_ERP_OFDM))
-        {
-          if (rates.IsSupportedRate (mode.GetDataRate (GetWifiPhy ()->GetChannelWidth ())))
-            {
-              isErpAllowed = true;
-              break;
-            }
-        }
-      if (!isErpAllowed)
-        {
-          // disable short slot time and set cwMin to 31
-          GetWifiPhy ()->SetSlot (MicroSeconds (20));
-          ConfigureContentionWindow (31, 1023);
-        }
+      if (rates.IsSupportedRate(mode.GetDataRate(GetWifiPhy()->GetChannelWidth())))
+      {
+        isErpAllowed = true;
+        break;
+      }
+    }
+    if (!isErpAllowed)
+    {
+      // disable short slot time and set cwMin to 31
+      GetWifiPhy()->SetSlot(MicroSeconds(20));
+      ConfigureContentionWindow(31, 1023);
+    }
+    else
+    {
+      const ErpInformation& erpInformation = assocResp.GetErpInformation();
+      isShortPreambleEnabled &= !erpInformation.GetBarkerPreambleMode();
+      if (GetWifiRemoteStationManager()->GetShortSlotTimeEnabled())
+      {
+        // enable short slot time
+        GetWifiPhy()->SetSlot(MicroSeconds(9));
+      }
       else
-        {
-          const ErpInformation& erpInformation = assocResp.GetErpInformation ();
-          isShortPreambleEnabled &= !erpInformation.GetBarkerPreambleMode ();
-          if (GetWifiRemoteStationManager ()->GetShortSlotTimeEnabled ())
-            {
-              // enable short slot time
-              GetWifiPhy ()->SetSlot (MicroSeconds (9));
-            }
-          else
-            {
-              // disable short slot time
-              GetWifiPhy ()->SetSlot (MicroSeconds (20));
-            }
-          ConfigureContentionWindow (15, 1023);
-        }
+      {
+        // disable short slot time
+        GetWifiPhy()->SetSlot(MicroSeconds(20));
+      }
+      ConfigureContentionWindow(15, 1023);
     }
-  GetWifiRemoteStationManager ()->SetShortPreambleEnabled (isShortPreambleEnabled);
-  GetWifiRemoteStationManager ()->SetShortSlotTimeEnabled (capabilities.IsShortSlotTime ());
-  if (GetQosSupported ())
+  }
+  GetWifiRemoteStationManager()->SetShortPreambleEnabled(isShortPreambleEnabled);
+  GetWifiRemoteStationManager()->SetShortSlotTimeEnabled(capabilities.IsShortSlotTime());
+  if (GetQosSupported())
+  {
+    bool qosSupported = false;
+    const EdcaParameterSet& edcaParameters = assocResp.GetEdcaParameterSet();
+    if (edcaParameters.IsQosSupported())
     {
-      bool qosSupported = false;
-      const EdcaParameterSet& edcaParameters = assocResp.GetEdcaParameterSet ();
-      if (edcaParameters.IsQosSupported ())
-        {
-          qosSupported = true;
-          // The value of the TXOP Limit field is specified as an unsigned integer, with the least
-          // significant octet transmitted first, in units of 32 μs.
-          SetEdcaParameters (AC_BE,
-                             edcaParameters.GetBeCWmin (),
-                             edcaParameters.GetBeCWmax (),
-                             edcaParameters.GetBeAifsn (),
-                             32 * MicroSeconds (edcaParameters.GetBeTxopLimit ()));
-          SetEdcaParameters (AC_BK,
-                             edcaParameters.GetBkCWmin (),
-                             edcaParameters.GetBkCWmax (),
-                             edcaParameters.GetBkAifsn (),
-                             32 * MicroSeconds (edcaParameters.GetBkTxopLimit ()));
-          SetEdcaParameters (AC_VI,
-                             edcaParameters.GetViCWmin (),
-                             edcaParameters.GetViCWmax (),
-                             edcaParameters.GetViAifsn (),
-                             32 * MicroSeconds (edcaParameters.GetViTxopLimit ()));
-          SetEdcaParameters (AC_VO,
-                             edcaParameters.GetVoCWmin (),
-                             edcaParameters.GetVoCWmax (),
-                             edcaParameters.GetVoAifsn (),
-                             32 * MicroSeconds (edcaParameters.GetVoTxopLimit ()));
-        }
-      GetWifiRemoteStationManager ()->SetQosSupport (apAddr, qosSupported);
+      qosSupported = true;
+      // The value of the TXOP Limit field is specified as an unsigned integer, with the least
+      // significant octet transmitted first, in units of 32 μs.
+      SetEdcaParameters(AC_BE,
+                        edcaParameters.GetBeCWmin(),
+                        edcaParameters.GetBeCWmax(),
+                        edcaParameters.GetBeAifsn(),
+                        32 * MicroSeconds(edcaParameters.GetBeTxopLimit()));
+      SetEdcaParameters(AC_BK,
+                        edcaParameters.GetBkCWmin(),
+                        edcaParameters.GetBkCWmax(),
+                        edcaParameters.GetBkAifsn(),
+                        32 * MicroSeconds(edcaParameters.GetBkTxopLimit()));
+      SetEdcaParameters(AC_VI,
+                        edcaParameters.GetViCWmin(),
+                        edcaParameters.GetViCWmax(),
+                        edcaParameters.GetViAifsn(),
+                        32 * MicroSeconds(edcaParameters.GetViTxopLimit()));
+      SetEdcaParameters(AC_VO,
+                        edcaParameters.GetVoCWmin(),
+                        edcaParameters.GetVoCWmax(),
+                        edcaParameters.GetVoAifsn(),
+                        32 * MicroSeconds(edcaParameters.GetVoTxopLimit()));
     }
-  if (GetHtSupported ())
+    GetWifiRemoteStationManager()->SetQosSupport(apAddr, qosSupported);
+  }
+  if (GetHtSupported())
+  {
+    const HtCapabilities& htCapabilities = assocResp.GetHtCapabilities();
+    if (!htCapabilities.IsSupportedMcs(0))
     {
-      const HtCapabilities& htCapabilities = assocResp.GetHtCapabilities ();
-      if (!htCapabilities.IsSupportedMcs (0))
-        {
-          GetWifiRemoteStationManager ()->RemoveAllSupportedMcs (apAddr);
-        }
-      else
-        {
-          GetWifiRemoteStationManager ()->AddStationHtCapabilities (apAddr, htCapabilities);
-        }
+      GetWifiRemoteStationManager()->RemoveAllSupportedMcs(apAddr);
     }
-  if (GetVhtSupported ())
+    else
     {
-      const VhtCapabilities& vhtCapabilities = assocResp.GetVhtCapabilities ();
-      // we will always fill in RxHighestSupportedLgiDataRate field at TX, so this can be used to
-      // check whether it supports VHT
-      if (vhtCapabilities.GetRxHighestSupportedLgiDataRate () > 0)
-        {
-          GetWifiRemoteStationManager ()->AddStationVhtCapabilities (apAddr, vhtCapabilities);
-          // const VhtOperation& vhtOperation = assocResp.GetVhtOperation ();
-        }
+      GetWifiRemoteStationManager()->AddStationHtCapabilities(apAddr, htCapabilities);
     }
-  if (GetHeSupported ())
+  }
+  if (GetVhtSupported())
+  {
+    const VhtCapabilities& vhtCapabilities = assocResp.GetVhtCapabilities();
+    // we will always fill in RxHighestSupportedLgiDataRate field at TX, so this can be used to
+    // check whether it supports VHT
+    if (vhtCapabilities.GetRxHighestSupportedLgiDataRate() > 0)
     {
-      const HeCapabilities& heCapabilities = assocResp.GetHeCapabilities ();
-      if (heCapabilities.GetSupportedMcsAndNss () != 0)
-        {
-          GetWifiRemoteStationManager ()->AddStationHeCapabilities (apAddr, heCapabilities);
-          const HeOperation& heOperation = assocResp.GetHeOperation ();
-          GetHeConfiguration ()->SetAttribute ("BssColor",
-                                               UintegerValue (heOperation.GetBssColor ()));
-        }
+      GetWifiRemoteStationManager()->AddStationVhtCapabilities(apAddr, vhtCapabilities);
+      // const VhtOperation& vhtOperation = assocResp.GetVhtOperation ();
+    }
+  }
+  if (GetHeSupported())
+  {
+    const HeCapabilities& heCapabilities = assocResp.GetHeCapabilities();
+    if (heCapabilities.GetSupportedMcsAndNss() != 0)
+    {
+      GetWifiRemoteStationManager()->AddStationHeCapabilities(apAddr, heCapabilities);
+      const HeOperation& heOperation = assocResp.GetHeOperation();
+      GetHeConfiguration()->SetAttribute("BssColor", UintegerValue(heOperation.GetBssColor()));
+    }
 
-      const MuEdcaParameterSet& muEdcaParameters = assocResp.GetMuEdcaParameterSet ();
-      if (muEdcaParameters.IsPresent ())
-        {
-          SetMuEdcaParameters (AC_BE,
-                               muEdcaParameters.GetMuCwMin (AC_BE),
-                               muEdcaParameters.GetMuCwMax (AC_BE),
-                               muEdcaParameters.GetMuAifsn (AC_BE),
-                               muEdcaParameters.GetMuEdcaTimer (AC_BE));
-          SetMuEdcaParameters (AC_BK,
-                               muEdcaParameters.GetMuCwMin (AC_BK),
-                               muEdcaParameters.GetMuCwMax (AC_BK),
-                               muEdcaParameters.GetMuAifsn (AC_BK),
-                               muEdcaParameters.GetMuEdcaTimer (AC_BK));
-          SetMuEdcaParameters (AC_VI,
-                               muEdcaParameters.GetMuCwMin (AC_VI),
-                               muEdcaParameters.GetMuCwMax (AC_VI),
-                               muEdcaParameters.GetMuAifsn (AC_VI),
-                               muEdcaParameters.GetMuEdcaTimer (AC_VI));
-          SetMuEdcaParameters (AC_VO,
-                               muEdcaParameters.GetMuCwMin (AC_VO),
-                               muEdcaParameters.GetMuCwMax (AC_VO),
-                               muEdcaParameters.GetMuAifsn (AC_VO),
-                               muEdcaParameters.GetMuEdcaTimer (AC_VO));
-        }
-    }
-  if (GetEhtSupported ())
+    const MuEdcaParameterSet& muEdcaParameters = assocResp.GetMuEdcaParameterSet();
+    if (muEdcaParameters.IsPresent())
     {
-      const EhtCapabilities& ehtCapabilities = assocResp.GetEhtCapabilities ();
-      // TODO: once we support non constant rate managers, we should add checks here whether EHT is
-      // supported by the peer
-      GetWifiRemoteStationManager ()->AddStationEhtCapabilities (apAddr, ehtCapabilities);
+      SetMuEdcaParameters(AC_BE,
+                          muEdcaParameters.GetMuCwMin(AC_BE),
+                          muEdcaParameters.GetMuCwMax(AC_BE),
+                          muEdcaParameters.GetMuAifsn(AC_BE),
+                          muEdcaParameters.GetMuEdcaTimer(AC_BE));
+      SetMuEdcaParameters(AC_BK,
+                          muEdcaParameters.GetMuCwMin(AC_BK),
+                          muEdcaParameters.GetMuCwMax(AC_BK),
+                          muEdcaParameters.GetMuAifsn(AC_BK),
+                          muEdcaParameters.GetMuEdcaTimer(AC_BK));
+      SetMuEdcaParameters(AC_VI,
+                          muEdcaParameters.GetMuCwMin(AC_VI),
+                          muEdcaParameters.GetMuCwMax(AC_VI),
+                          muEdcaParameters.GetMuAifsn(AC_VI),
+                          muEdcaParameters.GetMuEdcaTimer(AC_VI));
+      SetMuEdcaParameters(AC_VO,
+                          muEdcaParameters.GetMuCwMin(AC_VO),
+                          muEdcaParameters.GetMuCwMax(AC_VO),
+                          muEdcaParameters.GetMuAifsn(AC_VO),
+                          muEdcaParameters.GetMuEdcaTimer(AC_VO));
     }
-  for (const auto& mode : GetWifiPhy ()->GetModeList ())
+  }
+  if (GetEhtSupported())
+  {
+    const EhtCapabilities& ehtCapabilities = assocResp.GetEhtCapabilities();
+    // TODO: once we support non constant rate managers, we should add checks here whether EHT is
+    // supported by the peer
+    GetWifiRemoteStationManager()->AddStationEhtCapabilities(apAddr, ehtCapabilities);
+  }
+  for (const auto& mode : GetWifiPhy()->GetModeList())
+  {
+    if (rates.IsSupportedRate(mode.GetDataRate(GetWifiPhy()->GetChannelWidth())))
     {
-      if (rates.IsSupportedRate (mode.GetDataRate (GetWifiPhy ()->GetChannelWidth ())))
-        {
-          GetWifiRemoteStationManager ()->AddSupportedMode (apAddr, mode);
-          if (rates.IsBasicRate (mode.GetDataRate (GetWifiPhy ()->GetChannelWidth ())))
-            {
-              GetWifiRemoteStationManager ()->AddBasicMode (mode);
-            }
-        }
+      GetWifiRemoteStationManager()->AddSupportedMode(apAddr, mode);
+      if (rates.IsBasicRate(mode.GetDataRate(GetWifiPhy()->GetChannelWidth())))
+      {
+        GetWifiRemoteStationManager()->AddBasicMode(mode);
+      }
     }
-  if (GetHtSupported ())
+  }
+  if (GetHtSupported())
+  {
+    const HtCapabilities& htCapabilities = assocResp.GetHtCapabilities();
+    for (const auto& mcs : GetWifiPhy()->GetMcsList(WIFI_MOD_CLASS_HT))
     {
-      const HtCapabilities& htCapabilities = assocResp.GetHtCapabilities ();
-      for (const auto& mcs : GetWifiPhy ()->GetMcsList (WIFI_MOD_CLASS_HT))
-        {
-          if (htCapabilities.IsSupportedMcs (mcs.GetMcsValue ()))
-            {
-              GetWifiRemoteStationManager ()->AddSupportedMcs (apAddr, mcs);
-              // here should add a control to add basic MCS when it is implemented
-            }
-        }
+      if (htCapabilities.IsSupportedMcs(mcs.GetMcsValue()))
+      {
+        GetWifiRemoteStationManager()->AddSupportedMcs(apAddr, mcs);
+        // here should add a control to add basic MCS when it is implemented
+      }
     }
-  if (GetVhtSupported ())
+  }
+  if (GetVhtSupported())
+  {
+    const VhtCapabilities& vhtcapabilities = assocResp.GetVhtCapabilities();
+    for (const auto& mcs : GetWifiPhy()->GetMcsList(WIFI_MOD_CLASS_VHT))
     {
-      const VhtCapabilities& vhtcapabilities = assocResp.GetVhtCapabilities ();
-      for (const auto& mcs : GetWifiPhy ()->GetMcsList (WIFI_MOD_CLASS_VHT))
-        {
-          if (vhtcapabilities.IsSupportedRxMcs (mcs.GetMcsValue ()))
-            {
-              GetWifiRemoteStationManager ()->AddSupportedMcs (apAddr, mcs);
-              // here should add a control to add basic MCS when it is implemented
-            }
-        }
+      if (vhtcapabilities.IsSupportedRxMcs(mcs.GetMcsValue()))
+      {
+        GetWifiRemoteStationManager()->AddSupportedMcs(apAddr, mcs);
+        // here should add a control to add basic MCS when it is implemented
+      }
     }
-  if (GetHtSupported ())
+  }
+  if (GetHtSupported())
+  {
+    // const ExtendedCapabilities& extendedCapabilities = assocResp.GetExtendedCapabilities ();
+    // TODO: to be completed
+  }
+  if (GetHeSupported())
+  {
+    const HeCapabilities& heCapabilities = assocResp.GetHeCapabilities();
+    for (const auto& mcs : GetWifiPhy()->GetMcsList(WIFI_MOD_CLASS_HE))
     {
-      // const ExtendedCapabilities& extendedCapabilities = assocResp.GetExtendedCapabilities ();
-      // TODO: to be completed
+      if (heCapabilities.IsSupportedRxMcs(mcs.GetMcsValue()))
+      {
+        GetWifiRemoteStationManager()->AddSupportedMcs(apAddr, mcs);
+        // here should add a control to add basic MCS when it is implemented
+      }
     }
-  if (GetHeSupported ())
-    {
-      const HeCapabilities& heCapabilities = assocResp.GetHeCapabilities ();
-      for (const auto& mcs : GetWifiPhy ()->GetMcsList (WIFI_MOD_CLASS_HE))
-        {
-          if (heCapabilities.IsSupportedRxMcs (mcs.GetMcsValue ()))
-            {
-              GetWifiRemoteStationManager ()->AddSupportedMcs (apAddr, mcs);
-              // here should add a control to add basic MCS when it is implemented
-            }
-        }
-    }
-  if (GetEhtSupported ())
-    {
-      // const EhtCapabilities& ehtCapabilities = assocResp.GetEhtCapabilities ();
-      // TODO: to be completed
-    }
+  }
+  if (GetEhtSupported())
+  {
+    // const EhtCapabilities& ehtCapabilities = assocResp.GetEhtCapabilities ();
+    // TODO: to be completed
+  }
 }
 
-SupportedRates
-StaWifiMac::GetSupportedRates (void) const
+SupportedRates StaWifiMac::GetSupportedRates(void) const
 {
   SupportedRates rates;
-  for (const auto& mode : GetWifiPhy ()->GetModeList ())
+  for (const auto& mode : GetWifiPhy()->GetModeList())
+  {
+    uint64_t modeDataRate = mode.GetDataRate(GetWifiPhy()->GetChannelWidth());
+    NS_LOG_DEBUG("Adding supported rate of " << modeDataRate);
+    rates.AddSupportedRate(modeDataRate);
+  }
+  if (GetHtSupported())
+  {
+    for (const auto& selector : GetWifiPhy()->GetBssMembershipSelectorList())
     {
-      uint64_t modeDataRate = mode.GetDataRate (GetWifiPhy ()->GetChannelWidth ());
-      NS_LOG_DEBUG ("Adding supported rate of " << modeDataRate);
-      rates.AddSupportedRate (modeDataRate);
+      rates.AddBssMembershipSelectorRate(selector);
     }
-  if (GetHtSupported ())
-    {
-      for (const auto& selector : GetWifiPhy ()->GetBssMembershipSelectorList ())
-        {
-          rates.AddBssMembershipSelectorRate (selector);
-        }
-    }
+  }
   return rates;
 }
 
-CapabilityInformation
-StaWifiMac::GetCapabilities (void) const
+CapabilityInformation StaWifiMac::GetCapabilities(void) const
 {
   CapabilityInformation capabilities;
-  capabilities.SetShortPreamble (GetWifiPhy ()->GetShortPhyPreambleSupported ()
-                                 || GetErpSupported (SINGLE_LINK_OP_ID));
-  capabilities.SetShortSlotTime (GetShortSlotTimeSupported ()
-                                 && GetErpSupported (SINGLE_LINK_OP_ID));
+  capabilities.SetShortPreamble(GetWifiPhy()->GetShortPhyPreambleSupported() ||
+                                GetErpSupported(SINGLE_LINK_OP_ID));
+  capabilities.SetShortSlotTime(GetShortSlotTimeSupported() && GetErpSupported(SINGLE_LINK_OP_ID));
   return capabilities;
 }
 
-void
-StaWifiMac::SetState (MacState value)
+void StaWifiMac::SetState(MacState value)
 {
   if (value == ASSOCIATED && m_state != ASSOCIATED)
-    {
-      m_assocLogger (GetBssid ());
-    }
+  {
+    m_assocLogger(GetBssid());
+  }
   else if (value != ASSOCIATED && m_state == ASSOCIATED)
-    {
-      m_deAssocLogger (GetBssid ());
-    }
+  {
+    m_deAssocLogger(GetBssid());
+  }
   m_state = value;
 }
 
-void
-StaWifiMac::SetEdcaParameters (AcIndex ac,
-                               uint32_t cwMin,
-                               uint32_t cwMax,
-                               uint8_t aifsn,
-                               Time txopLimit)
+void StaWifiMac::SetEdcaParameters(AcIndex ac,
+                                   uint32_t cwMin,
+                                   uint32_t cwMax,
+                                   uint8_t aifsn,
+                                   Time txopLimit)
 {
-  Ptr<QosTxop> edca = GetQosTxop (ac);
-  edca->SetMinCw (cwMin, SINGLE_LINK_OP_ID);
-  edca->SetMaxCw (cwMax, SINGLE_LINK_OP_ID);
-  edca->SetAifsn (aifsn, SINGLE_LINK_OP_ID);
-  edca->SetTxopLimit (txopLimit, SINGLE_LINK_OP_ID);
+  Ptr<QosTxop> edca = GetQosTxop(ac);
+  edca->SetMinCw(cwMin, SINGLE_LINK_OP_ID);
+  edca->SetMaxCw(cwMax, SINGLE_LINK_OP_ID);
+  edca->SetAifsn(aifsn, SINGLE_LINK_OP_ID);
+  edca->SetTxopLimit(txopLimit, SINGLE_LINK_OP_ID);
 }
 
-void
-StaWifiMac::SetMuEdcaParameters (AcIndex ac,
-                                 uint16_t cwMin,
-                                 uint16_t cwMax,
-                                 uint8_t aifsn,
-                                 Time muEdcaTimer)
+void StaWifiMac::SetMuEdcaParameters(AcIndex ac,
+                                     uint16_t cwMin,
+                                     uint16_t cwMax,
+                                     uint8_t aifsn,
+                                     Time muEdcaTimer)
 {
-  Ptr<QosTxop> edca = GetQosTxop (ac);
-  edca->SetMuCwMin (cwMin, SINGLE_LINK_OP_ID);
-  edca->SetMuCwMax (cwMax, SINGLE_LINK_OP_ID);
-  edca->SetMuAifsn (aifsn, SINGLE_LINK_OP_ID);
-  edca->SetMuEdcaTimer (muEdcaTimer, SINGLE_LINK_OP_ID);
+  Ptr<QosTxop> edca = GetQosTxop(ac);
+  edca->SetMuCwMin(cwMin, SINGLE_LINK_OP_ID);
+  edca->SetMuCwMax(cwMax, SINGLE_LINK_OP_ID);
+  edca->SetMuAifsn(aifsn, SINGLE_LINK_OP_ID);
+  edca->SetMuEdcaTimer(muEdcaTimer, SINGLE_LINK_OP_ID);
 }
 
-void
-StaWifiMac::PhyCapabilitiesChanged (void)
+void StaWifiMac::PhyCapabilitiesChanged(void)
 {
-  NS_LOG_FUNCTION (this);
-  if (IsAssociated ())
-    {
-      NS_LOG_DEBUG ("PHY capabilities changed: send reassociation request");
-      SetState (WAIT_ASSOC_RESP);
-      SendAssociationRequest (true);
-    }
+  NS_LOG_FUNCTION(this);
+  if (IsAssociated())
+  {
+    NS_LOG_DEBUG("PHY capabilities changed: send reassociation request");
+    SetState(WAIT_ASSOC_RESP);
+    SendAssociationRequest(true);
+  }
 }
 
-void
-StaWifiMac::NotifyChannelSwitching (void)
+void StaWifiMac::NotifyChannelSwitching(void)
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
 
-  WifiMac::NotifyChannelSwitching ();
+  WifiMac::NotifyChannelSwitching();
 
-  if (IsInitialized ())
-    {
-      Disassociated ();
-    }
+  if (IsInitialized())
+  {
+    Disassociated();
+  }
 }
 
 } // namespace ns3

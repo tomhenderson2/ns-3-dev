@@ -46,17 +46,17 @@ public:
   /**
    * \brief Constructor.
    */
-  Ipv6StaticRoutingHelper ();
+  Ipv6StaticRoutingHelper();
 
   /**
    * \brief Construct an Ipv6ListRoutingHelper from another previously
    * initialized instance (Copy Constructor).
    * \param o object to be copied
    */
-  Ipv6StaticRoutingHelper (const Ipv6StaticRoutingHelper& o);
+  Ipv6StaticRoutingHelper(const Ipv6StaticRoutingHelper& o);
 
   // Delete assignment operator to avoid misuse
-  Ipv6StaticRoutingHelper& operator= (const Ipv6StaticRoutingHelper&) = delete;
+  Ipv6StaticRoutingHelper& operator=(const Ipv6StaticRoutingHelper&) = delete;
 
   /**
    * \returns pointer to clone of this Ipv6StaticRoutingHelper
@@ -64,7 +64,7 @@ public:
    * This method is mainly for internal use by the other helpers;
    * clients are expected to free the dynamic memory allocated by this method
    */
-  Ipv6StaticRoutingHelper* Copy (void) const;
+  Ipv6StaticRoutingHelper* Copy(void) const;
 
   /**
    * \param node the node on which the routing protocol will run
@@ -72,14 +72,14 @@ public:
    *
    * This method will be called by ns3::InternetStackHelper::Install
    */
-  virtual Ptr<Ipv6RoutingProtocol> Create (Ptr<Node> node) const;
+  virtual Ptr<Ipv6RoutingProtocol> Create(Ptr<Node> node) const;
 
   /**
    * \brief Get Ipv6StaticRouting pointer from IPv6 stack.
    * \param ipv6 Ipv6 pointer
    * \return Ipv6StaticRouting pointer or 0 if not found
    */
-  Ptr<Ipv6StaticRouting> GetStaticRouting (Ptr<Ipv6> ipv6) const;
+  Ptr<Ipv6StaticRouting> GetStaticRouting(Ptr<Ipv6> ipv6) const;
 
   /**
    * \brief Add a multicast route to a node and net device using explicit
@@ -91,11 +91,11 @@ public:
    * \param input Input NetDevice.
    * \param output Output NetDevices.
    */
-  void AddMulticastRoute (Ptr<Node> n,
-                          Ipv6Address source,
-                          Ipv6Address group,
-                          Ptr<NetDevice> input,
-                          NetDeviceContainer output);
+  void AddMulticastRoute(Ptr<Node> n,
+                         Ipv6Address source,
+                         Ipv6Address group,
+                         Ptr<NetDevice> input,
+                         NetDeviceContainer output);
 
   /**
    * \brief Add a multicast route to a node and device using a name string
@@ -108,11 +108,11 @@ public:
    * \param input Input NetDevice.
    * \param output Output NetDevices.
    */
-  void AddMulticastRoute (std::string n,
-                          Ipv6Address source,
-                          Ipv6Address group,
-                          Ptr<NetDevice> input,
-                          NetDeviceContainer output);
+  void AddMulticastRoute(std::string n,
+                         Ipv6Address source,
+                         Ipv6Address group,
+                         Ptr<NetDevice> input,
+                         NetDeviceContainer output);
 
   /**
    * \brief Add a multicast route to a node and device using a Ptr<Node> and a
@@ -124,11 +124,11 @@ public:
    * \param inputName Input NetDevice.
    * \param output Output NetDevices.
    */
-  void AddMulticastRoute (Ptr<Node> n,
-                          Ipv6Address source,
-                          Ipv6Address group,
-                          std::string inputName,
-                          NetDeviceContainer output);
+  void AddMulticastRoute(Ptr<Node> n,
+                         Ipv6Address source,
+                         Ipv6Address group,
+                         std::string inputName,
+                         NetDeviceContainer output);
 
   /**
    * \brief Add a multicast route to a node and device using name strings
@@ -141,11 +141,11 @@ public:
    * \param inputName Input NetDevice.
    * \param output Output NetDevices.
    */
-  void AddMulticastRoute (std::string nName,
-                          Ipv6Address source,
-                          Ipv6Address group,
-                          std::string inputName,
-                          NetDeviceContainer output);
+  void AddMulticastRoute(std::string nName,
+                         Ipv6Address source,
+                         Ipv6Address group,
+                         std::string inputName,
+                         NetDeviceContainer output);
 
 #if 0
   /**

@@ -54,10 +54,10 @@ public:
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
-  MsduAggregator ();
-  virtual ~MsduAggregator ();
+  MsduAggregator();
+  virtual ~MsduAggregator();
 
   /**
    * Compute the size of the A-MSDU resulting from the aggregation of an MSDU of
@@ -69,7 +69,7 @@ public:
    * \param amsduSize the A-MSDU size in bytes.
    * \return the size of the resulting A-MSDU in bytes.
    */
-  static uint16_t GetSizeIfAggregated (uint16_t msduSize, uint16_t amsduSize);
+  static uint16_t GetSizeIfAggregated(uint16_t msduSize, uint16_t amsduSize);
 
   /**
    * Attempt to aggregate other MSDUs to the given A-MSDU while meeting the
@@ -101,9 +101,9 @@ public:
    * \param availableTime the time available for the frame exchange
    * \return the resulting A-MSDU, if aggregation is possible, a null pointer otherwise.
    */
-  Ptr<WifiMacQueueItem> GetNextAmsdu (Ptr<const WifiMacQueueItem> peekedItem,
-                                      WifiTxParameters& txParams,
-                                      Time availableTime) const;
+  Ptr<WifiMacQueueItem> GetNextAmsdu(Ptr<const WifiMacQueueItem> peekedItem,
+                                     WifiTxParameters& txParams,
+                                     Time availableTime) const;
 
   /**
    * Determine the maximum size for an A-MSDU of the given TID that can be sent
@@ -114,22 +114,23 @@ public:
    * \param modulation the modulation class.
    * \return the maximum A-MSDU size in bytes.
    */
-  uint16_t
-  GetMaxAmsduSize (Mac48Address recipient, uint8_t tid, WifiModulationClass modulation) const;
+  uint16_t GetMaxAmsduSize(Mac48Address recipient,
+                           uint8_t tid,
+                           WifiModulationClass modulation) const;
 
   /**
    *
    * \param aggregatedPacket the aggregated packet.
    * \returns DeaggregatedMsdus.
    */
-  static WifiMacQueueItem::DeaggregatedMsdus Deaggregate (Ptr<Packet> aggregatedPacket);
+  static WifiMacQueueItem::DeaggregatedMsdus Deaggregate(Ptr<Packet> aggregatedPacket);
 
   /**
    * Set the MAC layer to use.
    *
    * \param mac the MAC layer to use
    */
-  void SetWifiMac (const Ptr<WifiMac> mac);
+  void SetWifiMac(const Ptr<WifiMac> mac);
 
   /**
    * Calculate how much padding must be added to the end of an A-MSDU of the
@@ -140,10 +141,10 @@ public:
    *
    * \return the number of octets required for padding
    */
-  static uint8_t CalculatePadding (uint16_t amsduSize);
+  static uint8_t CalculatePadding(uint16_t amsduSize);
 
 protected:
-  void DoDispose () override;
+  void DoDispose() override;
 
 private:
   Ptr<WifiMac> m_mac;                  //!< the MAC of this station

@@ -43,22 +43,22 @@ public:
    * Construct an Ipv4ListRoutingHelper used to make installing routing
    * protocols easier.
    */
-  Ipv4ListRoutingHelper ();
+  Ipv4ListRoutingHelper();
 
   /*
    * Destroy an Ipv4ListRoutingHelper.
    */
-  virtual ~Ipv4ListRoutingHelper ();
+  virtual ~Ipv4ListRoutingHelper();
 
   /**
    * \brief Construct an Ipv4ListRoutingHelper from another previously
    * initialized instance (Copy Constructor).
    * \param o object to be copied
    */
-  Ipv4ListRoutingHelper (const Ipv4ListRoutingHelper& o);
+  Ipv4ListRoutingHelper(const Ipv4ListRoutingHelper& o);
 
   // Delete assignment operator to avoid misuse
-  Ipv4ListRoutingHelper& operator= (const Ipv4ListRoutingHelper&) = delete;
+  Ipv4ListRoutingHelper& operator=(const Ipv4ListRoutingHelper&) = delete;
 
   /**
    * \returns pointer to clone of this Ipv4ListRoutingHelper
@@ -66,7 +66,7 @@ public:
    * This method is mainly for internal use by the other helpers;
    * clients are expected to free the dynamic memory allocated by this method
    */
-  Ipv4ListRoutingHelper* Copy (void) const;
+  Ipv4ListRoutingHelper* Copy(void) const;
 
   /**
    * \param routing a routing helper
@@ -78,14 +78,14 @@ public:
    * an ns3::Ipv4ListRouting object and add in it routing protocols
    * created with the helpers.
    */
-  void Add (const Ipv4RoutingHelper& routing, int16_t priority);
+  void Add(const Ipv4RoutingHelper& routing, int16_t priority);
   /**
    * \param node the node on which the routing protocol will run
    * \returns a newly-created routing protocol
    *
    * This method will be called by ns3::InternetStackHelper::Install
    */
-  virtual Ptr<Ipv4RoutingProtocol> Create (Ptr<Node> node) const;
+  virtual Ptr<Ipv4RoutingProtocol> Create(Ptr<Node> node) const;
 
 private:
   /**

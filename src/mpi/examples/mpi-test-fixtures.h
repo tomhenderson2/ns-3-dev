@@ -57,14 +57,14 @@ class Packet;
  */
 #define RANK0COUT(x)                                                                               \
   do                                                                                               \
-    if (SinkTracer::GetWorldRank () == 0)                                                          \
-      {                                                                                            \
-        std::cout << "TEST : ";                                                                    \
-        std::ios_base::fmtflags f (std::cout.flags ());                                            \
-        std::cout << std::setfill ('0') << std::setw (5) << SinkTracer::GetLineCount ();           \
-        std::cout.flags (f);                                                                       \
-        std::cout << " : " << x;                                                                   \
-      }                                                                                            \
+    if (SinkTracer::GetWorldRank() == 0)                                                           \
+    {                                                                                              \
+      std::cout << "TEST : ";                                                                      \
+      std::ios_base::fmtflags f(std::cout.flags());                                                \
+      std::cout << std::setfill('0') << std::setw(5) << SinkTracer::GetLineCount();                \
+      std::cout.flags(f);                                                                          \
+      std::cout << " : " << x;                                                                     \
+    }                                                                                              \
   while (false)
 
 /**
@@ -77,10 +77,10 @@ class Packet;
  */
 #define RANK0COUTAPPEND(x)                                                                         \
   do                                                                                               \
-    if (SinkTracer::GetWorldRank () == 0)                                                          \
-      {                                                                                            \
-        std::cout << x;                                                                            \
-      }                                                                                            \
+    if (SinkTracer::GetWorldRank() == 0)                                                           \
+    {                                                                                              \
+      std::cout << x;                                                                              \
+    }                                                                                              \
   while (false)
 
 /**
@@ -94,15 +94,15 @@ public:
   /**
    * PacketSink Init.
    */
-  static void Init (void);
+  static void Init(void);
 
   /**
    * PacketSink receive trace callback.
    * \copydetails ns3::Packet::TwoAddressTracedCallback
    */
-  static void SinkTrace (const ns3::Ptr<const ns3::Packet> packet,
-                         const ns3::Address& srcAddress,
-                         const ns3::Address& destAddress);
+  static void SinkTrace(const ns3::Ptr<const ns3::Packet> packet,
+                        const ns3::Address& srcAddress,
+                        const ns3::Address& destAddress);
 
   /**
    * Verify the sink trace count observed matches the expected count.
@@ -110,7 +110,7 @@ public:
    *
    * \param expectedCount Expected number of packet received.
    */
-  static void Verify (unsigned long expectedCount);
+  static void Verify(unsigned long expectedCount);
 
   /**
    * Get the source address and port, as a formatted string.
@@ -118,15 +118,14 @@ public:
    * \param [in] address The ns3::Address.
    * \return A string with the formatted address and port number.
    */
-  static std::string FormatAddress (const ns3::Address address);
+  static std::string FormatAddress(const ns3::Address address);
 
   /**
    * Get the MPI rank in the world communicator.
    *
    * \return MPI world rank.
    */
-  static int
-  GetWorldRank (void)
+  static int GetWorldRank(void)
   {
     return m_worldRank;
   }
@@ -136,8 +135,7 @@ public:
    *
    * \return MPI world size.
    */
-  static int
-  GetWorldSize (void)
+  static int GetWorldSize(void)
   {
     return m_worldSize;
   }
@@ -146,8 +144,7 @@ public:
    * Get current line count and increment it.
    * \return the line count.
    */
-  static int
-  GetLineCount (void)
+  static int GetLineCount(void)
   {
     return m_line++;
   }

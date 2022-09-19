@@ -49,26 +49,26 @@ public:
    * This method is called automatically from Channel::Channel so
    * the user has little reason to call it himself.
    */
-  static uint32_t Add (Ptr<Channel> channel);
+  static uint32_t Add(Ptr<Channel> channel);
   /**
    * \returns a C++ iterator located at the beginning of this
    *          list.
    */
-  static Iterator Begin (void);
+  static Iterator Begin(void);
   /**
    * \returns a C++ iterator located at the end of this
    *          list.
    */
-  static Iterator End (void);
+  static Iterator End(void);
   /**
    * \param n index of requested channel.
    * \returns the Channel associated to index n.
    */
-  static Ptr<Channel> GetChannel (uint32_t n);
+  static Ptr<Channel> GetChannel(uint32_t n);
   /**
    * \returns the number of channels currently in the list.
    */
-  static uint32_t GetNChannels (void);
+  static uint32_t GetNChannels(void);
 };
 
 } // namespace ns3

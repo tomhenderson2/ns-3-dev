@@ -48,7 +48,7 @@ public:
   /**
    * Create an empty BuildingContainer.
    */
-  BuildingContainer ();
+  BuildingContainer();
 
   /**
    * Create a BuildingContainer with exactly one building which has been previously
@@ -56,7 +56,7 @@ public:
    *
    * \param building The Ptr<Building> to add to the container.
    */
-  BuildingContainer (Ptr<Building> building);
+  BuildingContainer(Ptr<Building> building);
 
   /**
    * Create a BuildingContainer with exactly one building which has been previously
@@ -65,7 +65,7 @@ public:
    *
    * \param buildingName The name of the Building Object to add to the container.
    */
-  BuildingContainer (std::string buildingName);
+  BuildingContainer(std::string buildingName);
 
   /**
    * \brief Get an iterator which refers to the first Building in the
@@ -86,7 +86,7 @@ public:
    *
    * \returns an iterator which refers to the first Building in the container.
    */
-  Iterator Begin (void) const;
+  Iterator Begin(void) const;
 
   /**
    * \brief Get an iterator which indicates past-the-last Building in the
@@ -107,7 +107,7 @@ public:
    *
    * \returns an iterator which indicates an ending condition for a loop.
    */
-  Iterator End (void) const;
+  Iterator End(void) const;
 
   /**
    * \brief Get the number of Ptr<Building> stored in this container.
@@ -129,7 +129,7 @@ public:
    *
    * \returns the number of Ptr<Building> stored in this container.
    */
-  uint32_t GetN (void) const;
+  uint32_t GetN(void) const;
 
   /**
    * \brief Get the Ptr<Building> stored in this container at a given
@@ -152,7 +152,7 @@ public:
    * \param i the index of the requested building pointer.
    * \returns the requested building pointer.
    */
-  Ptr<Building> Get (uint32_t i) const;
+  Ptr<Building> Get(uint32_t i) const;
 
   /**
    * \brief Create n buildings and append pointers to them to the end of this
@@ -164,7 +164,7 @@ public:
    *
    * \param n The number of Buildings to create
    */
-  void Create (uint32_t n);
+  void Create(uint32_t n);
 
   /**
    * \brief Append the contents of another BuildingContainer to the end of
@@ -172,14 +172,14 @@ public:
    *
    * \param other The BuildingContainer to append.
    */
-  void Add (BuildingContainer other);
+  void Add(BuildingContainer other);
 
   /**
    * \brief Append a single Ptr<Building> to this container.
    *
    * \param building The Ptr<Building> to append.
    */
-  void Add (Ptr<Building> building);
+  void Add(Ptr<Building> building);
 
   /**
    * \brief Append to this container the single Ptr<Building> referred to
@@ -187,7 +187,7 @@ public:
    *
    * \param buildingName The name of the Building Object to add to the container.
    */
-  void Add (std::string buildingName);
+  void Add(std::string buildingName);
 
   /**
    * \brief Create a BuildingContainer that contains a list of _all_ buildings
@@ -200,7 +200,7 @@ public:
    *
    * \returns a BuildingContainer which contains a list of all Buildings.
    */
-  static BuildingContainer GetGlobal (void);
+  static BuildingContainer GetGlobal(void);
 
 private:
   std::vector<Ptr<Building>> m_buildings; //!< Building container

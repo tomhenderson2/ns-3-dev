@@ -40,30 +40,29 @@ public:
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
-  virtual TypeId GetInstanceTypeId (void) const;
+  static TypeId GetTypeId(void);
+  virtual TypeId GetInstanceTypeId(void) const;
 
   /**
    * Create an empty RLC tag
    */
-  RlcTag ();
+  RlcTag();
   /**
    * Create an RLC tag with the given senderTimestamp
    * \param senderTimestamp the time
    */
-  RlcTag (Time senderTimestamp);
+  RlcTag(Time senderTimestamp);
 
-  virtual void Serialize (TagBuffer i) const;
-  virtual void Deserialize (TagBuffer i);
-  virtual uint32_t GetSerializedSize () const;
-  virtual void Print (std::ostream& os) const;
+  virtual void Serialize(TagBuffer i) const;
+  virtual void Deserialize(TagBuffer i);
+  virtual uint32_t GetSerializedSize() const;
+  virtual void Print(std::ostream& os) const;
 
   /**
    * Get the instant when the RLC delivers the PDU to the MAC SAP provider
    * @return the sender timestamp
    */
-  Time
-  GetSenderTimestamp (void) const
+  Time GetSenderTimestamp(void) const
   {
     return m_senderTimestamp;
   }
@@ -73,8 +72,7 @@ public:
    * @param senderTimestamp time stamp of the instant when the RLC delivers the PDU to the MAC SAP
    * provider
    */
-  void
-  SetSenderTimestamp (Time senderTimestamp)
+  void SetSenderTimestamp(Time senderTimestamp)
   {
     this->m_senderTimestamp = senderTimestamp;
   }

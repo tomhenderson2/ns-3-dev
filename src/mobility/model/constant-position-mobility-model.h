@@ -38,17 +38,17 @@ public:
    * Register this type with the TypeId system.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
   /**
    * Create a position located at coordinates (0,0,0)
    */
-  ConstantPositionMobilityModel ();
-  virtual ~ConstantPositionMobilityModel ();
+  ConstantPositionMobilityModel();
+  virtual ~ConstantPositionMobilityModel();
 
 private:
-  virtual Vector DoGetPosition (void) const;
-  virtual void DoSetPosition (const Vector& position);
-  virtual Vector DoGetVelocity (void) const;
+  virtual Vector DoGetPosition(void) const;
+  virtual void DoSetPosition(const Vector& position);
+  virtual Vector DoGetVelocity(void) const;
 
   Vector m_position; //!< the constant position
 };

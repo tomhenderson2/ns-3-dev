@@ -37,30 +37,30 @@ namespace dot11s
 class IeLinkMetricReport : public WifiInformationElement
 {
 public:
-  IeLinkMetricReport ();
+  IeLinkMetricReport();
   /**
    * Constructor
    *
    * \param metric the metric
    */
-  IeLinkMetricReport (uint32_t metric);
+  IeLinkMetricReport(uint32_t metric);
   /**
    * Set metric value
    * \param metric the metric
    */
-  void SetMetric (uint32_t metric);
+  void SetMetric(uint32_t metric);
   /**
    * Get metric value
    * \returns the metric
    */
-  uint32_t GetMetric ();
+  uint32_t GetMetric();
 
   // Inherited from WifiInformationElement
-  virtual WifiInformationElementId ElementId () const;
-  virtual void SerializeInformationField (Buffer::Iterator i) const;
-  virtual uint8_t DeserializeInformationField (Buffer::Iterator start, uint8_t length);
-  virtual void Print (std::ostream& os) const;
-  virtual uint8_t GetInformationFieldSize () const;
+  virtual WifiInformationElementId ElementId() const;
+  virtual void SerializeInformationField(Buffer::Iterator i) const;
+  virtual uint8_t DeserializeInformationField(Buffer::Iterator start, uint8_t length);
+  virtual void Print(std::ostream& os) const;
+  virtual uint8_t GetInformationFieldSize() const;
 
 private:
   uint32_t m_metric; ///< metric
@@ -71,7 +71,7 @@ private:
    * \param b lhs
    * \returns true if equal
    */
-  friend bool operator== (const IeLinkMetricReport& a, const IeLinkMetricReport& b);
+  friend bool operator==(const IeLinkMetricReport& a, const IeLinkMetricReport& b);
   /**
    * greater than operator
    *
@@ -79,7 +79,7 @@ private:
    * \param b lhs
    * \returns true if equal
    */
-  friend bool operator> (const IeLinkMetricReport& a, const IeLinkMetricReport& b);
+  friend bool operator>(const IeLinkMetricReport& a, const IeLinkMetricReport& b);
   /**
    * less than operator
    *
@@ -90,10 +90,10 @@ private:
   friend bool operator<(const IeLinkMetricReport& a, const IeLinkMetricReport& b);
 };
 
-bool operator== (const IeLinkMetricReport& a, const IeLinkMetricReport& b);
-bool operator> (const IeLinkMetricReport& a, const IeLinkMetricReport& b);
+bool operator==(const IeLinkMetricReport& a, const IeLinkMetricReport& b);
+bool operator>(const IeLinkMetricReport& a, const IeLinkMetricReport& b);
 bool operator<(const IeLinkMetricReport& a, const IeLinkMetricReport& b);
-std::ostream& operator<< (std::ostream& os, const IeLinkMetricReport& linkMetricReport);
+std::ostream& operator<<(std::ostream& os, const IeLinkMetricReport& linkMetricReport);
 } // namespace dot11s
 } // namespace ns3
 #endif /* METRIC_REPORT_H */

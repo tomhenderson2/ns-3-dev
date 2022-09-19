@@ -67,7 +67,7 @@ namespace ns3
  * \returns   The AttributeAccessor
  */
 template <typename V, typename T1>
-inline Ptr<const AttributeAccessor> MakeAccessorHelper (T1 a1);
+inline Ptr<const AttributeAccessor> MakeAccessorHelper(T1 a1);
 
 /**
  * \ingroup attributeimpl
@@ -110,7 +110,7 @@ inline Ptr<const AttributeAccessor> MakeAccessorHelper (T1 a1);
  * \returns   The AttributeAccessor
  */
 template <typename V, typename T1, typename T2>
-inline Ptr<const AttributeAccessor> MakeAccessorHelper (T1 a1, T2 a2);
+inline Ptr<const AttributeAccessor> MakeAccessorHelper(T1 a1, T2 a2);
 
 } // namespace ns3
 
@@ -152,7 +152,7 @@ class AccessorHelper : public AttributeAccessor
 {
 public:
   /** Constructor */
-  AccessorHelper ()
+  AccessorHelper()
   {
   }
 
@@ -168,20 +168,19 @@ public:
    * \param [in] val Generic AttributeValue, to upcast to \pname{U}.
    * \returns true if the member was set successfully.
    */
-  virtual bool
-  Set (ObjectBase* object, const AttributeValue& val) const
+  virtual bool Set(ObjectBase* object, const AttributeValue& val) const
   {
-    const U* value = dynamic_cast<const U*> (&val);
+    const U* value = dynamic_cast<const U*>(&val);
     if (value == 0)
-      {
-        return false;
-      }
-    T* obj = dynamic_cast<T*> (object);
+    {
+      return false;
+    }
+    T* obj = dynamic_cast<T*>(object);
     if (obj == 0)
-      {
-        return false;
-      }
-    return DoSet (obj, value);
+    {
+      return false;
+    }
+    return DoSet(obj, value);
   }
 
   /**
@@ -196,20 +195,19 @@ public:
    * \param [out] val Generic AttributeValue, to upcast to \pname{U}.
    * \returns true if the member value could be retrieved successfully
    */
-  virtual bool
-  Get (const ObjectBase* object, AttributeValue& val) const
+  virtual bool Get(const ObjectBase* object, AttributeValue& val) const
   {
-    U* value = dynamic_cast<U*> (&val);
+    U* value = dynamic_cast<U*>(&val);
     if (value == 0)
-      {
-        return false;
-      }
-    const T* obj = dynamic_cast<const T*> (object);
+    {
+      return false;
+    }
+    const T* obj = dynamic_cast<const T*>(object);
     if (obj == 0)
-      {
-        return false;
-      }
-    return DoGet (obj, value);
+    {
+      return false;
+    }
+    return DoGet(obj, value);
   }
 
 private:
@@ -221,7 +219,7 @@ private:
    * \param [in] v The specific AttributeValue to set.
    * \returns true if the member was set successfully.
    */
-  virtual bool DoSet (T* object, const U* v) const = 0;
+  virtual bool DoSet(T* object, const U* v) const = 0;
   /**
    * Getter implementation.
    *
@@ -230,7 +228,7 @@ private:
    * \param [out] v The specific AttributeValue to set.
    * \returns true if the member value could be retrieved successfully
    */
-  virtual bool DoGet (const T* object, U* v) const = 0;
+  virtual bool DoGet(const T* object, U* v) const = 0;
 
 }; // class AccessorHelper
 
@@ -247,8 +245,7 @@ private:
  * \returns The AttributeAccessor.
  */
 template <typename V, typename T, typename U>
-inline Ptr<const AttributeAccessor>
-DoMakeAccessorHelperOne (U T::*memberVariable)
+inline Ptr<const AttributeAccessor> DoMakeAccessorHelperOne(U T::*memberVariable)
 {
   /* AttributeAcessor implementation for a class member variable. */
   class MemberVariable : public AccessorHelper<T, V>
@@ -258,41 +255,37 @@ DoMakeAccessorHelperOne (U T::*memberVariable)
      * Construct from a class data member address.
      * \param [in] memberVariable The class data member address.
      */
-    MemberVariable (U T::*memberVariable)
-        : AccessorHelper<T, V> (),
-          m_memberVariable (memberVariable)
+    MemberVariable(U T::*memberVariable)
+        : AccessorHelper<T, V>(),
+          m_memberVariable(memberVariable)
     {
     }
 
   private:
-    virtual bool
-    DoSet (T* object, const V* v) const
+    virtual bool DoSet(T* object, const V* v) const
     {
       typename AccessorTrait<U>::Result tmp;
-      bool ok = v->GetAccessor (tmp);
+      bool ok = v->GetAccessor(tmp);
       if (!ok)
-        {
-          return false;
-        }
+      {
+        return false;
+      }
       (object->*m_memberVariable) = tmp;
       return true;
     }
 
-    virtual bool
-    DoGet (const T* object, V* v) const
+    virtual bool DoGet(const T* object, V* v) const
     {
-      v->Set (object->*m_memberVariable);
+      v->Set(object->*m_memberVariable);
       return true;
     }
 
-    virtual bool
-    HasGetter (void) const
+    virtual bool HasGetter(void) const
     {
       return true;
     }
 
-    virtual bool
-    HasSetter (void) const
+    virtual bool HasSetter(void) const
     {
       return true;
     }
@@ -300,7 +293,7 @@ DoMakeAccessorHelperOne (U T::*memberVariable)
     U T::*m_memberVariable; // Address of the class data member.
   };
 
-  return Ptr<const AttributeAccessor> (new MemberVariable (memberVariable), false);
+  return Ptr<const AttributeAccessor>(new MemberVariable(memberVariable), false);
 }
 
 /**
@@ -316,8 +309,7 @@ DoMakeAccessorHelperOne (U T::*memberVariable)
  * \returns The AttributeAccessor.
  */
 template <typename V, typename T, typename U>
-inline Ptr<const AttributeAccessor>
-DoMakeAccessorHelperOne (U (T::*getter) (void) const)
+inline Ptr<const AttributeAccessor> DoMakeAccessorHelperOne(U (T::*getter)(void) const)
 {
   /* AttributeAccessor implementation with a class get functor method. */
   class MemberMethod : public AccessorHelper<T, V>
@@ -327,42 +319,38 @@ DoMakeAccessorHelperOne (U (T::*getter) (void) const)
      * Construct from a class get functor method.
      * \param [in] getter The class get functor method pointer.
      */
-    MemberMethod (U (T::*getter) (void) const)
-        : AccessorHelper<T, V> (),
-          m_getter (getter)
+    MemberMethod(U (T::*getter)(void) const)
+        : AccessorHelper<T, V>(),
+          m_getter(getter)
     {
     }
 
   private:
-    virtual bool
-    DoSet ([[maybe_unused]] T* object, [[maybe_unused]] const V* v) const
+    virtual bool DoSet([[maybe_unused]] T* object, [[maybe_unused]] const V* v) const
     {
       return false;
     }
 
-    virtual bool
-    DoGet (const T* object, V* v) const
+    virtual bool DoGet(const T* object, V* v) const
     {
-      v->Set ((object->*m_getter) ());
+      v->Set((object->*m_getter)());
       return true;
     }
 
-    virtual bool
-    HasGetter (void) const
+    virtual bool HasGetter(void) const
     {
       return true;
     }
 
-    virtual bool
-    HasSetter (void) const
+    virtual bool HasSetter(void) const
     {
       return false;
     }
 
-    U (T::*m_getter) (void) const; // The class get functor method pointer.
+    U (T::*m_getter)(void) const; // The class get functor method pointer.
   };
 
-  return Ptr<const AttributeAccessor> (new MemberMethod (getter), false);
+  return Ptr<const AttributeAccessor>(new MemberMethod(getter), false);
 }
 
 /**
@@ -379,8 +367,7 @@ DoMakeAccessorHelperOne (U (T::*getter) (void) const)
  * \returns The AttributeAccessor.
  */
 template <typename V, typename T, typename U>
-inline Ptr<const AttributeAccessor>
-DoMakeAccessorHelperOne (void (T::*setter) (U))
+inline Ptr<const AttributeAccessor> DoMakeAccessorHelperOne(void (T::*setter)(U))
 {
   /* AttributeAccessor implementation with a class set method returning void. */
   class MemberMethod : public AccessorHelper<T, V>
@@ -390,48 +377,44 @@ DoMakeAccessorHelperOne (void (T::*setter) (U))
      * Construct from a class set method.
      * \param [in] setter The class set method pointer.
      */
-    MemberMethod (void (T::*setter) (U))
-        : AccessorHelper<T, V> (),
-          m_setter (setter)
+    MemberMethod(void (T::*setter)(U))
+        : AccessorHelper<T, V>(),
+          m_setter(setter)
     {
     }
 
   private:
-    virtual bool
-    DoSet (T* object, const V* v) const
+    virtual bool DoSet(T* object, const V* v) const
     {
       typename AccessorTrait<U>::Result tmp;
-      bool ok = v->GetAccessor (tmp);
+      bool ok = v->GetAccessor(tmp);
       if (!ok)
-        {
-          return false;
-        }
-      (object->*m_setter) (tmp);
+      {
+        return false;
+      }
+      (object->*m_setter)(tmp);
       return true;
     }
 
-    virtual bool
-    DoGet ([[maybe_unused]] const T* object, [[maybe_unused]] V* v) const
+    virtual bool DoGet([[maybe_unused]] const T* object, [[maybe_unused]] V* v) const
     {
       return false;
     }
 
-    virtual bool
-    HasGetter (void) const
+    virtual bool HasGetter(void) const
     {
       return false;
     }
 
-    virtual bool
-    HasSetter (void) const
+    virtual bool HasSetter(void) const
     {
       return true;
     }
 
-    void (T::*m_setter) (U); // The class set method pointer, returning void.
+    void (T::*m_setter)(U); // The class set method pointer, returning void.
   };
 
-  return Ptr<const AttributeAccessor> (new MemberMethod (setter), false);
+  return Ptr<const AttributeAccessor>(new MemberMethod(setter), false);
 }
 
 /**
@@ -452,8 +435,8 @@ DoMakeAccessorHelperOne (void (T::*setter) (U))
  * \returns The AttributeAccessor.
  */
 template <typename W, typename T, typename U, typename V>
-inline Ptr<const AttributeAccessor>
-DoMakeAccessorHelperTwo (void (T::*setter) (U), V (T::*getter) (void) const)
+inline Ptr<const AttributeAccessor> DoMakeAccessorHelperTwo(void (T::*setter)(U),
+                                                            V (T::*getter)(void) const)
 {
   /*
    * AttributeAccessor implementation with class get functor and set method,
@@ -467,51 +450,47 @@ DoMakeAccessorHelperTwo (void (T::*setter) (U), V (T::*getter) (void) const)
      * \param [in] setter The class set method pointer, returning void.
      * \param [in] getter The class get functor method pointer.
      */
-    MemberMethod (void (T::*setter) (U), V (T::*getter) (void) const)
-        : AccessorHelper<T, W> (),
-          m_setter (setter),
-          m_getter (getter)
+    MemberMethod(void (T::*setter)(U), V (T::*getter)(void) const)
+        : AccessorHelper<T, W>(),
+          m_setter(setter),
+          m_getter(getter)
     {
     }
 
   private:
-    virtual bool
-    DoSet (T* object, const W* v) const
+    virtual bool DoSet(T* object, const W* v) const
     {
       typename AccessorTrait<U>::Result tmp;
-      bool ok = v->GetAccessor (tmp);
+      bool ok = v->GetAccessor(tmp);
       if (!ok)
-        {
-          return false;
-        }
-      (object->*m_setter) (tmp);
+      {
+        return false;
+      }
+      (object->*m_setter)(tmp);
       return true;
     }
 
-    virtual bool
-    DoGet (const T* object, W* v) const
+    virtual bool DoGet(const T* object, W* v) const
     {
-      v->Set ((object->*m_getter) ());
+      v->Set((object->*m_getter)());
       return true;
     }
 
-    virtual bool
-    HasGetter (void) const
+    virtual bool HasGetter(void) const
     {
       return true;
     }
 
-    virtual bool
-    HasSetter (void) const
+    virtual bool HasSetter(void) const
     {
       return true;
     }
 
-    void (T::*m_setter) (U);       // The class set method pointer, returning void.
-    V (T::*m_getter) (void) const; // The class get functor method pointer.
+    void (T::*m_setter)(U);       // The class set method pointer, returning void.
+    V (T::*m_getter)(void) const; // The class get functor method pointer.
   };
 
-  return Ptr<const AttributeAccessor> (new MemberMethod (setter, getter), false);
+  return Ptr<const AttributeAccessor>(new MemberMethod(setter, getter), false);
 }
 
 /**
@@ -519,10 +498,10 @@ DoMakeAccessorHelperTwo (void (T::*setter) (U), V (T::*getter) (void) const)
  * \copydoc DoMakeAccessorHelperTwo(void(T::*)(U),V(T::*)(void)const)
  */
 template <typename W, typename T, typename U, typename V>
-inline Ptr<const AttributeAccessor>
-DoMakeAccessorHelperTwo (V (T::*getter) (void) const, void (T::*setter) (U))
+inline Ptr<const AttributeAccessor> DoMakeAccessorHelperTwo(V (T::*getter)(void) const,
+                                                            void (T::*setter)(U))
 {
-  return DoMakeAccessorHelperTwo<W> (setter, getter);
+  return DoMakeAccessorHelperTwo<W>(setter, getter);
 }
 
 /**
@@ -543,8 +522,8 @@ DoMakeAccessorHelperTwo (V (T::*getter) (void) const, void (T::*setter) (U))
  * \returns The AttributeAccessor.
  */
 template <typename W, typename T, typename U, typename V>
-inline Ptr<const AttributeAccessor>
-DoMakeAccessorHelperTwo (bool (T::*setter) (U), V (T::*getter) (void) const)
+inline Ptr<const AttributeAccessor> DoMakeAccessorHelperTwo(bool (T::*setter)(U),
+                                                            V (T::*getter)(void) const)
 {
   /*
    * AttributeAccessor implementation with class get functor and
@@ -558,51 +537,47 @@ DoMakeAccessorHelperTwo (bool (T::*setter) (U), V (T::*getter) (void) const)
      * \param [in] setter The class set method pointer, returning bool.
      * \param [in] getter The class get functor method pointer.
      */
-    MemberMethod (bool (T::*setter) (U), V (T::*getter) (void) const)
-        : AccessorHelper<T, W> (),
-          m_setter (setter),
-          m_getter (getter)
+    MemberMethod(bool (T::*setter)(U), V (T::*getter)(void) const)
+        : AccessorHelper<T, W>(),
+          m_setter(setter),
+          m_getter(getter)
     {
     }
 
   private:
-    virtual bool
-    DoSet (T* object, const W* v) const
+    virtual bool DoSet(T* object, const W* v) const
     {
       typename AccessorTrait<U>::Result tmp;
-      bool ok = v->GetAccessor (tmp);
+      bool ok = v->GetAccessor(tmp);
       if (!ok)
-        {
-          return false;
-        }
-      ok = (object->*m_setter) (tmp);
+      {
+        return false;
+      }
+      ok = (object->*m_setter)(tmp);
       return ok;
     }
 
-    virtual bool
-    DoGet (const T* object, W* v) const
+    virtual bool DoGet(const T* object, W* v) const
     {
-      v->Set ((object->*m_getter) ());
+      v->Set((object->*m_getter)());
       return true;
     }
 
-    virtual bool
-    HasGetter (void) const
+    virtual bool HasGetter(void) const
     {
       return true;
     }
 
-    virtual bool
-    HasSetter (void) const
+    virtual bool HasSetter(void) const
     {
       return true;
     }
 
-    bool (T::*m_setter) (U);       // The class set method pointer, returning bool.
-    V (T::*m_getter) (void) const; // The class get functor method pointer.
+    bool (T::*m_setter)(U);       // The class set method pointer, returning bool.
+    V (T::*m_getter)(void) const; // The class get functor method pointer.
   };
 
-  return Ptr<const AttributeAccessor> (new MemberMethod (setter, getter), false);
+  return Ptr<const AttributeAccessor>(new MemberMethod(setter, getter), false);
 }
 
 /**
@@ -610,24 +585,22 @@ DoMakeAccessorHelperTwo (bool (T::*setter) (U), V (T::*getter) (void) const)
  * \copydoc ns3::DoMakeAccessorHelperTwo(bool(T::*)(U),V(T::*)(void)const)
  */
 template <typename W, typename T, typename U, typename V>
-inline Ptr<const AttributeAccessor>
-DoMakeAccessorHelperTwo (V (T::*getter) (void) const, bool (T::*setter) (U))
+inline Ptr<const AttributeAccessor> DoMakeAccessorHelperTwo(V (T::*getter)(void) const,
+                                                            bool (T::*setter)(U))
 {
-  return DoMakeAccessorHelperTwo<W> (setter, getter);
+  return DoMakeAccessorHelperTwo<W>(setter, getter);
 }
 
 template <typename V, typename T1>
-inline Ptr<const AttributeAccessor>
-MakeAccessorHelper (T1 a1)
+inline Ptr<const AttributeAccessor> MakeAccessorHelper(T1 a1)
 {
-  return DoMakeAccessorHelperOne<V> (a1);
+  return DoMakeAccessorHelperOne<V>(a1);
 }
 
 template <typename V, typename T1, typename T2>
-inline Ptr<const AttributeAccessor>
-MakeAccessorHelper (T1 a1, T2 a2)
+inline Ptr<const AttributeAccessor> MakeAccessorHelper(T1 a1, T2 a2)
 {
-  return DoMakeAccessorHelperTwo<V> (a1, a2);
+  return DoMakeAccessorHelperTwo<V>(a1, a2);
 }
 
 } // namespace ns3

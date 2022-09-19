@@ -35,167 +35,154 @@
 namespace ns3
 {
 
-NS_LOG_COMPONENT_DEFINE ("AttributeValue");
+NS_LOG_COMPONENT_DEFINE("AttributeValue");
 
-AttributeValue::AttributeValue ()
+AttributeValue::AttributeValue()
 {
 }
 
-AttributeValue::~AttributeValue ()
+AttributeValue::~AttributeValue()
 {
 }
 
-AttributeAccessor::AttributeAccessor ()
+AttributeAccessor::AttributeAccessor()
 {
 }
 
-AttributeAccessor::~AttributeAccessor ()
+AttributeAccessor::~AttributeAccessor()
 {
 }
 
-AttributeChecker::AttributeChecker ()
+AttributeChecker::AttributeChecker()
 {
 }
 
-AttributeChecker::~AttributeChecker ()
+AttributeChecker::~AttributeChecker()
 {
 }
 
-Ptr<AttributeValue>
-AttributeChecker::CreateValidValue (const AttributeValue& value) const
+Ptr<AttributeValue> AttributeChecker::CreateValidValue(const AttributeValue& value) const
 {
-  NS_LOG_FUNCTION (this << &value);
-  if (Check (value))
-    {
-      return value.Copy ();
-    }
+  NS_LOG_FUNCTION(this << &value);
+  if (Check(value))
+  {
+    return value.Copy();
+  }
   // attempt to convert to string.
-  const StringValue* str = dynamic_cast<const StringValue*> (&value);
+  const StringValue* str = dynamic_cast<const StringValue*>(&value);
   if (str == 0)
-    {
-      return 0;
-    }
+  {
+    return 0;
+  }
   // attempt to convert back to value.
-  Ptr<AttributeValue> v = Create ();
-  bool ok = v->DeserializeFromString (str->Get (), this);
+  Ptr<AttributeValue> v = Create();
+  bool ok = v->DeserializeFromString(str->Get(), this);
   if (!ok)
-    {
-      return 0;
-    }
-  ok = Check (*v);
+  {
+    return 0;
+  }
+  ok = Check(*v);
   if (!ok)
-    {
-      return 0;
-    }
+  {
+    return 0;
+  }
   return v;
 }
 
-EmptyAttributeValue::EmptyAttributeValue ()
+EmptyAttributeValue::EmptyAttributeValue()
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
 }
 
-Ptr<AttributeValue>
-EmptyAttributeValue::Copy (void) const
+Ptr<AttributeValue> EmptyAttributeValue::Copy(void) const
 {
-  NS_LOG_FUNCTION (this);
-  return Create<EmptyAttributeValue> ();
+  NS_LOG_FUNCTION(this);
+  return Create<EmptyAttributeValue>();
 }
 
-std::string
-EmptyAttributeValue::SerializeToString (Ptr<const AttributeChecker> checker) const
+std::string EmptyAttributeValue::SerializeToString(Ptr<const AttributeChecker> checker) const
 {
-  NS_LOG_FUNCTION (this << checker);
+  NS_LOG_FUNCTION(this << checker);
   return "";
 }
 
-bool
-EmptyAttributeValue::DeserializeFromString (std::string value, Ptr<const AttributeChecker> checker)
+bool EmptyAttributeValue::DeserializeFromString(std::string value,
+                                                Ptr<const AttributeChecker> checker)
 {
-  NS_LOG_FUNCTION (this << value << checker);
+  NS_LOG_FUNCTION(this << value << checker);
   return true;
 }
 
-EmptyAttributeAccessor::EmptyAttributeAccessor ()
-    : AttributeAccessor ()
+EmptyAttributeAccessor::EmptyAttributeAccessor()
+    : AttributeAccessor()
 {
 }
 
-EmptyAttributeAccessor::~EmptyAttributeAccessor ()
+EmptyAttributeAccessor::~EmptyAttributeAccessor()
 {
 }
 
-bool
-EmptyAttributeAccessor::Set (ObjectBase* object, const AttributeValue& value) const
+bool EmptyAttributeAccessor::Set(ObjectBase* object, const AttributeValue& value) const
 {
   (void)object;
   (void)value;
   return true;
 }
 
-bool
-EmptyAttributeAccessor::Get (const ObjectBase* object, AttributeValue& attribute) const
+bool EmptyAttributeAccessor::Get(const ObjectBase* object, AttributeValue& attribute) const
 {
   (void)object;
   (void)attribute;
   return true;
 }
 
-bool
-EmptyAttributeAccessor::HasGetter (void) const
+bool EmptyAttributeAccessor::HasGetter(void) const
 {
   return false;
 }
 
-bool
-EmptyAttributeAccessor::HasSetter (void) const
+bool EmptyAttributeAccessor::HasSetter(void) const
 {
   return false;
 }
 
-EmptyAttributeChecker::EmptyAttributeChecker ()
-    : AttributeChecker ()
+EmptyAttributeChecker::EmptyAttributeChecker()
+    : AttributeChecker()
 {
 }
 
-EmptyAttributeChecker::~EmptyAttributeChecker ()
+EmptyAttributeChecker::~EmptyAttributeChecker()
 {
 }
 
-bool
-EmptyAttributeChecker::Check (const AttributeValue& value) const
+bool EmptyAttributeChecker::Check(const AttributeValue& value) const
 {
   (void)value;
   return true;
 }
 
-std::string
-EmptyAttributeChecker::GetValueTypeName (void) const
+std::string EmptyAttributeChecker::GetValueTypeName(void) const
 {
   return "EmptyAttribute";
 }
 
-bool
-EmptyAttributeChecker::HasUnderlyingTypeInformation (void) const
+bool EmptyAttributeChecker::HasUnderlyingTypeInformation(void) const
 {
   return false;
 }
 
-std::string
-EmptyAttributeChecker::GetUnderlyingTypeInformation (void) const
+std::string EmptyAttributeChecker::GetUnderlyingTypeInformation(void) const
 {
   return "";
 }
 
-Ptr<AttributeValue>
-EmptyAttributeChecker::Create (void) const
+Ptr<AttributeValue> EmptyAttributeChecker::Create(void) const
 {
   static EmptyAttributeValue t;
-  return Ptr<AttributeValue> (&t, false);
+  return Ptr<AttributeValue>(&t, false);
 }
 
-bool
-EmptyAttributeChecker::Copy (const AttributeValue& source, AttributeValue& destination) const
+bool EmptyAttributeChecker::Copy(const AttributeValue& source, AttributeValue& destination) const
 {
   (void)source;
   (void)destination;

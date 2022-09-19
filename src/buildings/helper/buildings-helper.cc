@@ -31,27 +31,25 @@
 namespace ns3
 {
 
-NS_LOG_COMPONENT_DEFINE ("BuildingsHelper");
+NS_LOG_COMPONENT_DEFINE("BuildingsHelper");
 
-void
-BuildingsHelper::Install (NodeContainer c)
+void BuildingsHelper::Install(NodeContainer c)
 {
-  for (NodeContainer::Iterator i = c.Begin (); i != c.End (); ++i)
-    {
-      Install (*i);
-    }
+  for (NodeContainer::Iterator i = c.Begin(); i != c.End(); ++i)
+  {
+    Install(*i);
+  }
 }
 
-void
-BuildingsHelper::Install (Ptr<Node> node)
+void BuildingsHelper::Install(Ptr<Node> node)
 {
   Ptr<Object> object = node;
-  Ptr<MobilityModel> model = object->GetObject<MobilityModel> ();
+  Ptr<MobilityModel> model = object->GetObject<MobilityModel>();
 
-  NS_ABORT_MSG_UNLESS (model, "node " << node->GetId () << " does not have a MobilityModel");
+  NS_ABORT_MSG_UNLESS(model, "node " << node->GetId() << " does not have a MobilityModel");
 
-  Ptr<MobilityBuildingInfo> buildingInfo = CreateObject<MobilityBuildingInfo> ();
-  model->AggregateObject (buildingInfo);
+  Ptr<MobilityBuildingInfo> buildingInfo = CreateObject<MobilityBuildingInfo>();
+  model->AggregateObject(buildingInfo);
 }
 
 } // namespace ns3

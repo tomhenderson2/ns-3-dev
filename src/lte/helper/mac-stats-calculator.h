@@ -53,45 +53,45 @@ public:
   /**
    * Constructor
    */
-  MacStatsCalculator ();
+  MacStatsCalculator();
 
   /**
    * Destructor
    */
-  virtual ~MacStatsCalculator ();
+  virtual ~MacStatsCalculator();
 
   // Inherited from ns3::Object
   /**
    *  Register this type.
    *  \return The object TypeId.
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
   /**
    * Set the name of the file where the uplink statistics will be stored.
    *
    * \param outputFilename string with the name of the file
    */
-  void SetUlOutputFilename (std::string outputFilename);
+  void SetUlOutputFilename(std::string outputFilename);
 
   /**
    * Get the name of the file where the uplink statistics will be stored.
    * @return the name of the file where the uplink statistics will be stored
    */
-  std::string GetUlOutputFilename (void);
+  std::string GetUlOutputFilename(void);
 
   /**
    * Set the name of the file where the downlink statistics will be stored.
    *
    * @param outputFilename string with the name of the file
    */
-  void SetDlOutputFilename (std::string outputFilename);
+  void SetDlOutputFilename(std::string outputFilename);
 
   /**
    * Get the name of the file where the downlink statistics will be stored.
    * @return the name of the file where the downlink statistics will be stored
    */
-  std::string GetDlOutputFilename (void);
+  std::string GetDlOutputFilename(void);
 
   /**
    * Notifies the stats calculator that an downlink scheduling has occurred.
@@ -108,8 +108,9 @@ public:
    * componentCarrierId component carrier ID
    */
 
-  void
-  DlScheduling (uint16_t cellId, uint64_t imsi, DlSchedulingCallbackInfo dlSchedulingCallbackInfo);
+  void DlScheduling(uint16_t cellId,
+                    uint64_t imsi,
+                    DlSchedulingCallbackInfo dlSchedulingCallbackInfo);
 
   /**
    * Notifies the stats calculator that an uplink scheduling has occurred.
@@ -122,14 +123,14 @@ public:
    * @param sizeTb Size of transport block
    * @param componentCarrierId component carrier ID
    */
-  void UlScheduling (uint16_t cellId,
-                     uint64_t imsi,
-                     uint32_t frameNo,
-                     uint32_t subframeNo,
-                     uint16_t rnti,
-                     uint8_t mcsTb,
-                     uint16_t sizeTb,
-                     uint8_t componentCarrierId);
+  void UlScheduling(uint16_t cellId,
+                    uint64_t imsi,
+                    uint32_t frameNo,
+                    uint32_t subframeNo,
+                    uint16_t rnti,
+                    uint8_t mcsTb,
+                    uint16_t sizeTb,
+                    uint8_t componentCarrierId);
 
   /**
    * Trace sink for the ns3::LteEnbMac::DlScheduling trace source
@@ -139,9 +140,9 @@ public:
    * \param dlSchedulingCallbackInfo DlSchedulingCallbackInfo structure containing all downlink
    * information that is generated what DlScheduling traces is fired
    */
-  static void DlSchedulingCallback (Ptr<MacStatsCalculator> macStats,
-                                    std::string path,
-                                    DlSchedulingCallbackInfo dlSchedulingCallbackInfo);
+  static void DlSchedulingCallback(Ptr<MacStatsCalculator> macStats,
+                                   std::string path,
+                                   DlSchedulingCallbackInfo dlSchedulingCallbackInfo);
 
   /**
    * Trace sink for the ns3::LteEnbMac::UlScheduling trace source
@@ -155,14 +156,14 @@ public:
    * \param size
    * \param componentCarrierId
    */
-  static void UlSchedulingCallback (Ptr<MacStatsCalculator> macStats,
-                                    std::string path,
-                                    uint32_t frameNo,
-                                    uint32_t subframeNo,
-                                    uint16_t rnti,
-                                    uint8_t mcs,
-                                    uint16_t size,
-                                    uint8_t componentCarrierId);
+  static void UlSchedulingCallback(Ptr<MacStatsCalculator> macStats,
+                                   std::string path,
+                                   uint32_t frameNo,
+                                   uint32_t subframeNo,
+                                   uint16_t rnti,
+                                   uint8_t mcs,
+                                   uint16_t size,
+                                   uint8_t componentCarrierId);
 
 private:
   /**

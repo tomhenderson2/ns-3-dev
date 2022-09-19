@@ -51,13 +51,13 @@ struct BlockAckType
   /**
    * Default constructor for BlockAckType.
    */
-  BlockAckType ();
+  BlockAckType();
   /**
    * Constructor for BlockAckType with given variant.
    *
    * \param v the Block Ack variant
    */
-  BlockAckType (Variant v);
+  BlockAckType(Variant v);
   /**
    * Constructor for BlockAckType with given variant
    * and bitmap length.
@@ -65,7 +65,7 @@ struct BlockAckType
    * \param v the Block Ack variant
    * \param l the length (bytes) of included bitmaps
    */
-  BlockAckType (Variant v, std::vector<uint8_t> l);
+  BlockAckType(Variant v, std::vector<uint8_t> l);
 };
 
 /**
@@ -92,13 +92,13 @@ struct BlockAckReqType
   /**
    * Default constructor for BlockAckReqType.
    */
-  BlockAckReqType ();
+  BlockAckReqType();
   /**
    * Constructor for BlockAckReqType with given variant.
    *
    * \param v the Block Ack Request variant
    */
-  BlockAckReqType (Variant v);
+  BlockAckReqType(Variant v);
   /**
    * Constructor for BlockAckReqType with given variant
    * and number of SSC fields.
@@ -106,7 +106,7 @@ struct BlockAckReqType
    * \param v the Block Ack Request variant
    * \param nSeqControls the number of included Starting Sequence Control fields
    */
-  BlockAckReqType (Variant v, uint8_t nSeqControls);
+  BlockAckReqType(Variant v, uint8_t nSeqControls);
 };
 
 /**
@@ -116,7 +116,7 @@ struct BlockAckReqType
  * \param type block ack type
  * \return std::ostream
  */
-std::ostream& operator<< (std::ostream& os, const BlockAckType& type);
+std::ostream& operator<<(std::ostream& os, const BlockAckType& type);
 
 /**
  * Serialize BlockAckReqType to ostream in a human-readable form.
@@ -125,7 +125,7 @@ std::ostream& operator<< (std::ostream& os, const BlockAckType& type);
  * \param type block ack request type
  * \return std::ostream
  */
-std::ostream& operator<< (std::ostream& os, const BlockAckReqType& type);
+std::ostream& operator<<(std::ostream& os, const BlockAckReqType& type);
 
 } // namespace ns3
 

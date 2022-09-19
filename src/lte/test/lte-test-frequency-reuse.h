@@ -39,7 +39,7 @@ using namespace ns3;
 class LteFrequencyReuseTestSuite : public TestSuite
 {
 public:
-  LteFrequencyReuseTestSuite ();
+  LteFrequencyReuseTestSuite();
 };
 
 /**
@@ -62,27 +62,27 @@ public:
    * \param availableDlRb the available DL per RB
    * \param availableUlRb the available UL per RB
    */
-  LteFrTestCase (std::string name,
-                 uint32_t userNum,
-                 uint16_t dlBandwidth,
-                 uint16_t ulBandwidth,
-                 std::vector<bool> availableDlRb,
-                 std::vector<bool> availableUlRb);
-  virtual ~LteFrTestCase ();
+  LteFrTestCase(std::string name,
+                uint32_t userNum,
+                uint16_t dlBandwidth,
+                uint16_t ulBandwidth,
+                std::vector<bool> availableDlRb,
+                std::vector<bool> availableUlRb);
+  virtual ~LteFrTestCase();
 
   /**
    * DL data receive start function
    * \param spectrumValue the DL data reeive spectrum value
    */
-  void DlDataRxStart (Ptr<const SpectrumValue> spectrumValue);
+  void DlDataRxStart(Ptr<const SpectrumValue> spectrumValue);
   /**
    * UL data receive start function
    * \param spectrumValue the UL data reeive spectrum value
    */
-  void UlDataRxStart (Ptr<const SpectrumValue> spectrumValue);
+  void UlDataRxStart(Ptr<const SpectrumValue> spectrumValue);
 
 protected:
-  virtual void DoRun (void);
+  virtual void DoRun(void);
 
   uint32_t m_userNum;     ///< the number of UE nodes
   uint16_t m_dlBandwidth; ///< the DL bandwidth
@@ -120,21 +120,21 @@ public:
    * \param availableDlRb the available DL per RB
    * \param availableUlRb the avaialbel UL per RB
    */
-  LteHardFrTestCase (std::string name,
-                     uint32_t userNum,
-                     std::string schedulerType,
-                     uint16_t dlBandwidth,
-                     uint16_t ulBandwidth,
-                     uint8_t dlSubBandOffset,
-                     uint16_t dlSubBandwidth,
-                     uint8_t ulSubBandOffset,
-                     uint16_t ulSubBandwidth,
-                     std::vector<bool> availableDlRb,
-                     std::vector<bool> availableUlRb);
-  virtual ~LteHardFrTestCase ();
+  LteHardFrTestCase(std::string name,
+                    uint32_t userNum,
+                    std::string schedulerType,
+                    uint16_t dlBandwidth,
+                    uint16_t ulBandwidth,
+                    uint8_t dlSubBandOffset,
+                    uint16_t dlSubBandwidth,
+                    uint8_t ulSubBandOffset,
+                    uint16_t ulSubBandwidth,
+                    std::vector<bool> availableDlRb,
+                    std::vector<bool> availableUlRb);
+  virtual ~LteHardFrTestCase();
 
 private:
-  virtual void DoRun (void);
+  virtual void DoRun(void);
 
   std::string m_schedulerType; ///< the scheduler type
 
@@ -172,23 +172,23 @@ public:
    * \param availableDlRb the available DL per RB
    * \param availableUlRb the avaialbel UL per RB
    */
-  LteStrictFrTestCase (std::string name,
-                       uint32_t userNum,
-                       std::string schedulerType,
-                       uint16_t dlBandwidth,
-                       uint16_t ulBandwidth,
-                       uint16_t dlCommonSubBandwidth,
-                       uint8_t dlEdgeSubBandOffset,
-                       uint16_t dlEdgeSubBandwidth,
-                       uint16_t ulCommonSubBandwidth,
-                       uint8_t ulEdgeSubBandOffset,
-                       uint16_t ulEdgeSubBandwidth,
-                       std::vector<bool> availableDlRb,
-                       std::vector<bool> availableUlRb);
-  virtual ~LteStrictFrTestCase ();
+  LteStrictFrTestCase(std::string name,
+                      uint32_t userNum,
+                      std::string schedulerType,
+                      uint16_t dlBandwidth,
+                      uint16_t ulBandwidth,
+                      uint16_t dlCommonSubBandwidth,
+                      uint8_t dlEdgeSubBandOffset,
+                      uint16_t dlEdgeSubBandwidth,
+                      uint16_t ulCommonSubBandwidth,
+                      uint8_t ulEdgeSubBandOffset,
+                      uint16_t ulEdgeSubBandwidth,
+                      std::vector<bool> availableDlRb,
+                      std::vector<bool> availableUlRb);
+  virtual ~LteStrictFrTestCase();
 
 private:
-  virtual void DoRun (void);
+  virtual void DoRun(void);
 
   std::string m_schedulerType; ///< scheduler type
 
@@ -219,26 +219,26 @@ public:
    * \param name the reference name
    * \param schedulerType the scheduler type
    */
-  LteFrAreaTestCase (std::string name, std::string schedulerType);
-  virtual ~LteFrAreaTestCase ();
+  LteFrAreaTestCase(std::string name, std::string schedulerType);
+  virtual ~LteFrAreaTestCase();
 
   /**
    * DL data receive start function
    * \param spectrumValue the DL receive specturm value
    */
-  void DlDataRxStart (Ptr<const SpectrumValue> spectrumValue);
+  void DlDataRxStart(Ptr<const SpectrumValue> spectrumValue);
   /**
    * UL data receive start function
    * \param spectrumValue the UL receive specturm value
    */
-  void UlDataRxStart (Ptr<const SpectrumValue> spectrumValue);
+  void UlDataRxStart(Ptr<const SpectrumValue> spectrumValue);
 
   /**
    * Simple teleport UE function
    * \param x the X position
    * \param y the Y position
    */
-  void SimpleTeleportUe (uint32_t x, uint32_t y);
+  void SimpleTeleportUe(uint32_t x, uint32_t y);
   /**
    * Teleport UE function
    * \param x the X position
@@ -246,7 +246,7 @@ public:
    * \param expectedPower the expected power
    * \param expectedDlRb the expected DL pwr RB
    */
-  void TeleportUe (uint32_t x, uint32_t y, double expectedPower, std::vector<bool> expectedDlRb);
+  void TeleportUe(uint32_t x, uint32_t y, double expectedPower, std::vector<bool> expectedDlRb);
   /**
    * Teleport UE 2 function
    * \param ueNode the UE node
@@ -255,27 +255,27 @@ public:
    * \param expectedPower the expected power
    * \param expectedDlRb the expected DL pwr RB
    */
-  void TeleportUe2 (Ptr<Node> ueNode,
-                    uint32_t x,
-                    uint32_t y,
-                    double expectedPower,
-                    std::vector<bool> expectedDlRb);
+  void TeleportUe2(Ptr<Node> ueNode,
+                   uint32_t x,
+                   uint32_t y,
+                   double expectedPower,
+                   std::vector<bool> expectedDlRb);
 
   /**
    * Set DL expected values function
    * \param expectedPower the expected power
    * \param expectedDlRb the expected DL pwr RB
    */
-  void SetDlExpectedValues (double expectedPower, std::vector<bool> expectedDlRb);
+  void SetDlExpectedValues(double expectedPower, std::vector<bool> expectedDlRb);
   /**
    * Set UL expected values function
    * \param expectedPower the expected power
    * \param expectedDlRb the expected DL pwr RB
    */
-  void SetUlExpectedValues (double expectedPower, std::vector<bool> expectedDlRb);
+  void SetUlExpectedValues(double expectedPower, std::vector<bool> expectedDlRb);
 
 protected:
-  virtual void DoRun (void);
+  virtual void DoRun(void);
 
   std::string m_schedulerType; ///< the scheduler type
 
@@ -311,11 +311,11 @@ public:
    * \param name the reference name
    * \param schedulerType the scheduler type
    */
-  LteStrictFrAreaTestCase (std::string name, std::string schedulerType);
-  virtual ~LteStrictFrAreaTestCase ();
+  LteStrictFrAreaTestCase(std::string name, std::string schedulerType);
+  virtual ~LteStrictFrAreaTestCase();
 
 private:
-  virtual void DoRun (void);
+  virtual void DoRun(void);
 };
 
 /**
@@ -333,11 +333,11 @@ public:
    * \param name the reference name
    * \param schedulerType the scheduler type
    */
-  LteSoftFrAreaTestCase (std::string name, std::string schedulerType);
-  virtual ~LteSoftFrAreaTestCase ();
+  LteSoftFrAreaTestCase(std::string name, std::string schedulerType);
+  virtual ~LteSoftFrAreaTestCase();
 
 private:
-  virtual void DoRun (void);
+  virtual void DoRun(void);
 };
 
 /**
@@ -355,11 +355,11 @@ public:
    * \param name the reference name
    * \param schedulerType the scheduler type
    */
-  LteSoftFfrAreaTestCase (std::string name, std::string schedulerType);
-  virtual ~LteSoftFfrAreaTestCase ();
+  LteSoftFfrAreaTestCase(std::string name, std::string schedulerType);
+  virtual ~LteSoftFfrAreaTestCase();
 
 private:
-  virtual void DoRun (void);
+  virtual void DoRun(void);
 };
 
 /**
@@ -377,11 +377,11 @@ public:
    * \param name the reference name
    * \param schedulerType the scheduler type
    */
-  LteEnhancedFfrAreaTestCase (std::string name, std::string schedulerType);
-  virtual ~LteEnhancedFfrAreaTestCase ();
+  LteEnhancedFfrAreaTestCase(std::string name, std::string schedulerType);
+  virtual ~LteEnhancedFfrAreaTestCase();
 
 private:
-  virtual void DoRun (void);
+  virtual void DoRun(void);
 };
 
 /**
@@ -399,11 +399,11 @@ public:
    * \param name the reference name
    * \param schedulerType the scheduler type
    */
-  LteDistributedFfrAreaTestCase (std::string name, std::string schedulerType);
-  virtual ~LteDistributedFfrAreaTestCase ();
+  LteDistributedFfrAreaTestCase(std::string name, std::string schedulerType);
+  virtual ~LteDistributedFfrAreaTestCase();
 
 private:
-  virtual void DoRun (void);
+  virtual void DoRun(void);
 };
 
 #endif /* LTE_TEST_DOWNLINK_FR_H */

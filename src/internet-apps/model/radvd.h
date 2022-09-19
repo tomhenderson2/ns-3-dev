@@ -51,17 +51,17 @@ public:
    * \brief Get the type ID.
    * \return type ID
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
   /**
    * \brief Constructor.
    */
-  Radvd ();
+  Radvd();
 
   /**
    * \brief Destructor.
    */
-  virtual ~Radvd ();
+  virtual ~Radvd();
 
   /**
    * \brief Default value for maximum delay of RA (ms)
@@ -84,7 +84,7 @@ public:
    * \brief Add configuration for an interface;
    * \param routerInterface configuration
    */
-  void AddConfiguration (Ptr<RadvdInterface> routerInterface);
+  void AddConfiguration(Ptr<RadvdInterface> routerInterface);
 
   /**
    * Assign a fixed random variable stream number to the random variables
@@ -94,13 +94,13 @@ public:
    * \param stream first stream index to use
    * \return the number of stream indices assigned by this model
    */
-  int64_t AssignStreams (int64_t stream);
+  int64_t AssignStreams(int64_t stream);
 
 protected:
   /**
    * \brief Dispose the instance.
    */
-  virtual void DoDispose ();
+  virtual void DoDispose();
 
 private:
   /// Container: Ptr to RadvdInterface
@@ -127,12 +127,12 @@ private:
   /**
    * \brief Start the application.
    */
-  virtual void StartApplication ();
+  virtual void StartApplication();
 
   /**
    * \brief Stop the application.
    */
-  virtual void StopApplication ();
+  virtual void StopApplication();
 
   /**
    * \brief Send a packet.
@@ -140,15 +140,15 @@ private:
    * \param dst destination address (default ff02::1)
    * \param reschedule if true another send will be reschedule (periodic)
    */
-  void Send (Ptr<RadvdInterface> config,
-             Ipv6Address dst = Ipv6Address::GetAllNodesMulticast (),
-             bool reschedule = false);
+  void Send(Ptr<RadvdInterface> config,
+            Ipv6Address dst = Ipv6Address::GetAllNodesMulticast(),
+            bool reschedule = false);
 
   /**
    * \brief Handle received packet, especially router solicitation
    * \param socket socket to read data from
    */
-  void HandleRead (Ptr<Socket> socket);
+  void HandleRead(Ptr<Socket> socket);
 
   /**
    * \brief Raw socket to receive RS.

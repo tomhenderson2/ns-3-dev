@@ -61,21 +61,21 @@ public:
      * \param s the sequence number
      * \param l the lifetime
      */
-    LookupResult (Mac48Address r = Mac48Address::GetBroadcast (),
-                  uint32_t i = INTERFACE_ANY,
-                  uint32_t m = MAX_METRIC,
-                  uint32_t s = 0,
-                  Time l = Seconds (0.0));
+    LookupResult(Mac48Address r = Mac48Address::GetBroadcast(),
+                 uint32_t i = INTERFACE_ANY,
+                 uint32_t m = MAX_METRIC,
+                 uint32_t s = 0,
+                 Time l = Seconds(0.0));
     /**
      * \returns True for valid route
      */
-    bool IsValid () const;
+    bool IsValid() const;
     /**
      * Compare route lookup results, used by tests
      * \param o the lookup result to compare
      * \returns true if equal
      */
-    bool operator== (const LookupResult& o) const;
+    bool operator==(const LookupResult& o) const;
   };
 
   /// Path precursor = {MAC, interface ID}
@@ -86,10 +86,10 @@ public:
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId ();
-  HwmpRtable ();
-  ~HwmpRtable ();
-  void DoDispose ();
+  static TypeId GetTypeId();
+  HwmpRtable();
+  ~HwmpRtable();
+  void DoDispose();
 
   /// \name Add/delete paths
   ///@{
@@ -103,12 +103,12 @@ public:
    * \param lifetime  the lifetime
    * \param seqnum  the sequence number
    */
-  void AddReactivePath (Mac48Address destination,
-                        Mac48Address retransmitter,
-                        uint32_t interface,
-                        uint32_t metric,
-                        Time lifetime,
-                        uint32_t seqnum);
+  void AddReactivePath(Mac48Address destination,
+                       Mac48Address retransmitter,
+                       uint32_t interface,
+                       uint32_t metric,
+                       Time lifetime,
+                       uint32_t seqnum);
   /**
    * Add a proactive path
    * \param metric  the metric
@@ -118,12 +118,12 @@ public:
    * \param lifetime  the lifetime
    * \param seqnum  the sequence number
    */
-  void AddProactivePath (uint32_t metric,
-                         Mac48Address root,
-                         Mac48Address retransmitter,
-                         uint32_t interface,
-                         Time lifetime,
-                         uint32_t seqnum);
+  void AddProactivePath(uint32_t metric,
+                        Mac48Address root,
+                        Mac48Address retransmitter,
+                        uint32_t interface,
+                        Time lifetime,
+                        uint32_t seqnum);
   /**
    * Add a precursor
    * \param destination the destination address
@@ -131,32 +131,32 @@ public:
    * \param precursorAddress the address of the precursor
    * \param lifetime the lifetime
    */
-  void AddPrecursor (Mac48Address destination,
-                     uint32_t precursorInterface,
-                     Mac48Address precursorAddress,
-                     Time lifetime);
+  void AddPrecursor(Mac48Address destination,
+                    uint32_t precursorInterface,
+                    Mac48Address precursorAddress,
+                    Time lifetime);
 
   /**
    * Get the precursors list
    * \param destination the destination
    * \return the precursors list
    */
-  PrecursorList GetPrecursors (Mac48Address destination);
+  PrecursorList GetPrecursors(Mac48Address destination);
 
   /**
    * Delete all the proactive paths
    */
-  void DeleteProactivePath ();
+  void DeleteProactivePath();
   /**
    * Delete all the proactive paths from a given root
    * \param root the address of the root
    */
-  void DeleteProactivePath (Mac48Address root);
+  void DeleteProactivePath(Mac48Address root);
   /**
    * Delete the reactive paths toward a destination
    * \param destination the destination
    */
-  void DeleteReactivePath (Mac48Address destination);
+  void DeleteReactivePath(Mac48Address destination);
   ///@}
 
   /// \name Lookup
@@ -166,31 +166,30 @@ public:
    * \param destination the destination
    * \return The lookup result
    */
-  LookupResult LookupReactive (Mac48Address destination);
+  LookupResult LookupReactive(Mac48Address destination);
   /**
    * Return all reactive paths, including expired
    * \param destination the destination
    * \return The lookup result
    */
-  LookupResult LookupReactiveExpired (Mac48Address destination);
+  LookupResult LookupReactiveExpired(Mac48Address destination);
   /**
    * Find proactive path to tree root. Note that calling this method has side effect of deleting
    * expired proactive path \return The lookup result
    */
-  LookupResult LookupProactive ();
+  LookupResult LookupProactive();
   /**
    * Return all proactive paths, including expired
    * \return The lookup result
    */
-  LookupResult LookupProactiveExpired ();
+  LookupResult LookupProactiveExpired();
   ///@}
 
   /**
    * When peer link with a given MAC-address fails - it returns list of unreachable destination
    * addresses \param peerAddress the peer address \returns the list of unreachable destinations
    */
-  std::vector<HwmpProtocol::FailedDestination>
-  GetUnreachableDestinations (Mac48Address peerAddress);
+  std::vector<HwmpProtocol::FailedDestination> GetUnreachableDestinations(Mac48Address peerAddress);
 
 private:
   /// Route found in reactive mode

@@ -64,56 +64,56 @@ public:
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
   /**
    * \brief CobaltQueueDisc Constructor
    *
    * Create a Cobalt queue disc
    */
-  CobaltQueueDisc ();
+  CobaltQueueDisc();
 
   /**
    * \brief Destructor
    *
    * Destructor
    */
-  virtual ~CobaltQueueDisc ();
+  virtual ~CobaltQueueDisc();
 
   /**
    * \brief Get the target queue delay
    *
    * \returns The target queue delay
    */
-  Time GetTarget (void) const;
+  Time GetTarget(void) const;
 
   /**
    * \brief Get the interval
    *
    * \returns The interval
    */
-  Time GetInterval (void) const;
+  Time GetInterval(void) const;
 
   /**
    * \brief Get the time for next packet drop while in the dropping state
    *
    * \returns The time (in microseconds) for next packet drop
    */
-  int64_t GetDropNext (void) const;
+  int64_t GetDropNext(void) const;
 
-  static constexpr const char* TARGET_EXCEEDED_DROP
-      = "Target exceeded drop";                                   //!< Sojourn time above target
+  static constexpr const char* TARGET_EXCEEDED_DROP =
+      "Target exceeded drop";                                     //!< Sojourn time above target
   static constexpr const char* OVERLIMIT_DROP = "Overlimit drop"; //!< Overlimit dropped packet
   static constexpr const char* FORCED_MARK = "forcedMark"; //!< forced marks by Codel on ECN-enabled
-  static constexpr const char* CE_THRESHOLD_EXCEEDED_MARK
-      = "CE threshold exceeded mark"; //!< Sojourn time above CE threshold
+  static constexpr const char* CE_THRESHOLD_EXCEEDED_MARK =
+      "CE threshold exceeded mark"; //!< Sojourn time above CE threshold
 
   /**
    * \brief Get the drop probability of Blue
    *
    * \returns The current value of Blue's drop probability
    */
-  double GetPdrop () const;
+  double GetPdrop() const;
 
   /**
    * Assign a fixed random variable stream number to the random variables
@@ -123,7 +123,7 @@ public:
    * \param stream first stream index to use
    * \return the number of stream indices assigned by this model
    */
-  int64_t AssignStreams (int64_t stream);
+  int64_t AssignStreams(int64_t stream);
 
   /**
    * Return the unsigned 32-bit integer representation of the input Time
@@ -131,31 +131,31 @@ public:
    * @param t the input Time Object
    * @return the unsigned 32-bit integer representation
    */
-  int64_t Time2CoDel (Time t) const;
+  int64_t Time2CoDel(Time t) const;
 
 protected:
   /**
    * \brief Dispose of the object
    */
-  virtual void DoDispose (void);
+  virtual void DoDispose(void);
 
 private:
-  virtual bool DoEnqueue (Ptr<QueueDiscItem> item);
-  virtual Ptr<QueueDiscItem> DoDequeue (void);
-  virtual Ptr<const QueueDiscItem> DoPeek (void);
-  virtual bool CheckConfig (void);
+  virtual bool DoEnqueue(Ptr<QueueDiscItem> item);
+  virtual Ptr<QueueDiscItem> DoDequeue(void);
+  virtual Ptr<const QueueDiscItem> DoPeek(void);
+  virtual bool CheckConfig(void);
 
   /**
    * \brief Initialize the queue parameters.
    */
-  virtual void InitializeParams (void);
+  virtual void InitializeParams(void);
 
   /**
    * \brief Calculate the reciprocal square root of m_count by using Newton's method
    *  http://en.wikipedia.org/wiki/Methods_of_computing_square_roots#Iterative_methods_for_reciprocal_square_roots
    * m_recInvSqrt (new) = (m_recInvSqrt (old) / 2) * (3 - m_count * m_recInvSqrt^2)
    */
-  void NewtonStep (void);
+  void NewtonStep(void);
 
   /**
    * \brief Determine the time for next drop
@@ -166,12 +166,12 @@ private:
    * \param t Current next drop time
    * \returns The new next drop time:
    */
-  int64_t ControlLaw (int64_t t);
+  int64_t ControlLaw(int64_t t);
 
   /**
    * \brief Updates the inverse square root
    */
-  void InvSqrt (void);
+  void InvSqrt(void);
 
   /**
    * There is a big difference in timing between the accurate values placed in
@@ -183,7 +183,7 @@ private:
    * The magnitude of the error when stepping up to count 2 is such as to give
    * the value that *should* have been produced at count 4.
    */
-  void CacheInit (void);
+  void CacheInit(void);
 
   /**
    * Check if CoDel time a is successive to b
@@ -192,7 +192,7 @@ private:
    * @return true if a is greater than b
    */
 
-  bool CoDelTimeAfter (int64_t a, int64_t b);
+  bool CoDelTimeAfter(int64_t a, int64_t b);
 
   /**
    * Check if CoDel time a is successive or equal to b
@@ -200,19 +200,19 @@ private:
    * @param b right operand
    * @return true if a is greater than or equal to b
    */
-  bool CoDelTimeAfterEq (int64_t a, int64_t b);
+  bool CoDelTimeAfterEq(int64_t a, int64_t b);
 
   /**
    * Called when the queue becomes full to alter the drop probabilities of Blue
    * \param now time in CoDel time units (microseconds)
    */
-  void CobaltQueueFull (int64_t now);
+  void CobaltQueueFull(int64_t now);
 
   /**
    * Called when the queue becomes empty to alter the drop probabilities of Blue
    * \param now time in CoDel time units (microseconds)
    */
-  void CobaltQueueEmpty (int64_t now);
+  void CobaltQueueEmpty(int64_t now);
 
   /**
    * Called to decide whether the current packet should be dropped based on decisions taken by Blue
@@ -222,7 +222,7 @@ private:
    * \param item current packet
    * \param now time in CoDel time units (microseconds)
    */
-  bool CobaltShouldDrop (Ptr<QueueDiscItem> item, int64_t now);
+  bool CobaltShouldDrop(Ptr<QueueDiscItem> item, int64_t now);
 
   // Common to CoDel and Blue
   // Maintained by Cobalt
@@ -234,8 +234,8 @@ private:
   TracedValue<int64_t> m_dropNext; //!< Time to drop next packet
   TracedValue<bool> m_dropping;    //!< True if in dropping state
   uint32_t m_recInvSqrt;           //!< Reciprocal inverse square root
-  uint32_t m_recInvSqrtCache[REC_INV_SQRT_CACHE]
-      = { 0 }; //!< Cache to maintain some initial values of InvSqrt
+  uint32_t m_recInvSqrtCache[REC_INV_SQRT_CACHE] = {
+      0}; //!< Cache to maintain some initial values of InvSqrt
 
   // Supplied by user
   Time m_interval;      //!< sliding minimum time window width

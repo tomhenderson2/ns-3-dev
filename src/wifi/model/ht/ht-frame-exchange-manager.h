@@ -56,26 +56,26 @@ public:
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
-  HtFrameExchangeManager ();
-  virtual ~HtFrameExchangeManager ();
+  static TypeId GetTypeId(void);
+  HtFrameExchangeManager();
+  virtual ~HtFrameExchangeManager();
 
-  bool StartFrameExchange (Ptr<QosTxop> edca, Time availableTime, bool initialFrame) override;
-  void SetWifiMac (const Ptr<WifiMac> mac) override;
-  void CalculateAcknowledgmentTime (WifiAcknowledgment* acknowledgment) const override;
+  bool StartFrameExchange(Ptr<QosTxop> edca, Time availableTime, bool initialFrame) override;
+  void SetWifiMac(const Ptr<WifiMac> mac) override;
+  void CalculateAcknowledgmentTime(WifiAcknowledgment* acknowledgment) const override;
 
   /**
    * Returns the aggregator used to construct A-MSDU subframes.
    *
    * \return the aggregator used to construct A-MSDU subframes.
    */
-  Ptr<MsduAggregator> GetMsduAggregator (void) const;
+  Ptr<MsduAggregator> GetMsduAggregator(void) const;
   /**
    * Returns the aggregator used to construct A-MPDU subframes.
    *
    * \return the aggregator used to construct A-MPDU subframes.
    */
-  Ptr<MpduAggregator> GetMpduAggregator (void) const;
+  Ptr<MpduAggregator> GetMpduAggregator(void) const;
 
   /**
    * Check if the PSDU obtained by aggregating the given MPDU to the PSDU specified
@@ -88,9 +88,9 @@ public:
    * \param ppduDurationLimit the constraint on the PPDU transmission time
    * \return true if the size and time constraints are met, false otherwise
    */
-  bool IsWithinLimitsIfAddMpdu (Ptr<const WifiMacQueueItem> mpdu,
-                                const WifiTxParameters& txParams,
-                                Time ppduDurationLimit) const override;
+  bool IsWithinLimitsIfAddMpdu(Ptr<const WifiMacQueueItem> mpdu,
+                               const WifiTxParameters& txParams,
+                               Time ppduDurationLimit) const override;
 
   /**
    * Check whether an A-MPDU of the given size meets the constraint on the maximum
@@ -103,10 +103,10 @@ public:
    * \param modulation the modulation class used to transmit the A-MPDU
    * \return true if the constraint on the max A-MPDU size is met.
    */
-  virtual bool IsWithinAmpduSizeLimit (uint32_t ampduSize,
-                                       Mac48Address receiver,
-                                       uint8_t tid,
-                                       WifiModulationClass modulation) const;
+  virtual bool IsWithinAmpduSizeLimit(uint32_t ampduSize,
+                                      Mac48Address receiver,
+                                      uint8_t tid,
+                                      WifiModulationClass modulation) const;
 
   /**
    * Check if aggregating an MSDU to the current MPDU (as specified by the given
@@ -122,9 +122,9 @@ public:
    * \return true if aggregating an MSDU to the current PSDU does not violate the
    *         size and time constraints
    */
-  virtual bool TryAggregateMsdu (Ptr<const WifiMacQueueItem> msdu,
-                                 WifiTxParameters& txParams,
-                                 Time availableTime) const;
+  virtual bool TryAggregateMsdu(Ptr<const WifiMacQueueItem> msdu,
+                                WifiTxParameters& txParams,
+                                Time availableTime) const;
 
   /**
    * Check if the PSDU obtained by aggregating the given MSDU to the PSDU specified
@@ -137,9 +137,9 @@ public:
    * \param ppduDurationLimit the constraint on the PPDU transmission time
    * \return true if the size and time constraints are met, false otherwise
    */
-  virtual bool IsWithinLimitsIfAggregateMsdu (Ptr<const WifiMacQueueItem> msdu,
-                                              const WifiTxParameters& txParams,
-                                              Time ppduDurationLimit) const;
+  virtual bool IsWithinLimitsIfAggregateMsdu(Ptr<const WifiMacQueueItem> msdu,
+                                             const WifiTxParameters& txParams,
+                                             Time ppduDurationLimit) const;
 
   /**
    * \param respHdr Add block ack response from originator (action
@@ -156,16 +156,16 @@ public:
    * allocate buffers to collect all correctly received packets belonging
    * to the category for which block ack was negotiated.
    */
-  void CreateBlockAckAgreement (const MgtAddBaResponseHeader* respHdr,
-                                Mac48Address originator,
-                                uint16_t startingSeq);
+  void CreateBlockAckAgreement(const MgtAddBaResponseHeader* respHdr,
+                               Mac48Address originator,
+                               uint16_t startingSeq);
   /**
    * Destroy a Block Ack agreement.
    *
    * \param originator the originator MAC address
    * \param tid the TID associated with the Block Ack agreement
    */
-  void DestroyBlockAckAgreement (Mac48Address originator, uint8_t tid);
+  void DestroyBlockAckAgreement(Mac48Address originator, uint8_t tid);
   /**
    * This method can be called to accept a received ADDBA Request. An
    * ADDBA Response will be constructed and queued for transmission.
@@ -173,14 +173,14 @@ public:
    * \param reqHdr a pointer to the received ADDBA Request header.
    * \param originator the MAC address of the originator.
    */
-  void SendAddBaResponse (const MgtAddBaRequestHeader* reqHdr, Mac48Address originator);
+  void SendAddBaResponse(const MgtAddBaRequestHeader* reqHdr, Mac48Address originator);
   /**
    * Get the maximum supported buffer size for a Block Ack agreement. This value
    * is typically included in ADDBA Response frames.
    *
    * \return the maximum supported buffer size for a Block Ack agreement
    */
-  virtual uint16_t GetSupportedBaBufferSize (void) const;
+  virtual uint16_t GetSupportedBaBufferSize(void) const;
 
   /**
    * Return true if a Block Ack agreement has been established with the given
@@ -191,7 +191,7 @@ public:
    * \return true if a Block Ack agreement has been established with the given
    *         originator for the given TID
    */
-  bool GetBaAgreementEstablished (Mac48Address originator, uint8_t tid) const;
+  bool GetBaAgreementEstablished(Mac48Address originator, uint8_t tid) const;
 
   /**
    * Get the type of BlockAck frames sent to the given originator.
@@ -200,7 +200,7 @@ public:
    * \param tid the Traffic ID
    * \return the type of BlockAck frames sent to the given originator
    */
-  BlockAckType GetBlockAckType (Mac48Address originator, uint8_t tid) const;
+  BlockAckType GetBlockAckType(Mac48Address originator, uint8_t tid) const;
 
   /**
    * Sends DELBA frame to cancel a block ack agreement with STA
@@ -210,26 +210,26 @@ public:
    * \param tid traffic ID.
    * \param byOriginator flag to indicate whether this is set by the originator.
    */
-  void SendDelbaFrame (Mac48Address addr, uint8_t tid, bool byOriginator);
+  void SendDelbaFrame(Mac48Address addr, uint8_t tid, bool byOriginator);
 
 protected:
-  void DoDispose () override;
+  void DoDispose() override;
 
-  void ReceiveMpdu (Ptr<WifiMacQueueItem> mpdu,
-                    RxSignalInfo rxSignalInfo,
-                    const WifiTxVector& txVector,
-                    bool inAmpdu) override;
-  void EndReceiveAmpdu (Ptr<const WifiPsdu> psdu,
-                        const RxSignalInfo& rxSignalInfo,
-                        const WifiTxVector& txVector,
-                        const std::vector<bool>& perMpduStatus) override;
-  void NotifyReceivedNormalAck (Ptr<WifiMacQueueItem> mpdu) override;
-  void NotifyPacketDiscarded (Ptr<const WifiMacQueueItem> mpdu) override;
-  void RetransmitMpduAfterMissedAck (Ptr<WifiMacQueueItem> mpdu) const override;
-  void ReleaseSequenceNumber (Ptr<WifiMacQueueItem> mpdu) const override;
-  void ForwardMpduDown (Ptr<WifiMacQueueItem> mpdu, WifiTxVector& txVector) override;
-  void CtsTimeout (Ptr<WifiMacQueueItem> rts, const WifiTxVector& txVector) override;
-  void TransmissionSucceeded (void) override;
+  void ReceiveMpdu(Ptr<WifiMacQueueItem> mpdu,
+                   RxSignalInfo rxSignalInfo,
+                   const WifiTxVector& txVector,
+                   bool inAmpdu) override;
+  void EndReceiveAmpdu(Ptr<const WifiPsdu> psdu,
+                       const RxSignalInfo& rxSignalInfo,
+                       const WifiTxVector& txVector,
+                       const std::vector<bool>& perMpduStatus) override;
+  void NotifyReceivedNormalAck(Ptr<WifiMacQueueItem> mpdu) override;
+  void NotifyPacketDiscarded(Ptr<const WifiMacQueueItem> mpdu) override;
+  void RetransmitMpduAfterMissedAck(Ptr<WifiMacQueueItem> mpdu) const override;
+  void ReleaseSequenceNumber(Ptr<WifiMacQueueItem> mpdu) const override;
+  void ForwardMpduDown(Ptr<WifiMacQueueItem> mpdu, WifiTxVector& txVector) override;
+  void CtsTimeout(Ptr<WifiMacQueueItem> rts, const WifiTxVector& txVector) override;
+  void TransmissionSucceeded(void) override;
 
   /**
    * Get a PSDU containing the given MPDU
@@ -238,8 +238,7 @@ protected:
    * \param txVector the TXVECTOR to use to send the MPDU
    * \return a PSDU containing the given MPDU
    */
-  virtual Ptr<WifiPsdu> GetWifiPsdu (Ptr<WifiMacQueueItem> mpdu,
-                                     const WifiTxVector& txVector) const;
+  virtual Ptr<WifiPsdu> GetWifiPsdu(Ptr<WifiMacQueueItem> mpdu, const WifiTxVector& txVector) const;
 
   /**
    * Get the Block Ack Manager handling the given TID.
@@ -247,7 +246,7 @@ protected:
    * \param tid the given TID
    * \return the Block Ack Manager handling the given TID
    */
-  Ptr<BlockAckManager> GetBaManager (uint8_t tid) const;
+  Ptr<BlockAckManager> GetBaManager(uint8_t tid) const;
 
   /**
    * Compute how to set the Duration/ID field of PSDUs that do not include fragments.
@@ -256,7 +255,7 @@ protected:
    * \param txParams the TX parameters used to send the PSDU
    * \return the value for the Duration/ID field
    */
-  virtual Time GetPsduDurationId (Time txDuration, const WifiTxParameters& txParams) const;
+  virtual Time GetPsduDurationId(Time txDuration, const WifiTxParameters& txParams) const;
 
   /**
    * Send a PSDU (A-MPDU or BlockAckReq frame) requesting a BlockAck frame or
@@ -267,7 +266,7 @@ protected:
    * \param psdu the PSDU to send
    * \param txParams the TX parameters to use to transmit the PSDU
    */
-  void SendPsduWithProtection (Ptr<WifiPsdu> psdu, WifiTxParameters& txParams);
+  void SendPsduWithProtection(Ptr<WifiPsdu> psdu, WifiTxParameters& txParams);
 
   /**
    * Notify the transmission of the given PSDU to the EDCAF associated with the
@@ -275,7 +274,7 @@ protected:
    *
    * \param psdu the PSDU to transmit
    */
-  virtual void NotifyTxToEdca (Ptr<const WifiPsdu> psdu) const;
+  virtual void NotifyTxToEdca(Ptr<const WifiPsdu> psdu) const;
 
   /**
    * Forward a PSDU down to the PHY layer. Also, notify the Block Ack Manager
@@ -284,14 +283,14 @@ protected:
    * \param psdu the PSDU to forward down
    * \param txVector the TXVECTOR used to transmit the MPDU
    */
-  virtual void ForwardPsduDown (Ptr<const WifiPsdu> psdu, WifiTxVector& txVector);
+  virtual void ForwardPsduDown(Ptr<const WifiPsdu> psdu, WifiTxVector& txVector);
 
   /**
    * Dequeue the MPDUs of the given PSDU from the queue in which they are stored.
    *
    * \param psdu the given PSDU
    */
-  void DequeuePsdu (Ptr<const WifiPsdu> psdu);
+  void DequeuePsdu(Ptr<const WifiPsdu> psdu);
 
   /**
    * If the Block Ack Manager associated with the given EDCA has a BlockAckReq frame
@@ -307,7 +306,7 @@ protected:
    *                     limit can be exceeded
    * \return true if frame is transmitted, false otherwise
    */
-  virtual bool SendMpduFromBaManager (Ptr<QosTxop> edca, Time availableTime, bool initialFrame);
+  virtual bool SendMpduFromBaManager(Ptr<QosTxop> edca, Time availableTime, bool initialFrame);
 
   /**
    * Given a non-broadcast QoS data frame, prepare the PSDU to transmit by attempting
@@ -323,8 +322,9 @@ protected:
    *                     limit can be exceeded
    * \return true if frame is transmitted, false otherwise
    */
-  virtual bool
-  SendDataFrame (Ptr<const WifiMacQueueItem> peekedItem, Time availableTime, bool initialFrame);
+  virtual bool SendDataFrame(Ptr<const WifiMacQueueItem> peekedItem,
+                             Time availableTime,
+                             bool initialFrame);
 
   /**
    * A Block Ack agreement needs to be established with the given recipient for the
@@ -338,7 +338,7 @@ protected:
    * \param tid traffic ID.
    * \return true if a Block Ack agreement needs to be established, false otherwise.
    */
-  virtual bool NeedSetupBlockAck (Mac48Address recipient, uint8_t tid);
+  virtual bool NeedSetupBlockAck(Mac48Address recipient, uint8_t tid);
 
   /**
    * Sends an ADDBA Request to establish a block ack agreement with STA
@@ -350,11 +350,11 @@ protected:
    * \param timeout timeout value.
    * \param immediateBAck flag to indicate whether immediate BlockAck is used.
    */
-  void SendAddBaRequest (Mac48Address recipient,
-                         uint8_t tid,
-                         uint16_t startingSeq,
-                         uint16_t timeout,
-                         bool immediateBAck);
+  void SendAddBaRequest(Mac48Address recipient,
+                        uint8_t tid,
+                        uint16_t startingSeq,
+                        uint16_t timeout,
+                        bool immediateBAck);
 
   /**
    * Create a BlockAck frame with header equal to <i>blockAck</i> and start its transmission.
@@ -364,10 +364,10 @@ protected:
    * \param blockAckTxVector the transmit vector for the Block Ack response
    * \param rxSnr the receive SNR
    */
-  void SendBlockAck (const RecipientBlockAckAgreement& agreement,
-                     Time durationId,
-                     WifiTxVector& blockAckTxVector,
-                     double rxSnr);
+  void SendBlockAck(const RecipientBlockAckAgreement& agreement,
+                    Time durationId,
+                    WifiTxVector& blockAckTxVector,
+                    double rxSnr);
 
   /**
    * Called when the BlockAck timeout expires.
@@ -375,7 +375,7 @@ protected:
    * \param psdu the PSDU (BlockAckReq or A-MPDU) that solicited a BlockAck response
    * \param txVector the TXVECTOR used to send the PSDU that solicited a BlockAck response
    */
-  virtual void BlockAckTimeout (Ptr<WifiPsdu> psdu, const WifiTxVector& txVector);
+  virtual void BlockAckTimeout(Ptr<WifiPsdu> psdu, const WifiTxVector& txVector);
 
   /**
    * Take necessary actions when a BlockAck is missed, such as scheduling a
@@ -385,7 +385,7 @@ protected:
    * \param txVector the TXVECTOR used to send the PSDU that solicited a BlockAck response
    * \param[out] resetCw true if we shall stop retransmitting the PSDU
    */
-  virtual void MissedBlockAck (Ptr<WifiPsdu> psdu, const WifiTxVector& txVector, bool& resetCw);
+  virtual void MissedBlockAck(Ptr<WifiPsdu> psdu, const WifiTxVector& txVector, bool& resetCw);
 
   /// agreement key typedef (MAC address and TID)
   typedef std::pair<Mac48Address, uint8_t> AgreementKey;
@@ -399,7 +399,7 @@ private:
    * Send the current PSDU, which can be acknowledged by a BlockAck frame or
    * followed by a BlockAckReq frame and a BlockAck frame.
    */
-  void SendPsdu (void);
+  void SendPsdu(void);
 
   Ptr<WifiPsdu> m_psdu;        //!< the A-MPDU being transmitted
   WifiTxParameters m_txParams; //!< the TX parameters for the current frame

@@ -63,40 +63,39 @@ public:
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
   static const uint32_t AODV_PORT;
 
   /// constructor
-  RoutingProtocol ();
-  virtual ~RoutingProtocol ();
-  virtual void DoDispose ();
+  RoutingProtocol();
+  virtual ~RoutingProtocol();
+  virtual void DoDispose();
 
   // Inherited from Ipv4RoutingProtocol
-  Ptr<Ipv4Route> RouteOutput (Ptr<Packet> p,
-                              const Ipv4Header& header,
-                              Ptr<NetDevice> oif,
-                              Socket::SocketErrno& sockerr);
-  bool RouteInput (Ptr<const Packet> p,
-                   const Ipv4Header& header,
-                   Ptr<const NetDevice> idev,
-                   UnicastForwardCallback ucb,
-                   MulticastForwardCallback mcb,
-                   LocalDeliverCallback lcb,
-                   ErrorCallback ecb);
-  virtual void NotifyInterfaceUp (uint32_t interface);
-  virtual void NotifyInterfaceDown (uint32_t interface);
-  virtual void NotifyAddAddress (uint32_t interface, Ipv4InterfaceAddress address);
-  virtual void NotifyRemoveAddress (uint32_t interface, Ipv4InterfaceAddress address);
-  virtual void SetIpv4 (Ptr<Ipv4> ipv4);
-  virtual void PrintRoutingTable (Ptr<OutputStreamWrapper> stream, Time::Unit unit = Time::S) const;
+  Ptr<Ipv4Route> RouteOutput(Ptr<Packet> p,
+                             const Ipv4Header& header,
+                             Ptr<NetDevice> oif,
+                             Socket::SocketErrno& sockerr);
+  bool RouteInput(Ptr<const Packet> p,
+                  const Ipv4Header& header,
+                  Ptr<const NetDevice> idev,
+                  UnicastForwardCallback ucb,
+                  MulticastForwardCallback mcb,
+                  LocalDeliverCallback lcb,
+                  ErrorCallback ecb);
+  virtual void NotifyInterfaceUp(uint32_t interface);
+  virtual void NotifyInterfaceDown(uint32_t interface);
+  virtual void NotifyAddAddress(uint32_t interface, Ipv4InterfaceAddress address);
+  virtual void NotifyRemoveAddress(uint32_t interface, Ipv4InterfaceAddress address);
+  virtual void SetIpv4(Ptr<Ipv4> ipv4);
+  virtual void PrintRoutingTable(Ptr<OutputStreamWrapper> stream, Time::Unit unit = Time::S) const;
 
   // Handle protocol parameters
   /**
    * Get maximum queue time
    * \returns the maximum queue time
    */
-  Time
-  GetMaxQueueTime () const
+  Time GetMaxQueueTime() const
   {
     return m_maxQueueTime;
   }
@@ -105,14 +104,13 @@ public:
    * Set the maximum queue time
    * \param t the maximum queue time
    */
-  void SetMaxQueueTime (Time t);
+  void SetMaxQueueTime(Time t);
 
   /**
    * Get the maximum queue length
    * \returns the maximum queue length
    */
-  uint32_t
-  GetMaxQueueLen () const
+  uint32_t GetMaxQueueLen() const
   {
     return m_maxQueueLen;
   }
@@ -121,14 +119,13 @@ public:
    * Set the maximum queue length
    * \param len the maximum queue length
    */
-  void SetMaxQueueLen (uint32_t len);
+  void SetMaxQueueLen(uint32_t len);
 
   /**
    * Get destination only flag
    * \returns the destination only flag
    */
-  bool
-  GetDestinationOnlyFlag () const
+  bool GetDestinationOnlyFlag() const
   {
     return m_destinationOnly;
   }
@@ -137,8 +134,7 @@ public:
    * Set destination only flag
    * \param f the destination only flag
    */
-  void
-  SetDestinationOnlyFlag (bool f)
+  void SetDestinationOnlyFlag(bool f)
   {
     m_destinationOnly = f;
   }
@@ -147,8 +143,7 @@ public:
    * Get gratuitous reply flag
    * \returns the gratuitous reply flag
    */
-  bool
-  GetGratuitousReplyFlag () const
+  bool GetGratuitousReplyFlag() const
   {
     return m_gratuitousReply;
   }
@@ -157,8 +152,7 @@ public:
    * Set gratuitous reply flag
    * \param f the gratuitous reply flag
    */
-  void
-  SetGratuitousReplyFlag (bool f)
+  void SetGratuitousReplyFlag(bool f)
   {
     m_gratuitousReply = f;
   }
@@ -167,8 +161,7 @@ public:
    * Set hello enable
    * \param f the hello enable flag
    */
-  void
-  SetHelloEnable (bool f)
+  void SetHelloEnable(bool f)
   {
     m_enableHello = f;
   }
@@ -177,8 +170,7 @@ public:
    * Get hello enable flag
    * \returns the enable hello flag
    */
-  bool
-  GetHelloEnable () const
+  bool GetHelloEnable() const
   {
     return m_enableHello;
   }
@@ -187,8 +179,7 @@ public:
    * Set broadcast enable flag
    * \param f enable broadcast flag
    */
-  void
-  SetBroadcastEnable (bool f)
+  void SetBroadcastEnable(bool f)
   {
     m_enableBroadcast = f;
   }
@@ -197,8 +188,7 @@ public:
    * Get broadcast enable flag
    * \returns the broadcast enable flag
    */
-  bool
-  GetBroadcastEnable () const
+  bool GetBroadcastEnable() const
   {
     return m_enableBroadcast;
   }
@@ -211,10 +201,10 @@ public:
    * \param stream first stream index to use
    * \return the number of stream indices assigned by this model
    */
-  int64_t AssignStreams (int64_t stream);
+  int64_t AssignStreams(int64_t stream);
 
 protected:
-  virtual void DoInitialize (void);
+  virtual void DoInitialize(void);
 
 private:
   /**
@@ -223,7 +213,7 @@ private:
    * \param reason the reason why the MPDU was dropped
    * \param mpdu the dropped MPDU
    */
-  void NotifyTxError (WifiMacDropReason reason, Ptr<const WifiMacQueueItem> mpdu);
+  void NotifyTxError(WifiMacDropReason reason, Ptr<const WifiMacQueueItem> mpdu);
 
   // Protocol parameters.
   uint32_t m_rreqRetries;   ///< Maximum number of retransmissions of RREQ with TTL = NetDiameter to
@@ -304,7 +294,7 @@ private:
 
 private:
   /// Start protocol operation
-  void Start ();
+  void Start();
   /**
    * Queue packet and send route request
    *
@@ -313,10 +303,10 @@ private:
    * \param ucb the UnicastForwardCallback function
    * \param ecb the ErrorCallback function
    */
-  void DeferredRouteOutput (Ptr<const Packet> p,
-                            const Ipv4Header& header,
-                            UnicastForwardCallback ucb,
-                            ErrorCallback ecb);
+  void DeferredRouteOutput(Ptr<const Packet> p,
+                           const Ipv4Header& header,
+                           UnicastForwardCallback ucb,
+                           ErrorCallback ecb);
   /**
    * If route exists and is valid, forward packet.
    *
@@ -326,56 +316,56 @@ private:
    * \param ecb the ErrorCallback function
    * \returns true if forwarded
    */
-  bool Forwarding (Ptr<const Packet> p,
-                   const Ipv4Header& header,
-                   UnicastForwardCallback ucb,
-                   ErrorCallback ecb);
+  bool Forwarding(Ptr<const Packet> p,
+                  const Ipv4Header& header,
+                  UnicastForwardCallback ucb,
+                  ErrorCallback ecb);
   /**
    * Repeated attempts by a source node at route discovery for a single destination
    * use the expanding ring search technique.
    * \param dst the destination IP address
    */
-  void ScheduleRreqRetry (Ipv4Address dst);
+  void ScheduleRreqRetry(Ipv4Address dst);
   /**
    * Set lifetime field in routing table entry to the maximum of existing lifetime and lt, if the
    * entry exists \param addr - destination address \param lt - proposed time for lifetime field in
    * routing table entry for destination with address addr. \return true if route to destination
    * address addr exist
    */
-  bool UpdateRouteLifeTime (Ipv4Address addr, Time lt);
+  bool UpdateRouteLifeTime(Ipv4Address addr, Time lt);
   /**
    * Update neighbor record.
    * \param receiver is supposed to be my interface
    * \param sender is supposed to be IP address of my neighbor.
    */
-  void UpdateRouteToNeighbor (Ipv4Address sender, Ipv4Address receiver);
+  void UpdateRouteToNeighbor(Ipv4Address sender, Ipv4Address receiver);
   /**
    * Test whether the provided address is assigned to an interface on this node
    * \param src the source IP address
    * \returns true if the IP address is the node's IP address
    */
-  bool IsMyOwnAddress (Ipv4Address src);
+  bool IsMyOwnAddress(Ipv4Address src);
   /**
    * Find unicast socket with local interface address iface
    *
    * \param iface the interface
    * \returns the socket associated with the interface
    */
-  Ptr<Socket> FindSocketWithInterfaceAddress (Ipv4InterfaceAddress iface) const;
+  Ptr<Socket> FindSocketWithInterfaceAddress(Ipv4InterfaceAddress iface) const;
   /**
    * Find subnet directed broadcast socket with local interface address iface
    *
    * \param iface the interface
    * \returns the socket associated with the interface
    */
-  Ptr<Socket> FindSubnetBroadcastSocketWithInterfaceAddress (Ipv4InterfaceAddress iface) const;
+  Ptr<Socket> FindSubnetBroadcastSocketWithInterfaceAddress(Ipv4InterfaceAddress iface) const;
   /**
    * Process hello message
    *
    * \param rrepHeader RREP message header
    * \param receiverIfaceAddr receiver interface IP address
    */
-  void ProcessHello (const RrepHeader& rrepHeader, Ipv4Address receiverIfaceAddr);
+  void ProcessHello(const RrepHeader& rrepHeader, Ipv4Address receiverIfaceAddr);
   /**
    * Create loopback route for given header
    *
@@ -383,7 +373,7 @@ private:
    * \param oif the output interface net device
    * \returns the route
    */
-  Ptr<Ipv4Route> LoopbackRoute (const Ipv4Header& header, Ptr<NetDevice> oif) const;
+  Ptr<Ipv4Route> LoopbackRoute(const Ipv4Header& header, Ptr<NetDevice> oif) const;
 
   ///\name Receive control packets
   //\{
@@ -391,33 +381,33 @@ private:
    * Receive and process control packet
    * \param socket input socket
    */
-  void RecvAodv (Ptr<Socket> socket);
+  void RecvAodv(Ptr<Socket> socket);
   /**
    * Receive RREQ
    * \param p packet
    * \param receiver receiver address
    * \param src sender address
    */
-  void RecvRequest (Ptr<Packet> p, Ipv4Address receiver, Ipv4Address src);
+  void RecvRequest(Ptr<Packet> p, Ipv4Address receiver, Ipv4Address src);
   /**
    * Receive RREP
    * \param p packet
    * \param my destination address
    * \param src sender address
    */
-  void RecvReply (Ptr<Packet> p, Ipv4Address my, Ipv4Address src);
+  void RecvReply(Ptr<Packet> p, Ipv4Address my, Ipv4Address src);
   /**
    * Receive RREP_ACK
    * \param neighbor neighbor address
    */
-  void RecvReplyAck (Ipv4Address neighbor);
+  void RecvReplyAck(Ipv4Address neighbor);
   /**
    * Receive RERR
    * \param p packet
    * \param src sender address
    */
   /// Receive  from node with address src
-  void RecvError (Ptr<Packet> p, Ipv4Address src);
+  void RecvError(Ptr<Packet> p, Ipv4Address src);
   //\}
 
   ///\name Send
@@ -426,44 +416,45 @@ private:
    * \param dst destination address
    * \param route route to use
    */
-  void SendPacketFromQueue (Ipv4Address dst, Ptr<Ipv4Route> route);
+  void SendPacketFromQueue(Ipv4Address dst, Ptr<Ipv4Route> route);
   /// Send hello
-  void SendHello ();
+  void SendHello();
   /** Send RREQ
    * \param dst destination address
    */
-  void SendRequest (Ipv4Address dst);
+  void SendRequest(Ipv4Address dst);
   /** Send RREP
    * \param rreqHeader route request header
    * \param toOrigin routing table entry to originator
    */
-  void SendReply (const RreqHeader& rreqHeader, const RoutingTableEntry& toOrigin);
+  void SendReply(const RreqHeader& rreqHeader, const RoutingTableEntry& toOrigin);
   /** Send RREP by intermediate node
    * \param toDst routing table entry to destination
    * \param toOrigin routing table entry to originator
    * \param gratRep indicates whether a gratuitous RREP should be unicast to destination
    */
-  void
-  SendReplyByIntermediateNode (RoutingTableEntry& toDst, RoutingTableEntry& toOrigin, bool gratRep);
+  void SendReplyByIntermediateNode(RoutingTableEntry& toDst,
+                                   RoutingTableEntry& toOrigin,
+                                   bool gratRep);
   /** Send RREP_ACK
    * \param neighbor neighbor address
    */
-  void SendReplyAck (Ipv4Address neighbor);
+  void SendReplyAck(Ipv4Address neighbor);
   /** Initiate RERR
    * \param nextHop next hop address
    */
-  void SendRerrWhenBreaksLinkToNextHop (Ipv4Address nextHop);
+  void SendRerrWhenBreaksLinkToNextHop(Ipv4Address nextHop);
   /** Forward RERR
    * \param packet packet
    * \param precursors list of addresses of the visited nodes
    */
-  void SendRerrMessage (Ptr<Packet> packet, std::vector<Ipv4Address> precursors);
+  void SendRerrMessage(Ptr<Packet> packet, std::vector<Ipv4Address> precursors);
   /**
    * Send RERR message when no route to forward input packet. Unicast if there is reverse route to
    * originating node, broadcast otherwise. \param dst - destination node IP address \param dstSeqNo
    * - destination node sequence number \param origin - originating node IP address
    */
-  void SendRerrWhenNoRouteToForward (Ipv4Address dst, uint32_t dstSeqNo, Ipv4Address origin);
+  void SendRerrWhenNoRouteToForward(Ipv4Address dst, uint32_t dstSeqNo, Ipv4Address origin);
   /// @}
 
   /**
@@ -472,34 +463,34 @@ private:
    * \param packet - packet to send
    * \param destination - destination node IP address
    */
-  void SendTo (Ptr<Socket> socket, Ptr<Packet> packet, Ipv4Address destination);
+  void SendTo(Ptr<Socket> socket, Ptr<Packet> packet, Ipv4Address destination);
 
   /// Hello timer
   Timer m_htimer;
   /// Schedule next send of hello message
-  void HelloTimerExpire ();
+  void HelloTimerExpire();
   /// RREQ rate limit timer
   Timer m_rreqRateLimitTimer;
   /// Reset RREQ count and schedule RREQ rate limit timer with delay 1 sec.
-  void RreqRateLimitTimerExpire ();
+  void RreqRateLimitTimerExpire();
   /// RERR rate limit timer
   Timer m_rerrRateLimitTimer;
   /// Reset RERR count and schedule RERR rate limit timer with delay 1 sec.
-  void RerrRateLimitTimerExpire ();
+  void RerrRateLimitTimerExpire();
   /// Map IP address + RREQ timer.
   std::map<Ipv4Address, Timer> m_addressReqTimer;
   /**
    * Handle route discovery process
    * \param dst the destination IP address
    */
-  void RouteRequestTimerExpire (Ipv4Address dst);
+  void RouteRequestTimerExpire(Ipv4Address dst);
   /**
    * Mark link to neighbor node as unidirectional for blacklistTimeout
    *
    * \param neighbor the IP address of the neightbor node
    * \param blacklistTimeout the black list timeout time
    */
-  void AckTimerExpire (Ipv4Address neighbor, Time blacklistTimeout);
+  void AckTimerExpire(Ipv4Address neighbor, Time blacklistTimeout);
 
   /// Provides uniform random variables.
   Ptr<UniformRandomVariable> m_uniformRandomVariable;

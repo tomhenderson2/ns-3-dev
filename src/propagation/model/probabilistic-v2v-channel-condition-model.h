@@ -45,17 +45,17 @@ public:
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
   /**
    * Constructor for the ProbabilisticV2vUrbanChannelConditionModel class
    */
-  ProbabilisticV2vUrbanChannelConditionModel ();
+  ProbabilisticV2vUrbanChannelConditionModel();
 
   /**
    * Destructor for the ProbabilisticV2vUrbanChannelConditionModel class
    */
-  virtual ~ProbabilisticV2vUrbanChannelConditionModel () override;
+  virtual ~ProbabilisticV2vUrbanChannelConditionModel() override;
 
 private:
   /**
@@ -65,8 +65,7 @@ private:
    * \param b rx mobility model
    * \return the LOS probability
    */
-  virtual double ComputePlos (Ptr<const MobilityModel> a,
-                              Ptr<const MobilityModel> b) const override;
+  virtual double ComputePlos(Ptr<const MobilityModel> a, Ptr<const MobilityModel> b) const override;
 
   /**
    * Compute the NLOS probability
@@ -75,8 +74,8 @@ private:
    * \param b rx mobility model
    * \return the NLOS probability
    */
-  virtual double ComputePnlos (Ptr<const MobilityModel> a,
-                               Ptr<const MobilityModel> b) const override;
+  virtual double ComputePnlos(Ptr<const MobilityModel> a,
+                              Ptr<const MobilityModel> b) const override;
 
   enum VehicleDensity m_densityUrban
   {
@@ -102,17 +101,17 @@ public:
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
   /**
    * Constructor for the ProbabilisticV2vHighwayChannelConditionModel class
    */
-  ProbabilisticV2vHighwayChannelConditionModel ();
+  ProbabilisticV2vHighwayChannelConditionModel();
 
   /**
    * Destructor for the ProbabilisticV2vHighwayChannelConditionModel class
    */
-  virtual ~ProbabilisticV2vHighwayChannelConditionModel () override;
+  virtual ~ProbabilisticV2vHighwayChannelConditionModel() override;
 
 private:
   /**
@@ -122,8 +121,7 @@ private:
    * \param b rx mobility model
    * \return the LOS probability
    */
-  virtual double ComputePlos (Ptr<const MobilityModel> a,
-                              Ptr<const MobilityModel> b) const override;
+  virtual double ComputePlos(Ptr<const MobilityModel> a, Ptr<const MobilityModel> b) const override;
 
   /**
    * Compute the NLOS probability
@@ -132,8 +130,8 @@ private:
    * \param b rx mobility model
    * \return the NLOS probability
    */
-  virtual double ComputePnlos (Ptr<const MobilityModel> a,
-                               Ptr<const MobilityModel> b) const override;
+  virtual double ComputePnlos(Ptr<const MobilityModel> a,
+                              Ptr<const MobilityModel> b) const override;
 
   enum VehicleDensity m_densityHighway
   {

@@ -65,14 +65,14 @@ class LteHandoverManagementSapProvider;
 class LteHandoverAlgorithm : public Object
 {
 public:
-  LteHandoverAlgorithm ();
-  virtual ~LteHandoverAlgorithm ();
+  LteHandoverAlgorithm();
+  virtual ~LteHandoverAlgorithm();
 
   /**
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId ();
+  static TypeId GetTypeId();
 
   /**
    * \brief Set the "user" part of the Handover Management SAP interface that
@@ -80,18 +80,18 @@ public:
    * \param s a reference to the "user" part of the interface, typically a
    *          member of an LteEnbRrc instance
    */
-  virtual void SetLteHandoverManagementSapUser (LteHandoverManagementSapUser* s) = 0;
+  virtual void SetLteHandoverManagementSapUser(LteHandoverManagementSapUser* s) = 0;
 
   /**
    * \brief Export the "provider" part of the Handover Management SAP interface.
    * \return the reference to the "provider" part of the interface, typically to
    *         be kept by an LteEnbRrc instance
    */
-  virtual LteHandoverManagementSapProvider* GetLteHandoverManagementSapProvider () = 0;
+  virtual LteHandoverManagementSapProvider* GetLteHandoverManagementSapProvider() = 0;
 
 protected:
   // inherited from Object
-  virtual void DoDispose ();
+  virtual void DoDispose();
 
   // HANDOVER MANAGEMENT SAP PROVIDER IMPLEMENTATION
 
@@ -101,7 +101,7 @@ protected:
    *             where the report originates from
    * \param measResults a single report of one measurement identity
    */
-  virtual void DoReportUeMeas (uint16_t rnti, LteRrcSap::MeasResults measResults) = 0;
+  virtual void DoReportUeMeas(uint16_t rnti, LteRrcSap::MeasResults measResults) = 0;
 
 }; // end of class LteHandoverAlgorithm
 

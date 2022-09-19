@@ -48,8 +48,8 @@ namespace ns3
 
  */
 template <typename T>
-class NixVectorHelper : public std::enable_if<std::is_same<Ipv4RoutingHelper, T>::value
-                                                  || std::is_same<Ipv6RoutingHelper, T>::value,
+class NixVectorHelper : public std::enable_if<std::is_same<Ipv4RoutingHelper, T>::value ||
+                                                  std::is_same<Ipv6RoutingHelper, T>::value,
                                               T>::type
 {
   /// Alias for determining whether the parent is Ipv4RoutingHelper or Ipv6RoutingHelper
@@ -67,7 +67,7 @@ public:
    * Construct an NixVectorHelper to make life easier while adding Nix-vector
    * routing to nodes.
    */
-  NixVectorHelper ();
+  NixVectorHelper();
 
   /**
    * \brief Construct an NixVectorHelper from another previously
@@ -75,10 +75,10 @@ public:
    *
    * \param o object to copy
    */
-  NixVectorHelper (const NixVectorHelper<T>& o);
+  NixVectorHelper(const NixVectorHelper<T>& o);
 
   // Delete assignment operator to avoid misuse
-  NixVectorHelper& operator= (const NixVectorHelper&) = delete;
+  NixVectorHelper& operator=(const NixVectorHelper&) = delete;
 
   /**
    * \returns pointer to clone of this NixVectorHelper
@@ -86,7 +86,7 @@ public:
    * This method is mainly for internal use by the other helpers;
    * clients are expected to free the dynamic memory allocated by this method
    */
-  NixVectorHelper<T>* Copy (void) const;
+  NixVectorHelper<T>* Copy(void) const;
 
   /**
    * \param node the node on which the routing protocol will run
@@ -94,7 +94,7 @@ public:
    *
    * This method will be called by ns3::InternetStackHelper::Install
    */
-  virtual Ptr<IpRoutingProtocol> Create (Ptr<Node> node) const;
+  virtual Ptr<IpRoutingProtocol> Create(Ptr<Node> node) const;
 
   /**
    * \brief prints the routing path for a source and destination at a particular time.
@@ -110,11 +110,11 @@ public:
    * NixVectorRouting for the source and destination to provide
    * the routing path at the specified time.
    */
-  void PrintRoutingPathAt (Time printTime,
-                           Ptr<Node> source,
-                           IpAddress dest,
-                           Ptr<OutputStreamWrapper> stream,
-                           Time::Unit unit = Time::S);
+  void PrintRoutingPathAt(Time printTime,
+                          Ptr<Node> source,
+                          IpAddress dest,
+                          Ptr<OutputStreamWrapper> stream,
+                          Time::Unit unit = Time::S);
 
 private:
   ObjectFactory m_agentFactory; //!< Object factory
@@ -131,10 +131,10 @@ private:
    * NixVectorRouting for the source and destination to provide
    * the routing path.
    */
-  static void PrintRoute (Ptr<Node> source,
-                          IpAddress dest,
-                          Ptr<OutputStreamWrapper> stream,
-                          Time::Unit unit = Time::S);
+  static void PrintRoute(Ptr<Node> source,
+                         IpAddress dest,
+                         Ptr<OutputStreamWrapper> stream,
+                         Time::Unit unit = Time::S);
 };
 
 /**

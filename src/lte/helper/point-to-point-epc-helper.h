@@ -42,25 +42,26 @@ public:
   /**
    * Constructor
    */
-  PointToPointEpcHelper ();
+  PointToPointEpcHelper();
 
   /**
    * Destructor
    */
-  virtual ~PointToPointEpcHelper ();
+  virtual ~PointToPointEpcHelper();
 
   // inherited from Object
   /**
    *  Register this type.
    *  \return The object TypeId.
    */
-  static TypeId GetTypeId (void);
-  TypeId GetInstanceTypeId () const;
-  virtual void DoDispose ();
+  static TypeId GetTypeId(void);
+  TypeId GetInstanceTypeId() const;
+  virtual void DoDispose();
 
   // inherited from EpcHelper
-  virtual void
-  AddEnb (Ptr<Node> enbNode, Ptr<NetDevice> lteEnbNetDevice, std::vector<uint16_t> cellIds);
+  virtual void AddEnb(Ptr<Node> enbNode,
+                      Ptr<NetDevice> lteEnbNetDevice,
+                      std::vector<uint16_t> cellIds);
 
 private:
   /**

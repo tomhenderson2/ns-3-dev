@@ -52,16 +52,16 @@ public:
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId ();
+  static TypeId GetTypeId();
   /// C-tor create empty link
-  PeerLink ();
-  ~PeerLink ();
+  PeerLink();
+  ~PeerLink();
 
   // Delete copy constructor and assignment operator to avoid misuse
-  PeerLink (const PeerLink&) = delete;
-  PeerLink& operator= (const PeerLink&) = delete;
+  PeerLink(const PeerLink&) = delete;
+  PeerLink& operator=(const PeerLink&) = delete;
 
-  void DoDispose ();
+  void DoDispose();
 
   /// Peer Link state:
   enum PeerState
@@ -84,76 +84,76 @@ public:
    * \param lastBeacon the last beacon
    * \param BeaconInterval the beacon interval
    */
-  void SetBeaconInformation (Time lastBeacon, Time BeaconInterval);
+  void SetBeaconInformation(Time lastBeacon, Time BeaconInterval);
   /**
    * \brief Method used to detect peer link changes
    *
    * \param cb is a callback, which notifies, that on interface (uint32_t), peer link
    * with address (Mac48Address) was opened (bool is true) or closed (bool is false)
    */
-  void SetLinkStatusCallback (Callback<void, uint32_t, Mac48Address, bool> cb);
+  void SetLinkStatusCallback(Callback<void, uint32_t, Mac48Address, bool> cb);
   /// \name Peer link getters/setters
   ///@{
   /**
    * Set the peer address
    * \param macaddr the peer mac address
    */
-  void SetPeerAddress (Mac48Address macaddr);
+  void SetPeerAddress(Mac48Address macaddr);
   /**
    * Set the peer mesh point address
    * \param macaddr the peer mesh point address
    */
-  void SetPeerMeshPointAddress (Mac48Address macaddr);
+  void SetPeerMeshPointAddress(Mac48Address macaddr);
   /**
    * Set the interface
    * \param interface the interface
    */
-  void SetInterface (uint32_t interface);
+  void SetInterface(uint32_t interface);
   /**
    * Set the local link ID
    * \param id the local link ID
    */
-  void SetLocalLinkId (uint16_t id);
+  void SetLocalLinkId(uint16_t id);
   /**
    * Set the local association ID
    * \param aid the local association ID
    */
-  void SetLocalAid (uint16_t aid);
+  void SetLocalAid(uint16_t aid);
   /**
    * Set the peer association ID
    * \return The peer association ID
    */
-  uint16_t GetPeerAid () const;
+  uint16_t GetPeerAid() const;
   /**
    * Set the beacon timing element
    * \param beaconTiming the beacon timing element
    */
-  void SetBeaconTimingElement (IeBeaconTiming beaconTiming);
+  void SetBeaconTimingElement(IeBeaconTiming beaconTiming);
   /**
    * Get the peer address
    * \return The peer address
    */
-  Mac48Address GetPeerAddress () const;
+  Mac48Address GetPeerAddress() const;
   /**
    * Get the local association ID
    * \return The local association ID
    */
-  uint16_t GetLocalAid () const;
+  uint16_t GetLocalAid() const;
   /**
    * Get the time of the last received beacon
    * \return The time of the last received beacon
    */
-  Time GetLastBeacon () const;
+  Time GetLastBeacon() const;
   /**
    * Get the beacon interval
    * \return The beacon interval
    */
-  Time GetBeaconInterval () const;
+  Time GetBeaconInterval() const;
   /**
    * Get the beacon timing element
    * \return The beacon timing element
    */
-  IeBeaconTiming GetBeaconTimingElement () const;
+  IeBeaconTiming GetBeaconTimingElement() const;
   // IePeerManagement GetPeerLinkDescriptorElement ()const;
   ///@}
 
@@ -163,11 +163,11 @@ public:
    * MLME-CancelPeerLink.request
    * \param reason the reason for the request
    */
-  void MLMECancelPeerLink (PmpReasonCode reason);
+  void MLMECancelPeerLink(PmpReasonCode reason);
   /// MLME-ActivePeerLinkOpen.request
-  void MLMEActivePeerLinkOpen ();
+  void MLMEActivePeerLinkOpen();
   /// MLME-PeeringRequestReject
-  void MLMEPeeringRequestReject ();
+  void MLMEPeeringRequestReject();
   /// Callback type for MLME-SignalPeerLinkStatus event
   typedef Callback<void,
                    uint32_t,
@@ -180,17 +180,17 @@ public:
    * Set callback
    * \param cb the callback function
    */
-  void MLMESetSignalStatusCallback (SignalStatusCallback cb);
+  void MLMESetSignalStatusCallback(SignalStatusCallback cb);
   /// Reports about transmission success/failure
-  void TransmissionSuccess ();
-  void TransmissionFailure ();
+  void TransmissionSuccess();
+  void TransmissionFailure();
   ///@}
 
   /**
    * \brief Statistics
    * \param os the output stream
    */
-  void Report (std::ostream& os) const;
+  void Report(std::ostream& os) const;
 
 private:
   /// Peer link events, see 802.11s draft 11B.3.3.2
@@ -216,7 +216,7 @@ private:
    * \param event the event to update the state machine
    * \param reasoncode the reason for the state transition
    */
-  void StateMachine (PeerEvent event, PmpReasonCode = REASON11S_RESERVED);
+  void StateMachine(PeerEvent event, PmpReasonCode = REASON11S_RESERVED);
   /**
    * \name Link response to received management frames
    *
@@ -232,7 +232,7 @@ private:
    * \param peerLinkID the peer link ID
    * \param reason the reason to close
    */
-  void Close (uint16_t localLinkID, uint16_t peerLinkID, PmpReasonCode reason);
+  void Close(uint16_t localLinkID, uint16_t peerLinkID, PmpReasonCode reason);
   /**
    * Accept open link
    *
@@ -240,7 +240,7 @@ private:
    * \param conf the IE configuration
    * \param peerMp the peer MP
    */
-  void OpenAccept (uint16_t localLinkId, IeConfiguration conf, Mac48Address peerMp);
+  void OpenAccept(uint16_t localLinkId, IeConfiguration conf, Mac48Address peerMp);
   /**
    * Reject open link
    *
@@ -249,10 +249,10 @@ private:
    * \param peerMp the peer MP
    * \param reason the reason to close
    */
-  void OpenReject (uint16_t localLinkId,
-                   IeConfiguration conf,
-                   Mac48Address peerMp,
-                   PmpReasonCode reason);
+  void OpenReject(uint16_t localLinkId,
+                  IeConfiguration conf,
+                  Mac48Address peerMp,
+                  PmpReasonCode reason);
   /**
    * Confirm accept
    *
@@ -262,11 +262,11 @@ private:
    * \param conf the IE configuration
    * \param peerMp the peer MP
    */
-  void ConfirmAccept (uint16_t localLinkId,
-                      uint16_t peerLinkId,
-                      uint16_t peerAid,
-                      IeConfiguration conf,
-                      Mac48Address peerMp);
+  void ConfirmAccept(uint16_t localLinkId,
+                     uint16_t peerLinkId,
+                     uint16_t peerAid,
+                     IeConfiguration conf,
+                     Mac48Address peerMp);
   /**
    * Confirm reject
    *
@@ -276,43 +276,43 @@ private:
    * \param peerMp the peer MP
    * \param reason the reason to close
    */
-  void ConfirmReject (uint16_t localLinkId,
-                      uint16_t peerLinkId,
-                      IeConfiguration conf,
-                      Mac48Address peerMp,
-                      PmpReasonCode reason);
+  void ConfirmReject(uint16_t localLinkId,
+                     uint16_t peerLinkId,
+                     IeConfiguration conf,
+                     Mac48Address peerMp,
+                     PmpReasonCode reason);
   ///@}
 
   /**
    * \returns True if link is established
    */
-  bool LinkIsEstab () const;
+  bool LinkIsEstab() const;
   /**
    * \returns True if link is idle. Link can be deleted in this state
    */
-  bool LinkIsIdle () const;
+  bool LinkIsIdle() const;
   /**
    * Set pointer to MAC-plugin, which is responsible for sending peer
    * link management frames
    * \param plugin the peer management protocol MAC
    */
-  void SetMacPlugin (Ptr<PeerManagementProtocolMac> plugin);
+  void SetMacPlugin(Ptr<PeerManagementProtocolMac> plugin);
   /**
    * \name Event handlers
    */
   ///@{
   /// Clear the retry timer
-  void ClearRetryTimer ();
+  void ClearRetryTimer();
   /// Clear the confirm timer
-  void ClearConfirmTimer ();
+  void ClearConfirmTimer();
   /// Clear the holding timer
-  void ClearHoldingTimer ();
+  void ClearHoldingTimer();
   /// Set the holding timer
-  void SetHoldingTimer ();
+  void SetHoldingTimer();
   /// Set the retry timer
-  void SetRetryTimer ();
+  void SetRetryTimer();
   /// Set the confirm timer
-  void SetConfirmTimer ();
+  void SetConfirmTimer();
   ///@}
 
   /**
@@ -323,11 +323,11 @@ private:
    * Send a peer link close
    * \param reasoncode reason for closing the line
    */
-  void SendPeerLinkClose (PmpReasonCode reasoncode);
+  void SendPeerLinkClose(PmpReasonCode reasoncode);
   /// Send a peer link open
-  void SendPeerLinkOpen ();
+  void SendPeerLinkOpen();
   /// Send a peer link confirm
-  void SendPeerLinkConfirm ();
+  void SendPeerLinkConfirm();
   ///@}
 
   /**
@@ -335,15 +335,15 @@ private:
    */
   ///@{
   /// Holding Timeout event handler
-  void HoldingTimeout ();
+  void HoldingTimeout();
   /// Retry Timeout event handler
-  void RetryTimeout ();
+  void RetryTimeout();
   /// Confirm Timeout event handler
-  void ConfirmTimeout ();
+  void ConfirmTimeout();
   ///@}
 
   /// Several successive beacons were lost, close link
-  void BeaconLoss ();
+  void BeaconLoss();
 
 private:
   /// The number of interface I am associated with

@@ -39,31 +39,31 @@ public:
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
   /**
    * Create a SnrTag with the default SNR 0
    */
-  SnrTag ();
+  SnrTag();
 
-  TypeId GetInstanceTypeId (void) const override;
-  uint32_t GetSerializedSize (void) const override;
-  void Serialize (TagBuffer i) const override;
-  void Deserialize (TagBuffer i) override;
-  void Print (std::ostream& os) const override;
+  TypeId GetInstanceTypeId(void) const override;
+  uint32_t GetSerializedSize(void) const override;
+  void Serialize(TagBuffer i) const override;
+  void Deserialize(TagBuffer i) override;
+  void Print(std::ostream& os) const override;
 
   /**
    * Set the SNR to the given value.
    *
    * \param snr the value of the SNR to set in linear scale
    */
-  void Set (double snr);
+  void Set(double snr);
   /**
    * Return the SNR value.
    *
    * \return the SNR value in linear scale
    */
-  double Get (void) const;
+  double Get(void) const;
 
 private:
   double m_snr; //!< SNR value in linear scale

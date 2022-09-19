@@ -48,19 +48,19 @@ public:
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId ();
-  Uinteger8Probe ();
-  virtual ~Uinteger8Probe ();
+  static TypeId GetTypeId();
+  Uinteger8Probe();
+  virtual ~Uinteger8Probe();
 
   /**
    * \return the most recent value
    */
-  uint8_t GetValue (void) const;
+  uint8_t GetValue(void) const;
 
   /**
    * \param value set the traced uint8_t to a new value
    */
-  void SetValue (uint8_t value);
+  void SetValue(uint8_t value);
 
   /**
    * \brief Set a probe value by its name in the Config system
@@ -68,7 +68,7 @@ public:
    * \param path Config path to access the probe
    * \param value set the traced uint8_t to a new value
    */
-  static void SetValueByPath (std::string path, uint8_t value);
+  static void SetValueByPath(std::string path, uint8_t value);
 
   /**
    * \brief connect to a trace source attribute provided by a given object
@@ -77,7 +77,7 @@ public:
    * \param obj ns3::Object to connect to
    * \return true if the trace source was successfully connected
    */
-  virtual bool ConnectByObject (std::string traceSource, Ptr<Object> obj);
+  virtual bool ConnectByObject(std::string traceSource, Ptr<Object> obj);
 
   /**
    * \brief connect to a trace source provided by a config path
@@ -87,7 +87,7 @@ public:
    * Note, if an invalid path is provided, the probe will not be connected
    * to anything.
    */
-  virtual void ConnectByPath (std::string path);
+  virtual void ConnectByPath(std::string path);
 
 private:
   /**
@@ -96,7 +96,7 @@ private:
    * \param oldData previous value of the uint8_t
    * \param newData new value of the uint8_t
    */
-  void TraceSink (uint8_t oldData, uint8_t newData);
+  void TraceSink(uint8_t oldData, uint8_t newData);
 
   TracedValue<uint8_t> m_output; //!< Output trace source.
 };

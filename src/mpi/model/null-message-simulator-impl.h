@@ -55,42 +55,42 @@ public:
    *  Register this type.
    *  \return The object TypeId.
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
   /** Default constructor. */
-  NullMessageSimulatorImpl ();
+  NullMessageSimulatorImpl();
 
   /** Destructor. */
-  ~NullMessageSimulatorImpl ();
+  ~NullMessageSimulatorImpl();
 
   // virtual from SimulatorImpl
-  virtual void Destroy ();
-  virtual bool IsFinished (void) const;
-  virtual void Stop (void);
-  virtual void Stop (const Time& delay);
-  virtual EventId Schedule (const Time& delay, EventImpl* event);
-  virtual void ScheduleWithContext (uint32_t context, const Time& delay, EventImpl* event);
-  virtual EventId ScheduleNow (EventImpl* event);
-  virtual EventId ScheduleDestroy (EventImpl* event);
-  virtual void Remove (const EventId& id);
-  virtual void Cancel (const EventId& id);
-  virtual bool IsExpired (const EventId& id) const;
-  virtual void Run (void);
+  virtual void Destroy();
+  virtual bool IsFinished(void) const;
+  virtual void Stop(void);
+  virtual void Stop(const Time& delay);
+  virtual EventId Schedule(const Time& delay, EventImpl* event);
+  virtual void ScheduleWithContext(uint32_t context, const Time& delay, EventImpl* event);
+  virtual EventId ScheduleNow(EventImpl* event);
+  virtual EventId ScheduleDestroy(EventImpl* event);
+  virtual void Remove(const EventId& id);
+  virtual void Cancel(const EventId& id);
+  virtual bool IsExpired(const EventId& id) const;
+  virtual void Run(void);
 
-  virtual Time Now (void) const;
-  virtual Time GetDelayLeft (const EventId& id) const;
-  virtual Time GetMaximumSimulationTime (void) const;
-  virtual void SetScheduler (ObjectFactory schedulerFactory);
-  virtual uint32_t GetSystemId (void) const;
-  virtual uint32_t GetContext (void) const;
-  virtual uint64_t GetEventCount (void) const;
+  virtual Time Now(void) const;
+  virtual Time GetDelayLeft(const EventId& id) const;
+  virtual Time GetMaximumSimulationTime(void) const;
+  virtual void SetScheduler(ObjectFactory schedulerFactory);
+  virtual uint32_t GetSystemId(void) const;
+  virtual uint32_t GetContext(void) const;
+  virtual uint64_t GetEventCount(void) const;
 
   /**
    * \return singleton instance
    *
    * Singleton accessor.
    */
-  static NullMessageSimulatorImpl* GetInstance (void);
+  static NullMessageSimulatorImpl* GetInstance(void);
 
 private:
   friend class NullMessageEvent;
@@ -100,35 +100,35 @@ private:
   /**
    * Non blocking receive of pending messages.
    */
-  void HandleArrivingMessagesNonBlocking (void);
+  void HandleArrivingMessagesNonBlocking(void);
 
   /**
    * Blocking receive of arriving messages.
    */
-  void HandleArrivingMessagesBlocking (void);
+  void HandleArrivingMessagesBlocking(void);
 
-  virtual void DoDispose (void);
+  virtual void DoDispose(void);
 
   /**
    * Calculate the lookahead allowable for this MPI task.   Basically
    * the minimum latency on links to neighbor MPI tasks.
    */
-  void CalculateLookAhead (void);
+  void CalculateLookAhead(void);
 
   /**
    * Process the next event on the queue.
    */
-  void ProcessOneEvent (void);
+  void ProcessOneEvent(void);
 
   /**
    * \return next local event time.
    */
-  Time Next (void) const;
+  Time Next(void) const;
 
   /**
    * Calculate the SafeTime. Should be called after message receives.
    */
-  void CalculateSafeTime (void);
+  void CalculateSafeTime(void);
 
   /**
    * Get the current SafeTime; the maximum time that events can
@@ -136,14 +136,14 @@ private:
    * MPI tasks.
    * \return the current SafeTime
    */
-  Time GetSafeTime (void);
+  Time GetSafeTime(void);
 
   /**
    * \param bundle Bundle to schedule Null Message event for
    *
    * Schedule Null Message event for the specified RemoteChannelBundle.
    */
-  void ScheduleNullMessageEvent (Ptr<RemoteChannelBundle> bundle);
+  void ScheduleNullMessageEvent(Ptr<RemoteChannelBundle> bundle);
 
   /**
    * \param bundle Bundle to reschedule Null Message event for
@@ -151,7 +151,7 @@ private:
    * Reschedule Null Message event for the specified
    * RemoteChannelBundel.  Existing event will be canceled.
    */
-  void RescheduleNullMessageEvent (Ptr<RemoteChannelBundle> bundle);
+  void RescheduleNullMessageEvent(Ptr<RemoteChannelBundle> bundle);
 
   /**
    * \param nodeSysId SystemID to reschedule null event for
@@ -159,7 +159,7 @@ private:
    * Reschedule Null Message event for the RemoteChannelBundel to the
    * task nodeSysId.  Existing event will be canceled.
    */
-  void RescheduleNullMessageEvent (uint32_t nodeSysId);
+  void RescheduleNullMessageEvent(uint32_t nodeSysId);
 
   /**
    * \param systemId SystemID to compute guarantee time for
@@ -170,7 +170,7 @@ private:
    * from task nodeSysId.  No message should arrive from task
    * nodeSysId with a receive time less than the guarantee time.
    */
-  Time CalculateGuaranteeTime (uint32_t systemId);
+  Time CalculateGuaranteeTime(uint32_t systemId);
 
   /**
    * \param bundle remote channel bundle to schedule an event for.
@@ -179,7 +179,7 @@ private:
    * for the specified bundle at regular intervals.   Will canceled
    * and rescheduled when packets are sent.
    */
-  void NullMessageEventHandler (RemoteChannelBundle* bundle);
+  void NullMessageEventHandler(RemoteChannelBundle* bundle);
 
   /** Container type for the events to run at Simulator::Destroy(). */
   typedef std::list<EventId> DestroyEvents;

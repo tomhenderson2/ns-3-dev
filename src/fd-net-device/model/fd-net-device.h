@@ -54,16 +54,16 @@ namespace ns3
 class FdNetDeviceFdReader : public FdReader
 {
 public:
-  FdNetDeviceFdReader ();
+  FdNetDeviceFdReader();
 
   /**
    * Set size of the read buffer.
    * \param bufferSize the buffer size
    */
-  void SetBufferSize (uint32_t bufferSize);
+  void SetBufferSize(uint32_t bufferSize);
 
 private:
-  FdReader::Data DoRead (void);
+  FdReader::Data DoRead(void);
 
   uint32_t m_bufferSize; //!< size of the read buffer
 };
@@ -88,7 +88,7 @@ public:
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
   /**
    * Enumeration of the types of frames supported in the class.
@@ -108,15 +108,15 @@ public:
   /**
    * Constructor for the FdNetDevice.
    */
-  FdNetDevice ();
+  FdNetDevice();
 
   /**
    * Destructor for the FdNetDevice.
    */
-  virtual ~FdNetDevice ();
+  virtual ~FdNetDevice();
 
   // Delete assignment operator to avoid misuse
-  FdNetDevice (const FdNetDevice&) = delete;
+  FdNetDevice(const FdNetDevice&) = delete;
 
   /**
    * Set the link layer encapsulation mode of this device.
@@ -124,74 +124,74 @@ public:
    * \param mode The link layer encapsulation mode of this device.
    *
    */
-  void SetEncapsulationMode (FdNetDevice::EncapsulationMode mode);
+  void SetEncapsulationMode(FdNetDevice::EncapsulationMode mode);
 
   /**
    * Get the link layer encapsulation mode of this device.
    *
    * \returns The link layer encapsulation mode of this device.
    */
-  FdNetDevice::EncapsulationMode GetEncapsulationMode (void) const;
+  FdNetDevice::EncapsulationMode GetEncapsulationMode(void) const;
 
   /**
    * Set the associated file descriptor.
    * \param fd the file descriptor
    */
-  void SetFileDescriptor (int fd);
+  void SetFileDescriptor(int fd);
 
   /**
    * Set a start time for the device.
    *
    * @param tStart the start time
    */
-  void Start (Time tStart);
+  void Start(Time tStart);
 
   /**
    * Set a stop time for the device.
    *
    * @param tStop the stop time
    */
-  void Stop (Time tStop);
+  void Stop(Time tStop);
 
   // inherited from NetDevice base class.
-  virtual void SetIfIndex (const uint32_t index);
-  virtual uint32_t GetIfIndex (void) const;
-  virtual Ptr<Channel> GetChannel (void) const;
-  virtual void SetAddress (Address address);
-  virtual Address GetAddress (void) const;
-  virtual bool SetMtu (const uint16_t mtu);
-  virtual uint16_t GetMtu (void) const;
-  virtual bool IsLinkUp (void) const;
-  virtual void AddLinkChangeCallback (Callback<void> callback);
-  virtual bool IsBroadcast (void) const;
-  virtual Address GetBroadcast (void) const;
-  virtual bool IsMulticast (void) const;
-  virtual Address GetMulticast (Ipv4Address multicastGroup) const;
-  virtual bool IsPointToPoint (void) const;
-  virtual bool IsBridge (void) const;
-  virtual bool Send (Ptr<Packet> packet, const Address& dest, uint16_t protocolNumber);
-  virtual bool SendFrom (Ptr<Packet> packet,
-                         const Address& source,
-                         const Address& dest,
-                         uint16_t protocolNumber);
-  virtual Ptr<Node> GetNode (void) const;
-  virtual void SetNode (Ptr<Node> node);
-  virtual bool NeedsArp (void) const;
-  virtual void SetReceiveCallback (NetDevice::ReceiveCallback cb);
-  virtual void SetPromiscReceiveCallback (NetDevice::PromiscReceiveCallback cb);
-  virtual bool SupportsSendFrom () const;
-  virtual Address GetMulticast (Ipv6Address addr) const;
+  virtual void SetIfIndex(const uint32_t index);
+  virtual uint32_t GetIfIndex(void) const;
+  virtual Ptr<Channel> GetChannel(void) const;
+  virtual void SetAddress(Address address);
+  virtual Address GetAddress(void) const;
+  virtual bool SetMtu(const uint16_t mtu);
+  virtual uint16_t GetMtu(void) const;
+  virtual bool IsLinkUp(void) const;
+  virtual void AddLinkChangeCallback(Callback<void> callback);
+  virtual bool IsBroadcast(void) const;
+  virtual Address GetBroadcast(void) const;
+  virtual bool IsMulticast(void) const;
+  virtual Address GetMulticast(Ipv4Address multicastGroup) const;
+  virtual bool IsPointToPoint(void) const;
+  virtual bool IsBridge(void) const;
+  virtual bool Send(Ptr<Packet> packet, const Address& dest, uint16_t protocolNumber);
+  virtual bool SendFrom(Ptr<Packet> packet,
+                        const Address& source,
+                        const Address& dest,
+                        uint16_t protocolNumber);
+  virtual Ptr<Node> GetNode(void) const;
+  virtual void SetNode(Ptr<Node> node);
+  virtual bool NeedsArp(void) const;
+  virtual void SetReceiveCallback(NetDevice::ReceiveCallback cb);
+  virtual void SetPromiscReceiveCallback(NetDevice::PromiscReceiveCallback cb);
+  virtual bool SupportsSendFrom() const;
+  virtual Address GetMulticast(Ipv6Address addr) const;
 
   /**
    * Set if the NetDevice is able to send Broadcast messages
    * \param broadcast true if the NetDevice can send Broadcast
    */
-  virtual void SetIsBroadcast (bool broadcast);
+  virtual void SetIsBroadcast(bool broadcast);
   /**
    * Set if the NetDevice is able to send Multicast messages
    * \param multicast true if the NetDevice can send Multicast
    */
-  virtual void SetIsMulticast (bool multicast);
+  virtual void SetIsMulticast(bool multicast);
 
   /**
    * Write packet data to device.
@@ -199,41 +199,41 @@ public:
    * \param length The data length.
    * \return The size of data written.
    */
-  virtual ssize_t Write (uint8_t* buffer, size_t length);
+  virtual ssize_t Write(uint8_t* buffer, size_t length);
 
 protected:
   /**
    * Method Initialization for start and stop attributes.
    */
-  virtual void DoInitialize (void);
+  virtual void DoInitialize(void);
 
-  virtual void DoDispose (void);
+  virtual void DoDispose(void);
 
   /**
    * Get the associated file descriptor.
    * \return the associated file descriptor
    */
-  int GetFileDescriptor (void) const;
+  int GetFileDescriptor(void) const;
 
   /**
    * Allocate packet buffer.
    * \param len the length of the buffer
    * \return A pointer to the newly allocated buffer.
    */
-  virtual uint8_t* AllocateBuffer (size_t len);
+  virtual uint8_t* AllocateBuffer(size_t len);
 
   /**
    * Free the given packet buffer.
    * \param buf the buffer to free
    */
-  virtual void FreeBuffer (uint8_t* buf);
+  virtual void FreeBuffer(uint8_t* buf);
 
   /**
    * Callback to invoke when a new frame is received
    * \param buf a buffer containing the received frame
    * \param len the length of the frame
    */
-  void ReceiveCallback (uint8_t* buf, ssize_t len);
+  void ReceiveCallback(uint8_t* buf, ssize_t len);
 
   /**
    * Mutex to increase pending read counter.
@@ -249,45 +249,45 @@ private:
   /**
    * Spin up the device
    */
-  void StartDevice (void);
+  void StartDevice(void);
 
   /**
    * Tear down the device
    */
-  void StopDevice (void);
+  void StopDevice(void);
 
   /**
    * Create the FdReader object
    * \return the created FdReader object
    */
-  virtual Ptr<FdReader> DoCreateFdReader (void);
+  virtual Ptr<FdReader> DoCreateFdReader(void);
 
   /**
    * Complete additional actions, if any, to spin up down the device
    */
-  virtual void DoFinishStartingDevice (void);
+  virtual void DoFinishStartingDevice(void);
 
   /**
    * Complete additional actions, if any, to tear down the device
    */
-  virtual void DoFinishStoppingDevice (void);
+  virtual void DoFinishStoppingDevice(void);
 
   /**
    * Forward the frame to the appropriate callback for processing
    */
-  void ForwardUp (void);
+  void ForwardUp(void);
 
   /**
    * Start Sending a Packet Down the Wire.
    * @param p packet to send
    * @returns true if success, false on failure
    */
-  bool TransmitStart (Ptr<Packet> p);
+  bool TransmitStart(Ptr<Packet> p);
 
   /**
    * Notify that the link is up and ready
    */
-  void NotifyLinkUp (void);
+  void NotifyLinkUp(void);
 
   /**
    * The ns-3 node associated to the net device.

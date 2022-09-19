@@ -42,16 +42,16 @@ class SQLiteOutput;
 class SqliteDataOutput : public DataOutputInterface
 {
 public:
-  SqliteDataOutput ();
-  virtual ~SqliteDataOutput () override;
+  SqliteDataOutput();
+  virtual ~SqliteDataOutput() override;
 
   /**
    * Register this type.
    * \return The TypeId.
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
-  virtual void Output (DataCollector& dc) override;
+  virtual void Output(DataCollector& dc) override;
 
 private:
   /**
@@ -67,12 +67,12 @@ private:
      * \param db pointer to the instance this object belongs to
      * \param run experiment descriptor
      */
-    SqliteOutputCallback (const Ptr<SQLiteOutput>& db, std::string run);
+    SqliteOutputCallback(const Ptr<SQLiteOutput>& db, std::string run);
 
     /**
      * Destructor
      */
-    ~SqliteOutputCallback ();
+    ~SqliteOutputCallback();
 
     /**
      * \brief Generates data statistics
@@ -80,7 +80,7 @@ private:
      * \param variable the variable name
      * \param statSum the stats to print
      */
-    void OutputStatistic (std::string key, std::string variable, const StatisticalSummary* statSum);
+    void OutputStatistic(std::string key, std::string variable, const StatisticalSummary* statSum);
 
     /**
      * \brief Generates a single data output
@@ -88,7 +88,7 @@ private:
      * \param variable the variable name
      * \param val the value
      */
-    void OutputSingleton (std::string key, std::string variable, int val);
+    void OutputSingleton(std::string key, std::string variable, int val);
 
     /**
      * \brief Generates a single data output
@@ -96,7 +96,7 @@ private:
      * \param variable the variable name
      * \param val the value
      */
-    void OutputSingleton (std::string key, std::string variable, uint32_t val);
+    void OutputSingleton(std::string key, std::string variable, uint32_t val);
 
     /**
      * \brief Generates a single data output
@@ -104,7 +104,7 @@ private:
      * \param variable the variable name
      * \param val the value
      */
-    void OutputSingleton (std::string key, std::string variable, double val);
+    void OutputSingleton(std::string key, std::string variable, double val);
 
     /**
      * \brief Generates a single data output
@@ -112,7 +112,7 @@ private:
      * \param variable the variable name
      * \param val the value
      */
-    void OutputSingleton (std::string key, std::string variable, std::string val);
+    void OutputSingleton(std::string key, std::string variable, std::string val);
 
     /**
      * \brief Generates a single data output
@@ -120,7 +120,7 @@ private:
      * \param variable the variable name
      * \param val the value
      */
-    void OutputSingleton (std::string key, std::string variable, Time val);
+    void OutputSingleton(std::string key, std::string variable, Time val);
 
   private:
     Ptr<SQLiteOutput> m_db; //!< Db

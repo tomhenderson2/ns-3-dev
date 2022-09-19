@@ -37,13 +37,13 @@ namespace ns3
 class RawTextConfigSave : public FileConfig
 {
 public:
-  RawTextConfigSave ();          //!< default constructor
-  virtual ~RawTextConfigSave (); //!< destructor
+  RawTextConfigSave();          //!< default constructor
+  virtual ~RawTextConfigSave(); //!< destructor
   // Inherited
-  virtual void SetFilename (std::string filename);
-  virtual void Default (void);
-  virtual void Global (void);
-  virtual void Attributes (void);
+  virtual void SetFilename(std::string filename);
+  virtual void Default(void);
+  virtual void Global(void);
+  virtual void Attributes(void);
 
 private:
   /// Config store output stream
@@ -58,13 +58,13 @@ private:
 class RawTextConfigLoad : public FileConfig
 {
 public:
-  RawTextConfigLoad ();          //!< default constructor
-  virtual ~RawTextConfigLoad (); //!< destructor
+  RawTextConfigLoad();          //!< default constructor
+  virtual ~RawTextConfigLoad(); //!< destructor
   // Inherited
-  virtual void SetFilename (std::string filename);
-  virtual void Default (void);
-  virtual void Global (void);
-  virtual void Attributes (void);
+  virtual void SetFilename(std::string filename);
+  virtual void Default(void);
+  virtual void Global(void);
+  virtual void Attributes(void);
 
 private:
   /**
@@ -79,15 +79,17 @@ private:
    * \returns true if all of type, name, and value parsed; false otherwise
    *
    */
-  virtual bool
-  ParseLine (const std::string& line, std::string& type, std::string& name, std::string& value);
+  virtual bool ParseLine(const std::string& line,
+                         std::string& type,
+                         std::string& name,
+                         std::string& value);
 
   /**
    * Strip out attribute value
    * \param value the input string
    * \returns the updated string
    */
-  std::string Strip (std::string value);
+  std::string Strip(std::string value);
   /// Config store input stream
   std::ifstream* m_is;
 };

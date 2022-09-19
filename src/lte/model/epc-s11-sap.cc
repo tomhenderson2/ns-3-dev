@@ -23,7 +23,7 @@
 namespace ns3
 {
 
-EpcS11Sap::~EpcS11Sap ()
+EpcS11Sap::~EpcS11Sap()
 {
 }
 

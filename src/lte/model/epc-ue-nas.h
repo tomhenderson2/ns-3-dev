@@ -39,80 +39,80 @@ public:
   /**
    * Constructor
    */
-  EpcUeNas ();
+  EpcUeNas();
 
   /**
    * Destructor
    */
-  virtual ~EpcUeNas ();
+  virtual ~EpcUeNas();
 
   // inherited from Object
-  virtual void DoDispose (void);
+  virtual void DoDispose(void);
   /**
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
   /**
    *
    * \param dev the UE NetDevice
    */
-  void SetDevice (Ptr<NetDevice> dev);
+  void SetDevice(Ptr<NetDevice> dev);
 
   /**
    *
    *
    * \param imsi the unique UE identifier
    */
-  void SetImsi (uint64_t imsi);
+  void SetImsi(uint64_t imsi);
 
   /**
    *
    * \param csgId Closed Subscriber Group identity
    */
-  void SetCsgId (uint32_t csgId);
+  void SetCsgId(uint32_t csgId);
 
   /**
    *
    * \return csgId Closed Subscriber Group identity
    */
-  uint32_t GetCsgId () const;
+  uint32_t GetCsgId() const;
 
   /**
    * Set the AS SAP provider to interact with the NAS entity
    *
    * \param s the AS SAP provider
    */
-  void SetAsSapProvider (LteAsSapProvider* s);
+  void SetAsSapProvider(LteAsSapProvider* s);
 
   /**
    *
    *
    * \return the AS SAP user exported by this RRC
    */
-  LteAsSapUser* GetAsSapUser ();
+  LteAsSapUser* GetAsSapUser();
 
   /**
    * set the callback used to forward data packets up the stack
    *
    * \param cb the callback
    */
-  void SetForwardUpCallback (Callback<void, Ptr<Packet>> cb);
+  void SetForwardUpCallback(Callback<void, Ptr<Packet>> cb);
 
   /**
    * \brief Causes NAS to tell AS to find a suitable cell and camp to it.
    *
    * \param dlEarfcn the DL frequency of the eNB
    */
-  void StartCellSelection (uint32_t dlEarfcn);
+  void StartCellSelection(uint32_t dlEarfcn);
 
   /**
    * \brief Causes NAS to tell AS to go to ACTIVE state.
    *
    * The end result is equivalent with EMM Registered + ECM Connected states.
    */
-  void Connect ();
+  void Connect();
 
   /**
    * \brief Causes NAS to tell AS to camp to a specific cell and go to ACTIVE
@@ -124,13 +124,13 @@ public:
    * Since RRC Idle Mode cell selection is not supported yet, we force the UE
    * RRC to be camped on a specific eNB.
    */
-  void Connect (uint16_t cellId, uint32_t dlEarfcn);
+  void Connect(uint16_t cellId, uint32_t dlEarfcn);
 
   /**
    * instruct the NAS to disconnect
    *
    */
-  void Disconnect ();
+  void Disconnect();
 
   /**
    * Activate an EPS bearer
@@ -138,7 +138,7 @@ public:
    * \param bearer the characteristics of the bearer to be created
    * \param tft the TFT identifying the traffic that will go on this bearer
    */
-  void ActivateEpsBearer (EpsBearer bearer, Ptr<EpcTft> tft);
+  void ActivateEpsBearer(EpsBearer bearer, Ptr<EpcTft> tft);
 
   /**
    * Enqueue an IP packet on the proper bearer for uplink transmission
@@ -148,7 +148,7 @@ public:
    *
    * \return true if successful, false if an error occurred
    */
-  bool Send (Ptr<Packet> p, uint16_t protocolNumber);
+  bool Send(Ptr<Packet> p, uint16_t protocolNumber);
 
   /**
    * Definition of NAS states as per "LTE - From theory to practice",
@@ -168,7 +168,7 @@ public:
   /**
    * \return The current state
    */
-  State GetState () const;
+  State GetState() const;
 
   /**
    * TracedCallback signature for state change events.
@@ -176,21 +176,21 @@ public:
    * \param [in] oldState The old State.
    * \param [in] newState the new State.
    */
-  typedef void (*StateTracedCallback) (const State oldState, const State newState);
+  typedef void (*StateTracedCallback)(const State oldState, const State newState);
 
 private:
   // LTE AS SAP methods
   /// Notify successful connection
-  void DoNotifyConnectionSuccessful ();
+  void DoNotifyConnectionSuccessful();
   /// Notify connection failed
-  void DoNotifyConnectionFailed ();
+  void DoNotifyConnectionFailed();
   /// Notify connection released
-  void DoNotifyConnectionReleased ();
+  void DoNotifyConnectionReleased();
   /**
    * Receive data
    * \param packet the packet
    */
-  void DoRecvData (Ptr<Packet> packet);
+  void DoRecvData(Ptr<Packet> packet);
 
   // internal methods
   /**
@@ -198,12 +198,12 @@ private:
    * \param bearer the EPS bearer
    * \param tft the EPC TFT
    */
-  void DoActivateEpsBearer (EpsBearer bearer, Ptr<EpcTft> tft);
+  void DoActivateEpsBearer(EpsBearer bearer, Ptr<EpcTft> tft);
   /**
    * Switch the UE RRC to the given state.
    * \param s the destination state
    */
-  void SwitchToState (State s);
+  void SwitchToState(State s);
 
   /// The current UE NAS state.
   State m_state;

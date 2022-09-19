@@ -23,17 +23,16 @@
 namespace ns3
 {
 
-FlowClassifier::FlowClassifier ()
-    : m_lastNewFlowId (0)
+FlowClassifier::FlowClassifier()
+    : m_lastNewFlowId(0)
 {
 }
 
-FlowClassifier::~FlowClassifier ()
+FlowClassifier::~FlowClassifier()
 {
 }
 
-FlowId
-FlowClassifier::GetNewFlowId ()
+FlowId FlowClassifier::GetNewFlowId()
 {
   return ++m_lastNewFlowId;
 }

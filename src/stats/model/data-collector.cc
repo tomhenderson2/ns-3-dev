@@ -27,53 +27,50 @@
 
 using namespace ns3;
 
-NS_LOG_COMPONENT_DEFINE ("DataCollector");
+NS_LOG_COMPONENT_DEFINE("DataCollector");
 
 //--------------------------------------------------------------
 //----------------------------------------------
-DataCollector::DataCollector ()
+DataCollector::DataCollector()
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
   // end DataCollector::DataCollector
 }
 
-DataCollector::~DataCollector ()
+DataCollector::~DataCollector()
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
   // end DataCollector::~DataCollector
 }
 
 /* static */
-TypeId
-DataCollector::GetTypeId (void)
+TypeId DataCollector::GetTypeId(void)
 {
-  static TypeId tid = TypeId ("ns3::DataCollector")
-                          .SetParent<Object> ()
-                          .SetGroupName ("Stats")
-                          .AddConstructor<DataCollector> ();
+  static TypeId tid = TypeId("ns3::DataCollector")
+                          .SetParent<Object>()
+                          .SetGroupName("Stats")
+                          .AddConstructor<DataCollector>();
   return tid;
 }
 
-void
-DataCollector::DoDispose ()
+void DataCollector::DoDispose()
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
 
-  m_calcList.clear ();
-  m_metadata.clear ();
+  m_calcList.clear();
+  m_metadata.clear();
 
-  Object::DoDispose ();
+  Object::DoDispose();
   // end DataCollector::DoDispose
 }
 
-void
-DataCollector::DescribeRun (std::string experiment,
-                            std::string strategy,
-                            std::string input,
-                            std::string runID,
-                            std::string description)
+void DataCollector::DescribeRun(std::string experiment,
+                                std::string strategy,
+                                std::string input,
+                                std::string runID,
+                                std::string description)
 {
-  NS_LOG_FUNCTION (this << experiment << strategy << input << runID << description);
+  NS_LOG_FUNCTION(this << experiment << strategy << input << runID << description);
 
   m_experimentLabel = experiment;
   m_strategyLabel = strategy;
@@ -84,76 +81,68 @@ DataCollector::DescribeRun (std::string experiment,
   // end DataCollector::DescribeRun
 }
 
-void
-DataCollector::AddDataCalculator (Ptr<DataCalculator> datac)
+void DataCollector::AddDataCalculator(Ptr<DataCalculator> datac)
 {
-  NS_LOG_FUNCTION (this << datac);
+  NS_LOG_FUNCTION(this << datac);
 
-  m_calcList.push_back (datac);
+  m_calcList.push_back(datac);
 
   // end DataCollector::AddDataCalculator
 }
 
-DataCalculatorList::iterator
-DataCollector::DataCalculatorBegin ()
+DataCalculatorList::iterator DataCollector::DataCalculatorBegin()
 {
-  return m_calcList.begin ();
+  return m_calcList.begin();
   // end DataCollector::DataCalculatorBegin
 }
 
-DataCalculatorList::iterator
-DataCollector::DataCalculatorEnd ()
+DataCalculatorList::iterator DataCollector::DataCalculatorEnd()
 {
-  return m_calcList.end ();
+  return m_calcList.end();
   // end DataCollector::DataCalculatorEnd
 }
 
-void
-DataCollector::AddMetadata (std::string key, std::string value)
+void DataCollector::AddMetadata(std::string key, std::string value)
 {
-  NS_LOG_FUNCTION (this << key << value);
+  NS_LOG_FUNCTION(this << key << value);
 
-  std::pair<std::string, std::string> blob (key, value);
-  m_metadata.push_back (blob);
+  std::pair<std::string, std::string> blob(key, value);
+  m_metadata.push_back(blob);
   // end DataCollector::AddMetadata
 }
 
-void
-DataCollector::AddMetadata (std::string key, uint32_t value)
+void DataCollector::AddMetadata(std::string key, uint32_t value)
 {
-  NS_LOG_FUNCTION (this << key << value);
+  NS_LOG_FUNCTION(this << key << value);
 
   std::stringstream st;
   st << value;
 
-  std::pair<std::string, std::string> blob (key, st.str ());
-  m_metadata.push_back (blob);
+  std::pair<std::string, std::string> blob(key, st.str());
+  m_metadata.push_back(blob);
   // end DataCollector::AddMetadata
 }
 
-void
-DataCollector::AddMetadata (std::string key, double value)
+void DataCollector::AddMetadata(std::string key, double value)
 {
-  NS_LOG_FUNCTION (this << key << value);
+  NS_LOG_FUNCTION(this << key << value);
 
   std::stringstream st;
   st << value;
 
-  std::pair<std::string, std::string> blob (key, st.str ());
-  m_metadata.push_back (blob);
+  std::pair<std::string, std::string> blob(key, st.str());
+  m_metadata.push_back(blob);
   // end DataCollector::AddMetadata
 }
 
-MetadataList::iterator
-DataCollector::MetadataBegin ()
+MetadataList::iterator DataCollector::MetadataBegin()
 {
-  return m_metadata.begin ();
+  return m_metadata.begin();
   // end DataCollector::MetadataBegin
 }
 
-MetadataList::iterator
-DataCollector::MetadataEnd ()
+MetadataList::iterator DataCollector::MetadataEnd()
 {
-  return m_metadata.end ();
+  return m_metadata.end();
   // end DataCollector::MetadataEnd
 }

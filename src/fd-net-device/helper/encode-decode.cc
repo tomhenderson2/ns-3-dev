@@ -34,25 +34,24 @@ namespace ns3
  * \param len The length of the input buffer.
  * \returns A string containing a hex representation of the data in buffer.
  */
-std::string
-BufferToString (uint8_t* buffer, uint32_t len)
+std::string BufferToString(uint8_t* buffer, uint32_t len)
 {
   std::ostringstream oss;
   //
   // Tell the stream to make hex characters, zero-filled
   //
-  oss.setf (std::ios::hex, std::ios::basefield);
-  oss.fill ('0');
+  oss.setf(std::ios::hex, std::ios::basefield);
+  oss.fill('0');
 
   //
   // Loop through the buffer, separating the two-digit-wide hex bytes
   // with a colon.
   //
   for (uint8_t i = 0; i < len; i++)
-    {
-      oss << ":" << std::setw (2) << (uint32_t)buffer[i];
-    }
-  return oss.str ();
+  {
+    oss << ":" << std::setw(2) << (uint32_t)buffer[i];
+  }
+  return oss.str();
 }
 
 /**
@@ -64,46 +63,45 @@ BufferToString (uint8_t* buffer, uint32_t len)
  * \param len The length of the data that is valid in the buffer.
  * \returns True indicates a successful conversion.
  */
-bool
-StringToBuffer (std::string s, uint8_t* buffer, uint32_t* len)
+bool StringToBuffer(std::string s, uint8_t* buffer, uint32_t* len)
 {
   //
   // If the string was made by our inverse function, the string length must
   // be a multiple of three characters in length.  Use this fact to do a
   // quick reasonableness test.
   //
-  if ((s.length () % 3) != 0)
+  if ((s.length() % 3) != 0)
+  {
+    return false;
+  }
+
+  std::istringstream iss;
+  iss.str(s);
+
+  uint8_t n = 0;
+
+  while (iss.good())
+  {
+    //
+    // The first character in the "triplet" we're working on is always the
+    // the ':' separator.  Read that into a char and make sure we're skipping
+    // what we think we're skipping.
+    //
+    char c;
+    iss.read(&c, 1);
+    if (c != ':')
     {
       return false;
     }
 
-  std::istringstream iss;
-  iss.str (s);
-
-  uint8_t n = 0;
-
-  while (iss.good ())
-    {
-      //
-      // The first character in the "triplet" we're working on is always the
-      // the ':' separator.  Read that into a char and make sure we're skipping
-      // what we think we're skipping.
-      //
-      char c;
-      iss.read (&c, 1);
-      if (c != ':')
-        {
-          return false;
-        }
-
-      //
-      // And then read in the real bits and convert them.
-      //
-      uint32_t tmp;
-      iss >> std::hex >> tmp;
-      buffer[n] = tmp;
-      n++;
-    }
+    //
+    // And then read in the real bits and convert them.
+    //
+    uint32_t tmp;
+    iss >> std::hex >> tmp;
+    buffer[n] = tmp;
+    n++;
+  }
 
   *len = n;
   return true;

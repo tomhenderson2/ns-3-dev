@@ -63,110 +63,110 @@ public:
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
-  LteEnbNetDevice ();
+  LteEnbNetDevice();
 
-  virtual ~LteEnbNetDevice (void);
-  virtual void DoDispose (void);
+  virtual ~LteEnbNetDevice(void);
+  virtual void DoDispose(void);
 
   // inherited from NetDevice
-  virtual bool Send (Ptr<Packet> packet, const Address& dest, uint16_t protocolNumber);
+  virtual bool Send(Ptr<Packet> packet, const Address& dest, uint16_t protocolNumber);
 
   /**
    * \return a pointer to the MAC of the PCC.
    */
-  Ptr<LteEnbMac> GetMac (void) const;
+  Ptr<LteEnbMac> GetMac(void) const;
 
   /**
    * \param index CC index
    * \return a pointer to the MAC of the CC addressed by index.
    */
-  Ptr<LteEnbMac> GetMac (uint8_t index) const;
+  Ptr<LteEnbMac> GetMac(uint8_t index) const;
 
   /**
    * \return a pointer to the physical layer of the PCC.
    */
-  Ptr<LteEnbPhy> GetPhy (void) const;
+  Ptr<LteEnbPhy> GetPhy(void) const;
 
   /**
    * \param index SCC index
    * \return a pointer to the physical layer of the SCC addressed by index.
    */
-  Ptr<LteEnbPhy> GetPhy (uint8_t index) const;
+  Ptr<LteEnbPhy> GetPhy(uint8_t index) const;
 
   /**
    * \return a pointer to the Radio Resource Control instance of the eNB
    */
-  Ptr<LteEnbRrc> GetRrc () const;
+  Ptr<LteEnbRrc> GetRrc() const;
 
   /**
    * \return a pointer to the ComponentCarrierManager instance of the eNB
    */
-  Ptr<LteEnbComponentCarrierManager> GetComponentCarrierManager () const;
+  Ptr<LteEnbComponentCarrierManager> GetComponentCarrierManager() const;
 
   /**
    * \return the Cell Identifier of this eNB
    */
-  uint16_t GetCellId () const;
+  uint16_t GetCellId() const;
 
   /**
    * \return the identifiers of cells served by this eNB
    */
-  std::vector<uint16_t> GetCellIds () const;
+  std::vector<uint16_t> GetCellIds() const;
 
   /**
    * \param cellId cell ID
    * \return true if cellId is served by this eNB
    */
-  bool HasCellId (uint16_t cellId) const;
+  bool HasCellId(uint16_t cellId) const;
 
   /**
    * \return the uplink bandwidth in RBs
    */
-  uint16_t GetUlBandwidth () const;
+  uint16_t GetUlBandwidth() const;
 
   /**
    * \param bw the uplink bandwidth in RBs
    */
-  void SetUlBandwidth (uint16_t bw);
+  void SetUlBandwidth(uint16_t bw);
 
   /**
    * \return the downlink bandwidth in RBs
    */
-  uint16_t GetDlBandwidth () const;
+  uint16_t GetDlBandwidth() const;
 
   /**
    * \param bw the downlink bandwidth in RBs
    */
-  void SetDlBandwidth (uint16_t bw);
+  void SetDlBandwidth(uint16_t bw);
 
   /**
    * \return the downlink carrier frequency (EARFCN)
    */
-  uint32_t GetDlEarfcn () const;
+  uint32_t GetDlEarfcn() const;
 
   /**
    * \param earfcn the downlink carrier frequency (EARFCN)
    */
-  void SetDlEarfcn (uint32_t earfcn);
+  void SetDlEarfcn(uint32_t earfcn);
 
   /**
    * \return the uplink carrier frequency (EARFCN)
    */
-  uint32_t GetUlEarfcn () const;
+  uint32_t GetUlEarfcn() const;
 
   /**
    * \param earfcn the uplink carrier frequency (EARFCN)
    */
-  void SetUlEarfcn (uint32_t earfcn);
+  void SetUlEarfcn(uint32_t earfcn);
 
   /**
    * \brief Returns the CSG ID of the eNodeB.
    * \return the Closed Subscriber Group identity
    * \sa LteEnbNetDevice::SetCsgId
    */
-  uint32_t GetCsgId () const;
+  uint32_t GetCsgId() const;
 
   /**
    * \brief Associate the eNodeB device with a particular CSG.
@@ -180,14 +180,14 @@ public:
    *
    * \sa LteEnbNetDevice::SetCsgIndication
    */
-  void SetCsgId (uint32_t csgId);
+  void SetCsgId(uint32_t csgId);
 
   /**
    * \brief Returns the CSG indication flag of the eNodeB.
    * \return the CSG indication flag
    * \sa LteEnbNetDevice::SetCsgIndication
    */
-  bool GetCsgIndication () const;
+  bool GetCsgIndication() const;
 
   /**
    * \brief Enable or disable the CSG indication flag.
@@ -204,7 +204,7 @@ public:
    *
    * \sa LteEnbNetDevice::SetCsgIndication
    */
-  void SetCsgIndication (bool csgIndication);
+  void SetCsgIndication(bool csgIndication);
 
   /**
    * \brief Set the ComponentCarrier Map of the Enb
@@ -212,18 +212,18 @@ public:
    *
    */
 
-  void SetCcMap (std::map<uint8_t, Ptr<ComponentCarrierBaseStation>> ccm);
+  void SetCcMap(std::map<uint8_t, Ptr<ComponentCarrierBaseStation>> ccm);
 
   /**
    * \returns  The Component Carrier Map of the Enb.
    *
    */
 
-  std::map<uint8_t, Ptr<ComponentCarrierBaseStation>> GetCcMap (void) const;
+  std::map<uint8_t, Ptr<ComponentCarrierBaseStation>> GetCcMap(void) const;
 
 protected:
   // inherited from Object
-  virtual void DoInitialize (void);
+  virtual void DoInitialize(void);
 
 private:
   bool m_isConstructed; ///< is constructed?
@@ -239,7 +239,7 @@ private:
    * their copy of attribute values are in sync with the one in
    * the LteEnbNetDevice.
    */
-  void UpdateConfig ();
+  void UpdateConfig();
 
   Ptr<LteEnbRrc> m_rrc; ///< the RRC
 

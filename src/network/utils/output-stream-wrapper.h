@@ -77,13 +77,13 @@ public:
    * \param filename file name
    * \param filemode std::ios::openmode flags
    */
-  OutputStreamWrapper (std::string filename, std::ios::openmode filemode);
+  OutputStreamWrapper(std::string filename, std::ios::openmode filemode);
   /**
    * Constructor
    * \param os output stream
    */
-  OutputStreamWrapper (std::ostream* os);
-  ~OutputStreamWrapper ();
+  OutputStreamWrapper(std::ostream* os);
+  ~OutputStreamWrapper();
 
   /**
    * Return a pointer to an ostream previously set in the wrapper.
@@ -92,7 +92,7 @@ public:
    *
    * \returns a pointer to the encapsulated std::ostream
    */
-  std::ostream* GetStream (void);
+  std::ostream* GetStream(void);
 
 private:
   std::ostream* m_ostream; //!< The output stream

@@ -42,23 +42,23 @@ public:
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
-  SimpleFrameCaptureModel ();
-  ~SimpleFrameCaptureModel ();
+  SimpleFrameCaptureModel();
+  ~SimpleFrameCaptureModel();
 
   /**
    * Sets the frame capture margin (dB).
    *
    * \param margin the frame capture margin in dB
    */
-  void SetMargin (double margin);
+  void SetMargin(double margin);
   /**
    * Return the frame capture margin (dB).
    *
    * \return the frame capture margin in dB
    */
-  double GetMargin (void) const;
+  double GetMargin(void) const;
 
   /**
    * This method returns whether the reception should be switched to a
@@ -70,7 +70,7 @@ public:
    * \return true if the reception should be switched to a new incoming frame,
    *         false otherwise
    */
-  bool CaptureNewFrame (Ptr<Event> currentEvent, Ptr<Event> newEvent) const override;
+  bool CaptureNewFrame(Ptr<Event> currentEvent, Ptr<Event> newEvent) const override;
 
 private:
   double m_margin; ///< margin for determining if a new frame (dB)

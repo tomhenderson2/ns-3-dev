@@ -36,36 +36,36 @@ namespace ns3
 class LteRlcUm : public LteRlc
 {
 public:
-  LteRlcUm ();
-  virtual ~LteRlcUm ();
+  LteRlcUm();
+  virtual ~LteRlcUm();
   /**
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
-  virtual void DoDispose ();
+  static TypeId GetTypeId(void);
+  virtual void DoDispose();
 
   /**
    * RLC SAP
    *
    * \param p packet
    */
-  virtual void DoTransmitPdcpPdu (Ptr<Packet> p);
+  virtual void DoTransmitPdcpPdu(Ptr<Packet> p);
 
   /**
    * MAC SAP
    *
    * \param txOpParams the LteMacSapUser::TxOpportunityParameters
    */
-  virtual void DoNotifyTxOpportunity (LteMacSapUser::TxOpportunityParameters txOpParams);
-  virtual void DoNotifyHarqDeliveryFailure ();
-  virtual void DoReceivePdu (LteMacSapUser::ReceivePduParameters rxPduParams);
+  virtual void DoNotifyTxOpportunity(LteMacSapUser::TxOpportunityParameters txOpParams);
+  virtual void DoNotifyHarqDeliveryFailure();
+  virtual void DoReceivePdu(LteMacSapUser::ReceivePduParameters rxPduParams);
 
 private:
   /// Expire reordering timer
-  void ExpireReorderingTimer (void);
+  void ExpireReorderingTimer(void);
   /// Expire RBS timer
-  void ExpireRbsTimer (void);
+  void ExpireRbsTimer(void);
 
   /**
    * Is inside reordering window function
@@ -73,27 +73,27 @@ private:
    * \param seqNumber the sequence number
    * \returns true if inside the window
    */
-  bool IsInsideReorderingWindow (SequenceNumber10 seqNumber);
+  bool IsInsideReorderingWindow(SequenceNumber10 seqNumber);
 
   /// Reassemble outside window
-  void ReassembleOutsideWindow (void);
+  void ReassembleOutsideWindow(void);
   /**
    * Reassemble SN interval function
    *
    * \param lowSeqNumber the low sequence number
    * \param highSeqNumber the high sequence number
    */
-  void ReassembleSnInterval (SequenceNumber10 lowSeqNumber, SequenceNumber10 highSeqNumber);
+  void ReassembleSnInterval(SequenceNumber10 lowSeqNumber, SequenceNumber10 highSeqNumber);
 
   /**
    * Reassemble and deliver function
    *
    * \param packet the packet
    */
-  void ReassembleAndDeliver (Ptr<Packet> packet);
+  void ReassembleAndDeliver(Ptr<Packet> packet);
 
   /// Report buffer status
-  void DoReportBufferStatus ();
+  void DoReportBufferStatus();
 
 private:
   uint32_t m_maxTxBufferSize; ///< maximum transmit buffer status
@@ -109,13 +109,13 @@ private:
      * \param pdu the PDU
      * \param time the arrival time
      */
-    TxPdu (const Ptr<Packet>& pdu, const Time& time)
-        : m_pdu (pdu),
-          m_waitingSince (time)
+    TxPdu(const Ptr<Packet>& pdu, const Time& time)
+        : m_pdu(pdu),
+          m_waitingSince(time)
     {
     }
 
-    TxPdu () = delete;
+    TxPdu() = delete;
 
     Ptr<Packet> m_pdu;   ///< PDU
     Time m_waitingSince; ///< Layer arrival time

@@ -45,14 +45,14 @@ class Building;
 class GridBuildingAllocator : public Object
 {
 public:
-  GridBuildingAllocator ();
-  virtual ~GridBuildingAllocator ();
+  GridBuildingAllocator();
+  virtual ~GridBuildingAllocator();
 
   /**
    * \brief Get the type ID.
    * \return The object TypeId.
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
   /**
    * Set an attribute to be used for each new building to be created
@@ -60,7 +60,7 @@ public:
    * \param n attribute name
    * \param v attribute value
    */
-  void SetBuildingAttribute (std::string n, const AttributeValue& v);
+  void SetBuildingAttribute(std::string n, const AttributeValue& v);
 
   /**
    * Create a set of buildings allocated on a grid
@@ -69,13 +69,13 @@ public:
    *
    * \return the BuildingContainer that contains the newly created buildings
    */
-  BuildingContainer Create (uint32_t n) const;
+  BuildingContainer Create(uint32_t n) const;
 
 private:
   /**
    * Pushes the attributes into the relevant position allocators
    */
-  void PushAttributes () const;
+  void PushAttributes() const;
 
   mutable uint32_t m_current;                          //!< current building number
   enum GridPositionAllocator::LayoutType m_layoutType; //!< Layout type

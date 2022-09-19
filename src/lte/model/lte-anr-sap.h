@@ -37,7 +37,7 @@ namespace ns3
 class LteAnrSapProvider
 {
 public:
-  virtual ~LteAnrSapProvider ();
+  virtual ~LteAnrSapProvider();
 
   /**
    * \brief Send a UE measurement report to the ANC instance.
@@ -48,13 +48,13 @@ public:
    * LteAnrSapUser::AddUeMeasReportConfigForAnr. The report may be stored and
    * utilized for the purpose of maintaining Neighbour Relation Table (NRT).
    */
-  virtual void ReportUeMeas (LteRrcSap::MeasResults measResults) = 0;
+  virtual void ReportUeMeas(LteRrcSap::MeasResults measResults) = 0;
 
   /**
    * \brief Add a new Neighbour Relation entry.
    * \param cellId the Physical Cell ID of the new neighbouring cell
    */
-  virtual void AddNeighbourRelation (uint16_t cellId) = 0;
+  virtual void AddNeighbourRelation(uint16_t cellId) = 0;
 
   /**
    * \brief Get the value of *No Remove* field of a neighbouring cell from the
@@ -62,7 +62,7 @@ public:
    * \param cellId the Physical Cell ID of the neighbouring cell of interest
    * \return if true, the Neighbour Relation shall *not* be removed from the NRT
    */
-  virtual bool GetNoRemove (uint16_t cellId) const = 0;
+  virtual bool GetNoRemove(uint16_t cellId) const = 0;
 
   /**
    * \brief Get the value of *No HO* field of a neighbouring cell from the
@@ -71,7 +71,7 @@ public:
    * \return if true, the Neighbour Relation shall *not* be used by the eNodeB
    *         for handover reasons
    */
-  virtual bool GetNoHo (uint16_t cellId) const = 0;
+  virtual bool GetNoHo(uint16_t cellId) const = 0;
 
   /**
    * \brief Get the value of *No X2* field of a neighbouring cell from the
@@ -81,7 +81,7 @@ public:
    *         order to initiate procedures towards the eNodeB parenting the
    *         target cell
    */
-  virtual bool GetNoX2 (uint16_t cellId) const = 0;
+  virtual bool GetNoX2(uint16_t cellId) const = 0;
 
 }; // end of class LteAnrSapProvider
 
@@ -95,7 +95,7 @@ public:
 class LteAnrSapUser
 {
 public:
-  virtual ~LteAnrSapUser ();
+  virtual ~LteAnrSapUser();
 
   /**
    * \brief Request a certain reporting configuration to be fulfilled by the UEs
@@ -112,7 +112,7 @@ public:
    *
    * \note This function is only valid before the simulation begins.
    */
-  virtual uint8_t AddUeMeasReportConfigForAnr (LteRrcSap::ReportConfigEutra reportConfig) = 0;
+  virtual uint8_t AddUeMeasReportConfigForAnr(LteRrcSap::ReportConfigEutra reportConfig) = 0;
 
 }; // end of class LteAnrSapUser
 
@@ -129,17 +129,17 @@ public:
    *
    * \param owner the owner class
    */
-  MemberLteAnrSapProvider (C* owner);
+  MemberLteAnrSapProvider(C* owner);
 
   // Delete default constructor to avoid misuse
-  MemberLteAnrSapProvider () = delete;
+  MemberLteAnrSapProvider() = delete;
 
   // inherited from LteAnrSapProvider
-  virtual void ReportUeMeas (LteRrcSap::MeasResults measResults);
-  virtual void AddNeighbourRelation (uint16_t cellId);
-  virtual bool GetNoRemove (uint16_t cellId) const;
-  virtual bool GetNoHo (uint16_t cellId) const;
-  virtual bool GetNoX2 (uint16_t cellId) const;
+  virtual void ReportUeMeas(LteRrcSap::MeasResults measResults);
+  virtual void AddNeighbourRelation(uint16_t cellId);
+  virtual bool GetNoRemove(uint16_t cellId) const;
+  virtual bool GetNoHo(uint16_t cellId) const;
+  virtual bool GetNoX2(uint16_t cellId) const;
 
 private:
   C* m_owner; ///< the owner class
@@ -147,44 +147,39 @@ private:
 }; // end of class MemberLteAnrSapProvider
 
 template <class C>
-MemberLteAnrSapProvider<C>::MemberLteAnrSapProvider (C* owner)
-    : m_owner (owner)
+MemberLteAnrSapProvider<C>::MemberLteAnrSapProvider(C* owner)
+    : m_owner(owner)
 {
 }
 
 template <class C>
-void
-MemberLteAnrSapProvider<C>::ReportUeMeas (LteRrcSap::MeasResults measResults)
+void MemberLteAnrSapProvider<C>::ReportUeMeas(LteRrcSap::MeasResults measResults)
 {
-  m_owner->DoReportUeMeas (measResults);
+  m_owner->DoReportUeMeas(measResults);
 }
 
 template <class C>
-void
-MemberLteAnrSapProvider<C>::AddNeighbourRelation (uint16_t cellId)
+void MemberLteAnrSapProvider<C>::AddNeighbourRelation(uint16_t cellId)
 {
-  m_owner->DoAddNeighbourRelation (cellId);
+  m_owner->DoAddNeighbourRelation(cellId);
 }
 
 template <class C>
-bool
-MemberLteAnrSapProvider<C>::GetNoRemove (uint16_t cellId) const
+bool MemberLteAnrSapProvider<C>::GetNoRemove(uint16_t cellId) const
 {
-  return m_owner->DoGetNoRemove (cellId);
+  return m_owner->DoGetNoRemove(cellId);
 }
 
 template <class C>
-bool
-MemberLteAnrSapProvider<C>::GetNoHo (uint16_t cellId) const
+bool MemberLteAnrSapProvider<C>::GetNoHo(uint16_t cellId) const
 {
-  return m_owner->DoGetNoHo (cellId);
+  return m_owner->DoGetNoHo(cellId);
 }
 
 template <class C>
-bool
-MemberLteAnrSapProvider<C>::GetNoX2 (uint16_t cellId) const
+bool MemberLteAnrSapProvider<C>::GetNoX2(uint16_t cellId) const
 {
-  return m_owner->DoGetNoX2 (cellId);
+  return m_owner->DoGetNoX2(cellId);
 }
 
 /**
@@ -200,13 +195,13 @@ public:
    *
    * \param owner the owner class
    */
-  MemberLteAnrSapUser (C* owner);
+  MemberLteAnrSapUser(C* owner);
 
   // Delete default constructor to avoid misuse
-  MemberLteAnrSapUser () = delete;
+  MemberLteAnrSapUser() = delete;
 
   // inherited from LteAnrSapUser
-  virtual uint8_t AddUeMeasReportConfigForAnr (LteRrcSap::ReportConfigEutra reportConfig);
+  virtual uint8_t AddUeMeasReportConfigForAnr(LteRrcSap::ReportConfigEutra reportConfig);
 
 private:
   C* m_owner; ///< the owner class
@@ -214,16 +209,16 @@ private:
 }; // end of class MemberLteAnrSapUser
 
 template <class C>
-MemberLteAnrSapUser<C>::MemberLteAnrSapUser (C* owner)
-    : m_owner (owner)
+MemberLteAnrSapUser<C>::MemberLteAnrSapUser(C* owner)
+    : m_owner(owner)
 {
 }
 
 template <class C>
-uint8_t
-MemberLteAnrSapUser<C>::AddUeMeasReportConfigForAnr (LteRrcSap::ReportConfigEutra reportConfig)
+uint8_t MemberLteAnrSapUser<C>::AddUeMeasReportConfigForAnr(
+    LteRrcSap::ReportConfigEutra reportConfig)
 {
-  return m_owner->DoAddUeMeasReportConfigForAnr (reportConfig);
+  return m_owner->DoAddUeMeasReportConfigForAnr(reportConfig);
 }
 
 } // end of namespace ns3

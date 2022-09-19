@@ -41,43 +41,43 @@ public:
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
-  TypeId GetInstanceTypeId (void) const override;
-  void Serialize (TagBuffer i) const override;
-  void Deserialize (TagBuffer i) override;
-  uint32_t GetSerializedSize () const override;
-  void Print (std::ostream& os) const override;
+  TypeId GetInstanceTypeId(void) const override;
+  void Serialize(TagBuffer i) const override;
+  void Deserialize(TagBuffer i) override;
+  uint32_t GetSerializedSize() const override;
+  void Print(std::ostream& os) const override;
 
   /**
    * Create a AmpduTag with the default =0 no A-MPDU
    */
-  AmpduTag ();
+  AmpduTag();
   /**
    * \param nbOfMpdus the remaining number of MPDUs
    *
    * Set the remaining number of MPDUs in the A-MPDU.
    */
-  void SetRemainingNbOfMpdus (uint8_t nbOfMpdus);
+  void SetRemainingNbOfMpdus(uint8_t nbOfMpdus);
   /**
    * \param duration the remaining duration of the A-MPDU
    *
    * Set the remaining duration of the A-MPDU.
    */
-  void SetRemainingAmpduDuration (Time duration);
+  void SetRemainingAmpduDuration(Time duration);
 
   /**
    * \return the remaining number of MPDUs in an A-MPDU
    *
    * Returns the remaining number of MPDUs in an A-MPDU
    */
-  uint8_t GetRemainingNbOfMpdus (void) const;
+  uint8_t GetRemainingNbOfMpdus(void) const;
   /**
    * \return the remaining duration of an A-MPDU
    *
    * Returns the remaining duration of an A-MPDU
    */
-  Time GetRemainingAmpduDuration (void) const;
+  Time GetRemainingAmpduDuration(void) const;
 
 private:
   uint8_t m_nbOfMpdus; //!< Remaining number of MPDUs in the A-MPDU

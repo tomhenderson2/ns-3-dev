@@ -27,84 +27,75 @@
 namespace ns3
 {
 
-BuildingContainer::BuildingContainer ()
+BuildingContainer::BuildingContainer()
 {
 }
 
-BuildingContainer::BuildingContainer (Ptr<Building> building)
+BuildingContainer::BuildingContainer(Ptr<Building> building)
 {
-  m_buildings.push_back (building);
+  m_buildings.push_back(building);
 }
 
-BuildingContainer::BuildingContainer (std::string buildingName)
+BuildingContainer::BuildingContainer(std::string buildingName)
 {
-  Ptr<Building> building = Names::Find<Building> (buildingName);
-  m_buildings.push_back (building);
+  Ptr<Building> building = Names::Find<Building>(buildingName);
+  m_buildings.push_back(building);
 }
 
-BuildingContainer::Iterator
-BuildingContainer::Begin (void) const
+BuildingContainer::Iterator BuildingContainer::Begin(void) const
 {
-  return m_buildings.begin ();
+  return m_buildings.begin();
 }
 
-BuildingContainer::Iterator
-BuildingContainer::End (void) const
+BuildingContainer::Iterator BuildingContainer::End(void) const
 {
-  return m_buildings.end ();
+  return m_buildings.end();
 }
 
-uint32_t
-BuildingContainer::GetN (void) const
+uint32_t BuildingContainer::GetN(void) const
 {
-  return m_buildings.size ();
+  return m_buildings.size();
 }
 
-Ptr<Building>
-BuildingContainer::Get (uint32_t i) const
+Ptr<Building> BuildingContainer::Get(uint32_t i) const
 {
   return m_buildings[i];
 }
 
-void
-BuildingContainer::Create (uint32_t n)
+void BuildingContainer::Create(uint32_t n)
 {
   for (uint32_t i = 0; i < n; i++)
-    {
-      m_buildings.push_back (CreateObject<Building> ());
-    }
+  {
+    m_buildings.push_back(CreateObject<Building>());
+  }
 }
 
-void
-BuildingContainer::Add (BuildingContainer other)
+void BuildingContainer::Add(BuildingContainer other)
 {
-  for (Iterator i = other.Begin (); i != other.End (); i++)
-    {
-      m_buildings.push_back (*i);
-    }
+  for (Iterator i = other.Begin(); i != other.End(); i++)
+  {
+    m_buildings.push_back(*i);
+  }
 }
 
-void
-BuildingContainer::Add (Ptr<Building> building)
+void BuildingContainer::Add(Ptr<Building> building)
 {
-  m_buildings.push_back (building);
+  m_buildings.push_back(building);
 }
 
-void
-BuildingContainer::Add (std::string buildingName)
+void BuildingContainer::Add(std::string buildingName)
 {
-  Ptr<Building> building = Names::Find<Building> (buildingName);
-  m_buildings.push_back (building);
+  Ptr<Building> building = Names::Find<Building>(buildingName);
+  m_buildings.push_back(building);
 }
 
-BuildingContainer
-BuildingContainer::GetGlobal (void)
+BuildingContainer BuildingContainer::GetGlobal(void)
 {
   BuildingContainer c;
-  for (BuildingList::Iterator i = BuildingList::Begin (); i != BuildingList::End (); ++i)
-    {
-      c.Add (*i);
-    }
+  for (BuildingList::Iterator i = BuildingList::Begin(); i != BuildingList::End(); ++i)
+  {
+    c.Add(*i);
+  }
   return c;
 }
 

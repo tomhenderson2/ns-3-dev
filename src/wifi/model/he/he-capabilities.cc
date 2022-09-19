@@ -25,130 +25,126 @@
 namespace ns3
 {
 
-HeCapabilities::HeCapabilities ()
-    : m_plusHtcHeSupport (0),
-      m_twtRequesterSupport (0),
-      m_twtResponderSupport (0),
-      m_fragmentationSupport (0),
-      m_maximumNumberOfFragmentedMsdus (0),
-      m_minimumFragmentSize (0),
-      m_triggerFrameMacPaddingDuration (0),
-      m_multiTidAggregationRxSupport (0),
-      m_heLinkAdaptation (0),
-      m_allAckSupport (0),
-      m_trsSupport (0),
-      m_bsrSupport (0),
-      m_broadcastTwtSupport (0),
-      m_32bitBaBitmapSupport (0),
-      m_muCascadeSupport (0),
-      m_ackEnabledAggregationSupport (0),
-      m_omControlSupport (0),
-      m_ofdmaRaSupport (0),
-      m_maxAmpduLengthExponent (0),
-      m_amsduFragmentationSupport (0),
-      m_flexibleTwtScheduleSupport (0),
-      m_rxControlFrameToMultiBss (0),
-      m_bsrpBqrpAmpduAggregation (0),
-      m_qtpSupport (0),
-      m_bqrSupport (0),
-      m_psrResponder (0),
-      m_ndpFeedbackReportSupport (0),
-      m_opsSupport (0),
-      m_amsduNotUnderBaInAmpduSupport (0),
-      m_multiTidAggregationTxSupport (0),
-      m_heSubchannelSelectiveTxSupport (0),
-      m_ul2x996ToneRuSupport (0),
-      m_omControlUlMuDataDisableRxSupport (0),
-      m_heDynamicSmPowerSave (0),
-      m_puncturedSoundingSupport (0),
-      m_heVhtTriggerFrameRxSupport (0),
-      m_channelWidthSet (0),
-      m_puncturedPreambleRx (0),
-      m_deviceClass (0),
-      m_ldpcCodingInPayload (0),
-      m_heSuPpdu1xHeLtf800nsGi (0),
-      m_midambleRxMaxNsts (0),
-      m_ndp4xHeLtfAnd32msGi (0),
-      m_stbcTxLeq80MHz (0),
-      m_stbcRxLeq80MHz (0),
-      m_dopplerTx (0),
-      m_dopplerRx (0),
-      m_fullBwUlMuMimo (0),
-      m_partialBwUlMuMimo (0),
-      m_dcmMaxConstellationTx (0),
-      m_dcmMaxNssTx (0),
-      m_dcmMaxConstellationRx (0),
-      m_dcmMaxNssRx (0),
-      m_rxPartialBwSuInHeMu (0),
-      m_suBeamformer (0),
-      m_suBeamformee (0),
-      m_muBeamformer (0),
-      m_beamformeeStsForSmallerOrEqualThan80Mhz (0),
-      m_beamformeeStsForLargerThan80Mhz (0),
-      m_numberOfSoundingDimensionsForSmallerOrEqualThan80Mhz (0),
-      m_numberOfSoundingDimensionsForLargerThan80Mhz (0),
-      m_ngEqual16ForSuFeedbackSupport (0),
-      m_ngEqual16ForMuFeedbackSupport (0),
-      m_codebookSize42SuFeedback (0),
-      m_codebookSize75MuFeedback (0),
-      m_triggeredSuBfFeedback (0),
-      m_triggeredMuBfFeedback (0),
-      m_triggeredCqiFeedback (0),
-      m_erPartialBandwidth (0),
-      m_dlMuMimoOnPartialBandwidth (0),
-      m_ppeThresholdPresent (0),
-      m_psrBasedSrSupport (0),
-      m_powerBoostFactorAlphaSupport (0),
-      m_hePpdu4xHeLtf800nsGi (0),
-      m_maxNc (0),
-      m_stbcTxGt80MHz (0),
-      m_stbcRxGt80MHz (0),
-      m_heErSuPpdu4xHeLtf08sGi (0),
-      m_hePpdu20MHzIn40MHz24GHz (0),
-      m_hePpdu20MHzIn160MHz (0),
-      m_hePpdu80MHzIn160MHz (0),
-      m_heErSuPpdu1xHeLtf08Gi (0),
-      m_midamble2xAnd1xHeLtf (0),
-      m_dcmMaxRu (0),
-      m_longerThan16HeSigbOfdm (0),
-      m_nonTriggeredCqiFeedback (0),
-      m_tx1024QamLt242Ru (0),
-      m_rx1024QamLt242Ru (0),
-      m_rxFullBwSuInHeMuCompressedSigB (0),
-      m_rxFullBwSuInHeMuNonCompressedSigB (0),
-      m_nominalPacketPadding (0),
-      m_maxHeLtfRxInHeMuMoreThanOneRu (0),
-      m_highestNssSupportedM1 (0),
-      m_highestMcsSupported (0),
-      m_heSupported (0)
+HeCapabilities::HeCapabilities()
+    : m_plusHtcHeSupport(0),
+      m_twtRequesterSupport(0),
+      m_twtResponderSupport(0),
+      m_fragmentationSupport(0),
+      m_maximumNumberOfFragmentedMsdus(0),
+      m_minimumFragmentSize(0),
+      m_triggerFrameMacPaddingDuration(0),
+      m_multiTidAggregationRxSupport(0),
+      m_heLinkAdaptation(0),
+      m_allAckSupport(0),
+      m_trsSupport(0),
+      m_bsrSupport(0),
+      m_broadcastTwtSupport(0),
+      m_32bitBaBitmapSupport(0),
+      m_muCascadeSupport(0),
+      m_ackEnabledAggregationSupport(0),
+      m_omControlSupport(0),
+      m_ofdmaRaSupport(0),
+      m_maxAmpduLengthExponent(0),
+      m_amsduFragmentationSupport(0),
+      m_flexibleTwtScheduleSupport(0),
+      m_rxControlFrameToMultiBss(0),
+      m_bsrpBqrpAmpduAggregation(0),
+      m_qtpSupport(0),
+      m_bqrSupport(0),
+      m_psrResponder(0),
+      m_ndpFeedbackReportSupport(0),
+      m_opsSupport(0),
+      m_amsduNotUnderBaInAmpduSupport(0),
+      m_multiTidAggregationTxSupport(0),
+      m_heSubchannelSelectiveTxSupport(0),
+      m_ul2x996ToneRuSupport(0),
+      m_omControlUlMuDataDisableRxSupport(0),
+      m_heDynamicSmPowerSave(0),
+      m_puncturedSoundingSupport(0),
+      m_heVhtTriggerFrameRxSupport(0),
+      m_channelWidthSet(0),
+      m_puncturedPreambleRx(0),
+      m_deviceClass(0),
+      m_ldpcCodingInPayload(0),
+      m_heSuPpdu1xHeLtf800nsGi(0),
+      m_midambleRxMaxNsts(0),
+      m_ndp4xHeLtfAnd32msGi(0),
+      m_stbcTxLeq80MHz(0),
+      m_stbcRxLeq80MHz(0),
+      m_dopplerTx(0),
+      m_dopplerRx(0),
+      m_fullBwUlMuMimo(0),
+      m_partialBwUlMuMimo(0),
+      m_dcmMaxConstellationTx(0),
+      m_dcmMaxNssTx(0),
+      m_dcmMaxConstellationRx(0),
+      m_dcmMaxNssRx(0),
+      m_rxPartialBwSuInHeMu(0),
+      m_suBeamformer(0),
+      m_suBeamformee(0),
+      m_muBeamformer(0),
+      m_beamformeeStsForSmallerOrEqualThan80Mhz(0),
+      m_beamformeeStsForLargerThan80Mhz(0),
+      m_numberOfSoundingDimensionsForSmallerOrEqualThan80Mhz(0),
+      m_numberOfSoundingDimensionsForLargerThan80Mhz(0),
+      m_ngEqual16ForSuFeedbackSupport(0),
+      m_ngEqual16ForMuFeedbackSupport(0),
+      m_codebookSize42SuFeedback(0),
+      m_codebookSize75MuFeedback(0),
+      m_triggeredSuBfFeedback(0),
+      m_triggeredMuBfFeedback(0),
+      m_triggeredCqiFeedback(0),
+      m_erPartialBandwidth(0),
+      m_dlMuMimoOnPartialBandwidth(0),
+      m_ppeThresholdPresent(0),
+      m_psrBasedSrSupport(0),
+      m_powerBoostFactorAlphaSupport(0),
+      m_hePpdu4xHeLtf800nsGi(0),
+      m_maxNc(0),
+      m_stbcTxGt80MHz(0),
+      m_stbcRxGt80MHz(0),
+      m_heErSuPpdu4xHeLtf08sGi(0),
+      m_hePpdu20MHzIn40MHz24GHz(0),
+      m_hePpdu20MHzIn160MHz(0),
+      m_hePpdu80MHzIn160MHz(0),
+      m_heErSuPpdu1xHeLtf08Gi(0),
+      m_midamble2xAnd1xHeLtf(0),
+      m_dcmMaxRu(0),
+      m_longerThan16HeSigbOfdm(0),
+      m_nonTriggeredCqiFeedback(0),
+      m_tx1024QamLt242Ru(0),
+      m_rx1024QamLt242Ru(0),
+      m_rxFullBwSuInHeMuCompressedSigB(0),
+      m_rxFullBwSuInHeMuNonCompressedSigB(0),
+      m_nominalPacketPadding(0),
+      m_maxHeLtfRxInHeMuMoreThanOneRu(0),
+      m_highestNssSupportedM1(0),
+      m_highestMcsSupported(0),
+      m_heSupported(0)
 {
-  m_txBwMap.resize (8, 0);
-  m_rxBwMap.resize (8, 0);
+  m_txBwMap.resize(8, 0);
+  m_rxBwMap.resize(8, 0);
 }
 
-WifiInformationElementId
-HeCapabilities::ElementId () const
+WifiInformationElementId HeCapabilities::ElementId() const
 {
   return IE_EXTENSION;
 }
 
-WifiInformationElementId
-HeCapabilities::ElementIdExt () const
+WifiInformationElementId HeCapabilities::ElementIdExt() const
 {
   return IE_EXT_HE_CAPABILITIES;
 }
 
-void
-HeCapabilities::SetHeSupported (uint8_t heSupported)
+void HeCapabilities::SetHeSupported(uint8_t heSupported)
 {
   m_heSupported = heSupported;
 }
 
-uint8_t
-HeCapabilities::GetInformationFieldSize () const
+uint8_t HeCapabilities::GetInformationFieldSize() const
 {
   // we should not be here if HE is not supported
-  NS_ASSERT (m_heSupported > 0);
+  NS_ASSERT(m_heSupported > 0);
   // IEEE 802.11ax-2021 9.4.2.248 HE Capabilities element
   // Element ID Extension (1) + HE MAC Capabilities Information (6)
   // + HE PHY Capabilities Information (11) + Supported HE-MCS And NSS Set (4)
@@ -157,63 +153,58 @@ HeCapabilities::GetInformationFieldSize () const
   return 22;
 }
 
-Buffer::Iterator
-HeCapabilities::Serialize (Buffer::Iterator i) const
+Buffer::Iterator HeCapabilities::Serialize(Buffer::Iterator i) const
 {
   if (m_heSupported < 1)
-    {
-      return i;
-    }
-  return WifiInformationElement::Serialize (i);
+  {
+    return i;
+  }
+  return WifiInformationElement::Serialize(i);
 }
 
-uint16_t
-HeCapabilities::GetSerializedSize () const
+uint16_t HeCapabilities::GetSerializedSize() const
 {
   if (m_heSupported < 1)
-    {
-      return 0;
-    }
-  return WifiInformationElement::GetSerializedSize ();
+  {
+    return 0;
+  }
+  return WifiInformationElement::GetSerializedSize();
 }
 
-void
-HeCapabilities::SerializeInformationField (Buffer::Iterator start) const
+void HeCapabilities::SerializeInformationField(Buffer::Iterator start) const
 {
   if (m_heSupported == 1)
-    {
-      // write the corresponding value for each bit
-      start.WriteHtolsbU32 (GetHeMacCapabilitiesInfo1 ());
-      start.WriteU16 (GetHeMacCapabilitiesInfo2 ());
-      start.WriteHtolsbU64 (GetHePhyCapabilitiesInfo1 ());
-      start.WriteHtolsbU16 (GetHePhyCapabilitiesInfo2 ());
-      start.WriteU8 (GetHePhyCapabilitiesInfo3 ());
-      start.WriteHtolsbU32 (GetSupportedMcsAndNss ());
-      // TODO: add another 32-bits field if 160 MHz channel is supported (variable length)
-      // TODO: optional PPE Threshold field (variable length)
-    }
+  {
+    // write the corresponding value for each bit
+    start.WriteHtolsbU32(GetHeMacCapabilitiesInfo1());
+    start.WriteU16(GetHeMacCapabilitiesInfo2());
+    start.WriteHtolsbU64(GetHePhyCapabilitiesInfo1());
+    start.WriteHtolsbU16(GetHePhyCapabilitiesInfo2());
+    start.WriteU8(GetHePhyCapabilitiesInfo3());
+    start.WriteHtolsbU32(GetSupportedMcsAndNss());
+    // TODO: add another 32-bits field if 160 MHz channel is supported (variable length)
+    // TODO: optional PPE Threshold field (variable length)
+  }
 }
 
-uint8_t
-HeCapabilities::DeserializeInformationField (Buffer::Iterator start, uint8_t length)
+uint8_t HeCapabilities::DeserializeInformationField(Buffer::Iterator start, uint8_t length)
 {
   Buffer::Iterator i = start;
-  uint32_t macCapabilities1 = i.ReadLsbtohU32 ();
-  uint16_t macCapabilities2 = i.ReadLsbtohU16 ();
-  uint64_t phyCapabilities1 = i.ReadLsbtohU64 ();
-  uint64_t phyCapabilities2 = i.ReadLsbtohU16 ();
-  uint8_t phyCapabilities3 = i.ReadU8 ();
-  uint32_t mcsset = i.ReadU32 ();
-  SetHeMacCapabilitiesInfo (macCapabilities1, macCapabilities2);
-  SetHePhyCapabilitiesInfo (phyCapabilities1, phyCapabilities2, phyCapabilities3);
-  SetSupportedMcsAndNss (mcsset);
+  uint32_t macCapabilities1 = i.ReadLsbtohU32();
+  uint16_t macCapabilities2 = i.ReadLsbtohU16();
+  uint64_t phyCapabilities1 = i.ReadLsbtohU64();
+  uint64_t phyCapabilities2 = i.ReadLsbtohU16();
+  uint8_t phyCapabilities3 = i.ReadU8();
+  uint32_t mcsset = i.ReadU32();
+  SetHeMacCapabilitiesInfo(macCapabilities1, macCapabilities2);
+  SetHePhyCapabilitiesInfo(phyCapabilities1, phyCapabilities2, phyCapabilities3);
+  SetSupportedMcsAndNss(mcsset);
   // TODO: add another 32-bits field if 160 MHz channel is supported (variable length)
   // TODO: optional PPE Threshold field (variable length)
   return length;
 }
 
-void
-HeCapabilities::SetHeMacCapabilitiesInfo (uint32_t ctrl1, uint16_t ctrl2)
+void HeCapabilities::SetHeMacCapabilitiesInfo(uint32_t ctrl1, uint16_t ctrl2)
 {
   m_plusHtcHeSupport = ctrl1 & 0x01;
   m_twtRequesterSupport = (ctrl1 >> 1) & 0x01;
@@ -255,8 +246,7 @@ HeCapabilities::SetHeMacCapabilitiesInfo (uint32_t ctrl1, uint16_t ctrl2)
   m_heVhtTriggerFrameRxSupport = (ctrl2 >> 15) & 0x01;
 }
 
-uint32_t
-HeCapabilities::GetHeMacCapabilitiesInfo1 () const
+uint32_t HeCapabilities::GetHeMacCapabilitiesInfo1() const
 {
   uint32_t val = 0;
   val |= m_plusHtcHeSupport & 0x01;
@@ -286,8 +276,7 @@ HeCapabilities::GetHeMacCapabilitiesInfo1 () const
   return val;
 }
 
-uint16_t
-HeCapabilities::GetHeMacCapabilitiesInfo2 () const
+uint16_t HeCapabilities::GetHeMacCapabilitiesInfo2() const
 {
   uint16_t val = 0;
   val |= m_bsrpBqrpAmpduAggregation & 0x01;
@@ -307,8 +296,7 @@ HeCapabilities::GetHeMacCapabilitiesInfo2 () const
   return val;
 }
 
-void
-HeCapabilities::SetHePhyCapabilitiesInfo (uint64_t ctrl1, uint16_t ctrl2, uint8_t ctrl3)
+void HeCapabilities::SetHePhyCapabilitiesInfo(uint64_t ctrl1, uint16_t ctrl2, uint8_t ctrl3)
 {
   // IEEE 802.11ax-2021 9.4.2.248.2 HE MAC Capabilities
   // Bit 0 is reserved
@@ -372,8 +360,7 @@ HeCapabilities::SetHePhyCapabilitiesInfo (uint64_t ctrl1, uint16_t ctrl2, uint8_
   // Bits 81-87 are reserved
 }
 
-uint64_t
-HeCapabilities::GetHePhyCapabilitiesInfo1 () const
+uint64_t HeCapabilities::GetHePhyCapabilitiesInfo1() const
 {
   uint64_t val = 0;
   // IEEE 802.11ax-2021 9.4.2.248.2 HE MAC Capabilities
@@ -397,34 +384,33 @@ HeCapabilities::GetHePhyCapabilitiesInfo1 () const
   val |= (m_dcmMaxNssRx & 0x01) << 29;
   val |= (m_rxPartialBwSuInHeMu & 0x01) << 30;
   val |= (m_suBeamformer & 0x01) << 31;
-  val |= (static_cast<uint64_t> (m_suBeamformee) & 0x01) << 32;
-  val |= (static_cast<uint64_t> (m_muBeamformer) & 0x01) << 33;
-  val |= (static_cast<uint64_t> (m_beamformeeStsForSmallerOrEqualThan80Mhz) & 0x07) << 34;
-  val |= (static_cast<uint64_t> (m_beamformeeStsForLargerThan80Mhz) & 0x07) << 37;
-  val |= (static_cast<uint64_t> (m_numberOfSoundingDimensionsForSmallerOrEqualThan80Mhz) & 0x07)
+  val |= (static_cast<uint64_t>(m_suBeamformee) & 0x01) << 32;
+  val |= (static_cast<uint64_t>(m_muBeamformer) & 0x01) << 33;
+  val |= (static_cast<uint64_t>(m_beamformeeStsForSmallerOrEqualThan80Mhz) & 0x07) << 34;
+  val |= (static_cast<uint64_t>(m_beamformeeStsForLargerThan80Mhz) & 0x07) << 37;
+  val |= (static_cast<uint64_t>(m_numberOfSoundingDimensionsForSmallerOrEqualThan80Mhz) & 0x07)
          << 40;
-  val |= (static_cast<uint64_t> (m_numberOfSoundingDimensionsForLargerThan80Mhz) & 0x07) << 43;
-  val |= (static_cast<uint64_t> (m_ngEqual16ForSuFeedbackSupport) & 0x01) << 46;
-  val |= (static_cast<uint64_t> (m_ngEqual16ForMuFeedbackSupport) & 0x01) << 47;
-  val |= (static_cast<uint64_t> (m_codebookSize42SuFeedback) & 0x01) << 48;
-  val |= (static_cast<uint64_t> (m_codebookSize75MuFeedback) & 0x01) << 49;
-  val |= (static_cast<uint64_t> (m_triggeredSuBfFeedback) & 0x01) << 50;
-  val |= (static_cast<uint64_t> (m_triggeredMuBfFeedback) & 0x01) << 51;
-  val |= (static_cast<uint64_t> (m_triggeredCqiFeedback) & 0x01) << 52;
-  val |= (static_cast<uint64_t> (m_erPartialBandwidth) & 0x01) << 53;
-  val |= (static_cast<uint64_t> (m_dlMuMimoOnPartialBandwidth) & 0x01) << 54;
-  val |= (static_cast<uint64_t> (m_ppeThresholdPresent) & 0x01) << 55;
-  val |= (static_cast<uint64_t> (m_psrBasedSrSupport) & 0x01) << 56;
-  val |= (static_cast<uint64_t> (m_powerBoostFactorAlphaSupport) & 0x01) << 57;
-  val |= (static_cast<uint64_t> (m_hePpdu4xHeLtf800nsGi) & 0x01) << 58;
-  val |= (static_cast<uint64_t> (m_maxNc) & 0x07) << 59;
-  val |= (static_cast<uint64_t> (m_stbcTxGt80MHz) & 0x01) << 62;
-  val |= (static_cast<uint64_t> (m_stbcRxGt80MHz) & 0x01) << 63;
+  val |= (static_cast<uint64_t>(m_numberOfSoundingDimensionsForLargerThan80Mhz) & 0x07) << 43;
+  val |= (static_cast<uint64_t>(m_ngEqual16ForSuFeedbackSupport) & 0x01) << 46;
+  val |= (static_cast<uint64_t>(m_ngEqual16ForMuFeedbackSupport) & 0x01) << 47;
+  val |= (static_cast<uint64_t>(m_codebookSize42SuFeedback) & 0x01) << 48;
+  val |= (static_cast<uint64_t>(m_codebookSize75MuFeedback) & 0x01) << 49;
+  val |= (static_cast<uint64_t>(m_triggeredSuBfFeedback) & 0x01) << 50;
+  val |= (static_cast<uint64_t>(m_triggeredMuBfFeedback) & 0x01) << 51;
+  val |= (static_cast<uint64_t>(m_triggeredCqiFeedback) & 0x01) << 52;
+  val |= (static_cast<uint64_t>(m_erPartialBandwidth) & 0x01) << 53;
+  val |= (static_cast<uint64_t>(m_dlMuMimoOnPartialBandwidth) & 0x01) << 54;
+  val |= (static_cast<uint64_t>(m_ppeThresholdPresent) & 0x01) << 55;
+  val |= (static_cast<uint64_t>(m_psrBasedSrSupport) & 0x01) << 56;
+  val |= (static_cast<uint64_t>(m_powerBoostFactorAlphaSupport) & 0x01) << 57;
+  val |= (static_cast<uint64_t>(m_hePpdu4xHeLtf800nsGi) & 0x01) << 58;
+  val |= (static_cast<uint64_t>(m_maxNc) & 0x07) << 59;
+  val |= (static_cast<uint64_t>(m_stbcTxGt80MHz) & 0x01) << 62;
+  val |= (static_cast<uint64_t>(m_stbcRxGt80MHz) & 0x01) << 63;
   return val;
 }
 
-uint16_t
-HeCapabilities::GetHePhyCapabilitiesInfo2 () const
+uint16_t HeCapabilities::GetHePhyCapabilitiesInfo2() const
 {
   uint16_t val = 0;
   val |= m_heErSuPpdu4xHeLtf08sGi & 0x01;
@@ -444,8 +430,7 @@ HeCapabilities::GetHePhyCapabilitiesInfo2 () const
   return val;
 }
 
-uint8_t
-HeCapabilities::GetHePhyCapabilitiesInfo3 () const
+uint8_t HeCapabilities::GetHePhyCapabilitiesInfo3() const
 {
   uint8_t val = 0;
   val |= m_maxHeLtfRxInHeMuMoreThanOneRu & 0x01;
@@ -454,203 +439,184 @@ HeCapabilities::GetHePhyCapabilitiesInfo3 () const
   return val;
 }
 
-void
-HeCapabilities::SetSupportedMcsAndNss (uint16_t ctrl)
+void HeCapabilities::SetSupportedMcsAndNss(uint16_t ctrl)
 {
   m_highestNssSupportedM1 = ctrl & 0x07;
   m_highestMcsSupported = (ctrl >> 3) & 0x07;
-  NS_ASSERT (m_highestMcsSupported <= 4);
+  NS_ASSERT(m_highestMcsSupported <= 4);
   uint8_t i;
   for (i = 0; i < 5; i++)
-    {
-      m_txBwMap[i] = (ctrl >> (6 + i)) & 0x01;
-    }
+  {
+    m_txBwMap[i] = (ctrl >> (6 + i)) & 0x01;
+  }
   for (i = 0; i < 5; i++)
-    {
-      m_rxBwMap[i] = (ctrl >> (11 + i)) & 0x01;
-    }
+  {
+    m_rxBwMap[i] = (ctrl >> (11 + i)) & 0x01;
+  }
   // TODO: MCS NSS Descriptors
 }
 
-uint16_t
-HeCapabilities::GetSupportedMcsAndNss () const
+uint16_t HeCapabilities::GetSupportedMcsAndNss() const
 {
   uint16_t val = 0;
   val |= m_highestNssSupportedM1 & 0x07;
   val |= (m_highestMcsSupported & 0x07) << 3;
   uint8_t i;
   for (i = 0; i < 5; i++)
-    {
-      val |= (m_txBwMap[i] & 0x01) << (6 + 1);
-    }
+  {
+    val |= (m_txBwMap[i] & 0x01) << (6 + 1);
+  }
   for (i = 0; i < 5; i++)
-    {
-      val |= (m_rxBwMap[i] & 0x01) << (11 + 1);
-    }
+  {
+    val |= (m_rxBwMap[i] & 0x01) << (11 + 1);
+  }
   // TODO: MCS NSS Descriptors
   return val;
 }
 
 // TODO: PPE threshold
 
-bool
-HeCapabilities::IsSupportedTxMcs (uint8_t mcs) const
+bool HeCapabilities::IsSupportedTxMcs(uint8_t mcs) const
 {
-  NS_ASSERT (mcs >= 0 && mcs <= 11);
+  NS_ASSERT(mcs >= 0 && mcs <= 11);
   if (mcs <= 7)
-    {
-      return true;
-    }
+  {
+    return true;
+  }
   if (mcs == 8 && m_highestMcsSupported >= 1)
-    {
-      return true;
-    }
+  {
+    return true;
+  }
   if (mcs == 9 && m_highestMcsSupported >= 2)
-    {
-      return true;
-    }
+  {
+    return true;
+  }
   if (mcs == 10 && m_highestMcsSupported >= 3)
-    {
-      return true;
-    }
+  {
+    return true;
+  }
   if (mcs == 11 && m_highestMcsSupported == 4)
-    {
-      return true;
-    }
+  {
+    return true;
+  }
   return false;
 }
 
-bool
-HeCapabilities::IsSupportedRxMcs (uint8_t mcs) const
+bool HeCapabilities::IsSupportedRxMcs(uint8_t mcs) const
 {
-  NS_ASSERT (mcs >= 0 && mcs <= 11);
+  NS_ASSERT(mcs >= 0 && mcs <= 11);
   if (mcs <= 7)
-    {
-      return true;
-    }
+  {
+    return true;
+  }
   if (mcs == 8 && m_highestMcsSupported >= 1)
-    {
-      return true;
-    }
+  {
+    return true;
+  }
   if (mcs == 9 && m_highestMcsSupported >= 2)
-    {
-      return true;
-    }
+  {
+    return true;
+  }
   if (mcs == 10 && m_highestMcsSupported >= 3)
-    {
-      return true;
-    }
+  {
+    return true;
+  }
   if (mcs == 11 && m_highestMcsSupported == 4)
-    {
-      return true;
-    }
+  {
+    return true;
+  }
   return false;
 }
 
-void
-HeCapabilities::SetChannelWidthSet (uint8_t channelWidthSet)
+void HeCapabilities::SetChannelWidthSet(uint8_t channelWidthSet)
 {
-  NS_ASSERT (channelWidthSet <= 0x2f);
+  NS_ASSERT(channelWidthSet <= 0x2f);
   m_channelWidthSet = channelWidthSet;
 }
 
-void
-HeCapabilities::SetLdpcCodingInPayload (uint8_t ldpcCodingInPayload)
+void HeCapabilities::SetLdpcCodingInPayload(uint8_t ldpcCodingInPayload)
 {
   m_ldpcCodingInPayload = ldpcCodingInPayload;
 }
 
-void
-HeCapabilities::SetHeSuPpdu1xHeLtf800nsGi (bool heSuPpdu1xHeLtf800nsGi)
+void HeCapabilities::SetHeSuPpdu1xHeLtf800nsGi(bool heSuPpdu1xHeLtf800nsGi)
 {
   m_heSuPpdu1xHeLtf800nsGi = (heSuPpdu1xHeLtf800nsGi ? 1 : 0);
 }
 
-void
-HeCapabilities::SetHePpdu4xHeLtf800nsGi (bool hePpdu4xHeLtf800nsGi)
+void HeCapabilities::SetHePpdu4xHeLtf800nsGi(bool hePpdu4xHeLtf800nsGi)
 {
   m_hePpdu4xHeLtf800nsGi = (hePpdu4xHeLtf800nsGi ? 1 : 0);
 }
 
-void
-HeCapabilities::SetMaxAmpduLength (uint32_t maxAmpduLength)
+void HeCapabilities::SetMaxAmpduLength(uint32_t maxAmpduLength)
 {
   for (uint8_t i = 0; i <= 3; i++)
+  {
+    if ((1ul << (20 + i)) - 1 == maxAmpduLength)
     {
-      if ((1ul << (20 + i)) - 1 == maxAmpduLength)
-        {
-          m_maxAmpduLengthExponent = i;
-          return;
-        }
+      m_maxAmpduLengthExponent = i;
+      return;
     }
-  NS_ABORT_MSG ("Invalid A-MPDU Max Length value");
+  }
+  NS_ABORT_MSG("Invalid A-MPDU Max Length value");
 }
 
-void
-HeCapabilities::SetHighestMcsSupported (uint8_t mcs)
+void HeCapabilities::SetHighestMcsSupported(uint8_t mcs)
 {
-  NS_ASSERT (mcs >= 7 && mcs <= 11);
+  NS_ASSERT(mcs >= 7 && mcs <= 11);
   m_highestMcsSupported = mcs - 7;
 }
 
-void
-HeCapabilities::SetHighestNssSupported (uint8_t nss)
+void HeCapabilities::SetHighestNssSupported(uint8_t nss)
 {
-  NS_ASSERT (nss >= 1 && nss <= 8);
+  NS_ASSERT(nss >= 1 && nss <= 8);
   m_highestNssSupportedM1 = nss - 1;
 }
 
-uint8_t
-HeCapabilities::GetChannelWidthSet (void) const
+uint8_t HeCapabilities::GetChannelWidthSet(void) const
 {
   return m_channelWidthSet;
 }
 
-uint8_t
-HeCapabilities::GetLdpcCodingInPayload (void) const
+uint8_t HeCapabilities::GetLdpcCodingInPayload(void) const
 {
   return m_ldpcCodingInPayload;
 }
 
-bool
-HeCapabilities::GetHeSuPpdu1xHeLtf800nsGi (void) const
+bool HeCapabilities::GetHeSuPpdu1xHeLtf800nsGi(void) const
 {
   return (m_heSuPpdu1xHeLtf800nsGi == 1);
 }
 
-bool
-HeCapabilities::GetHePpdu4xHeLtf800nsGi (void) const
+bool HeCapabilities::GetHePpdu4xHeLtf800nsGi(void) const
 {
   return (m_hePpdu4xHeLtf800nsGi == 1);
 }
 
-uint8_t
-HeCapabilities::GetHighestMcsSupported (void) const
+uint8_t HeCapabilities::GetHighestMcsSupported(void) const
 {
   return m_highestMcsSupported + 7;
 }
 
-uint8_t
-HeCapabilities::GetHighestNssSupported (void) const
+uint8_t HeCapabilities::GetHighestNssSupported(void) const
 {
   return m_highestNssSupportedM1 + 1;
 }
 
-uint32_t
-HeCapabilities::GetMaxAmpduLength (void) const
+uint32_t HeCapabilities::GetMaxAmpduLength(void) const
 {
-  return std::min<uint32_t> ((1ul << (20 + m_maxAmpduLengthExponent)) - 1, 6500631);
+  return std::min<uint32_t>((1ul << (20 + m_maxAmpduLengthExponent)) - 1, 6500631);
 }
 
-std::ostream&
-operator<< (std::ostream& os, const HeCapabilities& HeCapabilities)
+std::ostream& operator<<(std::ostream& os, const HeCapabilities& HeCapabilities)
 {
-  os << HeCapabilities.GetHeMacCapabilitiesInfo1 () << "|"
-     << +HeCapabilities.GetHeMacCapabilitiesInfo2 () << "|"
-     << HeCapabilities.GetHePhyCapabilitiesInfo1 () << "|"
-     << HeCapabilities.GetHePhyCapabilitiesInfo2 () << "|"
-     << +HeCapabilities.GetHePhyCapabilitiesInfo3 () << "|"
-     << HeCapabilities.GetSupportedMcsAndNss ();
+  os << HeCapabilities.GetHeMacCapabilitiesInfo1() << "|"
+     << +HeCapabilities.GetHeMacCapabilitiesInfo2() << "|"
+     << HeCapabilities.GetHePhyCapabilitiesInfo1() << "|"
+     << HeCapabilities.GetHePhyCapabilitiesInfo2() << "|"
+     << +HeCapabilities.GetHePhyCapabilitiesInfo3() << "|"
+     << HeCapabilities.GetSupportedMcsAndNss();
   return os;
 }
 

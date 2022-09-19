@@ -27,12 +27,12 @@
 namespace ns3
 {
 
-SNRToBlockErrorRateRecord::SNRToBlockErrorRateRecord (double snrValue,
-                                                      double bitErrorRate,
-                                                      double blockErrorRate,
-                                                      double sigma2,
-                                                      double I1,
-                                                      double I2)
+SNRToBlockErrorRateRecord::SNRToBlockErrorRateRecord(double snrValue,
+                                                     double bitErrorRate,
+                                                     double blockErrorRate,
+                                                     double sigma2,
+                                                     double I1,
+                                                     double I2)
 {
   m_snrValue = snrValue;
   m_bitErrorRate = bitErrorRate;
@@ -42,24 +42,22 @@ SNRToBlockErrorRateRecord::SNRToBlockErrorRateRecord (double snrValue,
   m_i2 = I2;
 }
 
-SNRToBlockErrorRateRecord*
-SNRToBlockErrorRateRecord::Copy ()
+SNRToBlockErrorRateRecord* SNRToBlockErrorRateRecord::Copy()
 {
-  return (new SNRToBlockErrorRateRecord (m_snrValue,
-                                         m_bitErrorRate,
-                                         m_blockErrorRate,
-                                         m_sigma2,
-                                         m_i1,
-                                         m_i2));
+  return (new SNRToBlockErrorRateRecord(m_snrValue,
+                                        m_bitErrorRate,
+                                        m_blockErrorRate,
+                                        m_sigma2,
+                                        m_i1,
+                                        m_i2));
 }
 
-double
-SNRToBlockErrorRateRecord::GetSNRValue (void)
+double SNRToBlockErrorRateRecord::GetSNRValue(void)
 {
   return m_snrValue;
 }
 
-SNRToBlockErrorRateRecord::~SNRToBlockErrorRateRecord (void)
+SNRToBlockErrorRateRecord::~SNRToBlockErrorRateRecord(void)
 {
   m_snrValue = 0;
   m_bitErrorRate = 0;
@@ -69,62 +67,52 @@ SNRToBlockErrorRateRecord::~SNRToBlockErrorRateRecord (void)
   m_i2 = 0;
 }
 
-double
-SNRToBlockErrorRateRecord::GetBitErrorRate (void)
+double SNRToBlockErrorRateRecord::GetBitErrorRate(void)
 {
   return m_bitErrorRate;
 }
 
-double
-SNRToBlockErrorRateRecord::GetBlockErrorRate (void)
+double SNRToBlockErrorRateRecord::GetBlockErrorRate(void)
 {
   return m_blockErrorRate;
 }
 
-double
-SNRToBlockErrorRateRecord::GetSigma2 (void)
+double SNRToBlockErrorRateRecord::GetSigma2(void)
 {
   return m_sigma2;
 }
 
-double
-SNRToBlockErrorRateRecord::GetI1 (void)
+double SNRToBlockErrorRateRecord::GetI1(void)
 {
   return m_i1;
 }
 
-double
-SNRToBlockErrorRateRecord::GetI2 (void)
+double SNRToBlockErrorRateRecord::GetI2(void)
 {
   return m_i2;
 }
 
-void
-SNRToBlockErrorRateRecord::SetSNRValue (double snrValue)
+void SNRToBlockErrorRateRecord::SetSNRValue(double snrValue)
 {
   m_snrValue = snrValue;
 }
 
-void
-SNRToBlockErrorRateRecord::SetBitErrorRate (double bitErrorRate)
+void SNRToBlockErrorRateRecord::SetBitErrorRate(double bitErrorRate)
 {
   m_bitErrorRate = bitErrorRate;
 }
 
-void
-SNRToBlockErrorRateRecord::SetBlockErrorRate (double blockErrorRate)
+void SNRToBlockErrorRateRecord::SetBlockErrorRate(double blockErrorRate)
 {
   m_blockErrorRate = blockErrorRate;
 }
 
-void
-SNRToBlockErrorRateRecord::SetI1 (double i1)
+void SNRToBlockErrorRateRecord::SetI1(double i1)
 {
   m_i1 = i1;
 }
 
-void
-SNRToBlockErrorRateRecord::SetI2 (double i2)
+void SNRToBlockErrorRateRecord::SetI2(double i2)
 {
   m_i2 = i2;
 }

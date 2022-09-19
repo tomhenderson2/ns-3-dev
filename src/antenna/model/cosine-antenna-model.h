@@ -54,61 +54,61 @@ public:
    * \brief Get the type ID.
    * \return The object TypeId.
    */
-  static TypeId GetTypeId ();
+  static TypeId GetTypeId();
 
   // inherited from AntennaModel
-  virtual double GetGainDb (Angles a);
+  virtual double GetGainDb(Angles a);
 
   /**
    * Get the vertical 3 dB beamwidth of the cosine antenna model.
    * \return the vertical beamwidth in degrees
    */
-  double GetVerticalBeamwidth (void) const;
+  double GetVerticalBeamwidth(void) const;
 
   /**
    * Get the horizontal 3 dB beamwidth of the cosine antenna model.
    * \return the horizontal beamwidth in degrees
    */
-  double GetHorizontalBeamwidth (void) const;
+  double GetHorizontalBeamwidth(void) const;
 
   /**
    * Get the horizontal orientation of the antenna element.
    * \return the horizontal orientation in degrees
    */
-  double GetOrientation (void) const;
+  double GetOrientation(void) const;
 
 private:
   /**
    * Set the vertical 3 dB beamwidth (bilateral) of the cosine antenna model.
    * \param verticalBeamwidthDegrees the vertical beamwidth in degrees
    */
-  void SetVerticalBeamwidth (double verticalBeamwidthDegrees);
+  void SetVerticalBeamwidth(double verticalBeamwidthDegrees);
 
   /**
    * Set the horizontal 3 dB beamwidth (bilateral) of the cosine antenna model.
    * \param horizontalBeamwidthDegrees the horizontal beamwidth in degrees
    */
-  void SetHorizontalBeamwidth (double horizontalBeamwidthDegrees);
+  void SetHorizontalBeamwidth(double horizontalBeamwidthDegrees);
 
   /**
    * Set the horizontal orientation of the antenna element.
    * \param orientationDegrees the horizontal orientation in degrees
    */
-  void SetOrientation (double orientationDegrees);
+  void SetOrientation(double orientationDegrees);
 
   /**
    * Compute the exponent of the cosine antenna model from the beamwidth
    * \param beamwidthDegrees the beamwidth in degrees
    * \return the exponent
    */
-  static double GetExponentFromBeamwidth (double beamwidthDegrees);
+  static double GetExponentFromBeamwidth(double beamwidthDegrees);
 
   /**
    * Compute the beamwidth of the cosine antenna model from the exponent
    * \param exponent the exponent
    * \return beamwidth in degrees
    */
-  static double GetBeamwidthFromExponent (double exponent);
+  static double GetBeamwidthFromExponent(double exponent);
 
   double m_verticalExponent;   //!< exponent of the vertical direction
   double m_horizontalExponent; //!< exponent of the horizontal direction

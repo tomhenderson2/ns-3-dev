@@ -46,9 +46,9 @@ public:
   /**
    * Construct a TapFdNetDeviceHelper.
    */
-  TapFdNetDeviceHelper ();
+  TapFdNetDeviceHelper();
 
-  virtual ~TapFdNetDeviceHelper ()
+  virtual ~TapFdNetDeviceHelper()
   {
   }
 
@@ -57,42 +57,42 @@ public:
    *
    * \param pi Set the IFF_NO_PI flag if pi is false.
    */
-  void SetModePi (bool pi);
+  void SetModePi(bool pi);
 
   /**
    * Set the device IPv4 address.
    *
    * \param address The IPv4 address for the TAP device.
    */
-  void SetTapIpv4Address (Ipv4Address address);
+  void SetTapIpv4Address(Ipv4Address address);
 
   /**
    * Set the IPv4 network mask for the TAP device.
    *
    * \param mask The IPv4 network mask for the TAP device.
    */
-  void SetTapIpv4Mask (Ipv4Mask mask);
+  void SetTapIpv4Mask(Ipv4Mask mask);
 
   /**
    * Set the device IPv6 address.
    *
    * \param address The IPv6 address for the TAP device.
    */
-  void SetTapIpv6Address (Ipv6Address address);
+  void SetTapIpv6Address(Ipv6Address address);
 
   /**
    * Set the IPv6 network mask for the TAP device.
    *
    * \param prefix The IPv6 network prefix for the TAP device.
    */
-  void SetTapIpv6Prefix (int prefix);
+  void SetTapIpv6Prefix(int prefix);
 
   /**
    * Set the MAC address for the TAP device.
    *
    * \param mac The MAC address the TAP device.
    */
-  void SetTapMacAddress (Mac48Address mac);
+  void SetTapMacAddress(Mac48Address mac);
 
 protected:
   /**
@@ -102,20 +102,20 @@ protected:
    * \param node The node to install the device in
    * \returns A container holding the added net device.
    */
-  Ptr<NetDevice> InstallPriv (Ptr<Node> node) const;
+  Ptr<NetDevice> InstallPriv(Ptr<Node> node) const;
 
   /**
    * Sets a file descriptor on the FileDescriptorNetDevice.
    * \param device the device to install the file descriptor in
    */
-  virtual void SetFileDescriptor (Ptr<FdNetDevice> device) const;
+  virtual void SetFileDescriptor(Ptr<FdNetDevice> device) const;
 
   /**
    * Call out to a separate process running as suid root in order to create a
    * TAP device and obtain the file descriptor associated to it.
    * \returns The file descriptor associated with the TAP device.
    */
-  virtual int CreateFileDescriptor (void) const;
+  virtual int CreateFileDescriptor(void) const;
 
   /**
    * The TAP device flag IFF_NO_PI.

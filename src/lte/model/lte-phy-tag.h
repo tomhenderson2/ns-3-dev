@@ -36,33 +36,33 @@ public:
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
-  virtual TypeId GetInstanceTypeId (void) const;
+  static TypeId GetTypeId(void);
+  virtual TypeId GetInstanceTypeId(void) const;
 
   /**
    * Create an empty LtePhyTag
    */
-  LtePhyTag ();
+  LtePhyTag();
 
   /**
    * Create a LtePhyTag with the given RNTI and LC id
    * \param cellId the cell ID
    */
-  LtePhyTag (uint16_t cellId);
+  LtePhyTag(uint16_t cellId);
 
-  virtual ~LtePhyTag ();
+  virtual ~LtePhyTag();
 
-  virtual void Serialize (TagBuffer i) const;
-  virtual void Deserialize (TagBuffer i);
-  virtual uint32_t GetSerializedSize () const;
-  virtual void Print (std::ostream& os) const;
+  virtual void Serialize(TagBuffer i) const;
+  virtual void Deserialize(TagBuffer i);
+  virtual uint32_t GetSerializedSize() const;
+  virtual void Print(std::ostream& os) const;
 
   /**
    * Get cell ID
    *
    * \returns cell ID
    */
-  uint16_t GetCellId () const;
+  uint16_t GetCellId() const;
 
 private:
   uint16_t m_cellId; ///< the cell ID

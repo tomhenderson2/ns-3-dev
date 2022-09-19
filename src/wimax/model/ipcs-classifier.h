@@ -46,9 +46,9 @@ public:
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
-  IpcsClassifier (void);
-  ~IpcsClassifier (void);
+  static TypeId GetTypeId(void);
+  IpcsClassifier(void);
+  ~IpcsClassifier(void);
   /**
    * \brief classify a packet in a service flow
    * \param packet the packet to classify
@@ -56,8 +56,9 @@ public:
    * \param dir The direction on which the packet should be sent (UP or DOWN)
    * \return The service flow that should be used to send this packet
    */
-  ServiceFlow*
-  Classify (Ptr<const Packet> packet, Ptr<ServiceFlowManager> sfm, ServiceFlow::Direction dir);
+  ServiceFlow* Classify(Ptr<const Packet> packet,
+                        Ptr<ServiceFlowManager> sfm,
+                        ServiceFlow::Direction dir);
 };
 } // namespace ns3
 

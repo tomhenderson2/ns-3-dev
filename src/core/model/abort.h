@@ -49,11 +49,10 @@
  */
 #define NS_ABORT_MSG(msg)                                                                          \
   do                                                                                               \
-    {                                                                                              \
-      std::cerr << "aborted. ";                                                                    \
-      NS_FATAL_ERROR (msg);                                                                        \
-    }                                                                                              \
-  while (false)
+  {                                                                                                \
+    std::cerr << "aborted. ";                                                                      \
+    NS_FATAL_ERROR(msg);                                                                           \
+  } while (false)
 
 /**
  * \ingroup fatal
@@ -77,14 +76,13 @@
  */
 #define NS_ABORT_IF(cond)                                                                          \
   do                                                                                               \
+  {                                                                                                \
+    if (cond)                                                                                      \
     {                                                                                              \
-      if (cond)                                                                                    \
-        {                                                                                          \
-          std::cerr << "aborted. cond=\"" << #cond << ", ";                                        \
-          NS_FATAL_ERROR_NO_MSG ();                                                                \
-        }                                                                                          \
+      std::cerr << "aborted. cond=\"" << #cond << ", ";                                            \
+      NS_FATAL_ERROR_NO_MSG();                                                                     \
     }                                                                                              \
-  while (false)
+  } while (false)
 
 /**
  * \ingroup fatal
@@ -110,14 +108,13 @@
  */
 #define NS_ABORT_MSG_IF(cond, msg)                                                                 \
   do                                                                                               \
+  {                                                                                                \
+    if (cond)                                                                                      \
     {                                                                                              \
-      if (cond)                                                                                    \
-        {                                                                                          \
-          std::cerr << "aborted. cond=\"" << #cond << "\", ";                                      \
-          NS_FATAL_ERROR (msg);                                                                    \
-        }                                                                                          \
+      std::cerr << "aborted. cond=\"" << #cond << "\", ";                                          \
+      NS_FATAL_ERROR(msg);                                                                         \
     }                                                                                              \
-  while (false)
+  } while (false)
 
 /**
  * \ingroup fatal
@@ -130,7 +127,7 @@
  *
  * \see NS_ABORT_IF
  */
-#define NS_ABORT_UNLESS(cond) NS_ABORT_IF (!(cond))
+#define NS_ABORT_UNLESS(cond) NS_ABORT_IF(!(cond))
 
 /**
  * \ingroup fatal
@@ -145,6 +142,6 @@
  *
  * \see NS_ABORT_MSG_IF
  */
-#define NS_ABORT_MSG_UNLESS(cond, msg) NS_ABORT_MSG_IF (!(cond), msg)
+#define NS_ABORT_MSG_UNLESS(cond, msg) NS_ABORT_MSG_IF(!(cond), msg)
 
 #endif /* NS3_ABORT_H */

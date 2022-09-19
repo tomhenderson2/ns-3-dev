@@ -32,77 +32,69 @@
 namespace ns3
 {
 
-NS_LOG_COMPONENT_DEFINE ("TopologyReader");
+NS_LOG_COMPONENT_DEFINE("TopologyReader");
 
-NS_OBJECT_ENSURE_REGISTERED (TopologyReader);
+NS_OBJECT_ENSURE_REGISTERED(TopologyReader);
 
-TypeId
-TopologyReader::GetTypeId (void)
+TypeId TopologyReader::GetTypeId(void)
 {
-  static TypeId tid
-      = TypeId ("ns3::TopologyReader").SetParent<Object> ().SetGroupName ("TopologyReader");
+  static TypeId tid =
+      TypeId("ns3::TopologyReader").SetParent<Object>().SetGroupName("TopologyReader");
   return tid;
 }
 
-TopologyReader::TopologyReader ()
+TopologyReader::TopologyReader()
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
 }
 
-TopologyReader::~TopologyReader ()
+TopologyReader::~TopologyReader()
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
 }
 
-void
-TopologyReader::SetFileName (const std::string& fileName)
+void TopologyReader::SetFileName(const std::string& fileName)
 {
   m_fileName = fileName;
 }
 
-std::string
-TopologyReader::GetFileName () const
+std::string TopologyReader::GetFileName() const
 {
   return m_fileName;
 }
 
 /* Manipulating the address block */
 
-TopologyReader::ConstLinksIterator
-TopologyReader::LinksBegin (void) const
+TopologyReader::ConstLinksIterator TopologyReader::LinksBegin(void) const
 {
-  return m_linksList.begin ();
+  return m_linksList.begin();
 }
 
-TopologyReader::ConstLinksIterator
-TopologyReader::LinksEnd (void) const
+TopologyReader::ConstLinksIterator TopologyReader::LinksEnd(void) const
 {
-  return m_linksList.end ();
+  return m_linksList.end();
 }
 
-int
-TopologyReader::LinksSize (void) const
+int TopologyReader::LinksSize(void) const
 {
-  return m_linksList.size ();
+  return m_linksList.size();
 }
 
-bool
-TopologyReader::LinksEmpty (void) const
+bool TopologyReader::LinksEmpty(void) const
 {
-  return m_linksList.empty ();
+  return m_linksList.empty();
 }
 
-void
-TopologyReader::AddLink (Link link)
+void TopologyReader::AddLink(Link link)
 {
-  m_linksList.push_back (link);
+  m_linksList.push_back(link);
   return;
 }
 
-TopologyReader::Link::Link (Ptr<Node> fromPtr,
-                            const std::string& fromName,
-                            Ptr<Node> toPtr,
-                            const std::string& toName)
+TopologyReader::Link::Link(Ptr<Node> fromPtr,
+                           const std::string& fromName,
+                           Ptr<Node> toPtr,
+                           const std::string& toName)
 {
   m_fromPtr = fromPtr;
   m_fromName = fromName;
@@ -110,69 +102,60 @@ TopologyReader::Link::Link (Ptr<Node> fromPtr,
   m_toName = toName;
 }
 
-TopologyReader::Link::Link ()
+TopologyReader::Link::Link()
 {
 }
 
-Ptr<Node>
-TopologyReader::Link::GetFromNode (void) const
+Ptr<Node> TopologyReader::Link::GetFromNode(void) const
 {
   return m_fromPtr;
 }
 
-std::string
-TopologyReader::Link::GetFromNodeName (void) const
+std::string TopologyReader::Link::GetFromNodeName(void) const
 {
   return m_fromName;
 }
 
-Ptr<Node>
-TopologyReader::Link::GetToNode (void) const
+Ptr<Node> TopologyReader::Link::GetToNode(void) const
 {
   return m_toPtr;
 }
 
-std::string
-TopologyReader::Link::GetToNodeName (void) const
+std::string TopologyReader::Link::GetToNodeName(void) const
 {
   return m_toName;
 }
 
-std::string
-TopologyReader::Link::GetAttribute (const std::string& name) const
+std::string TopologyReader::Link::GetAttribute(const std::string& name) const
 {
-  NS_ASSERT_MSG (m_linkAttr.find (name) != m_linkAttr.end (),
-                 "Requested topology link attribute not found");
-  return m_linkAttr.find (name)->second;
+  NS_ASSERT_MSG(m_linkAttr.find(name) != m_linkAttr.end(),
+                "Requested topology link attribute not found");
+  return m_linkAttr.find(name)->second;
 }
 
-bool
-TopologyReader::Link::GetAttributeFailSafe (const std::string& name, std::string& value) const
+bool TopologyReader::Link::GetAttributeFailSafe(const std::string& name, std::string& value) const
 {
-  if (m_linkAttr.find (name) == m_linkAttr.end ())
-    {
-      return false;
-    }
-  value = m_linkAttr.find (name)->second;
+  if (m_linkAttr.find(name) == m_linkAttr.end())
+  {
+    return false;
+  }
+  value = m_linkAttr.find(name)->second;
   return true;
 }
 
-void
-TopologyReader::Link::SetAttribute (const std::string& name, const std::string& value)
+void TopologyReader::Link::SetAttribute(const std::string& name, const std::string& value)
 {
   m_linkAttr[name] = value;
 }
 
-TopologyReader::Link::ConstAttributesIterator
-TopologyReader::Link::AttributesBegin (void) const
+TopologyReader::Link::ConstAttributesIterator TopologyReader::Link::AttributesBegin(void) const
 {
-  return m_linkAttr.begin ();
+  return m_linkAttr.begin();
 }
 
-TopologyReader::Link::ConstAttributesIterator
-TopologyReader::Link::AttributesEnd (void) const
+TopologyReader::Link::ConstAttributesIterator TopologyReader::Link::AttributesEnd(void) const
 {
-  return m_linkAttr.end ();
+  return m_linkAttr.end();
 }
 
 } /* namespace ns3 */

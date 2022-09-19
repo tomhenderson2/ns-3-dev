@@ -34,16 +34,16 @@ namespace ns3
 class MeshInformationElementVector : public WifiInformationElementVector
 {
 public:
-  MeshInformationElementVector ();
-  ~MeshInformationElementVector ();
+  MeshInformationElementVector();
+  ~MeshInformationElementVector();
 
   /**
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId ();
-  TypeId GetInstanceTypeId () const;
-  virtual uint32_t DeserializeSingleIe (Buffer::Iterator start);
+  static TypeId GetTypeId();
+  TypeId GetInstanceTypeId() const;
+  virtual uint32_t DeserializeSingleIe(Buffer::Iterator start);
 };
 
 } // namespace ns3

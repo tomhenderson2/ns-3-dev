@@ -27,32 +27,31 @@
 namespace ns3
 {
 
-NS_LOG_COMPONENT_DEFINE ("SpectrumSignalParameters");
+NS_LOG_COMPONENT_DEFINE("SpectrumSignalParameters");
 
-SpectrumSignalParameters::SpectrumSignalParameters ()
+SpectrumSignalParameters::SpectrumSignalParameters()
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
 }
 
-SpectrumSignalParameters::~SpectrumSignalParameters ()
+SpectrumSignalParameters::~SpectrumSignalParameters()
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
 }
 
-SpectrumSignalParameters::SpectrumSignalParameters (const SpectrumSignalParameters& p)
+SpectrumSignalParameters::SpectrumSignalParameters(const SpectrumSignalParameters& p)
 {
-  NS_LOG_FUNCTION (this << &p);
-  psd = p.psd->Copy ();
+  NS_LOG_FUNCTION(this << &p);
+  psd = p.psd->Copy();
   duration = p.duration;
   txPhy = p.txPhy;
   txAntenna = p.txAntenna;
 }
 
-Ptr<SpectrumSignalParameters>
-SpectrumSignalParameters::Copy () const
+Ptr<SpectrumSignalParameters> SpectrumSignalParameters::Copy() const
 {
-  NS_LOG_FUNCTION (this);
-  return Create<SpectrumSignalParameters> (*this);
+  NS_LOG_FUNCTION(this);
+  return Create<SpectrumSignalParameters>(*this);
 }
 
 } // namespace ns3

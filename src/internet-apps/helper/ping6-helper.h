@@ -41,33 +41,33 @@ public:
   /**
    * \brief Constructor.
    */
-  Ping6Helper ();
+  Ping6Helper();
 
   /**
    * \brief Set the local IPv6 address.
    * \param ip local IPv6 address
    */
-  void SetLocal (Ipv6Address ip);
+  void SetLocal(Ipv6Address ip);
 
   /**
    * \brief Set the remote IPv6 address.
    * \param ip remote IPv6 address
    */
-  void SetRemote (Ipv6Address ip);
+  void SetRemote(Ipv6Address ip);
 
   /**
    * \brief Set some attributes.
    * \param name attribute name
    * \param value attribute value
    */
-  void SetAttribute (std::string name, const AttributeValue& value);
+  void SetAttribute(std::string name, const AttributeValue& value);
 
   /**
    * \brief Install the application in Nodes.
    * \param c list of Nodes
    * \return application container
    */
-  ApplicationContainer Install (NodeContainer c);
+  ApplicationContainer Install(NodeContainer c);
 
   /**
    * \brief Set the out interface index.
@@ -75,13 +75,13 @@ public:
    * when a node has multiple interfaces.
    * \param ifIndex interface index
    */
-  void SetIfIndex (uint32_t ifIndex);
+  void SetIfIndex(uint32_t ifIndex);
 
   /**
    * \brief Set routers addresses for routing type 0.
    * \param routers routers addresses
    */
-  void SetRoutersAddress (std::vector<Ipv6Address> routers);
+  void SetRoutersAddress(std::vector<Ipv6Address> routers);
 
 private:
   /**

@@ -57,15 +57,15 @@ public:
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
   class Entry;
 
-  ArpCache ();
-  ~ArpCache ();
+  ArpCache();
+  ~ArpCache();
 
   // Delete copy constructor and assignment operator to avoid misuse
-  ArpCache (const ArpCache&) = delete;
-  ArpCache& operator= (const ArpCache&) = delete;
+  ArpCache(const ArpCache&) = delete;
+  ArpCache& operator=(const ArpCache&) = delete;
 
   /**
    * \brief Set the NetDevice and Ipv4Interface associated with the ArpCache
@@ -73,49 +73,49 @@ public:
    * \param device The hardware NetDevice associated with this ARP cache
    * \param interface the Ipv4Interface associated with this ARP cache
    */
-  void SetDevice (Ptr<NetDevice> device, Ptr<Ipv4Interface> interface);
+  void SetDevice(Ptr<NetDevice> device, Ptr<Ipv4Interface> interface);
   /**
    * \brief Returns the NetDevice that this ARP cache is associated with
    * \return The NetDevice that this ARP cache is associated with
    */
-  Ptr<NetDevice> GetDevice (void) const;
+  Ptr<NetDevice> GetDevice(void) const;
   /**
    * \brief Returns the Ipv4Interface that this ARP cache is associated with
    * \return the Ipv4Interface that this ARP cache is associated with
    */
-  Ptr<Ipv4Interface> GetInterface (void) const;
+  Ptr<Ipv4Interface> GetInterface(void) const;
 
   /**
    * \brief Set the time the entry will be in ALIVE state (unless refreshed)
    * \param aliveTimeout the Alive state timeout
    */
-  void SetAliveTimeout (Time aliveTimeout);
+  void SetAliveTimeout(Time aliveTimeout);
   /**
    * \brief Set the time the entry will be in DEAD state before being removed
    * \param deadTimeout the Dead state timeout
    */
-  void SetDeadTimeout (Time deadTimeout);
+  void SetDeadTimeout(Time deadTimeout);
   /**
    * \brief Set the time the entry will be in WAIT_REPLY state
    * \param waitReplyTimeout the WAIT_REPLY state timeout
    */
-  void SetWaitReplyTimeout (Time waitReplyTimeout);
+  void SetWaitReplyTimeout(Time waitReplyTimeout);
 
   /**
    * \brief Get the time the entry will be in ALIVE state (unless refreshed)
    * \returns the Alive state timeout
    */
-  Time GetAliveTimeout (void) const;
+  Time GetAliveTimeout(void) const;
   /**
    * \brief Get the time the entry will be in DEAD state before being removed
    * \returns the Dead state timeout
    */
-  Time GetDeadTimeout (void) const;
+  Time GetDeadTimeout(void) const;
   /**
    * \brief Get the time the entry will be in WAIT_REPLY state
    * \returns the WAIT_REPLY state timeout
    */
-  Time GetWaitReplyTimeout (void) const;
+  Time GetWaitReplyTimeout(void) const;
 
   /**
    * This callback is set when the ArpCache is set up and allows
@@ -124,49 +124,49 @@ public:
    *
    * \param arpRequestCallback Callback for transmitting an Arp request.
    */
-  void SetArpRequestCallback (Callback<void, Ptr<const ArpCache>, Ipv4Address> arpRequestCallback);
+  void SetArpRequestCallback(Callback<void, Ptr<const ArpCache>, Ipv4Address> arpRequestCallback);
   /**
    * This method will schedule a timeout at WaitReplyTimeout interval
    * in the future, unless a timer is already running for the cache,
    * in which case this method does nothing.
    */
-  void StartWaitReplyTimer (void);
+  void StartWaitReplyTimer(void);
   /**
    * \brief Do lookup in the ARP cache against an IP address
    * \param destination The destination IPv4 address to lookup the MAC address
    * of
    * \return An ArpCache::Entry with info about layer 2
    */
-  ArpCache::Entry* Lookup (Ipv4Address destination);
+  ArpCache::Entry* Lookup(Ipv4Address destination);
   /**
    * \brief Do lookup in the ARP cache against a MAC address
    * \param destination The destination MAC address to lookup
    * of
    * \return A std::list of ArpCache::Entry with info about layer 2
    */
-  std::list<ArpCache::Entry*> LookupInverse (Address destination);
+  std::list<ArpCache::Entry*> LookupInverse(Address destination);
   /**
    * \brief Add an Ipv4Address to this ARP cache
    * \param to the destination address of the ARP entry.
    * \returns A pointer to a new ARP Entry.
    */
-  ArpCache::Entry* Add (Ipv4Address to);
+  ArpCache::Entry* Add(Ipv4Address to);
   /**
    * \brief Remove an entry.
    * \param entry pointer to delete it from the list
    */
-  void Remove (ArpCache::Entry* entry);
+  void Remove(ArpCache::Entry* entry);
   /**
    * \brief Clear the ArpCache of all entries
    */
-  void Flush (void);
+  void Flush(void);
 
   /**
    * \brief Print the ARP cache entries
    *
    * \param stream the ostream the ARP cache entries is printed to
    */
-  void PrintArpCache (Ptr<OutputStreamWrapper> stream);
+  void PrintArpCache(Ptr<OutputStreamWrapper> stream);
 
   /**
    * \brief Pair of a packet and an Ipv4 header.
@@ -183,97 +183,97 @@ public:
      * \brief Constructor
      * \param arp The ArpCache this entry belongs to
      */
-    Entry (ArpCache* arp);
+    Entry(ArpCache* arp);
 
     /**
      * \brief Changes the state of this entry to dead
      */
-    void MarkDead (void);
+    void MarkDead(void);
     /**
      * \param macAddress
      */
-    void MarkAlive (Address macAddress);
+    void MarkAlive(Address macAddress);
     /**
      * \param waiting
      */
-    void MarkWaitReply (Ipv4PayloadHeaderPair waiting);
+    void MarkWaitReply(Ipv4PayloadHeaderPair waiting);
     /**
      * \brief Changes the state of this entry to Permanent.
      *
      * The entry must have a valid MacAddress.
      */
-    void MarkPermanent (void);
+    void MarkPermanent(void);
     /**
      * \param waiting
      * \return
      */
-    bool UpdateWaitReply (Ipv4PayloadHeaderPair waiting);
+    bool UpdateWaitReply(Ipv4PayloadHeaderPair waiting);
     /**
      * \return True if the state of this entry is dead; false otherwise.
      */
-    bool IsDead (void);
+    bool IsDead(void);
     /**
      * \return True if the state of this entry is alive; false otherwise.
      */
-    bool IsAlive (void);
+    bool IsAlive(void);
     /**
      * \return True if the state of this entry is wait_reply; false otherwise.
      */
-    bool IsWaitReply (void);
+    bool IsWaitReply(void);
     /**
      * \return True if the state of this entry is permanent; false otherwise.
      */
-    bool IsPermanent (void);
+    bool IsPermanent(void);
     /**
      * \return The MacAddress of this entry
      */
-    Address GetMacAddress (void) const;
+    Address GetMacAddress(void) const;
     /**
      * \return The Ipv4Address for this entry
      */
-    Ipv4Address GetIpv4Address (void) const;
+    Ipv4Address GetIpv4Address(void) const;
     /**
      * \param macAddress The MacAddress for this entry
      */
-    void SetMacAddress (Address macAddress);
+    void SetMacAddress(Address macAddress);
     /**
      * \param destination The Ipv4Address for this entry
      */
-    void SetIpv4Address (Ipv4Address destination);
+    void SetIpv4Address(Ipv4Address destination);
     /**
      * \return True if this entry has timed out; false otherwise.
      *
      * This function returns true if the time elapsed strictly exceeds
      * the timeout value (i.e., is not less than or equal to the timeout).
      */
-    bool IsExpired (void) const;
+    bool IsExpired(void) const;
     /**
      * \returns 0 is no packet is pending, the next packet to send if
      *            packets are pending.
      */
-    Ipv4PayloadHeaderPair DequeuePending (void);
+    Ipv4PayloadHeaderPair DequeuePending(void);
     /**
      * \brief Clear the pending packet list
      */
-    void ClearPendingPacket (void);
+    void ClearPendingPacket(void);
     /**
      * \returns number of retries that have been sent for an ArpRequest
      *  in WaitReply state.
      */
-    uint32_t GetRetries (void) const;
+    uint32_t GetRetries(void) const;
     /**
      * \brief Increment the counter of number of retries for an entry
      */
-    void IncrementRetries (void);
+    void IncrementRetries(void);
     /**
      * \brief Zero the counter of number of retries for an entry
      */
-    void ClearRetries (void);
+    void ClearRetries(void);
 
     /**
      * \brief Update the entry when seeing a packet
      */
-    void UpdateSeen (void);
+    void UpdateSeen(void);
 
   private:
     /**
@@ -291,7 +291,7 @@ public:
      * \brief Returns the entry timeout
      * \returns the entry timeout
      */
-    Time GetTimeout (void) const;
+    Time GetTimeout(void) const;
 
     ArpCache* m_arp;              //!< pointer to the ARP cache owning the entry
     ArpCacheEntryState_e m_state; //!< state of the entry
@@ -312,7 +312,7 @@ private:
    */
   typedef std::map<Ipv4Address, ArpCache::Entry*>::iterator CacheI;
 
-  virtual void DoDispose (void);
+  virtual void DoDispose(void);
 
   Ptr<NetDevice> m_device;        //!< NetDevice associated with the cache
   Ptr<Ipv4Interface> m_interface; //!< Ipv4Interface associated with the cache
@@ -328,7 +328,7 @@ private:
    * ArpCache wants to check whether it must retry any Arp requests.
    * If there are no Arp requests pending, this event is not scheduled.
    */
-  void HandleWaitReplyTimeout (void);
+  void HandleWaitReplyTimeout(void);
   uint32_t m_pendingQueueSize; //!< number of packets waiting for a resolution
   Cache m_arpCache;            //!< the ARP cache
   TracedCallback<Ptr<const Packet>>

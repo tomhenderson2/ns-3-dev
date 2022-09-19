@@ -142,33 +142,33 @@ public:
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId ();
-  virtual TypeId GetInstanceTypeId () const;
-  FlowMonitor ();
+  static TypeId GetTypeId();
+  virtual TypeId GetInstanceTypeId() const;
+  FlowMonitor();
 
   /// Add a FlowClassifier to be used by the flow monitor.
   /// \param classifier the FlowClassifier
-  void AddFlowClassifier (Ptr<FlowClassifier> classifier);
+  void AddFlowClassifier(Ptr<FlowClassifier> classifier);
 
   /// Set the time, counting from the current time, from which to start monitoring flows.
   /// This method overwrites any previous calls to Start()
   /// \param time delta time to start
-  void Start (const Time& time);
+  void Start(const Time& time);
   /// Set the time, counting from the current time, from which to stop monitoring flows.
   /// This method overwrites any previous calls to Stop()
   /// \param time delta time to stop
-  void Stop (const Time& time);
+  void Stop(const Time& time);
   /// Begin monitoring flows *right now*
-  void StartRightNow ();
+  void StartRightNow();
   /// End monitoring flows *right now*
-  void StopRightNow ();
+  void StopRightNow();
 
   // --- methods to be used by the FlowMonitorProbe's only ---
   /// Register a new FlowProbe that will begin monitoring and report
   /// events to this monitor.  This method is normally only used by
   /// FlowProbe implementations.
   /// \param probe the probe to add
-  void AddProbe (Ptr<FlowProbe> probe);
+  void AddProbe(Ptr<FlowProbe> probe);
 
   /// FlowProbe implementations are supposed to call this method to
   /// report that a new packet was transmitted (but keep in mind the
@@ -178,26 +178,30 @@ public:
   /// \param flowId flow identification
   /// \param packetId Packet ID
   /// \param packetSize packet size
-  void
-  ReportFirstTx (Ptr<FlowProbe> probe, FlowId flowId, FlowPacketId packetId, uint32_t packetSize);
+  void ReportFirstTx(Ptr<FlowProbe> probe,
+                     FlowId flowId,
+                     FlowPacketId packetId,
+                     uint32_t packetSize);
   /// FlowProbe implementations are supposed to call this method to
   /// report that a known packet is being forwarded.
   /// \param probe the reporting probe
   /// \param flowId flow identification
   /// \param packetId Packet ID
   /// \param packetSize packet size
-  void ReportForwarding (Ptr<FlowProbe> probe,
-                         FlowId flowId,
-                         FlowPacketId packetId,
-                         uint32_t packetSize);
+  void ReportForwarding(Ptr<FlowProbe> probe,
+                        FlowId flowId,
+                        FlowPacketId packetId,
+                        uint32_t packetSize);
   /// FlowProbe implementations are supposed to call this method to
   /// report that a known packet is being received.
   /// \param probe the reporting probe
   /// \param flowId flow identification
   /// \param packetId Packet ID
   /// \param packetSize packet size
-  void
-  ReportLastRx (Ptr<FlowProbe> probe, FlowId flowId, FlowPacketId packetId, uint32_t packetSize);
+  void ReportLastRx(Ptr<FlowProbe> probe,
+                    FlowId flowId,
+                    FlowPacketId packetId,
+                    uint32_t packetSize);
   /// FlowProbe implementations are supposed to call this method to
   /// report that a known packet is being dropped due to some reason.
   /// \param probe the reporting probe
@@ -205,20 +209,20 @@ public:
   /// \param packetId Packet ID
   /// \param packetSize packet size
   /// \param reasonCode drop reason code
-  void ReportDrop (Ptr<FlowProbe> probe,
-                   FlowId flowId,
-                   FlowPacketId packetId,
-                   uint32_t packetSize,
-                   uint32_t reasonCode);
+  void ReportDrop(Ptr<FlowProbe> probe,
+                  FlowId flowId,
+                  FlowPacketId packetId,
+                  uint32_t packetSize,
+                  uint32_t reasonCode);
 
   /// Check right now for packets that appear to be lost
-  void CheckForLostPackets ();
+  void CheckForLostPackets();
 
   /// Check right now for packets that appear to be lost, considering
   /// packets as lost if not seen in the network for a time larger
   /// than maxDelay
   /// \param maxDelay the max delay for a packet
-  void CheckForLostPackets (Time maxDelay);
+  void CheckForLostPackets(Time maxDelay);
 
   // --- methods to get the results ---
 
@@ -240,38 +244,38 @@ public:
   /// CheckForLostPackets() to make sure all possibly lost packets are
   /// accounted for.
   /// \returns the flows statistics
-  const FlowStatsContainer& GetFlowStats () const;
+  const FlowStatsContainer& GetFlowStats() const;
 
   /// Get a list of all FlowProbe's associated with this FlowMonitor
   /// \returns a list of all the probes
-  const FlowProbeContainer& GetAllProbes () const;
+  const FlowProbeContainer& GetAllProbes() const;
 
   /// Serializes the results to an std::ostream in XML format
   /// \param os the output stream
   /// \param indent number of spaces to use as base indentation level
   /// \param enableHistograms if true, include also the histograms in the output
   /// \param enableProbes if true, include also the per-probe/flow pair statistics in the output
-  void SerializeToXmlStream (std::ostream& os,
-                             uint16_t indent,
-                             bool enableHistograms,
-                             bool enableProbes);
+  void SerializeToXmlStream(std::ostream& os,
+                            uint16_t indent,
+                            bool enableHistograms,
+                            bool enableProbes);
 
   /// Same as SerializeToXmlStream, but returns the output as a std::string
   /// \param indent number of spaces to use as base indentation level
   /// \param enableHistograms if true, include also the histograms in the output
   /// \param enableProbes if true, include also the per-probe/flow pair statistics in the output
   /// \return the XML output as string
-  std::string SerializeToXmlString (uint16_t indent, bool enableHistograms, bool enableProbes);
+  std::string SerializeToXmlString(uint16_t indent, bool enableHistograms, bool enableProbes);
 
   /// Same as SerializeToXmlStream, but writes to a file instead
   /// \param fileName name or path of the output file that will be created
   /// \param enableHistograms if true, include also the histograms in the output
   /// \param enableProbes if true, include also the per-probe/flow pair statistics in the output
-  void SerializeToXmlFile (std::string fileName, bool enableHistograms, bool enableProbes);
+  void SerializeToXmlFile(std::string fileName, bool enableHistograms, bool enableProbes);
 
 protected:
-  virtual void NotifyConstructionCompleted ();
-  virtual void DoDispose (void);
+  virtual void NotifyConstructionCompleted();
+  virtual void DoDispose(void);
 
 private:
   /// Structure to represent a single tracked packet data
@@ -306,10 +310,10 @@ private:
   /// Get the stats for a given flow
   /// \param flowId the Flow identification
   /// \returns the stats of the flow
-  FlowStats& GetStatsForFlow (FlowId flowId);
+  FlowStats& GetStatsForFlow(FlowId flowId);
 
   /// Periodic function to check for lost packets and prune statistics
-  void PeriodicCheckForLostPackets ();
+  void PeriodicCheckForLostPackets();
 };
 
 } // namespace ns3

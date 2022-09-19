@@ -56,24 +56,24 @@ namespace ns3
 class SNRToBlockErrorRateManager
 {
 public:
-  SNRToBlockErrorRateManager ();
-  ~SNRToBlockErrorRateManager (void);
+  SNRToBlockErrorRateManager();
+  ~SNRToBlockErrorRateManager(void);
   /**
    * \brief Set the path of the repository containing the traces
    * \param traceFilePath the path to the repository.
    */
-  void SetTraceFilePath (char* traceFilePath);
+  void SetTraceFilePath(char* traceFilePath);
   /**
    * \return the path to the repository containing the traces.
    */
-  std::string GetTraceFilePath (void);
+  std::string GetTraceFilePath(void);
   /**
    * \brief returns the Block Error Rate for a given modulation and SNR value
    * \param SNR the SNR value
    * \param modulation one of the seven MCS
    * \return the Block Error Rate
    */
-  double GetBlockErrorRate (double SNR, uint8_t modulation);
+  double GetBlockErrorRate(double SNR, uint8_t modulation);
   SNRToBlockErrorRateRecord*
   /**
    * \brief returns a record of type SNRToBlockErrorRateRecord corresponding to a given modulation
@@ -87,24 +87,24 @@ public:
    * default-traces.h file
    */
 
-  void LoadTraces (void);
+  void LoadTraces(void);
   /**
    * \brief Loads the default traces from default-traces.h file
    */
-  void LoadDefaultTraces (void);
+  void LoadDefaultTraces(void);
   /**
    * \brief Reloads the trace
    */
-  void ReLoadTraces (void);
+  void ReLoadTraces(void);
   /**
    * \brief If activate loss is called with false, all the returned BlcER will be 0 (no losses)
    * \param loss true to activates losses
    */
-  void ActivateLoss (bool loss);
+  void ActivateLoss(bool loss);
 
 private:
   /// Clear records function
-  void ClearRecords (void);
+  void ClearRecords(void);
   uint8_t m_activateLoss;      ///< activate loss
   std::string m_traceFilePath; ///< trace file path
 

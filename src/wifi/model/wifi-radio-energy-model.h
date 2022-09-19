@@ -49,41 +49,41 @@ public:
    */
   typedef Callback<void, double> UpdateTxCurrentCallback;
 
-  WifiRadioEnergyModelPhyListener ();
-  virtual ~WifiRadioEnergyModelPhyListener ();
+  WifiRadioEnergyModelPhyListener();
+  virtual ~WifiRadioEnergyModelPhyListener();
 
   /**
    * \brief Sets the change state callback. Used by helper class.
    *
    * \param callback Change state callback.
    */
-  void SetChangeStateCallback (DeviceEnergyModel::ChangeStateCallback callback);
+  void SetChangeStateCallback(DeviceEnergyModel::ChangeStateCallback callback);
 
   /**
    * \brief Sets the update TX current callback.
    *
    * \param callback Update TX current callback.
    */
-  void SetUpdateTxCurrentCallback (UpdateTxCurrentCallback callback);
+  void SetUpdateTxCurrentCallback(UpdateTxCurrentCallback callback);
 
-  void NotifyRxStart (Time duration) override;
-  void NotifyRxEndOk (void) override;
-  void NotifyRxEndError (void) override;
-  void NotifyTxStart (Time duration, double txPowerDbm) override;
-  void NotifyCcaBusyStart (Time duration,
-                           WifiChannelListType channelType,
-                           const std::vector<Time>& per20MhzDurations) override;
-  void NotifySwitchingStart (Time duration) override;
-  void NotifySleep (void) override;
-  void NotifyOff (void) override;
-  void NotifyWakeup (void) override;
-  void NotifyOn (void) override;
+  void NotifyRxStart(Time duration) override;
+  void NotifyRxEndOk(void) override;
+  void NotifyRxEndError(void) override;
+  void NotifyTxStart(Time duration, double txPowerDbm) override;
+  void NotifyCcaBusyStart(Time duration,
+                          WifiChannelListType channelType,
+                          const std::vector<Time>& per20MhzDurations) override;
+  void NotifySwitchingStart(Time duration) override;
+  void NotifySleep(void) override;
+  void NotifyOff(void) override;
+  void NotifyWakeup(void) override;
+  void NotifyOn(void) override;
 
 private:
   /**
    * A helper function that makes scheduling m_changeStateCallback possible.
    */
-  void SwitchToIdle (void);
+  void SwitchToIdle(void);
 
   /**
    * Change state callback used to notify the WifiRadioEnergyModel of a state
@@ -166,9 +166,9 @@ public:
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
-  WifiRadioEnergyModel ();
-  virtual ~WifiRadioEnergyModel ();
+  static TypeId GetTypeId(void);
+  WifiRadioEnergyModel();
+  virtual ~WifiRadioEnergyModel();
 
   /**
    * \brief Sets pointer to EnergySouce installed on node.
@@ -177,14 +177,14 @@ public:
    *
    * Implements DeviceEnergyModel::SetEnergySource.
    */
-  void SetEnergySource (const Ptr<EnergySource> source);
+  void SetEnergySource(const Ptr<EnergySource> source);
 
   /**
    * \returns Total energy consumption of the wifi device in watts.
    *
    * Implements DeviceEnergyModel::GetTotalEnergyConsumption.
    */
-  double GetTotalEnergyConsumption (void) const;
+  double GetTotalEnergyConsumption(void) const;
 
   // Setter & getters for state power consumption.
   /**
@@ -192,97 +192,97 @@ public:
    *
    * \returns idle current of the wifi device.
    */
-  double GetIdleCurrentA (void) const;
+  double GetIdleCurrentA(void) const;
   /**
    * \brief Sets idle current in Amperes.
    *
    * \param idleCurrentA the idle current
    */
-  void SetIdleCurrentA (double idleCurrentA);
+  void SetIdleCurrentA(double idleCurrentA);
   /**
    * \brief Gets CCA busy current in Amperes.
    *
    * \returns CCA Busy current of the wifi device.
    */
-  double GetCcaBusyCurrentA (void) const;
+  double GetCcaBusyCurrentA(void) const;
   /**
    * \brief Sets CCA busy current in Amperes.
    *
    * \param ccaBusyCurrentA the CCA busy current
    */
-  void SetCcaBusyCurrentA (double ccaBusyCurrentA);
+  void SetCcaBusyCurrentA(double ccaBusyCurrentA);
   /**
    * \brief Gets transmit current in Amperes.
    *
    * \returns transmit current of the wifi device.
    */
-  double GetTxCurrentA (void) const;
+  double GetTxCurrentA(void) const;
   /**
    * \brief Sets transmit current in Amperes.
    *
    * \param txCurrentA the transmit current
    */
-  void SetTxCurrentA (double txCurrentA);
+  void SetTxCurrentA(double txCurrentA);
   /**
    * \brief Gets receive current in Amperes.
    *
    * \returns receive current of the wifi device.
    */
-  double GetRxCurrentA (void) const;
+  double GetRxCurrentA(void) const;
   /**
    * \brief Sets receive current in Amperes.
    *
    * \param rxCurrentA the receive current
    */
-  void SetRxCurrentA (double rxCurrentA);
+  void SetRxCurrentA(double rxCurrentA);
   /**
    * \brief Gets switching current in Amperes.
    *
    * \returns switching current of the wifi device.
    */
-  double GetSwitchingCurrentA (void) const;
+  double GetSwitchingCurrentA(void) const;
   /**
    * \brief Sets switching current in Amperes.
    *
    * \param switchingCurrentA the switching current
    */
-  void SetSwitchingCurrentA (double switchingCurrentA);
+  void SetSwitchingCurrentA(double switchingCurrentA);
   /**
    * \brief Gets sleep current in Amperes.
    *
    * \returns sleep current of the wifi device.
    */
-  double GetSleepCurrentA (void) const;
+  double GetSleepCurrentA(void) const;
   /**
    * \brief Sets sleep current in Amperes.
    *
    * \param sleepCurrentA the sleep current
    */
-  void SetSleepCurrentA (double sleepCurrentA);
+  void SetSleepCurrentA(double sleepCurrentA);
 
   /**
    * \returns Current state.
    */
-  WifiPhyState GetCurrentState (void) const;
+  WifiPhyState GetCurrentState(void) const;
 
   /**
    * \param callback Callback function.
    *
    * Sets callback for energy depletion handling.
    */
-  void SetEnergyDepletionCallback (WifiRadioEnergyDepletionCallback callback);
+  void SetEnergyDepletionCallback(WifiRadioEnergyDepletionCallback callback);
 
   /**
    * \param callback Callback function.
    *
    * Sets callback for energy recharged handling.
    */
-  void SetEnergyRechargedCallback (WifiRadioEnergyRechargedCallback callback);
+  void SetEnergyRechargedCallback(WifiRadioEnergyRechargedCallback callback);
 
   /**
    * \param model the model used to compute the wifi TX current.
    */
-  void SetTxCurrentModel (const Ptr<WifiTxCurrentModel> model);
+  void SetTxCurrentModel(const Ptr<WifiTxCurrentModel> model);
 
   /**
    * \brief Calls the CalcTxCurrent method of the TX current model to
@@ -290,7 +290,7 @@ public:
    *
    * \param txPowerDbm the nominal TX power in dBm
    */
-  void SetTxCurrentFromModel (double txPowerDbm);
+  void SetTxCurrentFromModel(double txPowerDbm);
 
   /**
    * \brief Changes state of the WifiRadioEnergyMode.
@@ -299,56 +299,56 @@ public:
    *
    * Implements DeviceEnergyModel::ChangeState.
    */
-  void ChangeState (int newState);
+  void ChangeState(int newState);
 
   /**
    * \param state the wifi state
    *
    * \returns the time the radio can stay in that state based on the remaining energy.
    */
-  Time GetMaximumTimeInState (int state) const;
+  Time GetMaximumTimeInState(int state) const;
 
   /**
    * \brief Handles energy depletion.
    *
    * Implements DeviceEnergyModel::HandleEnergyDepletion
    */
-  void HandleEnergyDepletion (void);
+  void HandleEnergyDepletion(void);
 
   /**
    * \brief Handles energy recharged.
    *
    * Implements DeviceEnergyModel::HandleEnergyRecharged
    */
-  void HandleEnergyRecharged (void);
+  void HandleEnergyRecharged(void);
 
   /**
    * \brief Handles energy changed.
    *
    * Implements DeviceEnergyModel::HandleEnergyChanged
    */
-  void HandleEnergyChanged (void);
+  void HandleEnergyChanged(void);
 
   /**
    * \returns Pointer to the PHY listener.
    */
-  WifiRadioEnergyModelPhyListener* GetPhyListener (void);
+  WifiRadioEnergyModelPhyListener* GetPhyListener(void);
 
 private:
-  void DoDispose (void);
+  void DoDispose(void);
 
   /**
    * \param state the wifi state
    * \returns draw of device in Amperes, at given state.
    */
-  double GetStateA (int state) const;
+  double GetStateA(int state) const;
 
   /**
    * \returns Current draw of device in Amperes, at current state.
    *
    * Implements DeviceEnergyModel::GetCurrentA.
    */
-  double DoGetCurrentA (void) const;
+  double DoGetCurrentA(void) const;
 
   /**
    * \param state New state the radio device is currently in.
@@ -356,7 +356,7 @@ private:
    * Sets current state. This function is private so that only the energy model
    * can change its own state.
    */
-  void SetWifiRadioState (const WifiPhyState state);
+  void SetWifiRadioState(const WifiPhyState state);
 
   Ptr<EnergySource> m_source; ///< energy source
 

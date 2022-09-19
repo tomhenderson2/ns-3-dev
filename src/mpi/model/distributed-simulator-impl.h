@@ -44,11 +44,11 @@ namespace ns3
 class LbtsMessage
 {
 public:
-  LbtsMessage ()
-      : m_txCount (0),
-        m_rxCount (0),
-        m_myId (0),
-        m_isFinished (false)
+  LbtsMessage()
+      : m_txCount(0),
+        m_rxCount(0),
+        m_myId(0),
+        m_isFinished(false)
   {
   }
 
@@ -59,37 +59,37 @@ public:
    * \param isFinished whether message is finished
    * \param t smallest time
    */
-  LbtsMessage (uint32_t rxc, uint32_t txc, uint32_t id, bool isFinished, const Time& t)
-      : m_txCount (txc),
-        m_rxCount (rxc),
-        m_myId (id),
-        m_smallestTime (t),
-        m_isFinished (isFinished)
+  LbtsMessage(uint32_t rxc, uint32_t txc, uint32_t id, bool isFinished, const Time& t)
+      : m_txCount(txc),
+        m_rxCount(rxc),
+        m_myId(id),
+        m_smallestTime(t),
+        m_isFinished(isFinished)
   {
   }
 
-  ~LbtsMessage ();
+  ~LbtsMessage();
 
   /**
    * \return smallest time
    */
-  Time GetSmallestTime ();
+  Time GetSmallestTime();
   /**
    * \return transmitted count
    */
-  uint32_t GetTxCount ();
+  uint32_t GetTxCount();
   /**
    * \return received count
    */
-  uint32_t GetRxCount ();
+  uint32_t GetRxCount();
   /**
    * \return id which corresponds to mpi rank
    */
-  uint32_t GetMyId ();
+  uint32_t GetMyId();
   /**
    * \return true if system is finished
    */
-  bool IsFinished ();
+  bool IsFinished();
 
 private:
   uint32_t m_txCount;  /**< Count of transmitted messages. */
@@ -112,33 +112,33 @@ public:
    *  Register this type.
    *  \return The object TypeId.
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
   /** Default constructor. */
-  DistributedSimulatorImpl ();
+  DistributedSimulatorImpl();
   /** Destructor. */
-  ~DistributedSimulatorImpl ();
+  ~DistributedSimulatorImpl();
 
   // virtual from SimulatorImpl
-  virtual void Destroy ();
-  virtual bool IsFinished (void) const;
-  virtual void Stop (void);
-  virtual void Stop (const Time& delay);
-  virtual EventId Schedule (const Time& delay, EventImpl* event);
-  virtual void ScheduleWithContext (uint32_t context, const Time& delay, EventImpl* event);
-  virtual EventId ScheduleNow (EventImpl* event);
-  virtual EventId ScheduleDestroy (EventImpl* event);
-  virtual void Remove (const EventId& id);
-  virtual void Cancel (const EventId& id);
-  virtual bool IsExpired (const EventId& id) const;
-  virtual void Run (void);
-  virtual Time Now (void) const;
-  virtual Time GetDelayLeft (const EventId& id) const;
-  virtual Time GetMaximumSimulationTime (void) const;
-  virtual void SetScheduler (ObjectFactory schedulerFactory);
-  virtual uint32_t GetSystemId (void) const;
-  virtual uint32_t GetContext (void) const;
-  virtual uint64_t GetEventCount (void) const;
+  virtual void Destroy();
+  virtual bool IsFinished(void) const;
+  virtual void Stop(void);
+  virtual void Stop(const Time& delay);
+  virtual EventId Schedule(const Time& delay, EventImpl* event);
+  virtual void ScheduleWithContext(uint32_t context, const Time& delay, EventImpl* event);
+  virtual EventId ScheduleNow(EventImpl* event);
+  virtual EventId ScheduleDestroy(EventImpl* event);
+  virtual void Remove(const EventId& id);
+  virtual void Cancel(const EventId& id);
+  virtual bool IsExpired(const EventId& id) const;
+  virtual void Run(void);
+  virtual Time Now(void) const;
+  virtual Time GetDelayLeft(const EventId& id) const;
+  virtual Time GetMaximumSimulationTime(void) const;
+  virtual void SetScheduler(ObjectFactory schedulerFactory);
+  virtual uint32_t GetSystemId(void) const;
+  virtual uint32_t GetContext(void) const;
+  virtual uint64_t GetEventCount(void) const;
 
   /**
    * Add additional bound to lookahead constraints.
@@ -153,11 +153,11 @@ public:
    *
    * \param [in] lookAhead The maximum lookahead; must be > 0.
    */
-  virtual void BoundLookAhead (const Time lookAhead);
+  virtual void BoundLookAhead(const Time lookAhead);
 
 private:
   // Inherited from Object
-  virtual void DoDispose (void);
+  virtual void DoDispose(void);
 
   /**
    * Calculate lookahead constraint based on network latency.
@@ -167,17 +167,17 @@ private:
    * user may impose additional constraints on lookahead
    * using the ConstrainLookAhead() method.
    */
-  void CalculateLookAhead (void);
+  void CalculateLookAhead(void);
   /**
    * Check if this rank is finished.  It's finished when there are
    * no more events or stop has been requested.
    *
    * \returns \c true when this rank is finished.
    */
-  bool IsLocalFinished (void) const;
+  bool IsLocalFinished(void) const;
 
   /** Process the next event. */
-  void ProcessOneEvent (void);
+  void ProcessOneEvent(void);
   /**
    * Get the timestep of the next event.
    *
@@ -185,13 +185,13 @@ private:
    *
    * \return The next event timestep.
    */
-  uint64_t NextTs (void) const;
+  uint64_t NextTs(void) const;
   /**
    * Get the time of the next event, as returned by NextTs().
    *
    * \return The next event time stamp.
    */
-  Time Next (void) const;
+  Time Next(void) const;
 
   /** Container type for the events to run at Simulator::Destroy(). */
   typedef std::list<EventId> DestroyEvents;

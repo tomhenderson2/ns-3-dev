@@ -37,7 +37,7 @@ using namespace ns3;
 class LteUplinkSinrTestSuite : public TestSuite
 {
 public:
-  LteUplinkSinrTestSuite ();
+  LteUplinkSinrTestSuite();
 };
 
 /**
@@ -59,14 +59,14 @@ public:
    * \param sinr the SINR
    * \param name the reference name
    */
-  LteUplinkDataSinrTestCase (Ptr<SpectrumValue> sv1,
-                             Ptr<SpectrumValue> sv2,
-                             Ptr<SpectrumValue> sinr,
-                             std::string name);
-  virtual ~LteUplinkDataSinrTestCase ();
+  LteUplinkDataSinrTestCase(Ptr<SpectrumValue> sv1,
+                            Ptr<SpectrumValue> sv2,
+                            Ptr<SpectrumValue> sinr,
+                            std::string name);
+  virtual ~LteUplinkDataSinrTestCase();
 
 private:
-  virtual void DoRun (void);
+  virtual void DoRun(void);
 
   Ptr<SpectrumValue> m_sv1;          ///< the spectrum value #1
   Ptr<SpectrumValue> m_sv2;          ///< the spectrum value #2
@@ -96,21 +96,21 @@ public:
    * \param sinr the SINR
    * \param name the reference name
    */
-  LteUplinkSrsSinrTestCase (Ptr<SpectrumValue> sv1,
-                            Ptr<SpectrumValue> sv2,
-                            Ptr<SpectrumValue> sinr,
-                            std::string name);
-  virtual ~LteUplinkSrsSinrTestCase ();
+  LteUplinkSrsSinrTestCase(Ptr<SpectrumValue> sv1,
+                           Ptr<SpectrumValue> sv2,
+                           Ptr<SpectrumValue> sinr,
+                           std::string name);
+  virtual ~LteUplinkSrsSinrTestCase();
 
   /**
    * Callback to be connected to an LteChunkProcessor to collect the reported SINR
    *
    * \param sinr
    */
-  void ReportSinr (const SpectrumValue& sinr);
+  void ReportSinr(const SpectrumValue& sinr);
 
 private:
-  virtual void DoRun (void);
+  virtual void DoRun(void);
 
   Ptr<SpectrumValue> m_sv1;      ///< the spectrum value #1
   Ptr<SpectrumValue> m_sv2;      ///< the spectrum value #2

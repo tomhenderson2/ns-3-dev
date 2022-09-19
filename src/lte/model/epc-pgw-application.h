@@ -56,8 +56,8 @@ public:
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
-  virtual void DoDispose ();
+  static TypeId GetTypeId(void);
+  virtual void DoDispose();
 
   /**
    * Constructor that binds the tap device to the callback methods.
@@ -69,13 +69,13 @@ public:
    * \param s5uSocket socket used to send GTP-U packets to the peer SGW
    * \param s5cSocket socket used to send GTP-C packets to the peer SGW
    */
-  EpcPgwApplication (const Ptr<VirtualNetDevice> tunDevice,
-                     Ipv4Address s5Addr,
-                     const Ptr<Socket> s5uSocket,
-                     const Ptr<Socket> s5cSocket);
+  EpcPgwApplication(const Ptr<VirtualNetDevice> tunDevice,
+                    Ipv4Address s5Addr,
+                    const Ptr<Socket> s5uSocket,
+                    const Ptr<Socket> s5cSocket);
 
   /** Destructor */
-  virtual ~EpcPgwApplication (void);
+  virtual ~EpcPgwApplication(void);
 
   /**
    * Method to be assigned to the callback of the SGi TUN VirtualNetDevice.
@@ -89,10 +89,10 @@ public:
    * \param protocolNumber
    * \return true always
    */
-  bool RecvFromTunDevice (Ptr<Packet> packet,
-                          const Address& source,
-                          const Address& dest,
-                          uint16_t protocolNumber);
+  bool RecvFromTunDevice(Ptr<Packet> packet,
+                         const Address& source,
+                         const Address& dest,
+                         uint16_t protocolNumber);
 
   /**
    * Method to be assigned to the receiver callback of the S5-U socket.
@@ -101,7 +101,7 @@ public:
    *
    * \param socket pointer to the S5-U socket
    */
-  void RecvFromS5uSocket (Ptr<Socket> socket);
+  void RecvFromS5uSocket(Ptr<Socket> socket);
 
   /**
    * Method to be assigned to the receiver callback of the S5-C socket.
@@ -109,7 +109,7 @@ public:
    *
    * \param socket pointer to the S5-C socket
    */
-  void RecvFromS5cSocket (Ptr<Socket> socket);
+  void RecvFromS5cSocket(Ptr<Socket> socket);
 
   /**
    * Send a data packet to the internet via the SGi interface of the PGW
@@ -117,7 +117,7 @@ public:
    * \param packet packet to be sent
    * \param teid the Tunnel Enpoint Identifier
    */
-  void SendToTunDevice (Ptr<Packet> packet, uint32_t teid);
+  void SendToTunDevice(Ptr<Packet> packet, uint32_t teid);
 
   /**
    * Send a data packet to the SGW via the S5-U interface
@@ -126,21 +126,21 @@ public:
    * \param sgwS5uAddress the address of the SGW
    * \param teid the Tunnel Enpoint IDentifier
    */
-  void SendToS5uSocket (Ptr<Packet> packet, Ipv4Address sgwS5uAddress, uint32_t teid);
+  void SendToS5uSocket(Ptr<Packet> packet, Ipv4Address sgwS5uAddress, uint32_t teid);
 
   /**
    * Let the PGW be aware of a new SGW
    *
    * \param sgwS5Addr the address of the SGW S5 interface
    */
-  void AddSgw (Ipv4Address sgwS5Addr);
+  void AddSgw(Ipv4Address sgwS5Addr);
 
   /**
    * Let the PGW be aware of a new UE
    *
    * \param imsi the unique identifier of the UE
    */
-  void AddUe (uint64_t imsi);
+  void AddUe(uint64_t imsi);
 
   /**
    * Set the address of a previously added UE
@@ -148,7 +148,7 @@ public:
    * \param imsi the unique identifier of the UE
    * \param ueAddr the IPv4 address of the UE
    */
-  void SetUeAddress (uint64_t imsi, Ipv4Address ueAddr);
+  void SetUeAddress(uint64_t imsi, Ipv4Address ueAddr);
 
   /**
    * set the address of a previously added UE
@@ -156,39 +156,39 @@ public:
    * \param imsi the unique identifier of the UE
    * \param ueAddr the IPv6 address of the UE
    */
-  void SetUeAddress6 (uint64_t imsi, Ipv6Address ueAddr);
+  void SetUeAddress6(uint64_t imsi, Ipv6Address ueAddr);
 
   /**
    * TracedCallback signature for data Packet reception event.
    *
    * \param [in] packet The data packet sent from the internet.
    */
-  typedef void (*RxTracedCallback) (Ptr<Packet> packet);
+  typedef void (*RxTracedCallback)(Ptr<Packet> packet);
 
 private:
   /**
    * Process Create Session Request message
    * \param packet GTPv2-C Create Session Request message
    */
-  void DoRecvCreateSessionRequest (Ptr<Packet> packet);
+  void DoRecvCreateSessionRequest(Ptr<Packet> packet);
 
   /**
    * Process Modify Bearer Request message
    * \param packet GTPv2-C Modify Bearer Request message
    */
-  void DoRecvModifyBearerRequest (Ptr<Packet> packet);
+  void DoRecvModifyBearerRequest(Ptr<Packet> packet);
 
   /**
    * Process Delete Bearer Command message
    * \param packet GTPv2-C Delete Bearer Command message
    */
-  void DoRecvDeleteBearerCommand (Ptr<Packet> packet);
+  void DoRecvDeleteBearerCommand(Ptr<Packet> packet);
 
   /**
    * Process Delete Bearer Response message
    * \param packet GTPv2-C Delete Bearer Response message
    */
-  void DoRecvDeleteBearerResponse (Ptr<Packet> packet);
+  void DoRecvDeleteBearerResponse(Ptr<Packet> packet);
 
   /**
    * store info for each UE connected to this PGW
@@ -196,7 +196,7 @@ private:
   class UeInfo : public SimpleRefCount<UeInfo>
   {
   public:
-    UeInfo ();
+    UeInfo();
 
     /**
      * Add a bearer for this UE on PGW side
@@ -205,14 +205,14 @@ private:
      * \param teid  the TEID of the new bearer
      * \param tft the Traffic Flow Template of the new bearer to be added
      */
-    void AddBearer (uint8_t bearerId, uint32_t teid, Ptr<EpcTft> tft);
+    void AddBearer(uint8_t bearerId, uint32_t teid, Ptr<EpcTft> tft);
 
     /**
      * Delete context of bearer for this UE on PGW side
      *
      * \param bearerId the ID of the EPS Bearer whose contexts is to be removed
      */
-    void RemoveBearer (uint8_t bearerId);
+    void RemoveBearer(uint8_t bearerId);
 
     /**
      * Classify the packet according to TFTs of this UE
@@ -225,49 +225,49 @@ private:
      * among all the bearers of this UE;  returns 0 if no bearers
      * matches with the previously declared TFTs
      */
-    uint32_t Classify (Ptr<Packet> p, uint16_t protocolNumber);
+    uint32_t Classify(Ptr<Packet> p, uint16_t protocolNumber);
 
     /**
      * Get the address of the SGW to which the UE is connected
      *
      * \return the address of the SGW
      */
-    Ipv4Address GetSgwAddr ();
+    Ipv4Address GetSgwAddr();
 
     /**
      * Set the address of the eNB to which the UE is connected
      *
      * \param addr the address of the SGW
      */
-    void SetSgwAddr (Ipv4Address addr);
+    void SetSgwAddr(Ipv4Address addr);
 
     /**
      * Get the IPv4 address of the UE
      *
      * \return the IPv4 address of the UE
      */
-    Ipv4Address GetUeAddr ();
+    Ipv4Address GetUeAddr();
 
     /**
      * Set the IPv4 address of the UE
      *
      * \param addr the IPv4 address of the UE
      */
-    void SetUeAddr (Ipv4Address addr);
+    void SetUeAddr(Ipv4Address addr);
 
     /**
      * Get the IPv6 address of the UE
      *
      * \return the IPv6 address of the UE
      */
-    Ipv6Address GetUeAddr6 ();
+    Ipv6Address GetUeAddr6();
 
     /**
      * Set the IPv6 address of the UE
      *
      * \param addr the IPv6 address of the UE
      */
-    void SetUeAddr6 (Ipv6Address addr);
+    void SetUeAddr6(Ipv6Address addr);
 
   private:
     Ipv4Address m_ueAddr;                            ///< UE IPv4 address

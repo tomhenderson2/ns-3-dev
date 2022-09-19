@@ -58,24 +58,24 @@ public:
    * Register this type with the TypeId system.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
 protected:
-  virtual void DoInitialize (void);
+  virtual void DoInitialize(void);
 
 private:
   /**
    * Get next position, begin moving towards it, schedule future pause event
    */
-  void BeginWalk (void);
+  void BeginWalk(void);
   /**
    * Begin current pause event, schedule future walk event
    */
-  void DoInitializePrivate (void);
-  virtual Vector DoGetPosition (void) const;
-  virtual void DoSetPosition (const Vector& position);
-  virtual Vector DoGetVelocity (void) const;
-  virtual int64_t DoAssignStreams (int64_t);
+  void DoInitializePrivate(void);
+  virtual Vector DoGetPosition(void) const;
+  virtual void DoSetPosition(const Vector& position);
+  virtual Vector DoGetVelocity(void) const;
+  virtual int64_t DoAssignStreams(int64_t);
 
   ConstantVelocityHelper m_helper;   //!< helper for velocity computations
   Ptr<PositionAllocator> m_position; //!< pointer to position allocator

@@ -23,59 +23,52 @@
 namespace ns3
 {
 
-StatusCode::StatusCode ()
+StatusCode::StatusCode()
 {
 }
 
-void
-StatusCode::SetSuccess (void)
+void StatusCode::SetSuccess(void)
 {
   m_code = 0;
 }
 
-void
-StatusCode::SetFailure (void)
+void StatusCode::SetFailure(void)
 {
   m_code = 1;
 }
 
-bool
-StatusCode::IsSuccess (void) const
+bool StatusCode::IsSuccess(void) const
 {
   return (m_code == 0);
 }
 
-uint32_t
-StatusCode::GetSerializedSize (void) const
+uint32_t StatusCode::GetSerializedSize(void) const
 {
   return 2;
 }
 
-Buffer::Iterator
-StatusCode::Serialize (Buffer::Iterator start) const
+Buffer::Iterator StatusCode::Serialize(Buffer::Iterator start) const
 {
-  start.WriteHtolsbU16 (m_code);
+  start.WriteHtolsbU16(m_code);
   return start;
 }
 
-Buffer::Iterator
-StatusCode::Deserialize (Buffer::Iterator start)
+Buffer::Iterator StatusCode::Deserialize(Buffer::Iterator start)
 {
-  m_code = start.ReadLsbtohU16 ();
+  m_code = start.ReadLsbtohU16();
   return start;
 }
 
-std::ostream&
-operator<< (std::ostream& os, const StatusCode& code)
+std::ostream& operator<<(std::ostream& os, const StatusCode& code)
 {
-  if (code.IsSuccess ())
-    {
-      os << "success";
-    }
+  if (code.IsSuccess())
+  {
+    os << "success";
+  }
   else
-    {
-      os << "failure";
-    }
+  {
+    os << "failure";
+  }
   return os;
 }
 

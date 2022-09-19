@@ -45,9 +45,9 @@ public:
    *
    * \param spectrumModel the SpectrumModel to be used
    */
-  LrWpanInterferenceHelper (Ptr<const SpectrumModel> spectrumModel);
+  LrWpanInterferenceHelper(Ptr<const SpectrumModel> spectrumModel);
 
-  ~LrWpanInterferenceHelper (void);
+  ~LrWpanInterferenceHelper(void);
 
   /**
    * Add the given signal to the set of accumulated signals. Never add the same
@@ -58,7 +58,7 @@ public:
    * \return false, if the signal was not added because the SpectrumModel of the
    * signal does not match the one of the helper, true otherwise.
    */
-  bool AddSignal (Ptr<const SpectrumValue> signal);
+  bool AddSignal(Ptr<const SpectrumValue> signal);
 
   /**
    * Remove the given signal to the set of accumulated signals.
@@ -67,38 +67,38 @@ public:
    * \return false, if the signal was not removed (because it was not added
    * before), true otherwise.
    */
-  bool RemoveSignal (Ptr<const SpectrumValue> signal);
+  bool RemoveSignal(Ptr<const SpectrumValue> signal);
 
   /**
    * Remove all currently accumulated signals.
    */
-  void ClearSignals (void);
+  void ClearSignals(void);
 
   /**
    * Get the sum of all accumulated signals.
    *
    * \return the sum of the signals
    */
-  Ptr<SpectrumValue> GetSignalPsd (void) const;
+  Ptr<SpectrumValue> GetSignalPsd(void) const;
 
   /**
    * Get the SpectrumModel used by the helper.
    *
    * \return the helpers SpectrumModel
    */
-  Ptr<const SpectrumModel> GetSpectrumModel (void) const;
+  Ptr<const SpectrumModel> GetSpectrumModel(void) const;
 
 private:
   // Disable implicit copy constructors
   /**
    * \brief Copy constructor - defined and not implemented.
    */
-  LrWpanInterferenceHelper (const LrWpanInterferenceHelper&);
+  LrWpanInterferenceHelper(const LrWpanInterferenceHelper&);
   /**
    * \brief Copy constructor - defined and not implemented.
    * \returns
    */
-  LrWpanInterferenceHelper& operator= (const LrWpanInterferenceHelper&);
+  LrWpanInterferenceHelper& operator=(const LrWpanInterferenceHelper&);
   /**
    * The helpers SpectrumModel.
    */

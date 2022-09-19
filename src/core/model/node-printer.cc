@@ -34,19 +34,18 @@
 namespace ns3
 {
 
-NS_LOG_COMPONENT_DEFINE ("NodePrinter");
+NS_LOG_COMPONENT_DEFINE("NodePrinter");
 
-void
-DefaultNodePrinter (std::ostream& os)
+void DefaultNodePrinter(std::ostream& os)
 {
-  if (Simulator::GetContext () == Simulator::NO_CONTEXT)
-    {
-      os << "-1";
-    }
+  if (Simulator::GetContext() == Simulator::NO_CONTEXT)
+  {
+    os << "-1";
+  }
   else
-    {
-      os << Simulator::GetContext ();
-    }
+  {
+    os << Simulator::GetContext();
+  }
 }
 
 } // namespace ns3

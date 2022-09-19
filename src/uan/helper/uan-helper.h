@@ -42,8 +42,8 @@ class UanChannel;
 class UanHelper
 {
 public:
-  UanHelper ();          //!< Default constructor.
-  virtual ~UanHelper (); //!< Destructor.
+  UanHelper();          //!< Default constructor.
+  virtual ~UanHelper(); //!< Destructor.
 
   /**
    * Set MAC attributes.
@@ -69,23 +69,23 @@ public:
    * All the attributes specified in this method should exist
    * in the requested mac.
    */
-  void SetMac (std::string type,
-               std::string n0 = "",
-               const AttributeValue& v0 = EmptyAttributeValue (),
-               std::string n1 = "",
-               const AttributeValue& v1 = EmptyAttributeValue (),
-               std::string n2 = "",
-               const AttributeValue& v2 = EmptyAttributeValue (),
-               std::string n3 = "",
-               const AttributeValue& v3 = EmptyAttributeValue (),
-               std::string n4 = "",
-               const AttributeValue& v4 = EmptyAttributeValue (),
-               std::string n5 = "",
-               const AttributeValue& v5 = EmptyAttributeValue (),
-               std::string n6 = "",
-               const AttributeValue& v6 = EmptyAttributeValue (),
-               std::string n7 = "",
-               const AttributeValue& v7 = EmptyAttributeValue ());
+  void SetMac(std::string type,
+              std::string n0 = "",
+              const AttributeValue& v0 = EmptyAttributeValue(),
+              std::string n1 = "",
+              const AttributeValue& v1 = EmptyAttributeValue(),
+              std::string n2 = "",
+              const AttributeValue& v2 = EmptyAttributeValue(),
+              std::string n3 = "",
+              const AttributeValue& v3 = EmptyAttributeValue(),
+              std::string n4 = "",
+              const AttributeValue& v4 = EmptyAttributeValue(),
+              std::string n5 = "",
+              const AttributeValue& v5 = EmptyAttributeValue(),
+              std::string n6 = "",
+              const AttributeValue& v6 = EmptyAttributeValue(),
+              std::string n7 = "",
+              const AttributeValue& v7 = EmptyAttributeValue());
 
   /**
    * Set PHY attributes.
@@ -111,23 +111,23 @@ public:
    * All the attributes specified in this method should exist
    * in the requested Phy.
    */
-  void SetPhy (std::string phyType,
-               std::string n0 = "",
-               const AttributeValue& v0 = EmptyAttributeValue (),
-               std::string n1 = "",
-               const AttributeValue& v1 = EmptyAttributeValue (),
-               std::string n2 = "",
-               const AttributeValue& v2 = EmptyAttributeValue (),
-               std::string n3 = "",
-               const AttributeValue& v3 = EmptyAttributeValue (),
-               std::string n4 = "",
-               const AttributeValue& v4 = EmptyAttributeValue (),
-               std::string n5 = "",
-               const AttributeValue& v5 = EmptyAttributeValue (),
-               std::string n6 = "",
-               const AttributeValue& v6 = EmptyAttributeValue (),
-               std::string n7 = "",
-               const AttributeValue& v7 = EmptyAttributeValue ());
+  void SetPhy(std::string phyType,
+              std::string n0 = "",
+              const AttributeValue& v0 = EmptyAttributeValue(),
+              std::string n1 = "",
+              const AttributeValue& v1 = EmptyAttributeValue(),
+              std::string n2 = "",
+              const AttributeValue& v2 = EmptyAttributeValue(),
+              std::string n3 = "",
+              const AttributeValue& v3 = EmptyAttributeValue(),
+              std::string n4 = "",
+              const AttributeValue& v4 = EmptyAttributeValue(),
+              std::string n5 = "",
+              const AttributeValue& v5 = EmptyAttributeValue(),
+              std::string n6 = "",
+              const AttributeValue& v6 = EmptyAttributeValue(),
+              std::string n7 = "",
+              const AttributeValue& v7 = EmptyAttributeValue());
 
   /**
    * Set the transducer attributes.
@@ -153,23 +153,23 @@ public:
    * All the attributes specified in this method should exist
    * in the requested transducer.
    */
-  void SetTransducer (std::string type,
-                      std::string n0 = "",
-                      const AttributeValue& v0 = EmptyAttributeValue (),
-                      std::string n1 = "",
-                      const AttributeValue& v1 = EmptyAttributeValue (),
-                      std::string n2 = "",
-                      const AttributeValue& v2 = EmptyAttributeValue (),
-                      std::string n3 = "",
-                      const AttributeValue& v3 = EmptyAttributeValue (),
-                      std::string n4 = "",
-                      const AttributeValue& v4 = EmptyAttributeValue (),
-                      std::string n5 = "",
-                      const AttributeValue& v5 = EmptyAttributeValue (),
-                      std::string n6 = "",
-                      const AttributeValue& v6 = EmptyAttributeValue (),
-                      std::string n7 = "",
-                      const AttributeValue& v7 = EmptyAttributeValue ());
+  void SetTransducer(std::string type,
+                     std::string n0 = "",
+                     const AttributeValue& v0 = EmptyAttributeValue(),
+                     std::string n1 = "",
+                     const AttributeValue& v1 = EmptyAttributeValue(),
+                     std::string n2 = "",
+                     const AttributeValue& v2 = EmptyAttributeValue(),
+                     std::string n3 = "",
+                     const AttributeValue& v3 = EmptyAttributeValue(),
+                     std::string n4 = "",
+                     const AttributeValue& v4 = EmptyAttributeValue(),
+                     std::string n5 = "",
+                     const AttributeValue& v5 = EmptyAttributeValue(),
+                     std::string n6 = "",
+                     const AttributeValue& v6 = EmptyAttributeValue(),
+                     std::string n7 = "",
+                     const AttributeValue& v7 = EmptyAttributeValue());
   /**
    * Enable ascii output on the specified deviceid within the
    * specified nodeid if it is of type ns3::UanNetDevice and dump
@@ -179,7 +179,7 @@ public:
    * \param nodeid The id of the node to generate ascii output for.
    * \param deviceid The id of the device to generate ascii output for.
    */
-  static void EnableAscii (std::ostream& os, uint32_t nodeid, uint32_t deviceid);
+  static void EnableAscii(std::ostream& os, uint32_t nodeid, uint32_t deviceid);
   /**
    * Enable ascii output on each device which is of the
    * ns3::UanNetDevice type and which is located in the input
@@ -189,7 +189,7 @@ public:
    * \param os Output stream.
    * \param d Device container.
    */
-  static void EnableAscii (std::ostream& os, NetDeviceContainer d);
+  static void EnableAscii(std::ostream& os, NetDeviceContainer d);
   /**
    * Enable ascii output on each device which is of the
    * ns3::UanNetDevice type and which is located in one
@@ -199,7 +199,7 @@ public:
    * \param os Output stream.
    * \param n Node container.
    */
-  static void EnableAscii (std::ostream& os, NodeContainer n);
+  static void EnableAscii(std::ostream& os, NodeContainer n);
   /**
    * Enable ascii output on each device which is of the
    * ns3::UanNetDevice type and dump that to the specified
@@ -207,7 +207,7 @@ public:
    *
    * \param os Output stream.
    */
-  static void EnableAsciiAll (std::ostream& os);
+  static void EnableAsciiAll(std::ostream& os);
 
   /**
    * This method creates a simple ns3::UanChannel (with a default
@@ -222,7 +222,7 @@ public:
    * \param c A set of nodes.
    * \return The installed netdevices.
    */
-  NetDeviceContainer Install (NodeContainer c) const;
+  NetDeviceContainer Install(NodeContainer c) const;
 
   /**
    * For each of the input nodes, a new ns3::UanNetDevice is attached
@@ -236,7 +236,7 @@ public:
    * \param channel A channel to use.
    * \return The installed netdevices.
    */
-  NetDeviceContainer Install (NodeContainer c, Ptr<UanChannel> channel) const;
+  NetDeviceContainer Install(NodeContainer c, Ptr<UanChannel> channel) const;
 
   /**
    * Create a default an stack.
@@ -254,7 +254,7 @@ public:
    * \param channel A channel to use.
    * \return The installed UanNetDevice.
    */
-  Ptr<UanNetDevice> Install (Ptr<Node> node, Ptr<UanChannel> channel) const;
+  Ptr<UanNetDevice> Install(Ptr<Node> node, Ptr<UanChannel> channel) const;
 
   /**
    * Assign a fixed random variable stream number to the random variables
@@ -267,7 +267,7 @@ public:
    * \param stream First stream index to use.
    * \return The number of stream indices assigned by this helper.
    */
-  int64_t AssignStreams (NetDeviceContainer c, int64_t stream);
+  int64_t AssignStreams(NetDeviceContainer c, int64_t stream);
 
 private:
   ObjectFactory m_device;     //!< The device.

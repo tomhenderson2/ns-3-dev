@@ -35,32 +35,32 @@ namespace ns3
 class DsssParameterSet : public WifiInformationElement
 {
 public:
-  DsssParameterSet ();
+  DsssParameterSet();
 
   // Implementations of pure virtual methods of WifiInformationElement
-  WifiInformationElementId ElementId () const override;
-  uint8_t GetInformationFieldSize () const override;
-  void SerializeInformationField (Buffer::Iterator start) const override;
-  uint8_t DeserializeInformationField (Buffer::Iterator start, uint8_t length) override;
+  WifiInformationElementId ElementId() const override;
+  uint8_t GetInformationFieldSize() const override;
+  void SerializeInformationField(Buffer::Iterator start) const override;
+  uint8_t DeserializeInformationField(Buffer::Iterator start, uint8_t length) override;
   /* This information element is a bit special in that it is only
      included if the STA does support DSSS. To support this we
      override the Serialize and GetSerializedSize methods of
      WifiInformationElement. */
-  Buffer::Iterator Serialize (Buffer::Iterator start) const override;
-  uint16_t GetSerializedSize () const override;
+  Buffer::Iterator Serialize(Buffer::Iterator start) const override;
+  uint16_t GetSerializedSize() const override;
 
   /**
    * Set DSSS supported
    * \param dsssSupported the DSSS supported indicator
    */
-  void SetDsssSupported (uint8_t dsssSupported);
+  void SetDsssSupported(uint8_t dsssSupported);
 
   /**
    * Set the Current Channel field in the DsssParameterSet information element.
    *
    * \param currentChannel the CurrentChannel field in the DsssParameterSet information element
    */
-  void SetCurrentChannel (uint8_t currentChannel);
+  void SetCurrentChannel(uint8_t currentChannel);
 
 private:
   uint8_t m_currentChannel; ///< current channel number

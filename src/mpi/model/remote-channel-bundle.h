@@ -56,19 +56,19 @@ public:
    *  Register this type.
    *  \return The object TypeId.
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
   /** Default constructor. */
-  RemoteChannelBundle ();
+  RemoteChannelBundle();
 
   /**
    * Construct and assing system Id.
    * \param [in] remoteSystemId The system id.
    */
-  RemoteChannelBundle (const uint32_t remoteSystemId);
+  RemoteChannelBundle(const uint32_t remoteSystemId);
 
   /** Destructor. */
-  ~RemoteChannelBundle ()
+  ~RemoteChannelBundle()
   {
   }
 
@@ -77,19 +77,19 @@ public:
    * \param channel to add to the bundle
    * \param delay time for the channel (usually the latency)
    */
-  void AddChannel (Ptr<Channel> channel, Time delay);
+  void AddChannel(Ptr<Channel> channel, Time delay);
 
   /**
    * Get the system Id for this side.
    * \return SystemID for remote side of this bundle
    */
-  uint32_t GetSystemId () const;
+  uint32_t GetSystemId() const;
 
   /**
    * Get the current guarantee time for this bundle.
    * \return guarantee time
    */
-  Time GetGuaranteeTime (void) const;
+  Time GetGuaranteeTime(void) const;
 
   /**
    * \param time The guarantee time.
@@ -97,13 +97,13 @@ public:
    * Set the guarantee time for the bundle.  This should be called
    * after a packet or Null Message received.
    */
-  void SetGuaranteeTime (Time time);
+  void SetGuaranteeTime(Time time);
 
   /**
    * Get the minimum delay along any channel in this bundle
    * \return The minimum delay.
    */
-  Time GetDelay (void) const;
+  Time GetDelay(void) const;
 
   /**
    * Set the event ID of the Null Message send event currently scheduled
@@ -111,19 +111,19 @@ public:
    *
    * \param [in] id The null message event id.
    */
-  void SetEventId (EventId id);
+  void SetEventId(EventId id);
 
   /**
    * Get the event ID of the Null Message send event for this bundle
    * \return The null message event id.
    */
-  EventId GetEventId (void) const;
+  EventId GetEventId(void) const;
 
   /**
    * Get the number of ns-3 channels in this bundle
    * \return The number of channels.
    */
-  std::size_t GetSize (void) const;
+  std::size_t GetSize(void) const;
 
   /**
    * \param time The delay from now when the null message should be received.
@@ -132,7 +132,7 @@ public:
    * Message will be delivered at current simulation time + the time
    * passed in.
    */
-  void Send (Time time);
+  void Send(Time time);
 
   /**
    * Output for debugging purposes.
@@ -141,7 +141,7 @@ public:
    * \param [in] bundle The bundle to print.
    * \return The stream.
    */
-  friend std::ostream& operator<< (std::ostream& out, ns3::RemoteChannelBundle& bundle);
+  friend std::ostream& operator<<(std::ostream& out, ns3::RemoteChannelBundle& bundle);
 
 private:
   /** Remote rank. */

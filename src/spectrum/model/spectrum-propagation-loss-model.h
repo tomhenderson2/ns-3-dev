@@ -43,21 +43,21 @@ struct SpectrumSignalParameters;
 class SpectrumPropagationLossModel : public Object
 {
 public:
-  SpectrumPropagationLossModel ();
-  virtual ~SpectrumPropagationLossModel ();
+  SpectrumPropagationLossModel();
+  virtual ~SpectrumPropagationLossModel();
 
   /**
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId ();
+  static TypeId GetTypeId();
 
   /**
    * Used to chain various instances of SpectrumPropagationLossModel
    *
    * @param next
    */
-  void SetNext (Ptr<SpectrumPropagationLossModel> next);
+  void SetNext(Ptr<SpectrumPropagationLossModel> next);
 
   /**
    * This method is to be called to calculate
@@ -69,12 +69,12 @@ public:
    * @return set of values Vs frequency representing the received
    * power in the same units used for the txPower parameter.
    */
-  Ptr<SpectrumValue> CalcRxPowerSpectralDensity (Ptr<const SpectrumSignalParameters> params,
-                                                 Ptr<const MobilityModel> a,
-                                                 Ptr<const MobilityModel> b) const;
+  Ptr<SpectrumValue> CalcRxPowerSpectralDensity(Ptr<const SpectrumSignalParameters> params,
+                                                Ptr<const MobilityModel> a,
+                                                Ptr<const MobilityModel> b) const;
 
 protected:
-  virtual void DoDispose ();
+  virtual void DoDispose();
 
 private:
   /**
@@ -86,10 +86,10 @@ private:
    * @return set of values Vs frequency representing the received
    * power in the same units used for the txPower parameter.
    */
-  virtual Ptr<SpectrumValue>
-  DoCalcRxPowerSpectralDensity (Ptr<const SpectrumSignalParameters> params,
-                                Ptr<const MobilityModel> a,
-                                Ptr<const MobilityModel> b) const = 0;
+  virtual Ptr<SpectrumValue> DoCalcRxPowerSpectralDensity(
+      Ptr<const SpectrumSignalParameters> params,
+      Ptr<const MobilityModel> a,
+      Ptr<const MobilityModel> b) const = 0;
 
   Ptr<SpectrumPropagationLossModel> m_next; //!< SpectrumPropagationLossModel chained to this one.
 };

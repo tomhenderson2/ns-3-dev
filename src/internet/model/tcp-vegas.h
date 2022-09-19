@@ -70,21 +70,21 @@ public:
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
   /**
    * Create an unbound tcp socket.
    */
-  TcpVegas (void);
+  TcpVegas(void);
 
   /**
    * \brief Copy constructor
    * \param sock the object to copy
    */
-  TcpVegas (const TcpVegas& sock);
-  virtual ~TcpVegas (void);
+  TcpVegas(const TcpVegas& sock);
+  virtual ~TcpVegas(void);
 
-  virtual std::string GetName () const;
+  virtual std::string GetName() const;
 
   /**
    * \brief Compute RTTs needed to execute Vegas algorithm
@@ -101,7 +101,7 @@ public:
    * \param rtt last RTT
    *
    */
-  virtual void PktsAcked (Ptr<TcpSocketState> tcb, uint32_t segmentsAcked, const Time& rtt);
+  virtual void PktsAcked(Ptr<TcpSocketState> tcb, uint32_t segmentsAcked, const Time& rtt);
 
   /**
    * \brief Enable/disable Vegas algorithm depending on the congestion state
@@ -111,8 +111,8 @@ public:
    * \param tcb internal congestion state
    * \param newState new congestion state to which the TCP is going to switch
    */
-  virtual void CongestionStateSet (Ptr<TcpSocketState> tcb,
-                                   const TcpSocketState::TcpCongState_t newState);
+  virtual void CongestionStateSet(Ptr<TcpSocketState> tcb,
+                                  const TcpSocketState::TcpCongState_t newState);
 
   /**
    * \brief Adjust cwnd following Vegas linear increase/decrease algorithm
@@ -120,7 +120,7 @@ public:
    * \param tcb internal congestion state
    * \param segmentsAcked count of segments ACKed
    */
-  virtual void IncreaseWindow (Ptr<TcpSocketState> tcb, uint32_t segmentsAcked);
+  virtual void IncreaseWindow(Ptr<TcpSocketState> tcb, uint32_t segmentsAcked);
 
   /**
    * \brief Get slow start threshold following Vegas principle
@@ -130,9 +130,9 @@ public:
    *
    * \return the slow start threshold value
    */
-  virtual uint32_t GetSsThresh (Ptr<const TcpSocketState> tcb, uint32_t bytesInFlight);
+  virtual uint32_t GetSsThresh(Ptr<const TcpSocketState> tcb, uint32_t bytesInFlight);
 
-  virtual Ptr<TcpCongestionOps> Fork ();
+  virtual Ptr<TcpCongestionOps> Fork();
 
 protected:
 private:
@@ -147,12 +147,12 @@ private:
    *
    * \param tcb internal congestion state
    */
-  void EnableVegas (Ptr<TcpSocketState> tcb);
+  void EnableVegas(Ptr<TcpSocketState> tcb);
 
   /**
    * \brief Stop taking Vegas samples
    */
-  void DisableVegas ();
+  void DisableVegas();
 
 private:
   uint32_t m_alpha;             //!< Alpha threshold, lower bound of packets in network

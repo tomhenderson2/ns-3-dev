@@ -40,7 +40,7 @@ public:
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
   /**
    * \param txVector a specific transmission vector including WifiMode
@@ -48,13 +48,13 @@ public:
    *
    * \return the SNR which corresponds to the requested BER
    */
-  double CalculateSnr (const WifiTxVector& txVector, double ber) const;
+  double CalculateSnr(const WifiTxVector& txVector, double ber) const;
 
   /**
    * \return true if the model is for AWGN channels,
    *         false otherwise
    */
-  virtual bool IsAwgn (void) const;
+  virtual bool IsAwgn(void) const;
 
   /**
    * This method returns the probability that the given 'chunk' of the
@@ -84,13 +84,13 @@ public:
    *
    * \return probability of successfully receiving the chunk
    */
-  double GetChunkSuccessRate (WifiMode mode,
-                              const WifiTxVector& txVector,
-                              double snr,
-                              uint64_t nbits,
-                              uint8_t numRxAntennas = 1,
-                              WifiPpduField field = WIFI_PPDU_FIELD_DATA,
-                              uint16_t staId = SU_STA_ID) const;
+  double GetChunkSuccessRate(WifiMode mode,
+                             const WifiTxVector& txVector,
+                             double snr,
+                             uint64_t nbits,
+                             uint8_t numRxAntennas = 1,
+                             WifiPpduField field = WIFI_PPDU_FIELD_DATA,
+                             uint16_t staId = SU_STA_ID) const;
 
   /**
    * Assign a fixed random variable stream number to the random variables
@@ -100,7 +100,7 @@ public:
    * \param stream first stream index to use
    * \return the number of stream indices assigned by this model
    */
-  virtual int64_t AssignStreams (int64_t stream);
+  virtual int64_t AssignStreams(int64_t stream);
 
 private:
   /**
@@ -116,13 +116,13 @@ private:
    *
    * \return probability of successfully receiving the chunk
    */
-  virtual double DoGetChunkSuccessRate (WifiMode mode,
-                                        const WifiTxVector& txVector,
-                                        double snr,
-                                        uint64_t nbits,
-                                        uint8_t numRxAntennas,
-                                        WifiPpduField field,
-                                        uint16_t staId) const = 0;
+  virtual double DoGetChunkSuccessRate(WifiMode mode,
+                                       const WifiTxVector& txVector,
+                                       double snr,
+                                       uint64_t nbits,
+                                       uint8_t numRxAntennas,
+                                       WifiPpduField field,
+                                       uint16_t staId) const = 0;
 };
 
 } // namespace ns3

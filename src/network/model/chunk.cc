@@ -23,21 +23,19 @@
 namespace ns3
 {
 
-NS_OBJECT_ENSURE_REGISTERED (Chunk);
+NS_OBJECT_ENSURE_REGISTERED(Chunk);
 
-TypeId
-Chunk::GetTypeId (void)
+TypeId Chunk::GetTypeId(void)
 {
-  static TypeId tid = TypeId ("ns3::Chunk").SetParent<ObjectBase> ().SetGroupName ("Network");
+  static TypeId tid = TypeId("ns3::Chunk").SetParent<ObjectBase>().SetGroupName("Network");
   return tid;
 }
 
 // This default implementation is provided for backward compatibility
 // reasons.  Subclasses should implement this method themselves.
-uint32_t
-Chunk::Deserialize (Buffer::Iterator start, Buffer::Iterator end)
+uint32_t Chunk::Deserialize(Buffer::Iterator start, Buffer::Iterator end)
 {
-  return Deserialize (start);
+  return Deserialize(start);
 }
 
 } // namespace ns3

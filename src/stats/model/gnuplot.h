@@ -43,19 +43,19 @@ public:
    * Reference-counting copy constructor.
    * \param original Original GnuPlotDataset
    */
-  GnuplotDataset (const GnuplotDataset& original);
+  GnuplotDataset(const GnuplotDataset& original);
 
   /**
    * Reference-counting destructor.
    */
-  ~GnuplotDataset ();
+  ~GnuplotDataset();
 
   /**
    * Reference-counting assignment operator.
    * \param original Right-hand side of assignment operator
    * \return Copy of original GnuplotDataset
    */
-  GnuplotDataset& operator= (const GnuplotDataset& original);
+  GnuplotDataset& operator=(const GnuplotDataset& original);
 
   /**
    * \brief Change line title.
@@ -65,19 +65,19 @@ public:
    *       escape it like this:  "First line\\nSecond line" so that
    *       it is converted to "First line\nSecond line" in the plot file.
    */
-  void SetTitle (const std::string& title);
+  void SetTitle(const std::string& title);
 
   /**
    * \brief Change extra formatting style parameters for newly created objects.
    * \param extra       extra formatting
    */
-  static void SetDefaultExtra (const std::string& extra);
+  static void SetDefaultExtra(const std::string& extra);
 
   /**
    * \brief Add extra formatting parameters to this dataset.
    * \param extra       extra formatting
    */
-  void SetExtra (const std::string& extra);
+  void SetExtra(const std::string& extra);
 
 protected:
   /// Friend because it accesses m_data and it's virtual functions directly in
@@ -98,7 +98,7 @@ protected:
    * Called by constructors of derived classes.
    * \param data the reference counted data object representing this dataset.
    */
-  GnuplotDataset (struct Data* data);
+  GnuplotDataset(struct Data* data);
 
   /**
    * Reference counted data object.
@@ -148,24 +148,24 @@ public:
    * Create an empty dataset. Usually, the dataset's title is
    * displayed in the legend box.
    */
-  Gnuplot2dDataset (const std::string& title = "Untitled");
+  Gnuplot2dDataset(const std::string& title = "Untitled");
 
   /**
    * Change default style for all newly created objects.
    * \param style the style of plotting to use for newly created datasets.
    */
-  static void SetDefaultStyle (enum Style style);
+  static void SetDefaultStyle(enum Style style);
 
   /**
    * \param style the style of plotting to use for this dataset.
    */
-  void SetStyle (enum Style style);
+  void SetStyle(enum Style style);
 
   /**
    * Change default errorbars style for all newly created objects.
    * \param errorBars the style of errorbars to use for newly created datasets.
    */
-  static void SetDefaultErrorBars (enum ErrorBars errorBars);
+  static void SetDefaultErrorBars(enum ErrorBars errorBars);
 
   /**
    * \param errorBars the style of errorbars to display.
@@ -175,7 +175,7 @@ public:
    * this dataset with the right GnuplotDataset::Add
    * method.
    */
-  void SetErrorBars (enum ErrorBars errorBars);
+  void SetErrorBars(enum ErrorBars errorBars);
 
   /**
    * \param x x coord to new data point
@@ -183,7 +183,7 @@ public:
    *
    * Use this method with error bar style NONE.
    */
-  void Add (double x, double y);
+  void Add(double x, double y);
 
   /**
    * \param x x coord to new data point
@@ -192,7 +192,7 @@ public:
    *
    * Use this method with error bar style X or Y.
    */
-  void Add (double x, double y, double errorDelta);
+  void Add(double x, double y, double errorDelta);
 
   /**
    * \param x x coord to new data point
@@ -202,13 +202,13 @@ public:
    *
    * Use this method with error bar style XY.
    */
-  void Add (double x, double y, double xErrorDelta, double yErrorDelta);
+  void Add(double x, double y, double xErrorDelta, double yErrorDelta);
 
   /**
    * Add an empty line in the data output sequence. Empty lines in the plot
    * data break continuous lines and do other things in the output.
    */
-  void AddEmptyLine ();
+  void AddEmptyLine();
 
 private:
   /**
@@ -251,12 +251,12 @@ public:
    * Create an function dataset. Usually, the dataset's title is displayed in
    * the legend box.
    */
-  Gnuplot2dFunction (const std::string& title = "Untitled", const std::string& function = "");
+  Gnuplot2dFunction(const std::string& title = "Untitled", const std::string& function = "");
 
   /**
    * \param function new function string to set
    */
-  void SetFunction (const std::string& function);
+  void SetFunction(const std::string& function);
 
 private:
   /// Forward declaration of the internal data class.
@@ -278,18 +278,18 @@ public:
    * Create an empty dataset. Usually, the dataset's title is
    * displayed in the legend box.
    */
-  Gnuplot3dDataset (const std::string& title = "Untitled");
+  Gnuplot3dDataset(const std::string& title = "Untitled");
 
   /**
    * Change default style for all newly created objects.
    * \param style the style of plotting to use for newly created datasets.
    */
-  static void SetDefaultStyle (const std::string& style);
+  static void SetDefaultStyle(const std::string& style);
 
   /**
    * \param style the style of plotting to use for this dataset.
    */
-  void SetStyle (const std::string& style);
+  void SetStyle(const std::string& style);
 
   /**
    * \param x x coord to new data point
@@ -298,13 +298,13 @@ public:
    *
    * Use this method to add a new 3D point
    */
-  void Add (double x, double y, double z);
+  void Add(double x, double y, double z);
 
   /**
    * Add an empty line in the data output sequence. Empty lines in the plot
    * data break continuous lines and do other things in the output.
    */
-  void AddEmptyLine ();
+  void AddEmptyLine();
 
 private:
   /**
@@ -346,12 +346,12 @@ public:
    * Create an function dataset. Usually, the dataset's title is displayed in
    * the legend box.
    */
-  Gnuplot3dFunction (const std::string& title = "Untitled", const std::string& function = "");
+  Gnuplot3dFunction(const std::string& title = "Untitled", const std::string& function = "");
 
   /**
    * \param function new function string to set
    */
-  void SetFunction (const std::string& function);
+  void SetFunction(const std::string& function);
 
 private:
   /// Forward declaration of the internal data class.
@@ -376,14 +376,14 @@ public:
    *        Gnuplot::GenerateOutput to the gnuplot program.
    * \param title title line of the plot page
    */
-  Gnuplot (const std::string& outputFilename = "", const std::string& title = "");
+  Gnuplot(const std::string& outputFilename = "", const std::string& title = "");
 
   /**
    * \param outputFilename the name of the file where the rendering of the
    *        graph will be generated if you feed the command stream output by
    *        Gnuplot::GenerateOutput to the gnuplot program.
    */
-  void SetOutputFilename (const std::string& outputFilename);
+  void SetOutputFilename(const std::string& outputFilename);
 
   /**
    * Crude attempt to auto-detect the correct terminal setting by inspecting
@@ -391,39 +391,39 @@ public:
    * \param filename output filename
    * \return File extension of the provided filename
    */
-  static std::string DetectTerminal (const std::string& filename);
+  static std::string DetectTerminal(const std::string& filename);
 
   /**
    * \param terminal terminal setting string for output. The default terminal
    * string is "png"
    */
-  void SetTerminal (const std::string& terminal);
+  void SetTerminal(const std::string& terminal);
 
   /**
    * \param title set new plot title string to use for this plot.
    */
-  void SetTitle (const std::string& title);
+  void SetTitle(const std::string& title);
 
   /**
    * \param xLegend the legend for the x horizontal axis
    * \param yLegend the legend for the y vertical axis
    */
-  void SetLegend (const std::string& xLegend, const std::string& yLegend);
+  void SetLegend(const std::string& xLegend, const std::string& yLegend);
 
   /**
    * \param extra set extra gnuplot directive for output.
    */
-  void SetExtra (const std::string& extra);
+  void SetExtra(const std::string& extra);
 
   /**
    * \param extra append extra gnuplot directive for output.
    */
-  void AppendExtra (const std::string& extra);
+  void AppendExtra(const std::string& extra);
 
   /**
    * \param dataset add a dataset to the graph to be plotted.
    */
-  void AddDataset (const GnuplotDataset& dataset);
+  void AddDataset(const GnuplotDataset& dataset);
 
   /**
    * \param os the output stream on which the relevant gnuplot
@@ -433,7 +433,7 @@ public:
    * \brief Writes gnuplot commands and data values to a single
    * output stream.
    */
-  void GenerateOutput (std::ostream& os);
+  void GenerateOutput(std::ostream& os);
 
   /**
    * \param osControl the output stream on which the relevant gnuplot
@@ -447,14 +447,14 @@ public:
    * \brief Writes gnuplot commands and data values to two
    * different outputs streams.
    */
-  void GenerateOutput (std::ostream& osControl, std::ostream& osData, std::string dataFileName);
+  void GenerateOutput(std::ostream& osControl, std::ostream& osData, std::string dataFileName);
 
   /**
    * \param index the index for the data stream in the data file.
    *
    * \brief Sets the current data stream index in the data file.
    */
-  void SetDataFileDatasetIndex (unsigned int index);
+  void SetDataFileDatasetIndex(unsigned int index);
 
 private:
   /// Type for Datasets to be used in plots
@@ -489,31 +489,31 @@ public:
    *        graph will be generated if you feed the command stream output by
    *        GnuplotCollection::GenerateOutput to the gnuplot program.
    */
-  GnuplotCollection (const std::string& outputFilename);
+  GnuplotCollection(const std::string& outputFilename);
 
   /**
    * \param terminal terminal setting string for output. The default terminal
    * string is guessed from the output filename's extension.
    */
-  void SetTerminal (const std::string& terminal);
+  void SetTerminal(const std::string& terminal);
 
   /**
    * \param plot add a plot to the collection to be plotted.
    */
-  void AddPlot (const Gnuplot& plot);
+  void AddPlot(const Gnuplot& plot);
 
   /**
    * Return a pointer to one of the added plots.
    * \param id  index of plot to return
    * \return    reference to plot, throws std::range_error if it does not exist.
    */
-  Gnuplot& GetPlot (unsigned int id);
+  Gnuplot& GetPlot(unsigned int id);
 
   /**
    * \param os the output stream on which the relevant gnuplot commands should
    * be generated.
    */
-  void GenerateOutput (std::ostream& os);
+  void GenerateOutput(std::ostream& os);
 
   /**
    * \param osControl the output stream on which the relevant gnuplot
@@ -524,7 +524,7 @@ public:
    * \param dataFileName the name for the data file that will be
    * written.
    */
-  void GenerateOutput (std::ostream& osControl, std::ostream& osData, std::string dataFileName);
+  void GenerateOutput(std::ostream& osControl, std::ostream& osData, std::string dataFileName);
 
 private:
   /// Type of the Gnuplot collection

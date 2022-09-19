@@ -46,7 +46,7 @@ public:
    * Create an OlsrHelper that makes life easier for people who want to install
    * OLSR routing to nodes.
    */
-  OlsrHelper ();
+  OlsrHelper();
 
   /**
    * \brief Construct an OlsrHelper from another previously initialized instance
@@ -54,10 +54,10 @@ public:
    *
    * \param o object to copy
    */
-  OlsrHelper (const OlsrHelper& o);
+  OlsrHelper(const OlsrHelper& o);
 
   // Delete assignment operator to avoid misuse
-  OlsrHelper& operator= (const OlsrHelper&) = delete;
+  OlsrHelper& operator=(const OlsrHelper&) = delete;
 
   /**
    * \returns pointer to clone of this OlsrHelper
@@ -65,7 +65,7 @@ public:
    * This method is mainly for internal use by the other helpers;
    * clients are expected to free the dynamic memory allocated by this method
    */
-  OlsrHelper* Copy (void) const;
+  OlsrHelper* Copy(void) const;
 
   /**
    * \param node the node for which an exception is to be defined
@@ -73,7 +73,7 @@ public:
    *
    * This method allows the user to specify an interface on which OLSR is not to be installed on
    */
-  void ExcludeInterface (Ptr<Node> node, uint32_t interface);
+  void ExcludeInterface(Ptr<Node> node, uint32_t interface);
 
   /**
    * \param node the node on which the routing protocol will run
@@ -81,7 +81,7 @@ public:
    *
    * This method will be called by ns3::InternetStackHelper::Install
    */
-  virtual Ptr<Ipv4RoutingProtocol> Create (Ptr<Node> node) const;
+  virtual Ptr<Ipv4RoutingProtocol> Create(Ptr<Node> node) const;
 
   /**
    * \param name the name of the attribute to set
@@ -89,7 +89,7 @@ public:
    *
    * This method controls the attributes of ns3::olsr::RoutingProtocol
    */
-  void Set (std::string name, const AttributeValue& value);
+  void Set(std::string name, const AttributeValue& value);
 
   /**
    * Assign a fixed random variable stream number to the random variables
@@ -102,7 +102,7 @@ public:
    *          should be modified to use a fixed stream
    * \return the number of stream indices assigned by this helper
    */
-  int64_t AssignStreams (NodeContainer c, int64_t stream);
+  int64_t AssignStreams(NodeContainer c, int64_t stream);
 
 private:
   ObjectFactory m_agentFactory; //!< Object factory

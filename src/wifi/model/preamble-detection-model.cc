@@ -23,13 +23,12 @@
 namespace ns3
 {
 
-NS_OBJECT_ENSURE_REGISTERED (PreambleDetectionModel);
+NS_OBJECT_ENSURE_REGISTERED(PreambleDetectionModel);
 
-TypeId
-PreambleDetectionModel::GetTypeId (void)
+TypeId PreambleDetectionModel::GetTypeId(void)
 {
-  static TypeId tid
-      = TypeId ("ns3::PreambleDetectionModel").SetParent<Object> ().SetGroupName ("Wifi");
+  static TypeId tid =
+      TypeId("ns3::PreambleDetectionModel").SetParent<Object>().SetGroupName("Wifi");
   return tid;
 }
 

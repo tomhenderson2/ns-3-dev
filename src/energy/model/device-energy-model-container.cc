@@ -28,96 +28,88 @@
 namespace ns3
 {
 
-NS_LOG_COMPONENT_DEFINE ("DeviceEnergyModelContainer");
+NS_LOG_COMPONENT_DEFINE("DeviceEnergyModelContainer");
 
-DeviceEnergyModelContainer::DeviceEnergyModelContainer ()
+DeviceEnergyModelContainer::DeviceEnergyModelContainer()
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
 }
 
-DeviceEnergyModelContainer::DeviceEnergyModelContainer (Ptr<DeviceEnergyModel> model)
+DeviceEnergyModelContainer::DeviceEnergyModelContainer(Ptr<DeviceEnergyModel> model)
 {
-  NS_LOG_FUNCTION (this << model);
-  NS_ASSERT (model);
-  m_models.push_back (model);
+  NS_LOG_FUNCTION(this << model);
+  NS_ASSERT(model);
+  m_models.push_back(model);
 }
 
-DeviceEnergyModelContainer::DeviceEnergyModelContainer (std::string modelName)
+DeviceEnergyModelContainer::DeviceEnergyModelContainer(std::string modelName)
 {
-  NS_LOG_FUNCTION (this << modelName);
-  Ptr<DeviceEnergyModel> model = Names::Find<DeviceEnergyModel> (modelName);
-  NS_ASSERT (model);
-  m_models.push_back (model);
+  NS_LOG_FUNCTION(this << modelName);
+  Ptr<DeviceEnergyModel> model = Names::Find<DeviceEnergyModel>(modelName);
+  NS_ASSERT(model);
+  m_models.push_back(model);
 }
 
-DeviceEnergyModelContainer::DeviceEnergyModelContainer (const DeviceEnergyModelContainer& a,
-                                                        const DeviceEnergyModelContainer& b)
+DeviceEnergyModelContainer::DeviceEnergyModelContainer(const DeviceEnergyModelContainer& a,
+                                                       const DeviceEnergyModelContainer& b)
 {
-  NS_LOG_FUNCTION (this << &a << &b);
+  NS_LOG_FUNCTION(this << &a << &b);
   *this = a;
-  Add (b);
+  Add(b);
 }
 
-DeviceEnergyModelContainer::Iterator
-DeviceEnergyModelContainer::Begin (void) const
+DeviceEnergyModelContainer::Iterator DeviceEnergyModelContainer::Begin(void) const
 {
-  NS_LOG_FUNCTION (this);
-  return m_models.begin ();
+  NS_LOG_FUNCTION(this);
+  return m_models.begin();
 }
 
-DeviceEnergyModelContainer::Iterator
-DeviceEnergyModelContainer::End (void) const
+DeviceEnergyModelContainer::Iterator DeviceEnergyModelContainer::End(void) const
 {
-  NS_LOG_FUNCTION (this);
-  return m_models.end ();
+  NS_LOG_FUNCTION(this);
+  return m_models.end();
 }
 
-uint32_t
-DeviceEnergyModelContainer::GetN (void) const
+uint32_t DeviceEnergyModelContainer::GetN(void) const
 {
-  NS_LOG_FUNCTION (this);
-  return m_models.size ();
+  NS_LOG_FUNCTION(this);
+  return m_models.size();
 }
 
-Ptr<DeviceEnergyModel>
-DeviceEnergyModelContainer::Get (uint32_t i) const
+Ptr<DeviceEnergyModel> DeviceEnergyModelContainer::Get(uint32_t i) const
 {
-  NS_LOG_FUNCTION (this << i);
+  NS_LOG_FUNCTION(this << i);
   return m_models[i];
 }
 
-void
-DeviceEnergyModelContainer::Add (DeviceEnergyModelContainer container)
+void DeviceEnergyModelContainer::Add(DeviceEnergyModelContainer container)
 {
-  NS_LOG_FUNCTION (this << &container);
-  for (Iterator i = container.Begin (); i != container.End (); i++)
-    {
-      m_models.push_back (*i);
-    }
+  NS_LOG_FUNCTION(this << &container);
+  for (Iterator i = container.Begin(); i != container.End(); i++)
+  {
+    m_models.push_back(*i);
+  }
 }
 
-void
-DeviceEnergyModelContainer::Add (Ptr<DeviceEnergyModel> model)
+void DeviceEnergyModelContainer::Add(Ptr<DeviceEnergyModel> model)
 {
-  NS_LOG_FUNCTION (this << model);
-  NS_ASSERT (model);
-  m_models.push_back (model);
+  NS_LOG_FUNCTION(this << model);
+  NS_ASSERT(model);
+  m_models.push_back(model);
 }
 
-void
-DeviceEnergyModelContainer::Add (std::string modelName)
+void DeviceEnergyModelContainer::Add(std::string modelName)
 {
-  NS_LOG_FUNCTION (this << modelName);
-  Ptr<DeviceEnergyModel> model = Names::Find<DeviceEnergyModel> (modelName);
-  NS_ASSERT (model);
-  m_models.push_back (model);
+  NS_LOG_FUNCTION(this << modelName);
+  Ptr<DeviceEnergyModel> model = Names::Find<DeviceEnergyModel>(modelName);
+  NS_ASSERT(model);
+  m_models.push_back(model);
 }
 
-void
-DeviceEnergyModelContainer::Clear (void)
+void DeviceEnergyModelContainer::Clear(void)
 {
-  NS_LOG_FUNCTION (this);
-  m_models.clear ();
+  NS_LOG_FUNCTION(this);
+  m_models.clear();
 }
 
 } // namespace ns3

@@ -33,37 +33,37 @@ namespace ns3
 class SocketWriter : public Application
 {
 public:
-  SocketWriter ();
-  virtual ~SocketWriter ();
+  SocketWriter();
+  virtual ~SocketWriter();
   /**
    * Register this type.
    * \return The TypeId.
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
   /**
    * Setup the socket.
    * \param node The node owning the socket.
    * \param peer The destinaiton address.
    */
-  void Setup (Ptr<Node> node, Address peer);
+  void Setup(Ptr<Node> node, Address peer);
   /**
    * Connect the socket.
    */
-  void Connect ();
+  void Connect();
   /**
    * Write to the socket.
    * \param numBytes The number of bytes to write.
    */
-  void Write (uint32_t numBytes);
+  void Write(uint32_t numBytes);
   /**
    * Close the socket.
    */
-  void Close ();
+  void Close();
 
 private:
-  virtual void StartApplication (void);
-  virtual void StopApplication (void);
+  virtual void StartApplication(void);
+  virtual void StopApplication(void);
   Address m_peer;       //!< Peer's address.
   Ptr<Node> m_node;     //!< Node pointer
   Ptr<Socket> m_socket; //!< Socket.

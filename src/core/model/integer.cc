@@ -33,9 +33,9 @@
 namespace ns3
 {
 
-NS_LOG_COMPONENT_DEFINE ("Integer");
+NS_LOG_COMPONENT_DEFINE("Integer");
 
-ATTRIBUTE_VALUE_IMPLEMENT_WITH_NAME (int64_t, Integer);
+ATTRIBUTE_VALUE_IMPLEMENT_WITH_NAME(int64_t, Integer);
 
 namespace internal
 {
@@ -49,72 +49,65 @@ namespace internal
  * \param [in] name The original type name ("int8_t", "int16_t", _etc_.).
  * \returns The AttributeChecker.
  */
-Ptr<const AttributeChecker>
-MakeIntegerChecker (int64_t min, int64_t max, std::string name)
+Ptr<const AttributeChecker> MakeIntegerChecker(int64_t min, int64_t max, std::string name)
 {
-  NS_LOG_FUNCTION (min << max << name);
+  NS_LOG_FUNCTION(min << max << name);
 
   struct IntegerChecker : public AttributeChecker
   {
-    IntegerChecker (int64_t minValue, int64_t maxValue, std::string name)
-        : m_minValue (minValue),
-          m_maxValue (maxValue),
-          m_name (name)
+    IntegerChecker(int64_t minValue, int64_t maxValue, std::string name)
+        : m_minValue(minValue),
+          m_maxValue(maxValue),
+          m_name(name)
     {
     }
 
-    virtual bool
-    Check (const AttributeValue& value) const
+    virtual bool Check(const AttributeValue& value) const
     {
-      NS_LOG_FUNCTION (&value);
-      const IntegerValue* v = dynamic_cast<const IntegerValue*> (&value);
+      NS_LOG_FUNCTION(&value);
+      const IntegerValue* v = dynamic_cast<const IntegerValue*>(&value);
       if (v == 0)
-        {
-          return false;
-        }
-      return v->Get () >= m_minValue && v->Get () <= m_maxValue;
+      {
+        return false;
+      }
+      return v->Get() >= m_minValue && v->Get() <= m_maxValue;
     }
 
-    virtual std::string
-    GetValueTypeName (void) const
+    virtual std::string GetValueTypeName(void) const
     {
-      NS_LOG_FUNCTION_NOARGS ();
+      NS_LOG_FUNCTION_NOARGS();
       return "ns3::IntegerValue";
     }
 
-    virtual bool
-    HasUnderlyingTypeInformation (void) const
+    virtual bool HasUnderlyingTypeInformation(void) const
     {
-      NS_LOG_FUNCTION_NOARGS ();
+      NS_LOG_FUNCTION_NOARGS();
       return true;
     }
 
-    virtual std::string
-    GetUnderlyingTypeInformation (void) const
+    virtual std::string GetUnderlyingTypeInformation(void) const
     {
-      NS_LOG_FUNCTION_NOARGS ();
+      NS_LOG_FUNCTION_NOARGS();
       std::ostringstream oss;
       oss << m_name << " " << m_minValue << ":" << m_maxValue;
-      return oss.str ();
+      return oss.str();
     }
 
-    virtual Ptr<AttributeValue>
-    Create (void) const
+    virtual Ptr<AttributeValue> Create(void) const
     {
-      NS_LOG_FUNCTION_NOARGS ();
-      return ns3::Create<IntegerValue> ();
+      NS_LOG_FUNCTION_NOARGS();
+      return ns3::Create<IntegerValue>();
     }
 
-    virtual bool
-    Copy (const AttributeValue& src, AttributeValue& dst) const
+    virtual bool Copy(const AttributeValue& src, AttributeValue& dst) const
     {
-      NS_LOG_FUNCTION (&src << &dst);
-      const IntegerValue* source = dynamic_cast<const IntegerValue*> (&src);
-      IntegerValue* destination = dynamic_cast<IntegerValue*> (&dst);
+      NS_LOG_FUNCTION(&src << &dst);
+      const IntegerValue* source = dynamic_cast<const IntegerValue*>(&src);
+      IntegerValue* destination = dynamic_cast<IntegerValue*>(&dst);
       if (source == 0 || destination == 0)
-        {
-          return false;
-        }
+      {
+        return false;
+      }
       *destination = *source;
       return true;
     }
@@ -122,9 +115,9 @@ MakeIntegerChecker (int64_t min, int64_t max, std::string name)
     int64_t m_minValue;
     int64_t m_maxValue;
     std::string m_name;
-  }* checker = new IntegerChecker (min, max, name);
+  }* checker = new IntegerChecker(min, max, name);
 
-  return Ptr<AttributeChecker> (checker, false);
+  return Ptr<AttributeChecker>(checker, false);
 }
 
 } // namespace internal

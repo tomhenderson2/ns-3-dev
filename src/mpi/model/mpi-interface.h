@@ -66,7 +66,7 @@ public:
   /**
    * \brief Deletes storage used by the parallel environment.
    */
-  static void Destroy ();
+  static void Destroy();
   /**
    * \brief Get the id number of this rank.
    *
@@ -74,7 +74,7 @@ public:
    *
    * \return system identification
    */
-  static uint32_t GetSystemId ();
+  static uint32_t GetSystemId();
   /**
    * \brief Get the number of ranks used by ns-3.
    *
@@ -84,13 +84,13 @@ public:
    *
    * \return number of parallel tasks
    */
-  static uint32_t GetSize ();
+  static uint32_t GetSize();
   /**
    * \brief Returns enabled state of parallel environment.
    *
    * \return true if parallel communication is enabled
    */
-  static bool IsEnabled ();
+  static bool IsEnabled();
   /**
    * \brief Setup the parallel communication interface.
    *
@@ -117,7 +117,7 @@ public:
    * \param pargc number of command line arguments
    * \param pargv command line arguments
    */
-  static void Enable (int* pargc, char*** pargv);
+  static void Enable(int* pargc, char*** pargv);
   /**
    * \brief Setup the parallel communication interface using the specified communicator.
    *
@@ -125,14 +125,14 @@ public:
    *
    * \param communicator MPI Communicator that should be used by ns-3
    */
-  static void Enable (MPI_Comm communicator);
+  static void Enable(MPI_Comm communicator);
   /**
    * \brief Clean up the ns-3 parallel communications interface.
    *
    * MPI_Finalize will be called only if Enable (int* pargc, char***
    * pargv) was called.
    */
-  static void Disable ();
+  static void Disable();
   /**
    * \brief Send a packet to a remote node.
    *
@@ -143,7 +143,7 @@ public:
    *
    * Serialize and send a packet to the specified node and net device
    */
-  static void SendPacket (Ptr<Packet> p, const Time& rxTime, uint32_t node, uint32_t dev);
+  static void SendPacket(Ptr<Packet> p, const Time& rxTime, uint32_t node, uint32_t dev);
 
   /**
    * \brief Return the communicator used to run ns-3.
@@ -154,13 +154,13 @@ public:
    *
    * \return The MPI Communicator.
    */
-  static MPI_Comm GetCommunicator ();
+  static MPI_Comm GetCommunicator();
 
 private:
   /**
    * Common enable logic.
    */
-  static void SetParallelSimulatorImpl (void);
+  static void SetParallelSimulatorImpl(void);
 
   /**
    * Static instance of the instantiated parallel controller.

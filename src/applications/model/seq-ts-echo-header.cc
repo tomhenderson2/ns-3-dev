@@ -29,110 +29,98 @@
 namespace ns3
 {
 
-NS_LOG_COMPONENT_DEFINE ("SeqTsEchoHeader");
+NS_LOG_COMPONENT_DEFINE("SeqTsEchoHeader");
 
-NS_OBJECT_ENSURE_REGISTERED (SeqTsEchoHeader);
+NS_OBJECT_ENSURE_REGISTERED(SeqTsEchoHeader);
 
-SeqTsEchoHeader::SeqTsEchoHeader ()
-    : m_seq (0),
-      m_tsValue (Simulator::Now ()),
-      m_tsEchoReply (Seconds (0))
+SeqTsEchoHeader::SeqTsEchoHeader()
+    : m_seq(0),
+      m_tsValue(Simulator::Now()),
+      m_tsEchoReply(Seconds(0))
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
 }
 
-void
-SeqTsEchoHeader::SetSeq (uint32_t seq)
+void SeqTsEchoHeader::SetSeq(uint32_t seq)
 {
-  NS_LOG_FUNCTION (this << seq);
+  NS_LOG_FUNCTION(this << seq);
   m_seq = seq;
 }
 
-uint32_t
-SeqTsEchoHeader::GetSeq (void) const
+uint32_t SeqTsEchoHeader::GetSeq(void) const
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
   return m_seq;
 }
 
-void
-SeqTsEchoHeader::SetTsValue (Time ts)
+void SeqTsEchoHeader::SetTsValue(Time ts)
 {
-  NS_LOG_FUNCTION (this << ts);
+  NS_LOG_FUNCTION(this << ts);
   m_tsValue = ts;
 }
 
-Time
-SeqTsEchoHeader::GetTsValue (void) const
+Time SeqTsEchoHeader::GetTsValue(void) const
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
   return m_tsValue;
 }
 
-void
-SeqTsEchoHeader::SetTsEchoReply (Time ts)
+void SeqTsEchoHeader::SetTsEchoReply(Time ts)
 {
-  NS_LOG_FUNCTION (this << ts);
+  NS_LOG_FUNCTION(this << ts);
   m_tsEchoReply = ts;
 }
 
-Time
-SeqTsEchoHeader::GetTsEchoReply (void) const
+Time SeqTsEchoHeader::GetTsEchoReply(void) const
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
   return m_tsEchoReply;
 }
 
-TypeId
-SeqTsEchoHeader::GetTypeId (void)
+TypeId SeqTsEchoHeader::GetTypeId(void)
 {
-  static TypeId tid = TypeId ("ns3::SeqTsEchoHeader")
-                          .SetParent<Header> ()
-                          .SetGroupName ("Applications")
-                          .AddConstructor<SeqTsEchoHeader> ();
+  static TypeId tid = TypeId("ns3::SeqTsEchoHeader")
+                          .SetParent<Header>()
+                          .SetGroupName("Applications")
+                          .AddConstructor<SeqTsEchoHeader>();
   return tid;
 }
 
-TypeId
-SeqTsEchoHeader::GetInstanceTypeId (void) const
+TypeId SeqTsEchoHeader::GetInstanceTypeId(void) const
 {
-  return GetTypeId ();
+  return GetTypeId();
 }
 
-void
-SeqTsEchoHeader::Print (std::ostream& os) const
+void SeqTsEchoHeader::Print(std::ostream& os) const
 {
-  NS_LOG_FUNCTION (this << &os);
-  os << "(seq=" << m_seq << " Tx time=" << m_tsValue.As (Time::S)
-     << " Rx time=" << m_tsEchoReply.As (Time::S) << ")";
+  NS_LOG_FUNCTION(this << &os);
+  os << "(seq=" << m_seq << " Tx time=" << m_tsValue.As(Time::S)
+     << " Rx time=" << m_tsEchoReply.As(Time::S) << ")";
 }
 
-uint32_t
-SeqTsEchoHeader::GetSerializedSize (void) const
+uint32_t SeqTsEchoHeader::GetSerializedSize(void) const
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
   return 4 + 8 + 8;
 }
 
-void
-SeqTsEchoHeader::Serialize (Buffer::Iterator start) const
+void SeqTsEchoHeader::Serialize(Buffer::Iterator start) const
 {
-  NS_LOG_FUNCTION (this << &start);
+  NS_LOG_FUNCTION(this << &start);
   Buffer::Iterator i = start;
-  i.WriteHtonU32 (m_seq);
-  i.WriteHtonU64 (m_tsValue.GetTimeStep ());
-  i.WriteHtonU64 (m_tsEchoReply.GetTimeStep ());
+  i.WriteHtonU32(m_seq);
+  i.WriteHtonU64(m_tsValue.GetTimeStep());
+  i.WriteHtonU64(m_tsEchoReply.GetTimeStep());
 }
 
-uint32_t
-SeqTsEchoHeader::Deserialize (Buffer::Iterator start)
+uint32_t SeqTsEchoHeader::Deserialize(Buffer::Iterator start)
 {
-  NS_LOG_FUNCTION (this << &start);
+  NS_LOG_FUNCTION(this << &start);
   Buffer::Iterator i = start;
-  m_seq = i.ReadNtohU32 ();
-  m_tsValue = TimeStep (i.ReadNtohU64 ());
-  m_tsEchoReply = TimeStep (i.ReadNtohU64 ());
-  return GetSerializedSize ();
+  m_seq = i.ReadNtohU32();
+  m_tsValue = TimeStep(i.ReadNtohU64());
+  m_tsEchoReply = TimeStep(i.ReadNtohU64());
+  return GetSerializedSize();
 }
 
 } // namespace ns3

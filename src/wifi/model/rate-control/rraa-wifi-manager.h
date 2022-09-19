@@ -63,41 +63,41 @@ public:
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
-  RraaWifiManager ();
-  virtual ~RraaWifiManager ();
+  RraaWifiManager();
+  virtual ~RraaWifiManager();
 
-  void SetupPhy (const Ptr<WifiPhy> phy) override;
-  void SetupMac (const Ptr<WifiMac> mac) override;
+  void SetupPhy(const Ptr<WifiPhy> phy) override;
+  void SetupMac(const Ptr<WifiMac> mac) override;
 
 private:
-  void DoInitialize (void) override;
-  WifiRemoteStation* DoCreateStation (void) const override;
-  void DoReportRxOk (WifiRemoteStation* station, double rxSnr, WifiMode txMode) override;
-  void DoReportRtsFailed (WifiRemoteStation* station) override;
-  void DoReportDataFailed (WifiRemoteStation* station) override;
-  void DoReportRtsOk (WifiRemoteStation* station,
-                      double ctsSnr,
-                      WifiMode ctsMode,
-                      double rtsSnr) override;
-  void DoReportDataOk (WifiRemoteStation* station,
-                       double ackSnr,
-                       WifiMode ackMode,
-                       double dataSnr,
-                       uint16_t dataChannelWidth,
-                       uint8_t dataNss) override;
-  void DoReportFinalRtsFailed (WifiRemoteStation* station) override;
-  void DoReportFinalDataFailed (WifiRemoteStation* station) override;
-  WifiTxVector DoGetDataTxVector (WifiRemoteStation* station, uint16_t allowedWidth) override;
-  WifiTxVector DoGetRtsTxVector (WifiRemoteStation* station) override;
-  bool DoNeedRts (WifiRemoteStation* st, uint32_t size, bool normally) override;
+  void DoInitialize(void) override;
+  WifiRemoteStation* DoCreateStation(void) const override;
+  void DoReportRxOk(WifiRemoteStation* station, double rxSnr, WifiMode txMode) override;
+  void DoReportRtsFailed(WifiRemoteStation* station) override;
+  void DoReportDataFailed(WifiRemoteStation* station) override;
+  void DoReportRtsOk(WifiRemoteStation* station,
+                     double ctsSnr,
+                     WifiMode ctsMode,
+                     double rtsSnr) override;
+  void DoReportDataOk(WifiRemoteStation* station,
+                      double ackSnr,
+                      WifiMode ackMode,
+                      double dataSnr,
+                      uint16_t dataChannelWidth,
+                      uint8_t dataNss) override;
+  void DoReportFinalRtsFailed(WifiRemoteStation* station) override;
+  void DoReportFinalDataFailed(WifiRemoteStation* station) override;
+  WifiTxVector DoGetDataTxVector(WifiRemoteStation* station, uint16_t allowedWidth) override;
+  WifiTxVector DoGetRtsTxVector(WifiRemoteStation* station) override;
+  bool DoNeedRts(WifiRemoteStation* st, uint32_t size, bool normally) override;
 
   /**
    * Check for initializations.
    * \param station The remote station.
    */
-  void CheckInit (RraaWifiRemoteStation* station);
+  void CheckInit(RraaWifiRemoteStation* station);
   /**
    * Return the index for the maximum transmission rate for
    * the given station.
@@ -106,38 +106,38 @@ private:
    *
    * \return the index for the maximum transmission rate
    */
-  uint8_t GetMaxRate (RraaWifiRemoteStation* station) const;
+  uint8_t GetMaxRate(RraaWifiRemoteStation* station) const;
   /**
    * Check if the counter should be reset.
    *
    * \param station the remote station
    */
-  void CheckTimeout (RraaWifiRemoteStation* station);
+  void CheckTimeout(RraaWifiRemoteStation* station);
   /**
    * Find an appropriate rate for the given station, using
    * a basic algorithm.
    *
    * \param station the remote station
    */
-  void RunBasicAlgorithm (RraaWifiRemoteStation* station);
+  void RunBasicAlgorithm(RraaWifiRemoteStation* station);
   /**
    * Activate the use of RTS for the given station if the conditions are met.
    *
    * \param station the remote station
    */
-  void ARts (RraaWifiRemoteStation* station);
+  void ARts(RraaWifiRemoteStation* station);
   /**
    * Reset the counters of the given station.
    *
    * \param station the remote station
    */
-  void ResetCountersBasic (RraaWifiRemoteStation* station);
+  void ResetCountersBasic(RraaWifiRemoteStation* station);
   /**
    * Initialize the thresholds internal list for the given station.
    *
    * \param station the remote station
    */
-  void InitThresholds (RraaWifiRemoteStation* station);
+  void InitThresholds(RraaWifiRemoteStation* station);
   /**
    * Get the thresholds for the given station and mode.
    *
@@ -146,7 +146,7 @@ private:
    *
    * \return the RRAA thresholds
    */
-  WifiRraaThresholds GetThresholds (RraaWifiRemoteStation* station, WifiMode mode) const;
+  WifiRraaThresholds GetThresholds(RraaWifiRemoteStation* station, WifiMode mode) const;
   /**
    * Get the thresholds for the given station and mode index.
    *
@@ -155,7 +155,7 @@ private:
    *
    * \return the RRAA thresholds
    */
-  WifiRraaThresholds GetThresholds (RraaWifiRemoteStation* station, uint8_t index) const;
+  WifiRraaThresholds GetThresholds(RraaWifiRemoteStation* station, uint8_t index) const;
   /**
    * Get the estimated TxTime of a packet with a given mode.
    *
@@ -163,14 +163,14 @@ private:
    *
    * \return the estimated TX time
    */
-  Time GetCalcTxTime (WifiMode mode) const;
+  Time GetCalcTxTime(WifiMode mode) const;
   /**
    * Add transmission time for the given mode to an internal list.
    *
    * \param mode the WifiMode
    * \param t transmission time
    */
-  void AddCalcTxTime (WifiMode mode, Time t);
+  void AddCalcTxTime(WifiMode mode, Time t);
   /**
    * typedef for a vector of a pair of Time, WifiMode.
    * Essentially a list for WifiMode and its corresponding transmission time

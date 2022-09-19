@@ -36,7 +36,7 @@ namespace ns3
 class LtePdcpSapProvider
 {
 public:
-  virtual ~LtePdcpSapProvider ();
+  virtual ~LtePdcpSapProvider();
 
   /**
    * Parameters for LtePdcpSapProvider::TransmitPdcpSdu
@@ -56,7 +56,7 @@ public:
    *
    * \param params
    */
-  virtual void TransmitPdcpSdu (TransmitPdcpSduParameters params) = 0;
+  virtual void TransmitPdcpSdu(TransmitPdcpSduParameters params) = 0;
 };
 
 /**
@@ -69,7 +69,7 @@ public:
 class LtePdcpSapUser
 {
 public:
-  virtual ~LtePdcpSapUser ();
+  virtual ~LtePdcpSapUser();
 
   /**
    * Parameters for LtePdcpSapUser::ReceivePdcpSdu
@@ -86,7 +86,7 @@ public:
    *
    * \param params
    */
-  virtual void ReceivePdcpSdu (ReceivePdcpSduParameters params) = 0;
+  virtual void ReceivePdcpSdu(ReceivePdcpSduParameters params) = 0;
 };
 
 /// LtePdcpSpecificLtePdcpSapProvider class
@@ -99,32 +99,31 @@ public:
    *
    * \param pdcp PDCP
    */
-  LtePdcpSpecificLtePdcpSapProvider (C* pdcp);
+  LtePdcpSpecificLtePdcpSapProvider(C* pdcp);
 
   // Interface implemented from LtePdcpSapProvider
-  virtual void TransmitPdcpSdu (TransmitPdcpSduParameters params);
+  virtual void TransmitPdcpSdu(TransmitPdcpSduParameters params);
 
 private:
-  LtePdcpSpecificLtePdcpSapProvider ();
+  LtePdcpSpecificLtePdcpSapProvider();
   C* m_pdcp; ///< the PDCP
 };
 
 template <class C>
-LtePdcpSpecificLtePdcpSapProvider<C>::LtePdcpSpecificLtePdcpSapProvider (C* pdcp)
-    : m_pdcp (pdcp)
+LtePdcpSpecificLtePdcpSapProvider<C>::LtePdcpSpecificLtePdcpSapProvider(C* pdcp)
+    : m_pdcp(pdcp)
 {
 }
 
 template <class C>
-LtePdcpSpecificLtePdcpSapProvider<C>::LtePdcpSpecificLtePdcpSapProvider ()
+LtePdcpSpecificLtePdcpSapProvider<C>::LtePdcpSpecificLtePdcpSapProvider()
 {
 }
 
 template <class C>
-void
-LtePdcpSpecificLtePdcpSapProvider<C>::TransmitPdcpSdu (TransmitPdcpSduParameters params)
+void LtePdcpSpecificLtePdcpSapProvider<C>::TransmitPdcpSdu(TransmitPdcpSduParameters params)
 {
-  m_pdcp->DoTransmitPdcpSdu (params);
+  m_pdcp->DoTransmitPdcpSdu(params);
 }
 
 /// LtePdcpSpecificLtePdcpSapUser class
@@ -137,32 +136,31 @@ public:
    *
    * \param rrc RRC
    */
-  LtePdcpSpecificLtePdcpSapUser (C* rrc);
+  LtePdcpSpecificLtePdcpSapUser(C* rrc);
 
   // Interface implemented from LtePdcpSapUser
-  virtual void ReceivePdcpSdu (ReceivePdcpSduParameters params);
+  virtual void ReceivePdcpSdu(ReceivePdcpSduParameters params);
 
 private:
-  LtePdcpSpecificLtePdcpSapUser ();
+  LtePdcpSpecificLtePdcpSapUser();
   C* m_rrc; ///< RRC
 };
 
 template <class C>
-LtePdcpSpecificLtePdcpSapUser<C>::LtePdcpSpecificLtePdcpSapUser (C* rrc)
-    : m_rrc (rrc)
+LtePdcpSpecificLtePdcpSapUser<C>::LtePdcpSpecificLtePdcpSapUser(C* rrc)
+    : m_rrc(rrc)
 {
 }
 
 template <class C>
-LtePdcpSpecificLtePdcpSapUser<C>::LtePdcpSpecificLtePdcpSapUser ()
+LtePdcpSpecificLtePdcpSapUser<C>::LtePdcpSpecificLtePdcpSapUser()
 {
 }
 
 template <class C>
-void
-LtePdcpSpecificLtePdcpSapUser<C>::ReceivePdcpSdu (ReceivePdcpSduParameters params)
+void LtePdcpSpecificLtePdcpSapUser<C>::ReceivePdcpSdu(ReceivePdcpSduParameters params)
 {
-  m_rrc->DoReceivePdcpSdu (params);
+  m_rrc->DoReceivePdcpSdu(params);
 }
 
 } // namespace ns3

@@ -79,16 +79,16 @@ public:
    * \brief Get the type ID.
    * \return The object TypeId.
    */
-  static TypeId GetTypeId (void);
-  LiIonEnergySource ();
-  virtual ~LiIonEnergySource ();
+  static TypeId GetTypeId(void);
+  LiIonEnergySource();
+  virtual ~LiIonEnergySource();
 
   /**
    * \return Initial energy stored in energy source, in Joules.
    *
    * Implements GetInitialEnergy.
    */
-  virtual double GetInitialEnergy (void) const;
+  virtual double GetInitialEnergy(void) const;
 
   /**
    * \param initialEnergyJ Initial energy, in Joules
@@ -96,14 +96,14 @@ public:
    * Implements SetInitialEnergy. Note that initial energy is assumed to be set
    * before simulation starts and is set only once per simulation.
    */
-  void SetInitialEnergy (double initialEnergyJ);
+  void SetInitialEnergy(double initialEnergyJ);
 
   /**
    * \returns Supply voltage at the energy source.
    *
    * Implements GetSupplyVoltage.
    */
-  virtual double GetSupplyVoltage (void) const;
+  virtual double GetSupplyVoltage(void) const;
 
   /**
    * \param supplyVoltageV Initial Supply voltage at the energy source, in Volts.
@@ -111,63 +111,63 @@ public:
    * Sets the initial supply voltage of the energy source.
    * To be called only once.
    */
-  void SetInitialSupplyVoltage (double supplyVoltageV);
+  void SetInitialSupplyVoltage(double supplyVoltageV);
 
   /**
    * \return Remaining energy in energy source, in Joules
    *
    * Implements GetRemainingEnergy.
    */
-  virtual double GetRemainingEnergy (void);
+  virtual double GetRemainingEnergy(void);
 
   /**
    * \returns Energy fraction.
    *
    * Implements GetEnergyFraction.
    */
-  virtual double GetEnergyFraction (void);
+  virtual double GetEnergyFraction(void);
 
   /**
    * \param energyJ Amount of energy (in Joules) to decrease from energy source.
    *
    * Implements DecreaseRemainingEnergy.
    */
-  virtual void DecreaseRemainingEnergy (double energyJ);
+  virtual void DecreaseRemainingEnergy(double energyJ);
 
   /**
    * \param energyJ Amount of energy (in Joules) to increase from energy source.
    *
    * Implements IncreaseRemainingEnergy.
    */
-  virtual void IncreaseRemainingEnergy (double energyJ);
+  virtual void IncreaseRemainingEnergy(double energyJ);
 
   /**
    * Implements UpdateEnergySource.
    */
-  virtual void UpdateEnergySource (void);
+  virtual void UpdateEnergySource(void);
 
   /**
    * \param interval Energy update interval.
    *
    * This function sets the interval between each energy update.
    */
-  void SetEnergyUpdateInterval (Time interval);
+  void SetEnergyUpdateInterval(Time interval);
 
   /**
    * \returns The interval between each energy update.
    */
-  Time GetEnergyUpdateInterval (void) const;
+  Time GetEnergyUpdateInterval(void) const;
 
 private:
-  void DoInitialize (void);
-  void DoDispose (void);
+  void DoInitialize(void);
+  void DoDispose(void);
 
   /**
    * Handles the remaining energy going to zero event. This function notifies
    * all the energy models aggregated to the node about the energy being
    * depleted. Each energy model is then responsible for its own handler.
    */
-  void HandleEnergyDrainedEvent (void);
+  void HandleEnergyDrainedEvent(void);
 
   /**
    * Calculates remaining energy. This function uses the total current from all
@@ -177,7 +177,7 @@ private:
    * This function subtracts the calculated energy to decrease from remaining
    * energy.
    */
-  void CalculateRemainingEnergy (void);
+  void CalculateRemainingEnergy(void);
 
   /**
    *  \param current the actual discharge current value.
@@ -187,7 +187,7 @@ private:
    *  It consider different discharge curves for different discharge currents
    *  and the remaining energy of the cell.
    */
-  double GetVoltage (double current) const;
+  double GetVoltage(double current) const;
 
 private:
   double m_initialEnergyJ;                //!< initial energy, in Joules

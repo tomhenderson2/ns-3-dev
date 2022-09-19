@@ -43,15 +43,16 @@ public:
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
-  WifiDefaultProtectionManager ();
-  virtual ~WifiDefaultProtectionManager ();
+  WifiDefaultProtectionManager();
+  virtual ~WifiDefaultProtectionManager();
 
-  virtual std::unique_ptr<WifiProtection> TryAddMpdu (Ptr<const WifiMacQueueItem> mpdu,
-                                                      const WifiTxParameters& txParams) override;
-  virtual std::unique_ptr<WifiProtection>
-  TryAggregateMsdu (Ptr<const WifiMacQueueItem> msdu, const WifiTxParameters& txParams) override;
+  virtual std::unique_ptr<WifiProtection> TryAddMpdu(Ptr<const WifiMacQueueItem> mpdu,
+                                                     const WifiTxParameters& txParams) override;
+  virtual std::unique_ptr<WifiProtection> TryAggregateMsdu(
+      Ptr<const WifiMacQueueItem> msdu,
+      const WifiTxParameters& txParams) override;
 
 protected:
   /**
@@ -62,8 +63,9 @@ protected:
    * \param txVector the TxVector used to transmit the PSDU
    * \return the selected protection method
    */
-  virtual std::unique_ptr<WifiProtection>
-  GetPsduProtection (const WifiMacHeader& hdr, uint32_t size, const WifiTxVector& txVector) const;
+  virtual std::unique_ptr<WifiProtection> GetPsduProtection(const WifiMacHeader& hdr,
+                                                            uint32_t size,
+                                                            const WifiTxVector& txVector) const;
 };
 
 } // namespace ns3

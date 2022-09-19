@@ -29,72 +29,68 @@
 namespace ns3
 {
 
-EventGarbageCollector::EventGarbageCollector ()
-    : m_nextCleanupSize (CHUNK_INIT_SIZE),
-      m_events ()
+EventGarbageCollector::EventGarbageCollector()
+    : m_nextCleanupSize(CHUNK_INIT_SIZE),
+      m_events()
 {
 }
 
-void
-EventGarbageCollector::Track (EventId event)
+void EventGarbageCollector::Track(EventId event)
 {
-  m_events.insert (event);
-  if (m_events.size () >= m_nextCleanupSize)
-    {
-      Cleanup ();
-    }
+  m_events.insert(event);
+  if (m_events.size() >= m_nextCleanupSize)
+  {
+    Cleanup();
+  }
 }
 
-void
-EventGarbageCollector::Grow ()
+void EventGarbageCollector::Grow()
 {
   m_nextCleanupSize += (m_nextCleanupSize < CHUNK_MAX_SIZE ? m_nextCleanupSize : CHUNK_MAX_SIZE);
 }
 
-void
-EventGarbageCollector::Shrink ()
+void EventGarbageCollector::Shrink()
 {
-  while (m_nextCleanupSize > m_events.size ())
-    {
-      m_nextCleanupSize >>= 1;
-    }
-  Grow ();
+  while (m_nextCleanupSize > m_events.size())
+  {
+    m_nextCleanupSize >>= 1;
+  }
+  Grow();
 }
 
 // Called when a new event was added and
 // the cleanup limit was exceeded in consequence.
-void
-EventGarbageCollector::Cleanup ()
+void EventGarbageCollector::Cleanup()
 {
-  for (EventList::iterator iter = m_events.begin (); iter != m_events.end ();)
+  for (EventList::iterator iter = m_events.begin(); iter != m_events.end();)
+  {
+    if ((*iter).IsExpired())
     {
-      if ((*iter).IsExpired ())
-        {
-          m_events.erase (iter++);
-        }
-      else
-        {
-          break; // EventIds are sorted by timestamp => further events are not expired for sure
-        }
+      m_events.erase(iter++);
     }
+    else
+    {
+      break; // EventIds are sorted by timestamp => further events are not expired for sure
+    }
+  }
 
   // If after cleanup we are still over the limit, increase the limit.
-  if (m_events.size () >= m_nextCleanupSize)
-    {
-      Grow ();
-    }
+  if (m_events.size() >= m_nextCleanupSize)
+  {
+    Grow();
+  }
   else
-    {
-      Shrink ();
-    }
+  {
+    Shrink();
+  }
 }
 
-EventGarbageCollector::~EventGarbageCollector ()
+EventGarbageCollector::~EventGarbageCollector()
 {
   for (auto event : m_events)
-    {
-      Simulator::Cancel (event);
-    }
+  {
+    Simulator::Cancel(event);
+  }
 }
 
 } // namespace ns3

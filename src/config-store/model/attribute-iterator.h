@@ -37,20 +37,20 @@ namespace ns3
 class AttributeIterator
 {
 public:
-  AttributeIterator ();
-  virtual ~AttributeIterator ();
+  AttributeIterator();
+  virtual ~AttributeIterator();
 
   /**
    * Start the process of iterating all objects from the root namespace object
    */
-  void Iterate (void);
+  void Iterate(void);
 
 protected:
   /**
    * Get the current attribute path
    * \returns the current path string
    */
-  std::string GetCurrentPath (void) const;
+  std::string GetCurrentPath(void) const;
 
 private:
   /**
@@ -61,17 +61,17 @@ private:
    * \param object the object visited
    * \param name the attribute name
    */
-  virtual void DoVisitAttribute (Ptr<Object> object, std::string name) = 0;
+  virtual void DoVisitAttribute(Ptr<Object> object, std::string name) = 0;
   /**
    * This method is called to start the process of visiting the input object
    * \param object the object visited
    */
-  virtual void DoStartVisitObject (Ptr<Object> object);
+  virtual void DoStartVisitObject(Ptr<Object> object);
   /**
    * This method is called to end the process of visiting the currently
    * visited object.
    */
-  virtual void DoEndVisitObject (void);
+  virtual void DoEndVisitObject(void);
   /**
    * Visit the attribute of type ns3::PointerValue, with the provided name,
    * found on the object pointed to by the first argument.
@@ -80,12 +80,13 @@ private:
    * \param name the attribute name provided
    * \param [in] value Ptr to the ns3::Object pointed to by the attribute
    */
-  virtual void
-  DoStartVisitPointerAttribute (Ptr<Object> object, std::string name, Ptr<Object> value);
+  virtual void DoStartVisitPointerAttribute(Ptr<Object> object,
+                                            std::string name,
+                                            Ptr<Object> value);
   /**
    * End the visit to the attribute of type ns3::PointerValue.
    */
-  virtual void DoEndVisitPointerAttribute (void);
+  virtual void DoEndVisitPointerAttribute(void);
   /**
    * Visit the attribute of type ns3::ObjectVectorValue, with the
    * provided name, found on the object pointed to by the first argument.
@@ -96,59 +97,60 @@ private:
    * \param name the attribute name provided
    * \param [in] vector the ObjectPtrContainerValue corresponding to the named attribute
    */
-  virtual void DoStartVisitArrayAttribute (Ptr<Object> object,
-                                           std::string name,
-                                           const ObjectPtrContainerValue& vector);
+  virtual void DoStartVisitArrayAttribute(Ptr<Object> object,
+                                          std::string name,
+                                          const ObjectPtrContainerValue& vector);
   /**
    * End the visit to the attribute of type ns3::ObjectVectorValue.
    */
-  virtual void DoEndVisitArrayAttribute (void);
+  virtual void DoEndVisitArrayAttribute(void);
   /**
    * Start to visit the object found in the input array at the provided index
    * \param vector the array
    * \param index the index into the array
    * \param [in] item the array item to visit
    */
-  virtual void
-  DoStartVisitArrayItem (const ObjectPtrContainerValue& vector, uint32_t index, Ptr<Object> item);
+  virtual void DoStartVisitArrayItem(const ObjectPtrContainerValue& vector,
+                                     uint32_t index,
+                                     Ptr<Object> item);
   /**
    * End the visit to the array item
    */
-  virtual void DoEndVisitArrayItem (void);
+  virtual void DoEndVisitArrayItem(void);
 
   /**
    * Perform the iteration
    * \param object the object visited
    */
-  void DoIterate (Ptr<Object> object);
+  void DoIterate(Ptr<Object> object);
   /**
    * Check if this object has already been examined
    * \param object the object to check
    * \returns true if object has been examined
    */
-  bool IsExamined (Ptr<const Object> object);
+  bool IsExamined(Ptr<const Object> object);
   /**
    * Get current attribute path
    * \param attr the current attribute string
    * \returns the current path string
    */
-  std::string GetCurrentPath (std::string attr) const;
+  std::string GetCurrentPath(std::string attr) const;
 
   /**
    * Visit attribute to perform a config store operation on it
    * \param object the current object
    * \param name the attribute name
    */
-  void VisitAttribute (Ptr<Object> object, std::string name);
+  void VisitAttribute(Ptr<Object> object, std::string name);
   /**
    * Start to visit an object to visit its attributes
    * \param object the current object
    */
-  void StartVisitObject (Ptr<Object> object);
+  void StartVisitObject(Ptr<Object> object);
   /**
    * End the visit to the object
    */
-  void EndVisitObject (void);
+  void EndVisitObject(void);
   /**
    * Visit the attribute of type ns3::PointerValue, with the provided name,
    * found on the object pointed to by the first argument.
@@ -157,11 +159,11 @@ private:
    * \param name the attribute name provided
    * \param [in] value Ptr to the ns3::Object pointed to by the attribute
    */
-  void StartVisitPointerAttribute (Ptr<Object> object, std::string name, Ptr<Object> value);
+  void StartVisitPointerAttribute(Ptr<Object> object, std::string name, Ptr<Object> value);
   /**
    * End the visit to the attribute of type ns3::PointerValue.
    */
-  void EndVisitPointerAttribute (void);
+  void EndVisitPointerAttribute(void);
   /**
    * Visit the attribute of type ns3::ObjectVectorValue, with the
    * provided name, found on the object pointed to by the first argument.
@@ -172,25 +174,24 @@ private:
    * \param name the attribute name provided
    * \param [in] vector the ObjectPtrContainerValue corresponding to the named attribute
    */
-  void StartVisitArrayAttribute (Ptr<Object> object,
-                                 std::string name,
-                                 const ObjectPtrContainerValue& vector);
+  void StartVisitArrayAttribute(Ptr<Object> object,
+                                std::string name,
+                                const ObjectPtrContainerValue& vector);
   /**
    * End the visit to the attribute of type ns3::ObjectVectorValue.
    */
-  void EndVisitArrayAttribute (void);
+  void EndVisitArrayAttribute(void);
   /**
    * Start to visit the object found in the input array at the provided index
    * \param vector the array
    * \param index the index into the array
    * \param [in] item the array item to visit
    */
-  void
-  StartVisitArrayItem (const ObjectPtrContainerValue& vector, uint32_t index, Ptr<Object> item);
+  void StartVisitArrayItem(const ObjectPtrContainerValue& vector, uint32_t index, Ptr<Object> item);
   /**
    * End the visit to the array item
    */
-  void EndVisitArrayItem (void);
+  void EndVisitArrayItem(void);
 
   std::vector<Ptr<Object>> m_examined;    ///< list of attributes examined
   std::vector<std::string> m_currentPath; ///< current attribute path

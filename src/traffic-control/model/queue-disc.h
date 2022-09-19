@@ -56,28 +56,28 @@ public:
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
-  QueueDiscClass ();
-  virtual ~QueueDiscClass ();
+  QueueDiscClass();
+  virtual ~QueueDiscClass();
 
   /**
    * \brief Get the queue disc attached to this class
    * \return the queue disc attached to this class.
    */
-  Ptr<QueueDisc> GetQueueDisc (void) const;
+  Ptr<QueueDisc> GetQueueDisc(void) const;
 
   /**
    * \brief Set the queue disc attached to this class
    * \param qd The queue disc to attach to this class
    */
-  void SetQueueDisc (Ptr<QueueDisc> qd);
+  void SetQueueDisc(Ptr<QueueDisc> qd);
 
 protected:
   /**
    * \brief Dispose of the object
    */
-  virtual void DoDispose (void);
+  virtual void DoDispose(void);
 
 private:
   Ptr<QueueDisc> m_queueDisc; //!< Queue disc attached to this class
@@ -237,63 +237,63 @@ public:
     std::map<std::string, uint64_t, std::less<>> nMarkedBytes;
 
     /// constructor
-    Stats ();
+    Stats();
 
     /**
      * \brief Get the number of packets dropped for the given reason
      * \param reason the reason why packets were dropped
      * \return the number of packets dropped for the given reason
      */
-    uint32_t GetNDroppedPackets (std::string reason) const;
+    uint32_t GetNDroppedPackets(std::string reason) const;
     /**
      * \brief Get the amount of bytes dropped for the given reason
      * \param reason the reason why packets were dropped
      * \return the amount of bytes dropped for the given reason
      */
-    uint64_t GetNDroppedBytes (std::string reason) const;
+    uint64_t GetNDroppedBytes(std::string reason) const;
     /**
      * \brief Get the number of packets marked for the given reason
      * \param reason the reason why packets were marked
      * \return the number of packets marked for the given reason
      */
-    uint32_t GetNMarkedPackets (std::string reason) const;
+    uint32_t GetNMarkedPackets(std::string reason) const;
     /**
      * \brief Get the amount of bytes marked for the given reason
      * \param reason the reason why packets were marked
      * \return the amount of bytes marked for the given reason
      */
-    uint64_t GetNMarkedBytes (std::string reason) const;
+    uint64_t GetNMarkedBytes(std::string reason) const;
     /**
      * \brief Print the statistics.
      * \param os output stream in which the data should be printed.
      */
-    void Print (std::ostream& os) const;
+    void Print(std::ostream& os) const;
   };
 
   /**
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
   /**
    * \brief Constructor
    * \param policy the policy to handle the queue disc size
    */
-  QueueDisc (QueueDiscSizePolicy policy = QueueDiscSizePolicy::SINGLE_INTERNAL_QUEUE);
+  QueueDisc(QueueDiscSizePolicy policy = QueueDiscSizePolicy::SINGLE_INTERNAL_QUEUE);
 
   /**
    * \brief Constructor
    * \param policy the policy to handle the queue disc size
    * \param unit The fixed operating mode of this queue disc
    */
-  QueueDisc (QueueDiscSizePolicy policy, QueueSizeUnit unit);
+  QueueDisc(QueueDiscSizePolicy policy, QueueSizeUnit unit);
 
-  virtual ~QueueDisc ();
+  virtual ~QueueDisc();
 
   // Delete copy constructor and assignment operator to avoid misuse
-  QueueDisc (const QueueDisc&) = delete;
-  QueueDisc& operator= (const QueueDisc&) = delete;
+  QueueDisc(const QueueDisc&) = delete;
+  QueueDisc& operator=(const QueueDisc&) = delete;
 
   /**
    * \brief Get the number of packets stored by the queue disc
@@ -301,7 +301,7 @@ public:
    *
    * The requeued packet, if any, is counted.
    */
-  uint32_t GetNPackets (void) const;
+  uint32_t GetNPackets(void) const;
 
   /**
    * \brief Get the amount of bytes stored by the queue disc
@@ -309,14 +309,14 @@ public:
    *
    * The requeued packet, if any, is counted.
    */
-  uint32_t GetNBytes (void) const;
+  uint32_t GetNBytes(void) const;
 
   /**
    * \brief Get the maximum size of the queue disc.
    *
    * \returns the maximum size of the queue disc.
    */
-  QueueSize GetMaxSize (void) const;
+  QueueSize GetMaxSize(void) const;
 
   /**
    * \brief Set the maximum size of the queue disc.
@@ -326,7 +326,7 @@ public:
    * \param size the maximum size.
    * \returns true if setting the size succeeded, false otherwise.
    */
-  bool SetMaxSize (QueueSize size);
+  bool SetMaxSize(QueueSize size);
 
   /**
    * \brief Get the current size of the queue disc in bytes, if
@@ -336,13 +336,13 @@ public:
    *
    * \returns The queue disc size in bytes or packets.
    */
-  QueueSize GetCurrentSize (void);
+  QueueSize GetCurrentSize(void);
 
   /**
    * \brief Retrieve all the collected statistics.
    * \return the collected statistics.
    */
-  const Stats& GetStats (void);
+  const Stats& GetStats(void);
 
   /**
    * \param ndqi the NetDeviceQueueInterface aggregated to the receiving object.
@@ -350,7 +350,7 @@ public:
    * Set the pointer to the NetDeviceQueueInterface object aggregated to the
    * object receiving the packets dequeued from this queue disc.
    */
-  void SetNetDeviceQueueInterface (Ptr<NetDeviceQueueInterface> ndqi);
+  void SetNetDeviceQueueInterface(Ptr<NetDeviceQueueInterface> ndqi);
 
   /**
    * \return the NetDeviceQueueInterface aggregated to the receiving object.
@@ -358,10 +358,10 @@ public:
    * Get the pointer to the NetDeviceQueueInterface object aggregated to the
    * object receiving the packets dequeued from this queue disc.
    */
-  Ptr<NetDeviceQueueInterface> GetNetDeviceQueueInterface (void) const;
+  Ptr<NetDeviceQueueInterface> GetNetDeviceQueueInterface(void) const;
 
   /// Callback invoked to send a packet to the receiving object when Run is called
-  typedef std::function<void (Ptr<QueueDiscItem>)> SendCallback;
+  typedef std::function<void(Ptr<QueueDiscItem>)> SendCallback;
 
   /**
    * \param func the callback to send a packet to the receiving object.
@@ -369,7 +369,7 @@ public:
    * Set the callback used by the Transmit method (called eventually by the Run
    * method) to send a packet to the receiving object.
    */
-  void SetSendCallback (SendCallback func);
+  void SetSendCallback(SendCallback func);
 
   /**
    * \return the callback to send a packet to the receiving object.
@@ -377,19 +377,19 @@ public:
    * Get the callback used by the Transmit method (called eventually by the Run
    * method) to send a packet to the receiving object.
    */
-  SendCallback GetSendCallback (void) const;
+  SendCallback GetSendCallback(void) const;
 
   /**
    * \brief Set the maximum number of dequeue operations following a packet enqueue
    * \param quota the maximum number of dequeue operations following a packet enqueue.
    */
-  virtual void SetQuota (const uint32_t quota);
+  virtual void SetQuota(const uint32_t quota);
 
   /**
    * \brief Get the maximum number of dequeue operations following a packet enqueue
    * \return the maximum number of dequeue operations following a packet enqueue.
    */
-  virtual uint32_t GetQuota (void) const;
+  virtual uint32_t GetQuota(void) const;
 
   /**
    * Pass a packet to store to the queue discipline. This function only updates
@@ -398,7 +398,7 @@ public:
    * \param item item to enqueue
    * \return True if the operation was successful; false otherwise
    */
-  bool Enqueue (Ptr<QueueDiscItem> item);
+  bool Enqueue(Ptr<QueueDiscItem> item);
 
   /**
    * Extract from the queue disc the packet that has been dequeued by calling
@@ -407,7 +407,7 @@ public:
    *
    * \return 0 if the operation was not successful; the item otherwise.
    */
-  Ptr<QueueDiscItem> Dequeue (void);
+  Ptr<QueueDiscItem> Dequeue(void);
 
   /**
    * Get a copy of the next packet the queue discipline will extract. This
@@ -416,14 +416,14 @@ public:
    * retains it into the queue disc.
    * \return 0 if the operation was not successful; the item otherwise.
    */
-  Ptr<const QueueDiscItem> Peek (void);
+  Ptr<const QueueDiscItem> Peek(void);
 
   /**
    * Modelled after the Linux function __qdisc_run (net/sched/sch_generic.c)
    * Dequeues multiple packets, until a quota is exceeded or sending a packet
    * to the device failed.
    */
-  void Run (void);
+  void Run(void);
 
   /// Internal queues store QueueDiscItem objects
   typedef Queue<QueueDiscItem> InternalQueue;
@@ -432,58 +432,58 @@ public:
    * \brief Add an internal queue to the tail of the list of queues.
    * \param queue the queue to be added
    */
-  void AddInternalQueue (Ptr<InternalQueue> queue);
+  void AddInternalQueue(Ptr<InternalQueue> queue);
 
   /**
    * \brief Get the i-th internal queue
    * \param i the index of the queue
    * \return the i-th internal queue.
    */
-  Ptr<InternalQueue> GetInternalQueue (std::size_t i) const;
+  Ptr<InternalQueue> GetInternalQueue(std::size_t i) const;
 
   /**
    * \brief Get the number of internal queues
    * \return the number of internal queues.
    */
-  std::size_t GetNInternalQueues (void) const;
+  std::size_t GetNInternalQueues(void) const;
 
   /**
    * \brief Add a packet filter to the tail of the list of filters used to classify packets.
    * \param filter the packet filter to be added
    */
-  void AddPacketFilter (Ptr<PacketFilter> filter);
+  void AddPacketFilter(Ptr<PacketFilter> filter);
 
   /**
    * \brief Get the i-th packet filter
    * \param i the index of the packet filter
    * \return the i-th packet filter.
    */
-  Ptr<PacketFilter> GetPacketFilter (std::size_t i) const;
+  Ptr<PacketFilter> GetPacketFilter(std::size_t i) const;
 
   /**
    * \brief Get the number of packet filters
    * \return the number of packet filters.
    */
-  std::size_t GetNPacketFilters (void) const;
+  std::size_t GetNPacketFilters(void) const;
 
   /**
    * \brief Add a queue disc class to the tail of the list of classes.
    * \param qdClass the queue disc class to be added
    */
-  void AddQueueDiscClass (Ptr<QueueDiscClass> qdClass);
+  void AddQueueDiscClass(Ptr<QueueDiscClass> qdClass);
 
   /**
    * \brief Get the i-th queue disc class
    * \param i the index of the queue disc class
    * \return the i-th queue disc class.
    */
-  Ptr<QueueDiscClass> GetQueueDiscClass (std::size_t i) const;
+  Ptr<QueueDiscClass> GetQueueDiscClass(std::size_t i) const;
 
   /**
    * \brief Get the number of queue disc classes
    * \return the number of queue disc classes.
    */
-  std::size_t GetNQueueDiscClasses (void) const;
+  std::size_t GetNQueueDiscClasses(void) const;
 
   /**
    * Classify a packet by calling the packet filters, one at a time, until either
@@ -493,7 +493,7 @@ public:
    * \return -1 if no filter able to classify the packet has been found, the value
    * returned by first filter found to be able to classify the packet otherwise.
    */
-  int32_t Classify (Ptr<QueueDiscItem> item);
+  int32_t Classify(Ptr<QueueDiscItem> item);
 
   /**
    * \enum WakeMode
@@ -517,21 +517,21 @@ public:
    *
    * \return the wake mode adopted by this queue disc.
    */
-  virtual WakeMode GetWakeMode (void) const;
+  virtual WakeMode GetWakeMode(void) const;
 
   // Reasons for dropping packets
-  static constexpr const char* INTERNAL_QUEUE_DROP
-      = "Dropped by internal queue"; //!< Packet dropped by an internal queue
-  static constexpr const char* CHILD_QUEUE_DISC_DROP
-      = "(Dropped by child queue disc) "; //!< Packet dropped by a child queue disc
-  static constexpr const char* CHILD_QUEUE_DISC_MARK
-      = "(Marked by child queue disc) "; //!< Packet marked by a child queue disc
+  static constexpr const char* INTERNAL_QUEUE_DROP =
+      "Dropped by internal queue"; //!< Packet dropped by an internal queue
+  static constexpr const char* CHILD_QUEUE_DISC_DROP =
+      "(Dropped by child queue disc) "; //!< Packet dropped by a child queue disc
+  static constexpr const char* CHILD_QUEUE_DISC_MARK =
+      "(Marked by child queue disc) "; //!< Packet marked by a child queue disc
 
 protected:
   /**
    * \brief Dispose of the object
    */
-  virtual void DoDispose (void);
+  virtual void DoDispose(void);
 
   /**
    * \brief Check whether the configuration is correct and initialize parameters
@@ -542,7 +542,7 @@ protected:
    * \sa QueueDisc::InitializeParams
    * \sa QueueDisc::CheckConfig
    */
-  void DoInitialize (void);
+  void DoInitialize(void);
 
   /**
    *  \brief Perform the actions required when the queue disc is notified of
@@ -552,7 +552,7 @@ protected:
    *  This method must be called by subclasses to record that a packet was
    *  dropped before enqueue for the specified reason
    */
-  void DropBeforeEnqueue (Ptr<const QueueDiscItem> item, const char* reason);
+  void DropBeforeEnqueue(Ptr<const QueueDiscItem> item, const char* reason);
 
   /**
    *  \brief Perform the actions required when the queue disc is notified of
@@ -562,7 +562,7 @@ protected:
    *  This method must be called by subclasses to record that a packet was
    *  dropped after dequeue for the specified reason
    */
-  void DropAfterDequeue (Ptr<const QueueDiscItem> item, const char* reason);
+  void DropAfterDequeue(Ptr<const QueueDiscItem> item, const char* reason);
 
   /**
    *  \brief Marks the given packet and, if successful, updates the counters
@@ -571,7 +571,7 @@ protected:
    *  \param reason the reason why the item has to be marked
    *  \return true if the item was successfully marked, false otherwise
    */
-  bool Mark (Ptr<QueueDiscItem> item, const char* reason);
+  bool Mark(Ptr<QueueDiscItem> item, const char* reason);
 
 private:
   /**
@@ -579,13 +579,13 @@ private:
    * \param item item to enqueue
    * \return True if the operation was successful; false otherwise
    */
-  virtual bool DoEnqueue (Ptr<QueueDiscItem> item) = 0;
+  virtual bool DoEnqueue(Ptr<QueueDiscItem> item) = 0;
 
   /**
    * This function actually extracts a packet from the queue disc.
    * \return 0 if the operation was not successful; the item otherwise.
    */
-  virtual Ptr<QueueDiscItem> DoDequeue (void) = 0;
+  virtual Ptr<QueueDiscItem> DoDequeue(void) = 0;
 
   /**
    * \brief Return a copy of the next packet the queue disc will extract.
@@ -606,7 +606,7 @@ private:
    *
    * \return 0 if the operation was not successful; the packet otherwise.
    */
-  virtual Ptr<const QueueDiscItem> DoPeek (void);
+  virtual Ptr<const QueueDiscItem> DoPeek(void);
 
   /**
    * Check whether the current configuration is correct. Default objects (such
@@ -619,7 +619,7 @@ private:
    * \sa QueueDisc::InitializeParams
    * \return true if the configuration is correct, false otherwise
    */
-  virtual bool CheckConfig (void) = 0;
+  virtual bool CheckConfig(void) = 0;
 
   /**
    * Initialize parameters (if any) before the first packet is enqueued.
@@ -627,40 +627,40 @@ private:
    * after the CheckConfig() method has been called.
    * \sa QueueDisc::CheckConfig
    */
-  virtual void InitializeParams (void) = 0;
+  virtual void InitializeParams(void) = 0;
 
   /**
    * Modelled after the Linux function qdisc_run_begin (include/net/sch_generic.h).
    * \return false if the qdisc is already running; otherwise, set the qdisc as running and return
    * true.
    */
-  bool RunBegin (void);
+  bool RunBegin(void);
 
   /**
    * Modelled after the Linux function qdisc_run_end (include/net/sch_generic.h).
    * Set the qdisc as not running.
    */
-  void RunEnd (void);
+  void RunEnd(void);
 
   /**
    * Modelled after the Linux function qdisc_restart (net/sched/sch_generic.c)
    * Dequeue a packet (by calling DequeuePacket) and send it to the device (by calling Transmit).
    * \return true if a packet is successfully sent to the device.
    */
-  bool Restart (void);
+  bool Restart(void);
 
   /**
    * Modelled after the Linux function dequeue_skb (net/sched/sch_generic.c)
    * \return the requeued packet, if any, or the packet dequeued by the queue disc, otherwise.
    */
-  Ptr<QueueDiscItem> DequeuePacket (void);
+  Ptr<QueueDiscItem> DequeuePacket(void);
 
   /**
    * Modelled after the Linux function dev_requeue_skb (net/sched/sch_generic.c)
    * Requeues a packet whose transmission failed.
    * \param item the packet to requeue
    */
-  void Requeue (Ptr<QueueDiscItem> item);
+  void Requeue(Ptr<QueueDiscItem> item);
 
   /**
    * Modelled after the Linux function sch_direct_xmit (net/sched/sch_generic.c)
@@ -669,21 +669,21 @@ private:
    * \param item the packet to transmit
    * \return true if the device queue is not stopped and the queue disc is not empty
    */
-  bool Transmit (Ptr<QueueDiscItem> item);
+  bool Transmit(Ptr<QueueDiscItem> item);
 
   /**
    *  \brief Perform the actions required when the queue disc is notified of
    *         a packet enqueue
    *  \param item item that was enqueued
    */
-  void PacketEnqueued (Ptr<const QueueDiscItem> item);
+  void PacketEnqueued(Ptr<const QueueDiscItem> item);
 
   /**
    *  \brief Perform the actions required when the queue disc is notified of
    *         a packet dequeue
    *  \param item item that was dequeued
    */
-  void PacketDequeued (Ptr<const QueueDiscItem> item);
+  void PacketDequeued(Ptr<const QueueDiscItem> item);
 
   static const uint32_t DEFAULT_QUOTA = 64; //!< Default quota (as in /proc/sys/net/core/dev_weight)
 
@@ -724,11 +724,11 @@ private:
   TracedCallback<Ptr<const QueueDiscItem>, const char*> m_traceMark;
 
   /// Type for the function objects notifying that a packet has been dropped by an internal queue
-  typedef std::function<void (Ptr<const QueueDiscItem>)> InternalQueueDropFunctor;
+  typedef std::function<void(Ptr<const QueueDiscItem>)> InternalQueueDropFunctor;
   /// Type for the function objects notifying that a packet has been dropped by a child queue disc
-  typedef std::function<void (Ptr<const QueueDiscItem>, const char*)> ChildQueueDiscDropFunctor;
+  typedef std::function<void(Ptr<const QueueDiscItem>, const char*)> ChildQueueDiscDropFunctor;
   /// Type for the function objects notifying that a packet has been marked by a child queue disc
-  typedef std::function<void (Ptr<const QueueDiscItem>, const char*)> ChildQueueDiscMarkFunctor;
+  typedef std::function<void(Ptr<const QueueDiscItem>, const char*)> ChildQueueDiscMarkFunctor;
 
   /// Function object called when an internal queue dropped a packet before enqueue
   InternalQueueDropFunctor m_internalQueueDbeFunctor;
@@ -749,7 +749,7 @@ private:
  * \param stats the queue disc statistics
  * \returns a reference to the stream
  */
-std::ostream& operator<< (std::ostream& os, const QueueDisc::Stats& stats);
+std::ostream& operator<<(std::ostream& os, const QueueDisc::Stats& stats);
 
 } // namespace ns3
 

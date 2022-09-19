@@ -49,20 +49,19 @@ enum WifiPhyBand
  * \param band the band
  * \returns a reference to the stream
  */
-inline std::ostream&
-operator<< (std::ostream& os, WifiPhyBand band)
+inline std::ostream& operator<<(std::ostream& os, WifiPhyBand band)
 {
   switch (band)
-    {
-    case WIFI_PHY_BAND_2_4GHZ:
-      return (os << "2.4GHz");
-    case WIFI_PHY_BAND_5GHZ:
-      return (os << "5GHz");
-    case WIFI_PHY_BAND_6GHZ:
-      return (os << "6GHz");
-    default:
-      return (os << "INVALID");
-    }
+  {
+  case WIFI_PHY_BAND_2_4GHZ:
+    return (os << "2.4GHz");
+  case WIFI_PHY_BAND_5GHZ:
+    return (os << "5GHz");
+  case WIFI_PHY_BAND_6GHZ:
+    return (os << "6GHz");
+  default:
+    return (os << "INVALID");
+  }
 }
 
 } // namespace ns3

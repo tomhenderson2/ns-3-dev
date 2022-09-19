@@ -36,7 +36,7 @@ namespace ns3
 class LteMacSapProvider
 {
 public:
-  virtual ~LteMacSapProvider ();
+  virtual ~LteMacSapProvider();
 
   /**
    * Parameters for LteMacSapProvider::TransmitPdu
@@ -61,7 +61,7 @@ public:
    *
    * \param params TransmitPduParameters
    */
-  virtual void TransmitPdu (TransmitPduParameters params) = 0;
+  virtual void TransmitPdu(TransmitPduParameters params) = 0;
 
   /**
    * Parameters for LteMacSapProvider::ReportBufferStatus
@@ -82,7 +82,7 @@ public:
    *
    * \param params ReportBufferStatusParameters
    */
-  virtual void ReportBufferStatus (ReportBufferStatusParameters params) = 0;
+  virtual void ReportBufferStatus(ReportBufferStatusParameters params) = 0;
 };
 
 /**
@@ -95,7 +95,7 @@ public:
 class LteMacSapUser
 {
 public:
-  virtual ~LteMacSapUser ();
+  virtual ~LteMacSapUser();
 
   /**
    * Parameters for LteMacSapUser::NotifyTxOpportunity
@@ -112,12 +112,12 @@ public:
      * \param rnti RNTI
      * \param lcId Logical Channel ID
      */
-    TxOpportunityParameters (uint32_t bytes,
-                             uint8_t layer,
-                             uint8_t harqId,
-                             uint8_t ccId,
-                             uint16_t rnti,
-                             uint8_t lcId)
+    TxOpportunityParameters(uint32_t bytes,
+                            uint8_t layer,
+                            uint8_t harqId,
+                            uint8_t ccId,
+                            uint16_t rnti,
+                            uint8_t lcId)
     {
       this->bytes = bytes;
       this->layer = layer;
@@ -130,7 +130,7 @@ public:
     /**
      * \brief TxOpportunityParameters default constructor (DEPRECATED)
      */
-    TxOpportunityParameters ()
+    TxOpportunityParameters()
     {
     }
 
@@ -148,7 +148,7 @@ public:
    *
    * \param params the TxOpportunityParameters
    */
-  virtual void NotifyTxOpportunity (TxOpportunityParameters params) = 0;
+  virtual void NotifyTxOpportunity(TxOpportunityParameters params) = 0;
 
   /**
    * Called by the MAC to notify the RLC that an HARQ process related
@@ -156,7 +156,7 @@ public:
    *
    * @todo eventual parameters to be defined
    */
-  virtual void NotifyHarqDeliveryFailure () = 0;
+  virtual void NotifyHarqDeliveryFailure() = 0;
 
   /**
    * Parameters for LteMacSapUser::ReceivePdu
@@ -167,7 +167,7 @@ public:
     /**
      * \brief ReceivePduParameters default constructor (DEPRECATED)
      */
-    ReceivePduParameters ()
+    ReceivePduParameters()
     {
     }
 
@@ -177,7 +177,7 @@ public:
      * \param rnti RNTI
      * \param lcid Logical Channel ID
      */
-    ReceivePduParameters (const Ptr<Packet>& p, uint16_t rnti, uint8_t lcid)
+    ReceivePduParameters(const Ptr<Packet>& p, uint16_t rnti, uint8_t lcid)
     {
       this->p = p;
       this->rnti = rnti;
@@ -194,7 +194,7 @@ public:
    *
    * \param params the ReceivePduParameters
    */
-  virtual void ReceivePdu (ReceivePduParameters params) = 0;
+  virtual void ReceivePdu(ReceivePduParameters params) = 0;
 };
 
 /// EnbMacMemberLteMacSapProvider class
@@ -207,34 +207,32 @@ public:
    *
    * \param mac the MAC class
    */
-  EnbMacMemberLteMacSapProvider (C* mac);
+  EnbMacMemberLteMacSapProvider(C* mac);
 
   // inherited from LteMacSapProvider
-  virtual void TransmitPdu (TransmitPduParameters params);
-  virtual void ReportBufferStatus (ReportBufferStatusParameters params);
+  virtual void TransmitPdu(TransmitPduParameters params);
+  virtual void ReportBufferStatus(ReportBufferStatusParameters params);
 
 private:
   C* m_mac; ///< the MAC class
 };
 
 template <class C>
-EnbMacMemberLteMacSapProvider<C>::EnbMacMemberLteMacSapProvider (C* mac)
-    : m_mac (mac)
+EnbMacMemberLteMacSapProvider<C>::EnbMacMemberLteMacSapProvider(C* mac)
+    : m_mac(mac)
 {
 }
 
 template <class C>
-void
-EnbMacMemberLteMacSapProvider<C>::TransmitPdu (TransmitPduParameters params)
+void EnbMacMemberLteMacSapProvider<C>::TransmitPdu(TransmitPduParameters params)
 {
-  m_mac->DoTransmitPdu (params);
+  m_mac->DoTransmitPdu(params);
 }
 
 template <class C>
-void
-EnbMacMemberLteMacSapProvider<C>::ReportBufferStatus (ReportBufferStatusParameters params)
+void EnbMacMemberLteMacSapProvider<C>::ReportBufferStatus(ReportBufferStatusParameters params)
 {
-  m_mac->DoReportBufferStatus (params);
+  m_mac->DoReportBufferStatus(params);
 }
 
 } // namespace ns3

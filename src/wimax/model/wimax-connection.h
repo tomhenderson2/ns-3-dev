@@ -49,7 +49,7 @@ public:
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
   /**
    * Constructor
@@ -57,39 +57,39 @@ public:
    * \param cid connection ID
    * \param type CID type
    */
-  WimaxConnection (Cid cid, enum Cid::Type type);
-  ~WimaxConnection (void);
+  WimaxConnection(Cid cid, enum Cid::Type type);
+  ~WimaxConnection(void);
 
   /**
    * Get CID function
    * \returns the CID
    */
-  Cid GetCid (void) const;
+  Cid GetCid(void) const;
 
   /**
    * Get type function
    * \returns the type
    */
-  enum Cid::Type GetType (void) const;
+  enum Cid::Type GetType(void) const;
   /**
    * \return the queue of the connection
    */
-  Ptr<WimaxMacQueue> GetQueue (void) const;
+  Ptr<WimaxMacQueue> GetQueue(void) const;
   /**
    * \brief set the service flow associated to this connection
    * \param serviceFlow The service flow to be associated to this connection
    */
-  void SetServiceFlow (ServiceFlow* serviceFlow);
+  void SetServiceFlow(ServiceFlow* serviceFlow);
   /**
    * \return the service flow associated to this connection
    */
-  ServiceFlow* GetServiceFlow (void) const;
+  ServiceFlow* GetServiceFlow(void) const;
 
   // wrapper functions
   /**
    * \return the scheduling type of this connection
    */
-  uint8_t GetSchedulingType (void) const;
+  uint8_t GetSchedulingType(void) const;
   /**
    * \brief enqueue a packet in the queue of the connection
    * \param packet the packet to be enqueued
@@ -97,13 +97,13 @@ public:
    * \param hdr the header of the packet
    * \return true if successful
    */
-  bool Enqueue (Ptr<Packet> packet, const MacHeaderType& hdrType, const GenericMacHeader& hdr);
+  bool Enqueue(Ptr<Packet> packet, const MacHeaderType& hdrType, const GenericMacHeader& hdr);
   /**
    * \brief dequeue a packet from the queue of the connection
    * \param packetType the type of the packet to dequeue
    * \return packet dequeued
    */
-  Ptr<Packet> Dequeue (MacHeaderType::HeaderType packetType = MacHeaderType::HEADER_TYPE_GENERIC);
+  Ptr<Packet> Dequeue(MacHeaderType::HeaderType packetType = MacHeaderType::HEADER_TYPE_GENERIC);
   /**
    * \brief dequeue a packet from the queue of the connection
    * Dequeue the first packet in the queue if its size is lower than
@@ -113,23 +113,23 @@ public:
    * \param availableByte the number of available bytes
    * \return packet dequeued
    */
-  Ptr<Packet> Dequeue (MacHeaderType::HeaderType packetType, uint32_t availableByte);
+  Ptr<Packet> Dequeue(MacHeaderType::HeaderType packetType, uint32_t availableByte);
   /**
    * \return true if the connection has at least one packet in its queue, false otherwise
    */
-  bool HasPackets (void) const;
+  bool HasPackets(void) const;
   /**
    * \return true if the connection has at least one packet of type packetType in its queue, false
    * otherwise \param packetType type of packet to check in the queue \return true if packets
    * available
    */
-  bool HasPackets (MacHeaderType::HeaderType packetType) const;
+  bool HasPackets(MacHeaderType::HeaderType packetType) const;
 
   /**
    * Get type string
    * \returns the type string
    */
-  std::string GetTypeStr (void) const;
+  std::string GetTypeStr(void) const;
 
   /// Definition of Fragments Queue data type
   typedef std::list<Ptr<const Packet>> FragmentsQueue;
@@ -137,19 +137,19 @@ public:
    * \brief get a queue of received fragments
    * \returns the fragments queue
    */
-  const FragmentsQueue GetFragmentsQueue (void) const;
+  const FragmentsQueue GetFragmentsQueue(void) const;
   /**
    * \brief enqueue a received packet (that is a fragment) into the fragments queue
    * \param fragment received fragment
    */
-  void FragmentEnqueue (Ptr<const Packet> fragment);
+  void FragmentEnqueue(Ptr<const Packet> fragment);
   /**
    * \brief delete all enqueued fragments
    */
-  void ClearFragmentsQueue (void);
+  void ClearFragmentsQueue(void);
 
 private:
-  virtual void DoDispose (void);
+  virtual void DoDispose(void);
 
   Cid m_cid;                  ///< CID
   enum Cid::Type m_cidType;   ///< CID type

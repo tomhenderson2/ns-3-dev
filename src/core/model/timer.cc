@@ -32,179 +32,166 @@
 namespace ns3
 {
 
-NS_LOG_COMPONENT_DEFINE ("Timer");
+NS_LOG_COMPONENT_DEFINE("Timer");
 
-Timer::Timer ()
-    : m_flags (CHECK_ON_DESTROY),
-      m_delay (FemtoSeconds (0)),
-      m_event (),
-      m_impl (0)
+Timer::Timer()
+    : m_flags(CHECK_ON_DESTROY),
+      m_delay(FemtoSeconds(0)),
+      m_event(),
+      m_impl(0)
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
 }
 
-Timer::Timer (enum DestroyPolicy destroyPolicy)
-    : m_flags (destroyPolicy),
-      m_delay (FemtoSeconds (0)),
-      m_event (),
-      m_impl (0)
+Timer::Timer(enum DestroyPolicy destroyPolicy)
+    : m_flags(destroyPolicy),
+      m_delay(FemtoSeconds(0)),
+      m_event(),
+      m_impl(0)
 {
-  NS_LOG_FUNCTION (this << destroyPolicy);
+  NS_LOG_FUNCTION(this << destroyPolicy);
 }
 
-Timer::~Timer ()
+Timer::~Timer()
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
   if (m_flags & CHECK_ON_DESTROY)
+  {
+    if (m_event.IsRunning())
     {
-      if (m_event.IsRunning ())
-        {
-          NS_FATAL_ERROR ("Event is still running while destroying.");
-        }
+      NS_FATAL_ERROR("Event is still running while destroying.");
     }
+  }
   else if (m_flags & CANCEL_ON_DESTROY)
-    {
-      m_event.Cancel ();
-    }
+  {
+    m_event.Cancel();
+  }
   else if (m_flags & REMOVE_ON_DESTROY)
-    {
-      m_event.Remove ();
-    }
+  {
+    m_event.Remove();
+  }
   delete m_impl;
 }
 
-void
-Timer::SetDelay (const Time& time)
+void Timer::SetDelay(const Time& time)
 {
-  NS_LOG_FUNCTION (this << time);
+  NS_LOG_FUNCTION(this << time);
   m_delay = time;
 }
 
-Time
-Timer::GetDelay (void) const
+Time Timer::GetDelay(void) const
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
   return m_delay;
 }
 
-Time
-Timer::GetDelayLeft (void) const
+Time Timer::GetDelayLeft(void) const
 {
-  NS_LOG_FUNCTION (this);
-  switch (GetState ())
-    {
-    case Timer::RUNNING:
-      return Simulator::GetDelayLeft (m_event);
-      break;
-    case Timer::EXPIRED:
-      return TimeStep (0);
-      break;
-    case Timer::SUSPENDED:
-      return m_delayLeft;
-      break;
-    default:
-      NS_ASSERT (false);
-      return TimeStep (0);
-      break;
-    }
+  NS_LOG_FUNCTION(this);
+  switch (GetState())
+  {
+  case Timer::RUNNING:
+    return Simulator::GetDelayLeft(m_event);
+    break;
+  case Timer::EXPIRED:
+    return TimeStep(0);
+    break;
+  case Timer::SUSPENDED:
+    return m_delayLeft;
+    break;
+  default:
+    NS_ASSERT(false);
+    return TimeStep(0);
+    break;
+  }
 }
 
-void
-Timer::Cancel (void)
+void Timer::Cancel(void)
 {
-  NS_LOG_FUNCTION (this);
-  m_event.Cancel ();
+  NS_LOG_FUNCTION(this);
+  m_event.Cancel();
 }
 
-void
-Timer::Remove (void)
+void Timer::Remove(void)
 {
-  NS_LOG_FUNCTION (this);
-  m_event.Remove ();
+  NS_LOG_FUNCTION(this);
+  m_event.Remove();
 }
 
-bool
-Timer::IsExpired (void) const
+bool Timer::IsExpired(void) const
 {
-  NS_LOG_FUNCTION (this);
-  return !IsSuspended () && m_event.IsExpired ();
+  NS_LOG_FUNCTION(this);
+  return !IsSuspended() && m_event.IsExpired();
 }
 
-bool
-Timer::IsRunning (void) const
+bool Timer::IsRunning(void) const
 {
-  NS_LOG_FUNCTION (this);
-  return !IsSuspended () && m_event.IsRunning ();
+  NS_LOG_FUNCTION(this);
+  return !IsSuspended() && m_event.IsRunning();
 }
 
-bool
-Timer::IsSuspended (void) const
+bool Timer::IsSuspended(void) const
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
   return (m_flags & TIMER_SUSPENDED) == TIMER_SUSPENDED;
 }
 
-enum Timer::State
-Timer::GetState (void) const
+enum Timer::State Timer::GetState(void) const
 {
-  NS_LOG_FUNCTION (this);
-  if (IsRunning ())
-    {
-      return Timer::RUNNING;
-    }
-  else if (IsExpired ())
-    {
-      return Timer::EXPIRED;
-    }
+  NS_LOG_FUNCTION(this);
+  if (IsRunning())
+  {
+    return Timer::RUNNING;
+  }
+  else if (IsExpired())
+  {
+    return Timer::EXPIRED;
+  }
   else
-    {
-      NS_ASSERT (IsSuspended ());
-      return Timer::SUSPENDED;
-    }
+  {
+    NS_ASSERT(IsSuspended());
+    return Timer::SUSPENDED;
+  }
 }
 
-void
-Timer::Schedule (void)
+void Timer::Schedule(void)
 {
-  NS_LOG_FUNCTION (this);
-  Schedule (m_delay);
+  NS_LOG_FUNCTION(this);
+  Schedule(m_delay);
 }
 
-void
-Timer::Schedule (Time delay)
+void Timer::Schedule(Time delay)
 {
-  NS_LOG_FUNCTION (this << delay);
-  NS_ASSERT (m_impl != 0);
-  if (m_event.IsRunning ())
-    {
-      NS_FATAL_ERROR ("Event is still running while re-scheduling.");
-    }
-  m_event = m_impl->Schedule (delay);
+  NS_LOG_FUNCTION(this << delay);
+  NS_ASSERT(m_impl != 0);
+  if (m_event.IsRunning())
+  {
+    NS_FATAL_ERROR("Event is still running while re-scheduling.");
+  }
+  m_event = m_impl->Schedule(delay);
 }
 
-void
-Timer::Suspend (void)
+void Timer::Suspend(void)
 {
-  NS_LOG_FUNCTION (this);
-  NS_ASSERT (IsRunning ());
-  m_delayLeft = Simulator::GetDelayLeft (m_event);
+  NS_LOG_FUNCTION(this);
+  NS_ASSERT(IsRunning());
+  m_delayLeft = Simulator::GetDelayLeft(m_event);
   if (m_flags & CANCEL_ON_DESTROY)
-    {
-      m_event.Cancel ();
-    }
+  {
+    m_event.Cancel();
+  }
   else if (m_flags & REMOVE_ON_DESTROY)
-    {
-      m_event.Remove ();
-    }
+  {
+    m_event.Remove();
+  }
   m_flags |= TIMER_SUSPENDED;
 }
 
-void
-Timer::Resume (void)
+void Timer::Resume(void)
 {
-  NS_LOG_FUNCTION (this);
-  NS_ASSERT (m_flags & TIMER_SUSPENDED);
-  m_event = m_impl->Schedule (m_delayLeft);
+  NS_LOG_FUNCTION(this);
+  NS_ASSERT(m_flags & TIMER_SUSPENDED);
+  m_event = m_impl->Schedule(m_delayLeft);
   m_flags &= ~TIMER_SUSPENDED;
 }
 

@@ -43,22 +43,22 @@ class SpectrumModel;
 class SpectrumAnalyzerHelper
 {
 public:
-  SpectrumAnalyzerHelper ();
-  ~SpectrumAnalyzerHelper ();
+  SpectrumAnalyzerHelper();
+  ~SpectrumAnalyzerHelper();
 
   /**
    * Set the SpectrumChannel that will be used by SpectrumPhy instances created by this helper
    *
    * @param channel
    */
-  void SetChannel (Ptr<SpectrumChannel> channel);
+  void SetChannel(Ptr<SpectrumChannel> channel);
 
   /**
    * Set the SpectrumChannel that will be used by SpectrumPhy instances created by this helper
    *
    * @param channelName
    */
-  void SetChannel (std::string channelName);
+  void SetChannel(std::string channelName);
 
   /**
    * @param name the name of the attribute to set
@@ -66,7 +66,7 @@ public:
    *
    * Set these attributes on each HdOfdmSpectrumPhy instance to be created
    */
-  void SetPhyAttribute (std::string name, const AttributeValue& v);
+  void SetPhyAttribute(std::string name, const AttributeValue& v);
 
   /**
    * @param n1 the name of the attribute to set
@@ -74,7 +74,7 @@ public:
    *
    * Set these attributes on each AlohaNoackNetDevice created
    */
-  void SetDeviceAttribute (std::string n1, const AttributeValue& v1);
+  void SetDeviceAttribute(std::string n1, const AttributeValue& v1);
 
   /**
    * \param type the type of the model to set
@@ -97,23 +97,23 @@ public:
    *
    * Configure the AntennaModel instance for each new device to be created
    */
-  void SetAntenna (std::string type,
-                   std::string n0 = "",
-                   const AttributeValue& v0 = EmptyAttributeValue (),
-                   std::string n1 = "",
-                   const AttributeValue& v1 = EmptyAttributeValue (),
-                   std::string n2 = "",
-                   const AttributeValue& v2 = EmptyAttributeValue (),
-                   std::string n3 = "",
-                   const AttributeValue& v3 = EmptyAttributeValue (),
-                   std::string n4 = "",
-                   const AttributeValue& v4 = EmptyAttributeValue (),
-                   std::string n5 = "",
-                   const AttributeValue& v5 = EmptyAttributeValue (),
-                   std::string n6 = "",
-                   const AttributeValue& v6 = EmptyAttributeValue (),
-                   std::string n7 = "",
-                   const AttributeValue& v7 = EmptyAttributeValue ());
+  void SetAntenna(std::string type,
+                  std::string n0 = "",
+                  const AttributeValue& v0 = EmptyAttributeValue(),
+                  std::string n1 = "",
+                  const AttributeValue& v1 = EmptyAttributeValue(),
+                  std::string n2 = "",
+                  const AttributeValue& v2 = EmptyAttributeValue(),
+                  std::string n3 = "",
+                  const AttributeValue& v3 = EmptyAttributeValue(),
+                  std::string n4 = "",
+                  const AttributeValue& v4 = EmptyAttributeValue(),
+                  std::string n5 = "",
+                  const AttributeValue& v5 = EmptyAttributeValue(),
+                  std::string n6 = "",
+                  const AttributeValue& v6 = EmptyAttributeValue(),
+                  std::string n7 = "",
+                  const AttributeValue& v7 = EmptyAttributeValue());
 
   /**
    * Set the spectrum model used by the created SpectrumAnalyzer instances to represent incoming
@@ -121,30 +121,30 @@ public:
    *
    * @param m
    */
-  void SetRxSpectrumModel (Ptr<SpectrumModel> m);
+  void SetRxSpectrumModel(Ptr<SpectrumModel> m);
 
   /**
    * Enable ASCII output. This will create one filename for every created SpectrumAnalyzer instance.
    *
    * @param prefix the prefix of the filename of the traces that will be created.
    */
-  void EnableAsciiAll (std::string prefix);
+  void EnableAsciiAll(std::string prefix);
 
   /**
    * @param c the set of nodes on which a device must be created
    * @return a device container which contains all the devices created by this method.
    */
-  NetDeviceContainer Install (NodeContainer c) const;
+  NetDeviceContainer Install(NodeContainer c) const;
   /**
    * @param node the node on which a device must be created
    * \returns a device container which contains all the devices created by this method.
    */
-  NetDeviceContainer Install (Ptr<Node> node) const;
+  NetDeviceContainer Install(Ptr<Node> node) const;
   /**
    * @param nodeName the name of node on which a device must be created
    * @return a device container which contains all the devices created by this method.
    */
-  NetDeviceContainer Install (std::string nodeName) const;
+  NetDeviceContainer Install(std::string nodeName) const;
 
 private:
   ObjectFactory m_phy;     //!< Object factory for the phy objects

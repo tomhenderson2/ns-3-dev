@@ -22,43 +22,39 @@
 namespace ns3
 {
 
-NS_OBJECT_ENSURE_REGISTERED (ConstantPositionMobilityModel);
+NS_OBJECT_ENSURE_REGISTERED(ConstantPositionMobilityModel);
 
-TypeId
-ConstantPositionMobilityModel::GetTypeId (void)
+TypeId ConstantPositionMobilityModel::GetTypeId(void)
 {
-  static TypeId tid = TypeId ("ns3::ConstantPositionMobilityModel")
-                          .SetParent<MobilityModel> ()
-                          .SetGroupName ("Mobility")
-                          .AddConstructor<ConstantPositionMobilityModel> ();
+  static TypeId tid = TypeId("ns3::ConstantPositionMobilityModel")
+                          .SetParent<MobilityModel>()
+                          .SetGroupName("Mobility")
+                          .AddConstructor<ConstantPositionMobilityModel>();
   return tid;
 }
 
-ConstantPositionMobilityModel::ConstantPositionMobilityModel ()
+ConstantPositionMobilityModel::ConstantPositionMobilityModel()
 {
 }
 
-ConstantPositionMobilityModel::~ConstantPositionMobilityModel ()
+ConstantPositionMobilityModel::~ConstantPositionMobilityModel()
 {
 }
 
-Vector
-ConstantPositionMobilityModel::DoGetPosition (void) const
+Vector ConstantPositionMobilityModel::DoGetPosition(void) const
 {
   return m_position;
 }
 
-void
-ConstantPositionMobilityModel::DoSetPosition (const Vector& position)
+void ConstantPositionMobilityModel::DoSetPosition(const Vector& position)
 {
   m_position = position;
-  NotifyCourseChange ();
+  NotifyCourseChange();
 }
 
-Vector
-ConstantPositionMobilityModel::DoGetVelocity (void) const
+Vector ConstantPositionMobilityModel::DoGetVelocity(void) const
 {
-  return Vector (0.0, 0.0, 0.0);
+  return Vector(0.0, 0.0, 0.0);
 }
 
 } // namespace ns3

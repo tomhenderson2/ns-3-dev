@@ -42,143 +42,140 @@ using namespace ns3;
 class PowerRateAdaptationTest : public TestCase
 {
 public:
-  PowerRateAdaptationTest ();
+  PowerRateAdaptationTest();
 
-  void DoRun (void) override;
+  void DoRun(void) override;
 
 private:
   /// Test parf function
-  void TestParf ();
+  void TestParf();
   /// Test aparf function
-  void TestAparf ();
+  void TestAparf();
   /// Test rrpaa function
-  void TestRrpaa ();
+  void TestRrpaa();
   /**
    * Configure nde function
    * \returns the node
    */
-  Ptr<Node> ConfigureNode ();
+  Ptr<Node> ConfigureNode();
 
   ObjectFactory m_manager; ///< manager
 };
 
-PowerRateAdaptationTest::PowerRateAdaptationTest ()
-    : TestCase ("PowerRateAdaptation")
+PowerRateAdaptationTest::PowerRateAdaptationTest()
+    : TestCase("PowerRateAdaptation")
 {
 }
 
-Ptr<Node>
-PowerRateAdaptationTest::ConfigureNode ()
+Ptr<Node> PowerRateAdaptationTest::ConfigureNode()
 {
   /*
    * Create and configure node.
    */
-  Ptr<WifiNetDevice> dev = CreateObject<WifiNetDevice> ();
-  Ptr<Node> node = CreateObject<Node> ();
-  node->AddDevice (dev);
+  Ptr<WifiNetDevice> dev = CreateObject<WifiNetDevice>();
+  Ptr<Node> node = CreateObject<Node>();
+  node->AddDevice(dev);
 
   /*
    * Create channel model. Is is necessary to configure correctly the phy layer.
    */
-  Ptr<YansWifiChannel> channel = CreateObject<YansWifiChannel> ();
+  Ptr<YansWifiChannel> channel = CreateObject<YansWifiChannel>();
 
   /*
    * Create mobility model. Is needed by the phy layer for transmission.
    */
-  Ptr<ConstantPositionMobilityModel> mobility = CreateObject<ConstantPositionMobilityModel> ();
+  Ptr<ConstantPositionMobilityModel> mobility = CreateObject<ConstantPositionMobilityModel>();
 
   /*
    * Create and configure phy layer.
    */
-  Ptr<YansWifiPhy> phy = CreateObject<YansWifiPhy> ();
-  Ptr<InterferenceHelper> interferenceHelper = CreateObject<InterferenceHelper> ();
-  phy->SetInterferenceHelper (interferenceHelper);
-  dev->SetPhy (phy);
-  phy->SetChannel (channel);
-  phy->SetDevice (dev);
-  phy->SetMobility (mobility);
-  phy->ConfigureStandard (WIFI_STANDARD_80211a);
+  Ptr<YansWifiPhy> phy = CreateObject<YansWifiPhy>();
+  Ptr<InterferenceHelper> interferenceHelper = CreateObject<InterferenceHelper>();
+  phy->SetInterferenceHelper(interferenceHelper);
+  dev->SetPhy(phy);
+  phy->SetChannel(channel);
+  phy->SetDevice(dev);
+  phy->SetMobility(mobility);
+  phy->ConfigureStandard(WIFI_STANDARD_80211a);
 
   /*
    * Configure power control parameters.
    */
-  phy->SetNTxPower (18);
-  phy->SetTxPowerStart (0);
-  phy->SetTxPowerEnd (17);
+  phy->SetNTxPower(18);
+  phy->SetTxPowerStart(0);
+  phy->SetTxPowerEnd(17);
 
   /*
    * Create manager.
    */
-  Ptr<WifiRemoteStationManager> manager = m_manager.Create<WifiRemoteStationManager> ();
-  dev->SetRemoteStationManager (manager);
+  Ptr<WifiRemoteStationManager> manager = m_manager.Create<WifiRemoteStationManager>();
+  dev->SetRemoteStationManager(manager);
 
   /*
    * Create mac layer. We use Adhoc because association is not needed to get supported rates.
    */
-  Ptr<AdhocWifiMac> mac = CreateObject<AdhocWifiMac> ();
-  mac->SetDevice (dev);
-  mac->SetAddress (Mac48Address::Allocate ());
-  dev->SetMac (mac);
-  mac->ConfigureStandard (WIFI_STANDARD_80211a);
-  Ptr<FrameExchangeManager> fem = mac->GetFrameExchangeManager ();
+  Ptr<AdhocWifiMac> mac = CreateObject<AdhocWifiMac>();
+  mac->SetDevice(dev);
+  mac->SetAddress(Mac48Address::Allocate());
+  dev->SetMac(mac);
+  mac->ConfigureStandard(WIFI_STANDARD_80211a);
+  Ptr<FrameExchangeManager> fem = mac->GetFrameExchangeManager();
 
-  Ptr<WifiProtectionManager> protectionManager = CreateObject<WifiDefaultProtectionManager> ();
-  protectionManager->SetWifiMac (mac);
-  fem->SetProtectionManager (protectionManager);
+  Ptr<WifiProtectionManager> protectionManager = CreateObject<WifiDefaultProtectionManager>();
+  protectionManager->SetWifiMac(mac);
+  fem->SetProtectionManager(protectionManager);
 
-  Ptr<WifiAckManager> ackManager = CreateObject<WifiDefaultAckManager> ();
-  ackManager->SetWifiMac (mac);
-  fem->SetAckManager (ackManager);
+  Ptr<WifiAckManager> ackManager = CreateObject<WifiDefaultAckManager>();
+  ackManager->SetWifiMac(mac);
+  fem->SetAckManager(ackManager);
 
   return node;
 }
 
-void
-PowerRateAdaptationTest::TestParf ()
+void PowerRateAdaptationTest::TestParf()
 {
-  m_manager.SetTypeId ("ns3::ParfWifiManager");
-  Ptr<Node> node = ConfigureNode ();
-  Ptr<WifiNetDevice> dev = DynamicCast<WifiNetDevice> (node->GetDevice (0));
-  Ptr<WifiRemoteStationManager> manager = dev->GetRemoteStationManager ();
+  m_manager.SetTypeId("ns3::ParfWifiManager");
+  Ptr<Node> node = ConfigureNode();
+  Ptr<WifiNetDevice> dev = DynamicCast<WifiNetDevice>(node->GetDevice(0));
+  Ptr<WifiRemoteStationManager> manager = dev->GetRemoteStationManager();
 
   /*
    * Configure thresholds for rate and power control.
    */
-  manager->SetAttribute ("AttemptThreshold", UintegerValue (15));
-  manager->SetAttribute ("SuccessThreshold", UintegerValue (10));
+  manager->SetAttribute("AttemptThreshold", UintegerValue(15));
+  manager->SetAttribute("SuccessThreshold", UintegerValue(10));
 
   /*
    * Create a dummy packet to simulate transmission.
    */
-  Mac48Address remoteAddress = Mac48Address::Allocate ();
+  Mac48Address remoteAddress = Mac48Address::Allocate();
   WifiMacHeader packetHeader;
-  packetHeader.SetAddr1 (remoteAddress);
-  packetHeader.SetType (WIFI_MAC_DATA);
-  packetHeader.SetQosTid (0);
-  Ptr<Packet> packet = Create<Packet> (10);
-  Ptr<WifiMacQueueItem> mpdu = Create<WifiMacQueueItem> (packet, packetHeader);
+  packetHeader.SetAddr1(remoteAddress);
+  packetHeader.SetType(WIFI_MAC_DATA);
+  packetHeader.SetQosTid(0);
+  Ptr<Packet> packet = Create<Packet>(10);
+  Ptr<WifiMacQueueItem> mpdu = Create<WifiMacQueueItem>(packet, packetHeader);
   WifiMode ackMode;
 
   /*
    * To initialize the manager we need to generate a transmission.
    */
-  Ptr<Packet> p = Create<Packet> ();
-  dev->Send (p, remoteAddress, 1);
+  Ptr<Packet> p = Create<Packet>();
+  dev->Send(p, remoteAddress, 1);
 
   //-----------------------------------------------------------------------------------------------------
 
   /*
    * Parf initiates with maximal rate and power.
    */
-  WifiTxVector txVector
-      = manager->GetDataTxVector (packetHeader, dev->GetPhy ()->GetChannelWidth ());
-  WifiMode mode = txVector.GetMode ();
-  int power = (int)txVector.GetTxPowerLevel ();
+  WifiTxVector txVector = manager->GetDataTxVector(packetHeader, dev->GetPhy()->GetChannelWidth());
+  WifiMode mode = txVector.GetMode();
+  int power = (int)txVector.GetTxPowerLevel();
 
-  NS_TEST_ASSERT_MSG_EQ (mode.GetDataRate (txVector.GetChannelWidth ()),
-                         54000000,
-                         "PARF: Initial data rate wrong");
-  NS_TEST_ASSERT_MSG_EQ (power, 17, "PARF: Initial power level wrong");
+  NS_TEST_ASSERT_MSG_EQ(mode.GetDataRate(txVector.GetChannelWidth()),
+                        54000000,
+                        "PARF: Initial data rate wrong");
+  NS_TEST_ASSERT_MSG_EQ(power, 17, "PARF: Initial power level wrong");
 
   //-----------------------------------------------------------------------------------------------------
 
@@ -187,18 +184,18 @@ PowerRateAdaptationTest::TestParf ()
    * As we are at maximal rate, the power should be decreased. recoveryPower=true.
    */
   for (int i = 0; i < 10; i++)
-    {
-      manager->ReportDataOk (mpdu, 0, ackMode, 0, txVector);
-    }
+  {
+    manager->ReportDataOk(mpdu, 0, ackMode, 0, txVector);
+  }
 
-  txVector = manager->GetDataTxVector (packetHeader, dev->GetPhy ()->GetChannelWidth ());
-  mode = txVector.GetMode ();
-  power = (int)txVector.GetTxPowerLevel ();
+  txVector = manager->GetDataTxVector(packetHeader, dev->GetPhy()->GetChannelWidth());
+  mode = txVector.GetMode();
+  power = (int)txVector.GetTxPowerLevel();
 
-  NS_TEST_ASSERT_MSG_EQ (mode.GetDataRate (txVector.GetChannelWidth ()),
-                         54000000,
-                         "PARF: Incorrect vale of data rate");
-  NS_TEST_ASSERT_MSG_EQ (power, 16, "PARF: Incorrect value of power level");
+  NS_TEST_ASSERT_MSG_EQ(mode.GetDataRate(txVector.GetChannelWidth()),
+                        54000000,
+                        "PARF: Incorrect vale of data rate");
+  NS_TEST_ASSERT_MSG_EQ(power, 16, "PARF: Incorrect value of power level");
 
   //-----------------------------------------------------------------------------------------------------
 
@@ -206,16 +203,16 @@ PowerRateAdaptationTest::TestParf ()
    * As we are using recovery power, one failure make power increase.
    *
    */
-  manager->ReportDataFailed (mpdu);
+  manager->ReportDataFailed(mpdu);
 
-  txVector = manager->GetDataTxVector (packetHeader, dev->GetPhy ()->GetChannelWidth ());
-  mode = txVector.GetMode ();
-  power = (int)txVector.GetTxPowerLevel ();
+  txVector = manager->GetDataTxVector(packetHeader, dev->GetPhy()->GetChannelWidth());
+  mode = txVector.GetMode();
+  power = (int)txVector.GetTxPowerLevel();
 
-  NS_TEST_ASSERT_MSG_EQ (mode.GetDataRate (txVector.GetChannelWidth ()),
-                         54000000,
-                         "PARF: Incorrect vale of data rate");
-  NS_TEST_ASSERT_MSG_EQ (power, 17, "PARF: Incorrect value of power level");
+  NS_TEST_ASSERT_MSG_EQ(mode.GetDataRate(txVector.GetChannelWidth()),
+                        54000000,
+                        "PARF: Incorrect vale of data rate");
+  NS_TEST_ASSERT_MSG_EQ(power, 17, "PARF: Incorrect value of power level");
 
   //-----------------------------------------------------------------------------------------------------
 
@@ -224,20 +221,20 @@ PowerRateAdaptationTest::TestParf ()
    * As we are at maximal rate, the power should be decreased. recoveryPower=true.
    */
   for (int i = 0; i < 7; i++)
-    {
-      manager->ReportDataOk (mpdu, 0, ackMode, 0, txVector);
-      manager->ReportDataFailed (mpdu);
-    }
-  manager->ReportDataOk (mpdu, 0, ackMode, 0, txVector);
+  {
+    manager->ReportDataOk(mpdu, 0, ackMode, 0, txVector);
+    manager->ReportDataFailed(mpdu);
+  }
+  manager->ReportDataOk(mpdu, 0, ackMode, 0, txVector);
 
-  txVector = manager->GetDataTxVector (packetHeader, dev->GetPhy ()->GetChannelWidth ());
-  mode = txVector.GetMode ();
-  power = (int)txVector.GetTxPowerLevel ();
+  txVector = manager->GetDataTxVector(packetHeader, dev->GetPhy()->GetChannelWidth());
+  mode = txVector.GetMode();
+  power = (int)txVector.GetTxPowerLevel();
 
-  NS_TEST_ASSERT_MSG_EQ (mode.GetDataRate (txVector.GetChannelWidth ()),
-                         54000000,
-                         "PARF: Incorrect vale of data rate");
-  NS_TEST_ASSERT_MSG_EQ (power, 16, "PARF: Incorrect value of power level");
+  NS_TEST_ASSERT_MSG_EQ(mode.GetDataRate(txVector.GetChannelWidth()),
+                        54000000,
+                        "PARF: Incorrect vale of data rate");
+  NS_TEST_ASSERT_MSG_EQ(power, 16, "PARF: Incorrect value of power level");
 
   //-----------------------------------------------------------------------------------------------------
 
@@ -245,16 +242,16 @@ PowerRateAdaptationTest::TestParf ()
    * As we are using recovery power, one failure make power increase. recoveryPower=false.
    */
 
-  manager->ReportDataFailed (mpdu);
+  manager->ReportDataFailed(mpdu);
 
-  txVector = manager->GetDataTxVector (packetHeader, dev->GetPhy ()->GetChannelWidth ());
-  mode = txVector.GetMode ();
-  power = (int)txVector.GetTxPowerLevel ();
+  txVector = manager->GetDataTxVector(packetHeader, dev->GetPhy()->GetChannelWidth());
+  mode = txVector.GetMode();
+  power = (int)txVector.GetTxPowerLevel();
 
-  NS_TEST_ASSERT_MSG_EQ (mode.GetDataRate (txVector.GetChannelWidth ()),
-                         54000000,
-                         "PARF: Incorrect vale of data rate");
-  NS_TEST_ASSERT_MSG_EQ (power, 17, "PARF: Incorrect value of power level");
+  NS_TEST_ASSERT_MSG_EQ(mode.GetDataRate(txVector.GetChannelWidth()),
+                        54000000,
+                        "PARF: Incorrect vale of data rate");
+  NS_TEST_ASSERT_MSG_EQ(power, 17, "PARF: Incorrect value of power level");
 
   //-----------------------------------------------------------------------------------------------------
 
@@ -262,17 +259,17 @@ PowerRateAdaptationTest::TestParf ()
    * After two consecutive fails the rate is decreased or the power increased.
    * As we are at maximal power, the rate should be decreased.
    */
-  manager->ReportDataFailed (mpdu);
-  manager->ReportDataFailed (mpdu);
+  manager->ReportDataFailed(mpdu);
+  manager->ReportDataFailed(mpdu);
 
-  txVector = manager->GetDataTxVector (packetHeader, dev->GetPhy ()->GetChannelWidth ());
-  mode = txVector.GetMode ();
-  power = (int)txVector.GetTxPowerLevel ();
+  txVector = manager->GetDataTxVector(packetHeader, dev->GetPhy()->GetChannelWidth());
+  mode = txVector.GetMode();
+  power = (int)txVector.GetTxPowerLevel();
 
-  NS_TEST_ASSERT_MSG_EQ (mode.GetDataRate (txVector.GetChannelWidth ()),
-                         48000000,
-                         "PARF: Incorrect vale of data rate");
-  NS_TEST_ASSERT_MSG_EQ (power, 17, "PARF: Incorrect value of power level");
+  NS_TEST_ASSERT_MSG_EQ(mode.GetDataRate(txVector.GetChannelWidth()),
+                        48000000,
+                        "PARF: Incorrect vale of data rate");
+  NS_TEST_ASSERT_MSG_EQ(power, 17, "PARF: Incorrect value of power level");
 
   //-----------------------------------------------------------------------------------------------------
 
@@ -281,18 +278,18 @@ PowerRateAdaptationTest::TestParf ()
    * As we are not at maximal rate, the rate is increased again. recoveryRate=true.
    */
   for (int i = 0; i < 10; i++)
-    {
-      manager->ReportDataOk (mpdu, 0, ackMode, 0, txVector);
-    }
+  {
+    manager->ReportDataOk(mpdu, 0, ackMode, 0, txVector);
+  }
 
-  txVector = manager->GetDataTxVector (packetHeader, dev->GetPhy ()->GetChannelWidth ());
-  mode = txVector.GetMode ();
-  power = (int)txVector.GetTxPowerLevel ();
+  txVector = manager->GetDataTxVector(packetHeader, dev->GetPhy()->GetChannelWidth());
+  mode = txVector.GetMode();
+  power = (int)txVector.GetTxPowerLevel();
 
-  NS_TEST_ASSERT_MSG_EQ (mode.GetDataRate (txVector.GetChannelWidth ()),
-                         54000000,
-                         "PARF: Incorrect vale of data rate");
-  NS_TEST_ASSERT_MSG_EQ (power, 17, "PARF: Incorrect value of power level");
+  NS_TEST_ASSERT_MSG_EQ(mode.GetDataRate(txVector.GetChannelWidth()),
+                        54000000,
+                        "PARF: Incorrect vale of data rate");
+  NS_TEST_ASSERT_MSG_EQ(power, 17, "PARF: Incorrect value of power level");
 
   //-----------------------------------------------------------------------------------------------------
 
@@ -300,16 +297,16 @@ PowerRateAdaptationTest::TestParf ()
    * As we are using recovery rate, one failure make rate decrease. recoveryRate=false.
    */
 
-  manager->ReportDataFailed (mpdu);
+  manager->ReportDataFailed(mpdu);
 
-  txVector = manager->GetDataTxVector (packetHeader, dev->GetPhy ()->GetChannelWidth ());
-  mode = txVector.GetMode ();
-  power = (int)txVector.GetTxPowerLevel ();
+  txVector = manager->GetDataTxVector(packetHeader, dev->GetPhy()->GetChannelWidth());
+  mode = txVector.GetMode();
+  power = (int)txVector.GetTxPowerLevel();
 
-  NS_TEST_ASSERT_MSG_EQ (mode.GetDataRate (txVector.GetChannelWidth ()),
-                         48000000,
-                         "PARF: Incorrect vale of data rate");
-  NS_TEST_ASSERT_MSG_EQ (power, 17, "PARF: Incorrect value of power level");
+  NS_TEST_ASSERT_MSG_EQ(mode.GetDataRate(txVector.GetChannelWidth()),
+                        48000000,
+                        "PARF: Incorrect vale of data rate");
+  NS_TEST_ASSERT_MSG_EQ(power, 17, "PARF: Incorrect value of power level");
 
   //-----------------------------------------------------------------------------------------------------
 
@@ -318,18 +315,18 @@ PowerRateAdaptationTest::TestParf ()
    * As we are not at maximal rate, the rate is increased again. recoveryRate=true.
    */
   for (int i = 0; i < 10; i++)
-    {
-      manager->ReportDataOk (mpdu, 0, ackMode, 0, txVector);
-    }
+  {
+    manager->ReportDataOk(mpdu, 0, ackMode, 0, txVector);
+  }
 
-  txVector = manager->GetDataTxVector (packetHeader, dev->GetPhy ()->GetChannelWidth ());
-  mode = txVector.GetMode ();
-  power = (int)txVector.GetTxPowerLevel ();
+  txVector = manager->GetDataTxVector(packetHeader, dev->GetPhy()->GetChannelWidth());
+  mode = txVector.GetMode();
+  power = (int)txVector.GetTxPowerLevel();
 
-  NS_TEST_ASSERT_MSG_EQ (mode.GetDataRate (txVector.GetChannelWidth ()),
-                         54000000,
-                         "PARF: Incorrect vale of data rate");
-  NS_TEST_ASSERT_MSG_EQ (power, 17, "PARF: Incorrect value of power level");
+  NS_TEST_ASSERT_MSG_EQ(mode.GetDataRate(txVector.GetChannelWidth()),
+                        54000000,
+                        "PARF: Incorrect vale of data rate");
+  NS_TEST_ASSERT_MSG_EQ(power, 17, "PARF: Incorrect value of power level");
 
   //-----------------------------------------------------------------------------------------------------
 
@@ -338,18 +335,18 @@ PowerRateAdaptationTest::TestParf ()
    * As we are at maximal rate, the power is decreased. recoveryRate=false, recoveryPower=true.
    */
   for (int i = 0; i < 10; i++)
-    {
-      manager->ReportDataOk (mpdu, 0, ackMode, 0, txVector);
-    }
+  {
+    manager->ReportDataOk(mpdu, 0, ackMode, 0, txVector);
+  }
 
-  txVector = manager->GetDataTxVector (packetHeader, dev->GetPhy ()->GetChannelWidth ());
-  mode = txVector.GetMode ();
-  power = (int)txVector.GetTxPowerLevel ();
+  txVector = manager->GetDataTxVector(packetHeader, dev->GetPhy()->GetChannelWidth());
+  mode = txVector.GetMode();
+  power = (int)txVector.GetTxPowerLevel();
 
-  NS_TEST_ASSERT_MSG_EQ (mode.GetDataRate (txVector.GetChannelWidth ()),
-                         54000000,
-                         "PARF: Incorrect vale of data rate");
-  NS_TEST_ASSERT_MSG_EQ (power, 16, "PARF: Incorrect value of power level");
+  NS_TEST_ASSERT_MSG_EQ(mode.GetDataRate(txVector.GetChannelWidth()),
+                        54000000,
+                        "PARF: Incorrect vale of data rate");
+  NS_TEST_ASSERT_MSG_EQ(power, 16, "PARF: Incorrect value of power level");
 
   //-----------------------------------------------------------------------------------------------------
 
@@ -357,73 +354,71 @@ PowerRateAdaptationTest::TestParf ()
    * One successful transmissions after a power decrease make recoverPower=false.
    * So we need two consecutive failures to increase power again.
    */
-  manager->ReportDataOk (mpdu, 0, ackMode, 0, txVector);
+  manager->ReportDataOk(mpdu, 0, ackMode, 0, txVector);
 
   for (int i = 0; i < 2; i++)
-    {
-      manager->ReportDataFailed (mpdu);
-    }
+  {
+    manager->ReportDataFailed(mpdu);
+  }
 
-  txVector = manager->GetDataTxVector (packetHeader, dev->GetPhy ()->GetChannelWidth ());
-  mode = txVector.GetMode ();
-  power = (int)txVector.GetTxPowerLevel ();
+  txVector = manager->GetDataTxVector(packetHeader, dev->GetPhy()->GetChannelWidth());
+  mode = txVector.GetMode();
+  power = (int)txVector.GetTxPowerLevel();
 
-  NS_TEST_ASSERT_MSG_EQ (mode.GetDataRate (txVector.GetChannelWidth ()),
-                         54000000,
-                         "PARF: Incorrect vale of data rate");
-  NS_TEST_ASSERT_MSG_EQ (power, 17, "PARF: Incorrect value of power level");
+  NS_TEST_ASSERT_MSG_EQ(mode.GetDataRate(txVector.GetChannelWidth()),
+                        54000000,
+                        "PARF: Incorrect vale of data rate");
+  NS_TEST_ASSERT_MSG_EQ(power, 17, "PARF: Incorrect value of power level");
 
-  Simulator::Destroy ();
+  Simulator::Destroy();
 }
 
-void
-PowerRateAdaptationTest::TestAparf ()
+void PowerRateAdaptationTest::TestAparf()
 {
-  m_manager.SetTypeId ("ns3::AparfWifiManager");
-  Ptr<Node> node = ConfigureNode ();
-  Ptr<WifiNetDevice> dev = DynamicCast<WifiNetDevice> (node->GetDevice (0));
-  Ptr<WifiRemoteStationManager> manager = dev->GetRemoteStationManager ();
+  m_manager.SetTypeId("ns3::AparfWifiManager");
+  Ptr<Node> node = ConfigureNode();
+  Ptr<WifiNetDevice> dev = DynamicCast<WifiNetDevice>(node->GetDevice(0));
+  Ptr<WifiRemoteStationManager> manager = dev->GetRemoteStationManager();
 
   /*
    * Configure thresholds for rate and power control.
    */
-  manager->SetAttribute ("SuccessThreshold1", UintegerValue (3));
-  manager->SetAttribute ("SuccessThreshold2", UintegerValue (10));
-  manager->SetAttribute ("FailThreshold", UintegerValue (1));
-  manager->SetAttribute ("PowerThreshold", UintegerValue (10));
+  manager->SetAttribute("SuccessThreshold1", UintegerValue(3));
+  manager->SetAttribute("SuccessThreshold2", UintegerValue(10));
+  manager->SetAttribute("FailThreshold", UintegerValue(1));
+  manager->SetAttribute("PowerThreshold", UintegerValue(10));
 
   /*
    * Create a dummy packet to simulate transmission.
    */
-  Mac48Address remoteAddress = Mac48Address::Allocate ();
+  Mac48Address remoteAddress = Mac48Address::Allocate();
   WifiMacHeader packetHeader;
-  packetHeader.SetAddr1 (remoteAddress);
-  packetHeader.SetType (WIFI_MAC_DATA);
-  packetHeader.SetQosTid (0);
-  Ptr<Packet> packet = Create<Packet> (10);
-  Ptr<WifiMacQueueItem> mpdu = Create<WifiMacQueueItem> (packet, packetHeader);
+  packetHeader.SetAddr1(remoteAddress);
+  packetHeader.SetType(WIFI_MAC_DATA);
+  packetHeader.SetQosTid(0);
+  Ptr<Packet> packet = Create<Packet>(10);
+  Ptr<WifiMacQueueItem> mpdu = Create<WifiMacQueueItem>(packet, packetHeader);
   WifiMode ackMode;
 
   /*
    * To initialize the manager we need to generate a transmission.
    */
-  Ptr<Packet> p = Create<Packet> ();
-  dev->Send (p, remoteAddress, 1);
+  Ptr<Packet> p = Create<Packet>();
+  dev->Send(p, remoteAddress, 1);
 
   //-----------------------------------------------------------------------------------------------------
 
   /*
    * Aparf initiates with maximal rate and power.
    */
-  WifiTxVector txVector
-      = manager->GetDataTxVector (packetHeader, dev->GetPhy ()->GetChannelWidth ());
-  WifiMode mode = txVector.GetMode ();
-  int power = (int)txVector.GetTxPowerLevel ();
+  WifiTxVector txVector = manager->GetDataTxVector(packetHeader, dev->GetPhy()->GetChannelWidth());
+  WifiMode mode = txVector.GetMode();
+  int power = (int)txVector.GetTxPowerLevel();
 
-  NS_TEST_ASSERT_MSG_EQ (mode.GetDataRate (txVector.GetChannelWidth ()),
-                         54000000,
-                         "APARF: Initial data rate wrong");
-  NS_TEST_ASSERT_MSG_EQ (power, 17, "APARF: Initial power level wrong");
+  NS_TEST_ASSERT_MSG_EQ(mode.GetDataRate(txVector.GetChannelWidth()),
+                        54000000,
+                        "APARF: Initial data rate wrong");
+  NS_TEST_ASSERT_MSG_EQ(power, 17, "APARF: Initial power level wrong");
 
   //-----------------------------------------------------------------------------------------------------
 
@@ -433,18 +428,18 @@ PowerRateAdaptationTest::TestAparf ()
    * Spread.
    */
   for (int i = 0; i < 3; i++)
-    {
-      manager->ReportDataOk (mpdu, 0, ackMode, 0, txVector);
-    }
+  {
+    manager->ReportDataOk(mpdu, 0, ackMode, 0, txVector);
+  }
 
-  txVector = manager->GetDataTxVector (packetHeader, dev->GetPhy ()->GetChannelWidth ());
-  mode = txVector.GetMode ();
-  power = (int)txVector.GetTxPowerLevel ();
+  txVector = manager->GetDataTxVector(packetHeader, dev->GetPhy()->GetChannelWidth());
+  mode = txVector.GetMode();
+  power = (int)txVector.GetTxPowerLevel();
 
-  NS_TEST_ASSERT_MSG_EQ (mode.GetDataRate (txVector.GetChannelWidth ()),
-                         54000000,
-                         "APARF: Incorrect vale of data rate");
-  NS_TEST_ASSERT_MSG_EQ (power, 16, "APARF: Incorrect value of power level");
+  NS_TEST_ASSERT_MSG_EQ(mode.GetDataRate(txVector.GetChannelWidth()),
+                        54000000,
+                        "APARF: Incorrect vale of data rate");
+  NS_TEST_ASSERT_MSG_EQ(power, 16, "APARF: Incorrect value of power level");
 
   //-----------------------------------------------------------------------------------------------------
 
@@ -452,16 +447,16 @@ PowerRateAdaptationTest::TestAparf ()
    * One failure make the power to be increased again.
    * Change to state Low.
    */
-  manager->ReportDataFailed (mpdu);
+  manager->ReportDataFailed(mpdu);
 
-  txVector = manager->GetDataTxVector (packetHeader, dev->GetPhy ()->GetChannelWidth ());
-  mode = txVector.GetMode ();
-  power = (int)txVector.GetTxPowerLevel ();
+  txVector = manager->GetDataTxVector(packetHeader, dev->GetPhy()->GetChannelWidth());
+  mode = txVector.GetMode();
+  power = (int)txVector.GetTxPowerLevel();
 
-  NS_TEST_ASSERT_MSG_EQ (mode.GetDataRate (txVector.GetChannelWidth ()),
-                         54000000,
-                         "APARF: Incorrect vale of data rate");
-  NS_TEST_ASSERT_MSG_EQ (power, 17, "APARF: Incorrect value of power level");
+  NS_TEST_ASSERT_MSG_EQ(mode.GetDataRate(txVector.GetChannelWidth()),
+                        54000000,
+                        "APARF: Incorrect vale of data rate");
+  NS_TEST_ASSERT_MSG_EQ(power, 17, "APARF: Incorrect value of power level");
 
   //-----------------------------------------------------------------------------------------------------
 
@@ -471,18 +466,18 @@ PowerRateAdaptationTest::TestAparf ()
    * Change to state Spread.
    */
   for (int i = 0; i < 10; i++)
-    {
-      manager->ReportDataOk (mpdu, 0, ackMode, 0, txVector);
-    }
+  {
+    manager->ReportDataOk(mpdu, 0, ackMode, 0, txVector);
+  }
 
-  txVector = manager->GetDataTxVector (packetHeader, dev->GetPhy ()->GetChannelWidth ());
-  mode = txVector.GetMode ();
-  power = (int)txVector.GetTxPowerLevel ();
+  txVector = manager->GetDataTxVector(packetHeader, dev->GetPhy()->GetChannelWidth());
+  mode = txVector.GetMode();
+  power = (int)txVector.GetTxPowerLevel();
 
-  NS_TEST_ASSERT_MSG_EQ (mode.GetDataRate (txVector.GetChannelWidth ()),
-                         54000000,
-                         "APARF: Incorrect vale of data rate");
-  NS_TEST_ASSERT_MSG_EQ (power, 16, "APARF: Incorrect value of power level");
+  NS_TEST_ASSERT_MSG_EQ(mode.GetDataRate(txVector.GetChannelWidth()),
+                        54000000,
+                        "APARF: Incorrect vale of data rate");
+  NS_TEST_ASSERT_MSG_EQ(power, 16, "APARF: Incorrect value of power level");
 
   //-----------------------------------------------------------------------------------------------------
 
@@ -492,18 +487,18 @@ PowerRateAdaptationTest::TestAparf ()
    */
 
   for (int i = 0; i < 3; i++)
-    {
-      manager->ReportDataOk (mpdu, 0, ackMode, 0, txVector);
-    }
+  {
+    manager->ReportDataOk(mpdu, 0, ackMode, 0, txVector);
+  }
 
-  txVector = manager->GetDataTxVector (packetHeader, dev->GetPhy ()->GetChannelWidth ());
-  mode = txVector.GetMode ();
-  power = (int)txVector.GetTxPowerLevel ();
+  txVector = manager->GetDataTxVector(packetHeader, dev->GetPhy()->GetChannelWidth());
+  mode = txVector.GetMode();
+  power = (int)txVector.GetTxPowerLevel();
 
-  NS_TEST_ASSERT_MSG_EQ (mode.GetDataRate (txVector.GetChannelWidth ()),
-                         54000000,
-                         "APARF: Incorrect vale of data rate");
-  NS_TEST_ASSERT_MSG_EQ (power, 15, "APARF: Incorrect value of power level");
+  NS_TEST_ASSERT_MSG_EQ(mode.GetDataRate(txVector.GetChannelWidth()),
+                        54000000,
+                        "APARF: Incorrect vale of data rate");
+  NS_TEST_ASSERT_MSG_EQ(power, 15, "APARF: Incorrect value of power level");
 
   //-----------------------------------------------------------------------------------------------------
 
@@ -512,18 +507,18 @@ PowerRateAdaptationTest::TestAparf ()
    * After 16*3 successful transmissions power is decreased to zero.
    */
   for (int i = 0; i < 16 * 3; i++)
-    {
-      manager->ReportDataOk (mpdu, 0, ackMode, 0, txVector);
-    }
+  {
+    manager->ReportDataOk(mpdu, 0, ackMode, 0, txVector);
+  }
 
-  txVector = manager->GetDataTxVector (packetHeader, dev->GetPhy ()->GetChannelWidth ());
-  mode = txVector.GetMode ();
-  power = (int)txVector.GetTxPowerLevel ();
+  txVector = manager->GetDataTxVector(packetHeader, dev->GetPhy()->GetChannelWidth());
+  mode = txVector.GetMode();
+  power = (int)txVector.GetTxPowerLevel();
 
-  NS_TEST_ASSERT_MSG_EQ (mode.GetDataRate (txVector.GetChannelWidth ()),
-                         54000000,
-                         "APARF: Incorrect vale of data rate");
-  NS_TEST_ASSERT_MSG_EQ (power, 0, "APARF: Incorrect value of power level");
+  NS_TEST_ASSERT_MSG_EQ(mode.GetDataRate(txVector.GetChannelWidth()),
+                        54000000,
+                        "APARF: Incorrect vale of data rate");
+  NS_TEST_ASSERT_MSG_EQ(power, 0, "APARF: Incorrect value of power level");
 
   //-----------------------------------------------------------------------------------------------------
 
@@ -531,16 +526,16 @@ PowerRateAdaptationTest::TestAparf ()
    * After one fail the rate is decreased or the power increased.
    * As we are at minimal power, the power should be increased.
    */
-  manager->ReportDataFailed (mpdu);
+  manager->ReportDataFailed(mpdu);
 
-  txVector = manager->GetDataTxVector (packetHeader, dev->GetPhy ()->GetChannelWidth ());
-  mode = txVector.GetMode ();
-  power = (int)txVector.GetTxPowerLevel ();
+  txVector = manager->GetDataTxVector(packetHeader, dev->GetPhy()->GetChannelWidth());
+  mode = txVector.GetMode();
+  power = (int)txVector.GetTxPowerLevel();
 
-  NS_TEST_ASSERT_MSG_EQ (mode.GetDataRate (txVector.GetChannelWidth ()),
-                         54000000,
-                         "Incorrect vale of data rate");
-  NS_TEST_ASSERT_MSG_EQ (power, 1, "Incorrect value of power level");
+  NS_TEST_ASSERT_MSG_EQ(mode.GetDataRate(txVector.GetChannelWidth()),
+                        54000000,
+                        "Incorrect vale of data rate");
+  NS_TEST_ASSERT_MSG_EQ(power, 1, "Incorrect value of power level");
 
   //-----------------------------------------------------------------------------------------------------
 
@@ -549,18 +544,18 @@ PowerRateAdaptationTest::TestAparf ()
    * After 16 failed transmissions power is increase to 17.
    */
   for (int i = 0; i < 16; i++)
-    {
-      manager->ReportDataFailed (mpdu);
-    }
+  {
+    manager->ReportDataFailed(mpdu);
+  }
 
-  txVector = manager->GetDataTxVector (packetHeader, dev->GetPhy ()->GetChannelWidth ());
-  mode = txVector.GetMode ();
-  power = (int)txVector.GetTxPowerLevel ();
+  txVector = manager->GetDataTxVector(packetHeader, dev->GetPhy()->GetChannelWidth());
+  mode = txVector.GetMode();
+  power = (int)txVector.GetTxPowerLevel();
 
-  NS_TEST_ASSERT_MSG_EQ (mode.GetDataRate (txVector.GetChannelWidth ()),
-                         54000000,
-                         "APARF: Incorrect vale of data rate");
-  NS_TEST_ASSERT_MSG_EQ (power, 17, "APARF: Incorrect value of power level");
+  NS_TEST_ASSERT_MSG_EQ(mode.GetDataRate(txVector.GetChannelWidth()),
+                        54000000,
+                        "APARF: Incorrect vale of data rate");
+  NS_TEST_ASSERT_MSG_EQ(power, 17, "APARF: Incorrect value of power level");
 
   //-----------------------------------------------------------------------------------------------------
 
@@ -569,16 +564,16 @@ PowerRateAdaptationTest::TestAparf ()
    * As we are at maximal power, the rate should be decreased.
    * Set critical rate to 54 Mbps.
    */
-  manager->ReportDataFailed (mpdu);
+  manager->ReportDataFailed(mpdu);
 
-  txVector = manager->GetDataTxVector (packetHeader, dev->GetPhy ()->GetChannelWidth ());
-  mode = txVector.GetMode ();
-  power = (int)txVector.GetTxPowerLevel ();
+  txVector = manager->GetDataTxVector(packetHeader, dev->GetPhy()->GetChannelWidth());
+  mode = txVector.GetMode();
+  power = (int)txVector.GetTxPowerLevel();
 
-  NS_TEST_ASSERT_MSG_EQ (mode.GetDataRate (txVector.GetChannelWidth ()),
-                         48000000,
-                         "Incorrect vale of data rate");
-  NS_TEST_ASSERT_MSG_EQ (power, 17, "Incorrect value of power level");
+  NS_TEST_ASSERT_MSG_EQ(mode.GetDataRate(txVector.GetChannelWidth()),
+                        48000000,
+                        "Incorrect vale of data rate");
+  NS_TEST_ASSERT_MSG_EQ(power, 17, "Incorrect value of power level");
 
   //-----------------------------------------------------------------------------------------------------
 
@@ -587,18 +582,18 @@ PowerRateAdaptationTest::TestAparf ()
    * As rate critical is set, after 3 successful transmissions power is decreased.
    */
   for (int i = 0; i < 3; i++)
-    {
-      manager->ReportDataOk (mpdu, 0, ackMode, 0, txVector);
-    }
+  {
+    manager->ReportDataOk(mpdu, 0, ackMode, 0, txVector);
+  }
 
-  txVector = manager->GetDataTxVector (packetHeader, dev->GetPhy ()->GetChannelWidth ());
-  mode = txVector.GetMode ();
-  power = (int)txVector.GetTxPowerLevel ();
+  txVector = manager->GetDataTxVector(packetHeader, dev->GetPhy()->GetChannelWidth());
+  mode = txVector.GetMode();
+  power = (int)txVector.GetTxPowerLevel();
 
-  NS_TEST_ASSERT_MSG_EQ (mode.GetDataRate (txVector.GetChannelWidth ()),
-                         48000000,
-                         "APARF: Incorrect vale of data rate");
-  NS_TEST_ASSERT_MSG_EQ (power, 16, "APARF: Incorrect value of power level");
+  NS_TEST_ASSERT_MSG_EQ(mode.GetDataRate(txVector.GetChannelWidth()),
+                        48000000,
+                        "APARF: Incorrect vale of data rate");
+  NS_TEST_ASSERT_MSG_EQ(power, 16, "APARF: Incorrect value of power level");
 
   //-----------------------------------------------------------------------------------------------------
 
@@ -610,75 +605,74 @@ PowerRateAdaptationTest::TestAparf ()
    * the critical rate.
    */
   for (int i = 0; i < 9 * 3; i++)
-    {
-      manager->ReportDataOk (mpdu, 0, ackMode, 0, txVector);
-    }
+  {
+    manager->ReportDataOk(mpdu, 0, ackMode, 0, txVector);
+  }
 
-  txVector = manager->GetDataTxVector (packetHeader, dev->GetPhy ()->GetChannelWidth ());
-  mode = txVector.GetMode ();
-  power = (int)txVector.GetTxPowerLevel ();
+  txVector = manager->GetDataTxVector(packetHeader, dev->GetPhy()->GetChannelWidth());
+  mode = txVector.GetMode();
+  power = (int)txVector.GetTxPowerLevel();
 
-  NS_TEST_ASSERT_MSG_EQ (mode.GetDataRate (txVector.GetChannelWidth ()),
-                         48000000,
-                         "APARF: Incorrect vale of data rate");
-  NS_TEST_ASSERT_MSG_EQ (power, 7, "APARF: Incorrect value of power level");
+  NS_TEST_ASSERT_MSG_EQ(mode.GetDataRate(txVector.GetChannelWidth()),
+                        48000000,
+                        "APARF: Incorrect vale of data rate");
+  NS_TEST_ASSERT_MSG_EQ(power, 7, "APARF: Incorrect value of power level");
 
   for (int i = 0; i < 3; i++)
-    {
-      manager->ReportDataOk (mpdu, 0, ackMode, 0, txVector);
-    }
+  {
+    manager->ReportDataOk(mpdu, 0, ackMode, 0, txVector);
+  }
 
-  txVector = manager->GetDataTxVector (packetHeader, dev->GetPhy ()->GetChannelWidth ());
-  mode = txVector.GetMode ();
-  power = (int)txVector.GetTxPowerLevel ();
+  txVector = manager->GetDataTxVector(packetHeader, dev->GetPhy()->GetChannelWidth());
+  mode = txVector.GetMode();
+  power = (int)txVector.GetTxPowerLevel();
 
-  NS_TEST_ASSERT_MSG_EQ (mode.GetDataRate (txVector.GetChannelWidth ()),
-                         54000000,
-                         "APARF: Incorrect vale of data rate");
-  NS_TEST_ASSERT_MSG_EQ (power, 17, "APARF: Incorrect value of power level");
+  NS_TEST_ASSERT_MSG_EQ(mode.GetDataRate(txVector.GetChannelWidth()),
+                        54000000,
+                        "APARF: Incorrect vale of data rate");
+  NS_TEST_ASSERT_MSG_EQ(power, 17, "APARF: Incorrect value of power level");
 
-  Simulator::Destroy ();
+  Simulator::Destroy();
 }
 
-void
-PowerRateAdaptationTest::TestRrpaa ()
+void PowerRateAdaptationTest::TestRrpaa()
 {
-  m_manager.SetTypeId ("ns3::RrpaaWifiManager");
-  Ptr<Node> node = ConfigureNode ();
-  Ptr<WifiNetDevice> dev = DynamicCast<WifiNetDevice> (node->GetDevice (0));
-  Ptr<WifiRemoteStationManager> manager = dev->GetRemoteStationManager ();
+  m_manager.SetTypeId("ns3::RrpaaWifiManager");
+  Ptr<Node> node = ConfigureNode();
+  Ptr<WifiNetDevice> dev = DynamicCast<WifiNetDevice>(node->GetDevice(0));
+  Ptr<WifiRemoteStationManager> manager = dev->GetRemoteStationManager();
 
   /*
    * Configure constants for rate and power control.
    */
-  manager->SetAttribute ("Basic", BooleanValue (true));
-  manager->SetAttribute ("Alpha", DoubleValue (1.25));
-  manager->SetAttribute ("Beta", DoubleValue (2));
-  manager->SetAttribute ("Tau", DoubleValue (0.015));
+  manager->SetAttribute("Basic", BooleanValue(true));
+  manager->SetAttribute("Alpha", DoubleValue(1.25));
+  manager->SetAttribute("Beta", DoubleValue(2));
+  manager->SetAttribute("Tau", DoubleValue(0.015));
   /*
    * Constants for the Probabilistic Decision Table.
    * We set both to 1 to avoid random behaviour in tests.
    */
-  manager->SetAttribute ("Gamma", DoubleValue (1));
-  manager->SetAttribute ("Delta", DoubleValue (1));
+  manager->SetAttribute("Gamma", DoubleValue(1));
+  manager->SetAttribute("Delta", DoubleValue(1));
 
   /*
    * Create a dummy packet to simulate transmission.
    */
-  Mac48Address remoteAddress = Mac48Address::Allocate ();
+  Mac48Address remoteAddress = Mac48Address::Allocate();
   WifiMacHeader packetHeader;
-  packetHeader.SetAddr1 (remoteAddress);
-  packetHeader.SetType (WIFI_MAC_DATA);
-  packetHeader.SetQosTid (0);
-  Ptr<Packet> packet = Create<Packet> (10);
-  Ptr<WifiMacQueueItem> mpdu = Create<WifiMacQueueItem> (packet, packetHeader);
+  packetHeader.SetAddr1(remoteAddress);
+  packetHeader.SetType(WIFI_MAC_DATA);
+  packetHeader.SetQosTid(0);
+  Ptr<Packet> packet = Create<Packet>(10);
+  Ptr<WifiMacQueueItem> mpdu = Create<WifiMacQueueItem>(packet, packetHeader);
   WifiMode ackMode;
 
   /*
    * To initialize the manager we need to generate a transmission.
    */
-  Ptr<Packet> p = Create<Packet> ();
-  dev->Send (p, remoteAddress, 1);
+  Ptr<Packet> p = Create<Packet>();
+  dev->Send(p, remoteAddress, 1);
 
   /**
    * This will be the thresholds table.
@@ -711,16 +705,15 @@ PowerRateAdaptationTest::TestRrpaa ()
   /*
    * RRPAA initiates with minimal rate and maximal power.
    */
-  WifiTxVector txVector
-      = manager->GetDataTxVector (packetHeader, dev->GetPhy ()->GetChannelWidth ());
-  WifiMode mode = txVector.GetMode ();
-  int power = (int)txVector.GetTxPowerLevel ();
+  WifiTxVector txVector = manager->GetDataTxVector(packetHeader, dev->GetPhy()->GetChannelWidth());
+  WifiMode mode = txVector.GetMode();
+  int power = (int)txVector.GetTxPowerLevel();
 
-  NS_TEST_ASSERT_MSG_EQ (
-      mode.GetDataRate (txVector.GetChannelWidth (), txVector.GetGuardInterval (), 1),
+  NS_TEST_ASSERT_MSG_EQ(
+      mode.GetDataRate(txVector.GetChannelWidth(), txVector.GetGuardInterval(), 1),
       6000000,
       "RRPAA: Initial data rate wrong"); // 802.11a minimal rate is 6Mbps
-  NS_TEST_ASSERT_MSG_EQ (power, 17, "RRPAA: Initial power level wrong");
+  NS_TEST_ASSERT_MSG_EQ(power, 17, "RRPAA: Initial power level wrong");
 
   //-----------------------------------------------------------------------------------------------------
 
@@ -733,34 +726,34 @@ PowerRateAdaptationTest::TestRrpaa ()
    * Test that 6 is not enough.
    */
   for (int i = 0; i < 6; i++)
-    {
-      manager->ReportDataOk (mpdu, 0, ackMode, 0, txVector);
-    }
+  {
+    manager->ReportDataOk(mpdu, 0, ackMode, 0, txVector);
+  }
 
-  txVector = manager->GetDataTxVector (packetHeader, dev->GetPhy ()->GetChannelWidth ());
-  mode = txVector.GetMode ();
-  power = (int)txVector.GetTxPowerLevel ();
+  txVector = manager->GetDataTxVector(packetHeader, dev->GetPhy()->GetChannelWidth());
+  mode = txVector.GetMode();
+  power = (int)txVector.GetTxPowerLevel();
 
-  NS_TEST_ASSERT_MSG_EQ (
-      mode.GetDataRate (txVector.GetChannelWidth (), txVector.GetGuardInterval (), 1),
+  NS_TEST_ASSERT_MSG_EQ(
+      mode.GetDataRate(txVector.GetChannelWidth(), txVector.GetGuardInterval(), 1),
       6000000,
       "RRPAA: Incorrect vale of data rate");
-  NS_TEST_ASSERT_MSG_EQ (power, 17, "RRPAA: Incorrect value of power level");
+  NS_TEST_ASSERT_MSG_EQ(power, 17, "RRPAA: Incorrect value of power level");
 
   /**
    * Test that 7 is enough.
    */
-  manager->ReportDataOk (mpdu, 0, ackMode, 0, txVector);
+  manager->ReportDataOk(mpdu, 0, ackMode, 0, txVector);
 
-  txVector = manager->GetDataTxVector (packetHeader, dev->GetPhy ()->GetChannelWidth ());
-  mode = txVector.GetMode ();
-  power = (int)txVector.GetTxPowerLevel ();
+  txVector = manager->GetDataTxVector(packetHeader, dev->GetPhy()->GetChannelWidth());
+  mode = txVector.GetMode();
+  power = (int)txVector.GetTxPowerLevel();
 
-  NS_TEST_ASSERT_MSG_EQ (
-      mode.GetDataRate (txVector.GetChannelWidth (), txVector.GetGuardInterval (), 1),
+  NS_TEST_ASSERT_MSG_EQ(
+      mode.GetDataRate(txVector.GetChannelWidth(), txVector.GetGuardInterval(), 1),
       9000000,
       "RRPAA: Incorrect vale of data rate");
-  NS_TEST_ASSERT_MSG_EQ (power, 17, "RRPAA: Incorrect value of power level");
+  NS_TEST_ASSERT_MSG_EQ(power, 17, "RRPAA: Incorrect value of power level");
 
   //-----------------------------------------------------------------------------------------------------
 
@@ -769,31 +762,31 @@ PowerRateAdaptationTest::TestRrpaa ()
    * 5/11 = 0.45
    */
   for (int i = 0; i < 4; i++)
-    {
-      manager->ReportDataFailed (mpdu);
-    }
+  {
+    manager->ReportDataFailed(mpdu);
+  }
 
-  txVector = manager->GetDataTxVector (packetHeader, dev->GetPhy ()->GetChannelWidth ());
-  mode = txVector.GetMode ();
-  power = (int)txVector.GetTxPowerLevel ();
+  txVector = manager->GetDataTxVector(packetHeader, dev->GetPhy()->GetChannelWidth());
+  mode = txVector.GetMode();
+  power = (int)txVector.GetTxPowerLevel();
 
-  NS_TEST_ASSERT_MSG_EQ (
-      mode.GetDataRate (txVector.GetChannelWidth (), txVector.GetGuardInterval (), 1),
+  NS_TEST_ASSERT_MSG_EQ(
+      mode.GetDataRate(txVector.GetChannelWidth(), txVector.GetGuardInterval(), 1),
       9000000,
       "RRPAA: Incorrect vale of data rate");
-  NS_TEST_ASSERT_MSG_EQ (power, 17, "RRPAA: Incorrect value of power level");
+  NS_TEST_ASSERT_MSG_EQ(power, 17, "RRPAA: Incorrect value of power level");
 
-  manager->ReportDataFailed (mpdu);
+  manager->ReportDataFailed(mpdu);
 
-  txVector = manager->GetDataTxVector (packetHeader, dev->GetPhy ()->GetChannelWidth ());
-  mode = txVector.GetMode ();
-  power = (int)txVector.GetTxPowerLevel ();
+  txVector = manager->GetDataTxVector(packetHeader, dev->GetPhy()->GetChannelWidth());
+  mode = txVector.GetMode();
+  power = (int)txVector.GetTxPowerLevel();
 
-  NS_TEST_ASSERT_MSG_EQ (
-      mode.GetDataRate (txVector.GetChannelWidth (), txVector.GetGuardInterval (), 1),
+  NS_TEST_ASSERT_MSG_EQ(
+      mode.GetDataRate(txVector.GetChannelWidth(), txVector.GetGuardInterval(), 1),
       6000000,
       "RRPAA: Incorrect vale of data rate");
-  NS_TEST_ASSERT_MSG_EQ (power, 17, "RRPAA: Incorrect value of power level");
+  NS_TEST_ASSERT_MSG_EQ(power, 17, "RRPAA: Incorrect value of power level");
 
   //-----------------------------------------------------------------------------------------------------
 
@@ -802,109 +795,109 @@ PowerRateAdaptationTest::TestRrpaa ()
    */
 
   for (int i = 0; i < 7; i++)
-    {
-      manager->ReportDataOk (mpdu, 0, ackMode, 0, txVector);
-    }
+  {
+    manager->ReportDataOk(mpdu, 0, ackMode, 0, txVector);
+  }
 
-  txVector = manager->GetDataTxVector (packetHeader, dev->GetPhy ()->GetChannelWidth ());
-  mode = txVector.GetMode ();
-  power = (int)txVector.GetTxPowerLevel ();
+  txVector = manager->GetDataTxVector(packetHeader, dev->GetPhy()->GetChannelWidth());
+  mode = txVector.GetMode();
+  power = (int)txVector.GetTxPowerLevel();
 
-  NS_TEST_ASSERT_MSG_EQ (
-      mode.GetDataRate (txVector.GetChannelWidth (), txVector.GetGuardInterval (), 1),
+  NS_TEST_ASSERT_MSG_EQ(
+      mode.GetDataRate(txVector.GetChannelWidth(), txVector.GetGuardInterval(), 1),
       9000000,
       "RRPAA: Incorrect vale of data rate");
-  NS_TEST_ASSERT_MSG_EQ (power, 17, "RRPAA: Incorrect value of power level");
+  NS_TEST_ASSERT_MSG_EQ(power, 17, "RRPAA: Incorrect value of power level");
 
   for (int i = 0; i < 10; i++)
-    {
-      manager->ReportDataOk (mpdu, 0, ackMode, 0, txVector);
-    }
+  {
+    manager->ReportDataOk(mpdu, 0, ackMode, 0, txVector);
+  }
 
-  txVector = manager->GetDataTxVector (packetHeader, dev->GetPhy ()->GetChannelWidth ());
-  mode = txVector.GetMode ();
-  power = (int)txVector.GetTxPowerLevel ();
+  txVector = manager->GetDataTxVector(packetHeader, dev->GetPhy()->GetChannelWidth());
+  mode = txVector.GetMode();
+  power = (int)txVector.GetTxPowerLevel();
 
-  NS_TEST_ASSERT_MSG_EQ (
-      mode.GetDataRate (txVector.GetChannelWidth (), txVector.GetGuardInterval (), 1),
+  NS_TEST_ASSERT_MSG_EQ(
+      mode.GetDataRate(txVector.GetChannelWidth(), txVector.GetGuardInterval(), 1),
       12000000,
       "RRPAA: Incorrect vale of data rate");
-  NS_TEST_ASSERT_MSG_EQ (power, 17, "RRPAA: Incorrect value of power level");
+  NS_TEST_ASSERT_MSG_EQ(power, 17, "RRPAA: Incorrect value of power level");
 
   for (int i = 0; i < 13; i++)
-    {
-      manager->ReportDataOk (mpdu, 0, ackMode, 0, txVector);
-    }
+  {
+    manager->ReportDataOk(mpdu, 0, ackMode, 0, txVector);
+  }
 
-  txVector = manager->GetDataTxVector (packetHeader, dev->GetPhy ()->GetChannelWidth ());
-  mode = txVector.GetMode ();
-  power = (int)txVector.GetTxPowerLevel ();
+  txVector = manager->GetDataTxVector(packetHeader, dev->GetPhy()->GetChannelWidth());
+  mode = txVector.GetMode();
+  power = (int)txVector.GetTxPowerLevel();
 
-  NS_TEST_ASSERT_MSG_EQ (
-      mode.GetDataRate (txVector.GetChannelWidth (), txVector.GetGuardInterval (), 1),
+  NS_TEST_ASSERT_MSG_EQ(
+      mode.GetDataRate(txVector.GetChannelWidth(), txVector.GetGuardInterval(), 1),
       18000000,
       "RRPAA: Incorrect vale of data rate");
-  NS_TEST_ASSERT_MSG_EQ (power, 17, "RRPAA: Incorrect value of power level");
+  NS_TEST_ASSERT_MSG_EQ(power, 17, "RRPAA: Incorrect value of power level");
 
   for (int i = 0; i < 19; i++)
-    {
-      manager->ReportDataOk (mpdu, 0, ackMode, 0, txVector);
-    }
+  {
+    manager->ReportDataOk(mpdu, 0, ackMode, 0, txVector);
+  }
 
-  txVector = manager->GetDataTxVector (packetHeader, dev->GetPhy ()->GetChannelWidth ());
-  mode = txVector.GetMode ();
-  power = (int)txVector.GetTxPowerLevel ();
+  txVector = manager->GetDataTxVector(packetHeader, dev->GetPhy()->GetChannelWidth());
+  mode = txVector.GetMode();
+  power = (int)txVector.GetTxPowerLevel();
 
-  NS_TEST_ASSERT_MSG_EQ (
-      mode.GetDataRate (txVector.GetChannelWidth (), txVector.GetGuardInterval (), 1),
+  NS_TEST_ASSERT_MSG_EQ(
+      mode.GetDataRate(txVector.GetChannelWidth(), txVector.GetGuardInterval(), 1),
       24000000,
       "RRPAA: Incorrect vale of data rate");
-  NS_TEST_ASSERT_MSG_EQ (power, 17, "RRPAA: Incorrect value of power level");
+  NS_TEST_ASSERT_MSG_EQ(power, 17, "RRPAA: Incorrect value of power level");
 
   for (int i = 0; i < 23; i++)
-    {
-      manager->ReportDataOk (mpdu, 0, ackMode, 0, txVector);
-    }
+  {
+    manager->ReportDataOk(mpdu, 0, ackMode, 0, txVector);
+  }
 
-  txVector = manager->GetDataTxVector (packetHeader, dev->GetPhy ()->GetChannelWidth ());
-  mode = txVector.GetMode ();
-  power = (int)txVector.GetTxPowerLevel ();
+  txVector = manager->GetDataTxVector(packetHeader, dev->GetPhy()->GetChannelWidth());
+  mode = txVector.GetMode();
+  power = (int)txVector.GetTxPowerLevel();
 
-  NS_TEST_ASSERT_MSG_EQ (
-      mode.GetDataRate (txVector.GetChannelWidth (), txVector.GetGuardInterval (), 1),
+  NS_TEST_ASSERT_MSG_EQ(
+      mode.GetDataRate(txVector.GetChannelWidth(), txVector.GetGuardInterval(), 1),
       36000000,
       "RRPAA: Incorrect vale of data rate");
-  NS_TEST_ASSERT_MSG_EQ (power, 17, "RRPAA: Incorrect value of power level");
+  NS_TEST_ASSERT_MSG_EQ(power, 17, "RRPAA: Incorrect value of power level");
 
   for (int i = 0; i < 33; i++)
-    {
-      manager->ReportDataOk (mpdu, 0, ackMode, 0, txVector);
-    }
+  {
+    manager->ReportDataOk(mpdu, 0, ackMode, 0, txVector);
+  }
 
-  txVector = manager->GetDataTxVector (packetHeader, dev->GetPhy ()->GetChannelWidth ());
-  mode = txVector.GetMode ();
-  power = (int)txVector.GetTxPowerLevel ();
+  txVector = manager->GetDataTxVector(packetHeader, dev->GetPhy()->GetChannelWidth());
+  mode = txVector.GetMode();
+  power = (int)txVector.GetTxPowerLevel();
 
-  NS_TEST_ASSERT_MSG_EQ (
-      mode.GetDataRate (txVector.GetChannelWidth (), txVector.GetGuardInterval (), 1),
+  NS_TEST_ASSERT_MSG_EQ(
+      mode.GetDataRate(txVector.GetChannelWidth(), txVector.GetGuardInterval(), 1),
       48000000,
       "RRPAA: Incorrect vale of data rate");
-  NS_TEST_ASSERT_MSG_EQ (power, 17, "RRPAA: Incorrect value of power level");
+  NS_TEST_ASSERT_MSG_EQ(power, 17, "RRPAA: Incorrect value of power level");
 
   for (int i = 0; i < 43; i++)
-    {
-      manager->ReportDataOk (mpdu, 0, ackMode, 0, txVector);
-    }
+  {
+    manager->ReportDataOk(mpdu, 0, ackMode, 0, txVector);
+  }
 
-  txVector = manager->GetDataTxVector (packetHeader, dev->GetPhy ()->GetChannelWidth ());
-  mode = txVector.GetMode ();
-  power = (int)txVector.GetTxPowerLevel ();
+  txVector = manager->GetDataTxVector(packetHeader, dev->GetPhy()->GetChannelWidth());
+  mode = txVector.GetMode();
+  power = (int)txVector.GetTxPowerLevel();
 
-  NS_TEST_ASSERT_MSG_EQ (
-      mode.GetDataRate (txVector.GetChannelWidth (), txVector.GetGuardInterval (), 1),
+  NS_TEST_ASSERT_MSG_EQ(
+      mode.GetDataRate(txVector.GetChannelWidth(), txVector.GetGuardInterval(), 1),
       54000000,
       "RRPAA: Incorrect vale of data rate");
-  NS_TEST_ASSERT_MSG_EQ (power, 17, "RRPAA: Incorrect value of power level");
+  NS_TEST_ASSERT_MSG_EQ(power, 17, "RRPAA: Incorrect value of power level");
 
   //-----------------------------------------------------------------------------------------------------
 
@@ -915,31 +908,31 @@ PowerRateAdaptationTest::TestRrpaa ()
    */
 
   for (int i = 0; i < 49; i++)
-    {
-      manager->ReportDataOk (mpdu, 0, ackMode, 0, txVector);
-    }
+  {
+    manager->ReportDataOk(mpdu, 0, ackMode, 0, txVector);
+  }
 
-  txVector = manager->GetDataTxVector (packetHeader, dev->GetPhy ()->GetChannelWidth ());
-  mode = txVector.GetMode ();
-  power = (int)txVector.GetTxPowerLevel ();
+  txVector = manager->GetDataTxVector(packetHeader, dev->GetPhy()->GetChannelWidth());
+  mode = txVector.GetMode();
+  power = (int)txVector.GetTxPowerLevel();
 
-  NS_TEST_ASSERT_MSG_EQ (
-      mode.GetDataRate (txVector.GetChannelWidth (), txVector.GetGuardInterval (), 1),
+  NS_TEST_ASSERT_MSG_EQ(
+      mode.GetDataRate(txVector.GetChannelWidth(), txVector.GetGuardInterval(), 1),
       54000000,
       "RRPAA: Incorrect vale of data rate");
-  NS_TEST_ASSERT_MSG_EQ (power, 17, "RRPAA: Incorrect value of power level");
+  NS_TEST_ASSERT_MSG_EQ(power, 17, "RRPAA: Incorrect value of power level");
 
-  manager->ReportDataOk (mpdu, 0, ackMode, 0, txVector);
+  manager->ReportDataOk(mpdu, 0, ackMode, 0, txVector);
 
-  txVector = manager->GetDataTxVector (packetHeader, dev->GetPhy ()->GetChannelWidth ());
-  mode = txVector.GetMode ();
-  power = (int)txVector.GetTxPowerLevel ();
+  txVector = manager->GetDataTxVector(packetHeader, dev->GetPhy()->GetChannelWidth());
+  mode = txVector.GetMode();
+  power = (int)txVector.GetTxPowerLevel();
 
-  NS_TEST_ASSERT_MSG_EQ (
-      mode.GetDataRate (txVector.GetChannelWidth (), txVector.GetGuardInterval (), 1),
+  NS_TEST_ASSERT_MSG_EQ(
+      mode.GetDataRate(txVector.GetChannelWidth(), txVector.GetGuardInterval(), 1),
       54000000,
       "RRPAA: Incorrect vale of data rate");
-  NS_TEST_ASSERT_MSG_EQ (power, 16, "RRPAA: Incorrect value of power level");
+  NS_TEST_ASSERT_MSG_EQ(power, 16, "RRPAA: Incorrect value of power level");
 
   //-----------------------------------------------------------------------------------------------------
 
@@ -949,19 +942,19 @@ PowerRateAdaptationTest::TestRrpaa ()
    */
 
   for (int i = 0; i < 16 * 50; i++)
-    {
-      manager->ReportDataOk (mpdu, 0, ackMode, 0, txVector);
-    }
+  {
+    manager->ReportDataOk(mpdu, 0, ackMode, 0, txVector);
+  }
 
-  txVector = manager->GetDataTxVector (packetHeader, dev->GetPhy ()->GetChannelWidth ());
-  mode = txVector.GetMode ();
-  power = (int)txVector.GetTxPowerLevel ();
+  txVector = manager->GetDataTxVector(packetHeader, dev->GetPhy()->GetChannelWidth());
+  mode = txVector.GetMode();
+  power = (int)txVector.GetTxPowerLevel();
 
-  NS_TEST_ASSERT_MSG_EQ (
-      mode.GetDataRate (txVector.GetChannelWidth (), txVector.GetGuardInterval (), 1),
+  NS_TEST_ASSERT_MSG_EQ(
+      mode.GetDataRate(txVector.GetChannelWidth(), txVector.GetGuardInterval(), 1),
       54000000,
       "RRPAA: Incorrect vale of data rate");
-  NS_TEST_ASSERT_MSG_EQ (power, 0, "RRPAA: Incorrect value of power level");
+  NS_TEST_ASSERT_MSG_EQ(power, 0, "RRPAA: Incorrect value of power level");
 
   //-----------------------------------------------------------------------------------------------------
 
@@ -970,19 +963,19 @@ PowerRateAdaptationTest::TestRrpaa ()
    */
 
   for (int i = 0; i < 6; i++)
-    {
-      manager->ReportDataFailed (mpdu);
-    }
+  {
+    manager->ReportDataFailed(mpdu);
+  }
 
-  txVector = manager->GetDataTxVector (packetHeader, dev->GetPhy ()->GetChannelWidth ());
-  mode = txVector.GetMode ();
-  power = (int)txVector.GetTxPowerLevel ();
+  txVector = manager->GetDataTxVector(packetHeader, dev->GetPhy()->GetChannelWidth());
+  mode = txVector.GetMode();
+  power = (int)txVector.GetTxPowerLevel();
 
-  NS_TEST_ASSERT_MSG_EQ (
-      mode.GetDataRate (txVector.GetChannelWidth (), txVector.GetGuardInterval (), 1),
+  NS_TEST_ASSERT_MSG_EQ(
+      mode.GetDataRate(txVector.GetChannelWidth(), txVector.GetGuardInterval(), 1),
       54000000,
       "RRPAA: Incorrect vale of data rate");
-  NS_TEST_ASSERT_MSG_EQ (power, 1, "RRPAA: Incorrect value of power level");
+  NS_TEST_ASSERT_MSG_EQ(power, 1, "RRPAA: Incorrect value of power level");
 
   //-----------------------------------------------------------------------------------------------------
 
@@ -991,19 +984,19 @@ PowerRateAdaptationTest::TestRrpaa ()
    */
 
   for (int i = 0; i < 16 * 6; i++)
-    {
-      manager->ReportDataFailed (mpdu);
-    }
+  {
+    manager->ReportDataFailed(mpdu);
+  }
 
-  txVector = manager->GetDataTxVector (packetHeader, dev->GetPhy ()->GetChannelWidth ());
-  mode = txVector.GetMode ();
-  power = (int)txVector.GetTxPowerLevel ();
+  txVector = manager->GetDataTxVector(packetHeader, dev->GetPhy()->GetChannelWidth());
+  mode = txVector.GetMode();
+  power = (int)txVector.GetTxPowerLevel();
 
-  NS_TEST_ASSERT_MSG_EQ (
-      mode.GetDataRate (txVector.GetChannelWidth (), txVector.GetGuardInterval (), 1),
+  NS_TEST_ASSERT_MSG_EQ(
+      mode.GetDataRate(txVector.GetChannelWidth(), txVector.GetGuardInterval(), 1),
       54000000,
       "RRPAA: Incorrect vale of data rate");
-  NS_TEST_ASSERT_MSG_EQ (power, 17, "RRPAA: Incorrect value of power level");
+  NS_TEST_ASSERT_MSG_EQ(power, 17, "RRPAA: Incorrect value of power level");
 
   //-----------------------------------------------------------------------------------------------------
 
@@ -1012,38 +1005,38 @@ PowerRateAdaptationTest::TestRrpaa ()
    */
 
   for (int i = 0; i < 6; i++)
-    {
-      manager->ReportDataFailed (mpdu);
-    }
+  {
+    manager->ReportDataFailed(mpdu);
+  }
 
-  txVector = manager->GetDataTxVector (packetHeader, dev->GetPhy ()->GetChannelWidth ());
-  mode = txVector.GetMode ();
-  power = (int)txVector.GetTxPowerLevel ();
+  txVector = manager->GetDataTxVector(packetHeader, dev->GetPhy()->GetChannelWidth());
+  mode = txVector.GetMode();
+  power = (int)txVector.GetTxPowerLevel();
 
-  NS_TEST_ASSERT_MSG_EQ (
-      mode.GetDataRate (txVector.GetChannelWidth (), txVector.GetGuardInterval (), 1),
+  NS_TEST_ASSERT_MSG_EQ(
+      mode.GetDataRate(txVector.GetChannelWidth(), txVector.GetGuardInterval(), 1),
       48000000,
       "RRPAA: Incorrect vale of data rate");
-  NS_TEST_ASSERT_MSG_EQ (power, 17, "RRPAA: Incorrect value of power level");
+  NS_TEST_ASSERT_MSG_EQ(power, 17, "RRPAA: Incorrect value of power level");
 
   /*
    * Now 11 failures are needed to decrease rate again.
    */
 
   for (int i = 0; i < 11; i++)
-    {
-      manager->ReportDataFailed (mpdu);
-    }
+  {
+    manager->ReportDataFailed(mpdu);
+  }
 
-  txVector = manager->GetDataTxVector (packetHeader, dev->GetPhy ()->GetChannelWidth ());
-  mode = txVector.GetMode ();
-  power = (int)txVector.GetTxPowerLevel ();
+  txVector = manager->GetDataTxVector(packetHeader, dev->GetPhy()->GetChannelWidth());
+  mode = txVector.GetMode();
+  power = (int)txVector.GetTxPowerLevel();
 
-  NS_TEST_ASSERT_MSG_EQ (
-      mode.GetDataRate (txVector.GetChannelWidth (), txVector.GetGuardInterval (), 1),
+  NS_TEST_ASSERT_MSG_EQ(
+      mode.GetDataRate(txVector.GetChannelWidth(), txVector.GetGuardInterval(), 1),
       36000000,
       "RRPAA: Incorrect vale of data rate");
-  NS_TEST_ASSERT_MSG_EQ (power, 17, "RRPAA: Incorrect value of power level");
+  NS_TEST_ASSERT_MSG_EQ(power, 17, "RRPAA: Incorrect value of power level");
 
   //-----------------------------------------------------------------------------------------------------
 
@@ -1054,64 +1047,64 @@ PowerRateAdaptationTest::TestRrpaa ()
    */
 
   for (int i = 0; i < 25; i++)
-    {
-      manager->ReportDataOk (mpdu, 0, ackMode, 0, txVector);
-    }
+  {
+    manager->ReportDataOk(mpdu, 0, ackMode, 0, txVector);
+  }
 
-  txVector = manager->GetDataTxVector (packetHeader, dev->GetPhy ()->GetChannelWidth ());
-  mode = txVector.GetMode ();
-  power = (int)txVector.GetTxPowerLevel ();
+  txVector = manager->GetDataTxVector(packetHeader, dev->GetPhy()->GetChannelWidth());
+  mode = txVector.GetMode();
+  power = (int)txVector.GetTxPowerLevel();
 
-  NS_TEST_ASSERT_MSG_EQ (
-      mode.GetDataRate (txVector.GetChannelWidth (), txVector.GetGuardInterval (), 1),
+  NS_TEST_ASSERT_MSG_EQ(
+      mode.GetDataRate(txVector.GetChannelWidth(), txVector.GetGuardInterval(), 1),
       36000000,
       "RRPAA: Incorrect vale of data rate");
-  NS_TEST_ASSERT_MSG_EQ (power, 17, "RRPAA: Incorrect value of power level");
+  NS_TEST_ASSERT_MSG_EQ(power, 17, "RRPAA: Incorrect value of power level");
 
   for (int i = 0; i < 5; i++)
-    {
-      manager->ReportDataFailed (mpdu);
-    }
+  {
+    manager->ReportDataFailed(mpdu);
+  }
 
-  txVector = manager->GetDataTxVector (packetHeader, dev->GetPhy ()->GetChannelWidth ());
-  mode = txVector.GetMode ();
-  power = (int)txVector.GetTxPowerLevel ();
+  txVector = manager->GetDataTxVector(packetHeader, dev->GetPhy()->GetChannelWidth());
+  mode = txVector.GetMode();
+  power = (int)txVector.GetTxPowerLevel();
 
-  NS_TEST_ASSERT_MSG_EQ (
-      mode.GetDataRate (txVector.GetChannelWidth (), txVector.GetGuardInterval (), 1),
+  NS_TEST_ASSERT_MSG_EQ(
+      mode.GetDataRate(txVector.GetChannelWidth(), txVector.GetGuardInterval(), 1),
       36000000,
       "RRPAA: Incorrect vale of data rate");
-  NS_TEST_ASSERT_MSG_EQ (power, 16, "RRPAA: Incorrect value of power level");
+  NS_TEST_ASSERT_MSG_EQ(power, 16, "RRPAA: Incorrect value of power level");
 
   for (int i = 0; i < 5; i++)
-    {
-      manager->ReportDataFailed (mpdu);
-    }
+  {
+    manager->ReportDataFailed(mpdu);
+  }
 
-  txVector = manager->GetDataTxVector (packetHeader, dev->GetPhy ()->GetChannelWidth ());
-  mode = txVector.GetMode ();
-  power = (int)txVector.GetTxPowerLevel ();
+  txVector = manager->GetDataTxVector(packetHeader, dev->GetPhy()->GetChannelWidth());
+  mode = txVector.GetMode();
+  power = (int)txVector.GetTxPowerLevel();
 
-  NS_TEST_ASSERT_MSG_EQ (
-      mode.GetDataRate (txVector.GetChannelWidth (), txVector.GetGuardInterval (), 1),
+  NS_TEST_ASSERT_MSG_EQ(
+      mode.GetDataRate(txVector.GetChannelWidth(), txVector.GetGuardInterval(), 1),
       36000000,
       "RRPAA: Incorrect vale of data rate");
-  NS_TEST_ASSERT_MSG_EQ (power, 16, "RRPAA: Incorrect value of power level");
+  NS_TEST_ASSERT_MSG_EQ(power, 16, "RRPAA: Incorrect value of power level");
 
   for (int i = 0; i < 25; i++)
-    {
-      manager->ReportDataOk (mpdu, 0, ackMode, 0, txVector);
-    }
+  {
+    manager->ReportDataOk(mpdu, 0, ackMode, 0, txVector);
+  }
 
-  txVector = manager->GetDataTxVector (packetHeader, dev->GetPhy ()->GetChannelWidth ());
-  mode = txVector.GetMode ();
-  power = (int)txVector.GetTxPowerLevel ();
+  txVector = manager->GetDataTxVector(packetHeader, dev->GetPhy()->GetChannelWidth());
+  mode = txVector.GetMode();
+  power = (int)txVector.GetTxPowerLevel();
 
-  NS_TEST_ASSERT_MSG_EQ (
-      mode.GetDataRate (txVector.GetChannelWidth (), txVector.GetGuardInterval (), 1),
+  NS_TEST_ASSERT_MSG_EQ(
+      mode.GetDataRate(txVector.GetChannelWidth(), txVector.GetGuardInterval(), 1),
       36000000,
       "RRPAA: Incorrect vale of data rate");
-  NS_TEST_ASSERT_MSG_EQ (power, 15, "RRPAA: Incorrect value of power level");
+  NS_TEST_ASSERT_MSG_EQ(power, 15, "RRPAA: Incorrect value of power level");
 
   //-----------------------------------------------------------------------------------------------------
 
@@ -1120,40 +1113,39 @@ PowerRateAdaptationTest::TestRrpaa ()
    */
 
   for (int i = 0; i < 16; i++)
+  {
+    for (int j = 0; j < 25; j++)
     {
-      for (int j = 0; j < 25; j++)
-        {
-          manager->ReportDataOk (mpdu, 0, ackMode, 0, txVector);
-        }
-
-      for (int j = 0; j < 5; j++)
-        {
-          manager->ReportDataFailed (mpdu);
-        }
+      manager->ReportDataOk(mpdu, 0, ackMode, 0, txVector);
     }
 
-  txVector = manager->GetDataTxVector (packetHeader, dev->GetPhy ()->GetChannelWidth ());
-  mode = txVector.GetMode ();
-  power = (int)txVector.GetTxPowerLevel ();
+    for (int j = 0; j < 5; j++)
+    {
+      manager->ReportDataFailed(mpdu);
+    }
+  }
 
-  NS_TEST_ASSERT_MSG_EQ (
-      mode.GetDataRate (txVector.GetChannelWidth (), txVector.GetGuardInterval (), 1),
+  txVector = manager->GetDataTxVector(packetHeader, dev->GetPhy()->GetChannelWidth());
+  mode = txVector.GetMode();
+  power = (int)txVector.GetTxPowerLevel();
+
+  NS_TEST_ASSERT_MSG_EQ(
+      mode.GetDataRate(txVector.GetChannelWidth(), txVector.GetGuardInterval(), 1),
       36000000,
       "RRPAA: Incorrect vale of data rate");
-  NS_TEST_ASSERT_MSG_EQ (power, 0, "RRPAA: Incorrect value of power level");
+  NS_TEST_ASSERT_MSG_EQ(power, 0, "RRPAA: Incorrect value of power level");
 
-  Simulator::Stop (Seconds (10.0));
+  Simulator::Stop(Seconds(10.0));
 
-  Simulator::Run ();
-  Simulator::Destroy ();
+  Simulator::Run();
+  Simulator::Destroy();
 }
 
-void
-PowerRateAdaptationTest::DoRun (void)
+void PowerRateAdaptationTest::DoRun(void)
 {
-  TestParf ();
-  TestAparf ();
-  TestRrpaa ();
+  TestParf();
+  TestAparf();
+  TestRrpaa();
 }
 
 /**
@@ -1165,13 +1157,13 @@ PowerRateAdaptationTest::DoRun (void)
 class PowerRateAdaptationTestSuite : public TestSuite
 {
 public:
-  PowerRateAdaptationTestSuite ();
+  PowerRateAdaptationTestSuite();
 };
 
-PowerRateAdaptationTestSuite::PowerRateAdaptationTestSuite ()
-    : TestSuite ("wifi-power-rate-adaptation", UNIT)
+PowerRateAdaptationTestSuite::PowerRateAdaptationTestSuite()
+    : TestSuite("wifi-power-rate-adaptation", UNIT)
 {
-  AddTestCase (new PowerRateAdaptationTest, TestCase::QUICK);
+  AddTestCase(new PowerRateAdaptationTest, TestCase::QUICK);
 }
 
 static PowerRateAdaptationTestSuite g_powerRateAdaptationTestSuite; ///< the test suite

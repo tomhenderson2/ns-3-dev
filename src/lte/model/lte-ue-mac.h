@@ -53,11 +53,11 @@ public:
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
-  LteUeMac ();
-  virtual ~LteUeMac ();
-  virtual void DoDispose (void);
+  LteUeMac();
+  virtual ~LteUeMac();
+  virtual void DoDispose(void);
 
   /**
    * \brief TracedCallback signature for RA response timeout events
@@ -69,44 +69,44 @@ public:
    * \param [in] preambleTxCounter
    * \param [in] maxPreambleTxLimit
    */
-  typedef void (*RaResponseTimeoutTracedCallback) (uint64_t imsi,
-                                                   bool contention,
-                                                   uint8_t preambleTxCounter,
-                                                   uint8_t maxPreambleTxLimit);
+  typedef void (*RaResponseTimeoutTracedCallback)(uint64_t imsi,
+                                                  bool contention,
+                                                  uint8_t preambleTxCounter,
+                                                  uint8_t maxPreambleTxLimit);
 
   /**
    * \brief Get the LTE MAC SAP provider
    * \return a pointer to the LTE MAC SAP provider
    */
-  LteMacSapProvider* GetLteMacSapProvider (void);
+  LteMacSapProvider* GetLteMacSapProvider(void);
   /**
    * \brief Set the LTE UE CMAC SAP user
    * \param s the LTE UE CMAC SAP User
    */
-  void SetLteUeCmacSapUser (LteUeCmacSapUser* s);
+  void SetLteUeCmacSapUser(LteUeCmacSapUser* s);
   /**
    * \brief Get the LTE CMAC SAP provider
    * \return a pointer to the LTE CMAC SAP provider
    */
-  LteUeCmacSapProvider* GetLteUeCmacSapProvider (void);
+  LteUeCmacSapProvider* GetLteUeCmacSapProvider(void);
 
   /**
    * \brief Set the component carried ID
    * \param index the component carrier ID
    */
-  void SetComponentCarrierId (uint8_t index);
+  void SetComponentCarrierId(uint8_t index);
 
   /**
    * \brief Get the PHY SAP user
    * \return a pointer to the SAP user of the PHY
    */
-  LteUePhySapUser* GetLteUePhySapUser ();
+  LteUePhySapUser* GetLteUePhySapUser();
 
   /**
    * \brief Set the PHY SAP Provider
    * \param s a pointer to the PHY SAP Provider
    */
-  void SetLteUePhySapProvider (LteUePhySapProvider* s);
+  void SetLteUePhySapProvider(LteUePhySapProvider* s);
 
   /**
    * \brief Forwarded from LteUePhySapUser: trigger the start from a new frame
@@ -114,7 +114,7 @@ public:
    * \param frameNo frame number
    * \param subframeNo subframe number
    */
-  void DoSubframeIndication (uint32_t frameNo, uint32_t subframeNo);
+  void DoSubframeIndication(uint32_t frameNo, uint32_t subframeNo);
 
   /**
    * Assign a fixed random variable stream number to the random variables
@@ -124,7 +124,7 @@ public:
    * \param stream first stream index to use
    * \return the number of stream indices assigned by this model
    */
-  int64_t AssignStreams (int64_t stream);
+  int64_t AssignStreams(int64_t stream);
 
 private:
   // forwarded from MAC SAP
@@ -133,13 +133,13 @@ private:
    *
    * \param params LteMacSapProvider::TransmitPduParameters
    */
-  void DoTransmitPdu (LteMacSapProvider::TransmitPduParameters params);
+  void DoTransmitPdu(LteMacSapProvider::TransmitPduParameters params);
   /**
    * Report buffers status function
    *
    * \param params LteMacSapProvider::ReportBufferStatusParameters
    */
-  void DoReportBufferStatus (LteMacSapProvider::ReportBufferStatusParameters params);
+  void DoReportBufferStatus(LteMacSapProvider::ReportBufferStatusParameters params);
 
   // forwarded from UE CMAC SAP
   /**
@@ -147,17 +147,17 @@ private:
    *
    * \param rc LteUeCmacSapProvider::RachConfig
    */
-  void DoConfigureRach (LteUeCmacSapProvider::RachConfig rc);
+  void DoConfigureRach(LteUeCmacSapProvider::RachConfig rc);
   /**
    * Start contention based random access procedure function
    */
-  void DoStartContentionBasedRandomAccessProcedure ();
+  void DoStartContentionBasedRandomAccessProcedure();
   /**
    * Set RNTI
    *
    * \param rnti the RNTI
    */
-  void DoSetRnti (uint16_t rnti);
+  void DoSetRnti(uint16_t rnti);
   /**
    * Start non contention based random access procedure function
    *
@@ -165,8 +165,9 @@ private:
    * \param rapId the RAPID
    * \param prachMask the PRACH mask
    */
-  void
-  DoStartNonContentionBasedRandomAccessProcedure (uint16_t rnti, uint8_t rapId, uint8_t prachMask);
+  void DoStartNonContentionBasedRandomAccessProcedure(uint16_t rnti,
+                                                      uint8_t rapId,
+                                                      uint8_t prachMask);
   /**
    * Add LC function
    *
@@ -174,29 +175,30 @@ private:
    * \param lcConfig the logical channel config
    * \param msu the MSU
    */
-  void
-  DoAddLc (uint8_t lcId, LteUeCmacSapProvider::LogicalChannelConfig lcConfig, LteMacSapUser* msu);
+  void DoAddLc(uint8_t lcId,
+               LteUeCmacSapProvider::LogicalChannelConfig lcConfig,
+               LteMacSapUser* msu);
   /**
    * Remove LC function
    *
    * \param lcId the LCID
    */
-  void DoRemoveLc (uint8_t lcId);
+  void DoRemoveLc(uint8_t lcId);
   /**
    * \brief Reset function
    */
-  void DoReset ();
+  void DoReset();
   /**
    * \brief Notify MAC about the successful RRC connection
    * establishment.
    */
-  void DoNotifyConnectionSuccessful ();
+  void DoNotifyConnectionSuccessful();
   /**
    * Set IMSI
    *
    * \param imsi the IMSI of the UE
    */
-  void DoSetImsi (uint64_t imsi);
+  void DoSetImsi(uint64_t imsi);
 
   // forwarded from PHY SAP
   /**
@@ -204,41 +206,41 @@ private:
    *
    * \param p the packet
    */
-  void DoReceivePhyPdu (Ptr<Packet> p);
+  void DoReceivePhyPdu(Ptr<Packet> p);
   /**
    * Receive LTE control message function
    *
    * \param msg the LTE control message
    */
-  void DoReceiveLteControlMessage (Ptr<LteControlMessage> msg);
+  void DoReceiveLteControlMessage(Ptr<LteControlMessage> msg);
 
   // internal methods
   /// Randomly select and send RA preamble function
-  void RandomlySelectAndSendRaPreamble ();
+  void RandomlySelectAndSendRaPreamble();
   /**
    * Send RA preamble function
    *
    * \param contention if true randomly select and send the RA preamble
    */
-  void SendRaPreamble (bool contention);
+  void SendRaPreamble(bool contention);
   /// Start waiting for RA response function
-  void StartWaitingForRaResponse ();
+  void StartWaitingForRaResponse();
   /**
    * Receive the RA response function
    *
    * \param raResponse RA response received
    */
-  void RecvRaResponse (BuildRarListElement_s raResponse);
+  void RecvRaResponse(BuildRarListElement_s raResponse);
   /**
    * RA response timeout function
    *
    * \param contention if true randomly select and send the RA preamble
    */
-  void RaResponseTimeout (bool contention);
+  void RaResponseTimeout(bool contention);
   /// Send report buffer status
-  void SendReportBufferStatus (void);
+  void SendReportBufferStatus(void);
   /// Refresh HARQ processes packet buffer function
-  void RefreshHarqProcessesPacketBuffer (void);
+  void RefreshHarqProcessesPacketBuffer(void);
 
   /// component carrier Id --> used to address sap
   uint8_t m_componentCarrierId;

@@ -74,15 +74,15 @@ public:
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
-  BaseStationNetDevice (void);
+  static TypeId GetTypeId(void);
+  BaseStationNetDevice(void);
   /**
    * Constructor
    *
    * \param node the node
    * \param phy the wimax phy
    */
-  BaseStationNetDevice (Ptr<Node> node, Ptr<WimaxPhy> phy);
+  BaseStationNetDevice(Ptr<Node> node, Ptr<WimaxPhy> phy);
   /**
    * Constructor
    *
@@ -91,172 +91,172 @@ public:
    * \param uplinkScheduler uplink scheduler
    * \param bsScheduler bs scheduler
    */
-  BaseStationNetDevice (Ptr<Node> node,
-                        Ptr<WimaxPhy> phy,
-                        Ptr<UplinkScheduler> uplinkScheduler,
-                        Ptr<BSScheduler> bsScheduler);
-  ~BaseStationNetDevice (void);
+  BaseStationNetDevice(Ptr<Node> node,
+                       Ptr<WimaxPhy> phy,
+                       Ptr<UplinkScheduler> uplinkScheduler,
+                       Ptr<BSScheduler> bsScheduler);
+  ~BaseStationNetDevice(void);
   /**
    * \param initialRangInterval Time between initial ranging regions assigned by the BS
    */
-  void SetInitialRangingInterval (Time initialRangInterval);
+  void SetInitialRangingInterval(Time initialRangInterval);
   /**
    * \brief initializes the BS net device and sets its parameters to the default values
    */
-  void InitBaseStationNetDevice (void);
+  void InitBaseStationNetDevice(void);
   /**
    * \returns Time between initial ranging regions assigned by the BS
    */
-  Time GetInitialRangingInterval (void) const;
+  Time GetInitialRangingInterval(void) const;
   /**
    * \param dcdInterval Time between transmission of DCD messages
    */
-  void SetDcdInterval (Time dcdInterval);
+  void SetDcdInterval(Time dcdInterval);
   /**
    * \returns the Time between transmission of DCD messages
    */
-  Time GetDcdInterval (void) const;
+  Time GetDcdInterval(void) const;
   /**
    * \param ucdInterval the Time between transmission of UCD messages
    */
-  void SetUcdInterval (Time ucdInterval);
+  void SetUcdInterval(Time ucdInterval);
   /**
    * \returns Time between transmission of UCD messages
    */
-  Time GetUcdInterval (void) const;
+  Time GetUcdInterval(void) const;
   /**
    * \param interval the Wait for DSA/DSC Acknowledge timeout
    */
-  void SetIntervalT8 (Time interval);
+  void SetIntervalT8(Time interval);
   /**
    * \returns the Wait for DSA/DSC Acknowledge timeout
    */
-  Time GetIntervalT8 (void) const;
+  Time GetIntervalT8(void) const;
   /**
    * \param maxRangCorrectionRetries the number of retries on contention Ranging Requests
    */
-  void SetMaxRangingCorrectionRetries (uint8_t maxRangCorrectionRetries);
+  void SetMaxRangingCorrectionRetries(uint8_t maxRangCorrectionRetries);
   /**
    * \returns the number of retries on contention Ranging Requests
    */
-  uint8_t GetMaxRangingCorrectionRetries (void) const;
+  uint8_t GetMaxRangingCorrectionRetries(void) const;
   /**
    * \param maxInvitedRangRetries the number of retries on contention Ranging
    */
-  void SetMaxInvitedRangRetries (uint8_t maxInvitedRangRetries);
+  void SetMaxInvitedRangRetries(uint8_t maxInvitedRangRetries);
   /**
    * \returns the number of retries on contention Ranging
    */
-  uint8_t GetMaxInvitedRangRetries (void) const;
+  uint8_t GetMaxInvitedRangRetries(void) const;
   /**
    * \param rangReqOppSize The ranging opportunity size in symbols
    */
-  void SetRangReqOppSize (uint8_t rangReqOppSize);
+  void SetRangReqOppSize(uint8_t rangReqOppSize);
   /**
    * \returns The ranging opportunity size in symbols
    */
-  uint8_t GetRangReqOppSize (void) const;
+  uint8_t GetRangReqOppSize(void) const;
   /**
    * \param bwReqOppSize The bandwidth request opportunity size in symbols
    */
-  void SetBwReqOppSize (uint8_t bwReqOppSize);
+  void SetBwReqOppSize(uint8_t bwReqOppSize);
   /**
    * \returns The bandwidth request opportunity size in symbols
    */
-  uint8_t GetBwReqOppSize (void) const;
+  uint8_t GetBwReqOppSize(void) const;
   /**
    * \param dlSymbols the number of symbols in the downlink sub-frame
    */
-  void SetNrDlSymbols (uint32_t dlSymbols);
+  void SetNrDlSymbols(uint32_t dlSymbols);
   /**
    * \returns the number of symbols in the downlink sub-frame
    */
-  uint32_t GetNrDlSymbols (void) const;
+  uint32_t GetNrDlSymbols(void) const;
   /**
    * \param ulSymbols the number of symbols in the uplink sub-frame
    */
-  void SetNrUlSymbols (uint32_t ulSymbols);
+  void SetNrUlSymbols(uint32_t ulSymbols);
   /**
    * \returns the number of symbols in the uplink sub-frame
    */
-  uint32_t GetNrUlSymbols (void) const;
+  uint32_t GetNrUlSymbols(void) const;
   /**
    * \returns the number dcd messages already sent
    */
-  uint32_t GetNrDcdSent (void) const;
+  uint32_t GetNrDcdSent(void) const;
   /**
    * \returns the number ucd messages already sent
    */
-  uint32_t GetNrUcdSent (void) const;
+  uint32_t GetNrUcdSent(void) const;
   /**
    * \returns the DL subframe start time
    */
-  Time GetDlSubframeStartTime (void) const;
+  Time GetDlSubframeStartTime(void) const;
   /**
    * \returns the UL subframe start time
    */
-  Time GetUlSubframeStartTime (void) const;
+  Time GetUlSubframeStartTime(void) const;
   /**
    * \returns the ranging opp number
    */
-  uint8_t GetRangingOppNumber (void) const;
+  uint8_t GetRangingOppNumber(void) const;
   /**
    * \returns a pointer to the SS manager
    */
-  Ptr<SSManager> GetSSManager (void) const;
+  Ptr<SSManager> GetSSManager(void) const;
   /**
    * \param ssManager the SS manager to be installed on the BS
    */
-  void SetSSManager (Ptr<SSManager> ssManager);
+  void SetSSManager(Ptr<SSManager> ssManager);
   /**
    * \returns a pointer to the uplink scheduler installed on the device
    */
-  Ptr<UplinkScheduler> GetUplinkScheduler (void) const;
+  Ptr<UplinkScheduler> GetUplinkScheduler(void) const;
   /**
    * \param ulScheduler the ulScheduler to be isnstalled on the BS
    */
-  void SetUplinkScheduler (Ptr<UplinkScheduler> ulScheduler);
+  void SetUplinkScheduler(Ptr<UplinkScheduler> ulScheduler);
   /**
    * \returns a pointer to the link manager installed on the BS
    */
-  Ptr<BSLinkManager> GetLinkManager (void) const;
+  Ptr<BSLinkManager> GetLinkManager(void) const;
   /**
    * \param bsSchedule the downlink scheduler to be installed on the BS
    */
-  void SetBSScheduler (Ptr<BSScheduler> bsSchedule);
+  void SetBSScheduler(Ptr<BSScheduler> bsSchedule);
   /**
    * \returns The BS scheduler installed on the BS
    */
-  Ptr<BSScheduler> GetBSScheduler (void) const;
+  Ptr<BSScheduler> GetBSScheduler(void) const;
   /**
    * \param linkManager The link manager installed on the BS
    */
-  void SetLinkManager (Ptr<BSLinkManager> linkManager);
+  void SetLinkManager(Ptr<BSLinkManager> linkManager);
   /**
    * \returns a pointer to the classifier installed on the BS
    */
-  Ptr<IpcsClassifier> GetBsClassifier (void) const;
+  Ptr<IpcsClassifier> GetBsClassifier(void) const;
   /**
    * \param classifier a classifier to be installed on the BS
    */
-  void SetBsClassifier (Ptr<IpcsClassifier> classifier);
+  void SetBsClassifier(Ptr<IpcsClassifier> classifier);
 
   /**
    * \returns PS duration
    */
-  Time GetPsDuration (void) const;
+  Time GetPsDuration(void) const;
   /**
    * \returns symbol duration
    */
-  Time GetSymbolDuration (void) const;
+  Time GetSymbolDuration(void) const;
   /**
    * \brief Start device
    */
-  void Start (void);
+  void Start(void);
   /**
    * \brief Stop device
    */
-  void Stop (void);
+  void Stop(void);
   /**
    * \brief Enqueue a packet into a connection queue
    * \param packet the packet to be enqueued
@@ -264,58 +264,58 @@ public:
    * \param connection the connection to be used
    * \return true if successful
    */
-  bool Enqueue (Ptr<Packet> packet, const MacHeaderType& hdrType, Ptr<WimaxConnection> connection);
+  bool Enqueue(Ptr<Packet> packet, const MacHeaderType& hdrType, Ptr<WimaxConnection> connection);
   /**
    * \param cid connection ID
    * \returns a pointer to the connection
    */
-  Ptr<WimaxConnection> GetConnection (Cid cid);
+  Ptr<WimaxConnection> GetConnection(Cid cid);
 
   /**
    * \brief Mark uplink allocations
    */
-  void MarkUplinkAllocations (void);
+  void MarkUplinkAllocations(void);
   /**
    * \brief Mark ranging opp start
    * \param rangingOppStartTime start time
    */
-  void MarkRangingOppStart (Time rangingOppStartTime);
+  void MarkRangingOppStart(Time rangingOppStartTime);
   /**
    * \returns service flow manager
    */
-  Ptr<BsServiceFlowManager> GetServiceFlowManager (void) const;
+  Ptr<BsServiceFlowManager> GetServiceFlowManager(void) const;
   /**
    * \brief Set service flow manager
    * \param sfm the service flow manager
    */
-  void SetServiceFlowManager (Ptr<BsServiceFlowManager> sfm);
+  void SetServiceFlowManager(Ptr<BsServiceFlowManager> sfm);
 
 private:
-  virtual void DoDispose (void);
+  virtual void DoDispose(void);
   /**
    * \brief Start frame function
    */
-  void StartFrame (void);
+  void StartFrame(void);
   /**
    * \brief Start DL subframe function
    */
-  void StartDlSubFrame (void);
+  void StartDlSubFrame(void);
   /**
    * \brief End DL subframe function
    */
-  void EndDlSubFrame (void);
+  void EndDlSubFrame(void);
   /**
    * \brief Start UL subframe function
    */
-  void StartUlSubFrame (void);
+  void StartUlSubFrame(void);
   /**
    * \brief End UL subframe function
    */
-  void EndUlSubFrame (void);
+  void EndUlSubFrame(void);
   /**
    * \brief End frame function
    */
-  void EndFrame (void);
+  void EndFrame(void);
   /**
    * \brief Send packet
    * \param packet to send
@@ -324,87 +324,87 @@ private:
    * \param protocolNumber protocol number
    * \returns true if successful
    */
-  bool DoSend (Ptr<Packet> packet,
-               const Mac48Address& source,
-               const Mac48Address& dest,
-               uint16_t protocolNumber);
+  bool DoSend(Ptr<Packet> packet,
+              const Mac48Address& source,
+              const Mac48Address& dest,
+              uint16_t protocolNumber);
   /**
    * \brief Receive packet
    * \param packet to send
    */
-  void DoReceive (Ptr<Packet> packet);
+  void DoReceive(Ptr<Packet> packet);
   /**
    * \brief creates the MAC management messages DL-MAP and UL-MAP
    */
-  void CreateMapMessages (void);
+  void CreateMapMessages(void);
   /**
    * \brief creates the channel descriptor MAC management messages DCD and UCD
    * \param sendDcd true if send DCD
    * \param sendUcd true if send UCD
    */
-  void CreateDescriptorMessages (bool sendDcd, bool sendUcd);
+  void CreateDescriptorMessages(bool sendDcd, bool sendUcd);
   /**
    * \brief Send burst function
    */
-  void SendBursts (void);
+  void SendBursts(void);
 
   /**
    * \brief Create DL map
    * \returns packet
    */
-  Ptr<Packet> CreateDlMap (void);
+  Ptr<Packet> CreateDlMap(void);
   /**
    * \brief Create DCD
    * \returns packet
    */
-  Ptr<Packet> CreateDcd (void);
+  Ptr<Packet> CreateDcd(void);
   /**
    * \brief Create UL map
    * \returns packet
    */
-  Ptr<Packet> CreateUlMap (void);
+  Ptr<Packet> CreateUlMap(void);
   /**
    * \brief Create UCD
    * \returns packet
    */
-  Ptr<Packet> CreateUcd (void);
+  Ptr<Packet> CreateUcd(void);
   /**
    * \brief Send DL burst profiles
    * \param dcd burst profile
    */
-  void SetDlBurstProfiles (Dcd* dcd);
+  void SetDlBurstProfiles(Dcd* dcd);
   /**
    * \brief Send UL burst profiles
    * \param ucd burst profile
    */
-  void SetUlBurstProfiles (Ucd* ucd);
+  void SetUlBurstProfiles(Ucd* ucd);
 
   /**
    * \brief Mark uplink allocation start
    * \param allocationStartTime allocation start time
    */
-  void MarkUplinkAllocationStart (Time allocationStartTime);
+  void MarkUplinkAllocationStart(Time allocationStartTime);
   /**
    * \brief Mark uplink allocation end
    * \param allocationEndTime allocation end time
    * \param cid connection ID
    * \param uiuc
    */
-  void MarkUplinkAllocationEnd (Time allocationEndTime, Cid cid, uint8_t uiuc);
+  void MarkUplinkAllocationEnd(Time allocationEndTime, Cid cid, uint8_t uiuc);
   /**
    * \brief Uplink allocation start
    */
-  void UplinkAllocationStart (void);
+  void UplinkAllocationStart(void);
   /**
    * \brief Uplink allocation end
    * \param cid connection ID
    * \param uiuc
    */
-  void UplinkAllocationEnd (Cid cid, uint8_t uiuc);
+  void UplinkAllocationEnd(Cid cid, uint8_t uiuc);
   /**
    * \brief Ranging opp start
    */
-  void RangingOppStart (void);
+  void RangingOppStart(void);
 
   // parameters defined in Table 342
   Time m_initialRangInterval; ///< in seconds

@@ -31,7 +31,7 @@
 
 using namespace ns3;
 
-NS_LOG_COMPONENT_DEFINE ("SpectrumInterferenceTest");
+NS_LOG_COMPONENT_DEFINE("SpectrumInterferenceTest");
 
 /**
  * \ingroup spectrum-tests
@@ -48,17 +48,17 @@ public:
    * \param rxCorrect extected Rx bytes
    * \param name test name
    */
-  SpectrumInterferenceTestCase (Ptr<SpectrumValue> s,
-                                uint32_t txBytes,
-                                bool rxCorrect,
-                                std::string name);
-  virtual ~SpectrumInterferenceTestCase ();
-  virtual void DoRun (void);
+  SpectrumInterferenceTestCase(Ptr<SpectrumValue> s,
+                               uint32_t txBytes,
+                               bool rxCorrect,
+                               std::string name);
+  virtual ~SpectrumInterferenceTestCase();
+  virtual void DoRun(void);
   /**
    * Retrieve the test results
    * \param si SpectrumInterference instance
    */
-  void RetrieveTestResult (SpectrumInterference* si);
+  void RetrieveTestResult(SpectrumInterference* si);
 
 private:
   Ptr<SpectrumValue> m_s;                     //!< Spectrum value
@@ -67,30 +67,29 @@ private:
   Ptr<const SpectrumModel> m_mySpectrumModel; //!< Spectrum model pointer
 };
 
-SpectrumInterferenceTestCase::SpectrumInterferenceTestCase (Ptr<SpectrumValue> s,
-                                                            uint32_t txBytes,
-                                                            bool rxCorrect,
-                                                            std::string name)
-    : TestCase (name),
-      m_s (s),
-      m_txBytes (txBytes),
-      m_rxCorrectKnownOutcome (rxCorrect),
-      m_mySpectrumModel (s->GetSpectrumModel ())
+SpectrumInterferenceTestCase::SpectrumInterferenceTestCase(Ptr<SpectrumValue> s,
+                                                           uint32_t txBytes,
+                                                           bool rxCorrect,
+                                                           std::string name)
+    : TestCase(name),
+      m_s(s),
+      m_txBytes(txBytes),
+      m_rxCorrectKnownOutcome(rxCorrect),
+      m_mySpectrumModel(s->GetSpectrumModel())
 {
 }
 
-SpectrumInterferenceTestCase::~SpectrumInterferenceTestCase ()
+SpectrumInterferenceTestCase::~SpectrumInterferenceTestCase()
 {
 }
 
-void
-SpectrumInterferenceTestCase::DoRun (void)
+void SpectrumInterferenceTestCase::DoRun(void)
 {
-  Ptr<SpectrumValue> n = Create<SpectrumValue> (m_mySpectrumModel);
-  Ptr<SpectrumValue> i1 = Create<SpectrumValue> (m_mySpectrumModel);
-  Ptr<SpectrumValue> i2 = Create<SpectrumValue> (m_mySpectrumModel);
-  Ptr<SpectrumValue> i3 = Create<SpectrumValue> (m_mySpectrumModel);
-  Ptr<SpectrumValue> i4 = Create<SpectrumValue> (m_mySpectrumModel);
+  Ptr<SpectrumValue> n = Create<SpectrumValue>(m_mySpectrumModel);
+  Ptr<SpectrumValue> i1 = Create<SpectrumValue>(m_mySpectrumModel);
+  Ptr<SpectrumValue> i2 = Create<SpectrumValue>(m_mySpectrumModel);
+  Ptr<SpectrumValue> i3 = Create<SpectrumValue>(m_mySpectrumModel);
+  Ptr<SpectrumValue> i4 = Create<SpectrumValue>(m_mySpectrumModel);
 
   (*n)[0] = 5.000000000000e-19;
   (*n)[1] = 4.545454545455e-19;
@@ -105,40 +104,39 @@ SpectrumInterferenceTestCase::DoRun (void)
   (*i4)[1] = 5.722388235428e-17;
 
   SpectrumInterference si;
-  si.SetErrorModel (CreateObject<ShannonSpectrumErrorModel> ());
-  si.SetNoisePowerSpectralDensity (n);
+  si.SetErrorModel(CreateObject<ShannonSpectrumErrorModel>());
+  si.SetNoisePowerSpectralDensity(n);
 
-  Time ts = Seconds (1);
-  Time ds = Seconds (1);
-  Time ti1 = Seconds (0);
-  Time di1 = Seconds (3);
-  Time ti2 = Seconds (0.7);
-  Time di2 = Seconds (1);
-  Time ti3 = Seconds (1.2);
-  Time di3 = Seconds (1);
-  Time ti4 = Seconds (1.5);
-  Time di4 = Seconds (0.1);
+  Time ts = Seconds(1);
+  Time ds = Seconds(1);
+  Time ti1 = Seconds(0);
+  Time di1 = Seconds(3);
+  Time ti2 = Seconds(0.7);
+  Time di2 = Seconds(1);
+  Time ti3 = Seconds(1.2);
+  Time di3 = Seconds(1);
+  Time ti4 = Seconds(1.5);
+  Time di4 = Seconds(0.1);
 
-  Simulator::Schedule (ts, &SpectrumInterference::AddSignal, &si, m_s, ds);
-  Simulator::Schedule (ti1, &SpectrumInterference::AddSignal, &si, i1, di1);
-  Simulator::Schedule (ti2, &SpectrumInterference::AddSignal, &si, i2, di2);
-  Simulator::Schedule (ti3, &SpectrumInterference::AddSignal, &si, i3, di3);
-  Simulator::Schedule (ti4, &SpectrumInterference::AddSignal, &si, i4, di4);
+  Simulator::Schedule(ts, &SpectrumInterference::AddSignal, &si, m_s, ds);
+  Simulator::Schedule(ti1, &SpectrumInterference::AddSignal, &si, i1, di1);
+  Simulator::Schedule(ti2, &SpectrumInterference::AddSignal, &si, i2, di2);
+  Simulator::Schedule(ti3, &SpectrumInterference::AddSignal, &si, i3, di3);
+  Simulator::Schedule(ti4, &SpectrumInterference::AddSignal, &si, i4, di4);
 
-  Ptr<Packet> p = Create<Packet> (m_txBytes);
-  Simulator::Schedule (ts, &SpectrumInterference::StartRx, &si, p, m_s);
-  Simulator::Schedule (ts + ds, &SpectrumInterferenceTestCase::RetrieveTestResult, this, &si);
+  Ptr<Packet> p = Create<Packet>(m_txBytes);
+  Simulator::Schedule(ts, &SpectrumInterference::StartRx, &si, p, m_s);
+  Simulator::Schedule(ts + ds, &SpectrumInterferenceTestCase::RetrieveTestResult, this, &si);
 
-  Simulator::Run ();
+  Simulator::Run();
   // the above will return and after RetrieveTestResults have
   // been called and after all signals have expired
-  Simulator::Destroy ();
+  Simulator::Destroy();
 }
 
-void
-SpectrumInterferenceTestCase::RetrieveTestResult (SpectrumInterference* si)
+void SpectrumInterferenceTestCase::RetrieveTestResult(SpectrumInterference* si)
 {
-  NS_TEST_ASSERT_MSG_EQ (si->EndRx (), m_rxCorrectKnownOutcome, "no message");
+  NS_TEST_ASSERT_MSG_EQ(si->EndRx(), m_rxCorrectKnownOutcome, "no message");
 }
 
 /**
@@ -149,13 +147,13 @@ SpectrumInterferenceTestCase::RetrieveTestResult (SpectrumInterference* si)
 class SpectrumInterferenceTestSuite : public TestSuite
 {
 public:
-  SpectrumInterferenceTestSuite ();
+  SpectrumInterferenceTestSuite();
 };
 
-SpectrumInterferenceTestSuite::SpectrumInterferenceTestSuite ()
-    : TestSuite ("spectrum-interference", UNIT)
+SpectrumInterferenceTestSuite::SpectrumInterferenceTestSuite()
+    : TestSuite("spectrum-interference", UNIT)
 {
-  NS_LOG_INFO ("creating SpectrumInterferenceTestSuite");
+  NS_LOG_INFO("creating SpectrumInterferenceTestSuite");
 
   Ptr<const SpectrumModel> m;
 
@@ -165,14 +163,14 @@ SpectrumInterferenceTestSuite::SpectrumInterferenceTestSuite ()
   bi.fl = 2.400e9;
   bi.fc = 2.410e9;
   bi.fh = 2.420e9;
-  bands.push_back (bi);
+  bands.push_back(bi);
 
   bi.fl = 2.420e9;
   bi.fc = 2.431e9;
   bi.fh = 2.442e9;
-  bands.push_back (bi);
+  bands.push_back(bi);
 
-  m = Create<SpectrumModel> (bands);
+  m = Create<SpectrumModel>(bands);
 
   double b; // max deliverable bytes
 
@@ -180,70 +178,70 @@ SpectrumInterferenceTestSuite::SpectrumInterferenceTestSuite ()
                          // deliverable bytes
 
   // Power Spectral Density of the signal of interest  = [-46 -48] dBm;
-  Ptr<SpectrumValue> s1 = Create<SpectrumValue> (m);
+  Ptr<SpectrumValue> s1 = Create<SpectrumValue>(m);
   (*s1)[0] = 1.255943215755e-15;
   (*s1)[1] = 7.204059965732e-16;
   b = 10067205.5632012;
-  AddTestCase (new SpectrumInterferenceTestCase (s1, 0, true, "sdBm  = [-46 -48]  tx bytes: 1"),
-               TestCase::QUICK);
-  AddTestCase (new SpectrumInterferenceTestCase (s1,
-                                                 static_cast<uint32_t> (b * 0.5 + 0.5),
-                                                 true,
-                                                 "sdBm  = [-46 -48]  tx bytes: b*0.5"),
-               TestCase::QUICK);
-  AddTestCase (new SpectrumInterferenceTestCase (s1,
-                                                 static_cast<uint32_t> (b * (1 - e) + 0.5),
-                                                 true,
-                                                 "sdBm  = [-46 -48]  tx bytes: b*(1-e)"),
-               TestCase::QUICK);
-  AddTestCase (new SpectrumInterferenceTestCase (s1,
-                                                 static_cast<uint32_t> (b * (1 + e) + 0.5),
-                                                 false,
-                                                 "sdBm  = [-46 -48]  tx bytes: b*(1+e)"),
-               TestCase::QUICK);
-  AddTestCase (new SpectrumInterferenceTestCase (s1,
-                                                 static_cast<uint32_t> (b * 1.5 + 0.5),
-                                                 false,
-                                                 "sdBm  = [-46 -48]  tx bytes: b*1.5"),
-               TestCase::QUICK);
-  AddTestCase (new SpectrumInterferenceTestCase (s1,
-                                                 0xffffffff,
-                                                 false,
-                                                 "sdBm  = [-46 -48]  tx bytes: 2^32-1"),
-               TestCase::QUICK);
+  AddTestCase(new SpectrumInterferenceTestCase(s1, 0, true, "sdBm  = [-46 -48]  tx bytes: 1"),
+              TestCase::QUICK);
+  AddTestCase(new SpectrumInterferenceTestCase(s1,
+                                               static_cast<uint32_t>(b * 0.5 + 0.5),
+                                               true,
+                                               "sdBm  = [-46 -48]  tx bytes: b*0.5"),
+              TestCase::QUICK);
+  AddTestCase(new SpectrumInterferenceTestCase(s1,
+                                               static_cast<uint32_t>(b * (1 - e) + 0.5),
+                                               true,
+                                               "sdBm  = [-46 -48]  tx bytes: b*(1-e)"),
+              TestCase::QUICK);
+  AddTestCase(new SpectrumInterferenceTestCase(s1,
+                                               static_cast<uint32_t>(b * (1 + e) + 0.5),
+                                               false,
+                                               "sdBm  = [-46 -48]  tx bytes: b*(1+e)"),
+              TestCase::QUICK);
+  AddTestCase(new SpectrumInterferenceTestCase(s1,
+                                               static_cast<uint32_t>(b * 1.5 + 0.5),
+                                               false,
+                                               "sdBm  = [-46 -48]  tx bytes: b*1.5"),
+              TestCase::QUICK);
+  AddTestCase(new SpectrumInterferenceTestCase(s1,
+                                               0xffffffff,
+                                               false,
+                                               "sdBm  = [-46 -48]  tx bytes: 2^32-1"),
+              TestCase::QUICK);
 
   // Power Spectral Density of the signal of interest  =  [-63 -61] dBm;
-  Ptr<SpectrumValue> s2 = Create<SpectrumValue> (m);
+  Ptr<SpectrumValue> s2 = Create<SpectrumValue>(m);
   (*s2)[0] = 2.505936168136e-17;
   (*s2)[1] = 3.610582885110e-17;
   b = 882401.591840728;
-  AddTestCase (new SpectrumInterferenceTestCase (s2, 1, true, "sdBm  = [-63 -61]  tx bytes: 1"),
-               TestCase::QUICK);
-  AddTestCase (new SpectrumInterferenceTestCase (s2,
-                                                 static_cast<uint32_t> (b * 0.5 + 0.5),
-                                                 true,
-                                                 "sdBm  = [-63 -61]  tx bytes: b*0.5"),
-               TestCase::QUICK);
-  AddTestCase (new SpectrumInterferenceTestCase (s2,
-                                                 static_cast<uint32_t> (b * (1 - e) + 0.5),
-                                                 true,
-                                                 "sdBm  = [-63 -61]  tx bytes: b*(1-e)"),
-               TestCase::QUICK);
-  AddTestCase (new SpectrumInterferenceTestCase (s2,
-                                                 static_cast<uint32_t> (b * (1 + e) + 0.5),
-                                                 false,
-                                                 "sdBm  = [-63 -61]  tx bytes: b*(1+e)"),
-               TestCase::QUICK);
-  AddTestCase (new SpectrumInterferenceTestCase (s2,
-                                                 static_cast<uint32_t> (b * 1.5 + 0.5),
-                                                 false,
-                                                 "sdBm  = [-63 -61]  tx bytes: b*1.5"),
-               TestCase::QUICK);
-  AddTestCase (new SpectrumInterferenceTestCase (s2,
-                                                 0xffffffff,
-                                                 false,
-                                                 "sdBm  = [-63 -61]  tx bytes: 2^32-1"),
-               TestCase::QUICK);
+  AddTestCase(new SpectrumInterferenceTestCase(s2, 1, true, "sdBm  = [-63 -61]  tx bytes: 1"),
+              TestCase::QUICK);
+  AddTestCase(new SpectrumInterferenceTestCase(s2,
+                                               static_cast<uint32_t>(b * 0.5 + 0.5),
+                                               true,
+                                               "sdBm  = [-63 -61]  tx bytes: b*0.5"),
+              TestCase::QUICK);
+  AddTestCase(new SpectrumInterferenceTestCase(s2,
+                                               static_cast<uint32_t>(b * (1 - e) + 0.5),
+                                               true,
+                                               "sdBm  = [-63 -61]  tx bytes: b*(1-e)"),
+              TestCase::QUICK);
+  AddTestCase(new SpectrumInterferenceTestCase(s2,
+                                               static_cast<uint32_t>(b * (1 + e) + 0.5),
+                                               false,
+                                               "sdBm  = [-63 -61]  tx bytes: b*(1+e)"),
+              TestCase::QUICK);
+  AddTestCase(new SpectrumInterferenceTestCase(s2,
+                                               static_cast<uint32_t>(b * 1.5 + 0.5),
+                                               false,
+                                               "sdBm  = [-63 -61]  tx bytes: b*1.5"),
+              TestCase::QUICK);
+  AddTestCase(new SpectrumInterferenceTestCase(s2,
+                                               0xffffffff,
+                                               false,
+                                               "sdBm  = [-63 -61]  tx bytes: 2^32-1"),
+              TestCase::QUICK);
 }
 
 /// Static variable for test initialization

@@ -51,21 +51,21 @@ public:
    * \param startingSeq the starting sequence number
    * \param htSupported whether HT support is enabled
    */
-  RecipientBlockAckAgreement (Mac48Address originator,
-                              bool amsduSupported,
-                              uint8_t tid,
-                              uint16_t bufferSize,
-                              uint16_t timeout,
-                              uint16_t startingSeq,
-                              bool htSupported);
-  ~RecipientBlockAckAgreement ();
+  RecipientBlockAckAgreement(Mac48Address originator,
+                             bool amsduSupported,
+                             uint8_t tid,
+                             uint16_t bufferSize,
+                             uint16_t timeout,
+                             uint16_t startingSeq,
+                             bool htSupported);
+  ~RecipientBlockAckAgreement();
 
   /**
    * Set the MAC RX Middle to use.
    *
    * \param rxMiddle the MAC RX Middle to use
    */
-  void SetMacRxMiddle (const Ptr<MacRxMiddle> rxMiddle);
+  void SetMacRxMiddle(const Ptr<MacRxMiddle> rxMiddle);
 
   /**
    * Update both the scoreboard and the receive reordering buffer upon reception
@@ -73,7 +73,7 @@ public:
    *
    * \param mpdu the received MPDU
    */
-  void NotifyReceivedMpdu (Ptr<WifiMacQueueItem> mpdu);
+  void NotifyReceivedMpdu(Ptr<WifiMacQueueItem> mpdu);
   /**
    * Update both the scoreboard and the receive reordering buffer upon reception
    * of a Block Ack Request.
@@ -81,7 +81,7 @@ public:
    * \param startingSequenceNumber the starting sequence number included in the
    *                               received Block Ack Request
    */
-  void NotifyReceivedBar (uint16_t startingSequenceNumber);
+  void NotifyReceivedBar(uint16_t startingSequenceNumber);
   /**
    * Set the Starting Sequence Number subfield of the Block Ack Starting Sequence
    * Control subfield of the Block Ack frame and fill the block ack bitmap.
@@ -91,12 +91,12 @@ public:
    * \param blockAckHeader the block ack header
    * \param index the index of the Per AID TID Info subfield (Multi-STA Block Ack only)
    */
-  void FillBlockAckBitmap (CtrlBAckResponseHeader* blockAckHeader, std::size_t index = 0) const;
+  void FillBlockAckBitmap(CtrlBAckResponseHeader* blockAckHeader, std::size_t index = 0) const;
   /**
    * This is called when a Block Ack agreement is destroyed to flush the
    * received packets.
    */
-  void Flush (void);
+  void Flush(void);
 
 private:
   /**
@@ -106,7 +106,7 @@ private:
    * Set WinStartB to the value of the Sequence Number subfield of the last
    * MSDU or A-MSDU that was passed up to the next MAC process plus one.
    */
-  void PassBufferedMpdusUntilFirstLost (void);
+  void PassBufferedMpdusUntilFirstLost(void);
 
   /**
    * Pass any complete MSDUs or A-MSDUs stored in the buffer with Sequence Number
@@ -115,7 +115,7 @@ private:
    *
    * \param newWinStartB the new value of WinStartB
    */
-  void PassBufferedMpdusWithSeqNumberLessThan (uint16_t newWinStartB);
+  void PassBufferedMpdusWithSeqNumberLessThan(uint16_t newWinStartB);
 
   /// The key of a buffered MPDU is the pair (MPDU sequence number, pointer to WinStartB)
   typedef std::pair<uint16_t, uint16_t*> Key;
@@ -130,7 +130,7 @@ private:
      * \param b the key of second buffered MPDU (\see Key)
      * \return true if first key is smaller than second
      */
-    bool operator() (const Key& a, const Key& b) const;
+    bool operator()(const Key& a, const Key& b) const;
   };
 
   BlockAckWindow m_scoreboard; ///< recipient's scoreboard

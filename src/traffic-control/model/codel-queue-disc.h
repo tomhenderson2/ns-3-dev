@@ -48,7 +48,7 @@ namespace ns3
 static const int CODEL_SHIFT = 10;
 
 #define DEFAULT_CODEL_LIMIT 1000
-#define REC_INV_SQRT_BITS (8 * sizeof (uint16_t))
+#define REC_INV_SQRT_BITS (8 * sizeof(uint16_t))
 #define REC_INV_SQRT_SHIFT (32 - REC_INV_SQRT_BITS)
 
 class TraceContainer;
@@ -67,47 +67,47 @@ public:
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
   /**
    * \brief CoDelQueueDisc Constructor
    *
    * Creates a CoDel queue
    */
-  CoDelQueueDisc ();
+  CoDelQueueDisc();
 
-  virtual ~CoDelQueueDisc ();
+  virtual ~CoDelQueueDisc();
 
   /**
    * \brief Get the target queue delay
    *
    * \returns The target queue delay
    */
-  Time GetTarget (void);
+  Time GetTarget(void);
 
   /**
    * \brief Get the interval
    *
    * \returns The interval
    */
-  Time GetInterval (void);
+  Time GetInterval(void);
 
   /**
    * \brief Get the time for next packet drop while in the dropping state
    *
    * \returns The time for next packet drop
    */
-  uint32_t GetDropNext (void);
+  uint32_t GetDropNext(void);
 
   // Reasons for dropping packets
-  static constexpr const char* TARGET_EXCEEDED_DROP
-      = "Target exceeded drop";                                   //!< Sojourn time above target
+  static constexpr const char* TARGET_EXCEEDED_DROP =
+      "Target exceeded drop";                                     //!< Sojourn time above target
   static constexpr const char* OVERLIMIT_DROP = "Overlimit drop"; //!< Overlimit dropped packet
   // Reasons for marking packets
-  static constexpr const char* TARGET_EXCEEDED_MARK
-      = "Target exceeded mark"; //!< Sojourn time above target
-  static constexpr const char* CE_THRESHOLD_EXCEEDED_MARK
-      = "CE threshold exceeded mark"; //!< Sojourn time above CE threshold
+  static constexpr const char* TARGET_EXCEEDED_MARK =
+      "Target exceeded mark"; //!< Sojourn time above target
+  static constexpr const char* CE_THRESHOLD_EXCEEDED_MARK =
+      "CE threshold exceeded mark"; //!< Sojourn time above CE threshold
 
 private:
   friend class ::CoDelQueueDiscNewtonStepTest; // Test code
@@ -118,7 +118,7 @@ private:
    * \param item The item to be added
    * \returns True if the packet can be added, False if the packet is dropped due to full queue
    */
-  virtual bool DoEnqueue (Ptr<QueueDiscItem> item);
+  virtual bool DoEnqueue(Ptr<QueueDiscItem> item);
 
   /**
    * \brief Remove a packet from queue based on the current state
@@ -129,9 +129,9 @@ private:
    *
    * \returns The packet that is examined
    */
-  virtual Ptr<QueueDiscItem> DoDequeue (void);
+  virtual Ptr<QueueDiscItem> DoDequeue(void);
 
-  virtual bool CheckConfig (void);
+  virtual bool CheckConfig(void);
 
   /**
    * \brief Calculate the reciprocal square root of m_count by using Newton's method
@@ -141,7 +141,7 @@ private:
    * \param count count value
    * \return The new recInvSqrt value
    */
-  static uint16_t NewtonStep (uint16_t recInvSqrt, uint32_t count);
+  static uint16_t NewtonStep(uint16_t recInvSqrt, uint32_t count);
 
   /**
    * \brief Determine the time for next drop
@@ -154,7 +154,7 @@ private:
    * \param recInvSqrt reciprocal value of sqrt (count)
    * \return The new next drop time (in units of CoDel time)
    */
-  static uint32_t ControlLaw (uint32_t t, uint32_t interval, uint32_t recInvSqrt);
+  static uint32_t ControlLaw(uint32_t t, uint32_t interval, uint32_t recInvSqrt);
 
   /**
    * \brief Determine whether a packet is OK to be dropped. The packet
@@ -164,7 +164,7 @@ private:
    * \param now The current time represented as 32-bit unsigned integer (us)
    * \returns True if it is OK to drop the packet (sojourn time above target for at least interval)
    */
-  bool OkToDrop (Ptr<QueueDiscItem> item, uint32_t now);
+  bool OkToDrop(Ptr<QueueDiscItem> item, uint32_t now);
 
   /**
    * Check if CoDel time a is successive to b
@@ -172,28 +172,28 @@ private:
    * @param b right operand
    * @return true if a is greater than b
    */
-  bool CoDelTimeAfter (uint32_t a, uint32_t b);
+  bool CoDelTimeAfter(uint32_t a, uint32_t b);
   /**
    * Check if CoDel time a is successive or equal to b
    * @param a left operand
    * @param b right operand
    * @return true if a is greater than or equal to b
    */
-  bool CoDelTimeAfterEq (uint32_t a, uint32_t b);
+  bool CoDelTimeAfterEq(uint32_t a, uint32_t b);
   /**
    * Check if CoDel time a is preceding b
    * @param a left operand
    * @param b right operand
    * @return true if a is less than to b
    */
-  bool CoDelTimeBefore (uint32_t a, uint32_t b);
+  bool CoDelTimeBefore(uint32_t a, uint32_t b);
   /**
    * Check if CoDel time a is preceding or equal to b
    * @param a left operand
    * @param b right operand
    * @return true if a is less than or equal to b
    */
-  bool CoDelTimeBeforeEq (uint32_t a, uint32_t b);
+  bool CoDelTimeBeforeEq(uint32_t a, uint32_t b);
 
   /**
    * Return the unsigned 32-bit integer representation of the input Time
@@ -201,9 +201,9 @@ private:
    * @param t the input Time Object
    * @return the unsigned 32-bit integer representation
    */
-  uint32_t Time2CoDel (Time t);
+  uint32_t Time2CoDel(Time t);
 
-  virtual void InitializeParams (void);
+  virtual void InitializeParams(void);
 
   bool m_useEcn;       //!< True if ECN is used (packets are marked instead of being dropped)
   bool m_useL4s;       //!< True if L4S is used (ECT1 packets are marked at CE threshold)

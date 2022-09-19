@@ -44,14 +44,14 @@ public:
    * @return the Power Spectral Density of Micro Wave Oven #1 in the
    * cited paper
    */
-  static Ptr<SpectrumValue> CreatePowerSpectralDensityMwo1 ();
+  static Ptr<SpectrumValue> CreatePowerSpectralDensityMwo1();
 
   /**
    *
    * @return the Power Spectral Density of Micro Wave Oven #2 in the
    * cited paper
    */
-  static Ptr<SpectrumValue> CreatePowerSpectralDensityMwo2 ();
+  static Ptr<SpectrumValue> CreatePowerSpectralDensityMwo2();
 };
 
 } // namespace ns3

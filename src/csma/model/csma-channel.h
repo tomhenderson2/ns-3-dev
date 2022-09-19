@@ -46,7 +46,7 @@ public:
   Ptr<CsmaNetDevice> devicePtr; //!< Pointer to the net device
   bool active;                  //!< Is net device enabled to TX/RX
 
-  CsmaDeviceRec ();
+  CsmaDeviceRec();
 
   /**
    * \brief Constructor
@@ -54,19 +54,19 @@ public:
    *
    * \param device the device to record
    */
-  CsmaDeviceRec (Ptr<CsmaNetDevice> device);
+  CsmaDeviceRec(Ptr<CsmaNetDevice> device);
 
   /**
    * Copy constructor
    * \param o the object to copy
    */
-  CsmaDeviceRec (const CsmaDeviceRec& o);
+  CsmaDeviceRec(const CsmaDeviceRec& o);
 
   /**
    * \return If the net device pointed to by the devicePtr is active
    * and ready to RX/TX.
    */
-  bool IsActive ();
+  bool IsActive();
 };
 
 /**
@@ -96,20 +96,20 @@ public:
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
   /**
    * \brief Create a CsmaChannel
    */
-  CsmaChannel ();
+  CsmaChannel();
   /**
    * \brief Destroy a CsmaChannel
    */
-  virtual ~CsmaChannel ();
+  virtual ~CsmaChannel();
 
   // Delete copy constructor and assignment operator to avoid misuse
-  CsmaChannel (const CsmaChannel&) = delete;
-  CsmaChannel& operator= (const CsmaChannel&) = delete;
+  CsmaChannel(const CsmaChannel&) = delete;
+  CsmaChannel& operator=(const CsmaChannel&) = delete;
 
   /**
    * \brief Attach a given netdevice to this channel
@@ -117,7 +117,7 @@ public:
    * \param device Device pointer to the netdevice to attach to the channel
    * \return The assigned device number
    */
-  int32_t Attach (Ptr<CsmaNetDevice> device);
+  int32_t Attach(Ptr<CsmaNetDevice> device);
 
   /**
    * \brief Detach a given netdevice from this channel
@@ -130,7 +130,7 @@ public:
    * false if the device is not currently connected to the channel or
    * can't be found.
    */
-  bool Detach (Ptr<CsmaNetDevice> device);
+  bool Detach(Ptr<CsmaNetDevice> device);
 
   /**
    * \brief Detach a given netdevice from this channel
@@ -144,7 +144,7 @@ public:
    * false if the device is not currently connected to the channel or
    * can't be found.
    */
-  bool Detach (uint32_t deviceId);
+  bool Detach(uint32_t deviceId);
 
   /**
    * \brief Reattach a previously detached net device to the channel
@@ -159,7 +159,7 @@ public:
    * channel, false if the device is currently connected to the
    * channel or can't be found.
    */
-  bool Reattach (uint32_t deviceId);
+  bool Reattach(uint32_t deviceId);
 
   /**
    * \brief Reattach a previously detached net device to the channel
@@ -173,7 +173,7 @@ public:
    * channel, false if the device is currently connected to the
    * channel or can't be found.
    */
-  bool Reattach (Ptr<CsmaNetDevice> device);
+  bool Reattach(Ptr<CsmaNetDevice> device);
 
   /**
    * \brief Start transmitting a packet over the channel
@@ -189,7 +189,7 @@ public:
    * \return True if the channel is not busy and the transmitting net
    * device is currently active.
    */
-  bool TransmitStart (Ptr<const Packet> p, uint32_t srcId);
+  bool TransmitStart(Ptr<const Packet> p, uint32_t srcId);
 
   /**
    * \brief Indicates that the net device has finished transmitting
@@ -205,7 +205,7 @@ public:
    * \return Returns true unless the source was detached before it
    * completed its transmission.
    */
-  bool TransmitEnd ();
+  bool TransmitEnd();
 
   /**
    * \brief Indicates that the channel has finished propagating the
@@ -214,7 +214,7 @@ public:
    * Calls the receive function of every active net device that is
    * attached to the channel.
    */
-  void PropagationCompleteEvent ();
+  void PropagationCompleteEvent();
 
   /**
    * \return Returns the device number assigned to a net device by the
@@ -223,13 +223,13 @@ public:
    * \param device Device pointer to the netdevice for which the device
    * number is needed
    */
-  int32_t GetDeviceNum (Ptr<CsmaNetDevice> device);
+  int32_t GetDeviceNum(Ptr<CsmaNetDevice> device);
 
   /**
    * \return Returns the state of the channel (IDLE -- free,
    * TRANSMITTING -- busy, PROPAGATING - busy )
    */
-  WireState GetState ();
+  WireState GetState();
 
   /**
    * \brief Indicates if the channel is busy. The channel will only
@@ -238,7 +238,7 @@ public:
    * \return Returns true if the channel is busy and false if it is
    * free.
    */
-  bool IsBusy ();
+  bool IsBusy();
 
   /**
    * \brief Indicates if a net device is currently attached or
@@ -249,19 +249,19 @@ public:
    * \return Returns true if the net device is attached to the
    * channel, false otherwise.
    */
-  bool IsActive (uint32_t deviceId);
+  bool IsActive(uint32_t deviceId);
 
   /**
    * \return Returns the number of net devices that are currently
    * attached to the channel.
    */
-  uint32_t GetNumActDevices (void);
+  uint32_t GetNumActDevices(void);
 
   /**
    * \return Returns the total number of devices including devices
    * that have been detached from the channel.
    */
-  virtual std::size_t GetNDevices (void) const;
+  virtual std::size_t GetNDevices(void) const;
 
   /**
    * \return Get a NetDevice pointer to a connected network device.
@@ -270,7 +270,7 @@ public:
    * \return Returns the pointer to the net device that is associated
    * with deviceId i.
    */
-  virtual Ptr<NetDevice> GetDevice (std::size_t i) const;
+  virtual Ptr<NetDevice> GetDevice(std::size_t i) const;
 
   /**
    * \return Get a CsmaNetDevice pointer to a connected network device.
@@ -280,7 +280,7 @@ public:
    * \return Returns the pointer to the net device that is associated
    * with deviceId i.
    */
-  Ptr<CsmaNetDevice> GetCsmaDevice (std::size_t i) const;
+  Ptr<CsmaNetDevice> GetCsmaDevice(std::size_t i) const;
 
   /**
    * Get the assigned data rate of the channel
@@ -288,14 +288,14 @@ public:
    * \return Returns the DataRate to be used by device transmitters.
    * with deviceId i.
    */
-  DataRate GetDataRate (void);
+  DataRate GetDataRate(void);
 
   /**
    * Get the assigned speed-of-light delay of the channel
    *
    * \return Returns the delay used by the channel.
    */
-  Time GetDelay (void);
+  Time GetDelay(void);
 
 private:
   /**

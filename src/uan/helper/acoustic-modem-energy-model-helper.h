@@ -41,12 +41,12 @@ public:
   /**
    * Construct a helper which is used to add a radio energy model to a node.
    */
-  AcousticModemEnergyModelHelper ();
+  AcousticModemEnergyModelHelper();
 
   /**
    * Destroy an AcousticModemEnergy Helper.
    */
-  ~AcousticModemEnergyModelHelper ();
+  ~AcousticModemEnergyModelHelper();
 
   /**
    * Sets an attribute of the underlying energy model object.
@@ -54,15 +54,15 @@ public:
    * \param name The name of the attribute to set.
    * \param v The value of the attribute.
    */
-  void Set (std::string name, const AttributeValue& v);
+  void Set(std::string name, const AttributeValue& v);
 
   /**
    * Sets the callback to be invoked when energy is depleted.
    *
    * \param callback Callback function for energy depletion handling.
    */
-  void
-  SetDepletionCallback (AcousticModemEnergyModel::AcousticModemEnergyDepletionCallback callback);
+  void SetDepletionCallback(
+      AcousticModemEnergyModel::AcousticModemEnergyDepletionCallback callback);
 
 private:
   /**
@@ -72,7 +72,7 @@ private:
    * \param source Pointer to EnergySource installed on node.
    * \return The energy model.
    */
-  virtual Ptr<DeviceEnergyModel> DoInstall (Ptr<NetDevice> device, Ptr<EnergySource> source) const;
+  virtual Ptr<DeviceEnergyModel> DoInstall(Ptr<NetDevice> device, Ptr<EnergySource> source) const;
 
 private:
   /** Energy model factory. */

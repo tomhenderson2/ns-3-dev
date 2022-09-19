@@ -52,14 +52,14 @@ public:
    * \brief Get the type ID.
    * \return The object TypeId
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
-  RocketfuelTopologyReader ();
-  virtual ~RocketfuelTopologyReader ();
+  RocketfuelTopologyReader();
+  virtual ~RocketfuelTopologyReader();
 
   // Delete copy constructor and assignment operator to avoid misuse
-  RocketfuelTopologyReader (const RocketfuelTopologyReader&) = delete;
-  RocketfuelTopologyReader& operator= (const RocketfuelTopologyReader&) = delete;
+  RocketfuelTopologyReader(const RocketfuelTopologyReader&) = delete;
+  RocketfuelTopologyReader& operator=(const RocketfuelTopologyReader&) = delete;
 
   /**
    * \brief Main topology reading function.
@@ -71,7 +71,7 @@ public:
    *
    * \return The container of the nodes created (or empty container if there was an error)
    */
-  virtual NodeContainer Read (void);
+  virtual NodeContainer Read(void);
 
 private:
   /**
@@ -83,7 +83,7 @@ private:
    * \param [in] argv Argument vector.
    * \return The container of the nodes created (or empty container if there was an error).
    */
-  NodeContainer GenerateFromMapsFile (const std::vector<std::string>& argv);
+  NodeContainer GenerateFromMapsFile(const std::vector<std::string>& argv);
 
   /**
    * \brief Topology read function from a file containing the nodes weights.
@@ -94,7 +94,7 @@ private:
    * \param [in] argv Argument vector.
    * \return The container of the nodes created (or empty container if there was an error).
    */
-  NodeContainer GenerateFromWeightsFile (const std::vector<std::string>& argv);
+  NodeContainer GenerateFromWeightsFile(const std::vector<std::string>& argv);
 
   /**
    * \brief Enum of the possible file types.
@@ -112,7 +112,7 @@ private:
    * \param buf the first line of the file being read
    * \return The file type (RF_MAPS, RF_WEIGHTS, or RF_UNKNOWN)
    */
-  enum RF_FileType GetFileType (const std::string& buf);
+  enum RF_FileType GetFileType(const std::string& buf);
 
   int m_linksNumber;                          //!< Number of links.
   int m_nodesNumber;                          //!< Number of nodes.

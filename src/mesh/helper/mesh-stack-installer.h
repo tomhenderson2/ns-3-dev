@@ -38,25 +38,25 @@ class MeshStack : public Object
 public:
   /// \brief Register this type.
   /// \return The TypeId.
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
   /**
    * \brief Installs mesh stack. needed by helper only
    * \param mp the mesh point device
    * \returns true if successful
    */
-  virtual bool InstallStack (Ptr<MeshPointDevice> mp) = 0;
+  virtual bool InstallStack(Ptr<MeshPointDevice> mp) = 0;
   /**
    * Report statistics of a given mesh point
    * \param mp the mesh point device
    * \param os the output stream
    */
-  virtual void Report (const Ptr<MeshPointDevice> mp, std::ostream& os) = 0;
+  virtual void Report(const Ptr<MeshPointDevice> mp, std::ostream& os) = 0;
   /**
    * Reset statistics of a given mesh point
    * \param mp the mesh point device
    */
-  virtual void ResetStats (const Ptr<MeshPointDevice> mp) = 0;
+  virtual void ResetStats(const Ptr<MeshPointDevice> mp) = 0;
 };
 } // namespace ns3
 #endif

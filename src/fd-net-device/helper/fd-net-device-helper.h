@@ -49,9 +49,9 @@ public:
   /**
    * Construct a FdNetDeviceHelper.
    */
-  FdNetDeviceHelper ();
+  FdNetDeviceHelper();
 
-  virtual ~FdNetDeviceHelper ()
+  virtual ~FdNetDeviceHelper()
   {
   }
 
@@ -60,7 +60,7 @@ public:
    *
    * \param [in] type The TypeId of the object to instantiate.
    */
-  void SetTypeId (std::string type);
+  void SetTypeId(std::string type);
 
   /**
    * \param n1 the name of the attribute to set
@@ -69,7 +69,7 @@ public:
    * Set these attributes on each ns3::FdNetDevice created
    * by FdNetDeviceHelper::Install
    */
-  void SetAttribute (std::string n1, const AttributeValue& v1);
+  void SetAttribute(std::string n1, const AttributeValue& v1);
 
   /**
    * This method creates a FdNetDevice and associates it to a node
@@ -77,7 +77,7 @@ public:
    * \param node The node to install the device in
    * \returns A container holding the added net device.
    */
-  virtual NetDeviceContainer Install (Ptr<Node> node) const;
+  virtual NetDeviceContainer Install(Ptr<Node> node) const;
 
   /**
    * This method creates a FdNetDevice and associates it to a node
@@ -85,7 +85,7 @@ public:
    * \param name The name of the node to install the device in
    * \returns A container holding the added net device.
    */
-  virtual NetDeviceContainer Install (std::string name) const;
+  virtual NetDeviceContainer Install(std::string name) const;
 
   /**
    * This method creates a FdNetDevice and associates it to a node.
@@ -96,7 +96,7 @@ public:
    * \param c The NodeContainer holding the nodes to be changed.
    * \returns A container holding the added net devices.
    */
-  virtual NetDeviceContainer Install (const NodeContainer& c) const;
+  virtual NetDeviceContainer Install(const NodeContainer& c) const;
 
 protected:
   /**
@@ -105,7 +105,7 @@ protected:
    * \param node The node to install the device in
    * \returns A container holding the added net device.
    */
-  virtual Ptr<NetDevice> InstallPriv (Ptr<Node> node) const;
+  virtual Ptr<NetDevice> InstallPriv(Ptr<Node> node) const;
 
 private:
   /**
@@ -119,10 +119,10 @@ private:
    * \param promiscuous If true capture all possible packets available at the device.
    * \param explicitFilename Treat the prefix as an explicit filename if true
    */
-  virtual void EnablePcapInternal (std::string prefix,
-                                   Ptr<NetDevice> nd,
-                                   bool promiscuous,
-                                   bool explicitFilename);
+  virtual void EnablePcapInternal(std::string prefix,
+                                  Ptr<NetDevice> nd,
+                                  bool promiscuous,
+                                  bool explicitFilename);
 
   /**
    * \brief Enable ascii trace output on the indicated net device.
@@ -135,10 +135,10 @@ private:
    * \param nd Net device for which you want to enable tracing.
    * \param explicitFilename Treat the prefix as an explicit filename if true
    */
-  virtual void EnableAsciiInternal (Ptr<OutputStreamWrapper> stream,
-                                    std::string prefix,
-                                    Ptr<NetDevice> nd,
-                                    bool explicitFilename);
+  virtual void EnableAsciiInternal(Ptr<OutputStreamWrapper> stream,
+                                   std::string prefix,
+                                   Ptr<NetDevice> nd,
+                                   bool explicitFilename);
 
   ObjectFactory m_deviceFactory; //!< factory for the NetDevices
 };

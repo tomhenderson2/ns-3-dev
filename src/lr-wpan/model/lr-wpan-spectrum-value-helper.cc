@@ -27,7 +27,7 @@
 namespace ns3
 {
 
-NS_LOG_COMPONENT_DEFINE ("LrWpanSpectrumValueHelper");
+NS_LOG_COMPONENT_DEFINE("LrWpanSpectrumValueHelper");
 
 Ptr<SpectrumModel>
     g_LrWpanSpectrumModel; //!< Global object used to initialize the LrWpan Spectrum Model
@@ -39,46 +39,46 @@ Ptr<SpectrumModel>
 class LrWpanSpectrumModelInitializer
 {
 public:
-  LrWpanSpectrumModelInitializer (void)
+  LrWpanSpectrumModelInitializer(void)
   {
-    NS_LOG_FUNCTION (this);
+    NS_LOG_FUNCTION(this);
 
     Bands bands;
     // 1 MHz resolution, with center frequency of 2400, 2401, ... 2483
     // overall frequency span of 2399.5 MHz through 2483.5 MHz (83 bands)
     for (int i = -1; i < 83; i++)
-      {
-        BandInfo bi;
-        bi.fl = 2400.5e6 + i * 1.0e6;
-        bi.fh = 2400.5e6 + (i + 1) * 1.0e6;
-        bi.fc = (bi.fl + bi.fh) / 2;
-        bands.push_back (bi);
-      }
-    g_LrWpanSpectrumModel = Create<SpectrumModel> (bands);
+    {
+      BandInfo bi;
+      bi.fl = 2400.5e6 + i * 1.0e6;
+      bi.fh = 2400.5e6 + (i + 1) * 1.0e6;
+      bi.fc = (bi.fl + bi.fh) / 2;
+      bands.push_back(bi);
+    }
+    g_LrWpanSpectrumModel = Create<SpectrumModel>(bands);
   }
 
 } g_LrWpanSpectrumModelInitializerInstance; //!< Global object used to initialize the LrWpan
                                             //!< Spectrum Model
 
-LrWpanSpectrumValueHelper::LrWpanSpectrumValueHelper (void)
+LrWpanSpectrumValueHelper::LrWpanSpectrumValueHelper(void)
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
   m_noiseFactor = 1.0;
 }
 
-LrWpanSpectrumValueHelper::~LrWpanSpectrumValueHelper (void)
+LrWpanSpectrumValueHelper::~LrWpanSpectrumValueHelper(void)
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
 }
 
-Ptr<SpectrumValue>
-LrWpanSpectrumValueHelper::CreateTxPowerSpectralDensity (double txPower, uint32_t channel)
+Ptr<SpectrumValue> LrWpanSpectrumValueHelper::CreateTxPowerSpectralDensity(double txPower,
+                                                                           uint32_t channel)
 {
-  NS_LOG_FUNCTION (this);
-  Ptr<SpectrumValue> txPsd = Create<SpectrumValue> (g_LrWpanSpectrumModel);
+  NS_LOG_FUNCTION(this);
+  Ptr<SpectrumValue> txPsd = Create<SpectrumValue>(g_LrWpanSpectrumModel);
 
   // txPower is expressed in dBm. We must convert it into natural unit (W).
-  txPower = pow (10., (txPower - 30) / 10);
+  txPower = pow(10., (txPower - 30) / 10);
 
   // The effective occupied bandwidth of the signal is modelled to be 2 MHz.
   // 99.5% of power is within +/- 1MHz of center frequency, and 0.5% is outside.
@@ -87,7 +87,7 @@ LrWpanSpectrumValueHelper::CreateTxPowerSpectralDensity (double txPower, uint32_
   // The two outer side bands contain roughly 0.5%.
   double txPowerDensity = txPower / 2.0e6;
 
-  NS_ASSERT_MSG ((channel >= 11 && channel <= 26), "Invalid channel numbers");
+  NS_ASSERT_MSG((channel >= 11 && channel <= 26), "Invalid channel numbers");
 
   // The channel assignment is in section 6.1.2.1
   // Channel 11 centered at 2.405 GHz, 12 at 2.410 GHz, ... 26 at 2.480 GHz
@@ -104,11 +104,10 @@ LrWpanSpectrumValueHelper::CreateTxPowerSpectralDensity (double txPower, uint32_
   return txPsd;
 }
 
-Ptr<SpectrumValue>
-LrWpanSpectrumValueHelper::CreateNoisePowerSpectralDensity (uint32_t channel)
+Ptr<SpectrumValue> LrWpanSpectrumValueHelper::CreateNoisePowerSpectralDensity(uint32_t channel)
 {
-  NS_LOG_FUNCTION (this);
-  Ptr<SpectrumValue> noisePsd = Create<SpectrumValue> (g_LrWpanSpectrumModel);
+  NS_LOG_FUNCTION(this);
+  Ptr<SpectrumValue> noisePsd = Create<SpectrumValue>(g_LrWpanSpectrumModel);
 
   static const double BOLTZMANN = 1.3803e-23;
   // Nt  is the power of thermal noise in W
@@ -116,7 +115,7 @@ LrWpanSpectrumValueHelper::CreateNoisePowerSpectralDensity (uint32_t channel)
   // noise Floor (W) which accounts for thermal noise and non-idealities of the receiver
   double noisePowerDensity = m_noiseFactor * Nt;
 
-  NS_ASSERT_MSG ((channel >= 11 && channel <= 26), "Invalid channel numbers");
+  NS_ASSERT_MSG((channel >= 11 && channel <= 26), "Invalid channel numbers");
 
   (*noisePsd)[2405 + 5 * (channel - 11) - 2400 - 2] = noisePowerDensity;
   (*noisePsd)[2405 + 5 * (channel - 11) - 2400 - 1] = noisePowerDensity;
@@ -127,13 +126,12 @@ LrWpanSpectrumValueHelper::CreateNoisePowerSpectralDensity (uint32_t channel)
   return noisePsd;
 }
 
-double
-LrWpanSpectrumValueHelper::TotalAvgPower (Ptr<const SpectrumValue> psd, uint32_t channel)
+double LrWpanSpectrumValueHelper::TotalAvgPower(Ptr<const SpectrumValue> psd, uint32_t channel)
 {
-  NS_LOG_FUNCTION (psd);
+  NS_LOG_FUNCTION(psd);
   double totalAvgPower = 0.0;
 
-  NS_ASSERT (psd->GetSpectrumModel () == g_LrWpanSpectrumModel);
+  NS_ASSERT(psd->GetSpectrumModel() == g_LrWpanSpectrumModel);
 
   // numerically integrate to get area under psd using 1 MHz resolution
 

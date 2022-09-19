@@ -73,26 +73,26 @@ class UlJob;
 class UplinkSchedulerMBQoS : public UplinkScheduler
 {
 public:
-  UplinkSchedulerMBQoS ();
+  UplinkSchedulerMBQoS();
   /**
    * Constructor
    *
    * \param time the time
    */
-  UplinkSchedulerMBQoS (Time time);
-  ~UplinkSchedulerMBQoS (void);
+  UplinkSchedulerMBQoS(Time time);
+  ~UplinkSchedulerMBQoS(void);
 
   /**
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
   /**
    * Get uplink allocations
    * \returns std::list<OfdmUlMapIe>
    */
-  std::list<OfdmUlMapIe> GetUplinkAllocations (void) const;
+  std::list<OfdmUlMapIe> GetUplinkAllocations(void) const;
 
   /**
    * Determines if channel descriptors sent in the current frame are
@@ -102,13 +102,15 @@ public:
    * \param sendDcd send DCD if true
    * \param sendUcd send UCD if true
    */
-  void
-  GetChannelDescriptorsToUpdate (bool& updateDcd, bool& updateUcd, bool& sendDcd, bool& sendUcd);
+  void GetChannelDescriptorsToUpdate(bool& updateDcd,
+                                     bool& updateUcd,
+                                     bool& sendDcd,
+                                     bool& sendUcd);
   /**
    * Calculate allocation start time
    * \returns the allocation start time
    */
-  uint32_t CalculateAllocationStartTime (void);
+  uint32_t CalculateAllocationStartTime(void);
   /**
    * Add uplink allocation
    * \param ulMapIe the UL map IE
@@ -116,15 +118,15 @@ public:
    * \param symbolsToAllocation the symbols to allocation
    * \param availableSymbols the available symbols
    */
-  void AddUplinkAllocation (OfdmUlMapIe& ulMapIe,
-                            const uint32_t& allocationSize,
-                            uint32_t& symbolsToAllocation,
-                            uint32_t& availableSymbols);
+  void AddUplinkAllocation(OfdmUlMapIe& ulMapIe,
+                           const uint32_t& allocationSize,
+                           uint32_t& symbolsToAllocation,
+                           uint32_t& availableSymbols);
 
   /**
    * Schedule function
    */
-  void Schedule (void);
+  void Schedule(void);
   /**
    * Service unsolicited grants
    * \param ssRecord the SS record
@@ -134,12 +136,12 @@ public:
    * \param symbolsToAllocation the symbols to allocation
    * \param availableSymbols the available symbols
    */
-  void ServiceUnsolicitedGrants (const SSRecord* ssRecord,
-                                 enum ServiceFlow::SchedulingType schedulingType,
-                                 OfdmUlMapIe& ulMapIe,
-                                 const WimaxPhy::ModulationType modulationType,
-                                 uint32_t& symbolsToAllocation,
-                                 uint32_t& availableSymbols);
+  void ServiceUnsolicitedGrants(const SSRecord* ssRecord,
+                                enum ServiceFlow::SchedulingType schedulingType,
+                                OfdmUlMapIe& ulMapIe,
+                                const WimaxPhy::ModulationType modulationType,
+                                uint32_t& symbolsToAllocation,
+                                uint32_t& availableSymbols);
   /**
    * Service bandwidth requests
    * \param ssRecord the SS record
@@ -149,12 +151,12 @@ public:
    * \param symbolsToAllocation the symbols to allocation
    * \param availableSymbols the available symbols
    */
-  void ServiceBandwidthRequests (const SSRecord* ssRecord,
-                                 enum ServiceFlow::SchedulingType schedulingType,
-                                 OfdmUlMapIe& ulMapIe,
-                                 const WimaxPhy::ModulationType modulationType,
-                                 uint32_t& symbolsToAllocation,
-                                 uint32_t& availableSymbols);
+  void ServiceBandwidthRequests(const SSRecord* ssRecord,
+                                enum ServiceFlow::SchedulingType schedulingType,
+                                OfdmUlMapIe& ulMapIe,
+                                const WimaxPhy::ModulationType modulationType,
+                                uint32_t& symbolsToAllocation,
+                                uint32_t& availableSymbols);
   /**
    * Service bandwidth requests
    * \param serviceFlow the service flow
@@ -165,24 +167,24 @@ public:
    * \param availableSymbols the available symbols
    * \returns true if successful
    */
-  bool ServiceBandwidthRequests (ServiceFlow* serviceFlow,
-                                 enum ServiceFlow::SchedulingType schedulingType,
-                                 OfdmUlMapIe& ulMapIe,
-                                 const WimaxPhy::ModulationType modulationType,
-                                 uint32_t& symbolsToAllocation,
-                                 uint32_t& availableSymbols);
+  bool ServiceBandwidthRequests(ServiceFlow* serviceFlow,
+                                enum ServiceFlow::SchedulingType schedulingType,
+                                OfdmUlMapIe& ulMapIe,
+                                const WimaxPhy::ModulationType modulationType,
+                                uint32_t& symbolsToAllocation,
+                                uint32_t& availableSymbols);
   /**
    * Allocate initial ranging interval
    * \param symbolsToAllocation the symbols to allocation
    * \param availableSymbols the available symbols
    */
-  void AllocateInitialRangingInterval (uint32_t& symbolsToAllocation, uint32_t& availableSymbols);
+  void AllocateInitialRangingInterval(uint32_t& symbolsToAllocation, uint32_t& availableSymbols);
   /**
    * Setup service flow
    * \param ssRecord the SS record
    * \param serviceFlow the service flow
    */
-  void SetupServiceFlow (SSRecord* ssRecord, ServiceFlow* serviceFlow);
+  void SetupServiceFlow(SSRecord* ssRecord, ServiceFlow* serviceFlow);
 
   /**
    * \param availableSymbols available symbols in the uplink frame
@@ -194,7 +196,7 @@ public:
    * the next one, and the amount of bandwidth requested is less than
    * or equal to the amount of available bytes in the next uplink frame.
    */
-  void CheckDeadline (uint32_t& availableSymbols);
+  void CheckDeadline(uint32_t& availableSymbols);
 
   /**
    * \param availableSymbols available symbols in the uplink frame.
@@ -205,13 +207,13 @@ public:
    * according to the priority values. Finally, while there is available
    * bandwidth, the scheduler migrate the requests to the high priority queue.
    */
-  void CheckMinimumBandwidth (uint32_t& availableSymbols);
+  void CheckMinimumBandwidth(uint32_t& availableSymbols);
 
   /**
    * \brief Reset the current window.
    * According to a configured time, reset the window.
    */
-  void UplinkSchedWindowTimer (void);
+  void UplinkSchedWindowTimer(void);
 
   /**
    * \param priority Priority of queue
@@ -219,7 +221,7 @@ public:
    *
    * \brief Enqueue a job in a priority queue.
    */
-  void EnqueueJob (UlJob::JobPriority priority, Ptr<UlJob> job);
+  void EnqueueJob(UlJob::JobPriority priority, Ptr<UlJob> job);
 
   /**
    * \param priority Priority of queue
@@ -227,9 +229,9 @@ public:
    *
    * \brief Dequeue a job from a priority queue.
    */
-  Ptr<UlJob> DequeueJob (UlJob::JobPriority priority);
+  Ptr<UlJob> DequeueJob(UlJob::JobPriority priority);
 
-  void ProcessBandwidthRequest (const BandwidthRequestHeader& bwRequestHdr);
+  void ProcessBandwidthRequest(const BandwidthRequestHeader& bwRequestHdr);
 
   /**
    * \param serviceFlow Service flow of connection
@@ -237,12 +239,12 @@ public:
    *
    * \brief Calculates deadline of a request.
    */
-  Time DetermineDeadline (ServiceFlow* serviceFlow);
+  Time DetermineDeadline(ServiceFlow* serviceFlow);
 
   /**
    * This method is called once to initialize window.
    */
-  void InitOnce (void);
+  void InitOnce(void);
 
   /**
    * \param jobs List of jobs
@@ -250,7 +252,7 @@ public:
    *
    * Sum the amount of symbols of each job of a queue
    */
-  uint32_t CountSymbolsQueue (std::list<Ptr<UlJob>> jobs);
+  uint32_t CountSymbolsQueue(std::list<Ptr<UlJob>> jobs);
 
   /**
    * \param job job
@@ -258,13 +260,13 @@ public:
    *
    * Count the amount of symbols of a job.
    */
-  uint32_t CountSymbolsJobs (Ptr<UlJob> job);
+  uint32_t CountSymbolsJobs(Ptr<UlJob> job);
 
   /**
    * Set requested bandwidth
    * \param sfr the service flow record
    */
-  void OnSetRequestedBandwidth (ServiceFlowRecord* sfr);
+  void OnSetRequestedBandwidth(ServiceFlowRecord* sfr);
 
   /**
    * \param ssRecord Subscriber station record
@@ -274,8 +276,9 @@ public:
    *
    * Create and fill information of a job.
    */
-  Ptr<UlJob>
-  CreateUlJob (SSRecord* ssRecord, enum ServiceFlow::SchedulingType schedType, ReqType reqType);
+  Ptr<UlJob> CreateUlJob(SSRecord* ssRecord,
+                         enum ServiceFlow::SchedulingType schedType,
+                         ReqType reqType);
 
   /**
    * \param serviceFlow ServiceFlow
@@ -283,7 +286,7 @@ public:
    *
    * Get pending size.
    */
-  uint32_t GetPendingSize (ServiceFlow* serviceFlow);
+  uint32_t GetPendingSize(ServiceFlow* serviceFlow);
 
   /**
    * Service bandwidth requests bytes.
@@ -296,13 +299,13 @@ public:
    * \param allocationSizeBytes the allocation size in bytes
    * \returns true if successful
    */
-  bool ServiceBandwidthRequestsBytes (ServiceFlow* serviceFlow,
-                                      enum ServiceFlow::SchedulingType schedulingType,
-                                      OfdmUlMapIe& ulMapIe,
-                                      const WimaxPhy::ModulationType modulationType,
-                                      uint32_t& symbolsToAllocation,
-                                      uint32_t& availableSymbols,
-                                      uint32_t allocationSizeBytes);
+  bool ServiceBandwidthRequestsBytes(ServiceFlow* serviceFlow,
+                                     enum ServiceFlow::SchedulingType schedulingType,
+                                     OfdmUlMapIe& ulMapIe,
+                                     const WimaxPhy::ModulationType modulationType,
+                                     uint32_t& symbolsToAllocation,
+                                     uint32_t& availableSymbols,
+                                     uint32_t allocationSizeBytes);
 
 private:
   std::list<OfdmUlMapIe> m_uplinkAllocations; ///< uplink allocations

@@ -40,7 +40,7 @@ namespace ns3
 class EpcS1apSap
 {
 public:
-  virtual ~EpcS1apSap ();
+  virtual ~EpcS1apSap();
 };
 
 /**
@@ -60,9 +60,10 @@ public:
    * \param ecgi in practice, the cell Id
    *
    */
-  virtual void
-  InitialUeMessage (uint64_t mmeUeS1Id, uint16_t enbUeS1Id, uint64_t stmsi, uint16_t ecgi)
-      = 0;
+  virtual void InitialUeMessage(uint64_t mmeUeS1Id,
+                                uint16_t enbUeS1Id,
+                                uint64_t stmsi,
+                                uint16_t ecgi) = 0;
 
   /**
    *  E-RAB Release Indication Item IEs, 3GPP TS 36.413 version 9.8.0 section 9.1.3.7
@@ -83,11 +84,10 @@ public:
    * \param erabToBeReleaseIndication List of bearers to be deactivated
    *
    */
-  virtual void
-  ErabReleaseIndication (uint64_t mmeUeS1Id,
-                         uint16_t enbUeS1Id,
-                         std::list<ErabToBeReleasedIndication> erabToBeReleaseIndication)
-      = 0;
+  virtual void ErabReleaseIndication(
+      uint64_t mmeUeS1Id,
+      uint16_t enbUeS1Id,
+      std::list<ErabToBeReleasedIndication> erabToBeReleaseIndication) = 0;
 
   /**
    *  E-RAB Setup Item IEs, see 3GPP TS 36.413 9.1.4.2
@@ -108,10 +108,9 @@ public:
    * \param erabSetupList
    *
    */
-  virtual void InitialContextSetupResponse (uint64_t mmeUeS1Id,
-                                            uint16_t enbUeS1Id,
-                                            std::list<ErabSetupItem> erabSetupList)
-      = 0;
+  virtual void InitialContextSetupResponse(uint64_t mmeUeS1Id,
+                                           uint16_t enbUeS1Id,
+                                           std::list<ErabSetupItem> erabSetupList) = 0;
 
   /**
    * E-RABs Switched in Downlink Item IE, see 3GPP TS 36.413 9.1.5.8
@@ -132,12 +131,11 @@ public:
    * \param gci
    * \param erabToBeSwitchedInDownlinkList
    */
-  virtual void
-  PathSwitchRequest (uint64_t enbUeS1Id,
-                     uint64_t mmeUeS1Id,
-                     uint16_t gci,
-                     std::list<ErabSwitchedInDownlinkItem> erabToBeSwitchedInDownlinkList)
-      = 0;
+  virtual void PathSwitchRequest(
+      uint64_t enbUeS1Id,
+      uint64_t mmeUeS1Id,
+      uint16_t gci,
+      std::list<ErabSwitchedInDownlinkItem> erabToBeSwitchedInDownlinkList) = 0;
 };
 
 /**
@@ -166,10 +164,9 @@ public:
    * \param erabToBeSetupList
    *
    */
-  virtual void InitialContextSetupRequest (uint64_t mmeUeS1Id,
-                                           uint16_t enbUeS1Id,
-                                           std::list<ErabToBeSetupItem> erabToBeSetupList)
-      = 0;
+  virtual void InitialContextSetupRequest(uint64_t mmeUeS1Id,
+                                          uint16_t enbUeS1Id,
+                                          std::list<ErabToBeSetupItem> erabToBeSetupList) = 0;
 
   /**
    * E-RABs Switched in Uplink Item IE, see 3GPP TS 36.413 9.1.5.9
@@ -190,12 +187,11 @@ public:
    * \param cgi
    * \param erabToBeSwitchedInUplinkList
    */
-  virtual void
-  PathSwitchRequestAcknowledge (uint64_t enbUeS1Id,
-                                uint64_t mmeUeS1Id,
-                                uint16_t cgi,
-                                std::list<ErabSwitchedInUplinkItem> erabToBeSwitchedInUplinkList)
-      = 0;
+  virtual void PathSwitchRequestAcknowledge(
+      uint64_t enbUeS1Id,
+      uint64_t mmeUeS1Id,
+      uint16_t cgi,
+      std::list<ErabSwitchedInUplinkItem> erabToBeSwitchedInUplinkList) = 0;
 };
 
 /**
@@ -212,7 +208,7 @@ public:
    *
    * \param owner the owner class
    */
-  MemberEpcS1apSapMme (C* owner);
+  MemberEpcS1apSapMme(C* owner);
 
   // inherited from EpcS1apSapMme
   /**
@@ -222,18 +218,20 @@ public:
    * \param imsi the IMSI
    * \param ecgi
    */
-  virtual void
-  InitialUeMessage (uint64_t mmeUeS1Id, uint16_t enbUeS1Id, uint64_t imsi, uint16_t ecgi);
+  virtual void InitialUeMessage(uint64_t mmeUeS1Id,
+                                uint16_t enbUeS1Id,
+                                uint64_t imsi,
+                                uint16_t ecgi);
   /**
    * ERAB Release Indiation function
    * \param mmeUeS1Id in practice, we use the IMSI
    * \param enbUeS1Id in practice, we use the RNTI
    * \param erabToBeReleaseIndication
    */
-  virtual void
-  ErabReleaseIndication (uint64_t mmeUeS1Id,
-                         uint16_t enbUeS1Id,
-                         std::list<ErabToBeReleasedIndication> erabToBeReleaseIndication);
+  virtual void ErabReleaseIndication(
+      uint64_t mmeUeS1Id,
+      uint16_t enbUeS1Id,
+      std::list<ErabToBeReleasedIndication> erabToBeReleaseIndication);
 
   /**
    * Initial context setup response
@@ -241,9 +239,9 @@ public:
    * \param enbUeS1Id in practice, we use the RNTI
    * \param erabSetupList
    */
-  virtual void InitialContextSetupResponse (uint64_t mmeUeS1Id,
-                                            uint16_t enbUeS1Id,
-                                            std::list<ErabSetupItem> erabSetupList);
+  virtual void InitialContextSetupResponse(uint64_t mmeUeS1Id,
+                                           uint16_t enbUeS1Id,
+                                           std::list<ErabSetupItem> erabSetupList);
   /**
    * Path switch request
    * \param enbUeS1Id in practice, we use the RNTI
@@ -251,66 +249,62 @@ public:
    * \param cgi
    * \param erabToBeSwitchedInDownlinkList
    */
-  virtual void
-  PathSwitchRequest (uint64_t enbUeS1Id,
-                     uint64_t mmeUeS1Id,
-                     uint16_t cgi,
-                     std::list<ErabSwitchedInDownlinkItem> erabToBeSwitchedInDownlinkList);
+  virtual void PathSwitchRequest(
+      uint64_t enbUeS1Id,
+      uint64_t mmeUeS1Id,
+      uint16_t cgi,
+      std::list<ErabSwitchedInDownlinkItem> erabToBeSwitchedInDownlinkList);
 
 private:
-  MemberEpcS1apSapMme ();
+  MemberEpcS1apSapMme();
   C* m_owner; ///< owner class
 };
 
 template <class C>
-MemberEpcS1apSapMme<C>::MemberEpcS1apSapMme (C* owner)
-    : m_owner (owner)
+MemberEpcS1apSapMme<C>::MemberEpcS1apSapMme(C* owner)
+    : m_owner(owner)
 {
 }
 
 template <class C>
-MemberEpcS1apSapMme<C>::MemberEpcS1apSapMme ()
+MemberEpcS1apSapMme<C>::MemberEpcS1apSapMme()
 {
 }
 
 template <class C>
-void
-MemberEpcS1apSapMme<C>::InitialUeMessage (uint64_t mmeUeS1Id,
-                                          uint16_t enbUeS1Id,
-                                          uint64_t imsi,
-                                          uint16_t ecgi)
+void MemberEpcS1apSapMme<C>::InitialUeMessage(uint64_t mmeUeS1Id,
+                                              uint16_t enbUeS1Id,
+                                              uint64_t imsi,
+                                              uint16_t ecgi)
 {
-  m_owner->DoInitialUeMessage (mmeUeS1Id, enbUeS1Id, imsi, ecgi);
+  m_owner->DoInitialUeMessage(mmeUeS1Id, enbUeS1Id, imsi, ecgi);
 }
 
 template <class C>
-void
-MemberEpcS1apSapMme<C>::ErabReleaseIndication (
+void MemberEpcS1apSapMme<C>::ErabReleaseIndication(
     uint64_t mmeUeS1Id,
     uint16_t enbUeS1Id,
     std::list<ErabToBeReleasedIndication> erabToBeReleaseIndication)
 {
-  m_owner->DoErabReleaseIndication (mmeUeS1Id, enbUeS1Id, erabToBeReleaseIndication);
+  m_owner->DoErabReleaseIndication(mmeUeS1Id, enbUeS1Id, erabToBeReleaseIndication);
 }
 
 template <class C>
-void
-MemberEpcS1apSapMme<C>::InitialContextSetupResponse (uint64_t mmeUeS1Id,
-                                                     uint16_t enbUeS1Id,
-                                                     std::list<ErabSetupItem> erabSetupList)
+void MemberEpcS1apSapMme<C>::InitialContextSetupResponse(uint64_t mmeUeS1Id,
+                                                         uint16_t enbUeS1Id,
+                                                         std::list<ErabSetupItem> erabSetupList)
 {
-  m_owner->DoInitialContextSetupResponse (mmeUeS1Id, enbUeS1Id, erabSetupList);
+  m_owner->DoInitialContextSetupResponse(mmeUeS1Id, enbUeS1Id, erabSetupList);
 }
 
 template <class C>
-void
-MemberEpcS1apSapMme<C>::PathSwitchRequest (
+void MemberEpcS1apSapMme<C>::PathSwitchRequest(
     uint64_t enbUeS1Id,
     uint64_t mmeUeS1Id,
     uint16_t cgi,
     std::list<ErabSwitchedInDownlinkItem> erabToBeSwitchedInDownlinkList)
 {
-  m_owner->DoPathSwitchRequest (enbUeS1Id, mmeUeS1Id, cgi, erabToBeSwitchedInDownlinkList);
+  m_owner->DoPathSwitchRequest(enbUeS1Id, mmeUeS1Id, cgi, erabToBeSwitchedInDownlinkList);
 }
 
 /**
@@ -327,7 +321,7 @@ public:
    *
    * \param owner the owner class
    */
-  MemberEpcS1apSapEnb (C* owner);
+  MemberEpcS1apSapEnb(C* owner);
 
   // inherited from EpcS1apSapEnb
   /**
@@ -336,9 +330,9 @@ public:
    * \param enbUeS1Id in practice, we use the RNTI
    * \param erabToBeSetupList
    */
-  virtual void InitialContextSetupRequest (uint64_t mmeUeS1Id,
-                                           uint16_t enbUeS1Id,
-                                           std::list<ErabToBeSetupItem> erabToBeSetupList);
+  virtual void InitialContextSetupRequest(uint64_t mmeUeS1Id,
+                                          uint16_t enbUeS1Id,
+                                          std::list<ErabToBeSetupItem> erabToBeSetupList);
   /**
    * Path switch request acknowledge function
    * \param enbUeS1Id in practice, we use the RNTI
@@ -346,46 +340,45 @@ public:
    * \param cgi
    * \param erabToBeSwitchedInUplinkList
    */
-  virtual void
-  PathSwitchRequestAcknowledge (uint64_t enbUeS1Id,
-                                uint64_t mmeUeS1Id,
-                                uint16_t cgi,
-                                std::list<ErabSwitchedInUplinkItem> erabToBeSwitchedInUplinkList);
+  virtual void PathSwitchRequestAcknowledge(
+      uint64_t enbUeS1Id,
+      uint64_t mmeUeS1Id,
+      uint16_t cgi,
+      std::list<ErabSwitchedInUplinkItem> erabToBeSwitchedInUplinkList);
 
 private:
-  MemberEpcS1apSapEnb ();
+  MemberEpcS1apSapEnb();
   C* m_owner; ///< owner class
 };
 
 template <class C>
-MemberEpcS1apSapEnb<C>::MemberEpcS1apSapEnb (C* owner)
-    : m_owner (owner)
+MemberEpcS1apSapEnb<C>::MemberEpcS1apSapEnb(C* owner)
+    : m_owner(owner)
 {
 }
 
 template <class C>
-MemberEpcS1apSapEnb<C>::MemberEpcS1apSapEnb ()
+MemberEpcS1apSapEnb<C>::MemberEpcS1apSapEnb()
 {
 }
 
 template <class C>
-void
-MemberEpcS1apSapEnb<C>::InitialContextSetupRequest (uint64_t mmeUeS1Id,
-                                                    uint16_t enbUeS1Id,
-                                                    std::list<ErabToBeSetupItem> erabToBeSetupList)
+void MemberEpcS1apSapEnb<C>::InitialContextSetupRequest(
+    uint64_t mmeUeS1Id,
+    uint16_t enbUeS1Id,
+    std::list<ErabToBeSetupItem> erabToBeSetupList)
 {
-  m_owner->DoInitialContextSetupRequest (mmeUeS1Id, enbUeS1Id, erabToBeSetupList);
+  m_owner->DoInitialContextSetupRequest(mmeUeS1Id, enbUeS1Id, erabToBeSetupList);
 }
 
 template <class C>
-void
-MemberEpcS1apSapEnb<C>::PathSwitchRequestAcknowledge (
+void MemberEpcS1apSapEnb<C>::PathSwitchRequestAcknowledge(
     uint64_t enbUeS1Id,
     uint64_t mmeUeS1Id,
     uint16_t cgi,
     std::list<ErabSwitchedInUplinkItem> erabToBeSwitchedInUplinkList)
 {
-  m_owner->DoPathSwitchRequestAcknowledge (enbUeS1Id, mmeUeS1Id, cgi, erabToBeSwitchedInUplinkList);
+  m_owner->DoPathSwitchRequestAcknowledge(enbUeS1Id, mmeUeS1Id, cgi, erabToBeSwitchedInUplinkList);
 }
 
 } // namespace ns3

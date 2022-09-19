@@ -43,7 +43,7 @@ class SpectrumPhy;
 class LteGlobalPathlossDatabase
 {
 public:
-  virtual ~LteGlobalPathlossDatabase (void);
+  virtual ~LteGlobalPathlossDatabase(void);
 
   /**
    * update the pathloss value
@@ -53,11 +53,10 @@ public:
    * \param rxPhy the receiving PHY
    * \param lossDb the loss in dB
    */
-  virtual void UpdatePathloss (std::string context,
-                               Ptr<const SpectrumPhy> txPhy,
-                               Ptr<const SpectrumPhy> rxPhy,
-                               double lossDb)
-      = 0;
+  virtual void UpdatePathloss(std::string context,
+                              Ptr<const SpectrumPhy> txPhy,
+                              Ptr<const SpectrumPhy> rxPhy,
+                              double lossDb) = 0;
 
   /**
    *
@@ -67,13 +66,13 @@ public:
    *
    * \return the pathloss value between the UE and the eNB
    */
-  double GetPathloss (uint16_t cellId, uint64_t imsi);
+  double GetPathloss(uint16_t cellId, uint64_t imsi);
 
   /**
    * print the stored pathloss values to standard output
    *
    */
-  void Print ();
+  void Print();
 
 protected:
   /**
@@ -91,10 +90,10 @@ class DownlinkLteGlobalPathlossDatabase : public LteGlobalPathlossDatabase
 {
 public:
   // inherited from LteGlobalPathlossDatabase
-  virtual void UpdatePathloss (std::string context,
-                               Ptr<const SpectrumPhy> txPhy,
-                               Ptr<const SpectrumPhy> rxPhy,
-                               double lossDb);
+  virtual void UpdatePathloss(std::string context,
+                              Ptr<const SpectrumPhy> txPhy,
+                              Ptr<const SpectrumPhy> rxPhy,
+                              double lossDb);
 };
 
 /**
@@ -105,10 +104,10 @@ class UplinkLteGlobalPathlossDatabase : public LteGlobalPathlossDatabase
 {
 public:
   // inherited from LteGlobalPathlossDatabase
-  virtual void UpdatePathloss (std::string context,
-                               Ptr<const SpectrumPhy> txPhy,
-                               Ptr<const SpectrumPhy> rxPhy,
-                               double lossDb);
+  virtual void UpdatePathloss(std::string context,
+                              Ptr<const SpectrumPhy> txPhy,
+                              Ptr<const SpectrumPhy> rxPhy,
+                              double lossDb);
 };
 
 } // namespace ns3

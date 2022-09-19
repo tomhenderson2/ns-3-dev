@@ -40,7 +40,7 @@
 
 using namespace ns3;
 
-NS_LOG_COMPONENT_DEFINE ("TestSync");
+NS_LOG_COMPONENT_DEFINE("TestSync");
 
 namespace
 {
@@ -49,26 +49,23 @@ namespace
 bool gFirstRun = false;
 
 /** An event method called many times from the background thread. */
-void
-inserted_function (void)
+void inserted_function(void)
 {
-  NS_ASSERT (gFirstRun);
-  NS_LOG_UNCOND ("inserted_function() called at " << Simulator::Now ().GetSeconds () << " s");
+  NS_ASSERT(gFirstRun);
+  NS_LOG_UNCOND("inserted_function() called at " << Simulator::Now().GetSeconds() << " s");
 }
 
 /** An event method called many times from the main thread. */
-void
-background_function (void)
+void background_function(void)
 {
-  NS_ASSERT (gFirstRun);
-  NS_LOG_UNCOND ("background_function() called at " << Simulator::Now ().GetSeconds () << " s");
+  NS_ASSERT(gFirstRun);
+  NS_LOG_UNCOND("background_function() called at " << Simulator::Now().GetSeconds() << " s");
 }
 
 /** An event method called once from the main thread. */
-void
-first_function (void)
+void first_function(void)
 {
-  NS_LOG_UNCOND ("first_function() called at " << Simulator::Now ().GetSeconds () << " s");
+  NS_LOG_UNCOND("first_function() called at " << Simulator::Now().GetSeconds() << " s");
   gFirstRun = true;
 }
 
@@ -77,32 +74,31 @@ class FakeNetDevice
 {
 public:
   /** Constructor. */
-  FakeNetDevice ();
+  FakeNetDevice();
   /** The thread entry point. */
-  void Doit3 (void);
+  void Doit3(void);
 };
 
-FakeNetDevice::FakeNetDevice ()
+FakeNetDevice::FakeNetDevice()
 {
-  NS_LOG_FUNCTION_NOARGS ();
+  NS_LOG_FUNCTION_NOARGS();
 }
 
-void
-FakeNetDevice::Doit3 (void)
+void FakeNetDevice::Doit3(void)
 {
-  NS_LOG_FUNCTION_NOARGS ();
-  std::this_thread::sleep_for (std::chrono::seconds (1));
+  NS_LOG_FUNCTION_NOARGS();
+  std::this_thread::sleep_for(std::chrono::seconds(1));
 
   for (uint32_t i = 0; i < 10000; ++i)
-    {
-      //
-      // Exercise the realtime relative now path
-      //
-      Simulator::ScheduleWithContext (Simulator::NO_CONTEXT,
-                                      Seconds (0.0),
-                                      MakeEvent (&inserted_function));
-      std::this_thread::sleep_for (std::chrono::milliseconds (1));
-    }
+  {
+    //
+    // Exercise the realtime relative now path
+    //
+    Simulator::ScheduleWithContext(Simulator::NO_CONTEXT,
+                                   Seconds(0.0),
+                                   MakeEvent(&inserted_function));
+    std::this_thread::sleep_for(std::chrono::milliseconds(1));
+  }
 }
 
 /**
@@ -114,49 +110,47 @@ FakeNetDevice::Doit3 (void)
  * thread with an instance of FakeNetDevice, which schedules many instances of
  * \c inserted_function.
  */
-void
-test (void)
+void test(void)
 {
-  GlobalValue::Bind ("SimulatorImplementationType", StringValue ("ns3::RealtimeSimulatorImpl"));
+  GlobalValue::Bind("SimulatorImplementationType", StringValue("ns3::RealtimeSimulatorImpl"));
 
   FakeNetDevice fnd;
 
   //
   // Make sure ScheduleNow works when the system isn't running
   //
-  Simulator::ScheduleWithContext (0xffffffff, Seconds (0.0), MakeEvent (&first_function));
+  Simulator::ScheduleWithContext(0xffffffff, Seconds(0.0), MakeEvent(&first_function));
 
   //
   // drive the progression of m_currentTs at a ten millisecond rate from the main thread
   //
   for (double d = 0.; d < 14.999; d += 0.01)
-    {
-      Simulator::Schedule (Seconds (d), &background_function);
-    }
+  {
+    Simulator::Schedule(Seconds(d), &background_function);
+  }
 
-  std::thread st3 = std::thread (&FakeNetDevice::Doit3, &fnd);
+  std::thread st3 = std::thread(&FakeNetDevice::Doit3, &fnd);
 
-  Simulator::Stop (Seconds (15.0));
-  Simulator::Run ();
+  Simulator::Stop(Seconds(15.0));
+  Simulator::Run();
 
-  if (st3.joinable ())
-    {
-      st3.join ();
-    }
+  if (st3.joinable())
+  {
+    st3.join();
+  }
 
-  Simulator::Destroy ();
+  Simulator::Destroy();
 }
 
 } // unnamed namespace
 
-int
-main (int argc, char* argv[])
+int main(int argc, char* argv[])
 {
-  CommandLine cmd (__FILE__);
-  cmd.Parse (argc, argv);
+  CommandLine cmd(__FILE__);
+  cmd.Parse(argc, argv);
 
   while (true)
-    {
-      test ();
-    }
+  {
+    test();
+  }
 }

@@ -66,7 +66,7 @@ public:
    *
    * \param socket The socket receiving packets.
    */
-  void ReceivePacket (Ptr<Socket> socket);
+  void ReceivePacket(Ptr<Socket> socket);
   /**
    * Create a UanTxMode.
    *
@@ -88,13 +88,13 @@ public:
    * \param name Mode name.
    * \return The new mode.
    */
-  UanTxMode CreateMode (uint32_t kass, uint32_t fc, bool upperblock, std::string name);
+  UanTxMode CreateMode(uint32_t kass, uint32_t fc, bool upperblock, std::string name);
   /**
    * Create m_numRates matching control and data modes.
    *
    * \param fc Mode center frequency offset.
    */
-  void CreateDualModes (uint32_t fc);
+  void CreateDualModes(uint32_t fc);
   /**
    * Run a parametrized experiment.
    *
@@ -105,10 +105,10 @@ public:
    * \param param The parameter value.
    * \return The total number of bytes delivered.
    */
-  uint32_t Run (uint32_t param);
+  uint32_t Run(uint32_t param);
 
   /** Default constructor. */
-  Experiment ();
+  Experiment();
 };
 
 #endif /* UAN_RC_EXAMPLE_H */

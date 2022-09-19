@@ -70,24 +70,24 @@ public:
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
   /**
    * Constructor for the ChannelCondition class
    */
-  ChannelCondition ();
+  ChannelCondition();
 
   /**
    * Constructor for the ChannelCondition class
    * \param losCondition the LOS condition value
    * \param o2iCondition the O2I condition value (by default is set to O2O)
    */
-  ChannelCondition (LosConditionValue losCondition, O2iConditionValue o2iCondition = O2O);
+  ChannelCondition(LosConditionValue losCondition, O2iConditionValue o2iCondition = O2O);
 
   /**
    * Destructor for the ChannelCondition class
    */
-  virtual ~ChannelCondition ();
+  virtual ~ChannelCondition();
 
   /**
    * Get the LosConditionValue contaning the information about the LOS/NLOS
@@ -95,7 +95,7 @@ public:
    *
    * \return the LosConditionValue
    */
-  LosConditionValue GetLosCondition () const;
+  LosConditionValue GetLosCondition() const;
 
   /**
    * Set the LosConditionValue with the information about the LOS/NLOS
@@ -103,7 +103,7 @@ public:
    *
    * \param losCondition the LosConditionValue
    */
-  void SetLosCondition (LosConditionValue losCondition);
+  void SetLosCondition(LosConditionValue losCondition);
 
   /**
    * Get the O2iConditionValue contaning the information about the O2I
@@ -111,7 +111,7 @@ public:
    *
    * \return the O2iConditionValue
    */
-  O2iConditionValue GetO2iCondition () const;
+  O2iConditionValue GetO2iCondition() const;
 
   /**
    * Set the O2iConditionValue contaning the information about the O2I
@@ -119,14 +119,14 @@ public:
    *
    * \param o2iCondition the O2iConditionValue
    */
-  void SetO2iCondition (O2iConditionValue o2iCondition);
+  void SetO2iCondition(O2iConditionValue o2iCondition);
 
   /**
    * Return true if the channel condition is LOS
    *
    * \return true if the channel condition is LOS
    */
-  bool IsLos () const;
+  bool IsLos() const;
 
   /**
    * Return true if the channel condition is NLOS
@@ -137,35 +137,35 @@ public:
    *
    * \return true if the channel condition is NLOS
    */
-  bool IsNlos () const;
+  bool IsNlos() const;
 
   /**
    * Return true if the channel condition is NLOSv
    *
    * \return true if the channel condition is NLOSv
    */
-  bool IsNlosv () const;
+  bool IsNlosv() const;
 
   /**
    * Return true if the channel is outdoor-to-indoor
    *
    * \return true if the channel is outdoor-to-indoor
    */
-  bool IsO2i () const;
+  bool IsO2i() const;
 
   /**
    * Return true if the channel is outdoor-to-outdoor
    *
    * \return true if the channel is outdoor-to-outdoor
    */
-  bool IsO2o () const;
+  bool IsO2o() const;
 
   /**
    * Return true if the channel is indoor-to-indoor
    *
    * \return true if the channel is indoor-to-indoor
    */
-  bool IsI2i () const;
+  bool IsI2i() const;
 
   /**
    * Return true if this instance is equivalent to the one passed as argument
@@ -175,7 +175,7 @@ public:
    * \return true if the channel LOS and O2i conditions of the instance are equivalent to those
    * passed as arguments
    */
-  bool IsEqual (LosConditionValue losCondition, O2iConditionValue o2iCondition) const;
+  bool IsEqual(LosConditionValue losCondition, O2iConditionValue o2iCondition) const;
 
 private:
   LosConditionValue m_losCondition; //!< contains the information about the LOS state of the channel
@@ -188,7 +188,7 @@ private:
    *
    * \return a reference to the output stream
    */
-  friend std::ostream& operator<< (std::ostream& os, LosConditionValue cond);
+  friend std::ostream& operator<<(std::ostream& os, LosConditionValue cond);
 };
 
 /**
@@ -207,21 +207,21 @@ public:
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
   /**
    * Constructor for the ChannelConditionModel class
    */
-  ChannelConditionModel ();
+  ChannelConditionModel();
 
   /**
    * Destructor for the ChannelConditionModel class
    */
-  virtual ~ChannelConditionModel ();
+  virtual ~ChannelConditionModel();
 
   // Delete copy constructor and assignment operator to avoid misuse
-  ChannelConditionModel (const ChannelConditionModel&) = delete;
-  ChannelConditionModel& operator= (const ChannelConditionModel&) = delete;
+  ChannelConditionModel(const ChannelConditionModel&) = delete;
+  ChannelConditionModel& operator=(const ChannelConditionModel&) = delete;
 
   /**
    * Computes the condition of the channel between a and b
@@ -230,8 +230,8 @@ public:
    * \param b mobility model
    * \return the condition of the channel between a and b
    */
-  virtual Ptr<ChannelCondition> GetChannelCondition (Ptr<const MobilityModel> a,
-                                                     Ptr<const MobilityModel> b) const = 0;
+  virtual Ptr<ChannelCondition> GetChannelCondition(Ptr<const MobilityModel> a,
+                                                    Ptr<const MobilityModel> b) const = 0;
 
   /**
    * If this  model uses objects of type RandomVariableStream,
@@ -242,7 +242,7 @@ public:
    * \param stream the offset used to set the stream numbers
    * \return the number of stream indices assigned by this model
    */
-  virtual int64_t AssignStreams (int64_t stream) = 0;
+  virtual int64_t AssignStreams(int64_t stream) = 0;
 };
 
 /**
@@ -258,21 +258,21 @@ public:
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
   /**
    * Constructor
    */
-  AlwaysLosChannelConditionModel ();
+  AlwaysLosChannelConditionModel();
 
   /**
    * Destructor
    */
-  virtual ~AlwaysLosChannelConditionModel ();
+  virtual ~AlwaysLosChannelConditionModel();
 
   // Delete copy constructor and assignment operator to avoid misuse
-  AlwaysLosChannelConditionModel (const AlwaysLosChannelConditionModel&) = delete;
-  AlwaysLosChannelConditionModel& operator= (const AlwaysLosChannelConditionModel&) = delete;
+  AlwaysLosChannelConditionModel(const AlwaysLosChannelConditionModel&) = delete;
+  AlwaysLosChannelConditionModel& operator=(const AlwaysLosChannelConditionModel&) = delete;
 
   /**
    * Computes the condition of the channel between a and b, that will be always LoS
@@ -281,8 +281,8 @@ public:
    * \param b mobility model
    * \return the condition of the channel between a and b, that will be always LoS
    */
-  virtual Ptr<ChannelCondition> GetChannelCondition (Ptr<const MobilityModel> a,
-                                                     Ptr<const MobilityModel> b) const override;
+  virtual Ptr<ChannelCondition> GetChannelCondition(Ptr<const MobilityModel> a,
+                                                    Ptr<const MobilityModel> b) const override;
 
   /**
    * If this  model uses objects of type RandomVariableStream,
@@ -293,7 +293,7 @@ public:
    * \param stream the offset used to set the stream numbers
    * \return the number of stream indices assigned by this model
    */
-  virtual int64_t AssignStreams (int64_t stream) override;
+  virtual int64_t AssignStreams(int64_t stream) override;
 };
 
 /**
@@ -309,21 +309,21 @@ public:
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
   /**
    * Constructor
    */
-  NeverLosChannelConditionModel ();
+  NeverLosChannelConditionModel();
 
   /**
    * Destructor
    */
-  virtual ~NeverLosChannelConditionModel ();
+  virtual ~NeverLosChannelConditionModel();
 
   // Delete copy constructor and assignment operator to avoid misuse
-  NeverLosChannelConditionModel (const NeverLosChannelConditionModel&) = delete;
-  NeverLosChannelConditionModel& operator= (const NeverLosChannelConditionModel&) = delete;
+  NeverLosChannelConditionModel(const NeverLosChannelConditionModel&) = delete;
+  NeverLosChannelConditionModel& operator=(const NeverLosChannelConditionModel&) = delete;
 
   /**
    * Computes the condition of the channel between a and b, that will be always non-LoS
@@ -332,8 +332,8 @@ public:
    * \param b mobility model
    * \return the condition of the channel between a and b, that will be always non-LoS
    */
-  virtual Ptr<ChannelCondition> GetChannelCondition (Ptr<const MobilityModel> a,
-                                                     Ptr<const MobilityModel> b) const override;
+  virtual Ptr<ChannelCondition> GetChannelCondition(Ptr<const MobilityModel> a,
+                                                    Ptr<const MobilityModel> b) const override;
 
   /**
    * If this  model uses objects of type RandomVariableStream,
@@ -344,7 +344,7 @@ public:
    * \param stream the offset used to set the stream numbers
    * \return the number of stream indices assigned by this model
    */
-  virtual int64_t AssignStreams (int64_t stream) override;
+  virtual int64_t AssignStreams(int64_t stream) override;
 };
 
 /**
@@ -360,22 +360,22 @@ public:
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
   /**
    * Constructor
    */
-  NeverLosVehicleChannelConditionModel ();
+  NeverLosVehicleChannelConditionModel();
 
   /**
    * Destructor
    */
-  virtual ~NeverLosVehicleChannelConditionModel ();
+  virtual ~NeverLosVehicleChannelConditionModel();
 
   // Delete copy constructor and assignment operator to avoid misuse
-  NeverLosVehicleChannelConditionModel (const NeverLosVehicleChannelConditionModel&) = delete;
-  NeverLosVehicleChannelConditionModel& operator= (const NeverLosVehicleChannelConditionModel&)
-      = delete;
+  NeverLosVehicleChannelConditionModel(const NeverLosVehicleChannelConditionModel&) = delete;
+  NeverLosVehicleChannelConditionModel& operator=(const NeverLosVehicleChannelConditionModel&) =
+      delete;
 
   /**
    * Computes the condition of the channel between a and b, that will be always NLOSv
@@ -384,8 +384,8 @@ public:
    * \param b mobility model
    * \return the condition of the channel between a and b, that will be always NLOSv
    */
-  virtual Ptr<ChannelCondition> GetChannelCondition (Ptr<const MobilityModel> a,
-                                                     Ptr<const MobilityModel> b) const override;
+  virtual Ptr<ChannelCondition> GetChannelCondition(Ptr<const MobilityModel> a,
+                                                    Ptr<const MobilityModel> b) const override;
 
   /**
    * If this  model uses objects of type RandomVariableStream,
@@ -396,7 +396,7 @@ public:
    * \param stream the offset used to set the stream numbers
    * \return the number of stream indices assigned by this model
    */
-  virtual int64_t AssignStreams (int64_t stream) override;
+  virtual int64_t AssignStreams(int64_t stream) override;
 };
 
 /**
@@ -413,17 +413,17 @@ public:
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
   /**
    * Constructor for the ThreeGppRmaChannelConditionModel class
    */
-  ThreeGppChannelConditionModel ();
+  ThreeGppChannelConditionModel();
 
   /**
    * Destructor for the ThreeGppRmaChannelConditionModel class
    */
-  virtual ~ThreeGppChannelConditionModel () override;
+  virtual ~ThreeGppChannelConditionModel() override;
 
   /**
    * \brief Retrieve the condition of the channel between a and b.
@@ -436,8 +436,8 @@ public:
    * \param b mobility model
    * \return the condition of the channel between a and b
    */
-  virtual Ptr<ChannelCondition> GetChannelCondition (Ptr<const MobilityModel> a,
-                                                     Ptr<const MobilityModel> b) const override;
+  virtual Ptr<ChannelCondition> GetChannelCondition(Ptr<const MobilityModel> a,
+                                                    Ptr<const MobilityModel> b) const override;
 
   /**
    * If this  model uses objects of type RandomVariableStream,
@@ -448,10 +448,10 @@ public:
    * \param stream the offset used to set the stream numbers
    * \return the number of stream indices assigned by this model
    */
-  virtual int64_t AssignStreams (int64_t stream) override;
+  virtual int64_t AssignStreams(int64_t stream) override;
 
 protected:
-  virtual void DoDispose () override;
+  virtual void DoDispose() override;
 
   /**
    * Determine the density of vehicles in a V2V scenario.
@@ -470,7 +470,7 @@ protected:
    * \param b the second 3D vector
    * \return the 2D distance between a and b
    */
-  static double Calculate2dDistance (const Vector& a, const Vector& b);
+  static double Calculate2dDistance(const Vector& a, const Vector& b);
 
   Ptr<UniformRandomVariable> m_uniformVar; //!< uniform random variable
 
@@ -483,8 +483,8 @@ private:
    * \param b rx mobility model
    * \return the channel condition
    */
-  Ptr<ChannelCondition> ComputeChannelCondition (Ptr<const MobilityModel> a,
-                                                 Ptr<const MobilityModel> b) const;
+  Ptr<ChannelCondition> ComputeChannelCondition(Ptr<const MobilityModel> a,
+                                                Ptr<const MobilityModel> b) const;
 
   /**
    * Compute the LOS probability.
@@ -493,7 +493,7 @@ private:
    * \param b rx mobility model
    * \return the LOS probability
    */
-  virtual double ComputePlos (Ptr<const MobilityModel> a, Ptr<const MobilityModel> b) const = 0;
+  virtual double ComputePlos(Ptr<const MobilityModel> a, Ptr<const MobilityModel> b) const = 0;
 
   /**
    * Compute the NLOS probability. By default returns 1 - PLOS
@@ -502,7 +502,7 @@ private:
    * \param b rx mobility model
    * \return the LOS probability
    */
-  virtual double ComputePnlos (Ptr<const MobilityModel> a, Ptr<const MobilityModel> b) const;
+  virtual double ComputePnlos(Ptr<const MobilityModel> a, Ptr<const MobilityModel> b) const;
 
   /**
    * \brief Returns a unique and reciprocal key for the channel between a and b.
@@ -510,7 +510,7 @@ private:
    * \param b rx mobility model
    * \return channel key
    */
-  static uint32_t GetKey (Ptr<const MobilityModel> a, Ptr<const MobilityModel> b);
+  static uint32_t GetKey(Ptr<const MobilityModel> a, Ptr<const MobilityModel> b);
 
   /**
    * Struct to store the channel condition in the m_channelConditionMap
@@ -541,17 +541,17 @@ public:
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
   /**
    * Constructor for the ThreeGppRmaChannelConditionModel class
    */
-  ThreeGppRmaChannelConditionModel ();
+  ThreeGppRmaChannelConditionModel();
 
   /**
    * Destructor for the ThreeGppRmaChannelConditionModel class
    */
-  virtual ~ThreeGppRmaChannelConditionModel () override;
+  virtual ~ThreeGppRmaChannelConditionModel() override;
 
 private:
   /**
@@ -562,8 +562,7 @@ private:
    * \param b rx mobility model
    * \return the LOS probability
    */
-  virtual double ComputePlos (Ptr<const MobilityModel> a,
-                              Ptr<const MobilityModel> b) const override;
+  virtual double ComputePlos(Ptr<const MobilityModel> a, Ptr<const MobilityModel> b) const override;
 };
 
 /**
@@ -582,17 +581,17 @@ public:
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
   /**
    * Constructor for the ThreeGppUmaChannelConditionModel class
    */
-  ThreeGppUmaChannelConditionModel ();
+  ThreeGppUmaChannelConditionModel();
 
   /**
    * Destructor for the ThreeGppUmaChannelConditionModel class
    */
-  virtual ~ThreeGppUmaChannelConditionModel () override;
+  virtual ~ThreeGppUmaChannelConditionModel() override;
 
 private:
   /**
@@ -603,8 +602,7 @@ private:
    * \param b rx mobility model
    * \return the LOS probability
    */
-  virtual double ComputePlos (Ptr<const MobilityModel> a,
-                              Ptr<const MobilityModel> b) const override;
+  virtual double ComputePlos(Ptr<const MobilityModel> a, Ptr<const MobilityModel> b) const override;
 };
 
 /**
@@ -623,17 +621,17 @@ public:
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
   /**
    * Constructor for the ThreeGppUmiStreetCanyonChannelConditionModel class
    */
-  ThreeGppUmiStreetCanyonChannelConditionModel ();
+  ThreeGppUmiStreetCanyonChannelConditionModel();
 
   /**
    * Destructor for the ThreeGppUmiStreetCanyonChannelConditionModel class
    */
-  virtual ~ThreeGppUmiStreetCanyonChannelConditionModel () override;
+  virtual ~ThreeGppUmiStreetCanyonChannelConditionModel() override;
 
 private:
   /**
@@ -644,8 +642,7 @@ private:
    * \param b rx mobility model
    * \return the LOS probability
    */
-  virtual double ComputePlos (Ptr<const MobilityModel> a,
-                              Ptr<const MobilityModel> b) const override;
+  virtual double ComputePlos(Ptr<const MobilityModel> a, Ptr<const MobilityModel> b) const override;
 };
 
 /**
@@ -664,17 +661,17 @@ public:
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
   /**
    * Constructor for the ThreeGppIndoorMixedOfficeChannelConditionModel class
    */
-  ThreeGppIndoorMixedOfficeChannelConditionModel ();
+  ThreeGppIndoorMixedOfficeChannelConditionModel();
 
   /**
    * Destructor for the ThreeGppIndoorMixedOfficeChannelConditionModel class
    */
-  virtual ~ThreeGppIndoorMixedOfficeChannelConditionModel () override;
+  virtual ~ThreeGppIndoorMixedOfficeChannelConditionModel() override;
 
 private:
   /**
@@ -685,8 +682,7 @@ private:
    * \param b rx mobility model
    * \return the LOS probability
    */
-  virtual double ComputePlos (Ptr<const MobilityModel> a,
-                              Ptr<const MobilityModel> b) const override;
+  virtual double ComputePlos(Ptr<const MobilityModel> a, Ptr<const MobilityModel> b) const override;
 };
 
 /**
@@ -705,17 +701,17 @@ public:
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
   /**
    * Constructor for the ThreeGppIndoorOpenOfficeChannelConditionModel class
    */
-  ThreeGppIndoorOpenOfficeChannelConditionModel ();
+  ThreeGppIndoorOpenOfficeChannelConditionModel();
 
   /**
    * Destructor for the ThreeGppIndoorOpenOfficeChannelConditionModel class
    */
-  virtual ~ThreeGppIndoorOpenOfficeChannelConditionModel () override;
+  virtual ~ThreeGppIndoorOpenOfficeChannelConditionModel() override;
 
 private:
   /**
@@ -726,8 +722,7 @@ private:
    * \param b rx mobility model
    * \return the LOS probability
    */
-  virtual double ComputePlos (Ptr<const MobilityModel> a,
-                              Ptr<const MobilityModel> b) const override;
+  virtual double ComputePlos(Ptr<const MobilityModel> a, Ptr<const MobilityModel> b) const override;
 };
 
 } // namespace ns3

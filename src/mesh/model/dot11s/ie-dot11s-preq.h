@@ -38,49 +38,49 @@ namespace dot11s
 class DestinationAddressUnit : public SimpleRefCount<DestinationAddressUnit>
 {
 public:
-  DestinationAddressUnit ();
+  DestinationAddressUnit();
   /**
    * Set flags function
    * \param doFlag the DO flag
    * \param rfFlag the RF flag
    * \param usnFlag the USN flag
    */
-  void SetFlags (bool doFlag, bool rfFlag, bool usnFlag);
+  void SetFlags(bool doFlag, bool rfFlag, bool usnFlag);
   /**
    * Set destination address function
    * \param dest_address the destination MAC address
    */
-  void SetDestinationAddress (Mac48Address dest_address);
+  void SetDestinationAddress(Mac48Address dest_address);
   /**
    * Set destination sequence number
    * \param dest_seq_number the destination sequence number
    */
-  void SetDestSeqNumber (uint32_t dest_seq_number);
+  void SetDestSeqNumber(uint32_t dest_seq_number);
   /**
    * Is do function
    * \returns true if DO flag is set
    */
-  bool IsDo ();
+  bool IsDo();
   /**
    * is RF function
    * \returns true if RF flag is set
    */
-  bool IsRf ();
+  bool IsRf();
   /**
    * Is USN function
    * \returns true if USN flag set
    */
-  bool IsUsn ();
+  bool IsUsn();
   /**
    * Get destination address function
    * \returns the MAC address
    */
-  Mac48Address GetDestinationAddress () const;
+  Mac48Address GetDestinationAddress() const;
   /**
    * Get destination sequence number
    * \returns the destination sequence number
    */
-  uint32_t GetDestSeqNumber () const;
+  uint32_t GetDestSeqNumber() const;
 
 private:
   bool m_do;                         ///< DO
@@ -96,7 +96,7 @@ private:
    * \param b rhs
    * \returns true if equal
    */
-  friend bool operator== (const DestinationAddressUnit& a, const DestinationAddressUnit& b);
+  friend bool operator==(const DestinationAddressUnit& a, const DestinationAddressUnit& b);
 };
 
 /**
@@ -106,8 +106,8 @@ private:
 class IePreq : public WifiInformationElement
 {
 public:
-  IePreq ();
-  ~IePreq ();
+  IePreq();
+  ~IePreq();
   /**
    * Add a destination address unit: flags, destination and sequence
    * number
@@ -117,28 +117,28 @@ public:
    * \param dest_address
    * \param dest_seq_number
    */
-  void AddDestinationAddressElement (bool doFlag,
-                                     bool rfFlag,
-                                     Mac48Address dest_address,
-                                     uint32_t dest_seq_number);
+  void AddDestinationAddressElement(bool doFlag,
+                                    bool rfFlag,
+                                    Mac48Address dest_address,
+                                    uint32_t dest_seq_number);
   /**
    * Delete a destination address unit by destination
    * \param dest_address the destination address
    */
-  void DelDestinationAddressElement (Mac48Address dest_address);
+  void DelDestinationAddressElement(Mac48Address dest_address);
   /// Clear PREQ: remove all destinations
-  void ClearDestinationAddressElements ();
+  void ClearDestinationAddressElements();
   /**
    * Get all destinations, which are stored in PREQ:
    * \returns the list of destination addresses
    */
-  std::vector<Ptr<DestinationAddressUnit>> GetDestinationList ();
+  std::vector<Ptr<DestinationAddressUnit>> GetDestinationList();
   /// Set flag indicating that PREQ is unicast
-  void SetUnicastPreq ();
+  void SetUnicastPreq();
   /**
    * \brief Set Proactive PREP subfield to off
    */
-  void SetNeedNotPrep ();
+  void SetNeedNotPrep();
 
   // Setters for fields:
   /**
@@ -146,121 +146,121 @@ public:
    * element
    * \param hopcount the hop count
    */
-  void SetHopcount (uint8_t hopcount);
+  void SetHopcount(uint8_t hopcount);
   /**
    * Set remaining number of hops allowed for this element
    * \param ttl the TTL
    */
-  void SetTTL (uint8_t ttl);
+  void SetTTL(uint8_t ttl);
   /**
    * Set path discovery id field
    * \param id some unique id for this path discovery
    */
-  void SetPreqID (uint32_t id);
+  void SetPreqID(uint32_t id);
   /**
    * Set originator address value
    * \param originator_address the originator MAC address
    */
-  void SetOriginatorAddress (Mac48Address originator_address);
+  void SetOriginatorAddress(Mac48Address originator_address);
   /**
    * Set originator sequence number
    * \param originator_seq_number
    */
-  void SetOriginatorSeqNumber (uint32_t originator_seq_number);
+  void SetOriginatorSeqNumber(uint32_t originator_seq_number);
   /**
    * Set lifetime in TUs for the forwarding information to be considered valid
    * \param lifetime the lifetime in TUs
    */
-  void SetLifetime (uint32_t lifetime);
+  void SetLifetime(uint32_t lifetime);
   /**
    * Set metric value
    * \param metric the metric
    */
-  void SetMetric (uint32_t metric);
+  void SetMetric(uint32_t metric);
   /**
    * Set destination count value
    * \param dest_count the destination count
    */
-  void SetDestCount (uint8_t dest_count);
+  void SetDestCount(uint8_t dest_count);
 
   // Getters for fields:
   /**
    * Is unicast PREQ function
    * \returns true if unicast PREQ
    */
-  bool IsUnicastPreq () const;
+  bool IsUnicastPreq() const;
   /**
    * Check whether Proactive PREP subfield to off
    * \returns true if need not Proactive PREP subfield is off
    */
-  bool IsNeedNotPrep () const;
+  bool IsNeedNotPrep() const;
   /**
    * Get hop count value
    * \returns the hop count
    */
-  uint8_t GetHopCount () const;
+  uint8_t GetHopCount() const;
   /**
    * Get TTL value
    * \returns the TTL
    */
-  uint8_t GetTtl () const;
+  uint8_t GetTtl() const;
   /**
    * Get path discovery id field
    * \returns the path discovery ID
    */
-  uint32_t GetPreqID () const;
+  uint32_t GetPreqID() const;
   /**
    * Get originator address value
    * \returns the originator MAC address
    */
-  Mac48Address GetOriginatorAddress () const;
+  Mac48Address GetOriginatorAddress() const;
   /**
    * Get originator sequence numnber value
    * \returns the originator sequence number
    */
-  uint32_t GetOriginatorSeqNumber () const;
+  uint32_t GetOriginatorSeqNumber() const;
   /**
    * Get lifetime value
    * \returns the lifetime in TUs
    */
-  uint32_t GetLifetime () const;
+  uint32_t GetLifetime() const;
   /**
    * Get metric value
    * \returns the metric
    */
-  uint32_t GetMetric () const;
+  uint32_t GetMetric() const;
   /**
    * Get destination count
    * \returns the destination count
    */
-  uint8_t GetDestCount () const;
+  uint8_t GetDestCount() const;
 
   /// Handle TTL
-  void DecrementTtl ();
+  void DecrementTtl();
   /**
    * Handle Metric:
    * \param metric the mteric to increment
    */
-  void IncrementMetric (uint32_t metric);
+  void IncrementMetric(uint32_t metric);
   /**
    * \brief Checks that preq's originator address equals to originator, and
    * this preq is not proactive
    * \param originator the originator address
    * \returns true if it may add
    */
-  bool MayAddAddress (Mac48Address originator);
+  bool MayAddAddress(Mac48Address originator);
   /**
    * Is full function
    * \returns true if full
    */
-  bool IsFull () const;
+  bool IsFull() const;
 
   // Inherited from WifiInformationElement
-  virtual WifiInformationElementId ElementId () const;
-  virtual void SerializeInformationField (Buffer::Iterator i) const;
-  virtual uint8_t DeserializeInformationField (Buffer::Iterator i, uint8_t length);
-  virtual uint8_t GetInformationFieldSize () const;
-  virtual void Print (std::ostream& os) const;
+  virtual WifiInformationElementId ElementId() const;
+  virtual void SerializeInformationField(Buffer::Iterator i) const;
+  virtual uint8_t DeserializeInformationField(Buffer::Iterator i, uint8_t length);
+  virtual uint8_t GetInformationFieldSize() const;
+  virtual void Print(std::ostream& os) const;
 
 private:
   /**
@@ -287,12 +287,12 @@ private:
    * \param b rhs
    * \returns true if equal
    */
-  friend bool operator== (const IePreq& a, const IePreq& b);
+  friend bool operator==(const IePreq& a, const IePreq& b);
 };
 
-bool operator== (const DestinationAddressUnit& a, const DestinationAddressUnit& b);
-bool operator== (const IePreq& a, const IePreq& b);
-std::ostream& operator<< (std::ostream& os, const IePreq& preq);
+bool operator==(const DestinationAddressUnit& a, const DestinationAddressUnit& b);
+bool operator==(const IePreq& a, const IePreq& b);
+std::ostream& operator<<(std::ostream& os, const IePreq& preq);
 
 } // namespace dot11s
 } // namespace ns3

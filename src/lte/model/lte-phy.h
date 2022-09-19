@@ -53,131 +53,131 @@ public:
   /**
    * @warning the default constructor should not be used
    */
-  LtePhy ();
+  LtePhy();
 
   /**
    *
    * \param dlPhy the downlink LteSpectrumPhy instance
    * \param ulPhy the uplink LteSpectrumPhy instance
    */
-  LtePhy (Ptr<LteSpectrumPhy> dlPhy, Ptr<LteSpectrumPhy> ulPhy);
+  LtePhy(Ptr<LteSpectrumPhy> dlPhy, Ptr<LteSpectrumPhy> ulPhy);
 
-  virtual ~LtePhy ();
+  virtual ~LtePhy();
 
   /**
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
   /**
    * \brief Set the device where the phy layer is attached
    * \param d the device
    */
-  void SetDevice (Ptr<LteNetDevice> d);
+  void SetDevice(Ptr<LteNetDevice> d);
   /**
    * \brief Get the device where the phy layer is attached
    * \return the pointer to the device
    */
-  Ptr<LteNetDevice> GetDevice () const;
+  Ptr<LteNetDevice> GetDevice() const;
 
   /**
    *
    * \return a pointer to the LteSpectrumPhy instance that manages the downlink
    */
-  Ptr<LteSpectrumPhy> GetDownlinkSpectrumPhy ();
+  Ptr<LteSpectrumPhy> GetDownlinkSpectrumPhy();
 
   /**
    *
    * \return a pointer to the LteSpectrumPhy instance that manages the uplink
    */
-  Ptr<LteSpectrumPhy> GetUplinkSpectrumPhy ();
+  Ptr<LteSpectrumPhy> GetUplinkSpectrumPhy();
 
   /**
    * \brief Queue the MAC PDU to be sent (according to m_macChTtiDelay)
    * \param p the MAC PDU to sent
    */
-  virtual void DoSendMacPdu (Ptr<Packet> p) = 0;
+  virtual void DoSendMacPdu(Ptr<Packet> p) = 0;
 
   /**
    * Set the downlink channel
    * \param c the downlink channel
    */
-  void SetDownlinkChannel (Ptr<SpectrumChannel> c);
+  void SetDownlinkChannel(Ptr<SpectrumChannel> c);
 
   /**
    * Set the uplink channel
    * \param c the uplink channel
    */
-  void SetUplinkChannel (Ptr<SpectrumChannel> c);
+  void SetUplinkChannel(Ptr<SpectrumChannel> c);
 
   /**
    * \brief Compute the TX Power Spectral Density
    * \return a pointer to a newly allocated SpectrumValue representing the TX Power Spectral Density
    * in W/Hz for each Resource Block
    */
-  virtual Ptr<SpectrumValue> CreateTxPowerSpectralDensity () = 0;
+  virtual Ptr<SpectrumValue> CreateTxPowerSpectralDensity() = 0;
 
-  void DoDispose ();
+  void DoDispose();
 
   /**
    * \param tti transmission time interval
    */
-  void SetTti (double tti);
+  void SetTti(double tti);
   /**
    * \returns transmission time interval
    */
-  double GetTti (void) const;
+  double GetTti(void) const;
 
   /**
    *
    * \param cellId the Cell Identifier
    */
-  void DoSetCellId (uint16_t cellId);
+  void DoSetCellId(uint16_t cellId);
 
   /**
    * \returns the RB group size according to the bandwidth
    */
-  uint8_t GetRbgSize (void) const;
+  uint8_t GetRbgSize(void) const;
 
   /**
    * \returns the SRS periodicity (see Table 8.2-1 of 36.213)
    * \param srcCi the SRS Configuration Index
    */
-  uint16_t GetSrsPeriodicity (uint16_t srcCi) const;
+  uint16_t GetSrsPeriodicity(uint16_t srcCi) const;
 
   /**
    * \returns the SRS Subframe offset (see Table 8.2-1 of 36.213)
    * \param srcCi the SRS Configuration Index
    */
-  uint16_t GetSrsSubframeOffset (uint16_t srcCi) const;
+  uint16_t GetSrsSubframeOffset(uint16_t srcCi) const;
 
   /**
    * \param p queue MAC PDU to be sent
    */
-  void SetMacPdu (Ptr<Packet> p);
+  void SetMacPdu(Ptr<Packet> p);
 
   /**
    * \returns the packet burst to be sent
    */
-  Ptr<PacketBurst> GetPacketBurst (void);
+  Ptr<PacketBurst> GetPacketBurst(void);
 
   /**
    * \param m the control message to be sent
    */
-  void SetControlMessages (Ptr<LteControlMessage> m);
+  void SetControlMessages(Ptr<LteControlMessage> m);
 
   /**
    * \returns the list of control messages to be sent
    */
-  std::list<Ptr<LteControlMessage>> GetControlMessages (void);
+  std::list<Ptr<LteControlMessage>> GetControlMessages(void);
 
   /**
    * generate a CQI report based on the given SINR of Ctrl frame
    *
    * \param sinr the SINR vs frequency measured by the device
    */
-  virtual void GenerateCtrlCqiReport (const SpectrumValue& sinr) = 0;
+  virtual void GenerateCtrlCqiReport(const SpectrumValue& sinr) = 0;
 
   /**
    * generate a CQI report based on the given SINR of Data frame
@@ -185,7 +185,7 @@ public:
    *
    * \param sinr the SINR vs frequency measured by the device
    */
-  virtual void GenerateDataCqiReport (const SpectrumValue& sinr) = 0;
+  virtual void GenerateDataCqiReport(const SpectrumValue& sinr) = 0;
 
   /**
    * generate a report based on the linear interference and noise power
@@ -194,7 +194,7 @@ public:
    *
    * \param interf the interference + noise power measured by the device
    */
-  virtual void ReportInterference (const SpectrumValue& interf) = 0;
+  virtual void ReportInterference(const SpectrumValue& interf) = 0;
 
   /**
    * generate a report based on the linear RS power perceived during CTRL
@@ -203,21 +203,21 @@ public:
    *
    * \param power the RS power measured by the device
    */
-  virtual void ReportRsReceivedPower (const SpectrumValue& power) = 0;
+  virtual void ReportRsReceivedPower(const SpectrumValue& power) = 0;
 
   /**
    * Set the component carrier ID
    *
    * \param index the component carrier ID index
    */
-  void SetComponentCarrierId (uint8_t index);
+  void SetComponentCarrierId(uint8_t index);
 
   /**
    * Get the component carrier ID
    *
    * \returns the component carrier ID index
    */
-  uint8_t GetComponentCarrierId ();
+  uint8_t GetComponentCarrierId();
 
 protected:
   /// Pointer to the NetDevice where this PHY layer is attached.

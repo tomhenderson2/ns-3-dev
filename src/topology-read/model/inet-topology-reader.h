@@ -56,14 +56,14 @@ public:
    * \brief Get the type ID.
    * \return the object TypeId.
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
-  InetTopologyReader ();
-  virtual ~InetTopologyReader ();
+  InetTopologyReader();
+  virtual ~InetTopologyReader();
 
   // Delete copy constructor and assignment operator to avoid misuse
-  InetTopologyReader (const InetTopologyReader&) = delete;
-  InetTopologyReader& operator= (const InetTopologyReader&) = delete;
+  InetTopologyReader(const InetTopologyReader&) = delete;
+  InetTopologyReader& operator=(const InetTopologyReader&) = delete;
 
   /**
    * \brief Main topology reading function.
@@ -77,7 +77,7 @@ public:
    *
    * \return The container of the nodes created (or empty container if there was an error)
    */
-  virtual NodeContainer Read (void);
+  virtual NodeContainer Read(void);
 
   // end class InetTopologyReader
 };

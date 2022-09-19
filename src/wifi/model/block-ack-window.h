@@ -60,39 +60,39 @@ public:
   /**
    * Constructor
    */
-  BlockAckWindow ();
+  BlockAckWindow();
   /**
    * Initialize the window with the given starting sequence number and size
    *
    * \param winStart the window start
    * \param winSize the window size
    */
-  void Init (uint16_t winStart, uint16_t winSize);
+  void Init(uint16_t winStart, uint16_t winSize);
   /**
    * Reset the window by clearing all the elements and setting winStart to the
    * given value.
    *
    * \param winStart the window start
    */
-  void Reset (uint16_t winStart);
+  void Reset(uint16_t winStart);
   /**
    * Get the current winStart value.
    *
    * \return the current winStart value
    */
-  uint16_t GetWinStart (void) const;
+  uint16_t GetWinStart(void) const;
   /**
    * Get the current winEnd value.
    *
    * \return the current winEnd value
    */
-  uint16_t GetWinEnd (void) const;
+  uint16_t GetWinEnd(void) const;
   /**
    * Get the window size.
    *
    * \return the window size
    */
-  std::size_t GetWinSize (void) const;
+  std::size_t GetWinSize(void) const;
   /**
    * Get a reference to the element in the window having the given distance from
    * the current winStart. Note that the given distance must be less than the
@@ -102,7 +102,7 @@ public:
    * \return a reference to the element in the window having the given distance
    *         from the current winStart
    */
-  std::vector<bool>::reference At (std::size_t distance);
+  std::vector<bool>::reference At(std::size_t distance);
   /**
    * Get a const reference to the element in the window having the given distance from
    * the current winStart. Note that the given distance must be less than the
@@ -112,13 +112,13 @@ public:
    * \return a const reference to the element in the window having the given distance
    *         from the current winStart
    */
-  std::vector<bool>::const_reference At (std::size_t distance) const;
+  std::vector<bool>::const_reference At(std::size_t distance) const;
   /**
    * Advance the current winStart by the given number of positions.
    *
    * \param count the number of positions the current winStart must be advanced by
    */
-  void Advance (std::size_t count);
+  void Advance(std::size_t count);
 
 private:
   uint16_t m_winStart;        ///< window start (sequence number)

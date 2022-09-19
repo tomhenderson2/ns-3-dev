@@ -37,16 +37,16 @@ using namespace ns3;
 class Dot11sRegressionSuite : public TestSuite
 {
 public:
-  Dot11sRegressionSuite ()
-      : TestSuite ("devices-mesh-dot11s-regression", SYSTEM)
+  Dot11sRegressionSuite()
+      : TestSuite("devices-mesh-dot11s-regression", SYSTEM)
   {
     // We do not use NS_TEST_SOURCEDIR variable here since mesh/test has
     // subdirectories
-    SetDataDir (std::string ("src/mesh/test/dot11s"));
-    AddTestCase (new PeerManagementProtocolRegressionTest, TestCase::QUICK);
-    AddTestCase (new HwmpSimplestRegressionTest, TestCase::QUICK);
-    AddTestCase (new HwmpReactiveRegressionTest, TestCase::QUICK);
-    AddTestCase (new HwmpProactiveRegressionTest, TestCase::QUICK);
-    AddTestCase (new HwmpDoRfRegressionTest, TestCase::QUICK);
+    SetDataDir(std::string("src/mesh/test/dot11s"));
+    AddTestCase(new PeerManagementProtocolRegressionTest, TestCase::QUICK);
+    AddTestCase(new HwmpSimplestRegressionTest, TestCase::QUICK);
+    AddTestCase(new HwmpReactiveRegressionTest, TestCase::QUICK);
+    AddTestCase(new HwmpProactiveRegressionTest, TestCase::QUICK);
+    AddTestCase(new HwmpDoRfRegressionTest, TestCase::QUICK);
   }
 } g_dot11sRegressionSuite; ///< the test suite

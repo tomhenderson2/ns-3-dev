@@ -58,15 +58,15 @@ namespace ns3
 class CcHelper : public Object
 {
 public:
-  CcHelper (void);
-  virtual ~CcHelper (void);
+  CcHelper(void);
+  virtual ~CcHelper(void);
 
   /**
    *  Register this type.
    *  \return The object TypeId.
    */
-  static TypeId GetTypeId (void);
-  virtual void DoDispose (void);
+  static TypeId GetTypeId(void);
+  virtual void DoDispose(void);
 
   /**
    * Create single CC.
@@ -78,11 +78,11 @@ public:
    * \param isPrimary ture if primary
    * \returns the component carrier
    */
-  ComponentCarrier DoCreateSingleCc (uint16_t ulBandwidth,
-                                     uint16_t dlBandwidth,
-                                     uint32_t ulEarfcn,
-                                     uint32_t dlEarfcn,
-                                     bool isPrimary);
+  ComponentCarrier DoCreateSingleCc(uint16_t ulBandwidth,
+                                    uint16_t dlBandwidth,
+                                    uint32_t ulEarfcn,
+                                    uint32_t dlEarfcn,
+                                    bool isPrimary);
 
   /**
    * Set an attribute for the Component Carrier to be created.
@@ -90,7 +90,7 @@ public:
    * \param n the name of the attribute.
    * \param v the value of the attribute
    */
-  void SetCcAttribute (std::string n, const AttributeValue& v);
+  void SetCcAttribute(std::string n, const AttributeValue& v);
 
   /**
    * EquallySpacedCcs() create a valid std::map< uint8_t, Ptr<ComponentCarrier> >
@@ -106,72 +106,72 @@ public:
    * \returns std::map< uint8_t, Ptr<ComponentCarrier> >
    */
 
-  std::map<uint8_t, ComponentCarrier> EquallySpacedCcs ();
+  std::map<uint8_t, ComponentCarrier> EquallySpacedCcs();
 
   /**
    * Set number of CCs.
    *
    * \param nCc the number of CCs
    */
-  void SetNumberOfComponentCarriers (uint16_t nCc);
+  void SetNumberOfComponentCarriers(uint16_t nCc);
   /**
    * Set UL EARFCN.
    *
    * \param ulEarfcn the UL EARFCN
    */
-  void SetUlEarfcn (uint32_t ulEarfcn);
+  void SetUlEarfcn(uint32_t ulEarfcn);
   /**
    * Set DL EARFCN.
    *
    * \param dlEarfcn the DL EARFCN
    */
-  void SetDlEarfcn (uint32_t dlEarfcn);
+  void SetDlEarfcn(uint32_t dlEarfcn);
   /**
    * Set DL bandwidth.
    *
    * \param dlBandwidth the DL bandwidth
    */
-  void SetDlBandwidth (uint16_t dlBandwidth);
+  void SetDlBandwidth(uint16_t dlBandwidth);
   /**
    * Set UL bandwidth.
    *
    * \param ulBandwidth the UL bandwidth
    */
-  void SetUlBandwidth (uint16_t ulBandwidth);
+  void SetUlBandwidth(uint16_t ulBandwidth);
   /**
    * Get number of component carriers.
    *
    * \returns the number of component carriers
    */
-  uint16_t GetNumberOfComponentCarriers ();
+  uint16_t GetNumberOfComponentCarriers();
   /**
    * Get UL EARFCN.
    *
    * \returns the UL EARFCN
    */
-  uint32_t GetUlEarfcn ();
+  uint32_t GetUlEarfcn();
   /**
    * Get DL EARFCN.
    *
    * \returns the DL EARFCN
    */
-  uint32_t GetDlEarfcn ();
+  uint32_t GetDlEarfcn();
   /**
    * Get DL bandwidth.
    *
    * \returns the DL bandwidth
    */
-  uint16_t GetDlBandwidth ();
+  uint16_t GetDlBandwidth();
   /**
    * Get UL bandwidth.
    *
    * \returns the UL bandwidth
    */
-  uint16_t GetUlBandwidth ();
+  uint16_t GetUlBandwidth();
 
 protected:
   // inherited from Object
-  virtual void DoInitialize (void);
+  virtual void DoInitialize(void);
 
 private:
   /**
@@ -184,11 +184,11 @@ private:
    * \param isPrimary identify if this is the Primary Component Carrier (PCC) - only one PCC is
    * allowed \return the component carrier
    */
-  ComponentCarrier CreateSingleCc (uint16_t ulBandwidth,
-                                   uint16_t dlBandwidth,
-                                   uint32_t ulEarfcn,
-                                   uint32_t dlEarfcn,
-                                   bool isPrimary);
+  ComponentCarrier CreateSingleCc(uint16_t ulBandwidth,
+                                  uint16_t dlBandwidth,
+                                  uint32_t ulEarfcn,
+                                  uint32_t dlEarfcn,
+                                  bool isPrimary);
 
   /// Factory for each Carrier Component.
   ObjectFactory m_ccFactory;

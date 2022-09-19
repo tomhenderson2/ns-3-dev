@@ -47,26 +47,26 @@ class UanMac : public Object
 {
 public:
   /** Default constructor */
-  UanMac ();
+  UanMac();
   /**
    * Register this type.
    * \return The TypeId.
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
   /**
    * Get the MAC Address.
    *
    * \return MAC Address.
    */
-  virtual Address GetAddress (void);
+  virtual Address GetAddress(void);
 
   /**
    * Set the address.
    *
    * \param addr Mac8Address for this MAC.
    */
-  virtual void SetAddress (Mac8Address addr);
+  virtual void SetAddress(Mac8Address addr);
 
   /**
    * Enqueue packet to be transmitted.
@@ -76,7 +76,7 @@ public:
    * \param protocolNumber The type of the packet.
    * \return True if packet was successfully enqueued.
    */
-  virtual bool Enqueue (Ptr<Packet> pkt, uint16_t protocolNumber, const Address& dest) = 0;
+  virtual bool Enqueue(Ptr<Packet> pkt, uint16_t protocolNumber, const Address& dest) = 0;
   /**
    * Set the callback to forward packets up to higher layers.
    *
@@ -84,7 +84,7 @@ public:
    * \pname{packet} The packet.
    * \pname{address} The source address.
    */
-  virtual void SetForwardUpCb (Callback<void, Ptr<Packet>, uint16_t, const Mac8Address&> cb) = 0;
+  virtual void SetForwardUpCb(Callback<void, Ptr<Packet>, uint16_t, const Mac8Address&> cb) = 0;
 
   /**
    * Attach PHY layer to this MAC.
@@ -94,17 +94,17 @@ public:
    *
    * \param phy Phy layer to attach to this MAC.
    */
-  virtual void AttachPhy (Ptr<UanPhy> phy) = 0;
+  virtual void AttachPhy(Ptr<UanPhy> phy) = 0;
 
   /**
    * Get the broadcast address.
    *
    * \return The broadcast address.
    */
-  virtual Address GetBroadcast (void) const;
+  virtual Address GetBroadcast(void) const;
 
   /** Clears all pointer references. */
-  virtual void Clear (void) = 0;
+  virtual void Clear(void) = 0;
 
   /**
    * Assign a fixed random variable stream number to the random variables
@@ -114,7 +114,7 @@ public:
    * \param stream First stream index to use.
    * \return The number of stream indices assigned by this model.
    */
-  virtual int64_t AssignStreams (int64_t stream) = 0;
+  virtual int64_t AssignStreams(int64_t stream) = 0;
 
   /**
    *  TracedCallback signature for packet reception/enqueue/dequeue events.
@@ -122,19 +122,19 @@ public:
    * \param [in] packet The Packet.
    * \param [in] mode The UanTxMode.
    */
-  typedef void (*PacketModeTracedCallback) (Ptr<const Packet> packet, UanTxMode mode);
+  typedef void (*PacketModeTracedCallback)(Ptr<const Packet> packet, UanTxMode mode);
 
   /**
    * Get the Tx mode index (Modulation type).
    * \return the Tx mode index
    */
-  uint32_t GetTxModeIndex ();
+  uint32_t GetTxModeIndex();
 
   /**
    * Set the Tx mode index (Modulation type).
    * \param txModeIndex the Tx mode index
    */
-  void SetTxModeIndex (uint32_t txModeIndex);
+  void SetTxModeIndex(uint32_t txModeIndex);
 
 private:
   /** Modulation type */

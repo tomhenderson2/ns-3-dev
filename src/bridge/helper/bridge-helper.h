@@ -48,7 +48,7 @@ public:
   /*
    * Construct a BridgeHelper
    */
-  BridgeHelper ();
+  BridgeHelper();
   /**
    * Set an attribute on each ns3::BridgeNetDevice created by
    * BridgeHelper::Install
@@ -56,7 +56,7 @@ public:
    * \param n1 the name of the attribute to set
    * \param v1 the value of the attribute to set
    */
-  void SetDeviceAttribute (std::string n1, const AttributeValue& v1);
+  void SetDeviceAttribute(std::string n1, const AttributeValue& v1);
   /**
    * This method creates an ns3::BridgeNetDevice with the attributes
    * configured by BridgeHelper::SetDeviceAttribute, adds the device
@@ -67,7 +67,7 @@ public:
    * \param c Container of NetDevices to add as bridge ports
    * \returns A container holding the added net device.
    */
-  NetDeviceContainer Install (Ptr<Node> node, NetDeviceContainer c);
+  NetDeviceContainer Install(Ptr<Node> node, NetDeviceContainer c);
   /**
    * This method creates an ns3::BridgeNetDevice with the attributes
    * configured by BridgeHelper::SetDeviceAttribute, adds the device
@@ -78,7 +78,7 @@ public:
    * \param c Container of NetDevices to add as bridge ports
    * \returns A container holding the added net device.
    */
-  NetDeviceContainer Install (std::string nodeName, NetDeviceContainer c);
+  NetDeviceContainer Install(std::string nodeName, NetDeviceContainer c);
 
 private:
   ObjectFactory m_deviceFactory; //!< Object factory

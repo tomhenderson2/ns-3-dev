@@ -28,64 +28,56 @@
 namespace ns3
 {
 
-Cid::Cid (void)
+Cid::Cid(void)
 {
   m_identifier = CID_UNINITIALIZED;
 }
 
-Cid::Cid (uint16_t identifier)
+Cid::Cid(uint16_t identifier)
 {
   m_identifier = identifier;
 }
 
-Cid::~Cid (void)
+Cid::~Cid(void)
 {
 }
 
-uint16_t
-Cid::GetIdentifier (void) const
+uint16_t Cid::GetIdentifier(void) const
 {
   return m_identifier;
 }
 
-bool
-Cid::IsMulticast (void) const
+bool Cid::IsMulticast(void) const
 {
   return m_identifier >= 0xff00 && m_identifier <= 0xfffd;
 }
 
-bool
-Cid::IsBroadcast (void) const
+bool Cid::IsBroadcast(void) const
 {
-  return *this == Broadcast ();
+  return *this == Broadcast();
 }
 
-bool
-Cid::IsPadding (void) const
+bool Cid::IsPadding(void) const
 {
-  return *this == Padding ();
+  return *this == Padding();
 }
 
-bool
-Cid::IsInitialRanging (void) const
+bool Cid::IsInitialRanging(void) const
 {
-  return *this == InitialRanging ();
+  return *this == InitialRanging();
 }
 
-Cid
-Cid::Broadcast (void)
+Cid Cid::Broadcast(void)
 {
   return 0xffff;
 }
 
-Cid
-Cid::Padding (void)
+Cid Cid::Padding(void)
 {
   return 0xfffe;
 }
 
-Cid
-Cid::InitialRanging (void)
+Cid Cid::InitialRanging(void)
 {
   return 0;
 }
@@ -96,8 +88,7 @@ Cid::InitialRanging (void)
  * \param rhs right hand side
  * \returns true if equal
  */
-bool
-operator== (const Cid& lhs, const Cid& rhs)
+bool operator==(const Cid& lhs, const Cid& rhs)
 {
   return lhs.m_identifier == rhs.m_identifier;
 }
@@ -108,8 +99,7 @@ operator== (const Cid& lhs, const Cid& rhs)
  * \param rhs right hand side
  * \returns true if not equal
  */
-bool
-operator!= (const Cid& lhs, const Cid& rhs)
+bool operator!=(const Cid& lhs, const Cid& rhs)
 {
   return !(lhs == rhs);
 }
@@ -120,10 +110,9 @@ operator!= (const Cid& lhs, const Cid& rhs)
  * \param cid CID
  * \returns output stream
  */
-std::ostream&
-operator<< (std::ostream& os, const Cid& cid)
+std::ostream& operator<<(std::ostream& os, const Cid& cid)
 {
-  os << cid.GetIdentifier ();
+  os << cid.GetIdentifier();
   return os;
 }
 

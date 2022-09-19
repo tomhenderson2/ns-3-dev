@@ -29,41 +29,37 @@
 using namespace ns3;
 
 // position functions insipred by /examples/wireless/wifi-ap.cc
-static void
-SetPosition (Ptr<Node> node, Vector position)
+static void SetPosition(Ptr<Node> node, Vector position)
 {
-  Ptr<MobilityModel> mobility = node->GetObject<MobilityModel> ();
-  mobility->SetPosition (position);
+  Ptr<MobilityModel> mobility = node->GetObject<MobilityModel>();
+  mobility->SetPosition(position);
 }
 
-static Vector
-GetPosition (Ptr<Node> node)
+static Vector GetPosition(Ptr<Node> node)
 {
-  Ptr<MobilityModel> mobility = node->GetObject<MobilityModel> ();
-  return mobility->GetPosition ();
+  Ptr<MobilityModel> mobility = node->GetObject<MobilityModel>();
+  return mobility->GetPosition();
 }
 
-static void
-ChangePosition (Ptr<Node> node)
+static void ChangePosition(Ptr<Node> node)
 {
-  Vector pos = GetPosition (node);
+  Vector pos = GetPosition(node);
 
   if (pos.x <= 10.0)
-    {
-      pos.x = 100000.0; // force CQI to 0
-    }
+  {
+    pos.x = 100000.0; // force CQI to 0
+  }
   else
-    {
-      pos.x = 5.0;
-    }
-  SetPosition (node, pos);
+  {
+    pos.x = 5.0;
+  }
+  SetPosition(node, pos);
 }
 
-int
-main (int argc, char* argv[])
+int main(int argc, char* argv[])
 {
-  CommandLine cmd (__FILE__);
-  cmd.Parse (argc, argv);
+  CommandLine cmd(__FILE__);
+  cmd.Parse(argc, argv);
 
   // to save a template default attribute file run it like this:
   // ./ns3 run src/lte/examples/lena-first-sim --command-template="%s
@@ -76,61 +72,61 @@ main (int argc, char* argv[])
   // --ns3::ConfigStore::FileFormat=RawText"
 
   ConfigStore inputConfig;
-  inputConfig.ConfigureDefaults ();
+  inputConfig.ConfigureDefaults();
 
   // parse again so you can override default values from the command line
-  cmd.Parse (argc, argv);
+  cmd.Parse(argc, argv);
 
-  Ptr<LteHelper> lteHelper = CreateObject<LteHelper> ();
-  lteHelper->SetAttribute ("PathlossModel", StringValue ("ns3::FriisSpectrumPropagationLossModel"));
+  Ptr<LteHelper> lteHelper = CreateObject<LteHelper>();
+  lteHelper->SetAttribute("PathlossModel", StringValue("ns3::FriisSpectrumPropagationLossModel"));
   // Uncomment to enable logging
   // lteHelper->EnableLogComponents ();
 
   // Create Nodes: eNodeB and UE
   NodeContainer enbNodes;
   NodeContainer ueNodes;
-  enbNodes.Create (1);
-  ueNodes.Create (1);
+  enbNodes.Create(1);
+  ueNodes.Create(1);
 
   // Install Mobility Model
   MobilityHelper mobility;
-  mobility.SetMobilityModel ("ns3::ConstantPositionMobilityModel");
-  mobility.Install (enbNodes);
-  BuildingsHelper::Install (enbNodes);
-  mobility.SetMobilityModel ("ns3::ConstantPositionMobilityModel");
-  mobility.Install (ueNodes);
-  BuildingsHelper::Install (ueNodes);
+  mobility.SetMobilityModel("ns3::ConstantPositionMobilityModel");
+  mobility.Install(enbNodes);
+  BuildingsHelper::Install(enbNodes);
+  mobility.SetMobilityModel("ns3::ConstantPositionMobilityModel");
+  mobility.Install(ueNodes);
+  BuildingsHelper::Install(ueNodes);
 
   // Create Devices and install them in the Nodes (eNB and UE)
   NetDeviceContainer enbDevs;
   NetDeviceContainer ueDevs;
   //   lteHelper->SetSchedulerType ("ns3::RrFfMacScheduler");
-  lteHelper->SetSchedulerType ("ns3::PfFfMacScheduler");
-  lteHelper->SetSchedulerAttribute ("CqiTimerThreshold", UintegerValue (3));
-  enbDevs = lteHelper->InstallEnbDevice (enbNodes);
-  ueDevs = lteHelper->InstallUeDevice (ueNodes);
+  lteHelper->SetSchedulerType("ns3::PfFfMacScheduler");
+  lteHelper->SetSchedulerAttribute("CqiTimerThreshold", UintegerValue(3));
+  enbDevs = lteHelper->InstallEnbDevice(enbNodes);
+  ueDevs = lteHelper->InstallUeDevice(ueNodes);
 
-  lteHelper->EnableRlcTraces ();
-  lteHelper->EnableMacTraces ();
+  lteHelper->EnableRlcTraces();
+  lteHelper->EnableMacTraces();
 
   // Attach a UE to a eNB
-  lteHelper->Attach (ueDevs, enbDevs.Get (0));
+  lteHelper->Attach(ueDevs, enbDevs.Get(0));
 
-  Simulator::Schedule (Seconds (0.010), &ChangePosition, ueNodes.Get (0));
-  Simulator::Schedule (Seconds (0.020), &ChangePosition, ueNodes.Get (0));
+  Simulator::Schedule(Seconds(0.010), &ChangePosition, ueNodes.Get(0));
+  Simulator::Schedule(Seconds(0.020), &ChangePosition, ueNodes.Get(0));
 
   // Activate a data radio bearer
   enum EpsBearer::Qci q = EpsBearer::GBR_CONV_VOICE;
-  EpsBearer bearer (q);
-  lteHelper->ActivateDataRadioBearer (ueDevs, bearer);
+  EpsBearer bearer(q);
+  lteHelper->ActivateDataRadioBearer(ueDevs, bearer);
 
-  Simulator::Stop (Seconds (0.030));
+  Simulator::Stop(Seconds(0.030));
 
-  Simulator::Run ();
+  Simulator::Run();
 
   // GtkConfigStore config;
   // config.ConfigureAttributes ();
 
-  Simulator::Destroy ();
+  Simulator::Destroy();
   return 0;
 }

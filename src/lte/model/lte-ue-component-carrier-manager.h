@@ -50,14 +50,14 @@ class LteMacSapProvider;
 class LteUeComponentCarrierManager : public Object
 {
 public:
-  LteUeComponentCarrierManager ();
-  virtual ~LteUeComponentCarrierManager ();
+  LteUeComponentCarrierManager();
+  virtual ~LteUeComponentCarrierManager();
 
   /**
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId ();
+  static TypeId GetTypeId();
 
   /**
    * \brief Set the "user" part of the ComponentCarrier Management SAP interface
@@ -65,21 +65,21 @@ public:
    * \param s a reference to the "user" part of the interface, typically a
    *          member of an LteEnbRrc instance
    */
-  virtual void SetLteCcmRrcSapUser (LteUeCcmRrcSapUser* s);
+  virtual void SetLteCcmRrcSapUser(LteUeCcmRrcSapUser* s);
 
   /**
    * \brief Exports the "provider" part of the ComponentCarrier Management SAP interface.
    * \return the reference to the "provider" part of the interface, typically to
    *         be kept by an LteUeRrc instance
    */
-  virtual LteUeCcmRrcSapProvider* GetLteCcmRrcSapProvider ();
+  virtual LteUeCcmRrcSapProvider* GetLteCcmRrcSapProvider();
 
   /**
    * \brief Returns the MAC sap provider interface that if forwarding calls to the
    * instance of the LteUeComponentCarrierManager.
    * \return the reference to the "provider" part of the interface
    */
-  virtual LteMacSapProvider* GetLteMacSapProvider () = 0;
+  virtual LteMacSapProvider* GetLteMacSapProvider() = 0;
 
   /**
    * \brief Sets a pointer to SAP interface of MAC instance for the specified carrier.
@@ -87,17 +87,17 @@ public:
    * \param sap the pointer to the sap interface
    * \return whether the settings of the sap provider was successful
    */
-  bool SetComponentCarrierMacSapProviders (uint8_t componentCarrierId, LteMacSapProvider* sap);
+  bool SetComponentCarrierMacSapProviders(uint8_t componentCarrierId, LteMacSapProvider* sap);
 
   /**
    * \brief Sets number of component carriers that are supported by this UE.
    * \param noOfComponentCarriers number of component carriers
    */
-  void SetNumberOfComponentCarriers (uint8_t noOfComponentCarriers);
+  void SetNumberOfComponentCarriers(uint8_t noOfComponentCarriers);
 
 protected:
   // inherited from Object
-  virtual void DoDispose ();
+  virtual void DoDispose();
 
   LteUeCcmRrcSapUser* m_ccmRrcSapUser;         //!< Interface to the UE RRC instance.
   LteUeCcmRrcSapProvider* m_ccmRrcSapProvider; //!< Receive API calls from the UE RRC instance.

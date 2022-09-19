@@ -48,7 +48,7 @@ public:
    * the gnuplot named "gnuplot-helper.sh" unless it is later
    * configured otherwise.
    */
-  GnuplotHelper ();
+  GnuplotHelper();
 
   /**
    * \param outputFileNameWithoutExtension name of gnuplot related files to
@@ -65,13 +65,13 @@ public:
    * ".plt", and a shell script to generate the gnuplot named
    * outputFileNameWithoutExtension + ".sh".
    */
-  GnuplotHelper (const std::string& outputFileNameWithoutExtension,
-                 const std::string& title,
-                 const std::string& xLegend,
-                 const std::string& yLegend,
-                 const std::string& terminalType = "png");
+  GnuplotHelper(const std::string& outputFileNameWithoutExtension,
+                const std::string& title,
+                const std::string& xLegend,
+                const std::string& yLegend,
+                const std::string& terminalType = "png");
 
-  virtual ~GnuplotHelper ();
+  virtual ~GnuplotHelper();
 
   /**
    * \param outputFileNameWithoutExtension name of gnuplot related files to
@@ -89,11 +89,11 @@ public:
    * to generate the gnuplot named outputFileNameWithoutExtension +
    * ".sh".
    */
-  void ConfigurePlot (const std::string& outputFileNameWithoutExtension,
-                      const std::string& title,
-                      const std::string& xLegend,
-                      const std::string& yLegend,
-                      const std::string& terminalType = "png");
+  void ConfigurePlot(const std::string& outputFileNameWithoutExtension,
+                     const std::string& title,
+                     const std::string& xLegend,
+                     const std::string& yLegend,
+                     const std::string& terminalType = "png");
 
   /**
    * \param typeId the type ID for the probe used when it is created.
@@ -121,25 +121,25 @@ public:
    * then dataset titles like "bytes-0 0" or "bytes-12 9" will be
    * possible as labels for the datasets that are plotted.
    */
-  void PlotProbe (const std::string& typeId,
-                  const std::string& path,
-                  const std::string& probeTraceSource,
-                  const std::string& title,
-                  enum GnuplotAggregator::KeyLocation keyLocation = GnuplotAggregator::KEY_INSIDE);
+  void PlotProbe(const std::string& typeId,
+                 const std::string& path,
+                 const std::string& probeTraceSource,
+                 const std::string& title,
+                 enum GnuplotAggregator::KeyLocation keyLocation = GnuplotAggregator::KEY_INSIDE);
 
   /**
    * \param adaptorName the timeSeriesAdaptor's name.
    *
    * \brief Adds a time series adaptor to be used to make the plot.
    */
-  void AddTimeSeriesAdaptor (const std::string& adaptorName);
+  void AddTimeSeriesAdaptor(const std::string& adaptorName);
 
   /**
    * \param probeName the probe's name.
    * \return Ptr to probe
    * \brief Gets the specified probe.
    */
-  Ptr<Probe> GetProbe (std::string probeName) const;
+  Ptr<Probe> GetProbe(std::string probeName) const;
 
   /**
    * \return Ptr to GnuplotAggregator object
@@ -148,7 +148,7 @@ public:
    * This function is non-const because an aggregator may be lazily
    * created by this method.
    */
-  Ptr<GnuplotAggregator> GetAggregator ();
+  Ptr<GnuplotAggregator> GetAggregator();
 
 private:
   /**
@@ -158,12 +158,12 @@ private:
    *
    * \brief Adds a probe to be used to make the plot.
    */
-  void AddProbe (const std::string& typeId, const std::string& probeName, const std::string& path);
+  void AddProbe(const std::string& typeId, const std::string& probeName, const std::string& path);
 
   /**
    * \brief Constructs the aggregator.
    */
-  void ConstructAggregator ();
+  void ConstructAggregator();
 
   /**
    * \param typeId the type ID for the probe used when it is created.
@@ -175,11 +175,11 @@ private:
    *
    * \brief Connects the probe to the aggregator.
    */
-  void ConnectProbeToAggregator (const std::string& typeId,
-                                 const std::string& matchIdentifier,
-                                 const std::string& path,
-                                 const std::string& probeTraceSource,
-                                 const std::string& title);
+  void ConnectProbeToAggregator(const std::string& typeId,
+                                const std::string& matchIdentifier,
+                                const std::string& path,
+                                const std::string& probeTraceSource,
+                                const std::string& title);
 
   /// Used to create the probes and collectors as they are added.
   ObjectFactory m_factory;

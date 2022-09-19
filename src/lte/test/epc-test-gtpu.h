@@ -40,7 +40,7 @@ using namespace ns3;
 class EpsGtpuTestSuite : public TestSuite
 {
 public:
-  EpsGtpuTestSuite ();
+  EpsGtpuTestSuite();
 };
 
 /**
@@ -49,11 +49,11 @@ public:
 class EpsGtpuHeaderTestCase : public TestCase
 {
 public:
-  EpsGtpuHeaderTestCase ();
-  virtual ~EpsGtpuHeaderTestCase ();
+  EpsGtpuHeaderTestCase();
+  virtual ~EpsGtpuHeaderTestCase();
 
 private:
-  virtual void DoRun (void);
+  virtual void DoRun(void);
 };
 
 #endif /* EPC_TEST_GTPU_H */

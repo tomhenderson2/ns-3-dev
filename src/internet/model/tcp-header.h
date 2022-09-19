@@ -46,8 +46,8 @@ namespace ns3
 class TcpHeader : public Header
 {
 public:
-  TcpHeader ();
-  virtual ~TcpHeader ();
+  TcpHeader();
+  virtual ~TcpHeader();
 
   typedef std::list<Ptr<const TcpOption>> TcpOptionList; //!< List of TcpOption
 
@@ -58,7 +58,7 @@ public:
    * \param tc TCP header to print
    * \return The ostream passed as first argument
    */
-  friend std::ostream& operator<< (std::ostream& os, const TcpHeader& tc);
+  friend std::ostream& operator<<(std::ostream& os, const TcpHeader& tc);
 
   /**
    * \brief Converts an integer into a human readable list of Tcp flags
@@ -75,14 +75,14 @@ public:
    *
    * \return the generated string
    **/
-  static std::string FlagsToString (uint8_t flags, const std::string& delimiter = "|");
+  static std::string FlagsToString(uint8_t flags, const std::string& delimiter = "|");
 
   /**
    * \brief Enable checksum calculation for TCP
    *
    * \todo currently has no effect
    */
-  void EnableChecksums (void);
+  void EnableChecksums(void);
 
   // Setters
 
@@ -90,43 +90,43 @@ public:
    * \brief Set the source port
    * \param port The source port for this TcpHeader
    */
-  void SetSourcePort (uint16_t port);
+  void SetSourcePort(uint16_t port);
 
   /**
    * \brief Set the destination port
    * \param port the destination port for this TcpHeader
    */
-  void SetDestinationPort (uint16_t port);
+  void SetDestinationPort(uint16_t port);
 
   /**
    * \brief Set the sequence Number
    * \param sequenceNumber the sequence number for this TcpHeader
    */
-  void SetSequenceNumber (SequenceNumber32 sequenceNumber);
+  void SetSequenceNumber(SequenceNumber32 sequenceNumber);
 
   /**
    * \brief Set the ACK number
    * \param ackNumber the ACK number for this TcpHeader
    */
-  void SetAckNumber (SequenceNumber32 ackNumber);
+  void SetAckNumber(SequenceNumber32 ackNumber);
 
   /**
    * \brief Set flags of the header
    * \param flags the flags for this TcpHeader
    */
-  void SetFlags (uint8_t flags);
+  void SetFlags(uint8_t flags);
 
   /**
    * \brief Set the window size
    * \param windowSize the window size for this TcpHeader
    */
-  void SetWindowSize (uint16_t windowSize);
+  void SetWindowSize(uint16_t windowSize);
 
   /**
    * \brief Set the urgent pointer
    * \param urgentPointer the urgent pointer for this TcpHeader
    */
-  void SetUrgentPointer (uint16_t urgentPointer);
+  void SetUrgentPointer(uint16_t urgentPointer);
 
   // Getters
 
@@ -134,25 +134,25 @@ public:
    * \brief Get the source port
    * \return The source port for this TcpHeader
    */
-  uint16_t GetSourcePort () const;
+  uint16_t GetSourcePort() const;
 
   /**
    * \brief Get the destination port
    * \return the destination port for this TcpHeader
    */
-  uint16_t GetDestinationPort () const;
+  uint16_t GetDestinationPort() const;
 
   /**
    * \brief Get the sequence number
    * \return the sequence number for this TcpHeader
    */
-  SequenceNumber32 GetSequenceNumber () const;
+  SequenceNumber32 GetSequenceNumber() const;
 
   /**
    * \brief Get the ACK number
    * \return the ACK number for this TcpHeader
    */
-  SequenceNumber32 GetAckNumber () const;
+  SequenceNumber32 GetAckNumber() const;
 
   /**
    * \brief Get the length in words
@@ -162,64 +162,64 @@ public:
    *
    * \return the length of this TcpHeader
    */
-  uint8_t GetLength () const;
+  uint8_t GetLength() const;
 
   /**
    * \brief Get the flags
    * \return the flags for this TcpHeader
    */
-  uint8_t GetFlags () const;
+  uint8_t GetFlags() const;
 
   /**
    * \brief Get the window size
    * \return the window size for this TcpHeader
    */
-  uint16_t GetWindowSize () const;
+  uint16_t GetWindowSize() const;
 
   /**
    * \brief Get the urgent pointer
    * \return the urgent pointer for this TcpHeader
    */
-  uint16_t GetUrgentPointer () const;
+  uint16_t GetUrgentPointer() const;
 
   /**
    * \brief Get the option specified
    * \param kind the option to retrieve
    * \return Whether the header contains a specific kind of option, or 0
    */
-  Ptr<const TcpOption> GetOption (uint8_t kind) const;
+  Ptr<const TcpOption> GetOption(uint8_t kind) const;
 
   /**
    * \brief Get the list of option in this header
    * \return a const reference to the option list
    */
-  const TcpOptionList& GetOptionList (void) const;
+  const TcpOptionList& GetOptionList(void) const;
 
   /**
    * \brief Get the total length of appended options
    * \return the total length of options appended to this TcpHeader
    */
-  uint8_t GetOptionLength () const;
+  uint8_t GetOptionLength() const;
 
   /**
    * \brief Get maximum option length
    * \return the maximum option length
    */
-  uint8_t GetMaxOptionLength () const;
+  uint8_t GetMaxOptionLength() const;
 
   /**
    * \brief Check if the header has the option specified
    * \param kind Option to check for
    * \return true if the header has the option, false otherwise
    */
-  bool HasOption (uint8_t kind) const;
+  bool HasOption(uint8_t kind) const;
 
   /**
    * \brief Append an option to the TCP header
    * \param option The option to append
    * \return true if option has been appended, false otherwise
    */
-  bool AppendOption (Ptr<const TcpOption> option);
+  bool AppendOption(Ptr<const TcpOption> option);
 
   /**
    * \brief Initialize the TCP checksum.
@@ -235,8 +235,9 @@ public:
    *        IP packet.
    *
    */
-  void
-  InitializeChecksum (const Ipv4Address& source, const Ipv4Address& destination, uint8_t protocol);
+  void InitializeChecksum(const Ipv4Address& source,
+                          const Ipv4Address& destination,
+                          uint8_t protocol);
 
   /**
    * \brief Initialize the TCP checksum.
@@ -252,8 +253,9 @@ public:
    *        IP packet.
    *
    */
-  void
-  InitializeChecksum (const Ipv6Address& source, const Ipv6Address& destination, uint8_t protocol);
+  void InitializeChecksum(const Ipv6Address& source,
+                          const Ipv6Address& destination,
+                          uint8_t protocol);
 
   /**
    * \brief Initialize the TCP checksum.
@@ -269,7 +271,7 @@ public:
    *        IP packet.
    *
    */
-  void InitializeChecksum (const Address& source, const Address& destination, uint8_t protocol);
+  void InitializeChecksum(const Address& source, const Address& destination, uint8_t protocol);
 
   /**
    * \brief TCP flag field values
@@ -291,18 +293,18 @@ public:
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
-  virtual TypeId GetInstanceTypeId (void) const;
-  virtual void Print (std::ostream& os) const;
-  virtual uint32_t GetSerializedSize (void) const;
-  virtual void Serialize (Buffer::Iterator start) const;
-  virtual uint32_t Deserialize (Buffer::Iterator start);
+  static TypeId GetTypeId(void);
+  virtual TypeId GetInstanceTypeId(void) const;
+  virtual void Print(std::ostream& os) const;
+  virtual uint32_t GetSerializedSize(void) const;
+  virtual void Serialize(Buffer::Iterator start) const;
+  virtual uint32_t Deserialize(Buffer::Iterator start);
 
   /**
    * \brief Is the TCP checksum correct ?
    * \returns true if the checksum is correct, false otherwise.
    */
-  bool IsChecksumOk (void) const;
+  bool IsChecksumOk(void) const;
 
   /**
    * Comparison operator
@@ -310,7 +312,7 @@ public:
    * \param rhs right operand
    * \return true if the operands are equal
    */
-  friend bool operator== (const TcpHeader& lhs, const TcpHeader& rhs);
+  friend bool operator==(const TcpHeader& lhs, const TcpHeader& rhs);
 
 private:
   /**
@@ -318,7 +320,7 @@ private:
    * \param size packet size
    * \returns the checksum
    */
-  uint16_t CalculateHeaderChecksum (uint16_t size) const;
+  uint16_t CalculateHeaderChecksum(uint16_t size) const;
 
   /**
    * \brief Calculates the header length (in words)
@@ -328,7 +330,7 @@ private:
    *
    * \return header length in 4-byte words
    */
-  uint8_t CalculateHeaderLength () const;
+  uint8_t CalculateHeaderLength() const;
 
   uint16_t m_sourcePort;             //!< Source port
   uint16_t m_destinationPort;        //!< Destination port

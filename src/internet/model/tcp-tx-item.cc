@@ -21,81 +21,73 @@
 namespace ns3
 {
 
-void
-TcpTxItem::Print (std::ostream& os, Time::Unit unit /* = Time::S */) const
+void TcpTxItem::Print(std::ostream& os, Time::Unit unit /* = Time::S */) const
 {
   bool comma = false;
-  os << "[" << m_startSeq << ";" << m_startSeq + GetSeqSize () << "|" << GetSeqSize () << "]";
+  os << "[" << m_startSeq << ";" << m_startSeq + GetSeqSize() << "|" << GetSeqSize() << "]";
 
   if (m_lost)
-    {
-      os << "[lost]";
-      comma = true;
-    }
+  {
+    os << "[lost]";
+    comma = true;
+  }
   if (m_retrans)
-    {
-      if (comma)
-        {
-          os << ",";
-        }
-
-      os << "[retrans]";
-      comma = true;
-    }
-  if (m_sacked)
-    {
-      if (comma)
-        {
-          os << ",";
-        }
-      os << "[sacked]";
-      comma = true;
-    }
-  if (comma)
+  {
+    if (comma)
     {
       os << ",";
     }
-  os << "[" << m_lastSent.As (unit) << "]";
+
+    os << "[retrans]";
+    comma = true;
+  }
+  if (m_sacked)
+  {
+    if (comma)
+    {
+      os << ",";
+    }
+    os << "[sacked]";
+    comma = true;
+  }
+  if (comma)
+  {
+    os << ",";
+  }
+  os << "[" << m_lastSent.As(unit) << "]";
 }
 
-uint32_t
-TcpTxItem::GetSeqSize (void) const
+uint32_t TcpTxItem::GetSeqSize(void) const
 {
-  return m_packet && m_packet->GetSize () > 0 ? m_packet->GetSize () : 1;
+  return m_packet && m_packet->GetSize() > 0 ? m_packet->GetSize() : 1;
 }
 
-bool
-TcpTxItem::IsSacked (void) const
+bool TcpTxItem::IsSacked(void) const
 {
   return m_sacked;
 }
 
-bool
-TcpTxItem::IsRetrans (void) const
+bool TcpTxItem::IsRetrans(void) const
 {
   return m_retrans;
 }
 
-Ptr<Packet>
-TcpTxItem::GetPacketCopy (void) const
+Ptr<Packet> TcpTxItem::GetPacketCopy(void) const
 {
-  return m_packet->Copy ();
+  return m_packet->Copy();
 }
 
-Ptr<const Packet>
-TcpTxItem::GetPacket (void) const
+Ptr<const Packet> TcpTxItem::GetPacket(void) const
 {
   return m_packet;
 }
 
-const Time&
-TcpTxItem::GetLastSent (void) const
+const Time& TcpTxItem::GetLastSent(void) const
 {
   return m_lastSent;
 }
 
-TcpTxItem::RateInformation&
-TcpTxItem::GetRateInformation (void)
+TcpTxItem::RateInformation& TcpTxItem::GetRateInformation(void)
 {
   return m_rateInfo;
 }

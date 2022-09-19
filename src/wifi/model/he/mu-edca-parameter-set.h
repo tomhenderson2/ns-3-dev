@@ -38,19 +38,19 @@ namespace ns3
 class MuEdcaParameterSet : public WifiInformationElement
 {
 public:
-  MuEdcaParameterSet ();
+  MuEdcaParameterSet();
   /**
    * Return true if a valid MU EDCA Parameter Set is present in this object
    * \return true if a valid MU EDCA Parameter Set is present in this object
    */
-  bool IsPresent (void) const;
+  bool IsPresent(void) const;
 
   /**
    * Set the QoS Info field in the MuEdcaParameterSet information element.
    *
    * \param qosInfo the QoS Info field in the MuEdcaParameterSet information element
    */
-  void SetQosInfo (uint8_t qosInfo);
+  void SetQosInfo(uint8_t qosInfo);
   /**
    * Set the AIFSN subfield of the ACI/AIFSN field in the MU AC Parameter Record
    * field corresponding to the given AC Index (<i>aci</i>). Note that <i>aifsn</i>
@@ -59,7 +59,7 @@ public:
    * \param aci the AC Index
    * \param aifsn the value for the AIFSN subfield
    */
-  void SetMuAifsn (uint8_t aci, uint8_t aifsn);
+  void SetMuAifsn(uint8_t aci, uint8_t aifsn);
   /**
    * Set the ECWmin subfield of the ECWmin/ECWmax field in the MU AC Parameter Record
    * field corresponding to the given AC Index (<i>aci</i>). Note that <i>cwMin</i>
@@ -68,7 +68,7 @@ public:
    * \param aci the AC Index
    * \param cwMin the CWmin value encoded by the ECWmin field
    */
-  void SetMuCwMin (uint8_t aci, uint16_t cwMin);
+  void SetMuCwMin(uint8_t aci, uint16_t cwMin);
   /**
    * Set the ECWmax subfield of the ECWmin/ECWmax field in the MU AC Parameter Record
    * field corresponding to the given AC Index (<i>aci</i>). Note that <i>cwMax</i>
@@ -77,7 +77,7 @@ public:
    * \param aci the AC Index
    * \param cwMax the CWmax value encoded by the ECWmax field
    */
-  void SetMuCwMax (uint8_t aci, uint16_t cwMax);
+  void SetMuCwMax(uint8_t aci, uint16_t cwMax);
   /**
    * Set the MU EDCA Timer field in the MU AC Parameter Record field corresponding
    * to the given AC Index (<i>aci</i>). Note that <i>timer</i> must be an integer
@@ -89,14 +89,14 @@ public:
    * \param aci the AC Index
    * \param timer the value for the timer encoded by the MU EDCA Timer field
    */
-  void SetMuEdcaTimer (uint8_t aci, Time timer);
+  void SetMuEdcaTimer(uint8_t aci, Time timer);
 
   /**
    * Return the QoS Info field in the MuEdcaParameterSet information element.
    *
    * \return the QoS Info field in the MuEdcaParameterSet information element
    */
-  uint8_t GetQosInfo (void) const;
+  uint8_t GetQosInfo(void) const;
   /**
    * Get the AIFSN subfield of the ACI/AIFSN field in the MU AC Parameter Record
    * field corresponding to the given AC Index (<i>aci</i>).
@@ -104,7 +104,7 @@ public:
    * \param aci the AC Index
    * \return the value of the AIFSN subfield
    */
-  uint8_t GetMuAifsn (uint8_t aci) const;
+  uint8_t GetMuAifsn(uint8_t aci) const;
   /**
    * Get the CWmin value encoded by the ECWmin subfield of the ECWmin/ECWmax field
    * in the MU AC Parameter Record field corresponding to the given AC Index (<i>aci</i>).
@@ -112,7 +112,7 @@ public:
    * \param aci the AC Index
    * \return the CWmin value
    */
-  uint16_t GetMuCwMin (uint8_t aci) const;
+  uint16_t GetMuCwMin(uint8_t aci) const;
   /**
    * Get the CWmax value encoded by the ECWmax subfield of the ECWmin/ECWmax field
    * in the MU AC Parameter Record field corresponding to the given AC Index (<i>aci</i>).
@@ -120,7 +120,7 @@ public:
    * \param aci the AC Index
    * \return the CWmax value
    */
-  uint16_t GetMuCwMax (uint8_t aci) const;
+  uint16_t GetMuCwMax(uint8_t aci) const;
   /**
    * Get the MU EDCA Timer value encoded in the MU AC Parameter Record field corresponding
    * to the given AC Index (<i>aci</i>).
@@ -128,35 +128,35 @@ public:
    * \param aci the AC Index
    * \return the MU EDCA Timer value
    */
-  Time GetMuEdcaTimer (uint8_t aci) const;
+  Time GetMuEdcaTimer(uint8_t aci) const;
 
   /**
    * Get the wifi information element ID
    * \return the wifi information element ID
    */
-  WifiInformationElementId ElementId () const;
+  WifiInformationElementId ElementId() const;
   /**
    * Get the wifi information element ID extension
    * \return the wifi information element ID extension
    */
-  WifiInformationElementId ElementIdExt () const;
+  WifiInformationElementId ElementIdExt() const;
   /**
    * Get information field size function
    * \return the information field size
    */
-  uint8_t GetInformationFieldSize () const;
+  uint8_t GetInformationFieldSize() const;
   /**
    * Serialize information field function
    * \param start the iterator
    */
-  void SerializeInformationField (Buffer::Iterator start) const;
+  void SerializeInformationField(Buffer::Iterator start) const;
   /**
    * Deserialize information field function
    * \param start the iterator
    * \param length the length
    * \return the size
    */
-  uint8_t DeserializeInformationField (Buffer::Iterator start, uint8_t length);
+  uint8_t DeserializeInformationField(Buffer::Iterator start, uint8_t length);
 
   /**
    * This information element is a bit special in that it is only
@@ -168,13 +168,13 @@ public:
    *
    * \return an iterator
    */
-  Buffer::Iterator Serialize (Buffer::Iterator start) const;
+  Buffer::Iterator Serialize(Buffer::Iterator start) const;
   /**
    * Return the serialized size of this EDCA Parameter Set.
    *
    * \return the serialized size of this EDCA Parameter Set
    */
-  uint16_t GetSerializedSize () const;
+  uint16_t GetSerializedSize() const;
 
 private:
   /**

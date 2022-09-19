@@ -45,60 +45,60 @@ public:
    *
    * Creates a null header
    */
-  LteRlcHeader ();
-  ~LteRlcHeader ();
+  LteRlcHeader();
+  ~LteRlcHeader();
 
   /**
    * Set framing info
    *
    * \param framingInfo framing info
    */
-  void SetFramingInfo (uint8_t framingInfo);
+  void SetFramingInfo(uint8_t framingInfo);
   /**
    * Set sequence number
    *
    * \param sequenceNumber sequence number
    */
-  void SetSequenceNumber (SequenceNumber10 sequenceNumber);
+  void SetSequenceNumber(SequenceNumber10 sequenceNumber);
 
   /**
    * Get framing info
    *
    * \returns framing info
    */
-  uint8_t GetFramingInfo () const;
+  uint8_t GetFramingInfo() const;
   /**
    * Get sequence number
    *
    * \returns sequence number
    */
-  SequenceNumber10 GetSequenceNumber () const;
+  SequenceNumber10 GetSequenceNumber() const;
 
   /**
    * Push extension bit
    *
    * \param extensionBit the extension bit
    */
-  void PushExtensionBit (uint8_t extensionBit);
+  void PushExtensionBit(uint8_t extensionBit);
   /**
    * Push length indicator
    *
    * \param lengthIndicator the length indicator
    */
-  void PushLengthIndicator (uint16_t lengthIndicator);
+  void PushLengthIndicator(uint16_t lengthIndicator);
 
   /**
    * Pop extension bit
    *
    * \returns the extension bit
    */
-  uint8_t PopExtensionBit (void);
+  uint8_t PopExtensionBit(void);
   /**
    * Pop length indicator
    *
    * \returns the length indicator
    */
-  uint16_t PopLengthIndicator (void);
+  uint16_t PopLengthIndicator(void);
 
   /// ExtensionBit_t typedef
   typedef enum
@@ -125,12 +125,12 @@ public:
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
-  virtual TypeId GetInstanceTypeId (void) const;
-  virtual void Print (std::ostream& os) const;
-  virtual uint32_t GetSerializedSize (void) const;
-  virtual void Serialize (Buffer::Iterator start) const;
-  virtual uint32_t Deserialize (Buffer::Iterator start);
+  static TypeId GetTypeId(void);
+  virtual TypeId GetInstanceTypeId(void) const;
+  virtual void Print(std::ostream& os) const;
+  virtual uint32_t GetSerializedSize(void) const;
+  virtual void Serialize(Buffer::Iterator start) const;
+  virtual uint32_t Deserialize(Buffer::Iterator start);
 
 private:
   uint16_t m_headerLength;           ///< header length

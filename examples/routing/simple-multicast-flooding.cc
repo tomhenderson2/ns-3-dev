@@ -71,144 +71,142 @@ using namespace ns3;
  * flooding of packets from node A
  * across the illustrated topology.
  */
-int
-main (int argc, char* argv[])
+int main(int argc, char* argv[])
 {
   // multicast target
   const std::string targetAddr = "239.192.100.1";
-  Config::SetDefault ("ns3::Ipv4L3Protocol::EnableDuplicatePacketDetection", BooleanValue (true));
-  Config::SetDefault ("ns3::Ipv4L3Protocol::DuplicateExpire", TimeValue (Seconds (10)));
+  Config::SetDefault("ns3::Ipv4L3Protocol::EnableDuplicatePacketDetection", BooleanValue(true));
+  Config::SetDefault("ns3::Ipv4L3Protocol::DuplicateExpire", TimeValue(Seconds(10)));
 
   // Create topology
 
   // Create nodes
-  auto nodes = NodeContainer ();
-  nodes.Create (5);
+  auto nodes = NodeContainer();
+  nodes.Create(5);
 
   // Name nodes
-  Names::Add ("A", nodes.Get (0));
-  Names::Add ("B", nodes.Get (1));
-  Names::Add ("C", nodes.Get (2));
-  Names::Add ("D", nodes.Get (3));
-  Names::Add ("E", nodes.Get (4));
+  Names::Add("A", nodes.Get(0));
+  Names::Add("B", nodes.Get(1));
+  Names::Add("C", nodes.Get(2));
+  Names::Add("D", nodes.Get(3));
+  Names::Add("E", nodes.Get(4));
 
   SimpleNetDeviceHelper simplenet;
-  auto devices = simplenet.Install (nodes);
+  auto devices = simplenet.Install(nodes);
   // name devices
-  Names::Add ("A/dev", devices.Get (0));
-  Names::Add ("B/dev", devices.Get (1));
-  Names::Add ("C/dev", devices.Get (2));
-  Names::Add ("D/dev", devices.Get (3));
-  Names::Add ("E/dev", devices.Get (4));
+  Names::Add("A/dev", devices.Get(0));
+  Names::Add("B/dev", devices.Get(1));
+  Names::Add("C/dev", devices.Get(2));
+  Names::Add("D/dev", devices.Get(3));
+  Names::Add("E/dev", devices.Get(4));
 
   // setup static routes to facilitate multicast flood
   Ipv4ListRoutingHelper listRouting;
   Ipv4StaticRoutingHelper staticRouting;
-  listRouting.Add (staticRouting, 0);
+  listRouting.Add(staticRouting, 0);
 
   InternetStackHelper internet;
-  internet.SetIpv6StackInstall (false);
-  internet.SetIpv4ArpJitter (true);
-  internet.SetRoutingHelper (listRouting);
-  internet.Install (nodes);
+  internet.SetIpv6StackInstall(false);
+  internet.SetIpv4ArpJitter(true);
+  internet.SetRoutingHelper(listRouting);
+  internet.Install(nodes);
 
   Ipv4AddressHelper ipv4address;
-  ipv4address.SetBase ("10.0.0.0", "255.255.255.0");
-  ipv4address.Assign (devices);
+  ipv4address.SetBase("10.0.0.0", "255.255.255.0");
+  ipv4address.Assign(devices);
 
   // add static routes for each node / device
-  for (auto diter = devices.Begin (); diter != devices.End (); ++diter)
-    {
-      Ptr<Node> node = (*diter)->GetNode ();
+  for (auto diter = devices.Begin(); diter != devices.End(); ++diter)
+  {
+    Ptr<Node> node = (*diter)->GetNode();
 
-      if (Names::FindName (node) == "A")
-        {
-          // route for host
-          // Use host routing entry according to note in Ipv4StaticRouting::RouteOutput:
-          //// Note:  Multicast routes for outbound packets are stored in the
-          //// normal unicast table.  An implication of this is that it is not
-          //// possible to source multicast datagrams on multiple interfaces.
-          //// This is a well-known property of sockets implementation on
-          //// many Unix variants.
-          //// So, we just log it and fall through to LookupStatic ()
-          auto ipv4 = node->GetObject<Ipv4> ();
-          NS_ASSERT_MSG ((bool)ipv4,
-                         "Node " << Names::FindName (node) << " does not have Ipv4 aggregate");
-          auto routing = staticRouting.GetStaticRouting (ipv4);
-          routing->AddHostRouteTo (targetAddr.c_str (), ipv4->GetInterfaceForDevice (*diter), 0);
-        }
-      else
-        {
-          // route for forwarding
-          staticRouting.AddMulticastRoute (node,
-                                           Ipv4Address::GetAny (),
-                                           targetAddr.c_str (),
-                                           *diter,
-                                           NetDeviceContainer (*diter));
-        }
+    if (Names::FindName(node) == "A")
+    {
+      // route for host
+      // Use host routing entry according to note in Ipv4StaticRouting::RouteOutput:
+      //// Note:  Multicast routes for outbound packets are stored in the
+      //// normal unicast table.  An implication of this is that it is not
+      //// possible to source multicast datagrams on multiple interfaces.
+      //// This is a well-known property of sockets implementation on
+      //// many Unix variants.
+      //// So, we just log it and fall through to LookupStatic ()
+      auto ipv4 = node->GetObject<Ipv4>();
+      NS_ASSERT_MSG((bool)ipv4,
+                    "Node " << Names::FindName(node) << " does not have Ipv4 aggregate");
+      auto routing = staticRouting.GetStaticRouting(ipv4);
+      routing->AddHostRouteTo(targetAddr.c_str(), ipv4->GetInterfaceForDevice(*diter), 0);
     }
+    else
+    {
+      // route for forwarding
+      staticRouting.AddMulticastRoute(node,
+                                      Ipv4Address::GetAny(),
+                                      targetAddr.c_str(),
+                                      *diter,
+                                      NetDeviceContainer(*diter));
+    }
+  }
 
   // set the topology, by default fully-connected
-  auto channel = devices.Get (0)->GetChannel ();
-  auto simplechannel = channel->GetObject<SimpleChannel> ();
-  simplechannel->BlackList (Names::Find<SimpleNetDevice> ("A/dev"),
-                            Names::Find<SimpleNetDevice> ("D/dev"));
-  simplechannel->BlackList (Names::Find<SimpleNetDevice> ("D/dev"),
-                            Names::Find<SimpleNetDevice> ("A/dev"));
+  auto channel = devices.Get(0)->GetChannel();
+  auto simplechannel = channel->GetObject<SimpleChannel>();
+  simplechannel->BlackList(Names::Find<SimpleNetDevice>("A/dev"),
+                           Names::Find<SimpleNetDevice>("D/dev"));
+  simplechannel->BlackList(Names::Find<SimpleNetDevice>("D/dev"),
+                           Names::Find<SimpleNetDevice>("A/dev"));
 
-  simplechannel->BlackList (Names::Find<SimpleNetDevice> ("A/dev"),
-                            Names::Find<SimpleNetDevice> ("E/dev"));
-  simplechannel->BlackList (Names::Find<SimpleNetDevice> ("E/dev"),
-                            Names::Find<SimpleNetDevice> ("A/dev"));
+  simplechannel->BlackList(Names::Find<SimpleNetDevice>("A/dev"),
+                           Names::Find<SimpleNetDevice>("E/dev"));
+  simplechannel->BlackList(Names::Find<SimpleNetDevice>("E/dev"),
+                           Names::Find<SimpleNetDevice>("A/dev"));
 
-  simplechannel->BlackList (Names::Find<SimpleNetDevice> ("B/dev"),
-                            Names::Find<SimpleNetDevice> ("E/dev"));
-  simplechannel->BlackList (Names::Find<SimpleNetDevice> ("E/dev"),
-                            Names::Find<SimpleNetDevice> ("B/dev"));
+  simplechannel->BlackList(Names::Find<SimpleNetDevice>("B/dev"),
+                           Names::Find<SimpleNetDevice>("E/dev"));
+  simplechannel->BlackList(Names::Find<SimpleNetDevice>("E/dev"),
+                           Names::Find<SimpleNetDevice>("B/dev"));
 
-  simplechannel->BlackList (Names::Find<SimpleNetDevice> ("C/dev"),
-                            Names::Find<SimpleNetDevice> ("E/dev"));
-  simplechannel->BlackList (Names::Find<SimpleNetDevice> ("E/dev"),
-                            Names::Find<SimpleNetDevice> ("C/dev"));
+  simplechannel->BlackList(Names::Find<SimpleNetDevice>("C/dev"),
+                           Names::Find<SimpleNetDevice>("E/dev"));
+  simplechannel->BlackList(Names::Find<SimpleNetDevice>("E/dev"),
+                           Names::Find<SimpleNetDevice>("C/dev"));
   // ensure some time progress between re-transmissions
-  simplechannel->SetAttribute ("Delay", TimeValue (MilliSeconds (1)));
+  simplechannel->SetAttribute("Delay", TimeValue(MilliSeconds(1)));
 
   // sinks
-  PacketSinkHelper sinkHelper ("ns3::UdpSocketFactory",
-                               InetSocketAddress (Ipv4Address::GetAny (), 9));
-  auto sinks = sinkHelper.Install ("B");
-  sinks.Add (sinkHelper.Install ("C"));
-  sinks.Add (sinkHelper.Install ("D"));
-  sinks.Add (sinkHelper.Install ("E"));
-  sinks.Start (Seconds (1));
+  PacketSinkHelper sinkHelper("ns3::UdpSocketFactory", InetSocketAddress(Ipv4Address::GetAny(), 9));
+  auto sinks = sinkHelper.Install("B");
+  sinks.Add(sinkHelper.Install("C"));
+  sinks.Add(sinkHelper.Install("D"));
+  sinks.Add(sinkHelper.Install("E"));
+  sinks.Start(Seconds(1));
 
   // source
-  OnOffHelper onoffHelper ("ns3::UdpSocketFactory", InetSocketAddress (targetAddr.c_str (), 9));
-  onoffHelper.SetAttribute ("DataRate", DataRateValue (DataRate ("8Mbps")));
-  onoffHelper.SetAttribute ("MaxBytes", UintegerValue (10 * 1024));
-  auto source = onoffHelper.Install ("A");
-  source.Start (Seconds (1.1));
+  OnOffHelper onoffHelper("ns3::UdpSocketFactory", InetSocketAddress(targetAddr.c_str(), 9));
+  onoffHelper.SetAttribute("DataRate", DataRateValue(DataRate("8Mbps")));
+  onoffHelper.SetAttribute("MaxBytes", UintegerValue(10 * 1024));
+  auto source = onoffHelper.Install("A");
+  source.Start(Seconds(1.1));
 
   // pcap traces
-  for (auto end = nodes.End (), iter = nodes.Begin (); iter != end; ++iter)
-    {
-      internet.EnablePcapIpv4 ("smf-trace", (*iter)->GetId (), 1, false);
-    }
+  for (auto end = nodes.End(), iter = nodes.Begin(); iter != end; ++iter)
+  {
+    internet.EnablePcapIpv4("smf-trace", (*iter)->GetId(), 1, false);
+  }
 
   // run simulation
-  Simulator::Run ();
+  Simulator::Run();
 
   std::cout << "Node A sent " << 10 * 1024 << " bytes" << std::endl;
-  for (auto end = sinks.End (), iter = sinks.Begin (); iter != end; ++iter)
-    {
-      auto node = (*iter)->GetNode ();
-      auto sink = (*iter)->GetObject<PacketSink> ();
-      std::cout << "Node " << Names::FindName (node) << " received " << sink->GetTotalRx ()
-                << " bytes" << std::endl;
-    }
+  for (auto end = sinks.End(), iter = sinks.Begin(); iter != end; ++iter)
+  {
+    auto node = (*iter)->GetNode();
+    auto sink = (*iter)->GetObject<PacketSink>();
+    std::cout << "Node " << Names::FindName(node) << " received " << sink->GetTotalRx() << " bytes"
+              << std::endl;
+  }
 
-  Simulator::Destroy ();
+  Simulator::Destroy();
 
-  Names::Clear ();
+  Names::Clear();
   return 0;
 }

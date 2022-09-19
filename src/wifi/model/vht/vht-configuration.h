@@ -40,14 +40,14 @@ namespace ns3
 class VhtConfiguration : public Object
 {
 public:
-  VhtConfiguration ();
-  virtual ~VhtConfiguration ();
+  VhtConfiguration();
+  virtual ~VhtConfiguration();
 
   /**
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
   /**
    * Enable or disable 160 MHz operation support.
@@ -55,16 +55,16 @@ public:
    * \param enable true if 20 MHz, 40 MHz, 80 MHz and 160 MHz operation is to be supported,
    *               false if 20 MHz, 40 MHz and 80 MHz operation is to be supported
    */
-  void Set160MHzOperationSupported (bool enable);
+  void Set160MHzOperationSupported(bool enable);
   /**
    * \return true if 20 MHz, 40 MHz, 80 MHz and 160 MHz operation is supported,
    *         false if 20 MHz, 40 MHz and 80 MHz operation is supported
    */
-  bool Get160MHzOperationSupported (void) const;
+  bool Get160MHzOperationSupported(void) const;
 
-  using SecondaryCcaSensitivityThresholds
-      = std::tuple<double, double, double>; //!< Tuple identifying CCA sensitivity thresholds for
-                                            //!< secondary channels
+  using SecondaryCcaSensitivityThresholds =
+      std::tuple<double, double, double>; //!< Tuple identifying CCA sensitivity thresholds for
+                                          //!< secondary channels
 
   /**
    * Sets the CCA sensitivity thresholds for PPDUs that do not occupy the primary channel.
@@ -73,17 +73,17 @@ public:
    *
    * \param thresholds the CCA sensitivity thresholds
    */
-  void SetSecondaryCcaSensitivityThresholds (const SecondaryCcaSensitivityThresholds& thresholds);
+  void SetSecondaryCcaSensitivityThresholds(const SecondaryCcaSensitivityThresholds& thresholds);
   /**
    * \return the CCA sensitivity thresholds for PPDUs that do not occupy the primary channel
    */
-  SecondaryCcaSensitivityThresholds GetSecondaryCcaSensitivityThresholds (void) const;
+  SecondaryCcaSensitivityThresholds GetSecondaryCcaSensitivityThresholds(void) const;
 
   /**
    * \return the CCA sensitivity thresholds for PPDUs that do not occupy the primary channel,
    * indexed by signal bandwidth (MHz)
    */
-  const std::map<uint16_t, double>& GetSecondaryCcaSensitivityThresholdsPerBw (void) const;
+  const std::map<uint16_t, double>& GetSecondaryCcaSensitivityThresholdsPerBw(void) const;
 
 private:
   bool m_160MHzSupported; ///< whether 160 MHz operation is supported

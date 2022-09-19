@@ -55,9 +55,9 @@ public:
    *                     to connect all of the nodes together
    *                     in the grid
    */
-  PointToPointGridHelper (uint32_t nRows, uint32_t nCols, PointToPointHelper pointToPoint);
+  PointToPointGridHelper(uint32_t nRows, uint32_t nCols, PointToPointHelper pointToPoint);
 
-  ~PointToPointGridHelper ();
+  ~PointToPointGridHelper();
 
   /**
    * \param row the row address of the node desired
@@ -67,7 +67,7 @@ public:
    * \returns a pointer to the node specified by the
    *          (row, col) address
    */
-  Ptr<Node> GetNode (uint32_t row, uint32_t col);
+  Ptr<Node> GetNode(uint32_t row, uint32_t col);
 
   /**
    * This returns an Ipv4 address at the node specified by
@@ -85,7 +85,7 @@ public:
    * \returns Ipv4Address of one of the interfaces of the node
    *          specified by the (row, col) address
    */
-  Ipv4Address GetIpv4Address (uint32_t row, uint32_t col);
+  Ipv4Address GetIpv4Address(uint32_t row, uint32_t col);
 
   /**
    * This returns an Ipv6 address at the node specified by
@@ -103,13 +103,13 @@ public:
    * \returns Ipv6Address of one of the interfaces of the node
    *          specified by the (row, col) address
    */
-  Ipv6Address GetIpv6Address (uint32_t row, uint32_t col);
+  Ipv6Address GetIpv6Address(uint32_t row, uint32_t col);
 
   /**
    * \param stack an InternetStackHelper which is used to install
    *              on every node in the grid
    */
-  void InstallStack (InternetStackHelper stack);
+  void InstallStack(InternetStackHelper stack);
 
   /**
    * Assigns Ipv4 addresses to all the row and column interfaces
@@ -120,7 +120,7 @@ public:
    * \param colIp the Ipv4AddressHelper used to assign Ipv4 addresses
    *              to all of the column interfaces in the grid
    */
-  void AssignIpv4Addresses (Ipv4AddressHelper rowIp, Ipv4AddressHelper colIp);
+  void AssignIpv4Addresses(Ipv4AddressHelper rowIp, Ipv4AddressHelper colIp);
 
   /**
    * Assigns Ipv6 addresses to all the row and column interfaces
@@ -129,7 +129,7 @@ public:
    *                of the IPv6 Address
    * \param prefix the prefix length
    */
-  void AssignIpv6Addresses (Ipv6Address network, Ipv6Prefix prefix);
+  void AssignIpv6Addresses(Ipv6Address network, Ipv6Prefix prefix);
 
   /**
    * Sets up the node canvas locations for every node in the grid.
@@ -140,7 +140,7 @@ public:
    * \param lrx lower right x value
    * \param lry lower right y value
    */
-  void BoundingBox (double ulx, double uly, double lrx, double lry);
+  void BoundingBox(double ulx, double uly, double lrx, double lry);
 
 private:
   uint32_t m_xSize;                                     //!< X size of the grid (number of columns)

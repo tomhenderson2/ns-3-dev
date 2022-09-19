@@ -121,10 +121,10 @@ public:
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
-  ErrorModel ();
-  virtual ~ErrorModel ();
+  ErrorModel();
+  virtual ~ErrorModel();
 
   /**
    * Note:  Depending on the error model, this function may or may not
@@ -133,23 +133,23 @@ public:
    * \returns true if the Packet is to be considered as errored/corrupted
    * \param pkt Packet to apply error model to
    */
-  bool IsCorrupt (Ptr<Packet> pkt);
+  bool IsCorrupt(Ptr<Packet> pkt);
   /**
    * Reset any state associated with the error model
    */
-  void Reset (void);
+  void Reset(void);
   /**
    * Enable the error model
    */
-  void Enable (void);
+  void Enable(void);
   /**
    * Disable the error model
    */
-  void Disable (void);
+  void Disable(void);
   /**
    * \return true if error model is enabled; false otherwise
    */
-  bool IsEnabled (void) const;
+  bool IsEnabled(void) const;
 
 private:
   /**
@@ -157,11 +157,11 @@ private:
    * \param p the packet to corrupt
    * \returns true if the packet is corrupted
    */
-  virtual bool DoCorrupt (Ptr<Packet> p) = 0;
+  virtual bool DoCorrupt(Ptr<Packet> p) = 0;
   /**
    * Re-initialize any state
    */
-  virtual void DoReset (void) = 0;
+  virtual void DoReset(void) = 0;
 
   bool m_enable; //!< True if the error model is enabled
 };
@@ -188,10 +188,10 @@ public:
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
-  RateErrorModel ();
-  virtual ~RateErrorModel ();
+  RateErrorModel();
+  virtual ~RateErrorModel();
 
   /**
    * Error unit. The error model can be packet, Byte or bit based.
@@ -206,25 +206,25 @@ public:
   /**
    * \returns the ErrorUnit being used by the underlying model
    */
-  RateErrorModel::ErrorUnit GetUnit (void) const;
+  RateErrorModel::ErrorUnit GetUnit(void) const;
   /**
    * \param error_unit the ErrorUnit to be used by the underlying model
    */
-  void SetUnit (enum ErrorUnit error_unit);
+  void SetUnit(enum ErrorUnit error_unit);
 
   /**
    * \returns the error rate being applied by the model
    */
-  double GetRate (void) const;
+  double GetRate(void) const;
   /**
    * \param rate the error rate to be used by the model
    */
-  void SetRate (double rate);
+  void SetRate(double rate);
 
   /**
    * \param ranvar A random variable distribution to generate random variates
    */
-  void SetRandomVariable (Ptr<RandomVariableStream>);
+  void SetRandomVariable(Ptr<RandomVariableStream>);
 
   /**
    * Assign a fixed random variable stream number to the random variables
@@ -234,29 +234,29 @@ public:
    * \param stream first stream index to use
    * \return the number of stream indices assigned by this model
    */
-  int64_t AssignStreams (int64_t stream);
+  int64_t AssignStreams(int64_t stream);
 
 private:
-  virtual bool DoCorrupt (Ptr<Packet> p);
+  virtual bool DoCorrupt(Ptr<Packet> p);
   /**
    * Corrupt a packet (packet unit).
    * \param p the packet to corrupt
    * \returns true if the packet is corrupted
    */
-  virtual bool DoCorruptPkt (Ptr<Packet> p);
+  virtual bool DoCorruptPkt(Ptr<Packet> p);
   /**
    * Corrupt a packet (Byte unit).
    * \param p the packet to corrupt
    * \returns true if the packet is corrupted
    */
-  virtual bool DoCorruptByte (Ptr<Packet> p);
+  virtual bool DoCorruptByte(Ptr<Packet> p);
   /**
    * Corrupt a packet (bit unit).
    * \param p the packet to corrupt
    * \returns true if the packet is corrupted
    */
-  virtual bool DoCorruptBit (Ptr<Packet> p);
-  virtual void DoReset (void);
+  virtual bool DoCorruptBit(Ptr<Packet> p);
+  virtual void DoReset(void);
 
   enum ErrorUnit m_unit; //!< Error rate unit
   double m_rate;         //!< Error rate
@@ -303,29 +303,29 @@ public:
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
-  BurstErrorModel ();
-  virtual ~BurstErrorModel ();
+  BurstErrorModel();
+  virtual ~BurstErrorModel();
 
   /**
    * \returns the error rate being applied by the model
    */
-  double GetBurstRate (void) const;
+  double GetBurstRate(void) const;
   /**
    * \param rate the error rate to be used by the model
    */
-  void SetBurstRate (double rate);
+  void SetBurstRate(double rate);
 
   /**
    * \param ranVar A random variable distribution to generate random variates
    */
-  void SetRandomVariable (Ptr<RandomVariableStream> ranVar);
+  void SetRandomVariable(Ptr<RandomVariableStream> ranVar);
 
   /**
    * \param burstSz A random variable distribution to generate random burst size
    */
-  void SetRandomBurstSize (Ptr<RandomVariableStream> burstSz);
+  void SetRandomBurstSize(Ptr<RandomVariableStream> burstSz);
 
   /**
    * Assign a fixed random variable stream number to the random variables
@@ -335,11 +335,11 @@ public:
    * \param stream first stream index to use
    * \return the number of stream indices assigned by this model
    */
-  int64_t AssignStreams (int64_t stream);
+  int64_t AssignStreams(int64_t stream);
 
 private:
-  virtual bool DoCorrupt (Ptr<Packet> p);
-  virtual void DoReset (void);
+  virtual bool DoCorrupt(Ptr<Packet> p);
+  virtual void DoReset(void);
 
   double m_burstRate;                     //!< the burst error event
   Ptr<RandomVariableStream> m_burstStart; //!< the error decision variable
@@ -382,24 +382,24 @@ public:
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
-  ListErrorModel ();
-  virtual ~ListErrorModel ();
+  static TypeId GetTypeId(void);
+  ListErrorModel();
+  virtual ~ListErrorModel();
 
   /**
    * \return a copy of the underlying list
    */
-  std::list<uint32_t> GetList (void) const;
+  std::list<uint32_t> GetList(void) const;
   /**
    * \param packetlist The list of packet uids to error.
    *
    * This method overwrites any previously provided list.
    */
-  void SetList (const std::list<uint32_t>& packetlist);
+  void SetList(const std::list<uint32_t>& packetlist);
 
 private:
-  virtual bool DoCorrupt (Ptr<Packet> p);
-  virtual void DoReset (void);
+  virtual bool DoCorrupt(Ptr<Packet> p);
+  virtual void DoReset(void);
 
   /// Typedef: packet Uid list
   typedef std::list<uint32_t> PacketList;
@@ -428,24 +428,24 @@ public:
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
-  ReceiveListErrorModel ();
-  virtual ~ReceiveListErrorModel ();
+  static TypeId GetTypeId(void);
+  ReceiveListErrorModel();
+  virtual ~ReceiveListErrorModel();
 
   /**
    * \return a copy of the underlying list
    */
-  std::list<uint32_t> GetList (void) const;
+  std::list<uint32_t> GetList(void) const;
   /**
    * \param packetlist The list of packets to error.
    *
    * This method overwrites any previously provided list.
    */
-  void SetList (const std::list<uint32_t>& packetlist);
+  void SetList(const std::list<uint32_t>& packetlist);
 
 private:
-  virtual bool DoCorrupt (Ptr<Packet> p);
-  virtual void DoReset (void);
+  virtual bool DoCorrupt(Ptr<Packet> p);
+  virtual void DoReset(void);
 
   /// Typedef: packet sequence number list
   typedef std::list<uint32_t> PacketList;
@@ -466,14 +466,14 @@ public:
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
-  BinaryErrorModel ();
-  virtual ~BinaryErrorModel ();
+  BinaryErrorModel();
+  virtual ~BinaryErrorModel();
 
 private:
-  virtual bool DoCorrupt (Ptr<Packet> p);
-  virtual void DoReset (void);
+  virtual bool DoCorrupt(Ptr<Packet> p);
+  virtual void DoReset(void);
 
   uint8_t m_counter; //!< internal state counter.
 };

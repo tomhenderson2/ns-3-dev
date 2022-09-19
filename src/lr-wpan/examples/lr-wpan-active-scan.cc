@@ -54,92 +54,87 @@
 
 using namespace ns3;
 
-static void
-ScanConfirm (Ptr<LrWpanNetDevice> device, MlmeScanConfirmParams params)
+static void ScanConfirm(Ptr<LrWpanNetDevice> device, MlmeScanConfirmParams params)
 {
   if (params.m_status == MLMESCAN_SUCCESS)
+  {
+    std::cout << Simulator::Now().As(Time::S) << "| Active scan status SUCCESSFUL (Completed)"
+              << "\n";
+    if (params.m_panDescList.size() > 0)
     {
-      std::cout << Simulator::Now ().As (Time::S) << "| Active scan status SUCCESSFUL (Completed)"
-                << "\n";
-      if (params.m_panDescList.size () > 0)
-        {
-          std::cout << "Device [" << device->GetMac ()->GetShortAddress ()
-                    << "] found the following PANs:\n";
-          for (long unsigned int i = 0; i < params.m_panDescList.size (); i++)
-            {
-              std::cout << "PAN DESCRIPTOR " << i << ":\n"
-                        << "Pan Id: " << params.m_panDescList[i].m_coorPanId
-                        << "\nChannel: " << static_cast<uint32_t> (params.m_panDescList[i].m_logCh)
-                        << "\nLQI: "
-                        << static_cast<uint32_t> (params.m_panDescList[i].m_linkQuality)
-                        << "\nCoordinator Short Address: "
-                        << params.m_panDescList[i].m_coorShortAddr << "\n\n";
-            }
-        }
-      else
-        {
-          std::cout << "No PANs found (Could not find any beacons)\n";
-        }
+      std::cout << "Device [" << device->GetMac()->GetShortAddress()
+                << "] found the following PANs:\n";
+      for (long unsigned int i = 0; i < params.m_panDescList.size(); i++)
+      {
+        std::cout << "PAN DESCRIPTOR " << i << ":\n"
+                  << "Pan Id: " << params.m_panDescList[i].m_coorPanId
+                  << "\nChannel: " << static_cast<uint32_t>(params.m_panDescList[i].m_logCh)
+                  << "\nLQI: " << static_cast<uint32_t>(params.m_panDescList[i].m_linkQuality)
+                  << "\nCoordinator Short Address: " << params.m_panDescList[i].m_coorShortAddr
+                  << "\n\n";
+      }
     }
+    else
+    {
+      std::cout << "No PANs found (Could not find any beacons)\n";
+    }
+  }
   else
-    {
-      std::cout << "Something went wrong, scan could not be completed\n";
-    }
+  {
+    std::cout << "Something went wrong, scan could not be completed\n";
+  }
 }
 
-int
-main (int argc, char* argv[])
+int main(int argc, char* argv[])
 {
-  LogComponentEnableAll (LogLevel (LOG_PREFIX_TIME | LOG_PREFIX_FUNC));
+  LogComponentEnableAll(LogLevel(LOG_PREFIX_TIME | LOG_PREFIX_FUNC));
 
   // Create 2 PAN coordinator nodes, and 1 end device
-  Ptr<Node> coord1 = CreateObject<Node> ();
-  Ptr<Node> endNode = CreateObject<Node> ();
-  Ptr<Node> coord2 = CreateObject<Node> ();
+  Ptr<Node> coord1 = CreateObject<Node>();
+  Ptr<Node> endNode = CreateObject<Node>();
+  Ptr<Node> coord2 = CreateObject<Node>();
 
-  Ptr<LrWpanNetDevice> coord1NetDevice = CreateObject<LrWpanNetDevice> ();
-  Ptr<LrWpanNetDevice> endNodeNetDevice = CreateObject<LrWpanNetDevice> ();
-  Ptr<LrWpanNetDevice> coord2NetDevice = CreateObject<LrWpanNetDevice> ();
+  Ptr<LrWpanNetDevice> coord1NetDevice = CreateObject<LrWpanNetDevice>();
+  Ptr<LrWpanNetDevice> endNodeNetDevice = CreateObject<LrWpanNetDevice>();
+  Ptr<LrWpanNetDevice> coord2NetDevice = CreateObject<LrWpanNetDevice>();
 
-  coord1NetDevice->SetAddress (Mac16Address ("00:01"));
-  endNodeNetDevice->SetAddress (Mac16Address ("00:02"));
-  coord2NetDevice->SetAddress (Mac16Address ("00:03"));
+  coord1NetDevice->SetAddress(Mac16Address("00:01"));
+  endNodeNetDevice->SetAddress(Mac16Address("00:02"));
+  coord2NetDevice->SetAddress(Mac16Address("00:03"));
 
   // Configure Spectrum channel
-  Ptr<SingleModelSpectrumChannel> channel = CreateObject<SingleModelSpectrumChannel> ();
-  Ptr<LogDistancePropagationLossModel> propModel = CreateObject<LogDistancePropagationLossModel> ();
-  Ptr<ConstantSpeedPropagationDelayModel> delayModel
-      = CreateObject<ConstantSpeedPropagationDelayModel> ();
-  channel->AddPropagationLossModel (propModel);
-  channel->SetPropagationDelayModel (delayModel);
+  Ptr<SingleModelSpectrumChannel> channel = CreateObject<SingleModelSpectrumChannel>();
+  Ptr<LogDistancePropagationLossModel> propModel = CreateObject<LogDistancePropagationLossModel>();
+  Ptr<ConstantSpeedPropagationDelayModel> delayModel =
+      CreateObject<ConstantSpeedPropagationDelayModel>();
+  channel->AddPropagationLossModel(propModel);
+  channel->SetPropagationDelayModel(delayModel);
 
-  coord1NetDevice->SetChannel (channel);
-  endNodeNetDevice->SetChannel (channel);
-  coord2NetDevice->SetChannel (channel);
+  coord1NetDevice->SetChannel(channel);
+  endNodeNetDevice->SetChannel(channel);
+  coord2NetDevice->SetChannel(channel);
 
-  coord1->AddDevice (coord1NetDevice);
-  endNode->AddDevice (endNodeNetDevice);
-  coord2->AddDevice (coord2NetDevice);
+  coord1->AddDevice(coord1NetDevice);
+  endNode->AddDevice(endNodeNetDevice);
+  coord2->AddDevice(coord2NetDevice);
 
   // Mobility
-  Ptr<ConstantPositionMobilityModel> coord1Mobility
-      = CreateObject<ConstantPositionMobilityModel> ();
-  coord1Mobility->SetPosition (Vector (0, 0, 0));
-  coord1NetDevice->GetPhy ()->SetMobility (coord1Mobility);
+  Ptr<ConstantPositionMobilityModel> coord1Mobility = CreateObject<ConstantPositionMobilityModel>();
+  coord1Mobility->SetPosition(Vector(0, 0, 0));
+  coord1NetDevice->GetPhy()->SetMobility(coord1Mobility);
 
-  Ptr<ConstantPositionMobilityModel> endNodeMobility
-      = CreateObject<ConstantPositionMobilityModel> ();
-  endNodeMobility->SetPosition (Vector (100, 0, 0));
-  endNodeNetDevice->GetPhy ()->SetMobility (endNodeMobility);
+  Ptr<ConstantPositionMobilityModel> endNodeMobility =
+      CreateObject<ConstantPositionMobilityModel>();
+  endNodeMobility->SetPosition(Vector(100, 0, 0));
+  endNodeNetDevice->GetPhy()->SetMobility(endNodeMobility);
 
-  Ptr<ConstantPositionMobilityModel> coord2Mobility
-      = CreateObject<ConstantPositionMobilityModel> ();
-  coord2Mobility->SetPosition (Vector (206, 0, 0));
-  coord2NetDevice->GetPhy ()->SetMobility (coord2Mobility);
+  Ptr<ConstantPositionMobilityModel> coord2Mobility = CreateObject<ConstantPositionMobilityModel>();
+  coord2Mobility->SetPosition(Vector(206, 0, 0));
+  coord2NetDevice->GetPhy()->SetMobility(coord2Mobility);
 
   // MAC layer Callbacks hooks
-  endNodeNetDevice->GetMac ()->SetMlmeScanConfirmCallback (
-      MakeBoundCallback (&ScanConfirm, endNodeNetDevice));
+  endNodeNetDevice->GetMac()->SetMlmeScanConfirmCallback(
+      MakeBoundCallback(&ScanConfirm, endNodeNetDevice));
 
   /////////////////
   // ACTIVE SCAN //
@@ -153,11 +148,11 @@ main (int argc, char* argv[])
   params.m_bcnOrd = 15;
   params.m_sfrmOrd = 15;
   params.m_logCh = 12;
-  Simulator::ScheduleWithContext (1,
-                                  Seconds (2.0),
-                                  &LrWpanMac::MlmeStartRequest,
-                                  coord1NetDevice->GetMac (),
-                                  params);
+  Simulator::ScheduleWithContext(1,
+                                 Seconds(2.0),
+                                 &LrWpanMac::MlmeStartRequest,
+                                 coord1NetDevice->GetMac(),
+                                 params);
 
   // PAN coordinator N2 (PAN 7) is set to channel 14 in non-beacon mode but answer to beacon
   // requests.
@@ -167,11 +162,11 @@ main (int argc, char* argv[])
   params2.m_bcnOrd = 15;
   params2.m_sfrmOrd = 15;
   params2.m_logCh = 14;
-  Simulator::ScheduleWithContext (2,
-                                  Seconds (2.0),
-                                  &LrWpanMac::MlmeStartRequest,
-                                  coord2NetDevice->GetMac (),
-                                  params2);
+  Simulator::ScheduleWithContext(2,
+                                 Seconds(2.0),
+                                 &LrWpanMac::MlmeStartRequest,
+                                 coord2NetDevice->GetMac(),
+                                 params2);
 
   // End device N1 broadcast a single BEACON REQUEST for each channel (11, 12, 13, and 14).
   // If a coordinator is present and in range, it will respond with a beacon broadcast.
@@ -184,15 +179,15 @@ main (int argc, char* argv[])
   scanParams.m_scanChannels = 0x7800;
   scanParams.m_scanDuration = 14;
   scanParams.m_scanType = MLMESCAN_ACTIVE;
-  Simulator::ScheduleWithContext (1,
-                                  Seconds (3.0),
-                                  &LrWpanMac::MlmeScanRequest,
-                                  endNodeNetDevice->GetMac (),
-                                  scanParams);
+  Simulator::ScheduleWithContext(1,
+                                 Seconds(3.0),
+                                 &LrWpanMac::MlmeScanRequest,
+                                 endNodeNetDevice->GetMac(),
+                                 scanParams);
 
-  Simulator::Stop (Seconds (2000));
-  Simulator::Run ();
+  Simulator::Stop(Seconds(2000));
+  Simulator::Run();
 
-  Simulator::Destroy ();
+  Simulator::Destroy();
   return 0;
 }

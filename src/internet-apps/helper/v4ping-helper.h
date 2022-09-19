@@ -44,7 +44,7 @@ public:
    *
    * \param remote The address which should be pinged
    */
-  V4PingHelper (Ipv4Address remote);
+  V4PingHelper(Ipv4Address remote);
 
   /**
    * Install a Ping application on each Node in the provided NodeContainer.
@@ -54,7 +54,7 @@ public:
    *
    * \returns A list of Ping applications, one for each input node
    */
-  ApplicationContainer Install (NodeContainer nodes) const;
+  ApplicationContainer Install(NodeContainer nodes) const;
 
   /**
    * Install a Ping application on the provided Node.  The Node is specified
@@ -64,7 +64,7 @@ public:
    *
    * \returns An ApplicationContainer holding the Ping application created.
    */
-  ApplicationContainer Install (Ptr<Node> node) const;
+  ApplicationContainer Install(Ptr<Node> node) const;
 
   /**
    * Install a Ping application on the provided Node.  The Node is specified
@@ -75,14 +75,14 @@ public:
    *
    * \returns An ApplicationContainer holding the Ping application created.
    */
-  ApplicationContainer Install (std::string nodeName) const;
+  ApplicationContainer Install(std::string nodeName) const;
 
   /**
    * \brief Configure ping applications attribute
    * \param name   attribute's name
    * \param value  attribute's value
    */
-  void SetAttribute (std::string name, const AttributeValue& value);
+  void SetAttribute(std::string name, const AttributeValue& value);
 
 private:
   /**
@@ -90,7 +90,7 @@ private:
    * \param node the node
    * \returns a Smart pointer to the installed application
    */
-  Ptr<Application> InstallPriv (Ptr<Node> node) const;
+  Ptr<Application> InstallPriv(Ptr<Node> node) const;
   /// Object factory
   ObjectFactory m_factory;
 };

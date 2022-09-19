@@ -62,9 +62,9 @@ public:
    * Register this type with the TypeId system.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
-  HierarchicalMobilityModel ();
+  HierarchicalMobilityModel();
 
   /**
    * \return the child mobility model.
@@ -72,7 +72,7 @@ public:
    * Calling GetPosition() on the model returned by this method allows
    * one to access the position of the child relative to its parent.
    */
-  Ptr<MobilityModel> GetChild (void) const;
+  Ptr<MobilityModel> GetChild(void) const;
   /**
    * \return the parent mobility model.
    *
@@ -80,7 +80,7 @@ public:
    * one to access the position of the parent alone, which is used
    * as the reference position to which the child position is added.
    */
-  Ptr<MobilityModel> GetParent (void) const;
+  Ptr<MobilityModel> GetParent(void) const;
   /**
    * Sets the child mobility model to a new one, possibly replacing
    * an existing one.  If the child model is being replaced,
@@ -89,7 +89,7 @@ public:
    * position is preserved by this operation.
    * \param model new mobility model child
    */
-  void SetChild (Ptr<MobilityModel> model);
+  void SetChild(Ptr<MobilityModel> model);
   /**
    * Sets the parent mobility model to a new one, possibly replacing
    * an existing one.  If the parent model is being replaced,
@@ -98,25 +98,25 @@ public:
    * across changes to the parent model.
    * \param model new mobility model parent
    */
-  void SetParent (Ptr<MobilityModel> model);
+  void SetParent(Ptr<MobilityModel> model);
 
 private:
-  virtual Vector DoGetPosition (void) const;
-  virtual void DoSetPosition (const Vector& position);
-  virtual Vector DoGetVelocity (void) const;
-  virtual void DoInitialize (void);
-  virtual int64_t DoAssignStreams (int64_t);
+  virtual Vector DoGetPosition(void) const;
+  virtual void DoSetPosition(const Vector& position);
+  virtual Vector DoGetVelocity(void) const;
+  virtual void DoInitialize(void);
+  virtual int64_t DoAssignStreams(int64_t);
 
   /**
    * Callback for when parent mobility model course change occurs
    * \param model mobility mode (unused)
    */
-  void ParentChanged (Ptr<const MobilityModel> model);
+  void ParentChanged(Ptr<const MobilityModel> model);
   /**
    * Callback for when child mobility model course change occurs
    * \param model mobility mode (unused)
    */
-  void ChildChanged (Ptr<const MobilityModel> model);
+  void ChildChanged(Ptr<const MobilityModel> model);
 
   Ptr<MobilityModel> m_child;  //!< pointer to child mobility model
   Ptr<MobilityModel> m_parent; //!< pointer to parent mobility model

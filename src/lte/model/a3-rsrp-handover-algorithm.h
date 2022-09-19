@@ -66,30 +66,30 @@ class A3RsrpHandoverAlgorithm : public LteHandoverAlgorithm
 {
 public:
   /// Creates a strongest cell handover algorithm instance.
-  A3RsrpHandoverAlgorithm ();
+  A3RsrpHandoverAlgorithm();
 
-  virtual ~A3RsrpHandoverAlgorithm ();
+  virtual ~A3RsrpHandoverAlgorithm();
 
   /**
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId ();
+  static TypeId GetTypeId();
 
   // inherited from LteHandoverAlgorithm
-  virtual void SetLteHandoverManagementSapUser (LteHandoverManagementSapUser* s);
-  virtual LteHandoverManagementSapProvider* GetLteHandoverManagementSapProvider ();
+  virtual void SetLteHandoverManagementSapUser(LteHandoverManagementSapUser* s);
+  virtual LteHandoverManagementSapProvider* GetLteHandoverManagementSapProvider();
 
   /// let the forwarder class access the protected and private members
   friend class MemberLteHandoverManagementSapProvider<A3RsrpHandoverAlgorithm>;
 
 protected:
   // inherited from Object
-  virtual void DoInitialize ();
-  virtual void DoDispose ();
+  virtual void DoInitialize();
+  virtual void DoDispose();
 
   // inherited from LteHandoverAlgorithm as a Handover Management SAP implementation
-  void DoReportUeMeas (uint16_t rnti, LteRrcSap::MeasResults measResults);
+  void DoReportUeMeas(uint16_t rnti, LteRrcSap::MeasResults measResults);
 
 private:
   /**
@@ -99,7 +99,7 @@ private:
    * \param cellId The cell ID of the neighbour cell.
    * \return True if the cell is a valid destination for handover.
    */
-  bool IsValidNeighbour (uint16_t cellId);
+  bool IsValidNeighbour(uint16_t cellId);
 
   /// The expected measurement identity for A3 measurements.
   std::vector<uint8_t> m_measIds;

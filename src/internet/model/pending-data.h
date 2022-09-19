@@ -42,7 +42,7 @@ class Packet;
 class PendingData
 {
 public:
-  PendingData ();
+  PendingData();
   /**
    * Constructor
    * \param s size
@@ -50,26 +50,25 @@ public:
    * \param msg message size
    * \param resp response size
    */
-  PendingData (uint32_t s, uint8_t* d = NULL, uint32_t msg = 0, uint32_t resp = 0);
+  PendingData(uint32_t s, uint8_t* d = NULL, uint32_t msg = 0, uint32_t resp = 0);
   /**
    * Constructor from string
    * \param s string
    */
-  PendingData (const std::string& s); // Construct from string
+  PendingData(const std::string& s); // Construct from string
 
   /**
    * Copy constructor
    * \param o object to copy
    */
-  PendingData (const PendingData& o); // Copy constructor
-  virtual ~PendingData ();            // Destructor
+  PendingData(const PendingData& o); // Copy constructor
+  virtual ~PendingData();            // Destructor
 
   /**
    * Returns the size of the pending data
    * \returns size of pending data
    */
-  uint32_t
-  Size () const
+  uint32_t Size() const
   {
     return size;
   }
@@ -77,19 +76,19 @@ public:
   /**
    * \brief Remove all associated data
    */
-  virtual void Clear ();
+  virtual void Clear();
 
   /**
    * \brief Add some data to end
    * \param s the data size.
    * \param d the data to store.
    */
-  virtual void Add (uint32_t s, const uint8_t* d = 0); //
+  virtual void Add(uint32_t s, const uint8_t* d = 0); //
   /**
    * \brief Add some data to end
    * \param p packet containing the data.
    */
-  virtual void Add (Ptr<Packet> p);
+  virtual void Add(Ptr<Packet> p);
   /**
    * This method returns the number of bytes in the PendingData buffer
    * beyond the sequence number specified by seqOffset.
@@ -109,14 +108,13 @@ public:
    * \param seqFront sequence number of assumed first byte in the PendingData
    * \param seqOffset sequence number of offset
    */
-  virtual uint32_t SizeFromSeq (const SequenceNumber32& seqFront,
-                                const SequenceNumber32& seqOffset);
+  virtual uint32_t SizeFromSeq(const SequenceNumber32& seqFront, const SequenceNumber32& seqOffset);
   // Inquire available data from offset
   /**
    * \return number of bytes in the data buffer beyond the offset specified
    * \param offset offset (from zero)
    */
-  virtual uint32_t SizeFromOffset (uint32_t offset);
+  virtual uint32_t SizeFromOffset(uint32_t offset);
   // Available size from sequence difference
   /**
    * Subtracts seqFront from seqOffset after enforcing seqFront is less
@@ -126,8 +124,8 @@ public:
    * \param seqOffset higher sequence number
    * \return seqOffset-seqFront
    */
-  virtual uint32_t OffsetFromSeq (const SequenceNumber32& seqFront,
-                                  const SequenceNumber32& seqOffset);
+  virtual uint32_t OffsetFromSeq(const SequenceNumber32& seqFront,
+                                 const SequenceNumber32& seqOffset);
 
   /**
    * \brief Copy data starting from a give offset
@@ -135,7 +133,7 @@ public:
    * \param o offset
    * \returns a packet containing the requested data
    */
-  virtual Ptr<Packet> CopyFromOffset (uint32_t s, uint32_t o); // Size, offset, ret packet
+  virtual Ptr<Packet> CopyFromOffset(uint32_t s, uint32_t o); // Size, offset, ret packet
   /**
    * \brief Copy data starting from a give offset
    * \param s size of data to copy
@@ -145,8 +143,7 @@ public:
    * \see PendingData::OffsetFromSeq()
    * \returns a packet containing the requested data
    */
-  virtual Ptr<Packet>
-  CopyFromSeq (uint32_t s, const SequenceNumber32& f, const SequenceNumber32& o);
+  virtual Ptr<Packet> CopyFromSeq(uint32_t s, const SequenceNumber32& f, const SequenceNumber32& o);
   /**
    * Permits object to clear any pending data between seqFront and
    * seqOffset - 1).  Callers should check the return value to determine
@@ -156,14 +153,13 @@ public:
    * \param seqOffset first sequence number in buffer that should be retained
    * \return number of bytes from the front that were removed from the buffer
    */
-  virtual uint32_t RemoveToSeq (const SequenceNumber32& seqFront,
-                                const SequenceNumber32& seqOffset);
+  virtual uint32_t RemoveToSeq(const SequenceNumber32& seqFront, const SequenceNumber32& seqOffset);
 
   /**
    * \brief Create a copy of self
    * \returns copy of pending data
    */
-  PendingData* Copy () const;
+  PendingData* Copy() const;
   /**
    * \brief Create a copy of self with new size
    *
@@ -171,7 +167,7 @@ public:
    * \param s new size
    * \returns copy of pending data
    */
-  PendingData* CopyS (uint32_t s); // Copy
+  PendingData* CopyS(uint32_t s); // Copy
   /**
    * \brief Create a copy of self with new size, new data
    *
@@ -180,7 +176,7 @@ public:
    * \param d new data
    * \returns copy of pending data
    */
-  PendingData* CopySD (uint32_t s, uint8_t* d);
+  PendingData* CopySD(uint32_t s, uint8_t* d);
 
 public:
   uint32_t size;                 //!< Number of data bytes

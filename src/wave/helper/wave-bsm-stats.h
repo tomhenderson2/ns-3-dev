@@ -54,24 +54,24 @@ public:
   /**
    * \brief Constructor
    */
-  WaveBsmStats ();
+  WaveBsmStats();
 
   /**
    * Register this type.
    * \return The TypeId.
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
   /**
    * \brief Increments the count of transmitted packets
    */
-  void IncTxPktCount ();
+  void IncTxPktCount();
 
   /**
    * \brief Returns the count of transmitted packets
    * \return count of packets transmitted
    */
-  int GetTxPktCount ();
+  int GetTxPktCount();
 
   /*
    * Note:
@@ -108,13 +108,13 @@ public:
    * or receiver power thresholds).
    * \param index index for statistics
    */
-  void IncExpectedRxPktCount (int index);
+  void IncExpectedRxPktCount(int index);
 
   /**
    * \brief Increments the count of actual packets received
    * (regardless of coverage area).
    */
-  void IncRxPktCount ();
+  void IncRxPktCount();
 
   /**
    * \brief Increments the count of actual packets received within
@@ -124,74 +124,74 @@ public:
    * that are actually received within the (circular) coverage area.
    * \param index index for statistics
    */
-  void IncRxPktInRangeCount (int index);
+  void IncRxPktInRangeCount(int index);
 
   /**
    * \brief Returns the count of packets received
    * \return the count of packets received
    */
-  int GetRxPktCount ();
+  int GetRxPktCount();
 
   /**
    * \brief Returns the count of expected packets received within range(index)
    * \param index index for statistics
    * \return the count of expected packets received within range(index)
    */
-  int GetExpectedRxPktCount (int index);
+  int GetExpectedRxPktCount(int index);
 
   /**
    * \brief Increments the count of actual packets received within range(index)
    * \param index index for statistics
    * \return the count of actual packets received within range(index)
    */
-  int GetRxPktInRangeCount (int index);
+  int GetRxPktInRangeCount(int index);
 
   /**
    * \brief Sets the count of packets expected to received
    * \param index index for statistics
    * \param count the count of packets
    */
-  void SetExpectedRxPktCount (int index, int count);
+  void SetExpectedRxPktCount(int index, int count);
 
   /**
    * \brief Sets the count of packets within range that are received
    * \param index index for statistics
    * \param count the count of packets
    */
-  void SetRxPktInRangeCount (int index, int count);
+  void SetRxPktInRangeCount(int index, int count);
 
   /**
    * \brief Resets the count of total packets
    * expected and/or within range(index) that are received
    * \param index index for statistics
    */
-  void ResetTotalRxPktCounts (int index);
+  void ResetTotalRxPktCounts(int index);
 
   /**
    * \brief Sets the count of packets transmitted
    * \param count the count of packets transmitted
    */
-  void SetTxPktCount (int count);
+  void SetTxPktCount(int count);
 
   /**
    * \brief Sets the count of packets received
    * \param count the count of packets received
    */
-  void SetRxPktCount (int count);
+  void SetRxPktCount(int count);
 
   /**
    * \brief Increments the count of (application data) bytes transmitted
    * not including MAC/PHY overhead
    * \param bytes the bytes of application-data transmitted
    */
-  void IncTxByteCount (int bytes);
+  void IncTxByteCount(int bytes);
 
   /**
    * \brief Returns the count of (application data) bytes transmitted
    * not include MAC/PHY overhead
    * \return number of bytes of application-data transmitted
    */
-  int GetTxByteCount ();
+  int GetTxByteCount();
 
   /**
    * \brief Returns the BSM Packet Delivery Ratio (PDR)
@@ -200,7 +200,7 @@ public:
    * \param index index for statistics
    * \return the packet delivery ratio (PDR) of BSMs.
    */
-  double GetBsmPdr (int index);
+  double GetBsmPdr(int index);
 
   /**
    * \brief Returns the cumulative BSM Packet Delivery Ratio (PDR)
@@ -209,19 +209,19 @@ public:
    * \param index index for statistics
    * \return the packet delivery ratio (PDR) of BSMs.
    */
-  double GetCumulativeBsmPdr (int index);
+  double GetCumulativeBsmPdr(int index);
 
   /**
    * \brief Enables/disables logging
    * \param log
    */
-  void SetLogging (int log);
+  void SetLogging(int log);
 
   /**
    * \brief Gets logging state
    * \return logging state
    */
-  int GetLogging ();
+  int GetLogging();
 
 private:
   int m_wavePktSendCount;                            ///< packet sent count

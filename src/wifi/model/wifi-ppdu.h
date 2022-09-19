@@ -62,10 +62,10 @@ public:
    * \param txCenterFreq the center frequency (MHz) that was used for this PPDU
    * \param uid the unique ID of this PPDU
    */
-  WifiPpdu (Ptr<const WifiPsdu> psdu,
-            const WifiTxVector& txVector,
-            uint16_t txCenterFreq,
-            uint64_t uid = UINT64_MAX);
+  WifiPpdu(Ptr<const WifiPsdu> psdu,
+           const WifiTxVector& txVector,
+           uint16_t txCenterFreq,
+           uint64_t uid = UINT64_MAX);
   /**
    * Create a PPDU storing a map of PSDUs.
    *
@@ -74,45 +74,45 @@ public:
    * \param txCenterFreq the center frequency (MHz) that was used for this PPDU
    * \param uid the unique ID of this PPDU
    */
-  WifiPpdu (const WifiConstPsduMap& psdus,
-            const WifiTxVector& txVector,
-            uint16_t txCenterFreq,
-            uint64_t uid);
+  WifiPpdu(const WifiConstPsduMap& psdus,
+           const WifiTxVector& txVector,
+           uint16_t txCenterFreq,
+           uint64_t uid);
   /**
    * Destructor for WifiPpdu.
    */
-  virtual ~WifiPpdu ();
+  virtual ~WifiPpdu();
 
   /**
    * Get the TXVECTOR used to send the PPDU.
    *
    * \return the TXVECTOR of the PPDU.
    */
-  WifiTxVector GetTxVector (void) const;
+  WifiTxVector GetTxVector(void) const;
 
   /**
    * Get the payload of the PPDU.
    *
    * \return the PSDU
    */
-  Ptr<const WifiPsdu> GetPsdu (void) const;
+  Ptr<const WifiPsdu> GetPsdu(void) const;
 
   /**
    * \return c\ true if the PPDU's transmission was aborted due to transmitter switch off
    */
-  bool IsTruncatedTx (void) const;
+  bool IsTruncatedTx(void) const;
 
   /**
    * Indicate that the PPDU's transmission was aborted due to transmitter switch off.
    */
-  void SetTruncatedTx (void);
+  void SetTruncatedTx(void);
 
   /**
    * Get the total transmission duration of the PPDU.
    *
    * \return the transmission duration of the PPDU
    */
-  virtual Time GetTxDuration (void) const;
+  virtual Time GetTxDuration(void) const;
 
   /**
    * Get the channel width over which the PPDU will effectively be
@@ -120,7 +120,7 @@ public:
    *
    * \return the effective channel width (in MHz) used for the tranmsission
    */
-  virtual uint16_t GetTransmissionChannelWidth (void) const;
+  virtual uint16_t GetTransmissionChannelWidth(void) const;
 
   /**
    * Check whether the given PPDU overlaps a given channel.
@@ -129,7 +129,7 @@ public:
    * \param maxFreq the maximum frequency (MHz) of the channel
    * \return true if this PPDU overlaps the channel, false otherwise
    */
-  bool DoesOverlapChannel (uint16_t minFreq, uint16_t maxFreq) const;
+  bool DoesOverlapChannel(uint16_t minFreq, uint16_t maxFreq) const;
 
   /**
    * Check whether the given PPDU can be received on the specified primary
@@ -140,56 +140,56 @@ public:
    * \param p20MaxFreq the maximum frequency (MHz) of the primary channel
    * \return true if this PPDU can be received, false otherwise
    */
-  virtual bool CanBeReceived (uint16_t p20MinFreq, uint16_t p20MaxFreq) const;
+  virtual bool CanBeReceived(uint16_t p20MinFreq, uint16_t p20MaxFreq) const;
 
   /**
    * Get the modulation used for the PPDU.
    * \return the modulation used for the PPDU
    */
-  WifiModulationClass GetModulation (void) const;
+  WifiModulationClass GetModulation(void) const;
 
   /**
    * Get the UID of the PPDU.
    * \return the UID of the PPDU
    */
-  uint64_t GetUid (void) const;
+  uint64_t GetUid(void) const;
 
   /**
    * Get the preamble of the PPDU.
    * \return the preamble of the PPDU
    */
-  WifiPreamble GetPreamble (void) const;
+  WifiPreamble GetPreamble(void) const;
 
   /**
    * \brief Print the PPDU contents.
    * \param os output stream in which the data should be printed.
    */
-  void Print (std::ostream& os) const;
+  void Print(std::ostream& os) const;
   /**
    * \brief Copy this instance.
    * \return a Ptr to a copy of this instance.
    */
-  virtual Ptr<WifiPpdu> Copy (void) const;
+  virtual Ptr<WifiPpdu> Copy(void) const;
 
   /**
    * Return the PPDU type (\see WifiPpduType)
    * \return the PPDU type
    */
-  virtual WifiPpduType GetType (void) const;
+  virtual WifiPpduType GetType(void) const;
 
   /**
    * Get the ID of the STA that transmitted the PPDU for UL MU,
    * SU_STA_ID otherwise.
    * \return the ID of the STA that transmitted the PPDU for UL MU, SU_STA_ID otherwise
    */
-  virtual uint16_t GetStaId (void) const;
+  virtual uint16_t GetStaId(void) const;
 
 protected:
   /**
    * \brief Print the payload of the PPDU.
    * \return information on the payload part of the PPDU
    */
-  virtual std::string PrintPayload (void) const;
+  virtual std::string PrintPayload(void) const;
 
   WifiPreamble m_preamble;          //!< the PHY preamble
   WifiModulationClass m_modulation; //!< the modulation used for the transmission of this PPDU
@@ -203,7 +203,7 @@ private:
    *
    * \return the TXVECTOR of the PPDU.
    */
-  virtual WifiTxVector DoGetTxVector (void) const;
+  virtual WifiTxVector DoGetTxVector(void) const;
 
   bool m_truncatedTx;     //!< flag indicating whether the frame's transmission was aborted due to
                           //!< transmitter switch off
@@ -219,7 +219,7 @@ private:
  * \param ppdu the const pointer to the PPDU
  * \returns a reference to the stream
  */
-std::ostream& operator<< (std::ostream& os, const Ptr<const WifiPpdu>& ppdu);
+std::ostream& operator<<(std::ostream& os, const Ptr<const WifiPpdu>& ppdu);
 
 /**
  * \brief Stream insertion operator.
@@ -228,7 +228,7 @@ std::ostream& operator<< (std::ostream& os, const Ptr<const WifiPpdu>& ppdu);
  * \param psdus the PSDUs
  * \returns a reference to the stream
  */
-std::ostream& operator<< (std::ostream& os, const WifiConstPsduMap& psdus);
+std::ostream& operator<<(std::ostream& os, const WifiConstPsduMap& psdus);
 
 } // namespace ns3
 

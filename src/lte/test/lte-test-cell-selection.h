@@ -48,7 +48,7 @@ using namespace ns3;
 class LteCellSelectionTestSuite : public TestSuite
 {
 public:
-  LteCellSelectionTestSuite ();
+  LteCellSelectionTestSuite();
 };
 
 /**
@@ -83,12 +83,12 @@ public:
      * the UE should not attach to any cell). \param expectedCellId2 ///< An alternative cell ID
      * that the UE is expected to attach to (0 means that this no alternative cell is expected).
      */
-    UeSetup_t (double relPosX,
-               double relPosY,
-               bool isCsgMember,
-               Time checkPoint,
-               uint16_t expectedCellId1,
-               uint16_t expectedCellId2);
+    UeSetup_t(double relPosX,
+              double relPosY,
+              bool isCsgMember,
+              Time checkPoint,
+              uint16_t expectedCellId1,
+              uint16_t expectedCellId2);
   };
 
   /**
@@ -102,21 +102,21 @@ public:
    *                    simulation
    * \param rngRun the number of run to be used by the random number generator
    */
-  LteCellSelectionTestCase (std::string name,
-                            bool isEpcMode,
-                            bool isIdealRrc,
-                            double interSiteDistance,
-                            std::vector<UeSetup_t> ueSetupList,
-                            uint64_t rngRun);
+  LteCellSelectionTestCase(std::string name,
+                           bool isEpcMode,
+                           bool isIdealRrc,
+                           double interSiteDistance,
+                           std::vector<UeSetup_t> ueSetupList,
+                           uint64_t rngRun);
 
-  virtual ~LteCellSelectionTestCase ();
+  virtual ~LteCellSelectionTestCase();
 
 private:
   /**
    * \brief Setup the simulation according to the configuration set by the
    *        class constructor, run it, and verify the result.
    */
-  virtual void DoRun ();
+  virtual void DoRun();
 
   /**
    * \brief Verifies if the given UE is attached to either of the given two
@@ -125,7 +125,7 @@ private:
    * \param expectedCellId1 the first cell ID
    * \param expectedCellId2 the second cell ID
    */
-  void CheckPoint (Ptr<LteUeNetDevice> ueDev, uint16_t expectedCellId1, uint16_t expectedCellId2);
+  void CheckPoint(Ptr<LteUeNetDevice> ueDev, uint16_t expectedCellId1, uint16_t expectedCellId2);
 
   /**
    * \brief State transition callback function
@@ -136,26 +136,26 @@ private:
    * \param oldState the old state
    * \param newState the new state
    */
-  void StateTransitionCallback (std::string context,
-                                uint64_t imsi,
-                                uint16_t cellId,
-                                uint16_t rnti,
-                                LteUeRrc::State oldState,
-                                LteUeRrc::State newState);
+  void StateTransitionCallback(std::string context,
+                               uint64_t imsi,
+                               uint16_t cellId,
+                               uint16_t rnti,
+                               LteUeRrc::State oldState,
+                               LteUeRrc::State newState);
   /**
    * \brief Initial cell selection end ok callback function
    * \param context the context string
    * \param imsi the IMSI
    * \param cellId the cell ID
    */
-  void InitialCellSelectionEndOkCallback (std::string context, uint64_t imsi, uint16_t cellId);
+  void InitialCellSelectionEndOkCallback(std::string context, uint64_t imsi, uint16_t cellId);
   /**
    * \brief Initial cell selection end error callback function
    * \param context the context string
    * \param imsi the IMSI
    * \param cellId the cell ID
    */
-  void InitialCellSelectionEndErrorCallback (std::string context, uint64_t imsi, uint16_t cellId);
+  void InitialCellSelectionEndErrorCallback(std::string context, uint64_t imsi, uint16_t cellId);
   /**
    * \brief Connection established callback function
    * \param context the context string
@@ -163,10 +163,10 @@ private:
    * \param cellId the cell ID
    * \param rnti the RNTI
    */
-  void ConnectionEstablishedCallback (std::string context,
-                                      uint64_t imsi,
-                                      uint16_t cellId,
-                                      uint16_t rnti);
+  void ConnectionEstablishedCallback(std::string context,
+                                     uint64_t imsi,
+                                     uint16_t cellId,
+                                     uint16_t rnti);
 
   bool m_isEpcMode;                     ///< whether the LTE configuration in test is using EPC
   bool m_isIdealRrc;                    ///< whether the LTE is configured to use ideal RRC

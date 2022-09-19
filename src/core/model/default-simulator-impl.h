@@ -51,41 +51,41 @@ public:
    *  Register this type.
    *  \return The object TypeId.
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
   /** Constructor. */
-  DefaultSimulatorImpl ();
+  DefaultSimulatorImpl();
   /** Destructor. */
-  ~DefaultSimulatorImpl ();
+  ~DefaultSimulatorImpl();
 
   // Inherited
-  virtual void Destroy ();
-  virtual bool IsFinished (void) const;
-  virtual void Stop (void);
-  virtual void Stop (const Time& delay);
-  virtual EventId Schedule (const Time& delay, EventImpl* event);
-  virtual void ScheduleWithContext (uint32_t context, const Time& delay, EventImpl* event);
-  virtual EventId ScheduleNow (EventImpl* event);
-  virtual EventId ScheduleDestroy (EventImpl* event);
-  virtual void Remove (const EventId& id);
-  virtual void Cancel (const EventId& id);
-  virtual bool IsExpired (const EventId& id) const;
-  virtual void Run (void);
-  virtual Time Now (void) const;
-  virtual Time GetDelayLeft (const EventId& id) const;
-  virtual Time GetMaximumSimulationTime (void) const;
-  virtual void SetScheduler (ObjectFactory schedulerFactory);
-  virtual uint32_t GetSystemId (void) const;
-  virtual uint32_t GetContext (void) const;
-  virtual uint64_t GetEventCount (void) const;
+  virtual void Destroy();
+  virtual bool IsFinished(void) const;
+  virtual void Stop(void);
+  virtual void Stop(const Time& delay);
+  virtual EventId Schedule(const Time& delay, EventImpl* event);
+  virtual void ScheduleWithContext(uint32_t context, const Time& delay, EventImpl* event);
+  virtual EventId ScheduleNow(EventImpl* event);
+  virtual EventId ScheduleDestroy(EventImpl* event);
+  virtual void Remove(const EventId& id);
+  virtual void Cancel(const EventId& id);
+  virtual bool IsExpired(const EventId& id) const;
+  virtual void Run(void);
+  virtual Time Now(void) const;
+  virtual Time GetDelayLeft(const EventId& id) const;
+  virtual Time GetMaximumSimulationTime(void) const;
+  virtual void SetScheduler(ObjectFactory schedulerFactory);
+  virtual uint32_t GetSystemId(void) const;
+  virtual uint32_t GetContext(void) const;
+  virtual uint64_t GetEventCount(void) const;
 
 private:
-  virtual void DoDispose (void);
+  virtual void DoDispose(void);
 
   /** Process the next event. */
-  void ProcessOneEvent (void);
+  void ProcessOneEvent(void);
   /** Move events from a different context into the main event queue. */
-  void ProcessEventsWithContext (void);
+  void ProcessEventsWithContext(void);
 
   /** Wrap an event with its execution context. */
   struct EventWithContext

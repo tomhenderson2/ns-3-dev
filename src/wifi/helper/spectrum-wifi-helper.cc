@@ -34,82 +34,77 @@
 namespace ns3
 {
 
-NS_LOG_COMPONENT_DEFINE ("SpectrumWifiHelper");
+NS_LOG_COMPONENT_DEFINE("SpectrumWifiHelper");
 
-SpectrumWifiPhyHelper::SpectrumWifiPhyHelper (uint8_t nLinks)
-    : WifiPhyHelper (nLinks)
+SpectrumWifiPhyHelper::SpectrumWifiPhyHelper(uint8_t nLinks)
+    : WifiPhyHelper(nLinks)
 {
-  NS_ABORT_IF (m_phy.size () != nLinks);
+  NS_ABORT_IF(m_phy.size() != nLinks);
   for (auto& phy : m_phy)
-    {
-      phy.SetTypeId ("ns3::SpectrumWifiPhy");
-    }
-  m_channels.resize (m_phy.size ());
-  SetInterferenceHelper ("ns3::InterferenceHelper");
-  SetErrorRateModel ("ns3::TableBasedErrorRateModel");
+  {
+    phy.SetTypeId("ns3::SpectrumWifiPhy");
+  }
+  m_channels.resize(m_phy.size());
+  SetInterferenceHelper("ns3::InterferenceHelper");
+  SetErrorRateModel("ns3::TableBasedErrorRateModel");
 }
 
-void
-SpectrumWifiPhyHelper::SetChannel (Ptr<SpectrumChannel> channel)
+void SpectrumWifiPhyHelper::SetChannel(Ptr<SpectrumChannel> channel)
 {
   for (auto& ch : m_channels)
-    {
-      ch = channel;
-    }
+  {
+    ch = channel;
+  }
 }
 
-void
-SpectrumWifiPhyHelper::SetChannel (std::string channelName)
+void SpectrumWifiPhyHelper::SetChannel(std::string channelName)
 {
-  Ptr<SpectrumChannel> channel = Names::Find<SpectrumChannel> (channelName);
+  Ptr<SpectrumChannel> channel = Names::Find<SpectrumChannel>(channelName);
   for (auto& ch : m_channels)
-    {
-      ch = channel;
-    }
+  {
+    ch = channel;
+  }
 }
 
-void
-SpectrumWifiPhyHelper::SetChannel (uint8_t linkId, Ptr<SpectrumChannel> channel)
+void SpectrumWifiPhyHelper::SetChannel(uint8_t linkId, Ptr<SpectrumChannel> channel)
 {
-  m_channels.at (linkId) = channel;
+  m_channels.at(linkId) = channel;
 }
 
-void
-SpectrumWifiPhyHelper::SetChannel (uint8_t linkId, std::string channelName)
+void SpectrumWifiPhyHelper::SetChannel(uint8_t linkId, std::string channelName)
 {
-  Ptr<SpectrumChannel> channel = Names::Find<SpectrumChannel> (channelName);
-  m_channels.at (linkId) = channel;
+  Ptr<SpectrumChannel> channel = Names::Find<SpectrumChannel>(channelName);
+  m_channels.at(linkId) = channel;
 }
 
-std::vector<Ptr<WifiPhy>>
-SpectrumWifiPhyHelper::Create (Ptr<Node> node, Ptr<WifiNetDevice> device) const
+std::vector<Ptr<WifiPhy>> SpectrumWifiPhyHelper::Create(Ptr<Node> node,
+                                                        Ptr<WifiNetDevice> device) const
 {
   std::vector<Ptr<WifiPhy>> ret;
-  Ptr<InterferenceHelper> interference = m_interferenceHelper.Create<InterferenceHelper> ();
+  Ptr<InterferenceHelper> interference = m_interferenceHelper.Create<InterferenceHelper>();
 
-  for (std::size_t i = 0; i < m_phy.size (); i++)
+  for (std::size_t i = 0; i < m_phy.size(); i++)
+  {
+    Ptr<SpectrumWifiPhy> phy = m_phy.at(i).Create<SpectrumWifiPhy>();
+    phy->CreateWifiSpectrumPhyInterface(device);
+    phy->SetInterferenceHelper(interference);
+    Ptr<ErrorRateModel> error = m_errorRateModel.at(i).Create<ErrorRateModel>();
+    phy->SetErrorRateModel(error);
+    if (m_frameCaptureModel.at(i).IsTypeIdSet())
     {
-      Ptr<SpectrumWifiPhy> phy = m_phy.at (i).Create<SpectrumWifiPhy> ();
-      phy->CreateWifiSpectrumPhyInterface (device);
-      phy->SetInterferenceHelper (interference);
-      Ptr<ErrorRateModel> error = m_errorRateModel.at (i).Create<ErrorRateModel> ();
-      phy->SetErrorRateModel (error);
-      if (m_frameCaptureModel.at (i).IsTypeIdSet ())
-        {
-          auto frameCapture = m_frameCaptureModel.at (i).Create<FrameCaptureModel> ();
-          phy->SetFrameCaptureModel (frameCapture);
-        }
-      if (m_preambleDetectionModel.at (i).IsTypeIdSet ())
-        {
-          auto preambleDetection
-              = m_preambleDetectionModel.at (i).Create<PreambleDetectionModel> ();
-          phy->SetPreambleDetectionModel (preambleDetection);
-        }
-      phy->SetChannel (m_channels.at (i));
-      phy->SetDevice (device);
-      phy->SetMobility (node->GetObject<MobilityModel> ());
-      ret.push_back (phy);
+      auto frameCapture = m_frameCaptureModel.at(i).Create<FrameCaptureModel>();
+      phy->SetFrameCaptureModel(frameCapture);
     }
+    if (m_preambleDetectionModel.at(i).IsTypeIdSet())
+    {
+      auto preambleDetection = m_preambleDetectionModel.at(i).Create<PreambleDetectionModel>();
+      phy->SetPreambleDetectionModel(preambleDetection);
+    }
+    phy->SetChannel(m_channels.at(i));
+    phy->SetDevice(device);
+    phy->SetMobility(node->GetObject<MobilityModel>());
+    ret.push_back(phy);
+  }
 
   return ret;
 }

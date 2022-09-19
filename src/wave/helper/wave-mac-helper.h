@@ -39,18 +39,18 @@ public:
    * Create a NqosWaveMacHelper to make life easier for people who want to
    * work with non-QOS Wave MAC layers.
    */
-  NqosWaveMacHelper (void);
+  NqosWaveMacHelper(void);
 
   /**
    * Destroy a NqosWaveMacHelper.
    */
-  virtual ~NqosWaveMacHelper (void);
+  virtual ~NqosWaveMacHelper(void);
   /**
    * Create a mac helper in a default working state.
    * i.e., this is an ocb mac by default.
    * \returns NqosWaveMacHelper
    */
-  static NqosWaveMacHelper Default (void);
+  static NqosWaveMacHelper Default(void);
   /**
    * \param type the type of ns3::WifiMac to create.
    * \param n0 the name of the attribute to set
@@ -82,29 +82,29 @@ public:
    * note: Here we require users set type with OcbWifiMac or its
    * subclass, otherwise it will become error
    */
-  virtual void SetType (std::string type,
-                        std::string n0 = "",
-                        const AttributeValue& v0 = EmptyAttributeValue (),
-                        std::string n1 = "",
-                        const AttributeValue& v1 = EmptyAttributeValue (),
-                        std::string n2 = "",
-                        const AttributeValue& v2 = EmptyAttributeValue (),
-                        std::string n3 = "",
-                        const AttributeValue& v3 = EmptyAttributeValue (),
-                        std::string n4 = "",
-                        const AttributeValue& v4 = EmptyAttributeValue (),
-                        std::string n5 = "",
-                        const AttributeValue& v5 = EmptyAttributeValue (),
-                        std::string n6 = "",
-                        const AttributeValue& v6 = EmptyAttributeValue (),
-                        std::string n7 = "",
-                        const AttributeValue& v7 = EmptyAttributeValue (),
-                        std::string n8 = "",
-                        const AttributeValue& v8 = EmptyAttributeValue (),
-                        std::string n9 = "",
-                        const AttributeValue& v9 = EmptyAttributeValue (),
-                        std::string n10 = "",
-                        const AttributeValue& v10 = EmptyAttributeValue ());
+  virtual void SetType(std::string type,
+                       std::string n0 = "",
+                       const AttributeValue& v0 = EmptyAttributeValue(),
+                       std::string n1 = "",
+                       const AttributeValue& v1 = EmptyAttributeValue(),
+                       std::string n2 = "",
+                       const AttributeValue& v2 = EmptyAttributeValue(),
+                       std::string n3 = "",
+                       const AttributeValue& v3 = EmptyAttributeValue(),
+                       std::string n4 = "",
+                       const AttributeValue& v4 = EmptyAttributeValue(),
+                       std::string n5 = "",
+                       const AttributeValue& v5 = EmptyAttributeValue(),
+                       std::string n6 = "",
+                       const AttributeValue& v6 = EmptyAttributeValue(),
+                       std::string n7 = "",
+                       const AttributeValue& v7 = EmptyAttributeValue(),
+                       std::string n8 = "",
+                       const AttributeValue& v8 = EmptyAttributeValue(),
+                       std::string n9 = "",
+                       const AttributeValue& v9 = EmptyAttributeValue(),
+                       std::string n10 = "",
+                       const AttributeValue& v10 = EmptyAttributeValue());
 };
 
 /**
@@ -118,18 +118,18 @@ public:
    * Create a QosWaveMacHelper that is used to make life easier when working
    * with Wifi 802.11p devices using a QOS MAC layer.
    */
-  QosWaveMacHelper (void);
+  QosWaveMacHelper(void);
 
   /**
    * Destroy a QosWaveMacHelper
    */
-  virtual ~QosWaveMacHelper (void);
+  virtual ~QosWaveMacHelper(void);
 
   /**
    * Create a mac helper in a default working state.
    * \return A mac helper
    */
-  static QosWaveMacHelper Default (void);
+  static QosWaveMacHelper Default(void);
 
   /**
    * \param type the type of ns3::WifiMac to create.
@@ -162,29 +162,29 @@ public:
    * note: Here we require users set type with OcbWifiMac or its
    * subclass, otherwise it will become error
    */
-  virtual void SetType (std::string type,
-                        std::string n0 = "",
-                        const AttributeValue& v0 = EmptyAttributeValue (),
-                        std::string n1 = "",
-                        const AttributeValue& v1 = EmptyAttributeValue (),
-                        std::string n2 = "",
-                        const AttributeValue& v2 = EmptyAttributeValue (),
-                        std::string n3 = "",
-                        const AttributeValue& v3 = EmptyAttributeValue (),
-                        std::string n4 = "",
-                        const AttributeValue& v4 = EmptyAttributeValue (),
-                        std::string n5 = "",
-                        const AttributeValue& v5 = EmptyAttributeValue (),
-                        std::string n6 = "",
-                        const AttributeValue& v6 = EmptyAttributeValue (),
-                        std::string n7 = "",
-                        const AttributeValue& v7 = EmptyAttributeValue (),
-                        std::string n8 = "",
-                        const AttributeValue& v8 = EmptyAttributeValue (),
-                        std::string n9 = "",
-                        const AttributeValue& v9 = EmptyAttributeValue (),
-                        std::string n10 = "",
-                        const AttributeValue& v10 = EmptyAttributeValue ());
+  virtual void SetType(std::string type,
+                       std::string n0 = "",
+                       const AttributeValue& v0 = EmptyAttributeValue(),
+                       std::string n1 = "",
+                       const AttributeValue& v1 = EmptyAttributeValue(),
+                       std::string n2 = "",
+                       const AttributeValue& v2 = EmptyAttributeValue(),
+                       std::string n3 = "",
+                       const AttributeValue& v3 = EmptyAttributeValue(),
+                       std::string n4 = "",
+                       const AttributeValue& v4 = EmptyAttributeValue(),
+                       std::string n5 = "",
+                       const AttributeValue& v5 = EmptyAttributeValue(),
+                       std::string n6 = "",
+                       const AttributeValue& v6 = EmptyAttributeValue(),
+                       std::string n7 = "",
+                       const AttributeValue& v7 = EmptyAttributeValue(),
+                       std::string n8 = "",
+                       const AttributeValue& v8 = EmptyAttributeValue(),
+                       std::string n9 = "",
+                       const AttributeValue& v9 = EmptyAttributeValue(),
+                       std::string n10 = "",
+                       const AttributeValue& v10 = EmptyAttributeValue());
 };
 
 } // namespace ns3

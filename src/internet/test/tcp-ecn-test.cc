@@ -39,7 +39,7 @@
 namespace ns3
 {
 
-NS_LOG_COMPONENT_DEFINE ("TcpEcnTestSuite");
+NS_LOG_COMPONENT_DEFINE("TcpEcnTestSuite");
 
 /**
  * \ingroup internet-test
@@ -63,14 +63,14 @@ public:
    * \param testcase test case number
    * \param desc Description about the ECN capabilities of sender and receiver
    */
-  TcpEcnTest (uint32_t testcase, const std::string& desc);
+  TcpEcnTest(uint32_t testcase, const std::string& desc);
 
 protected:
-  virtual void CWndTrace (uint32_t oldValue, uint32_t newValue);
-  virtual void Rx (const Ptr<const Packet> p, const TcpHeader& h, SocketWho who);
-  virtual void Tx (const Ptr<const Packet> p, const TcpHeader& h, SocketWho who);
-  virtual Ptr<TcpSocketMsgBase> CreateSenderSocket (Ptr<Node> node);
-  void ConfigureProperties ();
+  virtual void CWndTrace(uint32_t oldValue, uint32_t newValue);
+  virtual void Rx(const Ptr<const Packet> p, const TcpHeader& h, SocketWho who);
+  virtual void Tx(const Ptr<const Packet> p, const TcpHeader& h, SocketWho who);
+  virtual Ptr<TcpSocketMsgBase> CreateSenderSocket(Ptr<Node> node);
+  void ConfigureProperties();
 
 private:
   uint32_t m_cwndChangeCount;  //!< Number of times the congestion window did change
@@ -99,13 +99,13 @@ public:
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
   uint32_t m_dataPacketSent; //!< Number of packets sent
   uint8_t m_testcase;        //!< Test case type
 
-  TcpSocketCongestedRouter ()
-      : TcpSocketMsgBase ()
+  TcpSocketCongestedRouter()
+      : TcpSocketMsgBase()
   {
     m_dataPacketSent = 0;
   }
@@ -114,8 +114,8 @@ public:
    * \brief Constructor.
    * \param other The object to copy from.
    */
-  TcpSocketCongestedRouter (const TcpSocketCongestedRouter& other)
-      : TcpSocketMsgBase (other)
+  TcpSocketCongestedRouter(const TcpSocketCongestedRouter& other)
+      : TcpSocketMsgBase(other)
   {
   }
 
@@ -123,460 +123,449 @@ public:
    * Set the test case type
    * \param testCase Test case type
    */
-  void SetTestCase (uint8_t testCase);
+  void SetTestCase(uint8_t testCase);
 
 protected:
-  virtual uint32_t SendDataPacket (SequenceNumber32 seq, uint32_t maxSize, bool withAck);
-  virtual void ReTxTimeout ();
-  Ptr<TcpSocketBase> Fork (void);
+  virtual uint32_t SendDataPacket(SequenceNumber32 seq, uint32_t maxSize, bool withAck);
+  virtual void ReTxTimeout();
+  Ptr<TcpSocketBase> Fork(void);
 };
 
-NS_OBJECT_ENSURE_REGISTERED (TcpSocketCongestedRouter);
+NS_OBJECT_ENSURE_REGISTERED(TcpSocketCongestedRouter);
 
-TypeId
-TcpSocketCongestedRouter::GetTypeId (void)
+TypeId TcpSocketCongestedRouter::GetTypeId(void)
 {
-  static TypeId tid = TypeId ("ns3::TcpSocketCongestedRouter")
-                          .SetParent<TcpSocketMsgBase> ()
-                          .SetGroupName ("Internet")
-                          .AddConstructor<TcpSocketCongestedRouter> ();
+  static TypeId tid = TypeId("ns3::TcpSocketCongestedRouter")
+                          .SetParent<TcpSocketMsgBase>()
+                          .SetGroupName("Internet")
+                          .AddConstructor<TcpSocketCongestedRouter>();
   return tid;
 }
 
-void
-TcpSocketCongestedRouter::ReTxTimeout ()
+void TcpSocketCongestedRouter::ReTxTimeout()
 {
-  TcpSocketBase::ReTxTimeout ();
+  TcpSocketBase::ReTxTimeout();
 }
 
-void
-TcpSocketCongestedRouter::SetTestCase (uint8_t testCase)
+void TcpSocketCongestedRouter::SetTestCase(uint8_t testCase)
 {
   m_testcase = testCase;
 }
 
-uint32_t
-TcpSocketCongestedRouter::SendDataPacket (SequenceNumber32 seq, uint32_t maxSize, bool withAck)
+uint32_t TcpSocketCongestedRouter::SendDataPacket(SequenceNumber32 seq,
+                                                  uint32_t maxSize,
+                                                  bool withAck)
 {
-  NS_LOG_FUNCTION (this << seq << maxSize << withAck);
+  NS_LOG_FUNCTION(this << seq << maxSize << withAck);
   m_dataPacketSent++;
 
   bool isRetransmission = false;
   if (seq != m_tcb->m_highTxMark)
-    {
-      isRetransmission = true;
-    }
+  {
+    isRetransmission = true;
+  }
 
-  Ptr<Packet> p = m_txBuffer->CopyFromSequence (maxSize, seq)->GetPacketCopy ();
-  uint32_t sz = p->GetSize (); // Size of packet
+  Ptr<Packet> p = m_txBuffer->CopyFromSequence(maxSize, seq)->GetPacketCopy();
+  uint32_t sz = p->GetSize(); // Size of packet
   uint8_t flags = withAck ? TcpHeader::ACK : 0;
-  uint32_t remainingData = m_txBuffer->SizeFromSequence (seq + SequenceNumber32 (sz));
+  uint32_t remainingData = m_txBuffer->SizeFromSequence(seq + SequenceNumber32(sz));
 
   if (withAck)
-    {
-      m_delAckEvent.Cancel ();
-      m_delAckCount = 0;
-    }
+  {
+    m_delAckEvent.Cancel();
+    m_delAckCount = 0;
+  }
 
   // Sender should reduce the Congestion Window as a response to receiver's ECN Echo notification
   // only once per window
-  if (m_tcb->m_ecnState == TcpSocketState::ECN_ECE_RCVD && m_ecnEchoSeq.Get () > m_ecnCWRSeq.Get ()
-      && !isRetransmission)
-    {
-      NS_LOG_DEBUG (TcpSocketState::EcnStateName[m_tcb->m_ecnState] << " -> ECN_CWR_SENT");
-      m_tcb->m_ecnState = TcpSocketState::ECN_CWR_SENT;
-      m_ecnCWRSeq = seq;
-      flags |= TcpHeader::CWR;
-      NS_LOG_INFO ("CWR flags set");
-    }
+  if (m_tcb->m_ecnState == TcpSocketState::ECN_ECE_RCVD && m_ecnEchoSeq.Get() > m_ecnCWRSeq.Get() &&
+      !isRetransmission)
+  {
+    NS_LOG_DEBUG(TcpSocketState::EcnStateName[m_tcb->m_ecnState] << " -> ECN_CWR_SENT");
+    m_tcb->m_ecnState = TcpSocketState::ECN_CWR_SENT;
+    m_ecnCWRSeq = seq;
+    flags |= TcpHeader::CWR;
+    NS_LOG_INFO("CWR flags set");
+  }
   /*
    * Add tags for each socket option.
    * Note that currently the socket adds both IPv4 tag and IPv6 tag
    * if both options are set. Once the packet got to layer three, only
    * the corresponding tags will be read.
    */
-  if (GetIpTos ())
+  if (GetIpTos())
+  {
+    SocketIpTosTag ipTosTag;
+    if (m_testcase == 5 && (m_dataPacketSent == 1 || m_dataPacketSent == 3))
     {
-      SocketIpTosTag ipTosTag;
-      if (m_testcase == 5 && (m_dataPacketSent == 1 || m_dataPacketSent == 3))
-        {
-          ipTosTag.SetTos (MarkEcnCe (GetIpTos ()));
-        }
-      else if (m_testcase == 6 && (m_dataPacketSent == 4 || m_dataPacketSent == 5))
-        {
-          ipTosTag.SetTos (MarkEcnCe (GetIpTos ()));
-        }
-      else
-        {
-          if (m_tcb->m_ecnState != TcpSocketState::ECN_DISABLED && (GetIpTos () & 0x3) == 0)
-            {
-              ipTosTag.SetTos (MarkEcnEct0 (GetIpTos ()));
-            }
-          else
-            {
-              ipTosTag.SetTos (GetIpTos ());
-            }
-        }
-      p->AddPacketTag (ipTosTag);
+      ipTosTag.SetTos(MarkEcnCe(GetIpTos()));
     }
+    else if (m_testcase == 6 && (m_dataPacketSent == 4 || m_dataPacketSent == 5))
+    {
+      ipTosTag.SetTos(MarkEcnCe(GetIpTos()));
+    }
+    else
+    {
+      if (m_tcb->m_ecnState != TcpSocketState::ECN_DISABLED && (GetIpTos() & 0x3) == 0)
+      {
+        ipTosTag.SetTos(MarkEcnEct0(GetIpTos()));
+      }
+      else
+      {
+        ipTosTag.SetTos(GetIpTos());
+      }
+    }
+    p->AddPacketTag(ipTosTag);
+  }
   else
+  {
+    SocketIpTosTag ipTosTag;
+    if (m_testcase == 5 && (m_dataPacketSent == 1 || m_dataPacketSent == 3))
     {
-      SocketIpTosTag ipTosTag;
-      if (m_testcase == 5 && (m_dataPacketSent == 1 || m_dataPacketSent == 3))
-        {
-          ipTosTag.SetTos (MarkEcnCe (GetIpTos ()));
-        }
-      else if (m_testcase == 6 && (m_dataPacketSent == 4 || m_dataPacketSent == 5))
-        {
-          ipTosTag.SetTos (MarkEcnCe (GetIpTos ()));
-        }
-      else
-        {
-          if (m_tcb->m_ecnState != TcpSocketState::ECN_DISABLED)
-            {
-              ipTosTag.SetTos (MarkEcnEct0 (GetIpTos ()));
-            }
-        }
-      p->AddPacketTag (ipTosTag);
+      ipTosTag.SetTos(MarkEcnCe(GetIpTos()));
     }
+    else if (m_testcase == 6 && (m_dataPacketSent == 4 || m_dataPacketSent == 5))
+    {
+      ipTosTag.SetTos(MarkEcnCe(GetIpTos()));
+    }
+    else
+    {
+      if (m_tcb->m_ecnState != TcpSocketState::ECN_DISABLED)
+      {
+        ipTosTag.SetTos(MarkEcnEct0(GetIpTos()));
+      }
+    }
+    p->AddPacketTag(ipTosTag);
+  }
 
-  if (IsManualIpv6Tclass ())
+  if (IsManualIpv6Tclass())
+  {
+    SocketIpv6TclassTag ipTclassTag;
+    if (m_testcase == 5 && (m_dataPacketSent == 1 || m_dataPacketSent == 3))
     {
-      SocketIpv6TclassTag ipTclassTag;
-      if (m_testcase == 5 && (m_dataPacketSent == 1 || m_dataPacketSent == 3))
-        {
-          ipTclassTag.SetTclass (MarkEcnCe (GetIpv6Tclass ()));
-        }
-      else if (m_testcase == 6 && (m_dataPacketSent == 4 || m_dataPacketSent == 5))
-        {
-          ipTclassTag.SetTclass (MarkEcnCe (GetIpv6Tclass ()));
-        }
-      else
-        {
-          if (m_tcb->m_ecnState != TcpSocketState::ECN_DISABLED && (GetIpv6Tclass () & 0x3) == 0)
-            {
-              ipTclassTag.SetTclass (MarkEcnEct0 (GetIpv6Tclass ()));
-            }
-          else
-            {
-              ipTclassTag.SetTclass (GetIpv6Tclass ());
-            }
-        }
-      p->AddPacketTag (ipTclassTag);
+      ipTclassTag.SetTclass(MarkEcnCe(GetIpv6Tclass()));
     }
+    else if (m_testcase == 6 && (m_dataPacketSent == 4 || m_dataPacketSent == 5))
+    {
+      ipTclassTag.SetTclass(MarkEcnCe(GetIpv6Tclass()));
+    }
+    else
+    {
+      if (m_tcb->m_ecnState != TcpSocketState::ECN_DISABLED && (GetIpv6Tclass() & 0x3) == 0)
+      {
+        ipTclassTag.SetTclass(MarkEcnEct0(GetIpv6Tclass()));
+      }
+      else
+      {
+        ipTclassTag.SetTclass(GetIpv6Tclass());
+      }
+    }
+    p->AddPacketTag(ipTclassTag);
+  }
   else
+  {
+    SocketIpv6TclassTag ipTclassTag;
+    if (m_testcase == 5 && (m_dataPacketSent == 1 || m_dataPacketSent == 3))
     {
-      SocketIpv6TclassTag ipTclassTag;
-      if (m_testcase == 5 && (m_dataPacketSent == 1 || m_dataPacketSent == 3))
-        {
-          ipTclassTag.SetTclass (MarkEcnCe (GetIpv6Tclass ()));
-        }
-      else if (m_testcase == 6 && (m_dataPacketSent == 4 || m_dataPacketSent == 5))
-        {
-          ipTclassTag.SetTclass (MarkEcnCe (GetIpv6Tclass ()));
-        }
-      else
-        {
-          if (m_tcb->m_ecnState != TcpSocketState::ECN_DISABLED)
-            {
-              ipTclassTag.SetTclass (MarkEcnEct0 (GetIpv6Tclass ()));
-            }
-        }
-      p->AddPacketTag (ipTclassTag);
+      ipTclassTag.SetTclass(MarkEcnCe(GetIpv6Tclass()));
     }
-
-  if (IsManualIpTtl ())
+    else if (m_testcase == 6 && (m_dataPacketSent == 4 || m_dataPacketSent == 5))
     {
-      SocketIpTtlTag ipTtlTag;
-      ipTtlTag.SetTtl (GetIpTtl ());
-      p->AddPacketTag (ipTtlTag);
+      ipTclassTag.SetTclass(MarkEcnCe(GetIpv6Tclass()));
     }
-
-  if (IsManualIpv6HopLimit ())
+    else
     {
-      SocketIpv6HopLimitTag ipHopLimitTag;
-      ipHopLimitTag.SetHopLimit (GetIpv6HopLimit ());
-      p->AddPacketTag (ipHopLimitTag);
+      if (m_tcb->m_ecnState != TcpSocketState::ECN_DISABLED)
+      {
+        ipTclassTag.SetTclass(MarkEcnEct0(GetIpv6Tclass()));
+      }
     }
+    p->AddPacketTag(ipTclassTag);
+  }
 
-  uint8_t priority = GetPriority ();
+  if (IsManualIpTtl())
+  {
+    SocketIpTtlTag ipTtlTag;
+    ipTtlTag.SetTtl(GetIpTtl());
+    p->AddPacketTag(ipTtlTag);
+  }
+
+  if (IsManualIpv6HopLimit())
+  {
+    SocketIpv6HopLimitTag ipHopLimitTag;
+    ipHopLimitTag.SetHopLimit(GetIpv6HopLimit());
+    p->AddPacketTag(ipHopLimitTag);
+  }
+
+  uint8_t priority = GetPriority();
   if (priority)
-    {
-      SocketPriorityTag priorityTag;
-      priorityTag.SetPriority (priority);
-      p->ReplacePacketTag (priorityTag);
-    }
+  {
+    SocketPriorityTag priorityTag;
+    priorityTag.SetPriority(priority);
+    p->ReplacePacketTag(priorityTag);
+  }
 
   if (m_closeOnEmpty && (remainingData == 0))
-    {
-      flags |= TcpHeader::FIN;
-      if (m_state == ESTABLISHED)
-        { // On active close: I am the first one to send FIN
-          NS_LOG_DEBUG ("ESTABLISHED -> FIN_WAIT_1");
-          m_state = FIN_WAIT_1;
-        }
-      else if (m_state == CLOSE_WAIT)
-        { // On passive close: Peer sent me FIN already
-          NS_LOG_DEBUG ("CLOSE_WAIT -> LAST_ACK");
-          m_state = LAST_ACK;
-        }
+  {
+    flags |= TcpHeader::FIN;
+    if (m_state == ESTABLISHED)
+    { // On active close: I am the first one to send FIN
+      NS_LOG_DEBUG("ESTABLISHED -> FIN_WAIT_1");
+      m_state = FIN_WAIT_1;
     }
+    else if (m_state == CLOSE_WAIT)
+    { // On passive close: Peer sent me FIN already
+      NS_LOG_DEBUG("CLOSE_WAIT -> LAST_ACK");
+      m_state = LAST_ACK;
+    }
+  }
   TcpHeader header;
-  header.SetFlags (flags);
-  header.SetSequenceNumber (seq);
-  header.SetAckNumber (m_tcb->m_rxBuffer->NextRxSequence ());
+  header.SetFlags(flags);
+  header.SetSequenceNumber(seq);
+  header.SetAckNumber(m_tcb->m_rxBuffer->NextRxSequence());
   if (m_endPoint)
-    {
-      header.SetSourcePort (m_endPoint->GetLocalPort ());
-      header.SetDestinationPort (m_endPoint->GetPeerPort ());
-    }
+  {
+    header.SetSourcePort(m_endPoint->GetLocalPort());
+    header.SetDestinationPort(m_endPoint->GetPeerPort());
+  }
   else
-    {
-      header.SetSourcePort (m_endPoint6->GetLocalPort ());
-      header.SetDestinationPort (m_endPoint6->GetPeerPort ());
-    }
-  header.SetWindowSize (AdvertisedWindowSize ());
-  AddOptions (header);
+  {
+    header.SetSourcePort(m_endPoint6->GetLocalPort());
+    header.SetDestinationPort(m_endPoint6->GetPeerPort());
+  }
+  header.SetWindowSize(AdvertisedWindowSize());
+  AddOptions(header);
 
-  if (m_retxEvent.IsExpired ())
-    {
-      // Schedules retransmit timeout. m_rto should be already doubled.
+  if (m_retxEvent.IsExpired())
+  {
+    // Schedules retransmit timeout. m_rto should be already doubled.
 
-      NS_LOG_LOGIC (this << " SendDataPacket Schedule ReTxTimeout at time "
-                         << Simulator::Now ().GetSeconds () << " to expire at time "
-                         << (Simulator::Now () + m_rto.Get ()).GetSeconds ());
-      m_retxEvent = Simulator::Schedule (m_rto, &TcpSocketCongestedRouter::ReTxTimeout, this);
-    }
+    NS_LOG_LOGIC(this << " SendDataPacket Schedule ReTxTimeout at time "
+                      << Simulator::Now().GetSeconds() << " to expire at time "
+                      << (Simulator::Now() + m_rto.Get()).GetSeconds());
+    m_retxEvent = Simulator::Schedule(m_rto, &TcpSocketCongestedRouter::ReTxTimeout, this);
+  }
 
-  m_txTrace (p, header, this);
+  m_txTrace(p, header, this);
 
   if (m_endPoint)
-    {
-      m_tcp->SendPacket (p,
-                         header,
-                         m_endPoint->GetLocalAddress (),
-                         m_endPoint->GetPeerAddress (),
-                         m_boundnetdevice);
-      NS_LOG_DEBUG ("Send segment of size "
-                    << sz << " with remaining data " << remainingData << " via TcpL4Protocol to "
-                    << m_endPoint->GetPeerAddress () << ". Header " << header);
-    }
+  {
+    m_tcp->SendPacket(p,
+                      header,
+                      m_endPoint->GetLocalAddress(),
+                      m_endPoint->GetPeerAddress(),
+                      m_boundnetdevice);
+    NS_LOG_DEBUG("Send segment of size " << sz << " with remaining data " << remainingData
+                                         << " via TcpL4Protocol to " << m_endPoint->GetPeerAddress()
+                                         << ". Header " << header);
+  }
   else
-    {
-      m_tcp->SendPacket (p,
-                         header,
-                         m_endPoint6->GetLocalAddress (),
-                         m_endPoint6->GetPeerAddress (),
-                         m_boundnetdevice);
-      NS_LOG_DEBUG ("Send segment of size "
-                    << sz << " with remaining data " << remainingData << " via TcpL4Protocol to "
-                    << m_endPoint6->GetPeerAddress () << ". Header " << header);
-    }
+  {
+    m_tcp->SendPacket(p,
+                      header,
+                      m_endPoint6->GetLocalAddress(),
+                      m_endPoint6->GetPeerAddress(),
+                      m_boundnetdevice);
+    NS_LOG_DEBUG("Send segment of size " << sz << " with remaining data " << remainingData
+                                         << " via TcpL4Protocol to "
+                                         << m_endPoint6->GetPeerAddress() << ". Header " << header);
+  }
 
-  UpdateRttHistory (seq, sz, isRetransmission);
+  UpdateRttHistory(seq, sz, isRetransmission);
 
   // Notify the application of the data being sent unless this is a retransmit
   if (seq + sz > m_tcb->m_highTxMark)
-    {
-      Simulator::ScheduleNow (&TcpSocketCongestedRouter::NotifyDataSent,
-                              this,
-                              (seq + sz - m_tcb->m_highTxMark.Get ()));
-    }
+  {
+    Simulator::ScheduleNow(&TcpSocketCongestedRouter::NotifyDataSent,
+                           this,
+                           (seq + sz - m_tcb->m_highTxMark.Get()));
+  }
   // Update highTxMark
-  m_tcb->m_highTxMark = std::max (seq + sz, m_tcb->m_highTxMark.Get ());
+  m_tcb->m_highTxMark = std::max(seq + sz, m_tcb->m_highTxMark.Get());
   return sz;
 }
 
-Ptr<TcpSocketBase>
-TcpSocketCongestedRouter::Fork (void)
+Ptr<TcpSocketBase> TcpSocketCongestedRouter::Fork(void)
 {
-  return CopyObject<TcpSocketCongestedRouter> (this);
+  return CopyObject<TcpSocketCongestedRouter>(this);
 }
 
-TcpEcnTest::TcpEcnTest (uint32_t testcase, const std::string& desc)
-    : TcpGeneralTest (desc),
-      m_cwndChangeCount (0),
-      m_senderSent (0),
-      m_senderReceived (0),
-      m_receiverReceived (0),
-      m_testcase (testcase)
+TcpEcnTest::TcpEcnTest(uint32_t testcase, const std::string& desc)
+    : TcpGeneralTest(desc),
+      m_cwndChangeCount(0),
+      m_senderSent(0),
+      m_senderReceived(0),
+      m_receiverReceived(0),
+      m_testcase(testcase)
 {
 }
 
-void
-TcpEcnTest::ConfigureProperties ()
+void TcpEcnTest::ConfigureProperties()
 {
-  TcpGeneralTest::ConfigureProperties ();
+  TcpGeneralTest::ConfigureProperties();
   if (m_testcase == 2 || m_testcase == 4 || m_testcase == 5 || m_testcase == 6)
-    {
-      SetUseEcn (SENDER, TcpSocketState::On);
-    }
+  {
+    SetUseEcn(SENDER, TcpSocketState::On);
+  }
   if (m_testcase == 3 || m_testcase == 4 || m_testcase == 5 || m_testcase == 6)
-    {
-      SetUseEcn (RECEIVER, TcpSocketState::On);
-    }
+  {
+    SetUseEcn(RECEIVER, TcpSocketState::On);
+  }
 }
 
-void
-TcpEcnTest::CWndTrace (uint32_t oldValue, uint32_t newValue)
+void TcpEcnTest::CWndTrace(uint32_t oldValue, uint32_t newValue)
 {
   if (m_testcase == 6)
+  {
+    if (newValue < oldValue)
     {
-      if (newValue < oldValue)
-        {
-          m_cwndChangeCount++;
-          NS_TEST_ASSERT_MSG_EQ (m_cwndChangeCount,
-                                 1,
-                                 "Congestion window should be reduced once per every window");
-          NS_TEST_ASSERT_MSG_EQ (newValue,
-                                 1000,
-                                 "Congestion window should not drop below 2 segments");
-        }
+      m_cwndChangeCount++;
+      NS_TEST_ASSERT_MSG_EQ(m_cwndChangeCount,
+                            1,
+                            "Congestion window should be reduced once per every window");
+      NS_TEST_ASSERT_MSG_EQ(newValue, 1000, "Congestion window should not drop below 2 segments");
     }
+  }
 }
 
-void
-TcpEcnTest::Rx (const Ptr<const Packet> p, const TcpHeader& h, SocketWho who)
+void TcpEcnTest::Rx(const Ptr<const Packet> p, const TcpHeader& h, SocketWho who)
 {
   if (who == RECEIVER)
+  {
+    if (m_receiverReceived == 0)
     {
-      if (m_receiverReceived == 0)
-        {
-          NS_TEST_ASSERT_MSG_NE (((h.GetFlags ()) & TcpHeader::SYN),
-                                 0,
-                                 "SYN should be received as first message at the receiver");
-          if (m_testcase == 2 || m_testcase == 4 || m_testcase == 5 || m_testcase == 6)
-            {
-              NS_TEST_ASSERT_MSG_NE (((h.GetFlags ()) & TcpHeader::ECE)
-                                         && ((h.GetFlags ()) & TcpHeader::CWR),
-                                     0,
-                                     "The flags ECE + CWR should be set in the TCP header of first "
-                                     "message received at receiver when sender is ECN Capable");
-            }
-          else
-            {
-              NS_TEST_ASSERT_MSG_EQ (
-                  ((h.GetFlags ()) & TcpHeader::ECE) && ((h.GetFlags ()) & TcpHeader::CWR),
-                  0,
-                  "The flags ECE + CWR should not be set in the TCP header of first message "
-                  "received at receiver when sender is not ECN Capable");
-            }
-        }
-      else if (m_receiverReceived == 1)
-        {
-          NS_TEST_ASSERT_MSG_NE (((h.GetFlags ()) & TcpHeader::ACK),
-                                 0,
-                                 "ACK should be received as second message at receiver");
-        }
-      else if (m_receiverReceived == 3 && m_testcase == 5)
-        {
-          NS_TEST_ASSERT_MSG_NE (((h.GetFlags ()) & TcpHeader::CWR),
-                                 0,
-                                 "Sender should send CWR on receipt of ECE");
-        }
-      m_receiverReceived++;
+      NS_TEST_ASSERT_MSG_NE(((h.GetFlags()) & TcpHeader::SYN),
+                            0,
+                            "SYN should be received as first message at the receiver");
+      if (m_testcase == 2 || m_testcase == 4 || m_testcase == 5 || m_testcase == 6)
+      {
+        NS_TEST_ASSERT_MSG_NE(((h.GetFlags()) & TcpHeader::ECE) &&
+                                  ((h.GetFlags()) & TcpHeader::CWR),
+                              0,
+                              "The flags ECE + CWR should be set in the TCP header of first "
+                              "message received at receiver when sender is ECN Capable");
+      }
+      else
+      {
+        NS_TEST_ASSERT_MSG_EQ(
+            ((h.GetFlags()) & TcpHeader::ECE) && ((h.GetFlags()) & TcpHeader::CWR),
+            0,
+            "The flags ECE + CWR should not be set in the TCP header of first message "
+            "received at receiver when sender is not ECN Capable");
+      }
     }
+    else if (m_receiverReceived == 1)
+    {
+      NS_TEST_ASSERT_MSG_NE(((h.GetFlags()) & TcpHeader::ACK),
+                            0,
+                            "ACK should be received as second message at receiver");
+    }
+    else if (m_receiverReceived == 3 && m_testcase == 5)
+    {
+      NS_TEST_ASSERT_MSG_NE(((h.GetFlags()) & TcpHeader::CWR),
+                            0,
+                            "Sender should send CWR on receipt of ECE");
+    }
+    m_receiverReceived++;
+  }
   else if (who == SENDER)
+  {
+    if (m_senderReceived == 0)
     {
-      if (m_senderReceived == 0)
-        {
-          NS_TEST_ASSERT_MSG_NE (((h.GetFlags ()) & TcpHeader::SYN)
-                                     && ((h.GetFlags ()) & TcpHeader::ACK),
-                                 0,
-                                 "SYN+ACK received as first message at sender");
-          if (m_testcase == 4 || m_testcase == 5 || m_testcase == 6)
-            {
-              NS_TEST_ASSERT_MSG_NE (
-                  (h.GetFlags () & TcpHeader::ECE),
-                  0,
-                  "The flag ECE should be set in the TCP header of first message received at "
-                  "sender when both receiver and sender are ECN Capable");
-            }
-          else
-            {
-              NS_TEST_ASSERT_MSG_EQ (
-                  ((h.GetFlags ()) & TcpHeader::ECE),
-                  0,
-                  "The flag ECE should not be set in the TCP header of first message received at "
-                  "sender when  either receiver or sender are not ECN Capable");
-            }
-        }
-      if (m_testcase == 5 && m_receiverReceived > 12)
-        {
-          NS_TEST_ASSERT_MSG_EQ (((h.GetFlags ()) & TcpHeader::ECE),
-                                 0,
-                                 "The flag ECE should not be set in TCP header of the packet sent "
-                                 "by the receiver after sender sends CWR flags to receiver and "
-                                 "receiver receives a packet without CE bit set in IP header");
-        }
-      m_senderReceived++;
+      NS_TEST_ASSERT_MSG_NE(((h.GetFlags()) & TcpHeader::SYN) && ((h.GetFlags()) & TcpHeader::ACK),
+                            0,
+                            "SYN+ACK received as first message at sender");
+      if (m_testcase == 4 || m_testcase == 5 || m_testcase == 6)
+      {
+        NS_TEST_ASSERT_MSG_NE(
+            (h.GetFlags() & TcpHeader::ECE),
+            0,
+            "The flag ECE should be set in the TCP header of first message received at "
+            "sender when both receiver and sender are ECN Capable");
+      }
+      else
+      {
+        NS_TEST_ASSERT_MSG_EQ(
+            ((h.GetFlags()) & TcpHeader::ECE),
+            0,
+            "The flag ECE should not be set in the TCP header of first message received at "
+            "sender when  either receiver or sender are not ECN Capable");
+      }
     }
+    if (m_testcase == 5 && m_receiverReceived > 12)
+    {
+      NS_TEST_ASSERT_MSG_EQ(((h.GetFlags()) & TcpHeader::ECE),
+                            0,
+                            "The flag ECE should not be set in TCP header of the packet sent "
+                            "by the receiver after sender sends CWR flags to receiver and "
+                            "receiver receives a packet without CE bit set in IP header");
+    }
+    m_senderReceived++;
+  }
 }
 
-void
-TcpEcnTest::Tx (const Ptr<const Packet> p, const TcpHeader& h, SocketWho who)
+void TcpEcnTest::Tx(const Ptr<const Packet> p, const TcpHeader& h, SocketWho who)
 {
   if (who == SENDER)
+  {
+    m_senderSent++;
+    if (m_senderSent == 3)
     {
-      m_senderSent++;
-      if (m_senderSent == 3)
+      SocketIpTosTag ipTosTag;
+      bool found = p->PeekPacketTag(ipTosTag);
+      uint16_t ipTos = 0;
+      if (found)
+      {
+        ipTos = static_cast<uint16_t>(ipTosTag.GetTos());
+      }
+      if (m_testcase == 4 || m_testcase == 6)
+      {
+        NS_TEST_ASSERT_MSG_EQ(
+            ipTos,
+            0x2,
+            "IP TOS should have ECT set if ECN negotiation between endpoints is successful");
+      }
+      else if (m_testcase == 5)
+      {
+        if (m_senderSent == 3 || m_senderSent == 5)
         {
-          SocketIpTosTag ipTosTag;
-          bool found = p->PeekPacketTag (ipTosTag);
-          uint16_t ipTos = 0;
-          if (found)
-            {
-              ipTos = static_cast<uint16_t> (ipTosTag.GetTos ());
-            }
-          if (m_testcase == 4 || m_testcase == 6)
-            {
-              NS_TEST_ASSERT_MSG_EQ (
-                  ipTos,
-                  0x2,
-                  "IP TOS should have ECT set if ECN negotiation between endpoints is successful");
-            }
-          else if (m_testcase == 5)
-            {
-              if (m_senderSent == 3 || m_senderSent == 5)
-                {
-                  NS_TEST_ASSERT_MSG_EQ (
-                      ipTos,
-                      0x3,
-                      "IP TOS should have CE bit set for 3rd and 5th packet sent in test case 5");
-                }
-              else
-                {
-                  NS_TEST_ASSERT_MSG_EQ (ipTos,
-                                         0x2,
-                                         "IP TOS should have ECT set if ECN negotiation between "
-                                         "endpoints is successful");
-                }
-            }
-          else
-            {
-              NS_TEST_ASSERT_MSG_NE (ipTos,
-                                     0x2,
-                                     "IP TOS should not have ECT set if ECN negotiation between "
-                                     "endpoints is unsuccessful");
-            }
+          NS_TEST_ASSERT_MSG_EQ(
+              ipTos,
+              0x3,
+              "IP TOS should have CE bit set for 3rd and 5th packet sent in test case 5");
         }
+        else
+        {
+          NS_TEST_ASSERT_MSG_EQ(ipTos,
+                                0x2,
+                                "IP TOS should have ECT set if ECN negotiation between "
+                                "endpoints is successful");
+        }
+      }
+      else
+      {
+        NS_TEST_ASSERT_MSG_NE(ipTos,
+                              0x2,
+                              "IP TOS should not have ECT set if ECN negotiation between "
+                              "endpoints is unsuccessful");
+      }
     }
+  }
 }
 
-Ptr<TcpSocketMsgBase>
-TcpEcnTest::CreateSenderSocket (Ptr<Node> node)
+Ptr<TcpSocketMsgBase> TcpEcnTest::CreateSenderSocket(Ptr<Node> node)
 {
   if (m_testcase == 5 || m_testcase == 6)
-    {
-      Ptr<TcpSocketCongestedRouter> socket = DynamicCast<TcpSocketCongestedRouter> (
-          CreateSocket (node, TcpSocketCongestedRouter::GetTypeId (), m_congControlTypeId));
-      socket->SetTestCase (m_testcase);
-      return socket;
-    }
+  {
+    Ptr<TcpSocketCongestedRouter> socket = DynamicCast<TcpSocketCongestedRouter>(
+        CreateSocket(node, TcpSocketCongestedRouter::GetTypeId(), m_congControlTypeId));
+    socket->SetTestCase(m_testcase);
+    return socket;
+  }
   else
-    {
-      return TcpGeneralTest::CreateSenderSocket (node);
-    }
+  {
+    return TcpGeneralTest::CreateSenderSocket(node);
+  }
 }
 
 /**
@@ -588,28 +577,27 @@ TcpEcnTest::CreateSenderSocket (Ptr<Node> node)
 class TcpEcnTestSuite : public TestSuite
 {
 public:
-  TcpEcnTestSuite ()
-      : TestSuite ("tcp-ecn-test", UNIT)
+  TcpEcnTestSuite()
+      : TestSuite("tcp-ecn-test", UNIT)
   {
-    AddTestCase (
-        new TcpEcnTest (1,
-                        "ECN Negotiation Test : ECN incapable sender and ECN incapable receiver"),
+    AddTestCase(
+        new TcpEcnTest(1, "ECN Negotiation Test : ECN incapable sender and ECN incapable receiver"),
         TestCase::QUICK);
-    AddTestCase (
-        new TcpEcnTest (2, "ECN Negotiation Test : ECN capable sender and ECN incapable receiver"),
+    AddTestCase(
+        new TcpEcnTest(2, "ECN Negotiation Test : ECN capable sender and ECN incapable receiver"),
         TestCase::QUICK);
-    AddTestCase (
-        new TcpEcnTest (3, "ECN Negotiation Test : ECN incapable sender and ECN capable receiver"),
+    AddTestCase(
+        new TcpEcnTest(3, "ECN Negotiation Test : ECN incapable sender and ECN capable receiver"),
         TestCase::QUICK);
-    AddTestCase (
-        new TcpEcnTest (4, "ECN Negotiation Test : ECN capable sender and ECN capable receiver"),
+    AddTestCase(
+        new TcpEcnTest(4, "ECN Negotiation Test : ECN capable sender and ECN capable receiver"),
         TestCase::QUICK);
-    AddTestCase (new TcpEcnTest (
-                     5,
-                     "ECE and CWR Functionality Test: ECN capable sender and ECN capable receiver"),
-                 TestCase::QUICK);
-    AddTestCase (
-        new TcpEcnTest (
+    AddTestCase(new TcpEcnTest(
+                    5,
+                    "ECE and CWR Functionality Test: ECN capable sender and ECN capable receiver"),
+                TestCase::QUICK);
+    AddTestCase(
+        new TcpEcnTest(
             6,
             "Congestion Window Reduction Test :ECN capable sender and ECN capable receiver"),
         TestCase::QUICK);

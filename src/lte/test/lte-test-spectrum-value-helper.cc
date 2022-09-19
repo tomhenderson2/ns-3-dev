@@ -25,7 +25,7 @@
 
 using namespace ns3;
 
-NS_LOG_COMPONENT_DEFINE ("LteTestSpectrumValueHelper");
+NS_LOG_COMPONENT_DEFINE("LteTestSpectrumValueHelper");
 
 /**
  * \ingroup lte-test
@@ -45,40 +45,39 @@ public:
    * \param bw bandwidth tha bandwidth
    * \param fcs the expected spectrum model
    */
-  LteSpectrumModelTestCase (const char* str, uint16_t earfcn, uint8_t bw, std::vector<double> fcs);
-  virtual ~LteSpectrumModelTestCase ();
+  LteSpectrumModelTestCase(const char* str, uint16_t earfcn, uint8_t bw, std::vector<double> fcs);
+  virtual ~LteSpectrumModelTestCase();
 
 protected:
   Ptr<SpectrumModel> m_actual;   ///< actual spectrum model
   Ptr<SpectrumModel> m_expected; ///< expected spectrum model
 
 private:
-  virtual void DoRun (void);
+  virtual void DoRun(void);
 };
 
-LteSpectrumModelTestCase::LteSpectrumModelTestCase (const char* str,
-                                                    uint16_t earfcn,
-                                                    uint8_t bw,
-                                                    std::vector<double> fcs)
-    : TestCase (std::string ("SpectrumModel ") + str)
+LteSpectrumModelTestCase::LteSpectrumModelTestCase(const char* str,
+                                                   uint16_t earfcn,
+                                                   uint8_t bw,
+                                                   std::vector<double> fcs)
+    : TestCase(std::string("SpectrumModel ") + str)
 {
-  NS_LOG_FUNCTION (this << str << earfcn << bw);
-  m_actual = LteSpectrumValueHelper::GetSpectrumModel (earfcn, bw);
-  m_expected = Create<SpectrumModel> (fcs);
+  NS_LOG_FUNCTION(this << str << earfcn << bw);
+  m_actual = LteSpectrumValueHelper::GetSpectrumModel(earfcn, bw);
+  m_expected = Create<SpectrumModel>(fcs);
 }
 
-LteSpectrumModelTestCase::~LteSpectrumModelTestCase ()
+LteSpectrumModelTestCase::~LteSpectrumModelTestCase()
 {
 }
 
-void
-LteSpectrumModelTestCase::DoRun (void)
+void LteSpectrumModelTestCase::DoRun(void)
 {
-  NS_LOG_FUNCTION (this);
-  NS_TEST_ASSERT_MSG_SPECTRUM_MODEL_EQ_TOL ((*m_actual),
-                                            (*m_expected),
-                                            0.0000001,
-                                            "spectrum model mismatch");
+  NS_LOG_FUNCTION(this);
+  NS_TEST_ASSERT_MSG_SPECTRUM_MODEL_EQ_TOL((*m_actual),
+                                           (*m_expected),
+                                           0.0000001,
+                                           "spectrum model mismatch");
 }
 
 /**
@@ -100,48 +99,46 @@ public:
    * \param noiseFigureDb noise figure in dB
    * \param expected executed spectrum value
    */
-  LteNoisePsdTestCase (const char* str,
-                       uint16_t earfcn,
-                       uint8_t bw,
-                       double noiseFigureDb,
-                       SpectrumValue& expected);
-  virtual ~LteNoisePsdTestCase ();
+  LteNoisePsdTestCase(const char* str,
+                      uint16_t earfcn,
+                      uint8_t bw,
+                      double noiseFigureDb,
+                      SpectrumValue& expected);
+  virtual ~LteNoisePsdTestCase();
 
 protected:
   Ptr<SpectrumValue> m_actual;   ///< actual spectrum value
   Ptr<SpectrumValue> m_expected; ///< expected spectrum value
 
 private:
-  virtual void DoRun (void);
+  virtual void DoRun(void);
 };
 
-LteNoisePsdTestCase::LteNoisePsdTestCase (const char* str,
-                                          uint16_t earfcn,
-                                          uint8_t bw,
-                                          double noiseFigureDb,
-                                          SpectrumValue& expected)
-    : TestCase (str),
-      m_actual (
-          LteSpectrumValueHelper::CreateNoisePowerSpectralDensity (earfcn, bw, noiseFigureDb)),
-      m_expected (Create<SpectrumValue> (expected))
+LteNoisePsdTestCase::LteNoisePsdTestCase(const char* str,
+                                         uint16_t earfcn,
+                                         uint8_t bw,
+                                         double noiseFigureDb,
+                                         SpectrumValue& expected)
+    : TestCase(str),
+      m_actual(LteSpectrumValueHelper::CreateNoisePowerSpectralDensity(earfcn, bw, noiseFigureDb)),
+      m_expected(Create<SpectrumValue>(expected))
 {
-  NS_LOG_FUNCTION (this << str << earfcn << bw << noiseFigureDb);
+  NS_LOG_FUNCTION(this << str << earfcn << bw << noiseFigureDb);
 }
 
-LteNoisePsdTestCase::~LteNoisePsdTestCase ()
+LteNoisePsdTestCase::~LteNoisePsdTestCase()
 {
 }
 
-void
-LteNoisePsdTestCase::DoRun (void)
+void LteNoisePsdTestCase::DoRun(void)
 {
-  NS_TEST_ASSERT_MSG_EQ (m_actual->GetSpectrumModelUid (),
-                         m_expected->GetSpectrumModelUid (),
-                         "SpectrumModel UID mismatch");
-  NS_TEST_ASSERT_MSG_SPECTRUM_VALUE_EQ_TOL ((*m_actual),
-                                            (*m_expected),
-                                            0.0000001,
-                                            "SpectrumValue not equal");
+  NS_TEST_ASSERT_MSG_EQ(m_actual->GetSpectrumModelUid(),
+                        m_expected->GetSpectrumModelUid(),
+                        "SpectrumModel UID mismatch");
+  NS_TEST_ASSERT_MSG_SPECTRUM_VALUE_EQ_TOL((*m_actual),
+                                           (*m_expected),
+                                           0.0000001,
+                                           "SpectrumValue not equal");
 }
 
 /**
@@ -164,50 +161,49 @@ public:
    * \param activeRbs active RBs
    * \param expected executed spectrum value
    */
-  LteTxPsdTestCase (const char* str,
-                    uint16_t earfcn,
-                    uint8_t bw,
-                    double txPowerDbm,
-                    std::vector<int> activeRbs,
-                    SpectrumValue& expected);
-  virtual ~LteTxPsdTestCase ();
+  LteTxPsdTestCase(const char* str,
+                   uint16_t earfcn,
+                   uint8_t bw,
+                   double txPowerDbm,
+                   std::vector<int> activeRbs,
+                   SpectrumValue& expected);
+  virtual ~LteTxPsdTestCase();
 
 protected:
   Ptr<SpectrumValue> m_actual;   ///< actual spectrum value
   Ptr<SpectrumValue> m_expected; ///< expected spectrum value
 
 private:
-  virtual void DoRun (void);
+  virtual void DoRun(void);
 };
 
-LteTxPsdTestCase::LteTxPsdTestCase (const char* str,
-                                    uint16_t earfcn,
-                                    uint8_t bw,
-                                    double txPowerDbm,
-                                    std::vector<int> activeRbs,
-                                    SpectrumValue& expected)
-    : TestCase (str),
-      m_actual (
-          LteSpectrumValueHelper::CreateTxPowerSpectralDensity (earfcn, bw, txPowerDbm, activeRbs)),
-      m_expected (Create<SpectrumValue> (expected))
+LteTxPsdTestCase::LteTxPsdTestCase(const char* str,
+                                   uint16_t earfcn,
+                                   uint8_t bw,
+                                   double txPowerDbm,
+                                   std::vector<int> activeRbs,
+                                   SpectrumValue& expected)
+    : TestCase(str),
+      m_actual(
+          LteSpectrumValueHelper::CreateTxPowerSpectralDensity(earfcn, bw, txPowerDbm, activeRbs)),
+      m_expected(Create<SpectrumValue>(expected))
 {
-  NS_LOG_FUNCTION (this << str << earfcn << bw << txPowerDbm);
+  NS_LOG_FUNCTION(this << str << earfcn << bw << txPowerDbm);
 }
 
-LteTxPsdTestCase::~LteTxPsdTestCase ()
+LteTxPsdTestCase::~LteTxPsdTestCase()
 {
 }
 
-void
-LteTxPsdTestCase::DoRun (void)
+void LteTxPsdTestCase::DoRun(void)
 {
-  NS_TEST_ASSERT_MSG_EQ (m_actual->GetSpectrumModelUid (),
-                         m_expected->GetSpectrumModelUid (),
-                         "SpectrumModel UID mismatch");
-  NS_TEST_ASSERT_MSG_SPECTRUM_VALUE_EQ_TOL ((*m_actual),
-                                            (*m_expected),
-                                            0.0000001,
-                                            "SpectrumValues not equal");
+  NS_TEST_ASSERT_MSG_EQ(m_actual->GetSpectrumModelUid(),
+                        m_expected->GetSpectrumModelUid(),
+                        "SpectrumModel UID mismatch");
+  NS_TEST_ASSERT_MSG_SPECTRUM_VALUE_EQ_TOL((*m_actual),
+                                           (*m_expected),
+                                           0.0000001,
+                                           "SpectrumValues not equal");
 }
 
 /**
@@ -220,31 +216,31 @@ LteTxPsdTestCase::DoRun (void)
 class LteSpectrumValueHelperTestSuite : public TestSuite
 {
 public:
-  LteSpectrumValueHelperTestSuite ();
+  LteSpectrumValueHelperTestSuite();
 };
 
 static LteSpectrumValueHelperTestSuite g_lteSpectrumValueHelperTestSuite;
 
-LteSpectrumValueHelperTestSuite::LteSpectrumValueHelperTestSuite ()
-    : TestSuite ("lte-spectrum-value-helper", UNIT)
+LteSpectrumValueHelperTestSuite::LteSpectrumValueHelperTestSuite()
+    : TestSuite("lte-spectrum-value-helper", UNIT)
 {
   //   LogLevel logLevel = (LogLevel)(LOG_PREFIX_FUNC | LOG_PREFIX_TIME | LOG_LEVEL_ALL);
   //   LogComponentEnable ("LteSpectrumModelTestCase", logLevel);
   //   LogComponentEnable ("LteSpectrumValueHelperTestSuite", logLevel);
   //   LogComponentEnable ("LteSpectrumValueHelper", logLevel);
 
-  NS_LOG_INFO ("Creating LteSpectrumValueHelperTestSuite");
+  NS_LOG_INFO("Creating LteSpectrumValueHelperTestSuite");
 
-  std::vector<double> fc2160nrb6 (6);
+  std::vector<double> fc2160nrb6(6);
   fc2160nrb6[0] = 2.159550000000e+09;
   fc2160nrb6[1] = 2.159730000000e+09;
   fc2160nrb6[2] = 2.159910000000e+09;
   fc2160nrb6[3] = 2.160090000000e+09;
   fc2160nrb6[4] = 2.160270000000e+09;
   fc2160nrb6[5] = 2.160450000000e+09;
-  AddTestCase (new LteSpectrumModelTestCase ("fc2160nrb6", 500, 6, fc2160nrb6), TestCase::QUICK);
+  AddTestCase(new LteSpectrumModelTestCase("fc2160nrb6", 500, 6, fc2160nrb6), TestCase::QUICK);
 
-  std::vector<double> fc2160nrb15 (15);
+  std::vector<double> fc2160nrb15(15);
   fc2160nrb15[0] = 2.158740000000e+09;
   fc2160nrb15[1] = 2.158920000000e+09;
   fc2160nrb15[2] = 2.159100000000e+09;
@@ -260,9 +256,9 @@ LteSpectrumValueHelperTestSuite::LteSpectrumValueHelperTestSuite ()
   fc2160nrb15[12] = 2.160900000000e+09;
   fc2160nrb15[13] = 2.161080000000e+09;
   fc2160nrb15[14] = 2.161260000000e+09;
-  AddTestCase (new LteSpectrumModelTestCase ("fc2160nrb15", 500, 15, fc2160nrb15), TestCase::QUICK);
+  AddTestCase(new LteSpectrumModelTestCase("fc2160nrb15", 500, 15, fc2160nrb15), TestCase::QUICK);
 
-  std::vector<double> fc2160nrb25 (25);
+  std::vector<double> fc2160nrb25(25);
   fc2160nrb25[0] = 2.157840000000e+09;
   fc2160nrb25[1] = 2.158020000000e+09;
   fc2160nrb25[2] = 2.158200000000e+09;
@@ -288,9 +284,9 @@ LteSpectrumValueHelperTestSuite::LteSpectrumValueHelperTestSuite ()
   fc2160nrb25[22] = 2.161800000000e+09;
   fc2160nrb25[23] = 2.161980000000e+09;
   fc2160nrb25[24] = 2.162160000000e+09;
-  AddTestCase (new LteSpectrumModelTestCase ("fc2160nrb25", 500, 25, fc2160nrb25), TestCase::QUICK);
+  AddTestCase(new LteSpectrumModelTestCase("fc2160nrb25", 500, 25, fc2160nrb25), TestCase::QUICK);
 
-  std::vector<double> fc2160nrb50 (50);
+  std::vector<double> fc2160nrb50(50);
   fc2160nrb50[0] = 2.155590000000e+09;
   fc2160nrb50[1] = 2.155770000000e+09;
   fc2160nrb50[2] = 2.155950000000e+09;
@@ -341,9 +337,9 @@ LteSpectrumValueHelperTestSuite::LteSpectrumValueHelperTestSuite ()
   fc2160nrb50[47] = 2.164050000000e+09;
   fc2160nrb50[48] = 2.164230000000e+09;
   fc2160nrb50[49] = 2.164410000000e+09;
-  AddTestCase (new LteSpectrumModelTestCase ("fc2160nrb50", 500, 50, fc2160nrb50), TestCase::QUICK);
+  AddTestCase(new LteSpectrumModelTestCase("fc2160nrb50", 500, 50, fc2160nrb50), TestCase::QUICK);
 
-  std::vector<double> fc2160nrb75 (75);
+  std::vector<double> fc2160nrb75(75);
   fc2160nrb75[0] = 2.153340000000e+09;
   fc2160nrb75[1] = 2.153520000000e+09;
   fc2160nrb75[2] = 2.153700000000e+09;
@@ -419,9 +415,9 @@ LteSpectrumValueHelperTestSuite::LteSpectrumValueHelperTestSuite ()
   fc2160nrb75[72] = 2.166300000000e+09;
   fc2160nrb75[73] = 2.166480000000e+09;
   fc2160nrb75[74] = 2.166660000000e+09;
-  AddTestCase (new LteSpectrumModelTestCase ("fc2160nrb75", 500, 75, fc2160nrb75), TestCase::QUICK);
+  AddTestCase(new LteSpectrumModelTestCase("fc2160nrb75", 500, 75, fc2160nrb75), TestCase::QUICK);
 
-  std::vector<double> fc2160nrb100 (100);
+  std::vector<double> fc2160nrb100(100);
   fc2160nrb100[0] = 2.151090000000e+09;
   fc2160nrb100[1] = 2.151270000000e+09;
   fc2160nrb100[2] = 2.151450000000e+09;
@@ -522,19 +518,19 @@ LteSpectrumValueHelperTestSuite::LteSpectrumValueHelperTestSuite ()
   fc2160nrb100[97] = 2.168550000000e+09;
   fc2160nrb100[98] = 2.168730000000e+09;
   fc2160nrb100[99] = 2.168910000000e+09;
-  AddTestCase (new LteSpectrumModelTestCase ("fc2160nrb100", 500, 100, fc2160nrb100),
-               TestCase::QUICK);
+  AddTestCase(new LteSpectrumModelTestCase("fc2160nrb100", 500, 100, fc2160nrb100),
+              TestCase::QUICK);
 
-  std::vector<double> fc1730nrb6 (6);
+  std::vector<double> fc1730nrb6(6);
   fc1730nrb6[0] = 1.729550000000e+09;
   fc1730nrb6[1] = 1.729730000000e+09;
   fc1730nrb6[2] = 1.729910000000e+09;
   fc1730nrb6[3] = 1.730090000000e+09;
   fc1730nrb6[4] = 1.730270000000e+09;
   fc1730nrb6[5] = 1.730450000000e+09;
-  AddTestCase (new LteSpectrumModelTestCase ("fc1730nrb6", 19400, 6, fc1730nrb6), TestCase::QUICK);
+  AddTestCase(new LteSpectrumModelTestCase("fc1730nrb6", 19400, 6, fc1730nrb6), TestCase::QUICK);
 
-  std::vector<double> fc1730nrb15 (15);
+  std::vector<double> fc1730nrb15(15);
   fc1730nrb15[0] = 1.728740000000e+09;
   fc1730nrb15[1] = 1.728920000000e+09;
   fc1730nrb15[2] = 1.729100000000e+09;
@@ -550,10 +546,9 @@ LteSpectrumValueHelperTestSuite::LteSpectrumValueHelperTestSuite ()
   fc1730nrb15[12] = 1.730900000000e+09;
   fc1730nrb15[13] = 1.731080000000e+09;
   fc1730nrb15[14] = 1.731260000000e+09;
-  AddTestCase (new LteSpectrumModelTestCase ("fc1730nrb15", 19400, 15, fc1730nrb15),
-               TestCase::QUICK);
+  AddTestCase(new LteSpectrumModelTestCase("fc1730nrb15", 19400, 15, fc1730nrb15), TestCase::QUICK);
 
-  std::vector<double> fc1730nrb25 (25);
+  std::vector<double> fc1730nrb25(25);
   fc1730nrb25[0] = 1.727840000000e+09;
   fc1730nrb25[1] = 1.728020000000e+09;
   fc1730nrb25[2] = 1.728200000000e+09;
@@ -579,10 +574,9 @@ LteSpectrumValueHelperTestSuite::LteSpectrumValueHelperTestSuite ()
   fc1730nrb25[22] = 1.731800000000e+09;
   fc1730nrb25[23] = 1.731980000000e+09;
   fc1730nrb25[24] = 1.732160000000e+09;
-  AddTestCase (new LteSpectrumModelTestCase ("fc1730nrb25", 19400, 25, fc1730nrb25),
-               TestCase::QUICK);
+  AddTestCase(new LteSpectrumModelTestCase("fc1730nrb25", 19400, 25, fc1730nrb25), TestCase::QUICK);
 
-  std::vector<double> fc1730nrb50 (50);
+  std::vector<double> fc1730nrb50(50);
   fc1730nrb50[0] = 1.725590000000e+09;
   fc1730nrb50[1] = 1.725770000000e+09;
   fc1730nrb50[2] = 1.725950000000e+09;
@@ -633,10 +627,9 @@ LteSpectrumValueHelperTestSuite::LteSpectrumValueHelperTestSuite ()
   fc1730nrb50[47] = 1.734050000000e+09;
   fc1730nrb50[48] = 1.734230000000e+09;
   fc1730nrb50[49] = 1.734410000000e+09;
-  AddTestCase (new LteSpectrumModelTestCase ("fc1730nrb50", 19400, 50, fc1730nrb50),
-               TestCase::QUICK);
+  AddTestCase(new LteSpectrumModelTestCase("fc1730nrb50", 19400, 50, fc1730nrb50), TestCase::QUICK);
 
-  std::vector<double> fc1730nrb75 (75);
+  std::vector<double> fc1730nrb75(75);
   fc1730nrb75[0] = 1.723340000000e+09;
   fc1730nrb75[1] = 1.723520000000e+09;
   fc1730nrb75[2] = 1.723700000000e+09;
@@ -712,10 +705,9 @@ LteSpectrumValueHelperTestSuite::LteSpectrumValueHelperTestSuite ()
   fc1730nrb75[72] = 1.736300000000e+09;
   fc1730nrb75[73] = 1.736480000000e+09;
   fc1730nrb75[74] = 1.736660000000e+09;
-  AddTestCase (new LteSpectrumModelTestCase ("fc1730nrb75", 19400, 75, fc1730nrb75),
-               TestCase::QUICK);
+  AddTestCase(new LteSpectrumModelTestCase("fc1730nrb75", 19400, 75, fc1730nrb75), TestCase::QUICK);
 
-  std::vector<double> fc1730nrb100 (100);
+  std::vector<double> fc1730nrb100(100);
   fc1730nrb100[0] = 1.721090000000e+09;
   fc1730nrb100[1] = 1.721270000000e+09;
   fc1730nrb100[2] = 1.721450000000e+09;
@@ -816,41 +808,41 @@ LteSpectrumValueHelperTestSuite::LteSpectrumValueHelperTestSuite ()
   fc1730nrb100[97] = 1.738550000000e+09;
   fc1730nrb100[98] = 1.738730000000e+09;
   fc1730nrb100[99] = 1.738910000000e+09;
-  AddTestCase (new LteSpectrumModelTestCase ("fc1730nrb100", 19400, 100, fc1730nrb100),
-               TestCase::QUICK);
+  AddTestCase(new LteSpectrumModelTestCase("fc1730nrb100", 19400, 100, fc1730nrb100),
+              TestCase::QUICK);
 
-  SpectrumValue nfdB0earfcn500nrb6 (LteSpectrumValueHelper::GetSpectrumModel (500, 6));
+  SpectrumValue nfdB0earfcn500nrb6(LteSpectrumValueHelper::GetSpectrumModel(500, 6));
   nfdB0earfcn500nrb6[0] = 4.002000000000e-21;
   nfdB0earfcn500nrb6[1] = 4.002000000000e-21;
   nfdB0earfcn500nrb6[2] = 4.002000000000e-21;
   nfdB0earfcn500nrb6[3] = 4.002000000000e-21;
   nfdB0earfcn500nrb6[4] = 4.002000000000e-21;
   nfdB0earfcn500nrb6[5] = 4.002000000000e-21;
-  AddTestCase (new LteNoisePsdTestCase ("nfdB0earfcn500nrb6", 500, 6, 0.000000, nfdB0earfcn500nrb6),
-               TestCase::QUICK);
+  AddTestCase(new LteNoisePsdTestCase("nfdB0earfcn500nrb6", 500, 6, 0.000000, nfdB0earfcn500nrb6),
+              TestCase::QUICK);
 
-  SpectrumValue nfdB5earfcn500nrb6 (LteSpectrumValueHelper::GetSpectrumModel (500, 6));
+  SpectrumValue nfdB5earfcn500nrb6(LteSpectrumValueHelper::GetSpectrumModel(500, 6));
   nfdB5earfcn500nrb6[0] = 1.265543519599e-20;
   nfdB5earfcn500nrb6[1] = 1.265543519599e-20;
   nfdB5earfcn500nrb6[2] = 1.265543519599e-20;
   nfdB5earfcn500nrb6[3] = 1.265543519599e-20;
   nfdB5earfcn500nrb6[4] = 1.265543519599e-20;
   nfdB5earfcn500nrb6[5] = 1.265543519599e-20;
-  AddTestCase (new LteNoisePsdTestCase ("nfdB5earfcn500nrb6", 500, 6, 5.000000, nfdB5earfcn500nrb6),
-               TestCase::QUICK);
+  AddTestCase(new LteNoisePsdTestCase("nfdB5earfcn500nrb6", 500, 6, 5.000000, nfdB5earfcn500nrb6),
+              TestCase::QUICK);
 
-  SpectrumValue nfdB10earfcn500nrb6 (LteSpectrumValueHelper::GetSpectrumModel (500, 6));
+  SpectrumValue nfdB10earfcn500nrb6(LteSpectrumValueHelper::GetSpectrumModel(500, 6));
   nfdB10earfcn500nrb6[0] = 4.002000000000e-20;
   nfdB10earfcn500nrb6[1] = 4.002000000000e-20;
   nfdB10earfcn500nrb6[2] = 4.002000000000e-20;
   nfdB10earfcn500nrb6[3] = 4.002000000000e-20;
   nfdB10earfcn500nrb6[4] = 4.002000000000e-20;
   nfdB10earfcn500nrb6[5] = 4.002000000000e-20;
-  AddTestCase (
-      new LteNoisePsdTestCase ("nfdB10earfcn500nrb6", 500, 6, 10.000000, nfdB10earfcn500nrb6),
+  AddTestCase(
+      new LteNoisePsdTestCase("nfdB10earfcn500nrb6", 500, 6, 10.000000, nfdB10earfcn500nrb6),
       TestCase::QUICK);
 
-  SpectrumValue nfdB0earfcn500nrb15 (LteSpectrumValueHelper::GetSpectrumModel (500, 15));
+  SpectrumValue nfdB0earfcn500nrb15(LteSpectrumValueHelper::GetSpectrumModel(500, 15));
   nfdB0earfcn500nrb15[0] = 4.002000000000e-21;
   nfdB0earfcn500nrb15[1] = 4.002000000000e-21;
   nfdB0earfcn500nrb15[2] = 4.002000000000e-21;
@@ -866,11 +858,11 @@ LteSpectrumValueHelperTestSuite::LteSpectrumValueHelperTestSuite ()
   nfdB0earfcn500nrb15[12] = 4.002000000000e-21;
   nfdB0earfcn500nrb15[13] = 4.002000000000e-21;
   nfdB0earfcn500nrb15[14] = 4.002000000000e-21;
-  AddTestCase (
-      new LteNoisePsdTestCase ("nfdB0earfcn500nrb15", 500, 15, 0.000000, nfdB0earfcn500nrb15),
+  AddTestCase(
+      new LteNoisePsdTestCase("nfdB0earfcn500nrb15", 500, 15, 0.000000, nfdB0earfcn500nrb15),
       TestCase::QUICK);
 
-  SpectrumValue nfdB5earfcn500nrb15 (LteSpectrumValueHelper::GetSpectrumModel (500, 15));
+  SpectrumValue nfdB5earfcn500nrb15(LteSpectrumValueHelper::GetSpectrumModel(500, 15));
   nfdB5earfcn500nrb15[0] = 1.265543519599e-20;
   nfdB5earfcn500nrb15[1] = 1.265543519599e-20;
   nfdB5earfcn500nrb15[2] = 1.265543519599e-20;
@@ -886,11 +878,11 @@ LteSpectrumValueHelperTestSuite::LteSpectrumValueHelperTestSuite ()
   nfdB5earfcn500nrb15[12] = 1.265543519599e-20;
   nfdB5earfcn500nrb15[13] = 1.265543519599e-20;
   nfdB5earfcn500nrb15[14] = 1.265543519599e-20;
-  AddTestCase (
-      new LteNoisePsdTestCase ("nfdB5earfcn500nrb15", 500, 15, 5.000000, nfdB5earfcn500nrb15),
+  AddTestCase(
+      new LteNoisePsdTestCase("nfdB5earfcn500nrb15", 500, 15, 5.000000, nfdB5earfcn500nrb15),
       TestCase::QUICK);
 
-  SpectrumValue nfdB10earfcn500nrb15 (LteSpectrumValueHelper::GetSpectrumModel (500, 15));
+  SpectrumValue nfdB10earfcn500nrb15(LteSpectrumValueHelper::GetSpectrumModel(500, 15));
   nfdB10earfcn500nrb15[0] = 4.002000000000e-20;
   nfdB10earfcn500nrb15[1] = 4.002000000000e-20;
   nfdB10earfcn500nrb15[2] = 4.002000000000e-20;
@@ -907,44 +899,44 @@ LteSpectrumValueHelperTestSuite::LteSpectrumValueHelperTestSuite ()
   nfdB10earfcn500nrb15[13] = 4.002000000000e-20;
   nfdB10earfcn500nrb15[14] = 4.002000000000e-20;
 
-  std::vector<int> activeRbs_txpowdB10nrb6run1earfcn500 (2);
+  std::vector<int> activeRbs_txpowdB10nrb6run1earfcn500(2);
   activeRbs_txpowdB10nrb6run1earfcn500[0] = 0.000000000000e+00;
   activeRbs_txpowdB10nrb6run1earfcn500[1] = 1.000000000000e+00;
-  SpectrumValue spectrumValue_txpowdB10nrb6run1earfcn500 (
-      LteSpectrumValueHelper::GetSpectrumModel (500, 6));
+  SpectrumValue spectrumValue_txpowdB10nrb6run1earfcn500(
+      LteSpectrumValueHelper::GetSpectrumModel(500, 6));
   spectrumValue_txpowdB10nrb6run1earfcn500[0] = 9.259259259259e-09;
   spectrumValue_txpowdB10nrb6run1earfcn500[1] = 9.259259259259e-09;
   spectrumValue_txpowdB10nrb6run1earfcn500[2] = 0.000000000000e+00;
   spectrumValue_txpowdB10nrb6run1earfcn500[3] = 0.000000000000e+00;
   spectrumValue_txpowdB10nrb6run1earfcn500[4] = 0.000000000000e+00;
   spectrumValue_txpowdB10nrb6run1earfcn500[5] = 0.000000000000e+00;
-  AddTestCase (new LteTxPsdTestCase ("txpowdB10nrb6run1earfcn500",
-                                     500,
-                                     6,
-                                     10.000000,
-                                     activeRbs_txpowdB10nrb6run1earfcn500,
-                                     spectrumValue_txpowdB10nrb6run1earfcn500),
-               TestCase::QUICK);
+  AddTestCase(new LteTxPsdTestCase("txpowdB10nrb6run1earfcn500",
+                                   500,
+                                   6,
+                                   10.000000,
+                                   activeRbs_txpowdB10nrb6run1earfcn500,
+                                   spectrumValue_txpowdB10nrb6run1earfcn500),
+              TestCase::QUICK);
 
-  std::vector<int> activeRbs_txpowdB30nrb6run1earfcn500 (1);
+  std::vector<int> activeRbs_txpowdB30nrb6run1earfcn500(1);
   activeRbs_txpowdB30nrb6run1earfcn500[0] = 5.000000000000e+00;
-  SpectrumValue spectrumValue_txpowdB30nrb6run1earfcn500 (
-      LteSpectrumValueHelper::GetSpectrumModel (500, 6));
+  SpectrumValue spectrumValue_txpowdB30nrb6run1earfcn500(
+      LteSpectrumValueHelper::GetSpectrumModel(500, 6));
   spectrumValue_txpowdB30nrb6run1earfcn500[0] = 0.000000000000e+00;
   spectrumValue_txpowdB30nrb6run1earfcn500[1] = 0.000000000000e+00;
   spectrumValue_txpowdB30nrb6run1earfcn500[2] = 0.000000000000e+00;
   spectrumValue_txpowdB30nrb6run1earfcn500[3] = 0.000000000000e+00;
   spectrumValue_txpowdB30nrb6run1earfcn500[4] = 0.000000000000e+00;
   spectrumValue_txpowdB30nrb6run1earfcn500[5] = 9.259259259259e-07;
-  AddTestCase (new LteTxPsdTestCase ("txpowdB30nrb6run1earfcn500",
-                                     500,
-                                     6,
-                                     30.000000,
-                                     activeRbs_txpowdB30nrb6run1earfcn500,
-                                     spectrumValue_txpowdB30nrb6run1earfcn500),
-               TestCase::QUICK);
+  AddTestCase(new LteTxPsdTestCase("txpowdB30nrb6run1earfcn500",
+                                   500,
+                                   6,
+                                   30.000000,
+                                   activeRbs_txpowdB30nrb6run1earfcn500,
+                                   spectrumValue_txpowdB30nrb6run1earfcn500),
+              TestCase::QUICK);
 
-  std::vector<int> activeRbs_txpowdB10nrb25run1earfcn500 (8);
+  std::vector<int> activeRbs_txpowdB10nrb25run1earfcn500(8);
   activeRbs_txpowdB10nrb25run1earfcn500[0] = 1.000000000000e+00;
   activeRbs_txpowdB10nrb25run1earfcn500[1] = 2.000000000000e+00;
   activeRbs_txpowdB10nrb25run1earfcn500[2] = 5.000000000000e+00;
@@ -953,8 +945,8 @@ LteSpectrumValueHelperTestSuite::LteSpectrumValueHelperTestSuite ()
   activeRbs_txpowdB10nrb25run1earfcn500[5] = 1.700000000000e+01;
   activeRbs_txpowdB10nrb25run1earfcn500[6] = 1.800000000000e+01;
   activeRbs_txpowdB10nrb25run1earfcn500[7] = 2.400000000000e+01;
-  SpectrumValue spectrumValue_txpowdB10nrb25run1earfcn500 (
-      LteSpectrumValueHelper::GetSpectrumModel (500, 25));
+  SpectrumValue spectrumValue_txpowdB10nrb25run1earfcn500(
+      LteSpectrumValueHelper::GetSpectrumModel(500, 25));
   spectrumValue_txpowdB10nrb25run1earfcn500[0] = 0.000000000000e+00;
   spectrumValue_txpowdB10nrb25run1earfcn500[1] = 2.222222222222e-09;
   spectrumValue_txpowdB10nrb25run1earfcn500[2] = 2.222222222222e-09;
@@ -980,15 +972,15 @@ LteSpectrumValueHelperTestSuite::LteSpectrumValueHelperTestSuite ()
   spectrumValue_txpowdB10nrb25run1earfcn500[22] = 0.000000000000e+00;
   spectrumValue_txpowdB10nrb25run1earfcn500[23] = 0.000000000000e+00;
   spectrumValue_txpowdB10nrb25run1earfcn500[24] = 2.222222222222e-09;
-  AddTestCase (new LteTxPsdTestCase ("txpowdB10nrb25run1earfcn500",
-                                     500,
-                                     25,
-                                     10.000000,
-                                     activeRbs_txpowdB10nrb25run1earfcn500,
-                                     spectrumValue_txpowdB10nrb25run1earfcn500),
-               TestCase::QUICK);
+  AddTestCase(new LteTxPsdTestCase("txpowdB10nrb25run1earfcn500",
+                                   500,
+                                   25,
+                                   10.000000,
+                                   activeRbs_txpowdB10nrb25run1earfcn500,
+                                   spectrumValue_txpowdB10nrb25run1earfcn500),
+              TestCase::QUICK);
 
-  std::vector<int> activeRbs_txpowdB30nrb25run1earfcn500 (13);
+  std::vector<int> activeRbs_txpowdB30nrb25run1earfcn500(13);
   activeRbs_txpowdB30nrb25run1earfcn500[0] = 0.000000000000e+00;
   activeRbs_txpowdB30nrb25run1earfcn500[1] = 1.000000000000e+00;
   activeRbs_txpowdB30nrb25run1earfcn500[2] = 2.000000000000e+00;
@@ -1002,8 +994,8 @@ LteSpectrumValueHelperTestSuite::LteSpectrumValueHelperTestSuite ()
   activeRbs_txpowdB30nrb25run1earfcn500[10] = 1.600000000000e+01;
   activeRbs_txpowdB30nrb25run1earfcn500[11] = 1.800000000000e+01;
   activeRbs_txpowdB30nrb25run1earfcn500[12] = 2.400000000000e+01;
-  SpectrumValue spectrumValue_txpowdB30nrb25run1earfcn500 (
-      LteSpectrumValueHelper::GetSpectrumModel (500, 25));
+  SpectrumValue spectrumValue_txpowdB30nrb25run1earfcn500(
+      LteSpectrumValueHelper::GetSpectrumModel(500, 25));
   spectrumValue_txpowdB30nrb25run1earfcn500[0] = 2.222222222222e-07;
   spectrumValue_txpowdB30nrb25run1earfcn500[1] = 2.222222222222e-07;
   spectrumValue_txpowdB30nrb25run1earfcn500[2] = 2.222222222222e-07;
@@ -1029,15 +1021,15 @@ LteSpectrumValueHelperTestSuite::LteSpectrumValueHelperTestSuite ()
   spectrumValue_txpowdB30nrb25run1earfcn500[22] = 0.000000000000e+00;
   spectrumValue_txpowdB30nrb25run1earfcn500[23] = 0.000000000000e+00;
   spectrumValue_txpowdB30nrb25run1earfcn500[24] = 2.222222222222e-07;
-  AddTestCase (new LteTxPsdTestCase ("txpowdB30nrb25run1earfcn500",
-                                     500,
-                                     25,
-                                     30.000000,
-                                     activeRbs_txpowdB30nrb25run1earfcn500,
-                                     spectrumValue_txpowdB30nrb25run1earfcn500),
-               TestCase::QUICK);
+  AddTestCase(new LteTxPsdTestCase("txpowdB30nrb25run1earfcn500",
+                                   500,
+                                   25,
+                                   30.000000,
+                                   activeRbs_txpowdB30nrb25run1earfcn500,
+                                   spectrumValue_txpowdB30nrb25run1earfcn500),
+              TestCase::QUICK);
 
-  std::vector<int> activeRbs_txpowdB10nrb100run1earfcn500 (60);
+  std::vector<int> activeRbs_txpowdB10nrb100run1earfcn500(60);
   activeRbs_txpowdB10nrb100run1earfcn500[0] = 0.000000000000e+00;
   activeRbs_txpowdB10nrb100run1earfcn500[1] = 1.000000000000e+00;
   activeRbs_txpowdB10nrb100run1earfcn500[2] = 4.000000000000e+00;
@@ -1098,8 +1090,8 @@ LteSpectrumValueHelperTestSuite::LteSpectrumValueHelperTestSuite ()
   activeRbs_txpowdB10nrb100run1earfcn500[57] = 9.600000000000e+01;
   activeRbs_txpowdB10nrb100run1earfcn500[58] = 9.700000000000e+01;
   activeRbs_txpowdB10nrb100run1earfcn500[59] = 9.800000000000e+01;
-  SpectrumValue spectrumValue_txpowdB10nrb100run1earfcn500 (
-      LteSpectrumValueHelper::GetSpectrumModel (500, 100));
+  SpectrumValue spectrumValue_txpowdB10nrb100run1earfcn500(
+      LteSpectrumValueHelper::GetSpectrumModel(500, 100));
   spectrumValue_txpowdB10nrb100run1earfcn500[0] = 5.555555555556e-10;
   spectrumValue_txpowdB10nrb100run1earfcn500[1] = 5.555555555556e-10;
   spectrumValue_txpowdB10nrb100run1earfcn500[2] = 0.000000000000e+00;
@@ -1200,15 +1192,15 @@ LteSpectrumValueHelperTestSuite::LteSpectrumValueHelperTestSuite ()
   spectrumValue_txpowdB10nrb100run1earfcn500[97] = 5.555555555556e-10;
   spectrumValue_txpowdB10nrb100run1earfcn500[98] = 5.555555555556e-10;
   spectrumValue_txpowdB10nrb100run1earfcn500[99] = 0.000000000000e+00;
-  AddTestCase (new LteTxPsdTestCase ("txpowdB10nrb100run1earfcn500",
-                                     500,
-                                     100,
-                                     10.000000,
-                                     activeRbs_txpowdB10nrb100run1earfcn500,
-                                     spectrumValue_txpowdB10nrb100run1earfcn500),
-               TestCase::QUICK);
+  AddTestCase(new LteTxPsdTestCase("txpowdB10nrb100run1earfcn500",
+                                   500,
+                                   100,
+                                   10.000000,
+                                   activeRbs_txpowdB10nrb100run1earfcn500,
+                                   spectrumValue_txpowdB10nrb100run1earfcn500),
+              TestCase::QUICK);
 
-  std::vector<int> activeRbs_txpowdB30nrb100run1earfcn500 (39);
+  std::vector<int> activeRbs_txpowdB30nrb100run1earfcn500(39);
   activeRbs_txpowdB30nrb100run1earfcn500[0] = 0.000000000000e+00;
   activeRbs_txpowdB30nrb100run1earfcn500[1] = 5.000000000000e+00;
   activeRbs_txpowdB30nrb100run1earfcn500[2] = 6.000000000000e+00;
@@ -1248,8 +1240,8 @@ LteSpectrumValueHelperTestSuite::LteSpectrumValueHelperTestSuite ()
   activeRbs_txpowdB30nrb100run1earfcn500[36] = 9.600000000000e+01;
   activeRbs_txpowdB30nrb100run1earfcn500[37] = 9.800000000000e+01;
   activeRbs_txpowdB30nrb100run1earfcn500[38] = 9.900000000000e+01;
-  SpectrumValue spectrumValue_txpowdB30nrb100run1earfcn500 (
-      LteSpectrumValueHelper::GetSpectrumModel (500, 100));
+  SpectrumValue spectrumValue_txpowdB30nrb100run1earfcn500(
+      LteSpectrumValueHelper::GetSpectrumModel(500, 100));
   spectrumValue_txpowdB30nrb100run1earfcn500[0] = 5.555555555556e-08;
   spectrumValue_txpowdB30nrb100run1earfcn500[1] = 0.000000000000e+00;
   spectrumValue_txpowdB30nrb100run1earfcn500[2] = 0.000000000000e+00;
@@ -1350,55 +1342,55 @@ LteSpectrumValueHelperTestSuite::LteSpectrumValueHelperTestSuite ()
   spectrumValue_txpowdB30nrb100run1earfcn500[97] = 0.000000000000e+00;
   spectrumValue_txpowdB30nrb100run1earfcn500[98] = 5.555555555556e-08;
   spectrumValue_txpowdB30nrb100run1earfcn500[99] = 5.555555555556e-08;
-  AddTestCase (new LteTxPsdTestCase ("txpowdB30nrb100run1earfcn500",
-                                     500,
-                                     100,
-                                     30.000000,
-                                     activeRbs_txpowdB30nrb100run1earfcn500,
-                                     spectrumValue_txpowdB30nrb100run1earfcn500),
-               TestCase::QUICK);
+  AddTestCase(new LteTxPsdTestCase("txpowdB30nrb100run1earfcn500",
+                                   500,
+                                   100,
+                                   30.000000,
+                                   activeRbs_txpowdB30nrb100run1earfcn500,
+                                   spectrumValue_txpowdB30nrb100run1earfcn500),
+              TestCase::QUICK);
 
-  std::vector<int> activeRbs_txpowdB10nrb6run2earfcn500 (3);
+  std::vector<int> activeRbs_txpowdB10nrb6run2earfcn500(3);
   activeRbs_txpowdB10nrb6run2earfcn500[0] = 1.000000000000e+00;
   activeRbs_txpowdB10nrb6run2earfcn500[1] = 4.000000000000e+00;
   activeRbs_txpowdB10nrb6run2earfcn500[2] = 5.000000000000e+00;
-  SpectrumValue spectrumValue_txpowdB10nrb6run2earfcn500 (
-      LteSpectrumValueHelper::GetSpectrumModel (500, 6));
+  SpectrumValue spectrumValue_txpowdB10nrb6run2earfcn500(
+      LteSpectrumValueHelper::GetSpectrumModel(500, 6));
   spectrumValue_txpowdB10nrb6run2earfcn500[0] = 0.000000000000e+00;
   spectrumValue_txpowdB10nrb6run2earfcn500[1] = 9.259259259259e-09;
   spectrumValue_txpowdB10nrb6run2earfcn500[2] = 0.000000000000e+00;
   spectrumValue_txpowdB10nrb6run2earfcn500[3] = 0.000000000000e+00;
   spectrumValue_txpowdB10nrb6run2earfcn500[4] = 9.259259259259e-09;
   spectrumValue_txpowdB10nrb6run2earfcn500[5] = 9.259259259259e-09;
-  AddTestCase (new LteTxPsdTestCase ("txpowdB10nrb6run2earfcn500",
-                                     500,
-                                     6,
-                                     10.000000,
-                                     activeRbs_txpowdB10nrb6run2earfcn500,
-                                     spectrumValue_txpowdB10nrb6run2earfcn500),
-               TestCase::QUICK);
+  AddTestCase(new LteTxPsdTestCase("txpowdB10nrb6run2earfcn500",
+                                   500,
+                                   6,
+                                   10.000000,
+                                   activeRbs_txpowdB10nrb6run2earfcn500,
+                                   spectrumValue_txpowdB10nrb6run2earfcn500),
+              TestCase::QUICK);
 
-  std::vector<int> activeRbs_txpowdB30nrb6run2earfcn500 (3);
+  std::vector<int> activeRbs_txpowdB30nrb6run2earfcn500(3);
   activeRbs_txpowdB30nrb6run2earfcn500[0] = 3.000000000000e+00;
   activeRbs_txpowdB30nrb6run2earfcn500[1] = 4.000000000000e+00;
   activeRbs_txpowdB30nrb6run2earfcn500[2] = 5.000000000000e+00;
-  SpectrumValue spectrumValue_txpowdB30nrb6run2earfcn500 (
-      LteSpectrumValueHelper::GetSpectrumModel (500, 6));
+  SpectrumValue spectrumValue_txpowdB30nrb6run2earfcn500(
+      LteSpectrumValueHelper::GetSpectrumModel(500, 6));
   spectrumValue_txpowdB30nrb6run2earfcn500[0] = 0.000000000000e+00;
   spectrumValue_txpowdB30nrb6run2earfcn500[1] = 0.000000000000e+00;
   spectrumValue_txpowdB30nrb6run2earfcn500[2] = 0.000000000000e+00;
   spectrumValue_txpowdB30nrb6run2earfcn500[3] = 9.259259259259e-07;
   spectrumValue_txpowdB30nrb6run2earfcn500[4] = 9.259259259259e-07;
   spectrumValue_txpowdB30nrb6run2earfcn500[5] = 9.259259259259e-07;
-  AddTestCase (new LteTxPsdTestCase ("txpowdB30nrb6run2earfcn500",
-                                     500,
-                                     6,
-                                     30.000000,
-                                     activeRbs_txpowdB30nrb6run2earfcn500,
-                                     spectrumValue_txpowdB30nrb6run2earfcn500),
-               TestCase::QUICK);
+  AddTestCase(new LteTxPsdTestCase("txpowdB30nrb6run2earfcn500",
+                                   500,
+                                   6,
+                                   30.000000,
+                                   activeRbs_txpowdB30nrb6run2earfcn500,
+                                   spectrumValue_txpowdB30nrb6run2earfcn500),
+              TestCase::QUICK);
 
-  std::vector<int> activeRbs_txpowdB10nrb25run2earfcn500 (15);
+  std::vector<int> activeRbs_txpowdB10nrb25run2earfcn500(15);
   activeRbs_txpowdB10nrb25run2earfcn500[0] = 0.000000000000e+00;
   activeRbs_txpowdB10nrb25run2earfcn500[1] = 1.000000000000e+00;
   activeRbs_txpowdB10nrb25run2earfcn500[2] = 2.000000000000e+00;
@@ -1414,8 +1406,8 @@ LteSpectrumValueHelperTestSuite::LteSpectrumValueHelperTestSuite ()
   activeRbs_txpowdB10nrb25run2earfcn500[12] = 1.800000000000e+01;
   activeRbs_txpowdB10nrb25run2earfcn500[13] = 1.900000000000e+01;
   activeRbs_txpowdB10nrb25run2earfcn500[14] = 2.400000000000e+01;
-  SpectrumValue spectrumValue_txpowdB10nrb25run2earfcn500 (
-      LteSpectrumValueHelper::GetSpectrumModel (500, 25));
+  SpectrumValue spectrumValue_txpowdB10nrb25run2earfcn500(
+      LteSpectrumValueHelper::GetSpectrumModel(500, 25));
   spectrumValue_txpowdB10nrb25run2earfcn500[0] = 2.222222222222e-09;
   spectrumValue_txpowdB10nrb25run2earfcn500[1] = 2.222222222222e-09;
   spectrumValue_txpowdB10nrb25run2earfcn500[2] = 2.222222222222e-09;
@@ -1441,15 +1433,15 @@ LteSpectrumValueHelperTestSuite::LteSpectrumValueHelperTestSuite ()
   spectrumValue_txpowdB10nrb25run2earfcn500[22] = 0.000000000000e+00;
   spectrumValue_txpowdB10nrb25run2earfcn500[23] = 0.000000000000e+00;
   spectrumValue_txpowdB10nrb25run2earfcn500[24] = 2.222222222222e-09;
-  AddTestCase (new LteTxPsdTestCase ("txpowdB10nrb25run2earfcn500",
-                                     500,
-                                     25,
-                                     10.000000,
-                                     activeRbs_txpowdB10nrb25run2earfcn500,
-                                     spectrumValue_txpowdB10nrb25run2earfcn500),
-               TestCase::QUICK);
+  AddTestCase(new LteTxPsdTestCase("txpowdB10nrb25run2earfcn500",
+                                   500,
+                                   25,
+                                   10.000000,
+                                   activeRbs_txpowdB10nrb25run2earfcn500,
+                                   spectrumValue_txpowdB10nrb25run2earfcn500),
+              TestCase::QUICK);
 
-  std::vector<int> activeRbs_txpowdB30nrb25run2earfcn500 (13);
+  std::vector<int> activeRbs_txpowdB30nrb25run2earfcn500(13);
   activeRbs_txpowdB30nrb25run2earfcn500[0] = 0.000000000000e+00;
   activeRbs_txpowdB30nrb25run2earfcn500[1] = 1.000000000000e+00;
   activeRbs_txpowdB30nrb25run2earfcn500[2] = 2.000000000000e+00;
@@ -1463,8 +1455,8 @@ LteSpectrumValueHelperTestSuite::LteSpectrumValueHelperTestSuite ()
   activeRbs_txpowdB30nrb25run2earfcn500[10] = 1.900000000000e+01;
   activeRbs_txpowdB30nrb25run2earfcn500[11] = 2.300000000000e+01;
   activeRbs_txpowdB30nrb25run2earfcn500[12] = 2.400000000000e+01;
-  SpectrumValue spectrumValue_txpowdB30nrb25run2earfcn500 (
-      LteSpectrumValueHelper::GetSpectrumModel (500, 25));
+  SpectrumValue spectrumValue_txpowdB30nrb25run2earfcn500(
+      LteSpectrumValueHelper::GetSpectrumModel(500, 25));
   spectrumValue_txpowdB30nrb25run2earfcn500[0] = 2.222222222222e-07;
   spectrumValue_txpowdB30nrb25run2earfcn500[1] = 2.222222222222e-07;
   spectrumValue_txpowdB30nrb25run2earfcn500[2] = 2.222222222222e-07;
@@ -1490,15 +1482,15 @@ LteSpectrumValueHelperTestSuite::LteSpectrumValueHelperTestSuite ()
   spectrumValue_txpowdB30nrb25run2earfcn500[22] = 0.000000000000e+00;
   spectrumValue_txpowdB30nrb25run2earfcn500[23] = 2.222222222222e-07;
   spectrumValue_txpowdB30nrb25run2earfcn500[24] = 2.222222222222e-07;
-  AddTestCase (new LteTxPsdTestCase ("txpowdB30nrb25run2earfcn500",
-                                     500,
-                                     25,
-                                     30.000000,
-                                     activeRbs_txpowdB30nrb25run2earfcn500,
-                                     spectrumValue_txpowdB30nrb25run2earfcn500),
-               TestCase::QUICK);
+  AddTestCase(new LteTxPsdTestCase("txpowdB30nrb25run2earfcn500",
+                                   500,
+                                   25,
+                                   30.000000,
+                                   activeRbs_txpowdB30nrb25run2earfcn500,
+                                   spectrumValue_txpowdB30nrb25run2earfcn500),
+              TestCase::QUICK);
 
-  std::vector<int> activeRbs_txpowdB10nrb100run2earfcn500 (48);
+  std::vector<int> activeRbs_txpowdB10nrb100run2earfcn500(48);
   activeRbs_txpowdB10nrb100run2earfcn500[0] = 2.000000000000e+00;
   activeRbs_txpowdB10nrb100run2earfcn500[1] = 4.000000000000e+00;
   activeRbs_txpowdB10nrb100run2earfcn500[2] = 8.000000000000e+00;
@@ -1547,8 +1539,8 @@ LteSpectrumValueHelperTestSuite::LteSpectrumValueHelperTestSuite ()
   activeRbs_txpowdB10nrb100run2earfcn500[45] = 9.100000000000e+01;
   activeRbs_txpowdB10nrb100run2earfcn500[46] = 9.200000000000e+01;
   activeRbs_txpowdB10nrb100run2earfcn500[47] = 9.700000000000e+01;
-  SpectrumValue spectrumValue_txpowdB10nrb100run2earfcn500 (
-      LteSpectrumValueHelper::GetSpectrumModel (500, 100));
+  SpectrumValue spectrumValue_txpowdB10nrb100run2earfcn500(
+      LteSpectrumValueHelper::GetSpectrumModel(500, 100));
   spectrumValue_txpowdB10nrb100run2earfcn500[0] = 0.000000000000e+00;
   spectrumValue_txpowdB10nrb100run2earfcn500[1] = 0.000000000000e+00;
   spectrumValue_txpowdB10nrb100run2earfcn500[2] = 5.555555555556e-10;
@@ -1649,15 +1641,15 @@ LteSpectrumValueHelperTestSuite::LteSpectrumValueHelperTestSuite ()
   spectrumValue_txpowdB10nrb100run2earfcn500[97] = 5.555555555556e-10;
   spectrumValue_txpowdB10nrb100run2earfcn500[98] = 0.000000000000e+00;
   spectrumValue_txpowdB10nrb100run2earfcn500[99] = 0.000000000000e+00;
-  AddTestCase (new LteTxPsdTestCase ("txpowdB10nrb100run2earfcn500",
-                                     500,
-                                     100,
-                                     10.000000,
-                                     activeRbs_txpowdB10nrb100run2earfcn500,
-                                     spectrumValue_txpowdB10nrb100run2earfcn500),
-               TestCase::QUICK);
+  AddTestCase(new LteTxPsdTestCase("txpowdB10nrb100run2earfcn500",
+                                   500,
+                                   100,
+                                   10.000000,
+                                   activeRbs_txpowdB10nrb100run2earfcn500,
+                                   spectrumValue_txpowdB10nrb100run2earfcn500),
+              TestCase::QUICK);
 
-  std::vector<int> activeRbs_txpowdB30nrb100run2earfcn500 (52);
+  std::vector<int> activeRbs_txpowdB30nrb100run2earfcn500(52);
   activeRbs_txpowdB30nrb100run2earfcn500[0] = 0.000000000000e+00;
   activeRbs_txpowdB30nrb100run2earfcn500[1] = 2.000000000000e+00;
   activeRbs_txpowdB30nrb100run2earfcn500[2] = 3.000000000000e+00;
@@ -1710,8 +1702,8 @@ LteSpectrumValueHelperTestSuite::LteSpectrumValueHelperTestSuite ()
   activeRbs_txpowdB30nrb100run2earfcn500[49] = 9.500000000000e+01;
   activeRbs_txpowdB30nrb100run2earfcn500[50] = 9.800000000000e+01;
   activeRbs_txpowdB30nrb100run2earfcn500[51] = 9.900000000000e+01;
-  SpectrumValue spectrumValue_txpowdB30nrb100run2earfcn500 (
-      LteSpectrumValueHelper::GetSpectrumModel (500, 100));
+  SpectrumValue spectrumValue_txpowdB30nrb100run2earfcn500(
+      LteSpectrumValueHelper::GetSpectrumModel(500, 100));
   spectrumValue_txpowdB30nrb100run2earfcn500[0] = 5.555555555556e-08;
   spectrumValue_txpowdB30nrb100run2earfcn500[1] = 0.000000000000e+00;
   spectrumValue_txpowdB30nrb100run2earfcn500[2] = 5.555555555556e-08;
@@ -1812,11 +1804,11 @@ LteSpectrumValueHelperTestSuite::LteSpectrumValueHelperTestSuite ()
   spectrumValue_txpowdB30nrb100run2earfcn500[97] = 0.000000000000e+00;
   spectrumValue_txpowdB30nrb100run2earfcn500[98] = 5.555555555556e-08;
   spectrumValue_txpowdB30nrb100run2earfcn500[99] = 5.555555555556e-08;
-  AddTestCase (new LteTxPsdTestCase ("txpowdB30nrb100run2earfcn500",
-                                     500,
-                                     100,
-                                     30.000000,
-                                     activeRbs_txpowdB30nrb100run2earfcn500,
-                                     spectrumValue_txpowdB30nrb100run2earfcn500),
-               TestCase::QUICK);
+  AddTestCase(new LteTxPsdTestCase("txpowdB30nrb100run2earfcn500",
+                                   500,
+                                   100,
+                                   30.000000,
+                                   activeRbs_txpowdB30nrb100run2earfcn500,
+                                   spectrumValue_txpowdB30nrb100run2earfcn500),
+              TestCase::QUICK);
 }

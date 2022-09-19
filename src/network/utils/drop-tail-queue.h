@@ -37,20 +37,20 @@ public:
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
   /**
    * \brief DropTailQueue Constructor
    *
    * Creates a droptail queue with a maximum size of 100 packets by default
    */
-  DropTailQueue ();
+  DropTailQueue();
 
-  virtual ~DropTailQueue ();
+  virtual ~DropTailQueue();
 
-  virtual bool Enqueue (Ptr<Item> item);
-  virtual Ptr<Item> Dequeue (void);
-  virtual Ptr<Item> Remove (void);
-  virtual Ptr<const Item> Peek (void) const;
+  virtual bool Enqueue(Ptr<Item> item);
+  virtual Ptr<Item> Dequeue(void);
+  virtual Ptr<Item> Remove(void);
+  virtual Ptr<const Item> Peek(void) const;
 
 private:
   using Queue<Item>::GetContainer;
@@ -67,78 +67,73 @@ private:
  */
 
 template <typename Item>
-TypeId
-DropTailQueue<Item>::GetTypeId (void)
+TypeId DropTailQueue<Item>::GetTypeId(void)
 {
-  static TypeId tid
-      = TypeId (GetTemplateClassName<DropTailQueue<Item>> ())
-            .SetParent<Queue<Item>> ()
-            .SetGroupName ("Network")
-            .template AddConstructor<DropTailQueue<Item>> ()
-            .AddAttribute ("MaxSize",
-                           "The max queue size",
-                           QueueSizeValue (QueueSize ("100p")),
-                           MakeQueueSizeAccessor (&QueueBase::SetMaxSize, &QueueBase::GetMaxSize),
-                           MakeQueueSizeChecker ());
+  static TypeId tid =
+      TypeId(GetTemplateClassName<DropTailQueue<Item>>())
+          .SetParent<Queue<Item>>()
+          .SetGroupName("Network")
+          .template AddConstructor<DropTailQueue<Item>>()
+          .AddAttribute("MaxSize",
+                        "The max queue size",
+                        QueueSizeValue(QueueSize("100p")),
+                        MakeQueueSizeAccessor(&QueueBase::SetMaxSize, &QueueBase::GetMaxSize),
+                        MakeQueueSizeChecker());
   return tid;
 }
 
 template <typename Item>
-DropTailQueue<Item>::DropTailQueue ()
-    : Queue<Item> (),
-      NS_LOG_TEMPLATE_DEFINE ("DropTailQueue")
+DropTailQueue<Item>::DropTailQueue()
+    : Queue<Item>(),
+      NS_LOG_TEMPLATE_DEFINE("DropTailQueue")
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
 }
 
 template <typename Item>
-DropTailQueue<Item>::~DropTailQueue ()
+DropTailQueue<Item>::~DropTailQueue()
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
 }
 
 template <typename Item>
-bool
-DropTailQueue<Item>::Enqueue (Ptr<Item> item)
+bool DropTailQueue<Item>::Enqueue(Ptr<Item> item)
 {
-  NS_LOG_FUNCTION (this << item);
+  NS_LOG_FUNCTION(this << item);
 
-  return DoEnqueue (GetContainer ().end (), item);
+  return DoEnqueue(GetContainer().end(), item);
 }
 
 template <typename Item>
-Ptr<Item>
-DropTailQueue<Item>::Dequeue (void)
+Ptr<Item> DropTailQueue<Item>::Dequeue(void)
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
 
-  Ptr<Item> item = DoDequeue (GetContainer ().begin ());
+  Ptr<Item> item = DoDequeue(GetContainer().begin());
 
-  NS_LOG_LOGIC ("Popped " << item);
+  NS_LOG_LOGIC("Popped " << item);
 
   return item;
 }
 
 template <typename Item>
-Ptr<Item>
-DropTailQueue<Item>::Remove (void)
+Ptr<Item> DropTailQueue<Item>::Remove(void)
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
 
-  Ptr<Item> item = DoRemove (GetContainer ().begin ());
+  Ptr<Item> item = DoRemove(GetContainer().begin());
 
-  NS_LOG_LOGIC ("Removed " << item);
+  NS_LOG_LOGIC("Removed " << item);
 
   return item;
 }
 
 template <typename Item>
-Ptr<const Item>
-DropTailQueue<Item>::Peek (void) const
+Ptr<const Item> DropTailQueue<Item>::Peek(void) const
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
 
-  return DoPeek (GetContainer ().begin ());
+  return DoPeek(GetContainer().begin());
 }
 
 // The following explicit template instantiation declarations prevent all the

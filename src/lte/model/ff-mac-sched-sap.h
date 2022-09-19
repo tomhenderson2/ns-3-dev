@@ -46,7 +46,7 @@ namespace ns3
 class FfMacSchedSapProvider
 {
 public:
-  virtual ~FfMacSchedSapProvider ();
+  virtual ~FfMacSchedSapProvider();
 
   /**
    * Parameters of the API primitives
@@ -200,79 +200,78 @@ public:
    *
    * \param params SchedDlRlcBufferReqParameters
    */
-  virtual void SchedDlRlcBufferReq (const struct SchedDlRlcBufferReqParameters& params) = 0;
+  virtual void SchedDlRlcBufferReq(const struct SchedDlRlcBufferReqParameters& params) = 0;
 
   /**
    * \brief SCHED_DL_PAGING_BUFFER_REQ
    *
    * \param params SchedDlPagingBufferReqParameters
    */
-  virtual void SchedDlPagingBufferReq (const struct SchedDlPagingBufferReqParameters& params) = 0;
+  virtual void SchedDlPagingBufferReq(const struct SchedDlPagingBufferReqParameters& params) = 0;
 
   /**
    * \brief SCHED_DL_MAC_BUFFER_REQ
    *
    * \param params SchedDlMacBufferReqParameters
    */
-  virtual void SchedDlMacBufferReq (const struct SchedDlMacBufferReqParameters& params) = 0;
+  virtual void SchedDlMacBufferReq(const struct SchedDlMacBufferReqParameters& params) = 0;
 
   /**
    * \brief SCHED_DL_TRIGGER_REQ
    *
    * \param params SchedDlTriggerReqParameters
    */
-  virtual void SchedDlTriggerReq (const struct SchedDlTriggerReqParameters& params) = 0;
+  virtual void SchedDlTriggerReq(const struct SchedDlTriggerReqParameters& params) = 0;
 
   /**
    * \brief SCHED_DL_RACH_INFO_REQ
    *
    * \param params SchedDlRachInfoReqParameters
    */
-  virtual void SchedDlRachInfoReq (const struct SchedDlRachInfoReqParameters& params) = 0;
+  virtual void SchedDlRachInfoReq(const struct SchedDlRachInfoReqParameters& params) = 0;
 
   /**
    * \brief SCHED_DL_CQI_INFO_REQ
    *
    * \param params SchedDlCqiInfoReqParameters
    */
-  virtual void SchedDlCqiInfoReq (const struct SchedDlCqiInfoReqParameters& params) = 0;
+  virtual void SchedDlCqiInfoReq(const struct SchedDlCqiInfoReqParameters& params) = 0;
 
   /**
    * \brief SCHED_UL_TRIGGER_REQ
    *
    * \param params SchedUlTriggerReqParameters
    */
-  virtual void SchedUlTriggerReq (const struct SchedUlTriggerReqParameters& params) = 0;
+  virtual void SchedUlTriggerReq(const struct SchedUlTriggerReqParameters& params) = 0;
 
   /**
    * \brief SCHED_UL_NOISE_INTERFERENCE_REQ
    *
    * \param params SchedUlNoiseInterferenceReqParameters
    */
-  virtual void
-  SchedUlNoiseInterferenceReq (const struct SchedUlNoiseInterferenceReqParameters& params)
-      = 0;
+  virtual void SchedUlNoiseInterferenceReq(
+      const struct SchedUlNoiseInterferenceReqParameters& params) = 0;
 
   /**
    * \brief SCHED_UL_SR_INFO_REQ
    *
    * \param params SchedUlSrInfoReqParameters
    */
-  virtual void SchedUlSrInfoReq (const struct SchedUlSrInfoReqParameters& params) = 0;
+  virtual void SchedUlSrInfoReq(const struct SchedUlSrInfoReqParameters& params) = 0;
 
   /**
    * \brief SCHED_UL_MAC_CTRL_INFO_REQ
    *
    * \param params SchedUlMacCtrlInfoReqParameters
    */
-  virtual void SchedUlMacCtrlInfoReq (const struct SchedUlMacCtrlInfoReqParameters& params) = 0;
+  virtual void SchedUlMacCtrlInfoReq(const struct SchedUlMacCtrlInfoReqParameters& params) = 0;
 
   /**
    * \brief SCHED_UL_CQI_INFO_REQ
    *
    * \param params SchedUlCqiInfoReqParameters
    */
-  virtual void SchedUlCqiInfoReq (const struct SchedUlCqiInfoReqParameters& params) = 0;
+  virtual void SchedUlCqiInfoReq(const struct SchedUlCqiInfoReqParameters& params) = 0;
 
 private:
 };
@@ -281,7 +280,7 @@ private:
 class FfMacSchedSapUser
 {
 public:
-  virtual ~FfMacSchedSapUser ();
+  virtual ~FfMacSchedSapUser();
 
   /**
    * Parameters of the API primitives
@@ -324,14 +323,14 @@ public:
    *
    * \param params SchedDlConfigIndParameters
    */
-  virtual void SchedDlConfigInd (const struct SchedDlConfigIndParameters& params) = 0;
+  virtual void SchedDlConfigInd(const struct SchedDlConfigIndParameters& params) = 0;
 
   /**
    * \brief SCHED_UL_CONFIG_IND
    *
    * \param params SchedUlConfigIndParameters
    */
-  virtual void SchedUlConfigInd (const struct SchedUlConfigIndParameters& params) = 0;
+  virtual void SchedUlConfigInd(const struct SchedUlConfigIndParameters& params) = 0;
 
 private:
 };
@@ -346,116 +345,108 @@ public:
    *
    * \param scheduler the scheduler class
    */
-  MemberSchedSapProvider (C* scheduler);
+  MemberSchedSapProvider(C* scheduler);
 
   // inherited from FfMacSchedSapProvider
-  virtual void SchedDlRlcBufferReq (const struct SchedDlRlcBufferReqParameters& params);
-  virtual void SchedDlPagingBufferReq (const struct SchedDlPagingBufferReqParameters& params);
-  virtual void SchedDlMacBufferReq (const struct SchedDlMacBufferReqParameters& params);
-  virtual void SchedDlTriggerReq (const struct SchedDlTriggerReqParameters& params);
-  virtual void SchedDlRachInfoReq (const struct SchedDlRachInfoReqParameters& params);
-  virtual void SchedDlCqiInfoReq (const struct SchedDlCqiInfoReqParameters& params);
-  virtual void SchedUlTriggerReq (const struct SchedUlTriggerReqParameters& params);
-  virtual void
-  SchedUlNoiseInterferenceReq (const struct SchedUlNoiseInterferenceReqParameters& params);
-  virtual void SchedUlSrInfoReq (const struct SchedUlSrInfoReqParameters& params);
-  virtual void SchedUlMacCtrlInfoReq (const struct SchedUlMacCtrlInfoReqParameters& params);
-  virtual void SchedUlCqiInfoReq (const struct SchedUlCqiInfoReqParameters& params);
+  virtual void SchedDlRlcBufferReq(const struct SchedDlRlcBufferReqParameters& params);
+  virtual void SchedDlPagingBufferReq(const struct SchedDlPagingBufferReqParameters& params);
+  virtual void SchedDlMacBufferReq(const struct SchedDlMacBufferReqParameters& params);
+  virtual void SchedDlTriggerReq(const struct SchedDlTriggerReqParameters& params);
+  virtual void SchedDlRachInfoReq(const struct SchedDlRachInfoReqParameters& params);
+  virtual void SchedDlCqiInfoReq(const struct SchedDlCqiInfoReqParameters& params);
+  virtual void SchedUlTriggerReq(const struct SchedUlTriggerReqParameters& params);
+  virtual void SchedUlNoiseInterferenceReq(
+      const struct SchedUlNoiseInterferenceReqParameters& params);
+  virtual void SchedUlSrInfoReq(const struct SchedUlSrInfoReqParameters& params);
+  virtual void SchedUlMacCtrlInfoReq(const struct SchedUlMacCtrlInfoReqParameters& params);
+  virtual void SchedUlCqiInfoReq(const struct SchedUlCqiInfoReqParameters& params);
 
 private:
-  MemberSchedSapProvider ();
+  MemberSchedSapProvider();
   C* m_scheduler; ///< the scheduler class
 };
 
 template <class C>
-MemberSchedSapProvider<C>::MemberSchedSapProvider ()
+MemberSchedSapProvider<C>::MemberSchedSapProvider()
 {
 }
 
 template <class C>
-MemberSchedSapProvider<C>::MemberSchedSapProvider (C* scheduler)
-    : m_scheduler (scheduler)
+MemberSchedSapProvider<C>::MemberSchedSapProvider(C* scheduler)
+    : m_scheduler(scheduler)
 {
 }
 
 template <class C>
-void
-MemberSchedSapProvider<C>::SchedDlRlcBufferReq (const struct SchedDlRlcBufferReqParameters& params)
+void MemberSchedSapProvider<C>::SchedDlRlcBufferReq(
+    const struct SchedDlRlcBufferReqParameters& params)
 {
-  m_scheduler->DoSchedDlRlcBufferReq (params);
+  m_scheduler->DoSchedDlRlcBufferReq(params);
 }
 
 template <class C>
-void
-MemberSchedSapProvider<C>::SchedDlPagingBufferReq (
+void MemberSchedSapProvider<C>::SchedDlPagingBufferReq(
     const struct SchedDlPagingBufferReqParameters& params)
 {
-  m_scheduler->DoSchedDlPagingBufferReq (params);
+  m_scheduler->DoSchedDlPagingBufferReq(params);
 }
 
 template <class C>
-void
-MemberSchedSapProvider<C>::SchedDlMacBufferReq (const struct SchedDlMacBufferReqParameters& params)
+void MemberSchedSapProvider<C>::SchedDlMacBufferReq(
+    const struct SchedDlMacBufferReqParameters& params)
 {
-  m_scheduler->DoSchedDlMacBufferReq (params);
+  m_scheduler->DoSchedDlMacBufferReq(params);
 }
 
 template <class C>
-void
-MemberSchedSapProvider<C>::SchedDlTriggerReq (const struct SchedDlTriggerReqParameters& params)
+void MemberSchedSapProvider<C>::SchedDlTriggerReq(const struct SchedDlTriggerReqParameters& params)
 {
-  m_scheduler->DoSchedDlTriggerReq (params);
+  m_scheduler->DoSchedDlTriggerReq(params);
 }
 
 template <class C>
-void
-MemberSchedSapProvider<C>::SchedDlRachInfoReq (const struct SchedDlRachInfoReqParameters& params)
+void MemberSchedSapProvider<C>::SchedDlRachInfoReq(
+    const struct SchedDlRachInfoReqParameters& params)
 {
-  m_scheduler->DoSchedDlRachInfoReq (params);
+  m_scheduler->DoSchedDlRachInfoReq(params);
 }
 
 template <class C>
-void
-MemberSchedSapProvider<C>::SchedDlCqiInfoReq (const struct SchedDlCqiInfoReqParameters& params)
+void MemberSchedSapProvider<C>::SchedDlCqiInfoReq(const struct SchedDlCqiInfoReqParameters& params)
 {
-  m_scheduler->DoSchedDlCqiInfoReq (params);
+  m_scheduler->DoSchedDlCqiInfoReq(params);
 }
 
 template <class C>
-void
-MemberSchedSapProvider<C>::SchedUlTriggerReq (const struct SchedUlTriggerReqParameters& params)
+void MemberSchedSapProvider<C>::SchedUlTriggerReq(const struct SchedUlTriggerReqParameters& params)
 {
-  m_scheduler->DoSchedUlTriggerReq (params);
+  m_scheduler->DoSchedUlTriggerReq(params);
 }
 
 template <class C>
-void
-MemberSchedSapProvider<C>::SchedUlNoiseInterferenceReq (
+void MemberSchedSapProvider<C>::SchedUlNoiseInterferenceReq(
     const struct SchedUlNoiseInterferenceReqParameters& params)
 {
-  m_scheduler->DoSchedUlNoiseInterferenceReq (params);
+  m_scheduler->DoSchedUlNoiseInterferenceReq(params);
 }
 
 template <class C>
-void
-MemberSchedSapProvider<C>::SchedUlSrInfoReq (const struct SchedUlSrInfoReqParameters& params)
+void MemberSchedSapProvider<C>::SchedUlSrInfoReq(const struct SchedUlSrInfoReqParameters& params)
 {
-  m_scheduler->DoSchedUlSrInfoReq (params);
+  m_scheduler->DoSchedUlSrInfoReq(params);
 }
 
 template <class C>
-void
-MemberSchedSapProvider<C>::SchedUlMacCtrlInfoReq (
+void MemberSchedSapProvider<C>::SchedUlMacCtrlInfoReq(
     const struct SchedUlMacCtrlInfoReqParameters& params)
 {
-  m_scheduler->DoSchedUlMacCtrlInfoReq (params);
+  m_scheduler->DoSchedUlMacCtrlInfoReq(params);
 }
 
 template <class C>
-void
-MemberSchedSapProvider<C>::SchedUlCqiInfoReq (const struct SchedUlCqiInfoReqParameters& params)
+void MemberSchedSapProvider<C>::SchedUlCqiInfoReq(const struct SchedUlCqiInfoReqParameters& params)
 {
-  m_scheduler->DoSchedUlCqiInfoReq (params);
+  m_scheduler->DoSchedUlCqiInfoReq(params);
 }
 
 } // namespace ns3

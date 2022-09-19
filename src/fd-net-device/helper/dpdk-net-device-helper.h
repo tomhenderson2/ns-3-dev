@@ -42,9 +42,9 @@ public:
    * \param argc Dpdk EAL args count.
    * \param argv Dpdk EAL args list.
    */
-  DpdkNetDeviceHelper ();
+  DpdkNetDeviceHelper();
 
-  virtual ~DpdkNetDeviceHelper ()
+  virtual ~DpdkNetDeviceHelper()
   {
   }
 
@@ -53,21 +53,21 @@ public:
    *
    * \param lCoreList Comma separated logical core list (e.g., "0,1")
    */
-  void SetLCoreList (std::string lCoreList);
+  void SetLCoreList(std::string lCoreList);
 
   /**
    * \brief Sets PMD Library to be used for the NIC
    *
    * \param pmdLibrary The PMD Library
    */
-  void SetPmdLibrary (std::string pmdLibrary);
+  void SetPmdLibrary(std::string pmdLibrary);
 
   /**
    * \brief Sets DPDK Driver to bind NIC to
    *
    * \param dpdkDriver The DPDK Driver
    */
-  void SetDpdkDriver (std::string dpdkDriver);
+  void SetDpdkDriver(std::string dpdkDriver);
 
 protected:
   /**
@@ -77,7 +77,7 @@ protected:
    * \param node The node to install the device in
    * \returns A container holding the added net device.
    */
-  Ptr<NetDevice> InstallPriv (Ptr<Node> node) const;
+  Ptr<NetDevice> InstallPriv(Ptr<Node> node) const;
 
   /**
    * Logical cores to use

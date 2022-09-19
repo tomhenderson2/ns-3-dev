@@ -43,33 +43,33 @@ class SupportedRates;
 class ExtendedSupportedRatesIE : public WifiInformationElement
 {
 public:
-  ExtendedSupportedRatesIE ();
+  ExtendedSupportedRatesIE();
   /**
    * Create an extended supported rates information element
    * from the given rates.
    *
    * \param rates the extended supported rates
    */
-  ExtendedSupportedRatesIE (SupportedRates* rates);
+  ExtendedSupportedRatesIE(SupportedRates* rates);
 
   // Implementations of pure virtual methods of WifiInformationElement
-  WifiInformationElementId ElementId () const override;
-  uint8_t GetInformationFieldSize () const override;
-  void SerializeInformationField (Buffer::Iterator start) const override;
-  uint8_t DeserializeInformationField (Buffer::Iterator start, uint8_t length) override;
+  WifiInformationElementId ElementId() const override;
+  uint8_t GetInformationFieldSize() const override;
+  void SerializeInformationField(Buffer::Iterator start) const override;
+  uint8_t DeserializeInformationField(Buffer::Iterator start, uint8_t length) override;
   /* This information element is a bit special in that it is only
     included if there are more than 8 rates. To support this we
     override the Serialize and GetSerializedSize methods of
     WifiInformationElement. */
-  Buffer::Iterator Serialize (Buffer::Iterator start) const override;
-  uint16_t GetSerializedSize () const override;
+  Buffer::Iterator Serialize(Buffer::Iterator start) const override;
+  uint16_t GetSerializedSize() const override;
 
   /**
    * Set supported rates.
    *
    * \param rates the supported rates
    */
-  void SetSupportedRates (SupportedRates* rates);
+  void SetSupportedRates(SupportedRates* rates);
 
 private:
   /**
@@ -93,20 +93,20 @@ private:
 class SupportedRates : public WifiInformationElement
 {
 public:
-  SupportedRates ();
+  SupportedRates();
 
   /**
    * Type conversion operator
    *
    * \param rates the reference const SupportedRates
    */
-  SupportedRates (const SupportedRates& rates);
+  SupportedRates(const SupportedRates& rates);
 
   // Implementations of pure virtual methods of WifiInformationElement
-  WifiInformationElementId ElementId () const;
-  uint8_t GetInformationFieldSize () const;
-  void SerializeInformationField (Buffer::Iterator start) const;
-  uint8_t DeserializeInformationField (Buffer::Iterator start, uint8_t length);
+  WifiInformationElementId ElementId() const;
+  uint8_t GetInformationFieldSize() const;
+  void SerializeInformationField(Buffer::Iterator start) const;
+  uint8_t DeserializeInformationField(Buffer::Iterator start, uint8_t length);
 
   /**
    * Assignment operator
@@ -114,7 +114,7 @@ public:
    * \param rates the rates to assign
    * \returns the assigned value
    */
-  SupportedRates& operator= (const SupportedRates& rates);
+  SupportedRates& operator=(const SupportedRates& rates);
 
   /**
    * This defines the maximum number of supported rates that a STA is
@@ -129,20 +129,20 @@ public:
    *
    * \param bs the rate to be added in bps
    */
-  void AddSupportedRate (uint64_t bs);
+  void AddSupportedRate(uint64_t bs);
   /**
    * Set the given rate to basic rates.
    *
    * \param bs the rate to be set in bps
    */
-  void SetBasicRate (uint64_t bs);
+  void SetBasicRate(uint64_t bs);
   /**
    * Add a special value to the supported rate set, corresponding to
    * a BSS membership selector
    *
    * \param bs the special membership selector value (not a valid rate)
    */
-  void AddBssMembershipSelectorRate (uint64_t bs);
+  void AddBssMembershipSelectorRate(uint64_t bs);
   /**
    * Check if the given rate is supported.  The rate is encoded as it is
    * serialized to the Supported Rates Information Element (i.e. as a
@@ -152,7 +152,7 @@ public:
    *
    * \return true if the rate is supported, false otherwise
    */
-  bool IsSupportedRate (uint64_t bs) const;
+  bool IsSupportedRate(uint64_t bs) const;
   /**
    * Check if the given rate is a basic rate.  The rate is encoded as it is
    * serialized to the Supported Rates Information Element (i.e. as a
@@ -162,7 +162,7 @@ public:
    *
    * \return true if the rate is a basic rate, false otherwise
    */
-  bool IsBasicRate (uint64_t bs) const;
+  bool IsBasicRate(uint64_t bs) const;
   /**
    * Check if the given rate is a BSS membership selector value.  The rate
    * is encoded as it is serialized to the Supporting Rates Information
@@ -172,13 +172,13 @@ public:
    *
    * \return true if the rate is a BSS membership selector, false otherwise
    */
-  bool IsBssMembershipSelectorRate (uint64_t bs) const;
+  bool IsBssMembershipSelectorRate(uint64_t bs) const;
   /**
    * Return the number of supported rates.
    *
    * \return the number of supported rates
    */
-  uint8_t GetNRates (void) const;
+  uint8_t GetNRates(void) const;
   /**
    * Return the rate at the given index.
    * Return the rate (converted back to raw value) at the given index.
@@ -186,7 +186,7 @@ public:
    * \param i the given index
    * \return the rate in bps
    */
-  uint32_t GetRate (uint8_t i) const;
+  uint32_t GetRate(uint8_t i) const;
 
   /**
    * We support the Extended Supported Rates Information Element
@@ -211,7 +211,7 @@ private:
  *
  * \return std::ostream
  */
-std::ostream& operator<< (std::ostream& os, const SupportedRates& rates);
+std::ostream& operator<<(std::ostream& os, const SupportedRates& rates);
 
 } // namespace ns3
 

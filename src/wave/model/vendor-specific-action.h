@@ -55,21 +55,21 @@ class VendorSpecificContentManager;
 class OrganizationIdentifier
 {
 public:
-  OrganizationIdentifier (void);
+  OrganizationIdentifier(void);
   /**
    * Constructor
    *
    * \param str identifier name
    * \param length identifier length
    */
-  OrganizationIdentifier (const uint8_t* str, uint32_t length);
+  OrganizationIdentifier(const uint8_t* str, uint32_t length);
   /**
    * Assignment operator
    * \param oi object to copy from
    * \return reference to the new object
    */
-  OrganizationIdentifier& operator= (const OrganizationIdentifier& oi);
-  virtual ~OrganizationIdentifier (void);
+  OrganizationIdentifier& operator=(const OrganizationIdentifier& oi);
+  virtual ~OrganizationIdentifier(void);
 
   /// OrganizationIdentifierType enumeration
   enum OrganizationIdentifierType
@@ -82,57 +82,57 @@ public:
   /**
    * \returns last 4 bits when OrganizationIdentifier is OUI36
    */
-  uint8_t GetManagementId (void) const;
+  uint8_t GetManagementId(void) const;
   /**
    * \returns whether current OrganizationIdentifier is initial state
    */
-  bool IsNull (void) const;
+  bool IsNull(void) const;
   /**
    * \param type set the type of current OrganizationIdentifier
    */
-  void SetType (enum OrganizationIdentifierType type);
+  void SetType(enum OrganizationIdentifierType type);
   /**
    * \returns whether this OrganizationIdentifier is OUI24 or OUI36.
    */
-  enum OrganizationIdentifierType GetType (void) const;
+  enum OrganizationIdentifierType GetType(void) const;
 
   // below methods will be called by VendorSpecificActionHeader
   /**
    * Get serialized size
    * \returns the serialized size
    */
-  uint32_t GetSerializedSize (void) const;
+  uint32_t GetSerializedSize(void) const;
   /**
    * Serialize to buffer
    * \param start the iterator
    */
-  void Serialize (Buffer::Iterator start) const;
+  void Serialize(Buffer::Iterator start) const;
   /**
    * Deserialize from buffer
    * \param start the iterator
    * \returns the deserialize size
    */
-  uint32_t Deserialize (Buffer::Iterator start);
+  uint32_t Deserialize(Buffer::Iterator start);
 
 private:
-  friend bool operator== (const OrganizationIdentifier& a, const OrganizationIdentifier& b);
-  friend bool operator!= (const OrganizationIdentifier& a, const OrganizationIdentifier& b);
+  friend bool operator==(const OrganizationIdentifier& a, const OrganizationIdentifier& b);
+  friend bool operator!=(const OrganizationIdentifier& a, const OrganizationIdentifier& b);
   friend bool operator<(const OrganizationIdentifier& a, const OrganizationIdentifier& b);
-  friend std::ostream& operator<< (std::ostream& os, const OrganizationIdentifier& oi);
-  friend std::istream& operator>> (std::istream& is, const OrganizationIdentifier& oi);
+  friend std::ostream& operator<<(std::ostream& os, const OrganizationIdentifier& oi);
+  friend std::istream& operator>>(std::istream& is, const OrganizationIdentifier& oi);
 
   enum OrganizationIdentifierType m_type; ///< OI type
   uint8_t m_oi[5];                        ///< organization identifier
 };
 
-ATTRIBUTE_HELPER_HEADER (OrganizationIdentifier);
+ATTRIBUTE_HELPER_HEADER(OrganizationIdentifier);
 
-bool operator== (const OrganizationIdentifier& a, const OrganizationIdentifier& b);
-bool operator!= (const OrganizationIdentifier& a, const OrganizationIdentifier& b);
+bool operator==(const OrganizationIdentifier& a, const OrganizationIdentifier& b);
+bool operator!=(const OrganizationIdentifier& a, const OrganizationIdentifier& b);
 bool operator<(const OrganizationIdentifier& a, const OrganizationIdentifier& b);
 
-std::ostream& operator<< (std::ostream& os, const OrganizationIdentifier& oi);
-std::istream& operator>> (std::istream& is, const OrganizationIdentifier& oi);
+std::ostream& operator<<(std::ostream& os, const OrganizationIdentifier& oi);
+std::istream& operator>>(std::istream& is, const OrganizationIdentifier& oi);
 
 /**
  * see IEEE 802.11-2007 chapter 7.3.1.11
@@ -161,17 +161,17 @@ const static uint8_t CATEGORY_OF_VSA = 127;
 class VendorSpecificActionHeader : public Header
 {
 public:
-  VendorSpecificActionHeader (void);
-  virtual ~VendorSpecificActionHeader (void);
+  VendorSpecificActionHeader(void);
+  virtual ~VendorSpecificActionHeader(void);
 
   /**
    * \param oi the OrganizationIdentifier of current VSA header
    */
-  void SetOrganizationIdentifier (OrganizationIdentifier oi);
+  void SetOrganizationIdentifier(OrganizationIdentifier oi);
   /**
    * \returns current OrganizationIdentifier of the VSA header
    */
-  OrganizationIdentifier GetOrganizationIdentifier (void) const;
+  OrganizationIdentifier GetOrganizationIdentifier(void) const;
   /**
    * Get the category field
    *
@@ -179,18 +179,18 @@ public:
    *
    * \return The category field
    */
-  uint8_t GetCategory (void) const;
+  uint8_t GetCategory(void) const;
 
   /**
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
-  virtual TypeId GetInstanceTypeId (void) const;
-  virtual void Print (std::ostream& os) const;
-  virtual uint32_t GetSerializedSize (void) const;
-  virtual void Serialize (Buffer::Iterator start) const;
-  virtual uint32_t Deserialize (Buffer::Iterator start);
+  static TypeId GetTypeId(void);
+  virtual TypeId GetInstanceTypeId(void) const;
+  virtual void Print(std::ostream& os) const;
+  virtual uint32_t GetSerializedSize(void) const;
+  virtual void Serialize(Buffer::Iterator start) const;
+  virtual uint32_t Deserialize(Buffer::Iterator start);
 
 private:
   OrganizationIdentifier m_oi; ///< OI
@@ -220,31 +220,31 @@ typedef Callback<bool,
 class VendorSpecificContentManager
 {
 public:
-  VendorSpecificContentManager (void);
-  virtual ~VendorSpecificContentManager (void);
+  VendorSpecificContentManager(void);
+  virtual ~VendorSpecificContentManager(void);
   /**
    * \param oi the specific OrganizationIdentifier when receive management information
    * by VendorSpecificAction management frame.
    * \param cb the receive callback when oi related management packets are received
    */
-  void RegisterVscCallback (OrganizationIdentifier oi, VscCallback cb);
+  void RegisterVscCallback(OrganizationIdentifier oi, VscCallback cb);
   /**
    * \param oi the specific OrganizationIdentifier when receive management information
    * by VendorSpecificAction management frame.
    */
-  void DeregisterVscCallback (OrganizationIdentifier& oi);
+  void DeregisterVscCallback(OrganizationIdentifier& oi);
   /**
    * \param oi the specific OrganizationIdentifier when receive management information
    * by VendorSpecificAction management frame.
    * \return true if registered
    */
-  bool IsVscCallbackRegistered (OrganizationIdentifier& oi);
+  bool IsVscCallbackRegistered(OrganizationIdentifier& oi);
   /**
    * \param oi the specific OrganizationIdentifier when receive management information
    * by VendorSpecificAction management frame.
    * \return VscCallback
    */
-  VscCallback FindVscCallback (OrganizationIdentifier& oi);
+  VscCallback FindVscCallback(OrganizationIdentifier& oi);
 
 private:
   /// VSC callback typedef

@@ -50,32 +50,32 @@ public:
    * \brief Get the type ID.
    * \return The object TypeId.
    */
-  static TypeId GetTypeId ();
+  static TypeId GetTypeId();
 
   // inherited from AntennaModel
-  virtual double GetGainDb (Angles a);
+  virtual double GetGainDb(Angles a);
 
   // attribute getters/setters
   /**
    * Set the Beam width
    * \param beamwidthDegrees Beam width in degrees
    */
-  void SetBeamwidth (double beamwidthDegrees);
+  void SetBeamwidth(double beamwidthDegrees);
   /**
    * Get the Beam width
    * \return beam width in degrees
    */
-  double GetBeamwidth () const;
+  double GetBeamwidth() const;
   /**
    * Set the antenna orientation
    * \param orientationDegrees antenna orientation in degrees
    */
-  void SetOrientation (double orientationDegrees);
+  void SetOrientation(double orientationDegrees);
   /**
    * Get the antenna orientation
    * \return antenna orientation in degrees
    */
-  double GetOrientation () const;
+  double GetOrientation() const;
 
 private:
   double m_beamwidthRadians;   //!< Beam width in radians

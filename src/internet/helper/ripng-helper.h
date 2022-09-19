@@ -45,19 +45,19 @@ public:
    * Construct an RipNgHelper to make life easier while adding RIPng
    * routing to nodes.
    */
-  RipNgHelper ();
+  RipNgHelper();
 
   /**
    * \brief Construct an RipNgHelper from another previously
    * initialized instance (Copy Constructor).
    * \param o The object to copy from.
    */
-  RipNgHelper (const RipNgHelper& o);
+  RipNgHelper(const RipNgHelper& o);
 
-  virtual ~RipNgHelper ();
+  virtual ~RipNgHelper();
 
   // Delete assignment operator to avoid misuse
-  RipNgHelper& operator= (const RipNgHelper&) = delete;
+  RipNgHelper& operator=(const RipNgHelper&) = delete;
 
   /**
    * \returns pointer to clone of this RipNgHelper
@@ -65,7 +65,7 @@ public:
    * This method is mainly for internal use by the other helpers;
    * clients are expected to free the dynamic memory allocated by this method
    */
-  RipNgHelper* Copy (void) const;
+  RipNgHelper* Copy(void) const;
 
   /**
    * \param node the node on which the routing protocol will run
@@ -73,7 +73,7 @@ public:
    *
    * This method will be called by ns3::InternetStackHelper::Install
    */
-  virtual Ptr<Ipv6RoutingProtocol> Create (Ptr<Node> node) const;
+  virtual Ptr<Ipv6RoutingProtocol> Create(Ptr<Node> node) const;
 
   /**
    * \param name the name of the attribute to set
@@ -81,7 +81,7 @@ public:
    *
    * This method controls the attributes of ns3::RipNg
    */
-  void Set (std::string name, const AttributeValue& value);
+  void Set(std::string name, const AttributeValue& value);
 
   /**
    * Assign a fixed random variable stream number to the random variables
@@ -94,7 +94,7 @@ public:
    * \param stream first stream index to use
    * \return the number of stream indices assigned by this helper
    */
-  int64_t AssignStreams (NodeContainer c, int64_t stream);
+  int64_t AssignStreams(NodeContainer c, int64_t stream);
 
   /**
    * \brief Install a default route in the node.
@@ -106,7 +106,7 @@ public:
    * \param nextHop the next hop
    * \param interface the network interface
    */
-  void SetDefaultRouter (Ptr<Node> node, Ipv6Address nextHop, uint32_t interface);
+  void SetDefaultRouter(Ptr<Node> node, Ipv6Address nextHop, uint32_t interface);
 
   /**
    * \brief Exclude an interface from RIPng protocol.
@@ -119,7 +119,7 @@ public:
    * \param node the node
    * \param interface the network interface to be excluded
    */
-  void ExcludeInterface (Ptr<Node> node, uint32_t interface);
+  void ExcludeInterface(Ptr<Node> node, uint32_t interface);
 
   /**
    * \brief Set a metric for an interface.
@@ -133,7 +133,7 @@ public:
    * \param interface the network interface
    * \param metric the interface metric
    */
-  void SetInterfaceMetric (Ptr<Node> node, uint32_t interface, uint8_t metric);
+  void SetInterfaceMetric(Ptr<Node> node, uint32_t interface, uint8_t metric);
 
 private:
   ObjectFactory m_factory; //!< Object Factory

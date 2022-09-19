@@ -32,83 +32,76 @@
 namespace ns3
 {
 
-NS_LOG_COMPONENT_DEFINE ("ComponentCarrierUe");
+NS_LOG_COMPONENT_DEFINE("ComponentCarrierUe");
 
-NS_OBJECT_ENSURE_REGISTERED (ComponentCarrierUe);
+NS_OBJECT_ENSURE_REGISTERED(ComponentCarrierUe);
 
-TypeId
-ComponentCarrierUe::GetTypeId (void)
+TypeId ComponentCarrierUe::GetTypeId(void)
 {
-  static TypeId tid = TypeId ("ns3::ComponentCarrierUe")
-                          .SetParent<ComponentCarrier> ()
-                          .AddConstructor<ComponentCarrierUe> ()
-                          .AddAttribute ("LteUePhy",
-                                         "The PHY associated to this EnbNetDevice",
-                                         PointerValue (),
-                                         MakePointerAccessor (&ComponentCarrierUe::m_phy),
-                                         MakePointerChecker<LteUePhy> ())
-                          .AddAttribute ("LteUeMac",
-                                         "The MAC associated to this UeNetDevice",
-                                         PointerValue (),
-                                         MakePointerAccessor (&ComponentCarrierUe::m_mac),
-                                         MakePointerChecker<LteUeMac> ());
+  static TypeId tid = TypeId("ns3::ComponentCarrierUe")
+                          .SetParent<ComponentCarrier>()
+                          .AddConstructor<ComponentCarrierUe>()
+                          .AddAttribute("LteUePhy",
+                                        "The PHY associated to this EnbNetDevice",
+                                        PointerValue(),
+                                        MakePointerAccessor(&ComponentCarrierUe::m_phy),
+                                        MakePointerChecker<LteUePhy>())
+                          .AddAttribute("LteUeMac",
+                                        "The MAC associated to this UeNetDevice",
+                                        PointerValue(),
+                                        MakePointerAccessor(&ComponentCarrierUe::m_mac),
+                                        MakePointerChecker<LteUeMac>());
   return tid;
 }
 
-ComponentCarrierUe::ComponentCarrierUe ()
+ComponentCarrierUe::ComponentCarrierUe()
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
 }
 
-ComponentCarrierUe::~ComponentCarrierUe (void)
+ComponentCarrierUe::~ComponentCarrierUe(void)
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
 }
 
-void
-ComponentCarrierUe::DoDispose ()
+void ComponentCarrierUe::DoDispose()
 {
-  NS_LOG_FUNCTION (this);
-  m_phy->Dispose ();
+  NS_LOG_FUNCTION(this);
+  m_phy->Dispose();
   m_phy = 0;
-  m_mac->Dispose ();
+  m_mac->Dispose();
   m_mac = 0;
-  Object::DoDispose ();
+  Object::DoDispose();
 }
 
-void
-ComponentCarrierUe::DoInitialize (void)
+void ComponentCarrierUe::DoInitialize(void)
 {
-  NS_LOG_FUNCTION (this);
-  m_phy->Initialize ();
-  m_mac->Initialize ();
+  NS_LOG_FUNCTION(this);
+  m_phy->Initialize();
+  m_mac->Initialize();
 }
 
-void
-ComponentCarrierUe::SetPhy (Ptr<LteUePhy> s)
+void ComponentCarrierUe::SetPhy(Ptr<LteUePhy> s)
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
   m_phy = s;
 }
 
-Ptr<LteUePhy>
-ComponentCarrierUe::GetPhy () const
+Ptr<LteUePhy> ComponentCarrierUe::GetPhy() const
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
   return m_phy;
 }
 
-void
-ComponentCarrierUe::SetMac (Ptr<LteUeMac> s)
+void ComponentCarrierUe::SetMac(Ptr<LteUeMac> s)
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
   m_mac = s;
 }
 
-Ptr<LteUeMac>
-ComponentCarrierUe::GetMac () const
+Ptr<LteUeMac> ComponentCarrierUe::GetMac() const
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
   return m_mac;
 }
 

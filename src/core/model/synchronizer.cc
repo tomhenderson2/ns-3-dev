@@ -29,121 +29,108 @@
 namespace ns3
 {
 
-NS_LOG_COMPONENT_DEFINE ("Synchronizer");
+NS_LOG_COMPONENT_DEFINE("Synchronizer");
 
-NS_OBJECT_ENSURE_REGISTERED (Synchronizer);
+NS_OBJECT_ENSURE_REGISTERED(Synchronizer);
 
-TypeId
-Synchronizer::GetTypeId (void)
+TypeId Synchronizer::GetTypeId(void)
 {
-  static TypeId tid = TypeId ("ns3::Synchronizer").SetParent<Object> ().SetGroupName ("Core");
+  static TypeId tid = TypeId("ns3::Synchronizer").SetParent<Object>().SetGroupName("Core");
   return tid;
 }
 
-Synchronizer::Synchronizer ()
-    : m_realtimeOriginNano (0),
-      m_simOriginNano (0)
+Synchronizer::Synchronizer()
+    : m_realtimeOriginNano(0),
+      m_simOriginNano(0)
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
 }
 
-Synchronizer::~Synchronizer ()
+Synchronizer::~Synchronizer()
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
 }
 
-bool
-Synchronizer::Realtime (void)
+bool Synchronizer::Realtime(void)
 {
-  NS_LOG_FUNCTION (this);
-  return DoRealtime ();
+  NS_LOG_FUNCTION(this);
+  return DoRealtime();
 }
 
-uint64_t
-Synchronizer::GetCurrentRealtime (void)
+uint64_t Synchronizer::GetCurrentRealtime(void)
 {
-  NS_LOG_FUNCTION (this);
-  return NanosecondToTimeStep (DoGetCurrentRealtime ());
+  NS_LOG_FUNCTION(this);
+  return NanosecondToTimeStep(DoGetCurrentRealtime());
 }
 
-void
-Synchronizer::SetOrigin (uint64_t ts)
+void Synchronizer::SetOrigin(uint64_t ts)
 {
-  NS_LOG_FUNCTION (this << ts);
-  m_simOriginNano = TimeStepToNanosecond (ts);
-  DoSetOrigin (m_simOriginNano);
+  NS_LOG_FUNCTION(this << ts);
+  m_simOriginNano = TimeStepToNanosecond(ts);
+  DoSetOrigin(m_simOriginNano);
 }
 
-uint64_t
-Synchronizer::GetOrigin (void)
+uint64_t Synchronizer::GetOrigin(void)
 {
-  NS_LOG_FUNCTION (this);
-  return NanosecondToTimeStep (m_simOriginNano);
+  NS_LOG_FUNCTION(this);
+  return NanosecondToTimeStep(m_simOriginNano);
 }
 
-int64_t
-Synchronizer::GetDrift (uint64_t ts)
+int64_t Synchronizer::GetDrift(uint64_t ts)
 {
-  NS_LOG_FUNCTION (this << ts);
-  int64_t tDrift = DoGetDrift (TimeStepToNanosecond (ts));
+  NS_LOG_FUNCTION(this << ts);
+  int64_t tDrift = DoGetDrift(TimeStepToNanosecond(ts));
 
   if (tDrift < 0)
-    {
-      return -static_cast<int64_t> (NanosecondToTimeStep (-tDrift));
-    }
+  {
+    return -static_cast<int64_t>(NanosecondToTimeStep(-tDrift));
+  }
   else
-    {
-      return static_cast<int64_t> (NanosecondToTimeStep (tDrift));
-    }
+  {
+    return static_cast<int64_t>(NanosecondToTimeStep(tDrift));
+  }
 }
 
-bool
-Synchronizer::Synchronize (uint64_t tsCurrent, uint64_t tsDelay)
+bool Synchronizer::Synchronize(uint64_t tsCurrent, uint64_t tsDelay)
 {
-  NS_LOG_FUNCTION (this << tsCurrent << tsDelay);
-  return DoSynchronize (TimeStepToNanosecond (tsCurrent), TimeStepToNanosecond (tsDelay));
+  NS_LOG_FUNCTION(this << tsCurrent << tsDelay);
+  return DoSynchronize(TimeStepToNanosecond(tsCurrent), TimeStepToNanosecond(tsDelay));
 }
 
-void
-Synchronizer::Signal (void)
+void Synchronizer::Signal(void)
 {
-  NS_LOG_FUNCTION (this);
-  DoSignal ();
+  NS_LOG_FUNCTION(this);
+  DoSignal();
 }
 
-void
-Synchronizer::SetCondition (bool cond)
+void Synchronizer::SetCondition(bool cond)
 {
-  NS_LOG_FUNCTION (this << cond);
-  DoSetCondition (cond);
+  NS_LOG_FUNCTION(this << cond);
+  DoSetCondition(cond);
 }
 
-void
-Synchronizer::EventStart (void)
+void Synchronizer::EventStart(void)
 {
-  NS_LOG_FUNCTION (this);
-  DoEventStart ();
+  NS_LOG_FUNCTION(this);
+  DoEventStart();
 }
 
-uint64_t
-Synchronizer::EventEnd (void)
+uint64_t Synchronizer::EventEnd(void)
 {
-  NS_LOG_FUNCTION (this);
-  return NanosecondToTimeStep (DoEventEnd ());
+  NS_LOG_FUNCTION(this);
+  return NanosecondToTimeStep(DoEventEnd());
 }
 
-uint64_t
-Synchronizer::TimeStepToNanosecond (uint64_t ts)
+uint64_t Synchronizer::TimeStepToNanosecond(uint64_t ts)
 {
-  NS_LOG_FUNCTION (this << ts);
-  return TimeStep (ts).GetNanoSeconds ();
+  NS_LOG_FUNCTION(this << ts);
+  return TimeStep(ts).GetNanoSeconds();
 }
 
-uint64_t
-Synchronizer::NanosecondToTimeStep (uint64_t ns)
+uint64_t Synchronizer::NanosecondToTimeStep(uint64_t ns)
 {
-  NS_LOG_FUNCTION (this << ns);
-  return NanoSeconds (ns).GetTimeStep ();
+  NS_LOG_FUNCTION(this << ns);
+  return NanoSeconds(ns).GetTimeStep();
 }
 
 } // namespace ns3

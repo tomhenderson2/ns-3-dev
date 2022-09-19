@@ -37,38 +37,38 @@ namespace dot11s
 class IeBeaconTimingUnit : public SimpleRefCount<IeBeaconTimingUnit>
 {
 public:
-  IeBeaconTimingUnit ();
+  IeBeaconTimingUnit();
   /**
    * Set AID value
    * \param aid the AID
    */
-  void SetAid (uint8_t aid);
+  void SetAid(uint8_t aid);
   /**
    * Set last beacon value
    * \param lastBeacon the last beacon
    */
-  void SetLastBeacon (uint16_t lastBeacon);
+  void SetLastBeacon(uint16_t lastBeacon);
   /**
    * Set beacon interval value
    * \param beaconInterval the beacon interval
    */
-  void SetBeaconInterval (uint16_t beaconInterval);
+  void SetBeaconInterval(uint16_t beaconInterval);
 
   /**
    * Get AID value
    * \returns the AID
    */
-  uint8_t GetAid () const;
+  uint8_t GetAid() const;
   /**
    * Get last beacon value
    * \returns the last beacon
    */
-  uint16_t GetLastBeacon () const;
+  uint16_t GetLastBeacon() const;
   /**
    * Get beacon interval
    * \returns the beacon interval
    */
-  uint16_t GetBeaconInterval () const;
+  uint16_t GetBeaconInterval() const;
 
 private:
   /// Least significant octet of AID:
@@ -85,7 +85,7 @@ private:
    * \param b rhs
    * \returns true if equal
    */
-  friend bool operator== (const IeBeaconTimingUnit& a, const IeBeaconTimingUnit& b);
+  friend bool operator==(const IeBeaconTimingUnit& a, const IeBeaconTimingUnit& b);
 };
 
 /**
@@ -101,36 +101,36 @@ public:
    */
   typedef std::vector<Ptr<IeBeaconTimingUnit>> NeighboursTimingUnitsList;
 
-  IeBeaconTiming ();
+  IeBeaconTiming();
   /**
    * This methods are needed for beacon collision
    * avoidance module:
    * \returns the neighbor timing elements list
    */
-  NeighboursTimingUnitsList GetNeighboursTimingElementsList ();
+  NeighboursTimingUnitsList GetNeighboursTimingElementsList();
   /**
    * Add neighbors timing element unit
    * \param aid the AID
    * \param last_beacon the last beacon time
    * \param beacon_interval the beacon interval
    */
-  void AddNeighboursTimingElementUnit (uint16_t aid, Time last_beacon, Time beacon_interval);
+  void AddNeighboursTimingElementUnit(uint16_t aid, Time last_beacon, Time beacon_interval);
   /**
    * Delete neighbors timing element unit
    * \param aid the AID
    * \param last_beacon the last beacon time
    * \param beacon_interval the beacon interval
    */
-  void DelNeighboursTimingElementUnit (uint16_t aid, Time last_beacon, Time beacon_interval);
+  void DelNeighboursTimingElementUnit(uint16_t aid, Time last_beacon, Time beacon_interval);
   /// Clear timing element
-  void ClearTimingElement ();
+  void ClearTimingElement();
 
   // Inherited from WifiInformationElement
-  virtual WifiInformationElementId ElementId () const;
-  virtual uint8_t GetInformationFieldSize () const;
-  virtual void SerializeInformationField (Buffer::Iterator i) const;
-  virtual uint8_t DeserializeInformationField (Buffer::Iterator i, uint8_t length);
-  virtual void Print (std::ostream& os) const;
+  virtual WifiInformationElementId ElementId() const;
+  virtual uint8_t GetInformationFieldSize() const;
+  virtual void SerializeInformationField(Buffer::Iterator i) const;
+  virtual uint8_t DeserializeInformationField(Buffer::Iterator i, uint8_t length);
+  virtual void Print(std::ostream& os) const;
 
   /**
    * equality operator
@@ -138,7 +138,7 @@ public:
    * \param a lhs
    * \returns true if equal
    */
-  bool operator== (const WifiInformationElement& a) const;
+  bool operator==(const WifiInformationElement& a) const;
 
 private:
   // Converters:
@@ -147,19 +147,19 @@ private:
    * \param x the timestamp
    * \returns the U16
    */
-  static uint16_t TimestampToU16 (Time x);
+  static uint16_t TimestampToU16(Time x);
   /**
    * Beacon interval to U16 function
    * \param x the beacon interval
    * \returns the U16
    */
-  static uint16_t BeaconIntervalToU16 (Time x);
+  static uint16_t BeaconIntervalToU16(Time x);
   /**
    * Aid to U8 function
    * \param x the U16
    * \returns the AID
    */
-  static uint8_t AidToU8 (uint16_t x);
+  static uint8_t AidToU8(uint16_t x);
 
   NeighboursTimingUnitsList m_neighbours; ///< the neighbors
   /**
@@ -168,8 +168,8 @@ private:
   uint16_t m_numOfUnits;
 };
 
-bool operator== (const IeBeaconTimingUnit& a, const IeBeaconTimingUnit& b);
-std::ostream& operator<< (std::ostream& os, const IeBeaconTiming& beaconTiming);
+bool operator==(const IeBeaconTimingUnit& a, const IeBeaconTimingUnit& b);
+std::ostream& operator<<(std::ostream& os, const IeBeaconTiming& beaconTiming);
 } // namespace dot11s
 } // namespace ns3
 #endif

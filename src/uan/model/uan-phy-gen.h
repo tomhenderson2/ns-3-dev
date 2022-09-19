@@ -47,17 +47,17 @@ class UanPhyPerGenDefault : public UanPhyPer
 {
 public:
   /** Constructor */
-  UanPhyPerGenDefault ();
+  UanPhyPerGenDefault();
   /** Destructor */
-  virtual ~UanPhyPerGenDefault ();
+  virtual ~UanPhyPerGenDefault();
 
   /**
    * Register this type.
    * \return The TypeId.
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
-  virtual double CalcPer (Ptr<Packet> pkt, double sinrDb, UanTxMode mode);
+  virtual double CalcPer(Ptr<Packet> pkt, double sinrDb, UanTxMode mode);
 
 private:
   double m_thresh; //!< SINR threshold.
@@ -77,15 +77,15 @@ class UanPhyPerUmodem : public UanPhyPer
 {
 public:
   /** Constructor */
-  UanPhyPerUmodem ();
+  UanPhyPerUmodem();
   /** Destructor */
-  virtual ~UanPhyPerUmodem ();
+  virtual ~UanPhyPerUmodem();
 
   /**
    * Register this type.
    * \return The TypeId.
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
   /**
    * Calculate the packet error probability based on
@@ -102,7 +102,7 @@ public:
    * \param mode TX mode used to transmit packet.
    * \return Probability of packet error.
    */
-  virtual double CalcPer (Ptr<Packet> pkt, double sinrDb, UanTxMode mode);
+  virtual double CalcPer(Ptr<Packet> pkt, double sinrDb, UanTxMode mode);
 
 private:
   /**
@@ -112,7 +112,7 @@ private:
    * \param k Number of draws.
    * \return Binomial coefficient n choose k.
    */
-  double NChooseK (uint32_t n, uint32_t k);
+  double NChooseK(uint32_t n, uint32_t k);
 
 }; // class UanPhyPerUmodem
 
@@ -128,15 +128,15 @@ class UanPhyPerCommonModes : public UanPhyPer
 {
 public:
   /** Constructor */
-  UanPhyPerCommonModes ();
+  UanPhyPerCommonModes();
   /** Destructor */
-  virtual ~UanPhyPerCommonModes ();
+  virtual ~UanPhyPerCommonModes();
 
   /**
    * Register this type.
    * \return The TypeId.
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
   /**
    * Calculate the Packet ERror probability based on
@@ -150,7 +150,7 @@ public:
    * \param mode TX mode used to transmit packet.
    * \return Probability of packet error.
    */
-  virtual double CalcPer (Ptr<Packet> pkt, double sinrDb, UanTxMode mode);
+  virtual double CalcPer(Ptr<Packet> pkt, double sinrDb, UanTxMode mode);
 
 }; // class UanPhyPerCommonModes
 
@@ -167,15 +167,15 @@ class UanPhyCalcSinrDefault : public UanPhyCalcSinr
 {
 public:
   /** Constructor */
-  UanPhyCalcSinrDefault ();
+  UanPhyCalcSinrDefault();
   /** Destructor */
-  virtual ~UanPhyCalcSinrDefault ();
+  virtual ~UanPhyCalcSinrDefault();
 
   /**
    * Register this type.
    * \return The TypeId.
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
   /**
    * Calculate the SINR value for a packet.
@@ -192,13 +192,13 @@ public:
    * \param arrivalList  List of interfering arrivals given from Transducer.
    * \return The SINR in dB re 1 uPa.
    */
-  virtual double CalcSinrDb (Ptr<Packet> pkt,
-                             Time arrTime,
-                             double rxPowerDb,
-                             double ambNoiseDb,
-                             UanTxMode mode,
-                             UanPdp pdp,
-                             const UanTransducer::ArrivalList& arrivalList) const;
+  virtual double CalcSinrDb(Ptr<Packet> pkt,
+                            Time arrTime,
+                            double rxPowerDb,
+                            double ambNoiseDb,
+                            UanTxMode mode,
+                            UanPdp pdp,
+                            const UanTransducer::ArrivalList& arrivalList) const;
 
 }; // class UanPhyCalcSinrDefault
 
@@ -225,23 +225,23 @@ class UanPhyCalcSinrFhFsk : public UanPhyCalcSinr
 {
 public:
   /** Constructor */
-  UanPhyCalcSinrFhFsk ();
+  UanPhyCalcSinrFhFsk();
   /** Destructor */
-  virtual ~UanPhyCalcSinrFhFsk ();
+  virtual ~UanPhyCalcSinrFhFsk();
 
   /**
    * Register this type.
    * \return The TypeId.
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
-  virtual double CalcSinrDb (Ptr<Packet> pkt,
-                             Time arrTime,
-                             double rxPowerDb,
-                             double ambNoiseDb,
-                             UanTxMode mode,
-                             UanPdp pdp,
-                             const UanTransducer::ArrivalList& arrivalList) const;
+  virtual double CalcSinrDb(Ptr<Packet> pkt,
+                            Time arrTime,
+                            double rxPowerDb,
+                            double ambNoiseDb,
+                            UanTxMode mode,
+                            UanPdp pdp,
+                            const UanTransducer::ArrivalList& arrivalList) const;
 
 private:
   uint32_t m_hops; //!< Number of hops.
@@ -262,58 +262,58 @@ class UanPhyGen : public UanPhy
 {
 public:
   /** Constructor */
-  UanPhyGen ();
+  UanPhyGen();
   /** Dummy destructor, see DoDispose */
-  virtual ~UanPhyGen ();
+  virtual ~UanPhyGen();
   /**
    * Get the default transmission modes.
    *
    * \return The default mode list.
    */
-  static UanModesList GetDefaultModes (void);
+  static UanModesList GetDefaultModes(void);
 
   /**
    * Register this type.
    * \return The TypeId.
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
   // Inherited methods
-  virtual void SetEnergyModelCallback (DeviceEnergyModel::ChangeStateCallback cb);
-  virtual void EnergyDepletionHandler (void);
-  virtual void EnergyRechargeHandler (void);
-  virtual void SendPacket (Ptr<Packet> pkt, uint32_t modeNum);
-  virtual void RegisterListener (UanPhyListener* listener);
-  virtual void StartRxPacket (Ptr<Packet> pkt, double rxPowerDb, UanTxMode txMode, UanPdp pdp);
-  virtual void SetReceiveOkCallback (RxOkCallback cb);
-  virtual void SetReceiveErrorCallback (RxErrCallback cb);
-  virtual bool IsStateSleep (void);
-  virtual bool IsStateIdle (void);
-  virtual bool IsStateBusy (void);
-  virtual bool IsStateRx (void);
-  virtual bool IsStateTx (void);
-  virtual bool IsStateCcaBusy (void);
-  virtual void SetTxPowerDb (double txpwr);
-  virtual void SetRxThresholdDb (double thresh);
-  virtual void SetCcaThresholdDb (double thresh);
-  virtual double GetTxPowerDb (void);
-  virtual double GetRxThresholdDb (void);
-  virtual double GetCcaThresholdDb (void);
-  virtual Ptr<UanChannel> GetChannel (void) const;
-  virtual Ptr<UanNetDevice> GetDevice (void) const;
-  virtual Ptr<UanTransducer> GetTransducer (void);
-  virtual void SetChannel (Ptr<UanChannel> channel);
-  virtual void SetDevice (Ptr<UanNetDevice> device);
-  virtual void SetMac (Ptr<UanMac> mac);
-  virtual void SetTransducer (Ptr<UanTransducer> trans);
-  virtual void NotifyTransStartTx (Ptr<Packet> packet, double txPowerDb, UanTxMode txMode);
-  virtual void NotifyIntChange (void);
-  virtual uint32_t GetNModes (void);
-  virtual UanTxMode GetMode (uint32_t n);
-  virtual Ptr<Packet> GetPacketRx (void) const;
-  virtual void Clear (void);
-  virtual void SetSleepMode (bool sleep);
-  int64_t AssignStreams (int64_t stream);
+  virtual void SetEnergyModelCallback(DeviceEnergyModel::ChangeStateCallback cb);
+  virtual void EnergyDepletionHandler(void);
+  virtual void EnergyRechargeHandler(void);
+  virtual void SendPacket(Ptr<Packet> pkt, uint32_t modeNum);
+  virtual void RegisterListener(UanPhyListener* listener);
+  virtual void StartRxPacket(Ptr<Packet> pkt, double rxPowerDb, UanTxMode txMode, UanPdp pdp);
+  virtual void SetReceiveOkCallback(RxOkCallback cb);
+  virtual void SetReceiveErrorCallback(RxErrCallback cb);
+  virtual bool IsStateSleep(void);
+  virtual bool IsStateIdle(void);
+  virtual bool IsStateBusy(void);
+  virtual bool IsStateRx(void);
+  virtual bool IsStateTx(void);
+  virtual bool IsStateCcaBusy(void);
+  virtual void SetTxPowerDb(double txpwr);
+  virtual void SetRxThresholdDb(double thresh);
+  virtual void SetCcaThresholdDb(double thresh);
+  virtual double GetTxPowerDb(void);
+  virtual double GetRxThresholdDb(void);
+  virtual double GetCcaThresholdDb(void);
+  virtual Ptr<UanChannel> GetChannel(void) const;
+  virtual Ptr<UanNetDevice> GetDevice(void) const;
+  virtual Ptr<UanTransducer> GetTransducer(void);
+  virtual void SetChannel(Ptr<UanChannel> channel);
+  virtual void SetDevice(Ptr<UanNetDevice> device);
+  virtual void SetMac(Ptr<UanMac> mac);
+  virtual void SetTransducer(Ptr<UanTransducer> trans);
+  virtual void NotifyTransStartTx(Ptr<Packet> packet, double txPowerDb, UanTxMode txMode);
+  virtual void NotifyIntChange(void);
+  virtual uint32_t GetNModes(void);
+  virtual UanTxMode GetMode(uint32_t n);
+  virtual Ptr<Packet> GetPacketRx(void) const;
+  virtual void Clear(void);
+  virtual void SetSleepMode(bool sleep);
+  int64_t AssignStreams(int64_t stream);
 
 private:
   /** List of Phy Listeners. */
@@ -371,8 +371,11 @@ private:
    * \param pdp  Power delay profile of pkt.
    * \return The SINR in dB re 1 uPa.
    */
-  double
-  CalculateSinrDb (Ptr<Packet> pkt, Time arrTime, double rxPowerDb, UanTxMode mode, UanPdp pdp);
+  double CalculateSinrDb(Ptr<Packet> pkt,
+                         Time arrTime,
+                         double rxPowerDb,
+                         UanTxMode mode,
+                         UanPdp pdp);
 
   /**
    * Calculate interference power from overlapping packet arrivals, in dB.
@@ -384,7 +387,7 @@ private:
    * \param pkt The arriving (signal) packet.
    * \return The total interference power, in dB.
    */
-  double GetInterferenceDb (Ptr<Packet> pkt);
+  double GetInterferenceDb(Ptr<Packet> pkt);
   /**
    * Convert dB to kilopascals.
    *
@@ -393,7 +396,7 @@ private:
    * \param db Signal level in dB.
    * \return Sound pressure in kPa.
    */
-  double DbToKp (double db);
+  double DbToKp(double db);
   /**
    * Convert kilopascals to dB.
    *
@@ -402,7 +405,7 @@ private:
    * \param kp Sound pressure in kPa.
    * \return Signal level in dB.
    */
-  double KpToDb (double kp);
+  double KpToDb(double kp);
   /**
    * Event to process end of packet reception.
    *
@@ -410,39 +413,39 @@ private:
    * \param rxPowerDb Received signal power.
    * \param txMode Transmission mode.
    */
-  void RxEndEvent (Ptr<Packet> pkt, double rxPowerDb, UanTxMode txMode);
+  void RxEndEvent(Ptr<Packet> pkt, double rxPowerDb, UanTxMode txMode);
   /** Event to process end of packet transmission. */
-  void TxEndEvent ();
+  void TxEndEvent();
   /**
    * Update energy source with new state.
    *
    * \param state The new Phy state.
    */
-  void UpdatePowerConsumption (const State state);
+  void UpdatePowerConsumption(const State state);
 
   /** Call UanListener::NotifyRxStart on all listeners. */
-  void NotifyListenersRxStart (void);
+  void NotifyListenersRxStart(void);
   /** Call UanListener::NotifyRxEndOk on all listeners. */
-  void NotifyListenersRxGood (void);
+  void NotifyListenersRxGood(void);
   /** Call UanListener::NotifyRxEndError on all listeners. */
-  void NotifyListenersRxBad (void);
+  void NotifyListenersRxBad(void);
   /** Call UanListener::NotifyCcaStart on all listeners. */
-  void NotifyListenersCcaStart (void);
+  void NotifyListenersCcaStart(void);
   /** Call UanListener::NotifyCcaEnd on all listeners. */
-  void NotifyListenersCcaEnd (void);
+  void NotifyListenersCcaEnd(void);
   /**
    * Call UanListener::NotifyTxStart on all listeners.
    *
    * \param duration Duration of transmission.
    */
-  void NotifyListenersTxStart (Time duration);
+  void NotifyListenersTxStart(Time duration);
   /**
    * Call UanListener::NotifyTxEnd on all listeners.
    */
-  void NotifyListenersTxEnd (void);
+  void NotifyListenersTxEnd(void);
 
 protected:
-  virtual void DoDispose ();
+  virtual void DoDispose();
 
 }; // class UanPhyGen
 

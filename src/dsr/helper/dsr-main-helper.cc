@@ -44,69 +44,65 @@
 namespace ns3
 {
 
-NS_LOG_COMPONENT_DEFINE ("DsrMainHelper");
+NS_LOG_COMPONENT_DEFINE("DsrMainHelper");
 
-DsrMainHelper::DsrMainHelper ()
-    : m_dsrHelper (0)
+DsrMainHelper::DsrMainHelper()
+    : m_dsrHelper(0)
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
 }
 
-DsrMainHelper::DsrMainHelper (const DsrMainHelper& o)
+DsrMainHelper::DsrMainHelper(const DsrMainHelper& o)
 {
-  NS_LOG_FUNCTION (this);
-  m_dsrHelper = o.m_dsrHelper->Copy ();
+  NS_LOG_FUNCTION(this);
+  m_dsrHelper = o.m_dsrHelper->Copy();
 }
 
-DsrMainHelper::~DsrMainHelper ()
+DsrMainHelper::~DsrMainHelper()
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
   delete m_dsrHelper;
 }
 
-DsrMainHelper&
-DsrMainHelper::operator= (const DsrMainHelper& o)
+DsrMainHelper& DsrMainHelper::operator=(const DsrMainHelper& o)
 {
   if (this == &o)
-    {
-      return *this;
-    }
-  m_dsrHelper = o.m_dsrHelper->Copy ();
+  {
+    return *this;
+  }
+  m_dsrHelper = o.m_dsrHelper->Copy();
   return *this;
 }
 
-void
-DsrMainHelper::Install (DsrHelper& dsrHelper, NodeContainer nodes)
+void DsrMainHelper::Install(DsrHelper& dsrHelper, NodeContainer nodes)
 {
-  NS_LOG_DEBUG ("Passed node container");
+  NS_LOG_DEBUG("Passed node container");
   delete m_dsrHelper;
-  m_dsrHelper = dsrHelper.Copy ();
-  for (NodeContainer::Iterator i = nodes.Begin (); i != nodes.End (); ++i)
-    {
-      Install (*i);
-    }
+  m_dsrHelper = dsrHelper.Copy();
+  for (NodeContainer::Iterator i = nodes.Begin(); i != nodes.End(); ++i)
+  {
+    Install(*i);
+  }
 }
 
-void
-DsrMainHelper::Install (Ptr<Node> node)
+void DsrMainHelper::Install(Ptr<Node> node)
 {
-  NS_LOG_FUNCTION (node);
-  Ptr<ns3::dsr::DsrRouting> dsr = m_dsrHelper->Create (node);
+  NS_LOG_FUNCTION(node);
+  Ptr<ns3::dsr::DsrRouting> dsr = m_dsrHelper->Create(node);
   //  Ptr<ns3::dsr::RouteCache> routeCache = CreateObject<ns3::dsr::RouteCache> ();
   //  Ptr<ns3::dsr::RreqTable> rreqTable = CreateObject<ns3::dsr::RreqTable> ();
   //  dsr->SetRouteCache (routeCache);
   //  dsr->SetRequestTable (rreqTable);
-  dsr->SetNode (node);
+  dsr->SetNode(node);
   //  node->AggregateObject (routeCache);
   //  node->AggregateObject (rreqTable);
 }
 
-void
-DsrMainHelper::SetDsrHelper (DsrHelper& dsrHelper)
+void DsrMainHelper::SetDsrHelper(DsrHelper& dsrHelper)
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
   delete m_dsrHelper;
-  m_dsrHelper = dsrHelper.Copy ();
+  m_dsrHelper = dsrHelper.Copy();
 }
 
 } // namespace ns3

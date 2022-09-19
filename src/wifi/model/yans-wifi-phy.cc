@@ -30,84 +30,76 @@
 namespace ns3
 {
 
-NS_LOG_COMPONENT_DEFINE ("YansWifiPhy");
+NS_LOG_COMPONENT_DEFINE("YansWifiPhy");
 
-NS_OBJECT_ENSURE_REGISTERED (YansWifiPhy);
+NS_OBJECT_ENSURE_REGISTERED(YansWifiPhy);
 
-TypeId
-YansWifiPhy::GetTypeId (void)
+TypeId YansWifiPhy::GetTypeId(void)
 {
-  static TypeId tid = TypeId ("ns3::YansWifiPhy")
-                          .SetParent<WifiPhy> ()
-                          .SetGroupName ("Wifi")
-                          .AddConstructor<YansWifiPhy> ();
+  static TypeId tid = TypeId("ns3::YansWifiPhy")
+                          .SetParent<WifiPhy>()
+                          .SetGroupName("Wifi")
+                          .AddConstructor<YansWifiPhy>();
   return tid;
 }
 
-YansWifiPhy::YansWifiPhy ()
+YansWifiPhy::YansWifiPhy()
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
 }
 
-void
-YansWifiPhy::SetInterferenceHelper (const Ptr<InterferenceHelper> helper)
+void YansWifiPhy::SetInterferenceHelper(const Ptr<InterferenceHelper> helper)
 {
-  WifiPhy::SetInterferenceHelper (helper);
+  WifiPhy::SetInterferenceHelper(helper);
   // add dummy band for Yans
   WifiSpectrumBand band;
   band.first = 0;
   band.second = 0;
-  m_interference->AddBand (band);
+  m_interference->AddBand(band);
 }
 
-YansWifiPhy::~YansWifiPhy ()
+YansWifiPhy::~YansWifiPhy()
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
 }
 
-void
-YansWifiPhy::DoDispose (void)
+void YansWifiPhy::DoDispose(void)
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
   m_channel = 0;
-  WifiPhy::DoDispose ();
+  WifiPhy::DoDispose();
 }
 
-Ptr<Channel>
-YansWifiPhy::GetChannel (void) const
+Ptr<Channel> YansWifiPhy::GetChannel(void) const
 {
   return m_channel;
 }
 
-void
-YansWifiPhy::SetChannel (const Ptr<YansWifiChannel> channel)
+void YansWifiPhy::SetChannel(const Ptr<YansWifiChannel> channel)
 {
-  NS_LOG_FUNCTION (this << channel);
+  NS_LOG_FUNCTION(this << channel);
   m_channel = channel;
-  m_channel->Add (this);
+  m_channel->Add(this);
 }
 
-void
-YansWifiPhy::StartTx (Ptr<const WifiPpdu> ppdu)
+void YansWifiPhy::StartTx(Ptr<const WifiPpdu> ppdu)
 {
-  NS_LOG_FUNCTION (this << ppdu);
-  NS_LOG_DEBUG ("Start transmission: signal power before antenna gain="
-                << GetPowerDbm (ppdu->GetTxVector ().GetTxPowerLevel ()) << "dBm");
-  m_channel->Send (this, ppdu, GetTxPowerForTransmission (ppdu) + GetTxGain ());
+  NS_LOG_FUNCTION(this << ppdu);
+  NS_LOG_DEBUG("Start transmission: signal power before antenna gain="
+               << GetPowerDbm(ppdu->GetTxVector().GetTxPowerLevel()) << "dBm");
+  m_channel->Send(this, ppdu, GetTxPowerForTransmission(ppdu) + GetTxGain());
 }
 
-uint16_t
-YansWifiPhy::GetGuardBandwidth (uint16_t currentChannelWidth) const
+uint16_t YansWifiPhy::GetGuardBandwidth(uint16_t currentChannelWidth) const
 {
-  NS_ABORT_MSG ("Guard bandwidth not relevant for Yans");
+  NS_ABORT_MSG("Guard bandwidth not relevant for Yans");
   return 0;
 }
 
-std::tuple<double, double, double>
-YansWifiPhy::GetTxMaskRejectionParams (void) const
+std::tuple<double, double, double> YansWifiPhy::GetTxMaskRejectionParams(void) const
 {
-  NS_ABORT_MSG ("Tx mask rejection params not relevant for Yans");
-  return std::make_tuple (0.0, 0.0, 0.0);
+  NS_ABORT_MSG("Tx mask rejection params not relevant for Yans");
+  return std::make_tuple(0.0, 0.0, 0.0);
 }
 
 } // namespace ns3

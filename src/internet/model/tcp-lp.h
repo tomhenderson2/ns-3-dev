@@ -46,22 +46,22 @@ public:
    *
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
   /**
    * \brief Creates an unbound tcp socket.
    *
    */
-  TcpLp (void);
+  TcpLp(void);
 
   /**
    * \brief Copy constructor
    *
    * \param sock the object to copy
    */
-  TcpLp (const TcpLp& sock);
+  TcpLp(const TcpLp& sock);
 
-  virtual ~TcpLp (void);
+  virtual ~TcpLp(void);
 
   /**
    * \brief Timing information on received ACK
@@ -73,11 +73,11 @@ public:
    * \param segmentsAcked count of segments acked
    * \param rtt last rtt
    */
-  virtual void PktsAcked (Ptr<TcpSocketState> tcb, uint32_t segmentsAcked, const Time& rtt);
+  virtual void PktsAcked(Ptr<TcpSocketState> tcb, uint32_t segmentsAcked, const Time& rtt);
 
-  virtual std::string GetName () const;
+  virtual std::string GetName() const;
 
-  virtual Ptr<TcpCongestionOps> Fork ();
+  virtual Ptr<TcpCongestionOps> Fork();
 
 protected:
   /**
@@ -86,7 +86,7 @@ protected:
    * \param tcb internal congestion state
    * \param segmentsAcked count of segments acked
    */
-  virtual void CongestionAvoidance (Ptr<TcpSocketState> tcb, uint32_t segmentsAcked);
+  virtual void CongestionAvoidance(Ptr<TcpSocketState> tcb, uint32_t segmentsAcked);
 
 private:
   /**
@@ -115,14 +115,14 @@ private:
    * \param tcb internal congestion state
    * \return One-Way Delay
    */
-  uint32_t OwdCalculator (Ptr<TcpSocketState> tcb);
+  uint32_t OwdCalculator(Ptr<TcpSocketState> tcb);
 
   /**
    * \brief Estimates minimum and maximum One-Way Delays and calculates the smoothed One-Way Delay.
    *
    * \param tcb internal congestion state
    */
-  void RttSample (Ptr<TcpSocketState> tcb);
+  void RttSample(Ptr<TcpSocketState> tcb);
 };
 
 } // namespace ns3

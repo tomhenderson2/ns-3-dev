@@ -37,16 +37,16 @@ namespace ns3
 class IsotropicAntennaModel : public AntennaModel
 {
 public:
-  IsotropicAntennaModel ();
+  IsotropicAntennaModel();
 
   /**
    * \brief Get the type ID.
    * \return The object TypeId.
    */
-  static TypeId GetTypeId ();
+  static TypeId GetTypeId();
 
   // inherited from AntennaModel
-  virtual double GetGainDb (Angles a);
+  virtual double GetGainDb(Angles a);
 
 protected:
   /**

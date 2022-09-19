@@ -52,7 +52,7 @@ public:
   /**
    * Creates an empty DeviceEnergyModelContainer.
    */
-  DeviceEnergyModelContainer ();
+  DeviceEnergyModelContainer();
 
   /**
    * \param model Pointer to a DeviceEnergyModel.
@@ -60,7 +60,7 @@ public:
    * Creates a DeviceEnergyModelContainer with exactly one DeviceEnergyModel
    * previously instantiated.
    */
-  DeviceEnergyModelContainer (Ptr<DeviceEnergyModel> model);
+  DeviceEnergyModelContainer(Ptr<DeviceEnergyModel> model);
 
   /**
    * \param modelName Name of DeviceEnergyModel.
@@ -69,7 +69,7 @@ public:
    * previously instantiated and assigned a name using the Object name service.
    * This DeviceEnergyModel is specified by its assigned name.
    */
-  DeviceEnergyModelContainer (std::string modelName);
+  DeviceEnergyModelContainer(std::string modelName);
 
   /**
    * \param a A DeviceEnergyModelContainer.
@@ -82,8 +82,8 @@ public:
    * will be calling DeviceEnergyModelContainer constructor with Ptr<DeviceEnergyModel>
    * first.
    */
-  DeviceEnergyModelContainer (const DeviceEnergyModelContainer& a,
-                              const DeviceEnergyModelContainer& b);
+  DeviceEnergyModelContainer(const DeviceEnergyModelContainer& a,
+                             const DeviceEnergyModelContainer& b);
 
   /**
    * \brief Get an iterator which refers to the first DeviceEnergyModel pointer
@@ -104,7 +104,7 @@ public:
    *     }
    * \endcode
    */
-  Iterator Begin (void) const;
+  Iterator Begin(void) const;
 
   /**
    * \brief Get an iterator which refers to the last DeviceEnergyModel pointer
@@ -125,14 +125,14 @@ public:
    *     }
    * \endcode
    */
-  Iterator End (void) const;
+  Iterator End(void) const;
 
   /**
    * \brief Get the number of Ptr<DeviceEnergyModel> stored in this container.
    *
    * \returns The number of Ptr<DeviceEnergyModel> stored in this container.
    */
-  uint32_t GetN (void) const;
+  uint32_t GetN(void) const;
 
   /**
    * \brief Get the i-th Ptr<DeviceEnergyModel> stored in this container.
@@ -140,7 +140,7 @@ public:
    * \param i Index of the requested Ptr<DeviceEnergyModel>.
    * \returns The requested Ptr<DeviceEnergyModel>.
    */
-  Ptr<DeviceEnergyModel> Get (uint32_t i) const;
+  Ptr<DeviceEnergyModel> Get(uint32_t i) const;
 
   /**
    * \param container Another DeviceEnergyModelContainer.
@@ -148,14 +148,14 @@ public:
    * Appends the contents of another DeviceEnergyModelContainer to the end of
    * this DeviceEnergyModelContainer.
    */
-  void Add (DeviceEnergyModelContainer container);
+  void Add(DeviceEnergyModelContainer container);
 
   /**
    * \brief Append a single Ptr<DeviceEnergyModel> to the end of this container.
    *
    * \param model Pointer to an DeviceEnergyModel.
    */
-  void Add (Ptr<DeviceEnergyModel> model);
+  void Add(Ptr<DeviceEnergyModel> model);
 
   /**
    * \brief Append a single Ptr<DeviceEnergyModel> referred to by its object
@@ -163,12 +163,12 @@ public:
    *
    * \param modelName Name of DeviceEnergyModel object.
    */
-  void Add (std::string modelName);
+  void Add(std::string modelName);
 
   /**
    * \brief Removes all elements in the container.
    */
-  void Clear (void);
+  void Clear(void);
 
 private:
   std::vector<Ptr<DeviceEnergyModel>> m_models; //!< Container of Energy models

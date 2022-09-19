@@ -53,14 +53,14 @@ public:
    * \param interval time interval
    * \param errorModelEnabled error model enabled?
    */
-  LenaCqaFfMacSchedulerTestCase1 (uint16_t nUser,
-                                  double dist,
-                                  double thrRefDl,
-                                  double thrRefUl,
-                                  uint16_t packetSize,
-                                  uint16_t interval,
-                                  bool errorModelEnabled);
-  virtual ~LenaCqaFfMacSchedulerTestCase1 ();
+  LenaCqaFfMacSchedulerTestCase1(uint16_t nUser,
+                                 double dist,
+                                 double thrRefDl,
+                                 double thrRefUl,
+                                 uint16_t packetSize,
+                                 uint16_t interval,
+                                 bool errorModelEnabled);
+  virtual ~LenaCqaFfMacSchedulerTestCase1();
 
 private:
   /**
@@ -70,8 +70,8 @@ private:
    * \param dist distance between nodes
    * \returns name string
    */
-  static std::string BuildNameString (uint16_t nUser, double dist);
-  virtual void DoRun (void);
+  static std::string BuildNameString(uint16_t nUser, double dist);
+  virtual void DoRun(void);
   uint16_t m_nUser;         ///< number of UE nodes
   double m_dist;            ///< distance between the nodes
   uint16_t m_packetSize;    ///< packet size in bytes
@@ -102,12 +102,12 @@ public:
    * \param interval the UDP packet time interval
    * \param errorModelEnabled whether the error model enabled is enabled in the test case
    */
-  LenaCqaFfMacSchedulerTestCase2 (std::vector<double> dist,
-                                  std::vector<uint32_t> estThrCqaDl,
-                                  std::vector<uint16_t> packetSize,
-                                  uint16_t interval,
-                                  bool errorModelEnabled);
-  virtual ~LenaCqaFfMacSchedulerTestCase2 ();
+  LenaCqaFfMacSchedulerTestCase2(std::vector<double> dist,
+                                 std::vector<uint32_t> estThrCqaDl,
+                                 std::vector<uint16_t> packetSize,
+                                 uint16_t interval,
+                                 bool errorModelEnabled);
+  virtual ~LenaCqaFfMacSchedulerTestCase2();
 
 private:
   /**
@@ -117,8 +117,8 @@ private:
    * \param dist distance between nodes
    * \returns name string
    */
-  static std::string BuildNameString (uint16_t nUser, std::vector<double> dist);
-  virtual void DoRun (void);
+  static std::string BuildNameString(uint16_t nUser, std::vector<double> dist);
+  virtual void DoRun(void);
   uint16_t m_nUser;                    ///< number of UE nodes
   std::vector<double> m_dist;          ///< distance between the nodes
   std::vector<uint16_t> m_packetSize;  ///< packet size in bytes
@@ -137,7 +137,7 @@ private:
 class LenaTestCqaFfMacSchedulerSuite : public TestSuite
 {
 public:
-  LenaTestCqaFfMacSchedulerSuite ();
+  LenaTestCqaFfMacSchedulerSuite();
 };
 
 #endif /* LENA_TEST_CQA_FF_MAC_SCHEDULER_H */

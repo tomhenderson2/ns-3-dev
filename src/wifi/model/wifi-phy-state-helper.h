@@ -72,100 +72,100 @@ public:
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
-  WifiPhyStateHelper ();
+  WifiPhyStateHelper();
 
   /**
    * Set a callback for a successful reception.
    *
    * \param callback the RxOkCallback to set
    */
-  void SetReceiveOkCallback (RxOkCallback callback);
+  void SetReceiveOkCallback(RxOkCallback callback);
   /**
    * Set a callback for a failed reception.
    *
    * \param callback the RxErrorCallback to set
    */
-  void SetReceiveErrorCallback (RxErrorCallback callback);
+  void SetReceiveErrorCallback(RxErrorCallback callback);
   /**
    * Register WifiPhyListener to this WifiPhyStateHelper.
    *
    * \param listener the WifiPhyListener to register
    */
-  void RegisterListener (WifiPhyListener* listener);
+  void RegisterListener(WifiPhyListener* listener);
   /**
    * Remove WifiPhyListener from this WifiPhyStateHelper.
    *
    * \param listener the WifiPhyListener to unregister
    */
-  void UnregisterListener (WifiPhyListener* listener);
+  void UnregisterListener(WifiPhyListener* listener);
   /**
    * Return the current state of WifiPhy.
    *
    * \return the current state of WifiPhy
    */
-  WifiPhyState GetState (void) const;
+  WifiPhyState GetState(void) const;
   /**
    * Check whether the current state is CCA busy.
    *
    * \return true if the current state is CCA busy, false otherwise
    */
-  bool IsStateCcaBusy (void) const;
+  bool IsStateCcaBusy(void) const;
   /**
    * Check whether the current state is IDLE.
    *
    * \return true if the current state is IDLE, false otherwise
    */
-  bool IsStateIdle (void) const;
+  bool IsStateIdle(void) const;
   /**
    * Check whether the current state is RX.
    *
    * \return true if the current state is RX, false otherwise
    */
-  bool IsStateRx (void) const;
+  bool IsStateRx(void) const;
   /**
    * Check whether the current state is TX.
    *
    * \return true if the current state is TX, false otherwise
    */
-  bool IsStateTx (void) const;
+  bool IsStateTx(void) const;
   /**
    * Check whether the current state is SWITCHING.
    *
    * \return true if the current state is SWITCHING, false otherwise
    */
-  bool IsStateSwitching (void) const;
+  bool IsStateSwitching(void) const;
   /**
    * Check whether the current state is SLEEP.
    *
    * \return true if the current state is SLEEP, false otherwise
    */
-  bool IsStateSleep (void) const;
+  bool IsStateSleep(void) const;
   /**
    * Check whether the current state is OFF.
    *
    * \return true if the current state is OFF, false otherwise
    */
-  bool IsStateOff (void) const;
+  bool IsStateOff(void) const;
   /**
    * Return the time before the state is back to IDLE.
    *
    * \return the delay before the state is back to IDLE
    */
-  Time GetDelayUntilIdle (void) const;
+  Time GetDelayUntilIdle(void) const;
   /**
    * Return the time the last RX start.
    *
    * \return the time the last RX start.
    */
-  Time GetLastRxStartTime (void) const;
+  Time GetLastRxStartTime(void) const;
   /**
    * Return the time the last RX end.
    *
    * \return the time the last RX end.
    */
-  Time GetLastRxEndTime (void) const;
+  Time GetLastRxEndTime(void) const;
 
   /**
    * Switch state to TX for the given duration.
@@ -175,22 +175,22 @@ public:
    * \param txPowerDbm the nominal TX power in dBm
    * \param txVector the TX vector for the transmission
    */
-  void SwitchToTx (Time txDuration,
-                   WifiConstPsduMap psdus,
-                   double txPowerDbm,
-                   const WifiTxVector& txVector);
+  void SwitchToTx(Time txDuration,
+                  WifiConstPsduMap psdus,
+                  double txPowerDbm,
+                  const WifiTxVector& txVector);
   /**
    * Switch state to RX for the given duration.
    *
    * \param rxDuration the duration of the RX
    */
-  void SwitchToRx (Time rxDuration);
+  void SwitchToRx(Time rxDuration);
   /**
    * Switch state to channel switching for the given duration.
    *
    * \param switchingDuration the duration of required to switch the channel
    */
-  void SwitchToChannelSwitching (Time switchingDuration);
+  void SwitchToChannelSwitching(Time switchingDuration);
   /**
    * Notify the reception of an MPDU included in an A-MPDU.
    *
@@ -198,7 +198,7 @@ public:
    * \param rxSignalInfo the info on the received signal (\see RxSignalInfo)
    * \param txVector TXVECTOR of the PSDU
    */
-  void NotifyRxMpdu (Ptr<WifiPsdu> psdu, RxSignalInfo rxSignalInfo, const WifiTxVector& txVector);
+  void NotifyRxMpdu(Ptr<WifiPsdu> psdu, RxSignalInfo rxSignalInfo, const WifiTxVector& txVector);
   /**
    * Handle the successful reception of a PSDU.
    *
@@ -208,31 +208,31 @@ public:
    * \param staId the station ID of the PSDU (only used for MU)
    * \param statusPerMpdu reception status per MPDU
    */
-  void NotifyRxPsduSucceeded (Ptr<WifiPsdu> psdu,
-                              RxSignalInfo rxSignalInfo,
-                              const WifiTxVector& txVector,
-                              uint16_t staId,
-                              const std::vector<bool>& statusPerMpdu);
+  void NotifyRxPsduSucceeded(Ptr<WifiPsdu> psdu,
+                             RxSignalInfo rxSignalInfo,
+                             const WifiTxVector& txVector,
+                             uint16_t staId,
+                             const std::vector<bool>& statusPerMpdu);
   /**
    * Handle the unsuccessful reception of a PSDU.
    *
    * \param psdu the PSDU that we failed to received
    * \param snr the SNR of the received PSDU in linear scale
    */
-  void NotifyRxPsduFailed (Ptr<WifiPsdu> psdu, double snr);
+  void NotifyRxPsduFailed(Ptr<WifiPsdu> psdu, double snr);
   /**
    * Switch from RX after the reception was successful.
    */
-  void SwitchFromRxEndOk (void);
+  void SwitchFromRxEndOk(void);
   /**
    * Switch from RX after the reception failed.
    */
-  void SwitchFromRxEndError (void);
+  void SwitchFromRxEndError(void);
   /**
    * Abort current reception following a CCA reset request.
    * \param operatingWidth the channel width the PHY is operating on (in MHz)
    */
-  void SwitchFromRxAbort (uint16_t operatingWidth);
+  void SwitchFromRxAbort(uint16_t operatingWidth);
   /**
    * Switch to CCA busy.
    *
@@ -243,25 +243,25 @@ public:
    * duration indicates that the subchannel is idle. The vector is non-empty if the PHY supports
    * 802.11ax or later and if the operational channel width is larger than 20 MHz.
    */
-  void SwitchMaybeToCcaBusy (Time duration,
-                             WifiChannelListType channelType,
-                             const std::vector<Time>& per20MhzDurations);
+  void SwitchMaybeToCcaBusy(Time duration,
+                            WifiChannelListType channelType,
+                            const std::vector<Time>& per20MhzDurations);
   /**
    * Switch to sleep mode.
    */
-  void SwitchToSleep (void);
+  void SwitchToSleep(void);
   /**
    * Switch from sleep mode.
    */
-  void SwitchFromSleep (void);
+  void SwitchFromSleep(void);
   /**
    * Switch to off mode.
    */
-  void SwitchToOff (void);
+  void SwitchToOff(void);
   /**
    * Switch from off mode.
    */
-  void SwitchFromOff (void);
+  void SwitchFromOff(void);
 
   /**
    * TracedCallback signature for state changes.
@@ -271,7 +271,7 @@ public:
    *             the \pname{state}.
    * \param [in] state The state.
    */
-  typedef void (*StateTracedCallback) (Time start, Time duration, WifiPhyState state);
+  typedef void (*StateTracedCallback)(Time start, Time duration, WifiPhyState state);
 
   /**
    * TracedCallback signature for receive end OK event.
@@ -281,10 +281,10 @@ public:
    * \param [in] mode   The transmission mode of the packet.
    * \param [in] preamble The preamble of the packet.
    */
-  typedef void (*RxOkTracedCallback) (Ptr<const Packet> packet,
-                                      double snr,
-                                      WifiMode mode,
-                                      WifiPreamble preamble);
+  typedef void (*RxOkTracedCallback)(Ptr<const Packet> packet,
+                                     double snr,
+                                     WifiMode mode,
+                                     WifiPreamble preamble);
 
   /**
    * TracedCallback signature for receive end error event.
@@ -292,7 +292,7 @@ public:
    * \param [in] packet       The received packet.
    * \param [in] snr          The SNR of the received packet in linear scale.
    */
-  typedef void (*RxEndErrorTracedCallback) (Ptr<const Packet> packet, double snr);
+  typedef void (*RxEndErrorTracedCallback)(Ptr<const Packet> packet, double snr);
 
   /**
    * TracedCallback signature for transmit event.
@@ -302,10 +302,10 @@ public:
    * \param [in] preamble The preamble of the packet.
    * \param [in] power  The transmit power level.
    */
-  typedef void (*TxTracedCallback) (Ptr<const Packet> packet,
-                                    WifiMode mode,
-                                    WifiPreamble preamble,
-                                    uint8_t power);
+  typedef void (*TxTracedCallback)(Ptr<const Packet> packet,
+                                   WifiMode mode,
+                                   WifiPreamble preamble,
+                                   uint8_t power);
 
 private:
   /**
@@ -316,7 +316,7 @@ private:
   /**
    * Log the idle and CCA busy states.
    */
-  void LogPreviousIdleAndCcaBusyStates (void);
+  void LogPreviousIdleAndCcaBusyStates(void);
 
   /**
    * Notify all WifiPhyListener that the transmission has started for the given duration.
@@ -324,21 +324,21 @@ private:
    * \param duration the duration of the transmission
    * \param txPowerDbm the nominal TX power in dBm
    */
-  void NotifyTxStart (Time duration, double txPowerDbm);
+  void NotifyTxStart(Time duration, double txPowerDbm);
   /**
    * Notify all WifiPhyListener that the reception has started for the given duration.
    *
    * \param duration the duration of the reception
    */
-  void NotifyRxStart (Time duration);
+  void NotifyRxStart(Time duration);
   /**
    * Notify all WifiPhyListener that the reception was successful.
    */
-  void NotifyRxEndOk (void);
+  void NotifyRxEndOk(void);
   /**
    * Notify all WifiPhyListener that the reception was not successful.
    */
-  void NotifyRxEndError (void);
+  void NotifyRxEndError(void);
   /**
    * Notify all WifiPhyListener that the CCA has started for the given duration.
    *
@@ -349,36 +349,36 @@ private:
    * duration indicates that the subchannel is idle. The vector is non-empty if  the PHY supports
    * 802.11ax or later and if the operational channel width is larger than 20 MHz.
    */
-  void NotifyCcaBusyStart (Time duration,
-                           WifiChannelListType channelType,
-                           const std::vector<Time>& per20MhzDurations);
+  void NotifyCcaBusyStart(Time duration,
+                          WifiChannelListType channelType,
+                          const std::vector<Time>& per20MhzDurations);
   /**
    * Notify all WifiPhyListener that we are switching channel with the given channel
    * switching delay.
    *
    * \param duration the delay to switch the channel
    */
-  void NotifySwitchingStart (Time duration);
+  void NotifySwitchingStart(Time duration);
   /**
    * Notify all WifiPhyListener that we are going to sleep
    */
-  void NotifySleep (void);
+  void NotifySleep(void);
   /**
    * Notify all WifiPhyListener that we are going to switch off
    */
-  void NotifyOff (void);
+  void NotifyOff(void);
   /**
    * Notify all WifiPhyListener that we woke up
    */
-  void NotifyWakeup (void);
+  void NotifyWakeup(void);
   /**
    * Switch the state from RX.
    */
-  void DoSwitchFromRx (void);
+  void DoSwitchFromRx(void);
   /**
    * Notify all WifiPhyListener that we are going to switch on
    */
-  void NotifyOn (void);
+  void NotifyOn(void);
 
   /**
    * The trace source fired when state is changed.

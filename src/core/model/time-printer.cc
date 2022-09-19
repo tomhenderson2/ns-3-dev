@@ -35,39 +35,38 @@
 namespace ns3
 {
 
-NS_LOG_COMPONENT_DEFINE ("TimePrinter");
+NS_LOG_COMPONENT_DEFINE("TimePrinter");
 
-void
-DefaultTimePrinter (std::ostream& os)
+void DefaultTimePrinter(std::ostream& os)
 {
-  std::ios_base::fmtflags ff = os.flags (); // Save stream flags
-  std::streamsize oldPrecision = os.precision ();
+  std::ios_base::fmtflags ff = os.flags(); // Save stream flags
+  std::streamsize oldPrecision = os.precision();
   os << std::fixed;
-  switch (Time::GetResolution ())
-    {
-      // *NS_CHECK_STYLE_OFF*
-    case Time::US:
-      os << std::setprecision (6);
-      break;
-    case Time::NS:
-      os << std::setprecision (9);
-      break;
-    case Time::PS:
-      os << std::setprecision (12);
-      break;
-    case Time::FS:
-      os << std::setprecision (15);
-      break;
-      // *NS_CHECK_STYLE_ON*
+  switch (Time::GetResolution())
+  {
+    // *NS_CHECK_STYLE_OFF*
+  case Time::US:
+    os << std::setprecision(6);
+    break;
+  case Time::NS:
+    os << std::setprecision(9);
+    break;
+  case Time::PS:
+    os << std::setprecision(12);
+    break;
+  case Time::FS:
+    os << std::setprecision(15);
+    break;
+    // *NS_CHECK_STYLE_ON*
 
-    default:
-      // default C++ precision of 5
-      os << std::setprecision (5);
-    }
-  os << Simulator::Now ().As (Time::S);
+  default:
+    // default C++ precision of 5
+    os << std::setprecision(5);
+  }
+  os << Simulator::Now().As(Time::S);
 
-  os << std::setprecision (oldPrecision);
-  os.flags (ff); // Restore stream flags
+  os << std::setprecision(oldPrecision);
+  os.flags(ff); // Restore stream flags
 }
 
 } // namespace ns3

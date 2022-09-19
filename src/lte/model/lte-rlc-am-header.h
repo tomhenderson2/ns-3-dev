@@ -45,27 +45,27 @@ public:
    *
    * Creates a null header
    */
-  LteRlcAmHeader ();
-  ~LteRlcAmHeader ();
+  LteRlcAmHeader();
+  ~LteRlcAmHeader();
 
   /// Set data PDU function
-  void SetDataPdu (void);
+  void SetDataPdu(void);
   /**
    * Set control PDU function
    *
    * \param controlPduType
    */
-  void SetControlPdu (uint8_t controlPduType);
+  void SetControlPdu(uint8_t controlPduType);
   /**
    * Is data PDU function
    * \returns true if data PDU
    */
-  bool IsDataPdu (void) const;
+  bool IsDataPdu(void) const;
   /**
    * Is control PDU function
    * \returns true if control PDU
    */
-  bool IsControlPdu (void) const;
+  bool IsControlPdu(void) const;
 
   /// DataControlPdu_t enumeration
   typedef enum
@@ -89,26 +89,26 @@ public:
    *
    * \param sequenceNumber sequence number
    */
-  void SetSequenceNumber (SequenceNumber10 sequenceNumber);
+  void SetSequenceNumber(SequenceNumber10 sequenceNumber);
   /**
    * Get sequence number
    *
    * \returns sequence number
    */
-  SequenceNumber10 GetSequenceNumber () const;
+  SequenceNumber10 GetSequenceNumber() const;
 
   /**
    * Set sequence number
    *
    * \param framingInfo framing info
    */
-  void SetFramingInfo (uint8_t framingInfo);
+  void SetFramingInfo(uint8_t framingInfo);
   /**
    * Get framing info
    *
    * \returns framing info
    */
-  uint8_t GetFramingInfo () const;
+  uint8_t GetFramingInfo() const;
 
   /// FramingInfoFirstByte_t enumeration
   typedef enum
@@ -129,26 +129,26 @@ public:
    *
    * \param extensionBit the extension bit
    */
-  void PushExtensionBit (uint8_t extensionBit);
+  void PushExtensionBit(uint8_t extensionBit);
   /**
    * Push length indicator function
    *
    * \param lengthIndicator the length indicator
    */
-  void PushLengthIndicator (uint16_t lengthIndicator);
+  void PushLengthIndicator(uint16_t lengthIndicator);
 
   /**
    * Pop extension bit function
    *
    * \returns the extension bit
    */
-  uint8_t PopExtensionBit (void);
+  uint8_t PopExtensionBit(void);
   /**
    * Pop length indicator function
    *
    * \returns the length indicator
    */
-  uint16_t PopLengthIndicator (void);
+  uint16_t PopLengthIndicator(void);
 
   /// ExtensionBit_t typedef
   typedef enum
@@ -162,13 +162,13 @@ public:
    *
    * \param resegFlag resegmentation flag
    */
-  void SetResegmentationFlag (uint8_t resegFlag);
+  void SetResegmentationFlag(uint8_t resegFlag);
   /**
    * Get resegmentation flag function
    *
    * \returns resegmentation flag
    */
-  uint8_t GetResegmentationFlag () const;
+  uint8_t GetResegmentationFlag() const;
 
   /// ResegmentationFlag_t typedef
   typedef enum
@@ -182,13 +182,13 @@ public:
    *
    * \param pollingBit polling bit
    */
-  void SetPollingBit (uint8_t pollingBit);
+  void SetPollingBit(uint8_t pollingBit);
   /**
    * Get polling bit function
    *
    * \returns polling bit
    */
-  uint8_t GetPollingBit () const;
+  uint8_t GetPollingBit() const;
 
   /// PollingBit_t enumeration
   typedef enum
@@ -202,13 +202,13 @@ public:
    *
    * \param lsf last segment flag
    */
-  void SetLastSegmentFlag (uint8_t lsf);
+  void SetLastSegmentFlag(uint8_t lsf);
   /**
    * Get last segment flag function
    *
    * \returns last segment flag
    */
-  uint8_t GetLastSegmentFlag () const;
+  uint8_t GetLastSegmentFlag() const;
 
   /// LastSegmentFlag_t typedef
   typedef enum
@@ -222,19 +222,19 @@ public:
    *
    * \param segmentOffset segment offset
    */
-  void SetSegmentOffset (uint16_t segmentOffset);
+  void SetSegmentOffset(uint16_t segmentOffset);
   /**
    * Get segment offset function
    *
    * \returns segment offset
    */
-  uint16_t GetSegmentOffset () const;
+  uint16_t GetSegmentOffset() const;
   /**
    * Get last offset function
    *
    * \returns last offset
    */
-  uint16_t GetLastOffset () const;
+  uint16_t GetLastOffset() const;
 
   //
   // CONTROL PDU
@@ -245,24 +245,24 @@ public:
    *
    * \param ackSn ack sn
    */
-  void SetAckSn (SequenceNumber10 ackSn);
+  void SetAckSn(SequenceNumber10 ackSn);
   /**
    * Get ack sn function
    *
    * \returns sequence numbr
    */
-  SequenceNumber10 GetAckSn () const;
+  SequenceNumber10 GetAckSn() const;
 
   /**
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
-  virtual TypeId GetInstanceTypeId (void) const;
-  virtual void Print (std::ostream& os) const;
-  virtual uint32_t GetSerializedSize (void) const;
-  virtual void Serialize (Buffer::Iterator start) const;
-  virtual uint32_t Deserialize (Buffer::Iterator start);
+  static TypeId GetTypeId(void);
+  virtual TypeId GetInstanceTypeId(void) const;
+  virtual void Print(std::ostream& os) const;
+  virtual uint32_t GetSerializedSize(void) const;
+  virtual void Serialize(Buffer::Iterator start) const;
+  virtual uint32_t Deserialize(Buffer::Iterator start);
 
   /**
    *
@@ -271,14 +271,14 @@ public:
    *
    * \return true if one more NACK would fit in the CONTROL PDU; false otherwise
    */
-  bool OneMoreNackWouldFitIn (uint16_t bytes);
+  bool OneMoreNackWouldFitIn(uint16_t bytes);
 
   /**
    * Add one more NACK to the CONTROL PDU
    *
    * \param nack
    */
-  void PushNack (int nack);
+  void PushNack(int nack);
 
   /**
    *
@@ -287,7 +287,7 @@ public:
    *
    * \return true if the NACK is present in the STATUS PDU, false otherwise
    */
-  bool IsNackPresent (SequenceNumber10 nack);
+  bool IsNackPresent(SequenceNumber10 nack);
 
   /**
    * Retrieve one NACK from the CONTROL PDU
@@ -295,7 +295,7 @@ public:
    *
    * \return the SN  >= 0 of the next nack; returns -1 if no NACK is left
    */
-  int PopNack (void);
+  int PopNack(void);
 
 private:
   uint16_t m_headerLength;  ///< header length

@@ -55,12 +55,12 @@ public:
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
-  Cost231PropagationLossModel ();
+  static TypeId GetTypeId(void);
+  Cost231PropagationLossModel();
 
   // Delete copy constructor and assignment operator to avoid misuse
-  Cost231PropagationLossModel (const Cost231PropagationLossModel&) = delete;
-  Cost231PropagationLossModel& operator= (const Cost231PropagationLossModel&) = delete;
+  Cost231PropagationLossModel(const Cost231PropagationLossModel&) = delete;
+  Cost231PropagationLossModel& operator=(const Cost231PropagationLossModel&) = delete;
 
   /**
    * Get the propagation loss
@@ -68,70 +68,71 @@ public:
    * \param b the mobility model of the destination
    * \returns the propagation loss (in dBm)
    */
-  double GetLoss (Ptr<MobilityModel> a, Ptr<MobilityModel> b) const;
+  double GetLoss(Ptr<MobilityModel> a, Ptr<MobilityModel> b) const;
 
   /**
    * Set the BS antenna height
    * \param height BS antenna height [m]
    */
-  void SetBSAntennaHeight (double height);
+  void SetBSAntennaHeight(double height);
   /**
    * Set the SS antenna height
    * \param height SS antenna height [m]
    */
-  void SetSSAntennaHeight (double height);
+  void SetSSAntennaHeight(double height);
 
   /**
    * Set the wavelength
    * \param lambda the wavelength
    */
-  void SetLambda (double lambda);
+  void SetLambda(double lambda);
   /**
    * Set the wavelength
    * \param frequency the signal frequency [Hz]
    * \param speed the signal speed [m/s]
    */
-  void SetLambda (double frequency, double speed);
+  void SetLambda(double frequency, double speed);
   /**
    * Set the minimum model distance
    * \param minDistance the minimum model distance
    */
-  void SetMinDistance (double minDistance);
+  void SetMinDistance(double minDistance);
   /**
    * Get the BS antenna height
    * \returns BS antenna height [m]
    */
-  double GetBSAntennaHeight (void) const;
+  double GetBSAntennaHeight(void) const;
   /**
    * Get the SS antenna height
    * \returns SS antenna height [m]
    */
-  double GetSSAntennaHeight (void) const;
+  double GetSSAntennaHeight(void) const;
   /**
    * Get the minimum model distance
    * \returns the minimum model distance
    */
-  double GetMinDistance (void) const;
+  double GetMinDistance(void) const;
   /**
    * Get the wavelength
    * \returns the wavelength
    */
-  double GetLambda (void) const;
+  double GetLambda(void) const;
   /**
    * Get the shadowing value
    * \returns the shadowing value
    */
-  double GetShadowing (void);
+  double GetShadowing(void);
   /**
    * Set the shadowing value
    * \param shadowing the shadowing value
    */
-  void SetShadowing (double shadowing);
+  void SetShadowing(double shadowing);
 
 private:
-  double
-  DoCalcRxPower (double txPowerDbm, Ptr<MobilityModel> a, Ptr<MobilityModel> b) const override;
-  int64_t DoAssignStreams (int64_t stream) override;
+  double DoCalcRxPower(double txPowerDbm,
+                       Ptr<MobilityModel> a,
+                       Ptr<MobilityModel> b) const override;
+  int64_t DoAssignStreams(int64_t stream) override;
 
   double m_BSAntennaHeight; //!< BS Antenna Height [m]
   double m_SSAntennaHeight; //!< SS Antenna Height [m]

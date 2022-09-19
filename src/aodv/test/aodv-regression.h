@@ -172,11 +172,11 @@ public:
    * \param arpAliveTimeout     ARP alive timeout, this is used to check that ARP and routing do not
    * interfere
    */
-  ChainRegressionTest (const char* const prefix,
-                       Time time = Seconds (10),
-                       uint32_t size = 5,
-                       Time arpAliveTimeout = Seconds (120));
-  ~ChainRegressionTest ();
+  ChainRegressionTest(const char* const prefix,
+                      Time time = Seconds(10),
+                      uint32_t size = 5,
+                      Time arpAliveTimeout = Seconds(120));
+  ~ChainRegressionTest();
 
 private:
   /// \internal It is important to have pointers here
@@ -198,15 +198,15 @@ private:
   uint16_t m_seq;
 
   /// Create test topology
-  void CreateNodes ();
+  void CreateNodes();
   /// Create devices, install TCP/IP stack and applications
-  void CreateDevices ();
+  void CreateDevices();
   /// Compare traces with reference ones
-  void CheckResults ();
+  void CheckResults();
   /// Go
-  void DoRun ();
+  void DoRun();
   /// Send one ping
-  void SendPing ();
+  void SendPing();
 };
 
 #endif /* AODV_REGRESSION_H */

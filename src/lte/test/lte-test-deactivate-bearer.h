@@ -35,13 +35,13 @@ public:
    * \param errorModelEnabled whether the error model is enabled
    * \param useIdealRrc whether to use ideal RRC
    */
-  LenaDeactivateBearerTestCase (std::vector<uint16_t> dist,
-                                std::vector<uint32_t> estThrPssDl,
-                                std::vector<uint16_t> packetSize,
-                                uint16_t interval,
-                                bool errorModelEnabled,
-                                bool useIdealRrc);
-  virtual ~LenaDeactivateBearerTestCase ();
+  LenaDeactivateBearerTestCase(std::vector<uint16_t> dist,
+                               std::vector<uint32_t> estThrPssDl,
+                               std::vector<uint16_t> packetSize,
+                               uint16_t interval,
+                               bool errorModelEnabled,
+                               bool useIdealRrc);
+  virtual ~LenaDeactivateBearerTestCase();
 
 private:
   /**
@@ -51,8 +51,8 @@ private:
    * \param dist distance between nodes
    * \returns name string
    */
-  static std::string BuildNameString (uint16_t nUser, std::vector<uint16_t> dist);
-  virtual void DoRun (void);
+  static std::string BuildNameString(uint16_t nUser, std::vector<uint16_t> dist);
+  virtual void DoRun(void);
   uint16_t m_nUser;                    ///< number of UE nodes
   std::vector<uint16_t> m_dist;        ///< distance between the nodes
   std::vector<uint16_t> m_packetSize;  ///< packet size in bytes
@@ -71,7 +71,7 @@ private:
 class LenaTestBearerDeactivateSuite : public TestSuite
 {
 public:
-  LenaTestBearerDeactivateSuite ();
+  LenaTestBearerDeactivateSuite();
 };
 
 } // namespace ns3

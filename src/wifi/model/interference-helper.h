@@ -47,68 +47,68 @@ public:
    * \param duration duration of the PPDU
    * \param rxPower the received power per band (W)
    */
-  Event (Ptr<const WifiPpdu> ppdu,
-         const WifiTxVector& txVector,
-         Time duration,
-         RxPowerWattPerChannelBand&& rxPower);
-  ~Event ();
+  Event(Ptr<const WifiPpdu> ppdu,
+        const WifiTxVector& txVector,
+        Time duration,
+        RxPowerWattPerChannelBand&& rxPower);
+  ~Event();
 
   /**
    * Return the PPDU.
    *
    * \return the PPDU
    */
-  Ptr<const WifiPpdu> GetPpdu (void) const;
+  Ptr<const WifiPpdu> GetPpdu(void) const;
   /**
    * Return the start time of the signal.
    *
    * \return the start time of the signal
    */
-  Time GetStartTime (void) const;
+  Time GetStartTime(void) const;
   /**
    * Return the end time of the signal.
    *
    * \return the end time of the signal
    */
-  Time GetEndTime (void) const;
+  Time GetEndTime(void) const;
   /**
    * Return the duration of the signal.
    *
    * \return the duration of the signal
    */
-  Time GetDuration (void) const;
+  Time GetDuration(void) const;
   /**
    * Return the total received power (W).
    *
    * \return the total received power (W)
    */
-  double GetRxPowerW (void) const;
+  double GetRxPowerW(void) const;
   /**
    * Return the received power (W) for a given band.
    *
    * \param band the band for which the power should be returned
    * \return the received power (W) for a given band
    */
-  double GetRxPowerW (WifiSpectrumBand band) const;
+  double GetRxPowerW(WifiSpectrumBand band) const;
   /**
    * Return the received power (W) for all bands.
    *
    * \return the received power (W) for all bands.
    */
-  const RxPowerWattPerChannelBand& GetRxPowerWPerBand (void) const;
+  const RxPowerWattPerChannelBand& GetRxPowerWPerBand(void) const;
   /**
    * Return the TXVECTOR of the PPDU.
    *
    * \return the TXVECTOR of the PPDU
    */
-  const WifiTxVector& GetTxVector (void) const;
+  const WifiTxVector& GetTxVector(void) const;
   /**
    * Update the received power (W) for all bands, i.e. add up the received power
    * to the current received power, for each band.
    *
    * \param rxPower the received power (W) for all bands.
    */
-  void UpdateRxPowerW (const RxPowerWattPerChannelBand& rxPower);
+  void UpdateRxPowerW(const RxPowerWattPerChannelBand& rxPower);
 
 private:
   Ptr<const WifiPpdu> m_ppdu;           //!< PPDU
@@ -125,7 +125,7 @@ private:
  * \param event the event
  * \returns a reference to the stream
  */
-std::ostream& operator<< (std::ostream& os, const Event& event);
+std::ostream& operator<<(std::ostream& os, const Event& event);
 
 /**
  * \ingroup wifi
@@ -134,53 +134,53 @@ std::ostream& operator<< (std::ostream& os, const Event& event);
 class InterferenceHelper : public Object
 {
 public:
-  InterferenceHelper ();
-  virtual ~InterferenceHelper ();
+  InterferenceHelper();
+  virtual ~InterferenceHelper();
 
   /**
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
   /**
    * Add a frequency band.
    *
    * \param band the band to be created
    */
-  void AddBand (WifiSpectrumBand band);
+  void AddBand(WifiSpectrumBand band);
 
   /**
    * Remove the frequency bands.
    */
-  void RemoveBands (void);
+  void RemoveBands(void);
 
   /**
    * Set the noise figure.
    *
    * \param value noise figure in linear scale
    */
-  void SetNoiseFigure (double value);
+  void SetNoiseFigure(double value);
   /**
    * Set the error rate model for this interference helper.
    *
    * \param rate Error rate model
    */
-  void SetErrorRateModel (const Ptr<ErrorRateModel> rate);
+  void SetErrorRateModel(const Ptr<ErrorRateModel> rate);
 
   /**
    * Return the error rate model.
    *
    * \return Error rate model
    */
-  Ptr<ErrorRateModel> GetErrorRateModel (void) const;
+  Ptr<ErrorRateModel> GetErrorRateModel(void) const;
   /**
    * Set the number of RX antennas in the receiver corresponding to this
    * interference helper.
    *
    * \param rx the number of RX antennas
    */
-  void SetNumberOfReceiveAntennas (uint8_t rx);
+  void SetNumberOfReceiveAntennas(uint8_t rx);
 
   /**
    * \param energyW the minimum energy (W) requested
@@ -190,7 +190,7 @@ public:
    *          energy on the medium for a given band will
    *          be higher than the requested threshold.
    */
-  Time GetEnergyDuration (double energyW, WifiSpectrumBand band);
+  Time GetEnergyDuration(double energyW, WifiSpectrumBand band);
 
   /**
    * Add the PPDU-related signal to interference helper.
@@ -205,18 +205,18 @@ public:
    *
    * \return Event
    */
-  Ptr<Event> Add (Ptr<const WifiPpdu> ppdu,
-                  const WifiTxVector& txVector,
-                  Time duration,
-                  RxPowerWattPerChannelBand& rxPower,
-                  bool isStartOfdmaRxing = false);
+  Ptr<Event> Add(Ptr<const WifiPpdu> ppdu,
+                 const WifiTxVector& txVector,
+                 Time duration,
+                 RxPowerWattPerChannelBand& rxPower,
+                 bool isStartOfdmaRxing = false);
 
   /**
    * Add a non-Wifi signal to interference helper.
    * \param duration the duration of the signal
    * \param rxPower received power per band (W)
    */
-  void AddForeignSignal (Time duration, RxPowerWattPerChannelBand& rxPower);
+  void AddForeignSignal(Time duration, RxPowerWattPerChannelBand& rxPower);
   /**
    * Calculate the SNIR at the start of the payload and accumulate
    * all SNIR changes in the SNIR vector for each MPDU of an A-MPDU.
@@ -233,12 +233,12 @@ public:
    *
    * \return struct of SNR and PER (with PER being evaluated over the provided time window)
    */
-  struct PhyEntity::SnrPer
-  CalculatePayloadSnrPer (Ptr<Event> event,
-                          uint16_t channelWidth,
-                          WifiSpectrumBand band,
-                          uint16_t staId,
-                          std::pair<Time, Time> relativeMpduStartStop) const;
+  struct PhyEntity::SnrPer CalculatePayloadSnrPer(
+      Ptr<Event> event,
+      uint16_t channelWidth,
+      WifiSpectrumBand band,
+      uint16_t staId,
+      std::pair<Time, Time> relativeMpduStartStop) const;
   /**
    * Calculate the SNIR for the event (starting from now until the event end).
    *
@@ -249,8 +249,10 @@ public:
    *
    * \return the SNR for the PPDU in linear scale
    */
-  double
-  CalculateSnr (Ptr<Event> event, uint16_t channelWidth, uint8_t nss, WifiSpectrumBand band) const;
+  double CalculateSnr(Ptr<Event> event,
+                      uint16_t channelWidth,
+                      uint8_t nss,
+                      WifiSpectrumBand band) const;
   /**
    * Calculate the SNIR at the start of the PHY header and accumulate
    * all SNIR changes in the SNIR vector.
@@ -262,25 +264,25 @@ public:
    *
    * \return struct of SNR and PER
    */
-  struct PhyEntity::SnrPer CalculatePhyHeaderSnrPer (Ptr<Event> event,
-                                                     uint16_t channelWidth,
-                                                     WifiSpectrumBand band,
-                                                     WifiPpduField header) const;
+  struct PhyEntity::SnrPer CalculatePhyHeaderSnrPer(Ptr<Event> event,
+                                                    uint16_t channelWidth,
+                                                    WifiSpectrumBand band,
+                                                    WifiPpduField header) const;
 
   /**
    * Notify that RX has started.
    */
-  void NotifyRxStart ();
+  void NotifyRxStart();
   /**
    * Notify that RX has ended.
    *
    * \param endTime the end time of the signal
    */
-  void NotifyRxEnd (Time endTime);
+  void NotifyRxEnd(Time endTime);
   /**
    * Erase all events.
    */
-  void EraseEvents (void);
+  void EraseEvents(void);
 
   /**
    * Update event to scale its received power (W) per band.
@@ -288,10 +290,10 @@ public:
    * \param event the event to be updated
    * \param rxPower the received power (W) per band to be added to the current event
    */
-  void UpdateEvent (Ptr<Event> event, const RxPowerWattPerChannelBand& rxPower);
+  void UpdateEvent(Ptr<Event> event, const RxPowerWattPerChannelBand& rxPower);
 
 protected:
-  void DoDispose (void) override;
+  void DoDispose(void) override;
 
   /**
    * Calculate SNR (linear ratio) from the given signal power and noise+interference power.
@@ -303,8 +305,10 @@ protected:
    *
    * \return SNR in linear scale
    */
-  double
-  CalculateSnr (double signal, double noiseInterference, uint16_t channelWidth, uint8_t nss) const;
+  double CalculateSnr(double signal,
+                      double noiseInterference,
+                      uint16_t channelWidth,
+                      uint8_t nss) const;
   /**
    * Calculate the success rate of the chunk given the SINR, duration, and TXVECTOR.
    * The duration and TXVECTOR are used to calculate how many bits are present in the chunk.
@@ -317,11 +321,11 @@ protected:
    *
    * \return the success rate
    */
-  double CalculateChunkSuccessRate (double snir,
-                                    Time duration,
-                                    WifiMode mode,
-                                    const WifiTxVector& txVector,
-                                    WifiPpduField field) const;
+  double CalculateChunkSuccessRate(double snir,
+                                   Time duration,
+                                   WifiMode mode,
+                                   const WifiTxVector& txVector,
+                                   WifiPpduField field) const;
   /**
    * Calculate the success rate of the payload chunk given the SINR, duration, and TXVECTOR.
    * The duration and TXVECTOR are used to calculate how many bits are present in the payload chunk.
@@ -333,10 +337,10 @@ protected:
    *
    * \return the success rate
    */
-  double CalculatePayloadChunkSuccessRate (double snir,
-                                           Time duration,
-                                           const WifiTxVector& txVector,
-                                           uint16_t staId = SU_STA_ID) const;
+  double CalculatePayloadChunkSuccessRate(double snir,
+                                          Time duration,
+                                          const WifiTxVector& txVector,
+                                          uint16_t staId = SU_STA_ID) const;
 
 private:
   /**
@@ -351,26 +355,26 @@ private:
      * \param power the power in watts
      * \param event causes this NI change
      */
-    NiChange (double power, Ptr<Event> event);
-    ~NiChange ();
+    NiChange(double power, Ptr<Event> event);
+    ~NiChange();
     /**
      * Return the power
      *
      * \return the power in watts
      */
-    double GetPower (void) const;
+    double GetPower(void) const;
     /**
      * Add a given amount of power.
      *
      * \param power the power to be added to the existing value in watts
      */
-    void AddPower (double power);
+    void AddPower(double power);
     /**
      * Return the event causes the corresponding NI change
      *
      * \return the event
      */
-    Ptr<Event> GetEvent (void) const;
+    Ptr<Event> GetEvent(void) const;
 
   private:
     double m_power;     ///< power in watts
@@ -394,7 +398,7 @@ private:
    * \param isStartOfdmaRxing flag whether event corresponds to the start of the OFDMA payload
    * reception (only used for UL-OFDMA)
    */
-  void AppendEvent (Ptr<Event> event, bool isStartOfdmaRxing);
+  void AppendEvent(Ptr<Event> event, bool isStartOfdmaRxing);
 
   /**
    * Calculate noise and interference power in W.
@@ -405,9 +409,9 @@ private:
    *
    * \return noise and interference power
    */
-  double CalculateNoiseInterferenceW (Ptr<Event> event,
-                                      NiChangesPerBand* nis,
-                                      WifiSpectrumBand band) const;
+  double CalculateNoiseInterferenceW(Ptr<Event> event,
+                                     NiChangesPerBand* nis,
+                                     WifiSpectrumBand band) const;
   /**
    * Calculate the error rate of the given PHY payload only in the provided time
    * window (thus enabling per MPDU PER information). The PHY payload can be divided into
@@ -422,12 +426,12 @@ private:
    *
    * \return the error rate of the payload
    */
-  double CalculatePayloadPer (Ptr<const Event> event,
-                              uint16_t channelWidth,
-                              NiChangesPerBand* nis,
-                              WifiSpectrumBand band,
-                              uint16_t staId,
-                              std::pair<Time, Time> window) const;
+  double CalculatePayloadPer(Ptr<const Event> event,
+                             uint16_t channelWidth,
+                             NiChangesPerBand* nis,
+                             WifiSpectrumBand band,
+                             uint16_t staId,
+                             std::pair<Time, Time> window) const;
   /**
    * Calculate the error rate of the PHY header. The PHY header
    * can be divided into multiple chunks (e.g. due to interference from other transmissions).
@@ -440,11 +444,11 @@ private:
    *
    * \return the error rate of the HT PHY header
    */
-  double CalculatePhyHeaderPer (Ptr<const Event> event,
-                                NiChangesPerBand* nis,
-                                uint16_t channelWidth,
-                                WifiSpectrumBand band,
-                                WifiPpduField header) const;
+  double CalculatePhyHeaderPer(Ptr<const Event> event,
+                               NiChangesPerBand* nis,
+                               uint16_t channelWidth,
+                               WifiSpectrumBand band,
+                               WifiPpduField header) const;
   /**
    * Calculate the success rate of the PHY header sections for the provided event.
    *
@@ -456,11 +460,11 @@ private:
    *
    * \return the success rate of the PHY header sections
    */
-  double CalculatePhyHeaderSectionPsr (Ptr<const Event> event,
-                                       NiChangesPerBand* nis,
-                                       uint16_t channelWidth,
-                                       WifiSpectrumBand band,
-                                       PhyEntity::PhyHeaderSections phyHeaderSections) const;
+  double CalculatePhyHeaderSectionPsr(Ptr<const Event> event,
+                                      NiChangesPerBand* nis,
+                                      uint16_t channelWidth,
+                                      WifiSpectrumBand band,
+                                      PhyEntity::PhyHeaderSections phyHeaderSections) const;
 
   double m_noiseFigure;                 //!< noise figure (linear)
   Ptr<ErrorRateModel> m_errorRateModel; //!< error rate model
@@ -476,7 +480,7 @@ private:
    * \param niIt iterator of the band to check
    * \returns an iterator to the list of NiChanges
    */
-  NiChanges::iterator GetNextPosition (Time moment, NiChangesPerBand::iterator niIt);
+  NiChanges::iterator GetNextPosition(Time moment, NiChangesPerBand::iterator niIt);
   /**
    * Returns an iterator to the last NiChange that is before than moment
    *
@@ -484,7 +488,7 @@ private:
    * \param niIt iterator of the band to check
    * \returns an iterator to the list of NiChanges
    */
-  NiChanges::iterator GetPreviousPosition (Time moment, NiChangesPerBand::iterator niIt);
+  NiChanges::iterator GetPreviousPosition(Time moment, NiChangesPerBand::iterator niIt);
 
   /**
    * Add NiChange to the list at the appropriate position and
@@ -495,8 +499,9 @@ private:
    * \param niIt iterator of the band to check
    * \returns the iterator of the new event
    */
-  NiChanges::iterator
-  AddNiChangeEvent (Time moment, NiChange change, NiChangesPerBand::iterator niIt);
+  NiChanges::iterator AddNiChangeEvent(Time moment,
+                                       NiChange change,
+                                       NiChangesPerBand::iterator niIt);
 };
 
 } // namespace ns3

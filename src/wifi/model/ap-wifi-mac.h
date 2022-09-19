@@ -56,28 +56,28 @@ public:
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
-  ApWifiMac ();
-  virtual ~ApWifiMac ();
+  ApWifiMac();
+  virtual ~ApWifiMac();
 
-  void SetLinkUpCallback (Callback<void> linkUp) override;
-  bool CanForwardPacketsTo (Mac48Address to) const override;
-  void Enqueue (Ptr<Packet> packet, Mac48Address to) override;
-  void Enqueue (Ptr<Packet> packet, Mac48Address to, Mac48Address from) override;
-  bool SupportsSendFrom (void) const override;
-  void SetAddress (Mac48Address address) override;
-  Ptr<WifiMacQueue> GetTxopQueue (AcIndex ac) const override;
-  void ConfigureStandard (WifiStandard standard) override;
+  void SetLinkUpCallback(Callback<void> linkUp) override;
+  bool CanForwardPacketsTo(Mac48Address to) const override;
+  void Enqueue(Ptr<Packet> packet, Mac48Address to) override;
+  void Enqueue(Ptr<Packet> packet, Mac48Address to, Mac48Address from) override;
+  bool SupportsSendFrom(void) const override;
+  void SetAddress(Mac48Address address) override;
+  Ptr<WifiMacQueue> GetTxopQueue(AcIndex ac) const override;
+  void ConfigureStandard(WifiStandard standard) override;
 
   /**
    * \param interval the interval between two beacon transmissions.
    */
-  void SetBeaconInterval (Time interval);
+  void SetBeaconInterval(Time interval);
   /**
    * \return the interval between two beacon transmissions.
    */
-  Time GetBeaconInterval (void) const;
+  Time GetBeaconInterval(void) const;
 
   /**
    * Assign a fixed random variable stream number to the random variables
@@ -88,7 +88,7 @@ public:
    *
    * \return the number of stream indices assigned by this model
    */
-  int64_t AssignStreams (int64_t stream);
+  int64_t AssignStreams(int64_t stream);
 
   /**
    * Get a const reference to the map of associated stations. Each station is
@@ -97,12 +97,12 @@ public:
    *
    * \return a const reference to the map of associated stations
    */
-  const std::map<uint16_t, Mac48Address>& GetStaList (void) const;
+  const std::map<uint16_t, Mac48Address>& GetStaList(void) const;
   /**
    * \param addr the address of the associated station
    * \return the Association ID allocated by the AP to the station, SU_STA_ID if unallocated
    */
-  uint16_t GetAssociationId (Mac48Address addr) const;
+  uint16_t GetAssociationId(Mac48Address addr) const;
 
   /**
    * Return the value of the Queue Size subfield of the last QoS Data or QoS Null
@@ -120,7 +120,7 @@ public:
    * \param address the given MAC address
    * \return the value of the Queue Size subfield
    */
-  uint8_t GetBufferStatus (uint8_t tid, Mac48Address address) const;
+  uint8_t GetBufferStatus(uint8_t tid, Mac48Address address) const;
   /**
    * Store the value of the Queue Size subfield of the last QoS Data or QoS Null
    * frame received from the station with the given MAC address and belonging to
@@ -130,7 +130,7 @@ public:
    * \param address the given MAC address
    * \param size the value of the Queue Size subfield
    */
-  void SetBufferStatus (uint8_t tid, Mac48Address address, uint8_t size);
+  void SetBufferStatus(uint8_t tid, Mac48Address address, uint8_t size);
   /**
    * Return the maximum among the values of the Queue Size subfield of the last
    * QoS Data or QoS Null frames received from the station with the given MAC address
@@ -139,7 +139,7 @@ public:
    * \param address the given MAC address
    * \return the maximum among the values of the Queue Size subfields
    */
-  uint8_t GetMaxBufferStatus (Mac48Address address) const;
+  uint8_t GetMaxBufferStatus(Mac48Address address) const;
 
 protected:
   /**
@@ -150,7 +150,7 @@ protected:
   struct ApLinkEntity : public WifiMac::LinkEntity
   {
     /// Destructor (a virtual method is needed to make this struct polymorphic)
-    virtual ~ApLinkEntity ();
+    virtual ~ApLinkEntity();
 
     EventId beaconEvent; //!< Event to generate one beacon
   };
@@ -161,12 +161,12 @@ protected:
    * \param linkId the given link ID
    * \return a reference to the link associated with the given ID
    */
-  ApLinkEntity& GetLink (uint8_t linkId) const;
+  ApLinkEntity& GetLink(uint8_t linkId) const;
 
 private:
-  std::unique_ptr<LinkEntity> CreateLinkEntity (void) const override;
+  std::unique_ptr<LinkEntity> CreateLinkEntity(void) const override;
 
-  void Receive (Ptr<WifiMacQueueItem> mpdu, uint8_t linkId) override;
+  void Receive(Ptr<WifiMacQueueItem> mpdu, uint8_t linkId) override;
   /**
    * The packet we sent was successfully received by the receiver
    * (i.e. we received an Ack from the receiver).  If the packet
@@ -175,7 +175,7 @@ private:
    *
    * \param mpdu the MPDU that we successfully sent
    */
-  void TxOk (Ptr<const WifiMacQueueItem> mpdu);
+  void TxOk(Ptr<const WifiMacQueueItem> mpdu);
   /**
    * The packet we sent was successfully received by the receiver
    * (i.e. we did not receive an Ack from the receiver).  If the packet
@@ -185,7 +185,7 @@ private:
    * \param timeoutReason the reason why the TX timer was started (\see WifiTxTimer::Reason)
    * \param mpdu the MPDU that we failed to sent
    */
-  void TxFailed (WifiMacDropReason timeoutReason, Ptr<const WifiMacQueueItem> mpdu);
+  void TxFailed(WifiMacDropReason timeoutReason, Ptr<const WifiMacQueueItem> mpdu);
 
   /**
    * This method is called to de-aggregate an A-MSDU and forward the
@@ -195,7 +195,7 @@ private:
    *
    * \param mpdu the MPDU containing the A-MSDU.
    */
-  void DeaggregateAmsduAndForward (Ptr<WifiMacQueueItem> mpdu) override;
+  void DeaggregateAmsduAndForward(Ptr<WifiMacQueueItem> mpdu) override;
   /**
    * Forward the packet down to DCF/EDCAF (enqueue the packet). This method
    * is a wrapper for ForwardDown with traffic id.
@@ -204,7 +204,7 @@ private:
    * \param from the address to be used for Address 3 field in the header
    * \param to the address to be used for Address 1 field in the header
    */
-  void ForwardDown (Ptr<Packet> packet, Mac48Address from, Mac48Address to);
+  void ForwardDown(Ptr<Packet> packet, Mac48Address from, Mac48Address to);
   /**
    * Forward the packet down to DCF/EDCAF (enqueue the packet).
    *
@@ -213,14 +213,14 @@ private:
    * \param to the address to be used for Address 1 field in the header
    * \param tid the traffic id for the packet
    */
-  void ForwardDown (Ptr<Packet> packet, Mac48Address from, Mac48Address to, uint8_t tid);
+  void ForwardDown(Ptr<Packet> packet, Mac48Address from, Mac48Address to, uint8_t tid);
   /**
    * Forward a probe response packet to the DCF. The standard is not clear on the correct
    * queue for management frames if QoS is supported. We always use the DCF.
    *
    * \param to the address of the STA we are sending a probe response to
    */
-  void SendProbeResp (Mac48Address to);
+  void SendProbeResp(Mac48Address to);
   /**
    * Forward an association or a reassociation response packet to the DCF.
    * The standard is not clear on the correct queue for management frames if QoS is supported.
@@ -230,79 +230,79 @@ private:
    * \param success indicates whether the association was successful or not
    * \param isReassoc indicates whether it is a reassociation response
    */
-  void SendAssocResp (Mac48Address to, bool success, bool isReassoc);
+  void SendAssocResp(Mac48Address to, bool success, bool isReassoc);
   /**
    * Forward a beacon packet to the beacon special DCF for transmission
    * on the given link.
    *
    * \param linkId the ID of the given link
    */
-  void SendOneBeacon (uint8_t linkId);
+  void SendOneBeacon(uint8_t linkId);
 
   /**
    * Return the Capability information of the current AP.
    *
    * \return the Capability information that we support
    */
-  CapabilityInformation GetCapabilities (void) const;
+  CapabilityInformation GetCapabilities(void) const;
   /**
    * Return the ERP information of the current AP for the given link.
    *
    * \param linkId the ID of the given link
    * \return the ERP information that we support for the given link
    */
-  ErpInformation GetErpInformation (uint8_t linkId) const;
+  ErpInformation GetErpInformation(uint8_t linkId) const;
   /**
    * Return the EDCA Parameter Set of the current AP for the given link.
    *
    * \param linkId the ID of the given link
    * \return the EDCA Parameter Set that we support for the given link
    */
-  EdcaParameterSet GetEdcaParameterSet (uint8_t linkId) const;
+  EdcaParameterSet GetEdcaParameterSet(uint8_t linkId) const;
   /**
    * Return the MU EDCA Parameter Set of the current AP.
    *
    * \return the MU EDCA Parameter Set that we support
    */
-  MuEdcaParameterSet GetMuEdcaParameterSet (void) const;
+  MuEdcaParameterSet GetMuEdcaParameterSet(void) const;
   /**
    * Return the HT operation of the current AP.
    *
    * \return the HT operation that we support
    */
-  HtOperation GetHtOperation (void) const;
+  HtOperation GetHtOperation(void) const;
   /**
    * Return the VHT operation of the current AP.
    *
    * \return the VHT operation that we support
    */
-  VhtOperation GetVhtOperation (void) const;
+  VhtOperation GetVhtOperation(void) const;
   /**
    * Return the HE operation of the current AP.
    *
    * \return the HE operation that we support
    */
-  HeOperation GetHeOperation (void) const;
+  HeOperation GetHeOperation(void) const;
   /**
    * Return an instance of SupportedRates that contains all rates that we support
    * including HT rates.
    *
    * \return SupportedRates all rates that we support
    */
-  SupportedRates GetSupportedRates (void) const;
+  SupportedRates GetSupportedRates(void) const;
   /**
    * Return the DSSS Parameter Set that we support on the given link
    *
    * \param linkId the ID of the given link
    * \return the DSSS Parameter Set that we support on the given link
    */
-  DsssParameterSet GetDsssParameterSet (uint8_t linkId) const;
+  DsssParameterSet GetDsssParameterSet(uint8_t linkId) const;
   /**
    * Enable or disable beacon generation of the AP.
    *
    * \param enable enable or disable beacon generation
    */
-  void SetBeaconGeneration (bool enable);
+  void SetBeaconGeneration(bool enable);
 
   /**
    * Update whether short slot time should be enabled or not in the BSS.
@@ -310,13 +310,13 @@ private:
    * associated  to the AP, and that short slot time is supported by the AP and by all
    * other ERP stations that are associated to the AP. Otherwise, it is disabled.
    */
-  void UpdateShortSlotTimeEnabled (void);
+  void UpdateShortSlotTimeEnabled(void);
   /**
    * Update whether short preamble should be enabled or not in the BSS.
    * Typically, short preamble is enabled only when the AP and all associated
    * stations support short PHY preamble. Otherwise, it is disabled.
    */
-  void UpdateShortPreambleEnabled (void);
+  void UpdateShortPreambleEnabled(void);
 
   /**
    * Return whether protection for non-ERP stations is used in the BSS.
@@ -324,15 +324,15 @@ private:
    * \return true if protection for non-ERP stations is used in the BSS,
    *         false otherwise
    */
-  bool GetUseNonErpProtection (void) const;
+  bool GetUseNonErpProtection(void) const;
 
-  void DoDispose (void) override;
-  void DoInitialize (void) override;
+  void DoDispose(void) override;
+  void DoInitialize(void) override;
 
   /**
    * \return the next Association ID to be allocated by the AP
    */
-  uint16_t GetNextAssociationId (void);
+  uint16_t GetNextAssociationId(void);
 
   Ptr<Txop> m_beaconTxop;        //!< Dedicated Txop for beacons
   bool m_enableBeaconGeneration; //!< Flag whether beacons are being generated
@@ -366,7 +366,7 @@ private:
    * \param aid the AID of the station
    * \param address the MAC address of the station
    */
-  typedef void (*AssociationCallback) (uint16_t aid, Mac48Address address);
+  typedef void (*AssociationCallback)(uint16_t aid, Mac48Address address);
 
   TracedCallback<uint16_t /* AID */, Mac48Address> m_assocLogger;   ///< association logger
   TracedCallback<uint16_t /* AID */, Mac48Address> m_deAssocLogger; ///< deassociation logger

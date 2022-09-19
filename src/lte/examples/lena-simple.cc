@@ -28,16 +28,15 @@
 
 using namespace ns3;
 
-int
-main (int argc, char* argv[])
+int main(int argc, char* argv[])
 {
-  Time simTime = MilliSeconds (1050);
+  Time simTime = MilliSeconds(1050);
   bool useCa = false;
 
-  CommandLine cmd (__FILE__);
-  cmd.AddValue ("simTime", "Total duration of the simulation", simTime);
-  cmd.AddValue ("useCa", "Whether to use carrier aggregation.", useCa);
-  cmd.Parse (argc, argv);
+  CommandLine cmd(__FILE__);
+  cmd.AddValue("simTime", "Total duration of the simulation", simTime);
+  cmd.AddValue("useCa", "Whether to use carrier aggregation.", useCa);
+  cmd.Parse(argc, argv);
 
   // to save a template default attribute file run it like this:
   // ./ns3 run src/lte/examples/lena-first-sim --command-template="%s
@@ -50,20 +49,20 @@ main (int argc, char* argv[])
   // --ns3::ConfigStore::FileFormat=RawText"
 
   ConfigStore inputConfig;
-  inputConfig.ConfigureDefaults ();
+  inputConfig.ConfigureDefaults();
 
   // Parse again so you can override default values from the command line
-  cmd.Parse (argc, argv);
+  cmd.Parse(argc, argv);
 
   if (useCa)
-    {
-      Config::SetDefault ("ns3::LteHelper::UseCa", BooleanValue (useCa));
-      Config::SetDefault ("ns3::LteHelper::NumberOfComponentCarriers", UintegerValue (2));
-      Config::SetDefault ("ns3::LteHelper::EnbComponentCarrierManager",
-                          StringValue ("ns3::RrComponentCarrierManager"));
-    }
+  {
+    Config::SetDefault("ns3::LteHelper::UseCa", BooleanValue(useCa));
+    Config::SetDefault("ns3::LteHelper::NumberOfComponentCarriers", UintegerValue(2));
+    Config::SetDefault("ns3::LteHelper::EnbComponentCarrierManager",
+                       StringValue("ns3::RrComponentCarrierManager"));
+  }
 
-  Ptr<LteHelper> lteHelper = CreateObject<LteHelper> ();
+  Ptr<LteHelper> lteHelper = CreateObject<LteHelper>();
 
   // Uncomment to enable logging
   //  lteHelper->EnableLogComponents ();
@@ -71,17 +70,17 @@ main (int argc, char* argv[])
   // Create Nodes: eNodeB and UE
   NodeContainer enbNodes;
   NodeContainer ueNodes;
-  enbNodes.Create (1);
-  ueNodes.Create (1);
+  enbNodes.Create(1);
+  ueNodes.Create(1);
 
   // Install Mobility Model
   MobilityHelper mobility;
-  mobility.SetMobilityModel ("ns3::ConstantPositionMobilityModel");
-  mobility.Install (enbNodes);
-  BuildingsHelper::Install (enbNodes);
-  mobility.SetMobilityModel ("ns3::ConstantPositionMobilityModel");
-  mobility.Install (ueNodes);
-  BuildingsHelper::Install (ueNodes);
+  mobility.SetMobilityModel("ns3::ConstantPositionMobilityModel");
+  mobility.Install(enbNodes);
+  BuildingsHelper::Install(enbNodes);
+  mobility.SetMobilityModel("ns3::ConstantPositionMobilityModel");
+  mobility.Install(ueNodes);
+  BuildingsHelper::Install(ueNodes);
 
   // Create Devices and install them in the Nodes (eNB and UE)
   NetDeviceContainer enbDevs;
@@ -89,24 +88,24 @@ main (int argc, char* argv[])
   // Default scheduler is PF, uncomment to use RR
   // lteHelper->SetSchedulerType ("ns3::RrFfMacScheduler");
 
-  enbDevs = lteHelper->InstallEnbDevice (enbNodes);
-  ueDevs = lteHelper->InstallUeDevice (ueNodes);
+  enbDevs = lteHelper->InstallEnbDevice(enbNodes);
+  ueDevs = lteHelper->InstallUeDevice(ueNodes);
 
   // Attach a UE to a eNB
-  lteHelper->Attach (ueDevs, enbDevs.Get (0));
+  lteHelper->Attach(ueDevs, enbDevs.Get(0));
 
   // Activate a data radio bearer
   enum EpsBearer::Qci q = EpsBearer::GBR_CONV_VOICE;
-  EpsBearer bearer (q);
-  lteHelper->ActivateDataRadioBearer (ueDevs, bearer);
-  lteHelper->EnableTraces ();
+  EpsBearer bearer(q);
+  lteHelper->ActivateDataRadioBearer(ueDevs, bearer);
+  lteHelper->EnableTraces();
 
-  Simulator::Stop (simTime);
-  Simulator::Run ();
+  Simulator::Stop(simTime);
+  Simulator::Run();
 
   // GtkConfigStore config;
   // config.ConfigureAttributes ();
 
-  Simulator::Destroy ();
+  Simulator::Destroy();
   return 0;
 }

@@ -76,71 +76,65 @@
 namespace ns3
 {
 
-NS_LOG_COMPONENT_DEFINE ("ErrorModel");
+NS_LOG_COMPONENT_DEFINE("ErrorModel");
 
-NS_OBJECT_ENSURE_REGISTERED (ErrorModel);
+NS_OBJECT_ENSURE_REGISTERED(ErrorModel);
 
-TypeId
-ErrorModel::GetTypeId (void)
+TypeId ErrorModel::GetTypeId(void)
 {
-  static TypeId tid = TypeId ("ns3::ErrorModel")
-                          .SetParent<Object> ()
-                          .SetGroupName ("Network")
-                          .AddAttribute ("IsEnabled",
-                                         "Whether this ErrorModel is enabled or not.",
-                                         BooleanValue (true),
-                                         MakeBooleanAccessor (&ErrorModel::m_enable),
-                                         MakeBooleanChecker ());
+  static TypeId tid = TypeId("ns3::ErrorModel")
+                          .SetParent<Object>()
+                          .SetGroupName("Network")
+                          .AddAttribute("IsEnabled",
+                                        "Whether this ErrorModel is enabled or not.",
+                                        BooleanValue(true),
+                                        MakeBooleanAccessor(&ErrorModel::m_enable),
+                                        MakeBooleanChecker());
   return tid;
 }
 
-ErrorModel::ErrorModel ()
-    : m_enable (true)
+ErrorModel::ErrorModel()
+    : m_enable(true)
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
 }
 
-ErrorModel::~ErrorModel ()
+ErrorModel::~ErrorModel()
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
 }
 
-bool
-ErrorModel::IsCorrupt (Ptr<Packet> p)
+bool ErrorModel::IsCorrupt(Ptr<Packet> p)
 {
-  NS_LOG_FUNCTION (this << p);
+  NS_LOG_FUNCTION(this << p);
   bool result;
   // Insert any pre-conditions here
-  result = DoCorrupt (p);
+  result = DoCorrupt(p);
   // Insert any post-conditions here
   return result;
 }
 
-void
-ErrorModel::Reset (void)
+void ErrorModel::Reset(void)
 {
-  NS_LOG_FUNCTION (this);
-  DoReset ();
+  NS_LOG_FUNCTION(this);
+  DoReset();
 }
 
-void
-ErrorModel::Enable (void)
+void ErrorModel::Enable(void)
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
   m_enable = true;
 }
 
-void
-ErrorModel::Disable (void)
+void ErrorModel::Disable(void)
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
   m_enable = false;
 }
 
-bool
-ErrorModel::IsEnabled (void) const
+bool ErrorModel::IsEnabled(void) const
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
   return m_enable;
 }
 
@@ -148,144 +142,131 @@ ErrorModel::IsEnabled (void) const
 // RateErrorModel
 //
 
-NS_OBJECT_ENSURE_REGISTERED (RateErrorModel);
+NS_OBJECT_ENSURE_REGISTERED(RateErrorModel);
 
-TypeId
-RateErrorModel::GetTypeId (void)
+TypeId RateErrorModel::GetTypeId(void)
 {
-  static TypeId tid
-      = TypeId ("ns3::RateErrorModel")
-            .SetParent<ErrorModel> ()
-            .SetGroupName ("Network")
-            .AddConstructor<RateErrorModel> ()
-            .AddAttribute ("ErrorUnit",
-                           "The error unit",
-                           EnumValue (ERROR_UNIT_BYTE),
-                           MakeEnumAccessor (&RateErrorModel::m_unit),
-                           MakeEnumChecker (ERROR_UNIT_BIT,
-                                            "ERROR_UNIT_BIT",
-                                            ERROR_UNIT_BYTE,
-                                            "ERROR_UNIT_BYTE",
-                                            ERROR_UNIT_PACKET,
-                                            "ERROR_UNIT_PACKET"))
-            .AddAttribute ("ErrorRate",
-                           "The error rate.",
-                           DoubleValue (0.0),
-                           MakeDoubleAccessor (&RateErrorModel::m_rate),
-                           MakeDoubleChecker<double> ())
-            .AddAttribute ("RanVar",
-                           "The decision variable attached to this error model.",
-                           StringValue ("ns3::UniformRandomVariable[Min=0.0|Max=1.0]"),
-                           MakePointerAccessor (&RateErrorModel::m_ranvar),
-                           MakePointerChecker<RandomVariableStream> ());
+  static TypeId tid = TypeId("ns3::RateErrorModel")
+                          .SetParent<ErrorModel>()
+                          .SetGroupName("Network")
+                          .AddConstructor<RateErrorModel>()
+                          .AddAttribute("ErrorUnit",
+                                        "The error unit",
+                                        EnumValue(ERROR_UNIT_BYTE),
+                                        MakeEnumAccessor(&RateErrorModel::m_unit),
+                                        MakeEnumChecker(ERROR_UNIT_BIT,
+                                                        "ERROR_UNIT_BIT",
+                                                        ERROR_UNIT_BYTE,
+                                                        "ERROR_UNIT_BYTE",
+                                                        ERROR_UNIT_PACKET,
+                                                        "ERROR_UNIT_PACKET"))
+                          .AddAttribute("ErrorRate",
+                                        "The error rate.",
+                                        DoubleValue(0.0),
+                                        MakeDoubleAccessor(&RateErrorModel::m_rate),
+                                        MakeDoubleChecker<double>())
+                          .AddAttribute("RanVar",
+                                        "The decision variable attached to this error model.",
+                                        StringValue("ns3::UniformRandomVariable[Min=0.0|Max=1.0]"),
+                                        MakePointerAccessor(&RateErrorModel::m_ranvar),
+                                        MakePointerChecker<RandomVariableStream>());
   return tid;
 }
 
-RateErrorModel::RateErrorModel ()
+RateErrorModel::RateErrorModel()
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
 }
 
-RateErrorModel::~RateErrorModel ()
+RateErrorModel::~RateErrorModel()
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
 }
 
-RateErrorModel::ErrorUnit
-RateErrorModel::GetUnit (void) const
+RateErrorModel::ErrorUnit RateErrorModel::GetUnit(void) const
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
   return m_unit;
 }
 
-void
-RateErrorModel::SetUnit (enum ErrorUnit error_unit)
+void RateErrorModel::SetUnit(enum ErrorUnit error_unit)
 {
-  NS_LOG_FUNCTION (this << error_unit);
+  NS_LOG_FUNCTION(this << error_unit);
   m_unit = error_unit;
 }
 
-double
-RateErrorModel::GetRate (void) const
+double RateErrorModel::GetRate(void) const
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
   return m_rate;
 }
 
-void
-RateErrorModel::SetRate (double rate)
+void RateErrorModel::SetRate(double rate)
 {
-  NS_LOG_FUNCTION (this << rate);
+  NS_LOG_FUNCTION(this << rate);
   m_rate = rate;
 }
 
-void
-RateErrorModel::SetRandomVariable (Ptr<RandomVariableStream> ranvar)
+void RateErrorModel::SetRandomVariable(Ptr<RandomVariableStream> ranvar)
 {
-  NS_LOG_FUNCTION (this << ranvar);
+  NS_LOG_FUNCTION(this << ranvar);
   m_ranvar = ranvar;
 }
 
-int64_t
-RateErrorModel::AssignStreams (int64_t stream)
+int64_t RateErrorModel::AssignStreams(int64_t stream)
 {
-  NS_LOG_FUNCTION (this << stream);
-  m_ranvar->SetStream (stream);
+  NS_LOG_FUNCTION(this << stream);
+  m_ranvar->SetStream(stream);
   return 1;
 }
 
-bool
-RateErrorModel::DoCorrupt (Ptr<Packet> p)
+bool RateErrorModel::DoCorrupt(Ptr<Packet> p)
 {
-  NS_LOG_FUNCTION (this << p);
-  if (!IsEnabled ())
-    {
-      return false;
-    }
+  NS_LOG_FUNCTION(this << p);
+  if (!IsEnabled())
+  {
+    return false;
+  }
   switch (m_unit)
-    {
-    case ERROR_UNIT_PACKET:
-      return DoCorruptPkt (p);
-    case ERROR_UNIT_BYTE:
-      return DoCorruptByte (p);
-    case ERROR_UNIT_BIT:
-      return DoCorruptBit (p);
-    default:
-      NS_ASSERT_MSG (false, "m_unit not supported yet");
-      break;
-    }
+  {
+  case ERROR_UNIT_PACKET:
+    return DoCorruptPkt(p);
+  case ERROR_UNIT_BYTE:
+    return DoCorruptByte(p);
+  case ERROR_UNIT_BIT:
+    return DoCorruptBit(p);
+  default:
+    NS_ASSERT_MSG(false, "m_unit not supported yet");
+    break;
+  }
   return false;
 }
 
-bool
-RateErrorModel::DoCorruptPkt (Ptr<Packet> p)
+bool RateErrorModel::DoCorruptPkt(Ptr<Packet> p)
 {
-  NS_LOG_FUNCTION (this << p);
-  return (m_ranvar->GetValue () < m_rate);
+  NS_LOG_FUNCTION(this << p);
+  return (m_ranvar->GetValue() < m_rate);
 }
 
-bool
-RateErrorModel::DoCorruptByte (Ptr<Packet> p)
+bool RateErrorModel::DoCorruptByte(Ptr<Packet> p)
 {
-  NS_LOG_FUNCTION (this << p);
+  NS_LOG_FUNCTION(this << p);
   // compute pkt error rate, assume uniformly distributed byte error
-  double per = 1 - std::pow (1.0 - m_rate, static_cast<double> (p->GetSize ()));
-  return (m_ranvar->GetValue () < per);
+  double per = 1 - std::pow(1.0 - m_rate, static_cast<double>(p->GetSize()));
+  return (m_ranvar->GetValue() < per);
 }
 
-bool
-RateErrorModel::DoCorruptBit (Ptr<Packet> p)
+bool RateErrorModel::DoCorruptBit(Ptr<Packet> p)
 {
-  NS_LOG_FUNCTION (this << p);
+  NS_LOG_FUNCTION(this << p);
   // compute pkt error rate, assume uniformly distributed bit error
-  double per = 1 - std::pow (1.0 - m_rate, static_cast<double> (8 * p->GetSize ()));
-  return (m_ranvar->GetValue () < per);
+  double per = 1 - std::pow(1.0 - m_rate, static_cast<double>(8 * p->GetSize()));
+  return (m_ranvar->GetValue() < per);
 }
 
-void
-RateErrorModel::DoReset (void)
+void RateErrorModel::DoReset(void)
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
   /* re-initialize any state; no-op for now */
 }
 
@@ -293,129 +274,120 @@ RateErrorModel::DoReset (void)
 // BurstErrorModel
 //
 
-NS_OBJECT_ENSURE_REGISTERED (BurstErrorModel);
+NS_OBJECT_ENSURE_REGISTERED(BurstErrorModel);
 
-TypeId
-BurstErrorModel::GetTypeId (void)
+TypeId BurstErrorModel::GetTypeId(void)
 {
-  static TypeId tid
-      = TypeId ("ns3::BurstErrorModel")
-            .SetParent<ErrorModel> ()
-            .SetGroupName ("Network")
-            .AddConstructor<BurstErrorModel> ()
-            .AddAttribute ("ErrorRate",
-                           "The burst error event.",
-                           DoubleValue (0.0),
-                           MakeDoubleAccessor (&BurstErrorModel::m_burstRate),
-                           MakeDoubleChecker<double> ())
-            .AddAttribute ("BurstStart",
-                           "The decision variable attached to this error model.",
-                           StringValue ("ns3::UniformRandomVariable[Min=0.0|Max=1.0]"),
-                           MakePointerAccessor (&BurstErrorModel::m_burstStart),
-                           MakePointerChecker<RandomVariableStream> ())
-            .AddAttribute ("BurstSize",
-                           "The number of packets being corrupted at one drop.",
-                           StringValue ("ns3::UniformRandomVariable[Min=1|Max=4]"),
-                           MakePointerAccessor (&BurstErrorModel::m_burstSize),
-                           MakePointerChecker<RandomVariableStream> ());
+  static TypeId tid = TypeId("ns3::BurstErrorModel")
+                          .SetParent<ErrorModel>()
+                          .SetGroupName("Network")
+                          .AddConstructor<BurstErrorModel>()
+                          .AddAttribute("ErrorRate",
+                                        "The burst error event.",
+                                        DoubleValue(0.0),
+                                        MakeDoubleAccessor(&BurstErrorModel::m_burstRate),
+                                        MakeDoubleChecker<double>())
+                          .AddAttribute("BurstStart",
+                                        "The decision variable attached to this error model.",
+                                        StringValue("ns3::UniformRandomVariable[Min=0.0|Max=1.0]"),
+                                        MakePointerAccessor(&BurstErrorModel::m_burstStart),
+                                        MakePointerChecker<RandomVariableStream>())
+                          .AddAttribute("BurstSize",
+                                        "The number of packets being corrupted at one drop.",
+                                        StringValue("ns3::UniformRandomVariable[Min=1|Max=4]"),
+                                        MakePointerAccessor(&BurstErrorModel::m_burstSize),
+                                        MakePointerChecker<RandomVariableStream>());
   return tid;
 }
 
-BurstErrorModel::BurstErrorModel ()
-    : m_counter (0),
-      m_currentBurstSz (0)
+BurstErrorModel::BurstErrorModel()
+    : m_counter(0),
+      m_currentBurstSz(0)
 {
 }
 
-BurstErrorModel::~BurstErrorModel ()
+BurstErrorModel::~BurstErrorModel()
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
 }
 
-double
-BurstErrorModel::GetBurstRate (void) const
+double BurstErrorModel::GetBurstRate(void) const
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
   return m_burstRate;
 }
 
-void
-BurstErrorModel::SetBurstRate (double rate)
+void BurstErrorModel::SetBurstRate(double rate)
 {
-  NS_LOG_FUNCTION (this << rate);
+  NS_LOG_FUNCTION(this << rate);
   m_burstRate = rate;
 }
 
-void
-BurstErrorModel::SetRandomVariable (Ptr<RandomVariableStream> ranVar)
+void BurstErrorModel::SetRandomVariable(Ptr<RandomVariableStream> ranVar)
 {
-  NS_LOG_FUNCTION (this << ranVar);
+  NS_LOG_FUNCTION(this << ranVar);
   m_burstStart = ranVar;
 }
 
-void
-BurstErrorModel::SetRandomBurstSize (Ptr<RandomVariableStream> burstSz)
+void BurstErrorModel::SetRandomBurstSize(Ptr<RandomVariableStream> burstSz)
 {
-  NS_LOG_FUNCTION (this << burstSz);
+  NS_LOG_FUNCTION(this << burstSz);
   m_burstSize = burstSz;
 }
 
-int64_t
-BurstErrorModel::AssignStreams (int64_t stream)
+int64_t BurstErrorModel::AssignStreams(int64_t stream)
 {
-  NS_LOG_FUNCTION (this << stream);
-  m_burstStart->SetStream (stream);
-  m_burstSize->SetStream (stream);
+  NS_LOG_FUNCTION(this << stream);
+  m_burstStart->SetStream(stream);
+  m_burstSize->SetStream(stream);
   return 2;
 }
 
-bool
-BurstErrorModel::DoCorrupt (Ptr<Packet> p)
+bool BurstErrorModel::DoCorrupt(Ptr<Packet> p)
 {
-  NS_LOG_FUNCTION (this);
-  if (!IsEnabled ())
-    {
-      return false;
-    }
-  double ranVar = m_burstStart->GetValue ();
+  NS_LOG_FUNCTION(this);
+  if (!IsEnabled())
+  {
+    return false;
+  }
+  double ranVar = m_burstStart->GetValue();
 
   if (ranVar < m_burstRate)
+  {
+    // get a new burst size for the new error event
+    m_currentBurstSz = m_burstSize->GetInteger();
+    NS_LOG_DEBUG("new burst size selected: " << m_currentBurstSz);
+    if (m_currentBurstSz == 0)
     {
-      // get a new burst size for the new error event
-      m_currentBurstSz = m_burstSize->GetInteger ();
-      NS_LOG_DEBUG ("new burst size selected: " << m_currentBurstSz);
-      if (m_currentBurstSz == 0)
-        {
-          NS_LOG_WARN ("Burst size == 0; shouldn't happen");
-          return false;
-        }
-      m_counter = 1; // start counting dropped packets
-      return true;   // drop this packet
+      NS_LOG_WARN("Burst size == 0; shouldn't happen");
+      return false;
     }
+    m_counter = 1; // start counting dropped packets
+    return true;   // drop this packet
+  }
   else
+  {
+    // not a burst error event
+    if (m_counter < m_currentBurstSz)
     {
-      // not a burst error event
-      if (m_counter < m_currentBurstSz)
-        {
-          // check to see if all the packets (determined by the last
-          // generated m_currentBurstSz) have been dropped.
-          // If not, drop 1 more packet
-          m_counter++;
-          return true;
-        }
-      else
-        {
-          // all packets in the last error event have been dropped
-          // and there is no new error event, so do not drop the packet
-          return false; // no error event
-        }
+      // check to see if all the packets (determined by the last
+      // generated m_currentBurstSz) have been dropped.
+      // If not, drop 1 more packet
+      m_counter++;
+      return true;
     }
+    else
+    {
+      // all packets in the last error event have been dropped
+      // and there is no new error event, so do not drop the packet
+      return false; // no error event
+    }
+  }
 }
 
-void
-BurstErrorModel::DoReset (void)
+void BurstErrorModel::DoReset(void)
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
   m_counter = 0;
   m_currentBurstSz = 0;
 }
@@ -424,177 +396,163 @@ BurstErrorModel::DoReset (void)
 // ListErrorModel
 //
 
-NS_OBJECT_ENSURE_REGISTERED (ListErrorModel);
+NS_OBJECT_ENSURE_REGISTERED(ListErrorModel);
 
-TypeId
-ListErrorModel::GetTypeId (void)
+TypeId ListErrorModel::GetTypeId(void)
 {
-  static TypeId tid = TypeId ("ns3::ListErrorModel")
-                          .SetParent<ErrorModel> ()
-                          .SetGroupName ("Network")
-                          .AddConstructor<ListErrorModel> ();
+  static TypeId tid = TypeId("ns3::ListErrorModel")
+                          .SetParent<ErrorModel>()
+                          .SetGroupName("Network")
+                          .AddConstructor<ListErrorModel>();
   return tid;
 }
 
-ListErrorModel::ListErrorModel ()
+ListErrorModel::ListErrorModel()
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
 }
 
-ListErrorModel::~ListErrorModel ()
+ListErrorModel::~ListErrorModel()
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
 }
 
-std::list<uint32_t>
-ListErrorModel::GetList (void) const
+std::list<uint32_t> ListErrorModel::GetList(void) const
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
   return m_packetList;
 }
 
-void
-ListErrorModel::SetList (const std::list<uint32_t>& packetlist)
+void ListErrorModel::SetList(const std::list<uint32_t>& packetlist)
 {
-  NS_LOG_FUNCTION (this << &packetlist);
+  NS_LOG_FUNCTION(this << &packetlist);
   m_packetList = packetlist;
 }
 
 // When performance becomes a concern, the list provided could be
 // converted to a dynamically-sized array of uint32_t to avoid
 // list iteration below.
-bool
-ListErrorModel::DoCorrupt (Ptr<Packet> p)
+bool ListErrorModel::DoCorrupt(Ptr<Packet> p)
 {
-  NS_LOG_FUNCTION (this << p);
-  if (!IsEnabled ())
+  NS_LOG_FUNCTION(this << p);
+  if (!IsEnabled())
+  {
+    return false;
+  }
+  uint32_t uid = p->GetUid();
+  for (PacketListCI i = m_packetList.begin(); i != m_packetList.end(); i++)
+  {
+    if (uid == *i)
     {
-      return false;
+      return true;
     }
-  uint32_t uid = p->GetUid ();
-  for (PacketListCI i = m_packetList.begin (); i != m_packetList.end (); i++)
-    {
-      if (uid == *i)
-        {
-          return true;
-        }
-    }
+  }
   return false;
 }
 
-void
-ListErrorModel::DoReset (void)
+void ListErrorModel::DoReset(void)
 {
-  NS_LOG_FUNCTION (this);
-  m_packetList.clear ();
+  NS_LOG_FUNCTION(this);
+  m_packetList.clear();
 }
 
 //
 // ReceiveListErrorModel
 //
 
-NS_OBJECT_ENSURE_REGISTERED (ReceiveListErrorModel);
+NS_OBJECT_ENSURE_REGISTERED(ReceiveListErrorModel);
 
-TypeId
-ReceiveListErrorModel::GetTypeId (void)
+TypeId ReceiveListErrorModel::GetTypeId(void)
 {
-  static TypeId tid = TypeId ("ns3::ReceiveListErrorModel")
-                          .SetParent<ErrorModel> ()
-                          .SetGroupName ("Network")
-                          .AddConstructor<ReceiveListErrorModel> ();
+  static TypeId tid = TypeId("ns3::ReceiveListErrorModel")
+                          .SetParent<ErrorModel>()
+                          .SetGroupName("Network")
+                          .AddConstructor<ReceiveListErrorModel>();
   return tid;
 }
 
-ReceiveListErrorModel::ReceiveListErrorModel ()
-    : m_timesInvoked (0)
+ReceiveListErrorModel::ReceiveListErrorModel()
+    : m_timesInvoked(0)
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
 }
 
-ReceiveListErrorModel::~ReceiveListErrorModel ()
+ReceiveListErrorModel::~ReceiveListErrorModel()
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
 }
 
-std::list<uint32_t>
-ReceiveListErrorModel::GetList (void) const
+std::list<uint32_t> ReceiveListErrorModel::GetList(void) const
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
   return m_packetList;
 }
 
-void
-ReceiveListErrorModel::SetList (const std::list<uint32_t>& packetlist)
+void ReceiveListErrorModel::SetList(const std::list<uint32_t>& packetlist)
 {
-  NS_LOG_FUNCTION (this << &packetlist);
+  NS_LOG_FUNCTION(this << &packetlist);
   m_packetList = packetlist;
 }
 
-bool
-ReceiveListErrorModel::DoCorrupt (Ptr<Packet> p)
+bool ReceiveListErrorModel::DoCorrupt(Ptr<Packet> p)
 {
-  NS_LOG_FUNCTION (this << p);
-  if (!IsEnabled ())
-    {
-      return false;
-    }
+  NS_LOG_FUNCTION(this << p);
+  if (!IsEnabled())
+  {
+    return false;
+  }
   m_timesInvoked += 1;
-  for (PacketListCI i = m_packetList.begin (); i != m_packetList.end (); i++)
+  for (PacketListCI i = m_packetList.begin(); i != m_packetList.end(); i++)
+  {
+    if (m_timesInvoked - 1 == *i)
     {
-      if (m_timesInvoked - 1 == *i)
-        {
-          return true;
-        }
+      return true;
     }
+  }
   return false;
 }
 
-void
-ReceiveListErrorModel::DoReset (void)
+void ReceiveListErrorModel::DoReset(void)
 {
-  NS_LOG_FUNCTION (this);
-  m_packetList.clear ();
+  NS_LOG_FUNCTION(this);
+  m_packetList.clear();
 }
 
-NS_OBJECT_ENSURE_REGISTERED (BinaryErrorModel);
+NS_OBJECT_ENSURE_REGISTERED(BinaryErrorModel);
 
-TypeId
-BinaryErrorModel::GetTypeId (void)
+TypeId BinaryErrorModel::GetTypeId(void)
 {
-  static TypeId tid = TypeId ("ns3::BinaryErrorModel")
-                          .SetParent<ErrorModel> ()
-                          .AddConstructor<BinaryErrorModel> ();
+  static TypeId tid =
+      TypeId("ns3::BinaryErrorModel").SetParent<ErrorModel>().AddConstructor<BinaryErrorModel>();
   return tid;
 }
 
-BinaryErrorModel::BinaryErrorModel ()
+BinaryErrorModel::BinaryErrorModel()
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
   m_counter = 0;
 }
 
-BinaryErrorModel::~BinaryErrorModel ()
+BinaryErrorModel::~BinaryErrorModel()
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
 }
 
-bool
-BinaryErrorModel::DoCorrupt (Ptr<Packet> p)
+bool BinaryErrorModel::DoCorrupt(Ptr<Packet> p)
 {
-  NS_LOG_FUNCTION (this);
-  if (!IsEnabled ())
-    {
-      return false;
-    }
+  NS_LOG_FUNCTION(this);
+  if (!IsEnabled())
+  {
+    return false;
+  }
   bool ret = m_counter % 2;
   m_counter++;
   return ret;
 }
 
-void
-BinaryErrorModel::DoReset (void)
+void BinaryErrorModel::DoReset(void)
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
   m_counter = 0;
 }
 

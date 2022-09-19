@@ -32,45 +32,43 @@
 namespace ns3
 {
 
-NS_LOG_COMPONENT_DEFINE ("PointToPointRemoteChannel");
+NS_LOG_COMPONENT_DEFINE("PointToPointRemoteChannel");
 
-NS_OBJECT_ENSURE_REGISTERED (PointToPointRemoteChannel);
+NS_OBJECT_ENSURE_REGISTERED(PointToPointRemoteChannel);
 
-TypeId
-PointToPointRemoteChannel::GetTypeId (void)
+TypeId PointToPointRemoteChannel::GetTypeId(void)
 {
-  static TypeId tid = TypeId ("ns3::PointToPointRemoteChannel")
-                          .SetParent<PointToPointChannel> ()
-                          .SetGroupName ("PointToPoint")
-                          .AddConstructor<PointToPointRemoteChannel> ();
+  static TypeId tid = TypeId("ns3::PointToPointRemoteChannel")
+                          .SetParent<PointToPointChannel>()
+                          .SetGroupName("PointToPoint")
+                          .AddConstructor<PointToPointRemoteChannel>();
   return tid;
 }
 
-PointToPointRemoteChannel::PointToPointRemoteChannel ()
-    : PointToPointChannel ()
+PointToPointRemoteChannel::PointToPointRemoteChannel()
+    : PointToPointChannel()
 {
 }
 
-PointToPointRemoteChannel::~PointToPointRemoteChannel ()
+PointToPointRemoteChannel::~PointToPointRemoteChannel()
 {
 }
 
-bool
-PointToPointRemoteChannel::TransmitStart (Ptr<const Packet> p,
-                                          Ptr<PointToPointNetDevice> src,
-                                          Time txTime)
+bool PointToPointRemoteChannel::TransmitStart(Ptr<const Packet> p,
+                                              Ptr<PointToPointNetDevice> src,
+                                              Time txTime)
 {
-  NS_LOG_FUNCTION (this << p << src);
-  NS_LOG_LOGIC ("UID is " << p->GetUid () << ")");
+  NS_LOG_FUNCTION(this << p << src);
+  NS_LOG_LOGIC("UID is " << p->GetUid() << ")");
 
-  IsInitialized ();
+  IsInitialized();
 
-  uint32_t wire = src == GetSource (0) ? 0 : 1;
-  Ptr<PointToPointNetDevice> dst = GetDestination (wire);
+  uint32_t wire = src == GetSource(0) ? 0 : 1;
+  Ptr<PointToPointNetDevice> dst = GetDestination(wire);
 
   // Calculate the rxTime (absolute)
-  Time rxTime = Simulator::Now () + txTime + GetDelay ();
-  MpiInterface::SendPacket (p->Copy (), rxTime, dst->GetNode ()->GetId (), dst->GetIfIndex ());
+  Time rxTime = Simulator::Now() + txTime + GetDelay();
+  MpiInterface::SendPacket(p->Copy(), rxTime, dst->GetNode()->GetId(), dst->GetIfIndex());
   return true;
 }
 

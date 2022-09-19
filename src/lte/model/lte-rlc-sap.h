@@ -36,7 +36,7 @@ namespace ns3
 class LteRlcSapProvider
 {
 public:
-  virtual ~LteRlcSapProvider ();
+  virtual ~LteRlcSapProvider();
 
   /**
    * Parameters for LteRlcSapProvider::TransmitPdcpPdu
@@ -54,7 +54,7 @@ public:
    * when upper PDCP entity has a PDCP PDU ready to send
    * \param params the TransmitPdcpPduParameters
    */
-  virtual void TransmitPdcpPdu (TransmitPdcpPduParameters params) = 0;
+  virtual void TransmitPdcpPdu(TransmitPdcpPduParameters params) = 0;
 };
 
 /**
@@ -67,14 +67,14 @@ public:
 class LteRlcSapUser
 {
 public:
-  virtual ~LteRlcSapUser ();
+  virtual ~LteRlcSapUser();
 
   /**
    * Called by the RLC entity to notify the PDCP entity of the reception of a new PDCP PDU
    *
    * \param p the PDCP PDU
    */
-  virtual void ReceivePdcpPdu (Ptr<Packet> p) = 0;
+  virtual void ReceivePdcpPdu(Ptr<Packet> p) = 0;
 };
 
 /// LteRlcSpecificLteRlcSapProvider
@@ -87,35 +87,34 @@ public:
    *
    * \param rlc the RLC
    */
-  LteRlcSpecificLteRlcSapProvider (C* rlc);
+  LteRlcSpecificLteRlcSapProvider(C* rlc);
 
   /**
    * Interface implemented from LteRlcSapProvider
    * \param params the TransmitPdcpPduParameters
    */
-  virtual void TransmitPdcpPdu (TransmitPdcpPduParameters params);
+  virtual void TransmitPdcpPdu(TransmitPdcpPduParameters params);
 
 private:
-  LteRlcSpecificLteRlcSapProvider ();
+  LteRlcSpecificLteRlcSapProvider();
   C* m_rlc; ///< the RLC
 };
 
 template <class C>
-LteRlcSpecificLteRlcSapProvider<C>::LteRlcSpecificLteRlcSapProvider (C* rlc)
-    : m_rlc (rlc)
+LteRlcSpecificLteRlcSapProvider<C>::LteRlcSpecificLteRlcSapProvider(C* rlc)
+    : m_rlc(rlc)
 {
 }
 
 template <class C>
-LteRlcSpecificLteRlcSapProvider<C>::LteRlcSpecificLteRlcSapProvider ()
+LteRlcSpecificLteRlcSapProvider<C>::LteRlcSpecificLteRlcSapProvider()
 {
 }
 
 template <class C>
-void
-LteRlcSpecificLteRlcSapProvider<C>::TransmitPdcpPdu (TransmitPdcpPduParameters params)
+void LteRlcSpecificLteRlcSapProvider<C>::TransmitPdcpPdu(TransmitPdcpPduParameters params)
 {
-  m_rlc->DoTransmitPdcpPdu (params.pdcpPdu);
+  m_rlc->DoTransmitPdcpPdu(params.pdcpPdu);
 }
 
 /// LteRlcSpecificLteRlcSapUser class
@@ -128,32 +127,31 @@ public:
    *
    * \param pdcp the PDCP
    */
-  LteRlcSpecificLteRlcSapUser (C* pdcp);
+  LteRlcSpecificLteRlcSapUser(C* pdcp);
 
   // Interface implemented from LteRlcSapUser
-  virtual void ReceivePdcpPdu (Ptr<Packet> p);
+  virtual void ReceivePdcpPdu(Ptr<Packet> p);
 
 private:
-  LteRlcSpecificLteRlcSapUser ();
+  LteRlcSpecificLteRlcSapUser();
   C* m_pdcp; ///< the PDCP
 };
 
 template <class C>
-LteRlcSpecificLteRlcSapUser<C>::LteRlcSpecificLteRlcSapUser (C* pdcp)
-    : m_pdcp (pdcp)
+LteRlcSpecificLteRlcSapUser<C>::LteRlcSpecificLteRlcSapUser(C* pdcp)
+    : m_pdcp(pdcp)
 {
 }
 
 template <class C>
-LteRlcSpecificLteRlcSapUser<C>::LteRlcSpecificLteRlcSapUser ()
+LteRlcSpecificLteRlcSapUser<C>::LteRlcSpecificLteRlcSapUser()
 {
 }
 
 template <class C>
-void
-LteRlcSpecificLteRlcSapUser<C>::ReceivePdcpPdu (Ptr<Packet> p)
+void LteRlcSpecificLteRlcSapUser<C>::ReceivePdcpPdu(Ptr<Packet> p)
 {
-  m_pdcp->DoReceivePdcpPdu (p);
+  m_pdcp->DoReceivePdcpPdu(p);
 }
 
 } // namespace ns3

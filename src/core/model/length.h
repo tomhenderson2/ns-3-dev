@@ -278,48 +278,47 @@ public:
      * \param value Length value
      * \param unit Length unit of the value
      */
-    Quantity (double value, Length::Unit unit)
-        : m_value (value),
-          m_unit (unit)
+    Quantity(double value, Length::Unit unit)
+        : m_value(value),
+          m_unit(unit)
     {
     }
 
     /**
      * Copy Constructor
      */
-    Quantity (const Quantity&) = default;
+    Quantity(const Quantity&) = default;
 
     /**
      * Move Constructor
      */
-    Quantity (Quantity&&) = default;
+    Quantity(Quantity&&) = default;
 
     /**
      * Destructor
      */
-    ~Quantity () = default;
+    ~Quantity() = default;
 
     /**
      * Copy Assignment Operator
      * \param [in] other The source to copy from.
      * \returns this.
      */
-    Quantity& operator= (const Quantity& other) = default;
+    Quantity& operator=(const Quantity& other) = default;
 
     /**
      * Move Assignment Operator
      * \param [in] other The source to move from.
      * \returns this.
      */
-    Quantity& operator= (Quantity&& other) = default;
+    Quantity& operator=(Quantity&& other) = default;
 
     /**
      * The value of the quantity
      *
      * \return The value of this quantity
      */
-    double
-    Value () const
+    double Value() const
     {
       return m_value;
     }
@@ -329,8 +328,7 @@ public:
      *
      * \return The unit of this quantity
      */
-    Length::Unit
-    Unit () const
+    Length::Unit Unit() const
     {
       return m_unit;
     }
@@ -347,7 +345,7 @@ public:
    * The default tolerance is set to epsilon which is defined as the difference
    * between 1.0 and the next value that can be represented by a double.
    */
-  static constexpr double DEFAULT_TOLERANCE = std::numeric_limits<double>::epsilon ();
+  static constexpr double DEFAULT_TOLERANCE = std::numeric_limits<double>::epsilon();
 
   /**
    * Attempt to construct a Length object from a value and a unit string
@@ -364,14 +362,14 @@ public:
    * the given value and unit, if the attempt to construct the Length object was
    * successful.
    */
-  static std::optional<Length> TryParse (double value, const std::string& unit);
+  static std::optional<Length> TryParse(double value, const std::string& unit);
 
   /**
    * Default Constructor
    *
    * Initialize with a value of 0 meters.
    */
-  Length ();
+  Length();
 
   /**
    * String Constructor
@@ -382,7 +380,7 @@ public:
    *
    * \param text Serialized length value
    */
-  Length (const std::string& text);
+  Length(const std::string& text);
 
   /**
    * Construct a Length object from a value and a unit string
@@ -396,7 +394,7 @@ public:
    * \param value Numeric value of the new length
    * \param unit Unit that the value represents
    */
-  Length (double value, const std::string& unit);
+  Length(double value, const std::string& unit);
 
   /**
    * Construct a Length object from a value and a unit
@@ -407,14 +405,14 @@ public:
    * \param value Numeric value of the new length
    * \param unit Length unit of the value
    */
-  Length (double value, Length::Unit unit);
+  Length(double value, Length::Unit unit);
 
   /**
    * Construct a Length object from a Quantity
    *
    * \param quantity Quantity representing a length value and unit
    */
-  Length (Quantity quantity);
+  Length(Quantity quantity);
 
 #ifdef HAVE_BOOST_UNITS
   /**
@@ -430,7 +428,7 @@ public:
    * \param quantity A boost::units length quantity
    */
   template <class U, class T>
-  explicit Length (boost::units::quantity<U, T> quantity);
+  explicit Length(boost::units::quantity<U, T> quantity);
 #endif
 
   /**
@@ -440,7 +438,7 @@ public:
    *
    * \param other Length object to copy
    */
-  Length (const Length& other) = default;
+  Length(const Length& other) = default;
 
   /**
    * Move Constructor
@@ -452,12 +450,12 @@ public:
    *
    * \param other Length object to move
    */
-  Length (Length&& other) = default;
+  Length(Length&& other) = default;
 
   /**
    * Destructor
    */
-  ~Length () = default;
+  ~Length() = default;
 
   /**
    * Copy Assignment operator
@@ -468,7 +466,7 @@ public:
    *
    * \return Reference to the updated object
    */
-  Length& operator= (const Length& other) = default;
+  Length& operator=(const Length& other) = default;
 
   /**
    * Move Assignment operator
@@ -480,7 +478,7 @@ public:
    *
    * \return Reference to the updated object
    */
-  Length& operator= (Length&& other) = default;
+  Length& operator=(Length&& other) = default;
 
   /**
    * Assignment operator
@@ -491,7 +489,7 @@ public:
    *
    * \return Reference to the updated object
    */
-  Length& operator= (const Length::Quantity& q);
+  Length& operator=(const Length::Quantity& q);
 
   /**
    * Check if \p other is equal in value to this instance.
@@ -503,7 +501,7 @@ public:
    * \return true if the absolute difference between lengths
    * is less than or equal to \p tolerance
    */
-  bool IsEqual (const Length& other, double tolerance = DEFAULT_TOLERANCE) const;
+  bool IsEqual(const Length& other, double tolerance = DEFAULT_TOLERANCE) const;
 
   /**
    * Check if \p other is not equal in value to this instance.
@@ -515,7 +513,7 @@ public:
    * \return true if the absolute difference between lengths
    * is greater than \p tolerance
    */
-  bool IsNotEqual (const Length& other, double tolerance = DEFAULT_TOLERANCE) const;
+  bool IsNotEqual(const Length& other, double tolerance = DEFAULT_TOLERANCE) const;
 
   /**
    * Check if \p other is greater in value than this instance.
@@ -527,7 +525,7 @@ public:
    * \return true if the values are not equal and \p other is
    * greater in value
    */
-  bool IsLess (const Length& other, double tolerance = DEFAULT_TOLERANCE) const;
+  bool IsLess(const Length& other, double tolerance = DEFAULT_TOLERANCE) const;
 
   /**
    * Check if \p other is greater or equal in value than this instance.
@@ -544,7 +542,7 @@ public:
    * \return true if the values are equal or \p other is
    * greater in value
    */
-  bool IsLessOrEqual (const Length& other, double tolerance = DEFAULT_TOLERANCE) const;
+  bool IsLessOrEqual(const Length& other, double tolerance = DEFAULT_TOLERANCE) const;
 
   /**
    * Check if \p other is less in value than this instance.
@@ -561,7 +559,7 @@ public:
    * \return true if the values are not equal and \p other is
    * less in value
    */
-  bool IsGreater (const Length& other, double tolerance = DEFAULT_TOLERANCE) const;
+  bool IsGreater(const Length& other, double tolerance = DEFAULT_TOLERANCE) const;
 
   /**
    * Check if \p other is equal or less in value than this instance.
@@ -578,7 +576,7 @@ public:
    * \return true if the values are equal or \p other is
    * less in value
    */
-  bool IsGreaterOrEqual (const Length& other, double tolerance = DEFAULT_TOLERANCE) const;
+  bool IsGreaterOrEqual(const Length& other, double tolerance = DEFAULT_TOLERANCE) const;
 
   /**
    * Swap values with another object
@@ -594,7 +592,7 @@ public:
    *
    * \param other Length object to swap
    */
-  void swap (Length& other);
+  void swap(Length& other);
 
   /**
    * Current length value
@@ -605,7 +603,7 @@ public:
    * \endcode
    * \return The current value, in meters
    */
-  double GetDouble () const;
+  double GetDouble() const;
 
   /**
    * Create a Quantity in a specific unit from a Length
@@ -617,13 +615,13 @@ public:
    *
    * \return A quantity representing the length in the requested unit
    */
-  Quantity As (Unit unit) const;
+  Quantity As(Unit unit) const;
 
 private:
   double m_value; //!< Length in meters
 };                // class Length
 
-ATTRIBUTE_HELPER_HEADER (Length);
+ATTRIBUTE_HELPER_HEADER(Length);
 
 /**
  * \ingroup length
@@ -636,7 +634,7 @@ ATTRIBUTE_HELPER_HEADER (Length);
  *
  * \return String containing the symbol of \p unit
  */
-std::string ToSymbol (Length::Unit unit);
+std::string ToSymbol(Length::Unit unit);
 
 /**
  * \ingroup length
@@ -654,7 +652,7 @@ std::string ToSymbol (Length::Unit unit);
  *
  * \return String containing the full name of \p unit
  */
-std::string ToName (Length::Unit unit, bool plural = false);
+std::string ToName(Length::Unit unit, bool plural = false);
 
 /**
  * \ingroup length
@@ -673,7 +671,7 @@ std::string ToName (Length::Unit unit, bool plural = false);
  * \return A std::optional object containing a Length::Unit if a match for the
  * string could be found
  */
-std::optional<Length::Unit> FromString (std::string unitString);
+std::optional<Length::Unit> FromString(std::string unitString);
 
 /**
  * \ingroup length
@@ -691,7 +689,7 @@ std::optional<Length::Unit> FromString (std::string unitString);
  *
  * \return Reference to the output stream
  */
-std::ostream& operator<< (std::ostream& stream, const Length& l);
+std::ostream& operator<<(std::ostream& stream, const Length& l);
 
 /**
  * \ingroup length
@@ -709,7 +707,7 @@ std::ostream& operator<< (std::ostream& stream, const Length& l);
  *
  * \return Reference to the output stream
  */
-std::ostream& operator<< (std::ostream& stream, const Length::Quantity& q);
+std::ostream& operator<<(std::ostream& stream, const Length::Quantity& q);
 
 /**
  * \ingroup length
@@ -727,7 +725,7 @@ std::ostream& operator<< (std::ostream& stream, const Length::Quantity& q);
  *
  * \return Reference to the output stream
  */
-std::ostream& operator<< (std::ostream& stream, Length::Unit unit);
+std::ostream& operator<<(std::ostream& stream, Length::Unit unit);
 
 /**
  * \ingroup length
@@ -743,7 +741,7 @@ std::ostream& operator<< (std::ostream& stream, Length::Unit unit);
  *
  * \return Reference to the input stream
  */
-std::istream& operator>> (std::istream& stream, Length& l);
+std::istream& operator>>(std::istream& stream, Length& l);
 
 /**
  * \ingroup length
@@ -759,7 +757,7 @@ std::istream& operator>> (std::istream& stream, Length& l);
  *
  * \return true if \p left and \p right have the same value
  */
-bool operator== (const Length& left, const Length& right);
+bool operator==(const Length& left, const Length& right);
 
 /**
  * \ingroup length
@@ -775,7 +773,7 @@ bool operator== (const Length& left, const Length& right);
  *
  * \return true if \p left and \p right do not have the same value
  */
-bool operator!= (const Length& left, const Length& right);
+bool operator!=(const Length& left, const Length& right);
 
 /**
  * \ingroup length
@@ -807,7 +805,7 @@ bool operator<(const Length& left, const Length& right);
  *
  * \return true if \p left is less than or equal to \p right
  */
-bool operator<= (const Length& left, const Length& right);
+bool operator<=(const Length& left, const Length& right);
 
 /**
  * \ingroup length
@@ -823,7 +821,7 @@ bool operator<= (const Length& left, const Length& right);
  *
  * \return true if \p left is greater than \p right
  */
-bool operator> (const Length& left, const Length& right);
+bool operator>(const Length& left, const Length& right);
 
 /**
  * \ingroup length
@@ -839,7 +837,7 @@ bool operator> (const Length& left, const Length& right);
  *
  * \return true if \p left is greater than or equal to \p right
  */
-bool operator>= (const Length& left, const Length& right);
+bool operator>=(const Length& left, const Length& right);
 
 /**
  * \ingroup length
@@ -854,7 +852,7 @@ bool operator>= (const Length& left, const Length& right);
  * \return A newly constructed Length object containing the
  * result of `left + right`.
  */
-Length operator+ (const Length& left, const Length& right);
+Length operator+(const Length& left, const Length& right);
 
 /**
  * \ingroup length
@@ -869,7 +867,7 @@ Length operator+ (const Length& left, const Length& right);
  * \return A newly constructed Length object containing the
  * result of `left - right`.
  */
-Length operator- (const Length& left, const Length& right);
+Length operator-(const Length& left, const Length& right);
 
 /**
  * \ingroup length
@@ -884,7 +882,7 @@ Length operator- (const Length& left, const Length& right);
  * \return A newly constructed Length object containing the result
  * of `l * scalar`.
  */
-Length operator* (double scalar, const Length& l);
+Length operator*(double scalar, const Length& l);
 /**
  * \ingroup length
  * \brief Multiply a length value by a scalar
@@ -898,7 +896,7 @@ Length operator* (double scalar, const Length& l);
  * \return A newly constructed Length object containing the result
  * of `l * scalar`.
  */
-Length operator* (const Length& l, double scalar);
+Length operator*(const Length& l, double scalar);
 
 /**
  * \ingroup length
@@ -916,7 +914,7 @@ Length operator* (const Length& l, double scalar);
  * \return A newly constructed Length object containing the result
  * of `left / scalar`.
  */
-Length operator/ (const Length& left, double scalar);
+Length operator/(const Length& left, double scalar);
 
 /**
  * \ingroup length
@@ -933,7 +931,7 @@ Length operator/ (const Length& left, double scalar);
  * \return A scalar value that is the result of `numerator / denominator` or
  * NaN if \p denominator is 0.
  */
-double operator/ (const Length& numerator, const Length& denominator);
+double operator/(const Length& numerator, const Length& denominator);
 
 /**
  * \ingroup length
@@ -955,7 +953,7 @@ double operator/ (const Length& numerator, const Length& denominator);
  * \return The number of times \p numerator can be split into \p denominator
  * sized pieces, rounded down to the nearest whole number
  */
-int64_t Div (const Length& numerator, const Length& denominator, Length* remainder = nullptr);
+int64_t Div(const Length& numerator, const Length& denominator, Length* remainder = nullptr);
 
 /**
  * \ingroup length
@@ -972,7 +970,7 @@ int64_t Div (const Length& numerator, const Length& denominator, Length* remaind
  * \return The amount remaining after splitting \p numerator into \p denominator
  * sized pieces.
  */
-Length Mod (const Length& numerator, const Length& denominator);
+Length Mod(const Length& numerator, const Length& denominator);
 
 /**
  * Construct a length from a value in the indicated unit.
@@ -981,29 +979,29 @@ Length Mod (const Length& numerator, const Length& denominator);
  * \param value The numerical value.
  * \returns Length object.
  */
-Length NanoMeters (double value);
-Length MicroMeters (double value);
-Length MilliMeters (double value);
-Length CentiMeters (double value);
-Length Meters (double value);
-Length KiloMeters (double value);
-Length NauticalMiles (double value);
-Length Inches (double value);
-Length Feet (double value);
-Length Yards (double value);
-Length Miles (double value);
+Length NanoMeters(double value);
+Length MicroMeters(double value);
+Length MilliMeters(double value);
+Length CentiMeters(double value);
+Length Meters(double value);
+Length KiloMeters(double value);
+Length NauticalMiles(double value);
+Length Inches(double value);
+Length Feet(double value);
+Length Yards(double value);
+Length Miles(double value);
 /**@}*/
 
 #ifdef HAVE_BOOST_UNITS
 template <class U, class T>
-Length::Length (boost::units::quantity<U, T> quantity)
-    : m_value (0)
+Length::Length(boost::units::quantity<U, T> quantity)
+    : m_value(0)
 {
   namespace bu = boost::units;
   using BoostMeters = bu::quantity<bu::si::length, double>;
 
   // convert value to meters
-  m_value = static_cast<BoostMeters> (quantity).value ();
+  m_value = static_cast<BoostMeters>(quantity).value();
 }
 #endif
 

@@ -36,19 +36,19 @@ class WifiPpdu;
  */
 struct WifiSpectrumSignalParameters : public SpectrumSignalParameters
 {
-  Ptr<SpectrumSignalParameters> Copy () const override;
+  Ptr<SpectrumSignalParameters> Copy() const override;
 
   /**
    * default constructor
    */
-  WifiSpectrumSignalParameters ();
+  WifiSpectrumSignalParameters();
 
   /**
    * copy constructor
    *
    * \param p the wifi spectrum signal parameters
    */
-  WifiSpectrumSignalParameters (const WifiSpectrumSignalParameters& p);
+  WifiSpectrumSignalParameters(const WifiSpectrumSignalParameters& p);
 
   Ptr<const WifiPpdu> ppdu; ///< The PPDU being transmitted
   uint16_t txCenterFreq;    ///< the center frequency of the transmitted signal in MHz

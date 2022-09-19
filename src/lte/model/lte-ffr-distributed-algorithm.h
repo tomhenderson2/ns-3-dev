@@ -36,21 +36,21 @@ namespace ns3
 class LteFfrDistributedAlgorithm : public LteFfrAlgorithm
 {
 public:
-  LteFfrDistributedAlgorithm ();
-  virtual ~LteFfrDistributedAlgorithm ();
+  LteFfrDistributedAlgorithm();
+  virtual ~LteFfrDistributedAlgorithm();
 
   /**
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId ();
+  static TypeId GetTypeId();
 
   // inherited from LteFfrAlgorithm
-  virtual void SetLteFfrSapUser (LteFfrSapUser* s);
-  virtual LteFfrSapProvider* GetLteFfrSapProvider ();
+  virtual void SetLteFfrSapUser(LteFfrSapUser* s);
+  virtual LteFfrSapProvider* GetLteFfrSapProvider();
 
-  virtual void SetLteFfrRrcSapUser (LteFfrRrcSapUser* s);
-  virtual LteFfrRrcSapProvider* GetLteFfrRrcSapProvider ();
+  virtual void SetLteFfrRrcSapUser(LteFfrRrcSapUser* s);
+  virtual LteFfrRrcSapProvider* GetLteFfrRrcSapProvider();
 
   /// let the forwarder class access the protected and private members
   friend class MemberLteFfrSapProvider<LteFfrDistributedAlgorithm>;
@@ -59,27 +59,27 @@ public:
 
 protected:
   // inherited from Object
-  virtual void DoInitialize ();
-  virtual void DoDispose ();
+  virtual void DoInitialize();
+  virtual void DoDispose();
 
-  virtual void Reconfigure ();
+  virtual void Reconfigure();
 
   // FFR SAP PROVIDER IMPLEMENTATION
-  virtual std::vector<bool> DoGetAvailableDlRbg ();
-  virtual bool DoIsDlRbgAvailableForUe (int i, uint16_t rnti);
-  virtual std::vector<bool> DoGetAvailableUlRbg ();
-  virtual bool DoIsUlRbgAvailableForUe (int i, uint16_t rnti);
-  virtual void
-  DoReportDlCqiInfo (const struct FfMacSchedSapProvider::SchedDlCqiInfoReqParameters& params);
-  virtual void
-  DoReportUlCqiInfo (const struct FfMacSchedSapProvider::SchedUlCqiInfoReqParameters& params);
-  virtual void DoReportUlCqiInfo (std::map<uint16_t, std::vector<double>> ulCqiMap);
-  virtual uint8_t DoGetTpc (uint16_t rnti);
-  virtual uint16_t DoGetMinContinuousUlBandwidth ();
+  virtual std::vector<bool> DoGetAvailableDlRbg();
+  virtual bool DoIsDlRbgAvailableForUe(int i, uint16_t rnti);
+  virtual std::vector<bool> DoGetAvailableUlRbg();
+  virtual bool DoIsUlRbgAvailableForUe(int i, uint16_t rnti);
+  virtual void DoReportDlCqiInfo(
+      const struct FfMacSchedSapProvider::SchedDlCqiInfoReqParameters& params);
+  virtual void DoReportUlCqiInfo(
+      const struct FfMacSchedSapProvider::SchedUlCqiInfoReqParameters& params);
+  virtual void DoReportUlCqiInfo(std::map<uint16_t, std::vector<double>> ulCqiMap);
+  virtual uint8_t DoGetTpc(uint16_t rnti);
+  virtual uint16_t DoGetMinContinuousUlBandwidth();
 
   // FFR SAP RRC PROVIDER IMPLEMENTATION
-  virtual void DoReportUeMeas (uint16_t rnti, LteRrcSap::MeasResults measResults);
-  virtual void DoRecvLoadInformation (EpcX2Sap::LoadInformationParams params);
+  virtual void DoReportUeMeas(uint16_t rnti, LteRrcSap::MeasResults measResults);
+  virtual void DoRecvLoadInformation(EpcX2Sap::LoadInformationParams params);
 
 private:
   /**
@@ -88,22 +88,22 @@ private:
    * \param cellId cell ID
    * \param bandwidth the bandwidth
    */
-  void SetDownlinkConfiguration (uint16_t cellId, uint8_t bandwidth);
+  void SetDownlinkConfiguration(uint16_t cellId, uint8_t bandwidth);
   /**
    * Set up link configuration function
    *
    * \param cellId cell ID
    * \param bandwidth the bandwidth
    */
-  void SetUplinkConfiguration (uint16_t cellId, uint8_t bandwidth);
+  void SetUplinkConfiguration(uint16_t cellId, uint8_t bandwidth);
   /**
    * Initialize down link RGB maps function
    */
-  void InitializeDownlinkRbgMaps ();
+  void InitializeDownlinkRbgMaps();
   /**
    * Initialize up link RGB maps function
    */
-  void InitializeUplinkRbgMaps ();
+  void InitializeUplinkRbgMaps();
 
   /**
    * Initialize up link RGB maps function
@@ -113,16 +113,16 @@ private:
    * \param rsrp the RSRP
    * \param rsrq the RSRQ
    */
-  void UpdateNeighbourMeasurements (uint16_t rnti, uint16_t cellId, uint8_t rsrp, uint8_t rsrq);
+  void UpdateNeighbourMeasurements(uint16_t rnti, uint16_t cellId, uint8_t rsrp, uint8_t rsrq);
 
   /// Calculate function
-  void Calculate ();
+  void Calculate();
   /**
    * Send load information function
    *
    * \param targetCellId the cell ID
    */
-  void SendLoadInformation (uint16_t targetCellId);
+  void SendLoadInformation(uint16_t targetCellId);
 
   // FFR SAP
   LteFfrSapUser* m_ffrSapUser;         ///< FFR SAP User

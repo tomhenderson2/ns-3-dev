@@ -46,23 +46,23 @@ public:
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
-  PcapFileWrapper ();
-  ~PcapFileWrapper ();
+  PcapFileWrapper();
+  ~PcapFileWrapper();
 
   /**
    * \return true if the 'fail' bit is set in the underlying iostream, false otherwise.
    */
-  bool Fail (void) const;
+  bool Fail(void) const;
   /**
    * \return true if the 'eof' bit is set in the underlying iostream, false otherwise.
    */
-  bool Eof (void) const;
+  bool Eof(void) const;
   /**
    * Clear all state bits of the underlying iostream.
    */
-  void Clear (void);
+  void Clear(void);
 
   /**
    * Create a new pcap file or open an existing pcap file.  Semantics are
@@ -77,12 +77,12 @@ public:
    * \param mode String containing the access mode for the file.
    *
    */
-  void Open (const std::string& filename, std::ios::openmode mode);
+  void Open(const std::string& filename, std::ios::openmode mode);
 
   /**
    * Close the underlying pcap file.
    */
-  void Close (void);
+  void Close(void);
 
   /**
    * Initialize the pcap file associated with this wrapper.  This file must have
@@ -107,9 +107,9 @@ public:
    * \warning Calling this method on an existing file will result in the loss
    * any existing data.
    */
-  void Init (uint32_t dataLinkType,
-             uint32_t snapLen = std::numeric_limits<uint32_t>::max (),
-             int32_t tzCorrection = PcapFile::ZONE_DEFAULT);
+  void Init(uint32_t dataLinkType,
+            uint32_t snapLen = std::numeric_limits<uint32_t>::max(),
+            int32_t tzCorrection = PcapFile::ZONE_DEFAULT);
 
   /**
    * \brief Write the next packet to file
@@ -118,7 +118,7 @@ public:
    * \param p Packet to write to the pcap file.
    *
    */
-  void Write (Time t, Ptr<const Packet> p);
+  void Write(Time t, Ptr<const Packet> p);
 
   /**
    * \brief Write the provided header along with the packet to the pcap file.
@@ -132,7 +132,7 @@ public:
    * \param p Packet to write to the pcap file.
    *
    */
-  void Write (Time t, const Header& header, Ptr<const Packet> p);
+  void Write(Time t, const Header& header, Ptr<const Packet> p);
 
   /**
    * \brief Write the provided data buffer to the pcap file.
@@ -142,7 +142,7 @@ public:
    * \param length The size of the buffer.
    *
    */
-  void Write (Time t, const uint8_t* buffer, uint32_t length);
+  void Write(Time t, const uint8_t* buffer, uint32_t length);
 
   /**
    * \brief Read the next packet from the file.
@@ -150,7 +150,7 @@ public:
    * \param t Reference to packet timestamp as ns3::Time.
    * \returns a pointer to ns3::Packet.
    */
-  Ptr<Packet> Read (Time& t);
+  Ptr<Packet> Read(Time& t);
 
   /**
    * \brief Returns the magic number of the pcap file as defined by the magic_number
@@ -160,7 +160,7 @@ public:
    *
    * \returns magic number
    */
-  uint32_t GetMagic (void);
+  uint32_t GetMagic(void);
 
   /**
    * \brief Returns the major version of the pcap file as defined by the version_major
@@ -170,7 +170,7 @@ public:
    *
    * \returns major version
    */
-  uint16_t GetVersionMajor (void);
+  uint16_t GetVersionMajor(void);
 
   /**
    * \brief Returns the minor version of the pcap file as defined by the version_minor
@@ -180,7 +180,7 @@ public:
    *
    * \returns minor version
    */
-  uint16_t GetVersionMinor (void);
+  uint16_t GetVersionMinor(void);
 
   /**
    * \brief Returns the time zone offset of the pcap file as defined by the thiszone
@@ -190,7 +190,7 @@ public:
    *
    * \returns time zone offset
    */
-  int32_t GetTimeZoneOffset (void);
+  int32_t GetTimeZoneOffset(void);
 
   /**
    * \brief Returns the accuracy of timestamps field of the pcap file as defined
@@ -200,7 +200,7 @@ public:
    *
    * \returns accuracy of timestamps
    */
-  uint32_t GetSigFigs (void);
+  uint32_t GetSigFigs(void);
 
   /**
    * \brief Returns the max length of saved packets field of the pcap file as
@@ -210,7 +210,7 @@ public:
    *
    * \returns max length of saved packets field
    */
-  uint32_t GetSnapLen (void);
+  uint32_t GetSnapLen(void);
 
   /**
    * \brief Returns the data link type field of the pcap file as defined by the
@@ -220,7 +220,7 @@ public:
    *
    * \returns data link type field
    */
-  uint32_t GetDataLinkType (void);
+  uint32_t GetDataLinkType(void);
 
 private:
   PcapFile m_file;    //!< Pcap file

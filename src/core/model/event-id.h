@@ -71,7 +71,7 @@ public:
   };
 
   /** Default constructor. This EventId does nothing. */
-  EventId ();
+  EventId();
   /**
    * Construct a real event.
    *
@@ -80,29 +80,29 @@ public:
    * \param [in] context The execution context for this event.
    * \param [in] uid The unique id for this EventId.
    */
-  EventId (const Ptr<EventImpl>& impl, uint64_t ts, uint32_t context, uint32_t uid);
+  EventId(const Ptr<EventImpl>& impl, uint64_t ts, uint32_t context, uint32_t uid);
   /**
    * This method is syntactic sugar for the ns3::Simulator::Cancel
    * method.
    */
-  void Cancel (void);
+  void Cancel(void);
   /**
    * This method is syntactic sugar for the ns3::Simulator::Remove
    * method.
    */
-  void Remove (void);
+  void Remove(void);
   /**
    * This method is syntactic sugar for the ns3::Simulator::IsExpired
    * method.
    * \returns \c true if the event has expired, \c false otherwise.
    */
-  bool IsExpired (void) const;
+  bool IsExpired(void) const;
   /**
    * This method is syntactic sugar for !IsExpired().
    *
    * \returns \c true if the event has not expired, \c false otherwise.
    */
-  bool IsRunning (void) const;
+  bool IsRunning(void) const;
 
 public:
   /**
@@ -112,13 +112,13 @@ public:
    */
   /**@{*/
   /** \return The underlying EventImpl pointer. */
-  EventImpl* PeekEventImpl (void) const;
+  EventImpl* PeekEventImpl(void) const;
   /** \return The virtual time stamp. */
-  uint64_t GetTs (void) const;
+  uint64_t GetTs(void) const;
   /** \return The event context. */
-  uint32_t GetContext (void) const;
+  uint32_t GetContext(void) const;
   /** \return The unique id. */
-  uint32_t GetUid (void) const;
+  uint32_t GetUid(void) const;
   /**@}*/
 
   /**
@@ -127,14 +127,14 @@ public:
    * \param [in] b The second EventId.
    * \return \c true if the \pname{a} and \pname{b} represent the same event.
    */
-  friend bool operator== (const EventId& a, const EventId& b);
+  friend bool operator==(const EventId& a, const EventId& b);
   /**
    * Test if two EventId's are not equal.
    * \param [in] a The first EventId.
    * \param [in] b The second EventId.
    * \return \c true if the \pname{a} and \pname{b} are not the same event.
    */
-  friend bool operator!= (const EventId& a, const EventId& b);
+  friend bool operator!=(const EventId& a, const EventId& b);
   /**
    * Less than operator for two EventId's, based on time stamps.
    * \param [in] a The first EventId.
@@ -154,23 +154,20 @@ private:
  **  Inline implementations
  ************************************************/
 
-inline bool
-operator== (const EventId& a, const EventId& b)
+inline bool operator==(const EventId& a, const EventId& b)
 {
-  return a.m_uid == b.m_uid && a.m_context == b.m_context && a.m_ts == b.m_ts
-         && a.m_eventImpl == b.m_eventImpl;
+  return a.m_uid == b.m_uid && a.m_context == b.m_context && a.m_ts == b.m_ts &&
+         a.m_eventImpl == b.m_eventImpl;
 }
 
-inline bool
-operator!= (const EventId& a, const EventId& b)
+inline bool operator!=(const EventId& a, const EventId& b)
 {
   return !(a == b);
 }
 
-inline bool
-operator<(const EventId& a, const EventId& b)
+inline bool operator<(const EventId& a, const EventId& b)
 {
-  return (a.GetTs () < b.GetTs ());
+  return (a.GetTs() < b.GetTs());
 }
 
 } // namespace ns3

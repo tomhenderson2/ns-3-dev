@@ -37,46 +37,46 @@ namespace ns3
 class HeConfiguration : public Object
 {
 public:
-  HeConfiguration ();
+  HeConfiguration();
 
   /**
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
   /**
    * \param guardInterval the supported HE guard interval
    */
-  void SetGuardInterval (Time guardInterval);
+  void SetGuardInterval(Time guardInterval);
   /**
    * \return the supported HE guard interval
    */
-  Time GetGuardInterval (void) const;
+  Time GetGuardInterval(void) const;
   /**
    * \param bssColor the BSS color
    */
-  void SetBssColor (uint8_t bssColor);
+  void SetBssColor(uint8_t bssColor);
   /**
    * \return the BSS color
    */
-  uint8_t GetBssColor (void) const;
+  uint8_t GetBssColor(void) const;
   /**
    * \param maxTbPpduDelay the maximum TB PPDU delay
    */
-  void SetMaxTbPpduDelay (Time maxTbPpduDelay);
+  void SetMaxTbPpduDelay(Time maxTbPpduDelay);
   /**
    * \return the maximum TB PPDU delay
    */
-  Time GetMaxTbPpduDelay (void) const;
+  Time GetMaxTbPpduDelay(void) const;
   /**
    * \param size the MPDU buffer size to receive A-MPDUs
    */
-  void SetMpduBufferSize (uint16_t size);
+  void SetMpduBufferSize(uint16_t size);
   /**
    * \return the MPDU buffer size to receive A-MPDUs
    */
-  uint16_t GetMpduBufferSize (void) const;
+  uint16_t GetMpduBufferSize(void) const;
 
 private:
   Time m_guardInterval;      //!< Supported HE guard interval

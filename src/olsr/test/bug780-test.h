@@ -37,22 +37,22 @@ namespace olsr
 class Bug780Test : public TestCase
 {
 public:
-  Bug780Test ();
-  ~Bug780Test ();
+  Bug780Test();
+  ~Bug780Test();
 
 private:
   /// Total simulation time
   const Time m_time;
   /// Create & configure test network
-  void CreateNodes ();
-  void DoRun ();
+  void CreateNodes();
+  void DoRun();
   /// Send one ping
-  void SendPing ();
+  void SendPing();
   /**
    * Receive echo reply
    * \param socket the socket
    */
-  void Receive (Ptr<Socket> socket);
+  void Receive(Ptr<Socket> socket);
   /// Socket
   Ptr<Socket> m_socket;
   /// Sequence number

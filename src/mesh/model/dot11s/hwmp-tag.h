@@ -51,61 +51,61 @@ namespace dot11s
 class HwmpTag : public Tag
 {
 public:
-  HwmpTag ();
-  ~HwmpTag ();
+  HwmpTag();
+  ~HwmpTag();
   /**
    * Set address
    * \param retransmitter the MAC address of the retransmitter
    */
-  void SetAddress (Mac48Address retransmitter);
+  void SetAddress(Mac48Address retransmitter);
   /**
    * Get address from tag
    * \return the MAC address
    */
-  Mac48Address GetAddress ();
+  Mac48Address GetAddress();
   /**
    * Set the TTL value
    * \param ttl
    */
-  void SetTtl (uint8_t ttl);
+  void SetTtl(uint8_t ttl);
   /**
    * Get the TTL value
    * \returns the TTL
    */
-  uint8_t GetTtl ();
+  uint8_t GetTtl();
   /**
    * Set the metric value
    * \param metric the metric
    */
-  void SetMetric (uint32_t metric);
+  void SetMetric(uint32_t metric);
   /**
    * Get the metric value
    * \returns the metric
    */
-  uint32_t GetMetric ();
+  uint32_t GetMetric();
   /**
    * Set sequence number
    * \param seqno the sequence number
    */
-  void SetSeqno (uint32_t seqno);
+  void SetSeqno(uint32_t seqno);
   /**
    * Get the sequence number
    * \returns the sequence number
    */
-  uint32_t GetSeqno ();
+  uint32_t GetSeqno();
   /// Decrement TTL
-  void DecrementTtl ();
+  void DecrementTtl();
 
   /**
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId ();
-  virtual TypeId GetInstanceTypeId () const;
-  virtual uint32_t GetSerializedSize () const;
-  virtual void Serialize (TagBuffer i) const;
-  virtual void Deserialize (TagBuffer i);
-  virtual void Print (std::ostream& os) const;
+  static TypeId GetTypeId();
+  virtual TypeId GetInstanceTypeId() const;
+  virtual uint32_t GetSerializedSize() const;
+  virtual void Serialize(TagBuffer i) const;
+  virtual void Deserialize(TagBuffer i);
+  virtual void Print(std::ostream& os) const;
 
 private:
   Mac48Address m_address; ///< address

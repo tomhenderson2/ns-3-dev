@@ -53,20 +53,20 @@ public:
   /**
    * Constructor
    */
-  EpcHelper ();
+  EpcHelper();
 
   /**
    * Destructor
    */
-  virtual ~EpcHelper ();
+  virtual ~EpcHelper();
 
   // inherited from Object
   /**
    *  Register this type.
    *  \return The object TypeId.
    */
-  static TypeId GetTypeId (void);
-  virtual void DoDispose ();
+  static TypeId GetTypeId(void);
+  virtual void DoDispose();
 
   /**
    * Add an eNB to the EPC
@@ -76,9 +76,9 @@ public:
    * \param lteEnbNetDevice the LteEnbNetDevice of the eNB node
    * \param cellIds IDs of cells served by this eNB
    */
-  virtual void
-  AddEnb (Ptr<Node> enbNode, Ptr<NetDevice> lteEnbNetDevice, std::vector<uint16_t> cellIds)
-      = 0;
+  virtual void AddEnb(Ptr<Node> enbNode,
+                      Ptr<NetDevice> lteEnbNetDevice,
+                      std::vector<uint16_t> cellIds) = 0;
 
   /**
    * Notify the EPC of the existence of a new UE which might attach at a later time
@@ -86,7 +86,7 @@ public:
    * \param ueLteDevice the UE device to be attached
    * \param imsi the unique identifier of the UE
    */
-  virtual void AddUe (Ptr<NetDevice> ueLteDevice, uint64_t imsi) = 0;
+  virtual void AddUe(Ptr<NetDevice> ueLteDevice, uint64_t imsi) = 0;
 
   /**
    * Add an X2 interface between two eNB
@@ -94,7 +94,7 @@ public:
    * \param enbNode1 one eNB peer of the X2 interface
    * \param enbNode2 the other eNB peer of the X2 interface
    */
-  virtual void AddX2Interface (Ptr<Node> enbNode1, Ptr<Node> enbNode2) = 0;
+  virtual void AddX2Interface(Ptr<Node> enbNode1, Ptr<Node> enbNode2) = 0;
 
   /**
    * Add an S1 interface between an eNB and a SGW
@@ -104,11 +104,10 @@ public:
    * \param sgwAddress SGW IPv4 address of the S1 interface
    * \param cellIds cellIds of the eNB
    */
-  virtual void AddS1Interface (Ptr<Node> enb,
-                               Ipv4Address enbAddress,
-                               Ipv4Address sgwAddress,
-                               std::vector<uint16_t> cellIds)
-      = 0;
+  virtual void AddS1Interface(Ptr<Node> enb,
+                              Ipv4Address enbAddress,
+                              Ipv4Address sgwAddress,
+                              std::vector<uint16_t> cellIds) = 0;
 
   /**
    * Activate an EPS bearer, setting up the corresponding S1-U tunnel.
@@ -122,16 +121,17 @@ public:
    * \param bearer struct describing the characteristics of the EPS bearer to be activated
    * \return bearer ID
    */
-  virtual uint8_t
-  ActivateEpsBearer (Ptr<NetDevice> ueLteDevice, uint64_t imsi, Ptr<EpcTft> tft, EpsBearer bearer)
-      = 0;
+  virtual uint8_t ActivateEpsBearer(Ptr<NetDevice> ueLteDevice,
+                                    uint64_t imsi,
+                                    Ptr<EpcTft> tft,
+                                    EpsBearer bearer) = 0;
 
   /**
    * Get the SGW node
    *
    * \return a pointer to the SGW
    */
-  virtual Ptr<Node> GetSgwNode () const = 0;
+  virtual Ptr<Node> GetSgwNode() const = 0;
 
   /**
    * Get the PGW node
@@ -140,7 +140,7 @@ public:
    * The primary use intended for this method is to allow the user to configure the SGi
    * interface of the PGW, i.e., to connect the PGW to the internet.
    */
-  virtual Ptr<Node> GetPgwNode () const = 0;
+  virtual Ptr<Node> GetPgwNode() const = 0;
 
   /**
    * Assign IPv4 addresses to UE devices
@@ -149,7 +149,7 @@ public:
    *
    * \return the interface container, \see Ipv4AddressHelper::Assign() which has similar semantics
    */
-  virtual Ipv4InterfaceContainer AssignUeIpv4Address (NetDeviceContainer ueDevices) = 0;
+  virtual Ipv4InterfaceContainer AssignUeIpv4Address(NetDeviceContainer ueDevices) = 0;
 
   /**
    * Assign IPv6 addresses to UE devices
@@ -158,19 +158,19 @@ public:
    *
    * \return the interface container, \see Ipv6AddressHelper::Assign() which has similar semantics
    */
-  virtual Ipv6InterfaceContainer AssignUeIpv6Address (NetDeviceContainer ueDevices) = 0;
+  virtual Ipv6InterfaceContainer AssignUeIpv6Address(NetDeviceContainer ueDevices) = 0;
 
   /**
    *
    * \return the IPv4 address of the Default Gateway to be used by UEs to reach the internet
    */
-  virtual Ipv4Address GetUeDefaultGatewayAddress () = 0;
+  virtual Ipv4Address GetUeDefaultGatewayAddress() = 0;
 
   /**
    *
    * \return the IPv6 address of the Default Gateway to be used by UEs to reach the internet
    */
-  virtual Ipv6Address GetUeDefaultGatewayAddress6 () = 0;
+  virtual Ipv6Address GetUeDefaultGatewayAddress6() = 0;
 };
 
 } // namespace ns3

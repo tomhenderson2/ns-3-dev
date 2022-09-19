@@ -131,7 +131,7 @@ namespace TracedValueCallback
  * \param [in] oldValue original value of the traced variable
  * \param [in] newValue new value of the traced variable
  */
-typedef void (*LrWpanPhyEnumeration) (LrWpanPhyEnumeration oldValue, LrWpanPhyEnumeration newValue);
+typedef void (*LrWpanPhyEnumeration)(LrWpanPhyEnumeration oldValue, LrWpanPhyEnumeration newValue);
 } // namespace TracedValueCallback
 
 /**
@@ -255,7 +255,7 @@ public:
    *
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
   /**
    * The maximum packet size accepted by the PHY.
@@ -273,38 +273,38 @@ public:
   /**
    * Default constructor.
    */
-  LrWpanPhy (void);
-  virtual ~LrWpanPhy (void);
+  LrWpanPhy(void);
+  virtual ~LrWpanPhy(void);
 
   // inherited from SpectrumPhy
-  void SetMobility (Ptr<MobilityModel> m);
-  Ptr<MobilityModel> GetMobility (void) const;
-  void SetChannel (Ptr<SpectrumChannel> c);
+  void SetMobility(Ptr<MobilityModel> m);
+  Ptr<MobilityModel> GetMobility(void) const;
+  void SetChannel(Ptr<SpectrumChannel> c);
 
   /**
    * Get the currently attached channel.
    *
    * \return the channel
    */
-  Ptr<SpectrumChannel> GetChannel (void);
-  void SetDevice (Ptr<NetDevice> d);
-  Ptr<NetDevice> GetDevice (void) const;
+  Ptr<SpectrumChannel> GetChannel(void);
+  void SetDevice(Ptr<NetDevice> d);
+  Ptr<NetDevice> GetDevice(void) const;
 
   /**
    * Set the attached antenna.
    *
    * \param a the antenna
    */
-  void SetAntenna (Ptr<AntennaModel> a);
-  Ptr<Object> GetAntenna (void) const;
-  virtual Ptr<const SpectrumModel> GetRxSpectrumModel (void) const;
+  void SetAntenna(Ptr<AntennaModel> a);
+  Ptr<Object> GetAntenna(void) const;
+  virtual Ptr<const SpectrumModel> GetRxSpectrumModel(void) const;
 
   /**
    * Set the Power Spectral Density of outgoing signals in W/Hz.
    *
    * @param txPsd the Power Spectral Density value
    */
-  void SetTxPowerSpectralDensity (Ptr<SpectrumValue> txPsd);
+  void SetTxPowerSpectralDensity(Ptr<SpectrumValue> txPsd);
 
   /**
    * Set the noise power spectral density.
@@ -312,14 +312,14 @@ public:
    * @param noisePsd the Noise Power Spectral Density in power units
    * (Watt, Pascal...) per Hz.
    */
-  void SetNoisePowerSpectralDensity (Ptr<const SpectrumValue> noisePsd);
+  void SetNoisePowerSpectralDensity(Ptr<const SpectrumValue> noisePsd);
 
   /**
    * Get the noise power spectral density.
    *
    * @return the Noise Power Spectral Density
    */
-  Ptr<const SpectrumValue> GetNoisePowerSpectralDensity (void);
+  Ptr<const SpectrumValue> GetNoisePowerSpectralDensity(void);
 
   /**
    * Set the modulation option used by this PHY.
@@ -327,14 +327,14 @@ public:
    *
    * @param phyOption The phy modulation option used by the model.
    */
-  void SetPhyOption (LrWpanPhyOption phyOption);
+  void SetPhyOption(LrWpanPhyOption phyOption);
 
   /**
    * Notify the SpectrumPhy instance of an incoming waveform.
    *
    * @param params the SpectrumSignalParameters associated with the incoming waveform
    */
-  virtual void StartRx (Ptr<SpectrumSignalParameters> params);
+  virtual void StartRx(Ptr<SpectrumSignalParameters> params);
 
   /**
    *  IEEE 802.15.4-2006 section 6.2.1.1
@@ -343,21 +343,21 @@ public:
    *  @param psduLength number of bytes in the PSDU
    *  @param p the packet to be transmitted
    */
-  void PdDataRequest (const uint32_t psduLength, Ptr<Packet> p);
+  void PdDataRequest(const uint32_t psduLength, Ptr<Packet> p);
 
   /**
    *  IEEE 802.15.4-2006 section 6.2.2.1
    *  PLME-CCA.request
    *  Perform a CCA per section 6.9.9
    */
-  void PlmeCcaRequest (void);
+  void PlmeCcaRequest(void);
 
   /**
    *  IEEE 802.15.4-2006 section 6.2.2.3
    *  PLME-ED.request
    *  Perform an ED per section 6.9.7
    */
-  void PlmeEdRequest (void);
+  void PlmeEdRequest(void);
 
   /**
    *  IEEE 802.15.4-2006 section 6.2.2.5
@@ -365,7 +365,7 @@ public:
    *  Get attributes per definition from Table 23 in section 6.4.2
    *  @param id the attributed identifier
    */
-  void PlmeGetAttributeRequest (LrWpanPibAttributeIdentifier id);
+  void PlmeGetAttributeRequest(LrWpanPibAttributeIdentifier id);
 
   /**
    *  IEEE 802.15.4-2006 section 6.2.2.7
@@ -373,7 +373,7 @@ public:
    *  Set PHY state
    *  @param state in RX_ON,TRX_OFF,FORCE_TRX_OFF,TX_ON
    */
-  void PlmeSetTRXStateRequest (LrWpanPhyEnumeration state);
+  void PlmeSetTRXStateRequest(LrWpanPhyEnumeration state);
 
   /**
    *  IEEE 802.15.4-2006 section 6.2.2.9
@@ -382,7 +382,7 @@ public:
    *  @param id the attributed identifier
    *  @param attribute the attribute value
    */
-  void PlmeSetAttributeRequest (LrWpanPibAttributeIdentifier id, LrWpanPhyPibAttributes* attribute);
+  void PlmeSetAttributeRequest(LrWpanPibAttributeIdentifier id, LrWpanPhyPibAttributes* attribute);
 
   /**
    * set the callback for the end of a RX, as part of the
@@ -390,7 +390,7 @@ public:
    * implements PD Indication SAP.
    * @param c the callback
    */
-  void SetPdDataIndicationCallback (PdDataIndicationCallback c);
+  void SetPdDataIndicationCallback(PdDataIndicationCallback c);
 
   /**
    * set the callback for the end of a TX, as part of the
@@ -398,7 +398,7 @@ public:
    * implements PD SAP.
    * @param c the callback
    */
-  void SetPdDataConfirmCallback (PdDataConfirmCallback c);
+  void SetPdDataConfirmCallback(PdDataConfirmCallback c);
 
   /**
    * set the callback for the end of a CCA, as part of the
@@ -406,7 +406,7 @@ public:
    * implement PLME CCA confirm SAP
    * @param c the callback
    */
-  void SetPlmeCcaConfirmCallback (PlmeCcaConfirmCallback c);
+  void SetPlmeCcaConfirmCallback(PlmeCcaConfirmCallback c);
 
   /**
    * set the callback for the end of an ED, as part of the
@@ -414,7 +414,7 @@ public:
    * implement PLME ED confirm SAP
    * @param c the callback
    */
-  void SetPlmeEdConfirmCallback (PlmeEdConfirmCallback c);
+  void SetPlmeEdConfirmCallback(PlmeEdConfirmCallback c);
 
   /**
    * set the callback for the end of an GetAttribute, as part of the
@@ -422,7 +422,7 @@ public:
    * implement PLME GetAttribute confirm SAP
    * @param c the callback
    */
-  void SetPlmeGetAttributeConfirmCallback (PlmeGetAttributeConfirmCallback c);
+  void SetPlmeGetAttributeConfirmCallback(PlmeGetAttributeConfirmCallback c);
 
   /**
    * set the callback for the end of an SetTRXState, as part of the
@@ -430,7 +430,7 @@ public:
    * implement PLME SetTRXState confirm SAP
    * @param c the callback
    */
-  void SetPlmeSetTRXStateConfirmCallback (PlmeSetTRXStateConfirmCallback c);
+  void SetPlmeSetTRXStateConfirmCallback(PlmeSetTRXStateConfirmCallback c);
 
   /**
    * set the callback for the end of an SetAttribute, as part of the
@@ -438,21 +438,21 @@ public:
    * implement PLME SetAttribute confirm SAP
    * @param c the callback
    */
-  void SetPlmeSetAttributeConfirmCallback (PlmeSetAttributeConfirmCallback c);
+  void SetPlmeSetAttributeConfirmCallback(PlmeSetAttributeConfirmCallback c);
 
   /**
    * Get The current channel page number in use in this PHY from the PIB attributes.
    *
    * @return The current page number
    */
-  uint8_t GetCurrentPage (void) const;
+  uint8_t GetCurrentPage(void) const;
 
   /**
    * Get The current channel number in use in this PHY from the PIB attributes.
    *
    * @return The current channel number
    */
-  uint8_t GetCurrentChannelNum (void) const;
+  uint8_t GetCurrentChannelNum(void) const;
 
   /**
    * implement PLME SetAttribute confirm SAP
@@ -460,21 +460,21 @@ public:
    * @param isData is true for data rate or false for symbol rate
    * @return the rate value of this PHY
    */
-  double GetDataOrSymbolRate (bool isData);
+  double GetDataOrSymbolRate(bool isData);
 
   /**
    * set the error model to use
    *
    * @param e pointer to LrWpanErrorModel to use
    */
-  void SetErrorModel (Ptr<LrWpanErrorModel> e);
+  void SetErrorModel(Ptr<LrWpanErrorModel> e);
 
   /**
    * get the error model in use
    *
    * @return pointer to LrWpanErrorModel in use
    */
-  Ptr<LrWpanErrorModel> GetErrorModel (void) const;
+  Ptr<LrWpanErrorModel> GetErrorModel(void) const;
 
   /**
    * Get the duration of the SHR (preamble and SFD) in symbols, depending on
@@ -482,7 +482,7 @@ public:
    *
    * \return the SHR duration in symbols
    */
-  uint64_t GetPhySHRDuration (void) const;
+  uint64_t GetPhySHRDuration(void) const;
 
   /**
    * Get the number of symbols per octet, depending on the currently selected
@@ -490,7 +490,7 @@ public:
    *
    * \return the number of symbols per octet
    */
-  double GetPhySymbolsPerOctet (void) const;
+  double GetPhySymbolsPerOctet(void) const;
 
   /**
    * Assign a fixed random variable stream number to the random variables
@@ -499,7 +499,7 @@ public:
    * \param stream first stream index to use
    * \return the number of stream indices assigned by this model
    */
-  int64_t AssignStreams (int64_t stream);
+  int64_t AssignStreams(int64_t stream);
 
   /**
    * TracedCallback signature for Trx state change events.
@@ -511,9 +511,9 @@ public:
    * TracedValue \c TrxStateValue.  The \c TrxState TracedCallback will
    * be removed in a future release.
    */
-  typedef void (*StateTracedCallback) (Time time,
-                                       LrWpanPhyEnumeration oldState,
-                                       LrWpanPhyEnumeration newState);
+  typedef void (*StateTracedCallback)(Time time,
+                                      LrWpanPhyEnumeration oldState,
+                                      LrWpanPhyEnumeration newState);
 
 protected:
   /**
@@ -537,14 +537,14 @@ private:
   typedef std::pair<Ptr<Packet>, bool> PacketAndStatus;
 
   // Inherited from Object.
-  virtual void DoDispose (void);
+  virtual void DoDispose(void);
 
   /**
    * Change the PHY state to the given new state, firing the state change trace.
    *
    * \param newState the new state
    */
-  void ChangeTrxState (LrWpanPhyEnumeration newState);
+  void ChangeTrxState(LrWpanPhyEnumeration newState);
 
   /**
    * Get the currently configured PHY option.
@@ -552,20 +552,20 @@ private:
    *
    * \return the PHY option
    */
-  LrWpanPhyOption GetMyPhyOption (void);
+  LrWpanPhyOption GetMyPhyOption(void);
 
   /**
    * Finish the transmission of a frame. This is called at the end of a frame
    * transmission, applying possibly pending PHY state changes and fireing the
    * appropriate trace sources and confirm callbacks to the MAC.
    */
-  void EndTx (void);
+  void EndTx(void);
 
   /**
    * Check if the interference destroys a frame currently received. Called
    * whenever a change in interference is detected.
    */
-  void CheckInterference (void);
+  void CheckInterference(void);
 
   /**
    * Finish the reception of a frame. This is called at the end of a frame
@@ -577,7 +577,7 @@ private:
    *
    * \param params signal parameters of the packet
    */
-  void EndRx (Ptr<SpectrumSignalParameters> params);
+  void EndRx(Ptr<SpectrumSignalParameters> params);
 
   /**
    * Cancel an ongoing ED procedure. This is called when the transceiver is
@@ -586,25 +586,25 @@ private:
    *
    * \param state the new state which is the cause for canceling ED
    */
-  void CancelEd (LrWpanPhyEnumeration state);
+  void CancelEd(LrWpanPhyEnumeration state);
 
   /**
    * Called at the end of the ED procedure. The average energy detected is
    * reported to the MAC.
    */
-  void EndEd (void);
+  void EndEd(void);
 
   /**
    * Called at the end of the CCA. The channel condition (busy or idle) is
    * reported to the MAC or CSMA/CA.
    */
-  void EndCca (void);
+  void EndCca(void);
 
   /**
    * Called after applying a deferred transceiver state switch. The result of
    * the state switch is reported to the MAC.
    */
-  void EndSetTRXState (void);
+  void EndSetTRXState(void);
 
   /**
    * Calculate the time required for sending the given packet, including
@@ -613,14 +613,14 @@ private:
    * \param packet the packet for which the transmission time should be calculated
    * \return the time required for transmitting the packet
    */
-  Time CalculateTxTime (Ptr<const Packet> packet);
+  Time CalculateTxTime(Ptr<const Packet> packet);
 
   /**
    * Calculate the time required for sending the PPDU header, that is the
    * preamble, SFD and PHR.
    * \returns The time required for sending the PPDU header.
    */
-  Time GetPpduHeaderTxTime (void);
+  Time GetPpduHeaderTxTime(void);
 
   /**
    * Check if the given channel is supported by the PHY.
@@ -628,7 +628,7 @@ private:
    * \param channel the channel to check
    * \return true, if the channel is supported, false otherwise
    */
-  bool ChannelSupported (uint8_t channel);
+  bool ChannelSupported(uint8_t channel);
 
   /**
    * Check if the given page is supported by the PHY.
@@ -636,7 +636,7 @@ private:
    * \param page the page to check
    * \return true, if the page is supported, false otherwise
    */
-  bool PageSupported (uint8_t page);
+  bool PageSupported(uint8_t page);
 
   /**
    * Check if the PHY is busy, which is the case if the PHY is currently sending
@@ -644,7 +644,7 @@ private:
    *
    * \return true, if the PHY is busy, false otherwise
    */
-  bool PhyIsBusy (void) const;
+  bool PhyIsBusy(void) const;
 
   // Trace sources
   /**
@@ -720,7 +720,7 @@ private:
    * \param phyTransmitPower the PIB attribute
    * \return The nominal transmit power in dBm.
    */
-  int8_t GetNominalTxPowerFromPib (uint8_t phyTransmitPower);
+  int8_t GetNominalTxPowerFromPib(uint8_t phyTransmitPower);
 
   /**
    * The mobility model used by the PHY.

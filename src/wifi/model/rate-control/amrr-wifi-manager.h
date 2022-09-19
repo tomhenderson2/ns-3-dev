@@ -49,56 +49,56 @@ public:
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
-  AmrrWifiManager ();
-  virtual ~AmrrWifiManager ();
+  AmrrWifiManager();
+  virtual ~AmrrWifiManager();
 
 private:
-  void DoInitialize (void) override;
-  WifiRemoteStation* DoCreateStation (void) const override;
-  void DoReportRxOk (WifiRemoteStation* station, double rxSnr, WifiMode txMode) override;
-  void DoReportRtsFailed (WifiRemoteStation* station) override;
-  void DoReportDataFailed (WifiRemoteStation* station) override;
-  void DoReportRtsOk (WifiRemoteStation* station,
-                      double ctsSnr,
-                      WifiMode ctsMode,
-                      double rtsSnr) override;
-  void DoReportDataOk (WifiRemoteStation* station,
-                       double ackSnr,
-                       WifiMode ackMode,
-                       double dataSnr,
-                       uint16_t dataChannelWidth,
-                       uint8_t dataNss) override;
-  void DoReportFinalRtsFailed (WifiRemoteStation* station) override;
-  void DoReportFinalDataFailed (WifiRemoteStation* station) override;
-  WifiTxVector DoGetDataTxVector (WifiRemoteStation* station, uint16_t allowedWidth) override;
-  WifiTxVector DoGetRtsTxVector (WifiRemoteStation* station) override;
+  void DoInitialize(void) override;
+  WifiRemoteStation* DoCreateStation(void) const override;
+  void DoReportRxOk(WifiRemoteStation* station, double rxSnr, WifiMode txMode) override;
+  void DoReportRtsFailed(WifiRemoteStation* station) override;
+  void DoReportDataFailed(WifiRemoteStation* station) override;
+  void DoReportRtsOk(WifiRemoteStation* station,
+                     double ctsSnr,
+                     WifiMode ctsMode,
+                     double rtsSnr) override;
+  void DoReportDataOk(WifiRemoteStation* station,
+                      double ackSnr,
+                      WifiMode ackMode,
+                      double dataSnr,
+                      uint16_t dataChannelWidth,
+                      uint8_t dataNss) override;
+  void DoReportFinalRtsFailed(WifiRemoteStation* station) override;
+  void DoReportFinalDataFailed(WifiRemoteStation* station) override;
+  WifiTxVector DoGetDataTxVector(WifiRemoteStation* station, uint16_t allowedWidth) override;
+  WifiTxVector DoGetRtsTxVector(WifiRemoteStation* station) override;
 
   /**
    * Update the mode used to send to the given station.
    *
    * \param station the remote station state
    */
-  void UpdateMode (AmrrWifiRemoteStation* station);
+  void UpdateMode(AmrrWifiRemoteStation* station);
   /**
    * Reset transmission statistics of the given station.
    *
    * \param station the remote station state
    */
-  void ResetCnt (AmrrWifiRemoteStation* station);
+  void ResetCnt(AmrrWifiRemoteStation* station);
   /**
    * Increase the transmission rate to the given station.
    *
    * \param station the remote station state
    */
-  void IncreaseRate (AmrrWifiRemoteStation* station);
+  void IncreaseRate(AmrrWifiRemoteStation* station);
   /**
    * Decrease the transmission rate to the given station.
    *
    * \param station the remote station state
    */
-  void DecreaseRate (AmrrWifiRemoteStation* station);
+  void DecreaseRate(AmrrWifiRemoteStation* station);
   /**
    * Check if the current rate for the given station is the
    * minimum rate.
@@ -108,7 +108,7 @@ private:
    * \return true if the current rate is the minimum rate,
    *         false otherwise
    */
-  bool IsMinRate (AmrrWifiRemoteStation* station) const;
+  bool IsMinRate(AmrrWifiRemoteStation* station) const;
   /**
    * Check if the current rate for the given station is the
    * maximum rate.
@@ -118,7 +118,7 @@ private:
    * \return true if the current rate is the maximum rate,
    *         false otherwise
    */
-  bool IsMaxRate (AmrrWifiRemoteStation* station) const;
+  bool IsMaxRate(AmrrWifiRemoteStation* station) const;
   /**
    * Check if the number of retransmission and transmission error
    * is less than the number of successful transmission (times ratio).
@@ -129,7 +129,7 @@ private:
    *              is less than the number of successful transmission
    *              (times ratio), false otherwise
    */
-  bool IsSuccess (AmrrWifiRemoteStation* station) const;
+  bool IsSuccess(AmrrWifiRemoteStation* station) const;
   /**
    * Check if the number of retransmission and transmission error
    * is greater than the number of successful transmission (times ratio).
@@ -140,7 +140,7 @@ private:
    *              is less than the number of successful transmission
    *              (times ratio), false otherwise
    */
-  bool IsFailure (AmrrWifiRemoteStation* station) const;
+  bool IsFailure(AmrrWifiRemoteStation* station) const;
   /**
    * Check if the number of retransmission, transmission error,
    * and successful transmission are greater than 10.
@@ -150,7 +150,7 @@ private:
    *         and successful transmission are greater than 10,
    *         false otherwise
    */
-  bool IsEnough (AmrrWifiRemoteStation* station) const;
+  bool IsEnough(AmrrWifiRemoteStation* station) const;
 
   Time m_updatePeriod;            ///< update period
   double m_failureRatio;          ///< failure ratio

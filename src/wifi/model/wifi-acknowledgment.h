@@ -66,14 +66,14 @@ struct WifiAcknowledgment
    * Constructor.
    * \param m the acknowledgment method for this object
    */
-  WifiAcknowledgment (Method m);
-  virtual ~WifiAcknowledgment ();
+  WifiAcknowledgment(Method m);
+  virtual ~WifiAcknowledgment();
 
   /**
    * Clone this object.
    * \return a pointer to the cloned object
    */
-  virtual std::unique_ptr<WifiAcknowledgment> Copy (void) const = 0;
+  virtual std::unique_ptr<WifiAcknowledgment> Copy(void) const = 0;
 
   /**
    * Get the QoS Ack policy to use for the MPDUs addressed to the given receiver
@@ -83,7 +83,7 @@ struct WifiAcknowledgment
    * \param tid the TID
    * \return the QoS Ack policy to use
    */
-  WifiMacHeader::QosAckPolicy GetQosAckPolicy (Mac48Address receiver, uint8_t tid) const;
+  WifiMacHeader::QosAckPolicy GetQosAckPolicy(Mac48Address receiver, uint8_t tid) const;
 
   /**
    * Set the QoS Ack policy to use for the MPDUs addressed to the given receiver
@@ -94,13 +94,13 @@ struct WifiAcknowledgment
    * \param tid the TID
    * \param ackPolicy the QoS Ack policy to use
    */
-  void SetQosAckPolicy (Mac48Address receiver, uint8_t tid, WifiMacHeader::QosAckPolicy ackPolicy);
+  void SetQosAckPolicy(Mac48Address receiver, uint8_t tid, WifiMacHeader::QosAckPolicy ackPolicy);
 
   /**
    * \brief Print the object contents.
    * \param os output stream in which the data should be printed.
    */
-  virtual void Print (std::ostream& os) const = 0;
+  virtual void Print(std::ostream& os) const = 0;
 
   const Method method;     //!< acknowledgment method
   Time acknowledgmentTime; //!< time required by the acknowledgment method
@@ -115,9 +115,9 @@ private:
    * \param ackPolicy the QoS Ack policy to use
    * \return true if the given QoS Ack policy can be used, false otherwise
    */
-  virtual bool CheckQosAckPolicy (Mac48Address receiver,
-                                  uint8_t tid,
-                                  WifiMacHeader::QosAckPolicy ackPolicy) const = 0;
+  virtual bool CheckQosAckPolicy(Mac48Address receiver,
+                                 uint8_t tid,
+                                 WifiMacHeader::QosAckPolicy ackPolicy) const = 0;
 
   /// Qos Ack Policy to set for MPDUs addressed to a given receiver and having a given TID
   std::map<std::pair<Mac48Address, uint8_t>, WifiMacHeader::QosAckPolicy> m_ackPolicy;
@@ -130,13 +130,13 @@ private:
  */
 struct WifiNoAck : public WifiAcknowledgment
 {
-  WifiNoAck ();
+  WifiNoAck();
 
-  std::unique_ptr<WifiAcknowledgment> Copy (void) const override;
-  bool CheckQosAckPolicy (Mac48Address receiver,
-                          uint8_t tid,
-                          WifiMacHeader::QosAckPolicy ackPolicy) const override;
-  void Print (std::ostream& os) const override;
+  std::unique_ptr<WifiAcknowledgment> Copy(void) const override;
+  bool CheckQosAckPolicy(Mac48Address receiver,
+                         uint8_t tid,
+                         WifiMacHeader::QosAckPolicy ackPolicy) const override;
+  void Print(std::ostream& os) const override;
 };
 
 /**
@@ -146,13 +146,13 @@ struct WifiNoAck : public WifiAcknowledgment
  */
 struct WifiNormalAck : public WifiAcknowledgment
 {
-  WifiNormalAck ();
+  WifiNormalAck();
 
-  std::unique_ptr<WifiAcknowledgment> Copy (void) const override;
-  bool CheckQosAckPolicy (Mac48Address receiver,
-                          uint8_t tid,
-                          WifiMacHeader::QosAckPolicy ackPolicy) const override;
-  void Print (std::ostream& os) const override;
+  std::unique_ptr<WifiAcknowledgment> Copy(void) const override;
+  bool CheckQosAckPolicy(Mac48Address receiver,
+                         uint8_t tid,
+                         WifiMacHeader::QosAckPolicy ackPolicy) const override;
+  void Print(std::ostream& os) const override;
 
   WifiTxVector ackTxVector; //!< Ack TXVECTOR
 };
@@ -164,13 +164,13 @@ struct WifiNormalAck : public WifiAcknowledgment
  */
 struct WifiBlockAck : public WifiAcknowledgment
 {
-  WifiBlockAck ();
+  WifiBlockAck();
 
-  std::unique_ptr<WifiAcknowledgment> Copy (void) const override;
-  bool CheckQosAckPolicy (Mac48Address receiver,
-                          uint8_t tid,
-                          WifiMacHeader::QosAckPolicy ackPolicy) const override;
-  void Print (std::ostream& os) const override;
+  std::unique_ptr<WifiAcknowledgment> Copy(void) const override;
+  bool CheckQosAckPolicy(Mac48Address receiver,
+                         uint8_t tid,
+                         WifiMacHeader::QosAckPolicy ackPolicy) const override;
+  void Print(std::ostream& os) const override;
 
   WifiTxVector blockAckTxVector; //!< BlockAck TXVECTOR
   BlockAckType baType;           //!< BlockAck type
@@ -183,13 +183,13 @@ struct WifiBlockAck : public WifiAcknowledgment
  */
 struct WifiBarBlockAck : public WifiAcknowledgment
 {
-  WifiBarBlockAck ();
+  WifiBarBlockAck();
 
-  std::unique_ptr<WifiAcknowledgment> Copy (void) const override;
-  bool CheckQosAckPolicy (Mac48Address receiver,
-                          uint8_t tid,
-                          WifiMacHeader::QosAckPolicy ackPolicy) const override;
-  void Print (std::ostream& os) const override;
+  std::unique_ptr<WifiAcknowledgment> Copy(void) const override;
+  bool CheckQosAckPolicy(Mac48Address receiver,
+                         uint8_t tid,
+                         WifiMacHeader::QosAckPolicy ackPolicy) const override;
+  void Print(std::ostream& os) const override;
 
   WifiTxVector blockAckReqTxVector; //!< BlockAckReq TXVECTOR
   WifiTxVector blockAckTxVector;    //!< BlockAck TXVECTOR
@@ -206,13 +206,13 @@ struct WifiBarBlockAck : public WifiAcknowledgment
  */
 struct WifiDlMuBarBaSequence : public WifiAcknowledgment
 {
-  WifiDlMuBarBaSequence ();
+  WifiDlMuBarBaSequence();
 
-  std::unique_ptr<WifiAcknowledgment> Copy (void) const override;
-  bool CheckQosAckPolicy (Mac48Address receiver,
-                          uint8_t tid,
-                          WifiMacHeader::QosAckPolicy ackPolicy) const override;
-  void Print (std::ostream& os) const override;
+  std::unique_ptr<WifiAcknowledgment> Copy(void) const override;
+  bool CheckQosAckPolicy(Mac48Address receiver,
+                         uint8_t tid,
+                         WifiMacHeader::QosAckPolicy ackPolicy) const override;
+  void Print(std::ostream& os) const override;
 
   /// information related to an Ack frame sent by a station
   struct AckInfo
@@ -253,13 +253,13 @@ struct WifiDlMuBarBaSequence : public WifiAcknowledgment
  */
 struct WifiDlMuTfMuBar : public WifiAcknowledgment
 {
-  WifiDlMuTfMuBar ();
+  WifiDlMuTfMuBar();
 
-  std::unique_ptr<WifiAcknowledgment> Copy (void) const override;
-  bool CheckQosAckPolicy (Mac48Address receiver,
-                          uint8_t tid,
-                          WifiMacHeader::QosAckPolicy ackPolicy) const override;
-  void Print (std::ostream& os) const override;
+  std::unique_ptr<WifiAcknowledgment> Copy(void) const override;
+  bool CheckQosAckPolicy(Mac48Address receiver,
+                         uint8_t tid,
+                         WifiMacHeader::QosAckPolicy ackPolicy) const override;
+  void Print(std::ostream& os) const override;
 
   /// information related to a BlockAck frame sent by a station
   struct BlockAckInfo
@@ -285,13 +285,13 @@ struct WifiDlMuTfMuBar : public WifiAcknowledgment
  */
 struct WifiDlMuAggregateTf : public WifiAcknowledgment
 {
-  WifiDlMuAggregateTf ();
+  WifiDlMuAggregateTf();
 
-  std::unique_ptr<WifiAcknowledgment> Copy (void) const override;
-  bool CheckQosAckPolicy (Mac48Address receiver,
-                          uint8_t tid,
-                          WifiMacHeader::QosAckPolicy ackPolicy) const override;
-  void Print (std::ostream& os) const override;
+  std::unique_ptr<WifiAcknowledgment> Copy(void) const override;
+  bool CheckQosAckPolicy(Mac48Address receiver,
+                         uint8_t tid,
+                         WifiMacHeader::QosAckPolicy ackPolicy) const override;
+  void Print(std::ostream& os) const override;
 
   /// information related to a BlockAck frame sent by a station
   struct BlockAckInfo
@@ -315,13 +315,13 @@ struct WifiDlMuAggregateTf : public WifiAcknowledgment
  */
 struct WifiUlMuMultiStaBa : public WifiAcknowledgment
 {
-  WifiUlMuMultiStaBa ();
+  WifiUlMuMultiStaBa();
 
-  std::unique_ptr<WifiAcknowledgment> Copy (void) const override;
-  bool CheckQosAckPolicy (Mac48Address receiver,
-                          uint8_t tid,
-                          WifiMacHeader::QosAckPolicy ackPolicy) const override;
-  void Print (std::ostream& os) const override;
+  std::unique_ptr<WifiAcknowledgment> Copy(void) const override;
+  bool CheckQosAckPolicy(Mac48Address receiver,
+                         uint8_t tid,
+                         WifiMacHeader::QosAckPolicy ackPolicy) const override;
+  void Print(std::ostream& os) const override;
 
   /// Map (originator, tid) pairs to the their index in baType
   std::map<std::pair<Mac48Address, uint8_t>, std::size_t> stationsReceivingMultiStaBa;
@@ -341,13 +341,13 @@ struct WifiUlMuMultiStaBa : public WifiAcknowledgment
  */
 struct WifiAckAfterTbPpdu : public WifiAcknowledgment
 {
-  WifiAckAfterTbPpdu ();
+  WifiAckAfterTbPpdu();
 
-  std::unique_ptr<WifiAcknowledgment> Copy (void) const override;
-  bool CheckQosAckPolicy (Mac48Address receiver,
-                          uint8_t tid,
-                          WifiMacHeader::QosAckPolicy ackPolicy) const override;
-  void Print (std::ostream& os) const override;
+  std::unique_ptr<WifiAcknowledgment> Copy(void) const override;
+  bool CheckQosAckPolicy(Mac48Address receiver,
+                         uint8_t tid,
+                         WifiMacHeader::QosAckPolicy ackPolicy) const override;
+  void Print(std::ostream& os) const override;
 };
 
 /**
@@ -357,7 +357,7 @@ struct WifiAckAfterTbPpdu : public WifiAcknowledgment
  * \param acknowledgment the acknowledgment method
  * \returns a reference to the stream
  */
-std::ostream& operator<< (std::ostream& os, const WifiAcknowledgment* acknowledgment);
+std::ostream& operator<<(std::ostream& os, const WifiAcknowledgment* acknowledgment);
 
 } // namespace ns3
 

@@ -61,20 +61,20 @@ public:
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
   /**
    * Constructor
    *
    * \param device WIMAX device
    */
-  BandwidthManager (Ptr<WimaxNetDevice> device);
-  ~BandwidthManager (void);
+  BandwidthManager(Ptr<WimaxNetDevice> device);
+  ~BandwidthManager(void);
 
   // Delete copy constructor and assignment operator to avoid misuse
-  BandwidthManager (const BandwidthManager&) = delete;
-  BandwidthManager& operator= (const BandwidthManager&) = delete;
+  BandwidthManager(const BandwidthManager&) = delete;
+  BandwidthManager& operator=(const BandwidthManager&) = delete;
 
-  void DoDispose (void);
+  void DoDispose(void);
 
   /**
    * Calculate allocation size function
@@ -82,31 +82,31 @@ public:
    * \param serviceFlow the service flow
    * \returns the allocation size
    */
-  uint32_t CalculateAllocationSize (const SSRecord* ssRecord, const ServiceFlow* serviceFlow);
+  uint32_t CalculateAllocationSize(const SSRecord* ssRecord, const ServiceFlow* serviceFlow);
   /**
    * Select flow for request function
    * \param bytesToRequest bytes to request
    * \returns a service flow
    */
-  ServiceFlow* SelectFlowForRequest (uint32_t& bytesToRequest);
+  ServiceFlow* SelectFlowForRequest(uint32_t& bytesToRequest);
   /**
    * Send bandwidth request
    * \param uiuc the UIUC
    * \param allocationSize the allocation size
    */
-  void SendBandwidthRequest (uint8_t uiuc, uint16_t allocationSize);
+  void SendBandwidthRequest(uint8_t uiuc, uint16_t allocationSize);
   /**
    * Process bandwidth request
    * \param bwRequestHdr the bandwidth request
    */
-  void ProcessBandwidthRequest (const BandwidthRequestHeader& bwRequestHdr);
+  void ProcessBandwidthRequest(const BandwidthRequestHeader& bwRequestHdr);
   /// Set subframe ratio
-  void SetSubframeRatio (void);
+  void SetSubframeRatio(void);
   /**
    * Get symbols per frame allocated
    * \returns the symbols per the frame allocated
    */
-  uint32_t GetSymbolsPerFrameAllocated (void);
+  uint32_t GetSymbolsPerFrameAllocated(void);
 
 private:
   Ptr<WimaxNetDevice> m_device; ///< the device

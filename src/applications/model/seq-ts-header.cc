@@ -28,85 +28,76 @@
 namespace ns3
 {
 
-NS_LOG_COMPONENT_DEFINE ("SeqTsHeader");
+NS_LOG_COMPONENT_DEFINE("SeqTsHeader");
 
-NS_OBJECT_ENSURE_REGISTERED (SeqTsHeader);
+NS_OBJECT_ENSURE_REGISTERED(SeqTsHeader);
 
-SeqTsHeader::SeqTsHeader ()
-    : m_seq (0),
-      m_ts (Simulator::Now ().GetTimeStep ())
+SeqTsHeader::SeqTsHeader()
+    : m_seq(0),
+      m_ts(Simulator::Now().GetTimeStep())
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
 }
 
-void
-SeqTsHeader::SetSeq (uint32_t seq)
+void SeqTsHeader::SetSeq(uint32_t seq)
 {
-  NS_LOG_FUNCTION (this << seq);
+  NS_LOG_FUNCTION(this << seq);
   m_seq = seq;
 }
 
-uint32_t
-SeqTsHeader::GetSeq (void) const
+uint32_t SeqTsHeader::GetSeq(void) const
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
   return m_seq;
 }
 
-Time
-SeqTsHeader::GetTs (void) const
+Time SeqTsHeader::GetTs(void) const
 {
-  NS_LOG_FUNCTION (this);
-  return TimeStep (m_ts);
+  NS_LOG_FUNCTION(this);
+  return TimeStep(m_ts);
 }
 
-TypeId
-SeqTsHeader::GetTypeId (void)
+TypeId SeqTsHeader::GetTypeId(void)
 {
-  static TypeId tid = TypeId ("ns3::SeqTsHeader")
-                          .SetParent<Header> ()
-                          .SetGroupName ("Applications")
-                          .AddConstructor<SeqTsHeader> ();
+  static TypeId tid = TypeId("ns3::SeqTsHeader")
+                          .SetParent<Header>()
+                          .SetGroupName("Applications")
+                          .AddConstructor<SeqTsHeader>();
   return tid;
 }
 
-TypeId
-SeqTsHeader::GetInstanceTypeId (void) const
+TypeId SeqTsHeader::GetInstanceTypeId(void) const
 {
-  return GetTypeId ();
+  return GetTypeId();
 }
 
-void
-SeqTsHeader::Print (std::ostream& os) const
+void SeqTsHeader::Print(std::ostream& os) const
 {
-  NS_LOG_FUNCTION (this << &os);
-  os << "(seq=" << m_seq << " time=" << TimeStep (m_ts).As (Time::S) << ")";
+  NS_LOG_FUNCTION(this << &os);
+  os << "(seq=" << m_seq << " time=" << TimeStep(m_ts).As(Time::S) << ")";
 }
 
-uint32_t
-SeqTsHeader::GetSerializedSize (void) const
+uint32_t SeqTsHeader::GetSerializedSize(void) const
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
   return 4 + 8;
 }
 
-void
-SeqTsHeader::Serialize (Buffer::Iterator start) const
+void SeqTsHeader::Serialize(Buffer::Iterator start) const
 {
-  NS_LOG_FUNCTION (this << &start);
+  NS_LOG_FUNCTION(this << &start);
   Buffer::Iterator i = start;
-  i.WriteHtonU32 (m_seq);
-  i.WriteHtonU64 (m_ts);
+  i.WriteHtonU32(m_seq);
+  i.WriteHtonU64(m_ts);
 }
 
-uint32_t
-SeqTsHeader::Deserialize (Buffer::Iterator start)
+uint32_t SeqTsHeader::Deserialize(Buffer::Iterator start)
 {
-  NS_LOG_FUNCTION (this << &start);
+  NS_LOG_FUNCTION(this << &start);
   Buffer::Iterator i = start;
-  m_seq = i.ReadNtohU32 ();
-  m_ts = i.ReadNtohU64 ();
-  return GetSerializedSize ();
+  m_seq = i.ReadNtohU32();
+  m_ts = i.ReadNtohU64();
+  return GetSerializedSize();
 }
 
 } // namespace ns3

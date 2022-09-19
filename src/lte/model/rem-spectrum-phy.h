@@ -51,72 +51,72 @@ namespace ns3
 class RemSpectrumPhy : public SpectrumPhy
 {
 public:
-  RemSpectrumPhy ();
-  virtual ~RemSpectrumPhy ();
+  RemSpectrumPhy();
+  virtual ~RemSpectrumPhy();
 
   // inherited from Object
-  void DoDispose ();
+  void DoDispose();
   /**
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
   // inherited from SpectrumPhy
-  void SetChannel (Ptr<SpectrumChannel> c);
-  void SetMobility (Ptr<MobilityModel> m);
-  void SetDevice (Ptr<NetDevice> d);
-  Ptr<MobilityModel> GetMobility () const;
-  Ptr<NetDevice> GetDevice () const;
-  Ptr<const SpectrumModel> GetRxSpectrumModel () const;
-  Ptr<Object> GetAntenna () const;
-  void StartRx (Ptr<SpectrumSignalParameters> params);
+  void SetChannel(Ptr<SpectrumChannel> c);
+  void SetMobility(Ptr<MobilityModel> m);
+  void SetDevice(Ptr<NetDevice> d);
+  Ptr<MobilityModel> GetMobility() const;
+  Ptr<NetDevice> GetDevice() const;
+  Ptr<const SpectrumModel> GetRxSpectrumModel() const;
+  Ptr<Object> GetAntenna() const;
+  void StartRx(Ptr<SpectrumSignalParameters> params);
 
   /**
    * set the RX spectrum model to be used
    *
    * \param m
    */
-  void SetRxSpectrumModel (Ptr<const SpectrumModel> m);
+  void SetRxSpectrumModel(Ptr<const SpectrumModel> m);
 
   /**
    *
    * \param noisePower the noise power
    * \return the Signal to Noise Ratio calculated
    */
-  double GetSinr (double noisePower);
+  double GetSinr(double noisePower);
 
   /**
    * make StartRx a no-op from now on, and mark instance as inactive
    *
    */
-  void Deactivate ();
+  void Deactivate();
 
   /**
    *
    * \return true if active
    */
-  bool IsActive ();
+  bool IsActive();
 
   /**
    * Reset the SINR calculator
    *
    */
-  void Reset ();
+  void Reset();
 
   /**
    * set usage of DataChannel
    *
    * \param value if true, data channel signal will be processed, control signal otherwise
    */
-  void SetUseDataChannel (bool value);
+  void SetUseDataChannel(bool value);
 
   /**
    * set RB Id
    *
    * \param rbId Resource Block Id which will be processed
    */
-  void SetRbId (int32_t rbId);
+  void SetRbId(int32_t rbId);
 
 private:
   Ptr<MobilityModel> m_mobility;              ///< the mobility model

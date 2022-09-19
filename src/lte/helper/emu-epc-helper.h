@@ -45,26 +45,27 @@ public:
   /**
    * Constructor
    */
-  EmuEpcHelper ();
+  EmuEpcHelper();
 
   /**
    * Destructor
    */
-  virtual ~EmuEpcHelper ();
+  virtual ~EmuEpcHelper();
 
   // inherited from Object
   /**
    *  Register this type.
    *  \return The object TypeId.
    */
-  static TypeId GetTypeId (void);
-  TypeId GetInstanceTypeId () const;
-  virtual void DoDispose ();
+  static TypeId GetTypeId(void);
+  TypeId GetInstanceTypeId() const;
+  virtual void DoDispose();
 
   // inherited from EpcHelper
-  virtual void
-  AddEnb (Ptr<Node> enbNode, Ptr<NetDevice> lteEnbNetDevice, std::vector<uint16_t> cellIds);
-  virtual void AddX2Interface (Ptr<Node> enbNode1, Ptr<Node> enbNode2);
+  virtual void AddEnb(Ptr<Node> enbNode,
+                      Ptr<NetDevice> lteEnbNetDevice,
+                      std::vector<uint16_t> cellIds);
+  virtual void AddX2Interface(Ptr<Node> enbNode1, Ptr<Node> enbNode2);
 
 private:
   /**

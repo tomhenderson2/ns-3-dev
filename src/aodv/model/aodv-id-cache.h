@@ -50,8 +50,8 @@ public:
    * constructor
    * \param lifetime the lifetime for added entries
    */
-  IdCache (Time lifetime)
-      : m_lifetime (lifetime)
+  IdCache(Time lifetime)
+      : m_lifetime(lifetime)
   {
   }
 
@@ -61,20 +61,19 @@ public:
    * \param id the cache entry ID
    * \returns true if the pair exists
    */
-  bool IsDuplicate (Ipv4Address addr, uint32_t id);
+  bool IsDuplicate(Ipv4Address addr, uint32_t id);
   /// Remove all expired entries
-  void Purge ();
+  void Purge();
   /**
    * \returns number of entries in cache
    */
-  uint32_t GetSize ();
+  uint32_t GetSize();
 
   /**
    * Set lifetime for future added entries.
    * \param lifetime the lifetime for entries
    */
-  void
-  SetLifetime (Time lifetime)
+  void SetLifetime(Time lifetime)
   {
     m_lifetime = lifetime;
   }
@@ -83,8 +82,7 @@ public:
    * Return lifetime for existing entries in cache
    * \returns thhe lifetime
    */
-  Time
-  GetLifeTime () const
+  Time GetLifeTime() const
   {
     return m_lifetime;
   }
@@ -112,10 +110,9 @@ private:
      * \param u UniqueId entry
      * \return true if expired, false otherwise
      */
-    bool
-    operator() (const struct UniqueId& u) const
+    bool operator()(const struct UniqueId& u) const
     {
-      return (u.m_expire < Simulator::Now ());
+      return (u.m_expire < Simulator::Now());
     }
   };
 

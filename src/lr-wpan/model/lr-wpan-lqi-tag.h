@@ -43,39 +43,39 @@ public:
    *
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
-  virtual TypeId GetInstanceTypeId (void) const;
+  virtual TypeId GetInstanceTypeId(void) const;
 
   /**
    * Create a LrWpanLqiTag with the default LQI 0.
    */
-  LrWpanLqiTag (void);
+  LrWpanLqiTag(void);
 
   /**
    * Create a LrWpanLqiTag with the given LQI value.
    * \param lqi The LQI.
    */
-  LrWpanLqiTag (uint8_t lqi);
+  LrWpanLqiTag(uint8_t lqi);
 
-  virtual uint32_t GetSerializedSize (void) const;
-  virtual void Serialize (TagBuffer i) const;
-  virtual void Deserialize (TagBuffer i);
-  virtual void Print (std::ostream& os) const;
+  virtual uint32_t GetSerializedSize(void) const;
+  virtual void Serialize(TagBuffer i) const;
+  virtual void Deserialize(TagBuffer i);
+  virtual void Print(std::ostream& os) const;
 
   /**
    * Set the LQI to the given value.
    *
    * \param lqi the value of the LQI to set
    */
-  void Set (uint8_t lqi);
+  void Set(uint8_t lqi);
 
   /**
    * Get the LQI value.
    *
    * \return the LQI value
    */
-  uint8_t Get (void) const;
+  uint8_t Get(void) const;
 
 private:
   /**

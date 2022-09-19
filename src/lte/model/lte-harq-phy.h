@@ -53,15 +53,15 @@ typedef std::vector<HarqProcessInfoElement_t>
 class LteHarqPhy : public SimpleRefCount<LteHarqPhy>
 {
 public:
-  LteHarqPhy ();
-  ~LteHarqPhy ();
+  LteHarqPhy();
+  ~LteHarqPhy();
 
   /**
    * \brief Subframe Indication function
    * \param frameNo the frame number
    * \param subframeNo the subframe number
    */
-  void SubframeIndication (uint32_t frameNo, uint32_t subframeNo);
+  void SubframeIndication(uint32_t frameNo, uint32_t subframeNo);
 
   /**
    * \brief Return the cumulated MI of the HARQ procId in case of retransmissions
@@ -70,7 +70,7 @@ public:
    * \param layer layer no. (for MIMO spatial multiplexing)
    * \return the MI accumulated
    */
-  double GetAccumulatedMiDl (uint8_t harqProcId, uint8_t layer);
+  double GetAccumulatedMiDl(uint8_t harqProcId, uint8_t layer);
 
   /**
    * \brief Return the info of the HARQ procId in case of retransmissions
@@ -79,7 +79,7 @@ public:
    * \param layer layer no. (for MIMO spatial multiplexing)
    * \return the vector of the info related to HARQ proc Id
    */
-  HarqProcessInfoList_t GetHarqProcessInfoDl (uint8_t harqProcId, uint8_t layer);
+  HarqProcessInfoList_t GetHarqProcessInfoDl(uint8_t harqProcId, uint8_t layer);
 
   /**
    * \brief Return the cumulated MI of the HARQ procId in case of retransmissions
@@ -87,7 +87,7 @@ public:
    * \param rnti the RNTI of the transmitter
    * \return the MI accumulated
    */
-  double GetAccumulatedMiUl (uint16_t rnti);
+  double GetAccumulatedMiUl(uint16_t rnti);
 
   /**
    * \brief Return the info of the HARQ procId in case of retransmissions
@@ -96,7 +96,7 @@ public:
    * \param harqProcId the HARQ proc id
    * \return the vector of the info related to HARQ proc Id
    */
-  HarqProcessInfoList_t GetHarqProcessInfoUl (uint16_t rnti, uint8_t harqProcId);
+  HarqProcessInfoList_t GetHarqProcessInfoUl(uint16_t rnti, uint8_t harqProcId);
 
   /**
    * \brief Update the Info associated to the decodification of an HARQ process
@@ -107,18 +107,18 @@ public:
    * \param infoBytes the no. of bytes of info
    * \param codeBytes the total no. of bytes txed
    */
-  void UpdateDlHarqProcessStatus (uint8_t id,
-                                  uint8_t layer,
-                                  double mi,
-                                  uint16_t infoBytes,
-                                  uint16_t codeBytes);
+  void UpdateDlHarqProcessStatus(uint8_t id,
+                                 uint8_t layer,
+                                 double mi,
+                                 uint16_t infoBytes,
+                                 uint16_t codeBytes);
 
   /**
    * \brief Reset the info associated to the decodification of an HARQ process
    * for DL (asynchronous)
    * \param id the HARQ proc id
    */
-  void ResetDlHarqProcessStatus (uint8_t id);
+  void ResetDlHarqProcessStatus(uint8_t id);
 
   /**
    * \brief Update the MI value associated to the decodification of an HARQ process
@@ -128,7 +128,7 @@ public:
    * \param infoBytes the no. of bytes of info
    * \param codeBytes the total no. of bytes txed
    */
-  void UpdateUlHarqProcessStatus (uint16_t rnti, double mi, uint16_t infoBytes, uint16_t codeBytes);
+  void UpdateUlHarqProcessStatus(uint16_t rnti, double mi, uint16_t infoBytes, uint16_t codeBytes);
 
   /**
    * \brief Reset  the info associated to the decodification of an HARQ process
@@ -136,14 +136,14 @@ public:
    * \param rnti the RNTI of the transmitter
    * \param id the HARQ proc id
    */
-  void ResetUlHarqProcessStatus (uint16_t rnti, uint8_t id);
+  void ResetUlHarqProcessStatus(uint16_t rnti, uint8_t id);
 
   /**
    * \brief Clear the downlink HARQ buffer
    *
    * \param rnti the RNTI of the UE
    */
-  void ClearDlHarqBuffer (uint16_t rnti);
+  void ClearDlHarqBuffer(uint16_t rnti);
 
 private:
   std::vector<std::vector<HarqProcessInfoList_t>>

@@ -27,112 +27,104 @@
 
 using namespace ns3;
 
-NS_LOG_COMPONENT_DEFINE ("PacketDataCalculators");
+NS_LOG_COMPONENT_DEFINE("PacketDataCalculators");
 
 //--------------------------------------------------------------
 //----------------------------------------------
-PacketCounterCalculator::PacketCounterCalculator ()
+PacketCounterCalculator::PacketCounterCalculator()
 {
-  NS_LOG_FUNCTION_NOARGS ();
+  NS_LOG_FUNCTION_NOARGS();
 }
 
-PacketCounterCalculator::~PacketCounterCalculator ()
+PacketCounterCalculator::~PacketCounterCalculator()
 {
-  NS_LOG_FUNCTION_NOARGS ();
+  NS_LOG_FUNCTION_NOARGS();
 }
 
 /* static */
-TypeId
-PacketCounterCalculator::GetTypeId (void)
+TypeId PacketCounterCalculator::GetTypeId(void)
 {
-  static TypeId tid = TypeId ("ns3::PacketCounterCalculator")
-                          .SetParent<CounterCalculator<uint32_t>> ()
-                          .SetGroupName ("Network")
-                          .AddConstructor<PacketCounterCalculator> ();
+  static TypeId tid = TypeId("ns3::PacketCounterCalculator")
+                          .SetParent<CounterCalculator<uint32_t>>()
+                          .SetGroupName("Network")
+                          .AddConstructor<PacketCounterCalculator>();
   return tid;
 }
 
-void
-PacketCounterCalculator::DoDispose (void)
+void PacketCounterCalculator::DoDispose(void)
 {
-  NS_LOG_FUNCTION_NOARGS ();
+  NS_LOG_FUNCTION_NOARGS();
 
-  CounterCalculator<uint32_t>::DoDispose ();
+  CounterCalculator<uint32_t>::DoDispose();
   // PacketCounterCalculator::DoDispose
 }
 
-void
-PacketCounterCalculator::PacketUpdate (std::string path, Ptr<const Packet> packet)
+void PacketCounterCalculator::PacketUpdate(std::string path, Ptr<const Packet> packet)
 {
-  NS_LOG_FUNCTION_NOARGS ();
+  NS_LOG_FUNCTION_NOARGS();
 
-  CounterCalculator<uint32_t>::Update ();
+  CounterCalculator<uint32_t>::Update();
 
   // PacketCounterCalculator::Update
 }
 
-void
-PacketCounterCalculator::FrameUpdate (std::string path,
-                                      Ptr<const Packet> packet,
-                                      Mac48Address realto)
+void PacketCounterCalculator::FrameUpdate(std::string path,
+                                          Ptr<const Packet> packet,
+                                          Mac48Address realto)
 {
-  NS_LOG_FUNCTION_NOARGS ();
+  NS_LOG_FUNCTION_NOARGS();
 
-  CounterCalculator<uint32_t>::Update ();
+  CounterCalculator<uint32_t>::Update();
 
   // PacketCounterCalculator::Update
 }
 
 //--------------------------------------------------------------
 //----------------------------------------------
-PacketSizeMinMaxAvgTotalCalculator::PacketSizeMinMaxAvgTotalCalculator ()
+PacketSizeMinMaxAvgTotalCalculator::PacketSizeMinMaxAvgTotalCalculator()
 {
-  NS_LOG_FUNCTION_NOARGS ();
+  NS_LOG_FUNCTION_NOARGS();
 }
 
-PacketSizeMinMaxAvgTotalCalculator::~PacketSizeMinMaxAvgTotalCalculator ()
+PacketSizeMinMaxAvgTotalCalculator::~PacketSizeMinMaxAvgTotalCalculator()
 {
-  NS_LOG_FUNCTION_NOARGS ();
+  NS_LOG_FUNCTION_NOARGS();
 }
 
 /* static */
-TypeId
-PacketSizeMinMaxAvgTotalCalculator::GetTypeId (void)
+TypeId PacketSizeMinMaxAvgTotalCalculator::GetTypeId(void)
 {
-  static TypeId tid = TypeId ("ns3::PacketSizeMinMaxAvgTotalCalculator")
-                          .SetParent<MinMaxAvgTotalCalculator<uint32_t>> ()
-                          .SetGroupName ("Network")
-                          .AddConstructor<PacketSizeMinMaxAvgTotalCalculator> ();
+  static TypeId tid = TypeId("ns3::PacketSizeMinMaxAvgTotalCalculator")
+                          .SetParent<MinMaxAvgTotalCalculator<uint32_t>>()
+                          .SetGroupName("Network")
+                          .AddConstructor<PacketSizeMinMaxAvgTotalCalculator>();
   return tid;
 }
 
-void
-PacketSizeMinMaxAvgTotalCalculator::DoDispose (void)
+void PacketSizeMinMaxAvgTotalCalculator::DoDispose(void)
 {
-  NS_LOG_FUNCTION_NOARGS ();
+  NS_LOG_FUNCTION_NOARGS();
 
-  MinMaxAvgTotalCalculator<uint32_t>::DoDispose ();
+  MinMaxAvgTotalCalculator<uint32_t>::DoDispose();
   // end PacketSizeMinMaxAvgTotalCalculator::DoDispose
 }
 
-void
-PacketSizeMinMaxAvgTotalCalculator::PacketUpdate (std::string path, Ptr<const Packet> packet)
+void PacketSizeMinMaxAvgTotalCalculator::PacketUpdate(std::string path, Ptr<const Packet> packet)
 {
-  NS_LOG_FUNCTION_NOARGS ();
+  NS_LOG_FUNCTION_NOARGS();
 
-  MinMaxAvgTotalCalculator<uint32_t>::Update (packet->GetSize ());
+  MinMaxAvgTotalCalculator<uint32_t>::Update(packet->GetSize());
 
   // end PacketSizeMinMaxAvgTotalCalculator::Update
 }
 
-void
-PacketSizeMinMaxAvgTotalCalculator::FrameUpdate (std::string path,
-                                                 Ptr<const Packet> packet,
-                                                 Mac48Address realto)
+void PacketSizeMinMaxAvgTotalCalculator::FrameUpdate(std::string path,
+                                                     Ptr<const Packet> packet,
+                                                     Mac48Address realto)
 {
-  NS_LOG_FUNCTION_NOARGS ();
+  NS_LOG_FUNCTION_NOARGS();
 
-  MinMaxAvgTotalCalculator<uint32_t>::Update (packet->GetSize ());
+  MinMaxAvgTotalCalculator<uint32_t>::Update(packet->GetSize());
 
   // end PacketSizeMinMaxAvgTotalCalculator::Update
 }

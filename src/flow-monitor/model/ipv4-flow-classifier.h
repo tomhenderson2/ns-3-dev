@@ -49,7 +49,7 @@ public:
     uint16_t destinationPort;       //!< Destination port
   };
 
-  Ipv4FlowClassifier ();
+  Ipv4FlowClassifier();
 
   /// \brief try to classify the packet into flow-id and packet-id
   ///
@@ -61,15 +61,15 @@ public:
   /// \param ipPayload packet's IP payload
   /// \param out_flowId packet's FlowId
   /// \param out_packetId packet's identifier
-  bool Classify (const Ipv4Header& ipHeader,
-                 Ptr<const Packet> ipPayload,
-                 uint32_t* out_flowId,
-                 uint32_t* out_packetId);
+  bool Classify(const Ipv4Header& ipHeader,
+                Ptr<const Packet> ipPayload,
+                uint32_t* out_flowId,
+                uint32_t* out_packetId);
 
   /// Searches for the FiveTuple corresponding to the given flowId
   /// \param flowId the FlowId to search for
   /// \returns the FiveTuple corresponding to flowId
-  FiveTuple FindFlow (FlowId flowId) const;
+  FiveTuple FindFlow(FlowId flowId) const;
 
   /// Comparator used to sort the vector of DSCP values
   class SortByCount
@@ -79,8 +79,8 @@ public:
     /// \param left left operand
     /// \param right right operand
     /// \return true if left DSCP is greater than right DSCP
-    bool operator() (std::pair<Ipv4Header::DscpType, uint32_t> left,
-                     std::pair<Ipv4Header::DscpType, uint32_t> right);
+    bool operator()(std::pair<Ipv4Header::DscpType, uint32_t> left,
+                    std::pair<Ipv4Header::DscpType, uint32_t> right);
   };
 
   /// \brief get the DSCP values of the packets belonging to the flow with the
@@ -88,9 +88,9 @@ public:
   /// that DSCP value
   /// \param flowId the identifier of the flow of interest
   /// \returns the vector of DSCP values
-  std::vector<std::pair<Ipv4Header::DscpType, uint32_t>> GetDscpCounts (FlowId flowId) const;
+  std::vector<std::pair<Ipv4Header::DscpType, uint32_t>> GetDscpCounts(FlowId flowId) const;
 
-  virtual void SerializeToXmlStream (std::ostream& os, uint16_t indent) const;
+  virtual void SerializeToXmlStream(std::ostream& os, uint16_t indent) const;
 
 private:
   /// Map to Flows Identifiers to FlowIds
@@ -117,7 +117,7 @@ bool operator<(const Ipv4FlowClassifier::FiveTuple& t1, const Ipv4FlowClassifier
  * \param t2 the first operand
  * \returns true if the operands are equal
  */
-bool operator== (const Ipv4FlowClassifier::FiveTuple& t1, const Ipv4FlowClassifier::FiveTuple& t2);
+bool operator==(const Ipv4FlowClassifier::FiveTuple& t1, const Ipv4FlowClassifier::FiveTuple& t2);
 
 } // namespace ns3
 

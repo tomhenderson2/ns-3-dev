@@ -32,14 +32,14 @@ class Application;
 class TutorialApp : public Application
 {
 public:
-  TutorialApp ();
-  virtual ~TutorialApp ();
+  TutorialApp();
+  virtual ~TutorialApp();
 
   /**
    * Register this type.
    * \return The TypeId.
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
   /**
    * Setup the socket.
@@ -49,20 +49,20 @@ public:
    * \param nPackets The number of packets to transmit.
    * \param dataRate the datarate to use.
    */
-  void Setup (Ptr<Socket> socket,
-              Address address,
-              uint32_t packetSize,
-              uint32_t nPackets,
-              DataRate dataRate);
+  void Setup(Ptr<Socket> socket,
+             Address address,
+             uint32_t packetSize,
+             uint32_t nPackets,
+             DataRate dataRate);
 
 private:
-  virtual void StartApplication (void);
-  virtual void StopApplication (void);
+  virtual void StartApplication(void);
+  virtual void StopApplication(void);
 
   /// Schedule a new transmission.
-  void ScheduleTx (void);
+  void ScheduleTx(void);
   /// Send a packet.
-  void SendPacket (void);
+  void SendPacket(void);
 
   Ptr<Socket> m_socket;   //!< The tranmission socket.
   Address m_peer;         //!< The destination address.

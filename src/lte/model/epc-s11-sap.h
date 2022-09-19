@@ -38,7 +38,7 @@ namespace ns3
 class EpcS11Sap
 {
 public:
-  virtual ~EpcS11Sap ();
+  virtual ~EpcS11Sap();
 
   /**
    * GTPC message
@@ -102,7 +102,7 @@ public:
    *
    * \param msg the message
    */
-  virtual void CreateSessionResponse (CreateSessionResponseMessage msg) = 0;
+  virtual void CreateSessionResponse(CreateSessionResponseMessage msg) = 0;
 
   /**
    * Bearer Context Removed structure
@@ -124,7 +124,7 @@ public:
    * \brief As per 3GPP TS 29.274 Release 9 V9.3.0, a Delete Bearer Request message shall be sent on
    * the S11 interface by PGW to SGW and from SGW to MME \param msg the message
    */
-  virtual void DeleteBearerRequest (DeleteBearerRequestMessage msg) = 0;
+  virtual void DeleteBearerRequest(DeleteBearerRequestMessage msg) = 0;
 
   /**
    * Modify Bearer Response message, see 3GPP TS 29.274 7.2.7
@@ -146,7 +146,7 @@ public:
    *
    * \param msg the message
    */
-  virtual void ModifyBearerResponse (ModifyBearerResponseMessage msg) = 0;
+  virtual void ModifyBearerResponse(ModifyBearerResponseMessage msg) = 0;
 };
 
 /**
@@ -183,7 +183,7 @@ public:
    *
    * \param msg the message
    */
-  virtual void CreateSessionRequest (CreateSessionRequestMessage msg) = 0;
+  virtual void CreateSessionRequest(CreateSessionRequestMessage msg) = 0;
 
   /// BearerContextToBeCreated structure
   struct BearerContextToBeRemoved
@@ -204,7 +204,7 @@ public:
    * \brief As per 3GPP TS 29.274 Release 9 V9.3.0, a Delete Bearer Command message shall be sent on
    * the S11 interface by the MME to the SGW \param msg the DeleteBearerCommandMessage
    */
-  virtual void DeleteBearerCommand (DeleteBearerCommandMessage msg) = 0;
+  virtual void DeleteBearerCommand(DeleteBearerCommandMessage msg) = 0;
 
   /// BearerContextRemovedSgwPgw structure
   struct BearerContextRemovedSgwPgw
@@ -225,7 +225,7 @@ public:
    * \brief As per 3GPP TS 29.274 Release 9 V9.3.0, a Delete Bearer Command message shall be sent on
    * the S11 interface by the MME to the SGW \param msg the message
    */
-  virtual void DeleteBearerResponse (DeleteBearerResponseMessage msg) = 0;
+  virtual void DeleteBearerResponse(DeleteBearerResponseMessage msg) = 0;
 
   /**
    * Modify Bearer Request message, see 3GPP TS 29.274 7.2.7
@@ -240,7 +240,7 @@ public:
    *
    * \param msg the message
    */
-  virtual void ModifyBearerRequest (ModifyBearerRequestMessage msg) = 0;
+  virtual void ModifyBearerRequest(ModifyBearerRequestMessage msg) = 0;
 };
 
 /**
@@ -257,15 +257,15 @@ public:
    *
    * \param owner the owner class
    */
-  MemberEpcS11SapMme (C* owner);
+  MemberEpcS11SapMme(C* owner);
 
   // inherited from EpcS11SapMme
-  virtual void CreateSessionResponse (CreateSessionResponseMessage msg);
-  virtual void ModifyBearerResponse (ModifyBearerResponseMessage msg);
-  virtual void DeleteBearerRequest (DeleteBearerRequestMessage msg);
+  virtual void CreateSessionResponse(CreateSessionResponseMessage msg);
+  virtual void ModifyBearerResponse(ModifyBearerResponseMessage msg);
+  virtual void DeleteBearerRequest(DeleteBearerRequestMessage msg);
 
 private:
-  MemberEpcS11SapMme ();
+  MemberEpcS11SapMme();
   C* m_owner; ///< owner class
 };
 
@@ -275,35 +275,32 @@ private:
  * \param owner the owner class
  */
 template <class C>
-MemberEpcS11SapMme<C>::MemberEpcS11SapMme (C* owner)
-    : m_owner (owner)
+MemberEpcS11SapMme<C>::MemberEpcS11SapMme(C* owner)
+    : m_owner(owner)
 {
 }
 
 template <class C>
-MemberEpcS11SapMme<C>::MemberEpcS11SapMme ()
+MemberEpcS11SapMme<C>::MemberEpcS11SapMme()
 {
 }
 
 template <class C>
-void
-MemberEpcS11SapMme<C>::CreateSessionResponse (CreateSessionResponseMessage msg)
+void MemberEpcS11SapMme<C>::CreateSessionResponse(CreateSessionResponseMessage msg)
 {
-  m_owner->DoCreateSessionResponse (msg);
+  m_owner->DoCreateSessionResponse(msg);
 }
 
 template <class C>
-void
-MemberEpcS11SapMme<C>::DeleteBearerRequest (DeleteBearerRequestMessage msg)
+void MemberEpcS11SapMme<C>::DeleteBearerRequest(DeleteBearerRequestMessage msg)
 {
-  m_owner->DoDeleteBearerRequest (msg);
+  m_owner->DoDeleteBearerRequest(msg);
 }
 
 template <class C>
-void
-MemberEpcS11SapMme<C>::ModifyBearerResponse (ModifyBearerResponseMessage msg)
+void MemberEpcS11SapMme<C>::ModifyBearerResponse(ModifyBearerResponseMessage msg)
 {
-  m_owner->DoModifyBearerResponse (msg);
+  m_owner->DoModifyBearerResponse(msg);
 }
 
 /**
@@ -320,16 +317,16 @@ public:
    *
    * \param owner the owner class
    */
-  MemberEpcS11SapSgw (C* owner);
+  MemberEpcS11SapSgw(C* owner);
 
   // inherited from EpcS11SapSgw
-  virtual void CreateSessionRequest (CreateSessionRequestMessage msg);
-  virtual void ModifyBearerRequest (ModifyBearerRequestMessage msg);
-  virtual void DeleteBearerCommand (DeleteBearerCommandMessage msg);
-  virtual void DeleteBearerResponse (DeleteBearerResponseMessage msg);
+  virtual void CreateSessionRequest(CreateSessionRequestMessage msg);
+  virtual void ModifyBearerRequest(ModifyBearerRequestMessage msg);
+  virtual void DeleteBearerCommand(DeleteBearerCommandMessage msg);
+  virtual void DeleteBearerResponse(DeleteBearerResponseMessage msg);
 
 private:
-  MemberEpcS11SapSgw ();
+  MemberEpcS11SapSgw();
   C* m_owner; ///< owner class
 };
 
@@ -339,42 +336,38 @@ private:
  * \param owner the owner class
  */
 template <class C>
-MemberEpcS11SapSgw<C>::MemberEpcS11SapSgw (C* owner)
-    : m_owner (owner)
+MemberEpcS11SapSgw<C>::MemberEpcS11SapSgw(C* owner)
+    : m_owner(owner)
 {
 }
 
 template <class C>
-MemberEpcS11SapSgw<C>::MemberEpcS11SapSgw ()
+MemberEpcS11SapSgw<C>::MemberEpcS11SapSgw()
 {
 }
 
 template <class C>
-void
-MemberEpcS11SapSgw<C>::CreateSessionRequest (CreateSessionRequestMessage msg)
+void MemberEpcS11SapSgw<C>::CreateSessionRequest(CreateSessionRequestMessage msg)
 {
-  m_owner->DoCreateSessionRequest (msg);
+  m_owner->DoCreateSessionRequest(msg);
 }
 
 template <class C>
-void
-MemberEpcS11SapSgw<C>::ModifyBearerRequest (ModifyBearerRequestMessage msg)
+void MemberEpcS11SapSgw<C>::ModifyBearerRequest(ModifyBearerRequestMessage msg)
 {
-  m_owner->DoModifyBearerRequest (msg);
+  m_owner->DoModifyBearerRequest(msg);
 }
 
 template <class C>
-void
-MemberEpcS11SapSgw<C>::DeleteBearerCommand (DeleteBearerCommandMessage msg)
+void MemberEpcS11SapSgw<C>::DeleteBearerCommand(DeleteBearerCommandMessage msg)
 {
-  m_owner->DoDeleteBearerCommand (msg);
+  m_owner->DoDeleteBearerCommand(msg);
 }
 
 template <class C>
-void
-MemberEpcS11SapSgw<C>::DeleteBearerResponse (DeleteBearerResponseMessage msg)
+void MemberEpcS11SapSgw<C>::DeleteBearerResponse(DeleteBearerResponseMessage msg)
 {
-  m_owner->DoDeleteBearerResponse (msg);
+  m_owner->DoDeleteBearerResponse(msg);
 }
 
 } // namespace ns3

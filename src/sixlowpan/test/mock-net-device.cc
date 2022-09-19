@@ -35,320 +35,292 @@
 namespace ns3
 {
 
-NS_LOG_COMPONENT_DEFINE ("MockNetDevice");
-NS_OBJECT_ENSURE_REGISTERED (MockNetDevice);
+NS_LOG_COMPONENT_DEFINE("MockNetDevice");
+NS_OBJECT_ENSURE_REGISTERED(MockNetDevice);
 
-TypeId
-MockNetDevice::GetTypeId (void)
+TypeId MockNetDevice::GetTypeId(void)
 {
-  static TypeId tid = TypeId ("ns3::MockNetDevice")
-                          .SetParent<NetDevice> ()
-                          .SetGroupName ("Network")
-                          .AddConstructor<MockNetDevice> ()
-                          .AddAttribute ("PointToPointMode",
-                                         "The device is configured in Point to Point mode",
-                                         BooleanValue (false),
-                                         MakeBooleanAccessor (&MockNetDevice::m_pointToPointMode),
-                                         MakeBooleanChecker ());
+  static TypeId tid = TypeId("ns3::MockNetDevice")
+                          .SetParent<NetDevice>()
+                          .SetGroupName("Network")
+                          .AddConstructor<MockNetDevice>()
+                          .AddAttribute("PointToPointMode",
+                                        "The device is configured in Point to Point mode",
+                                        BooleanValue(false),
+                                        MakeBooleanAccessor(&MockNetDevice::m_pointToPointMode),
+                                        MakeBooleanChecker());
   return tid;
 }
 
-MockNetDevice::MockNetDevice ()
-    : m_node (0),
-      m_mtu (0xffff),
-      m_ifIndex (0),
-      m_linkUp (true)
+MockNetDevice::MockNetDevice()
+    : m_node(0),
+      m_mtu(0xffff),
+      m_ifIndex(0),
+      m_linkUp(true)
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
 }
 
-void
-MockNetDevice::Receive (Ptr<Packet> packet,
-                        uint16_t protocol,
-                        Address to,
-                        Address from,
-                        NetDevice::PacketType packetType)
+void MockNetDevice::Receive(Ptr<Packet> packet,
+                            uint16_t protocol,
+                            Address to,
+                            Address from,
+                            NetDevice::PacketType packetType)
 {
-  NS_LOG_FUNCTION (this << packet << protocol << to << from);
+  NS_LOG_FUNCTION(this << packet << protocol << to << from);
 
   if (packetType != NetDevice::PACKET_OTHERHOST)
-    {
-      m_rxCallback (this, packet, protocol, from);
-    }
+  {
+    m_rxCallback(this, packet, protocol, from);
+  }
 
-  if (!m_promiscCallback.IsNull ())
-    {
-      m_promiscCallback (this, packet, protocol, from, to, packetType);
-    }
+  if (!m_promiscCallback.IsNull())
+  {
+    m_promiscCallback(this, packet, protocol, from, to, packetType);
+  }
 }
 
-void
-MockNetDevice::SetIfIndex (const uint32_t index)
+void MockNetDevice::SetIfIndex(const uint32_t index)
 {
-  NS_LOG_FUNCTION (this << index);
+  NS_LOG_FUNCTION(this << index);
   m_ifIndex = index;
 }
 
-uint32_t
-MockNetDevice::GetIfIndex (void) const
+uint32_t MockNetDevice::GetIfIndex(void) const
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
   return m_ifIndex;
 }
 
-Ptr<Channel>
-MockNetDevice::GetChannel (void) const
+Ptr<Channel> MockNetDevice::GetChannel(void) const
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
   return 0;
 }
 
-void
-MockNetDevice::SetAddress (Address address)
+void MockNetDevice::SetAddress(Address address)
 {
-  NS_LOG_FUNCTION (this << address);
+  NS_LOG_FUNCTION(this << address);
   m_address = address;
 }
 
-Address
-MockNetDevice::GetAddress (void) const
+Address MockNetDevice::GetAddress(void) const
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
   return m_address;
 }
 
-bool
-MockNetDevice::SetMtu (const uint16_t mtu)
+bool MockNetDevice::SetMtu(const uint16_t mtu)
 {
-  NS_LOG_FUNCTION (this << mtu);
+  NS_LOG_FUNCTION(this << mtu);
   m_mtu = mtu;
   return true;
 }
 
-uint16_t
-MockNetDevice::GetMtu (void) const
+uint16_t MockNetDevice::GetMtu(void) const
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
   return m_mtu;
 }
 
-bool
-MockNetDevice::IsLinkUp (void) const
+bool MockNetDevice::IsLinkUp(void) const
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
   return m_linkUp;
 }
 
-void
-MockNetDevice::AddLinkChangeCallback (Callback<void> callback)
+void MockNetDevice::AddLinkChangeCallback(Callback<void> callback)
 {
-  NS_LOG_FUNCTION (this << &callback);
-  m_linkChangeCallbacks.ConnectWithoutContext (callback);
+  NS_LOG_FUNCTION(this << &callback);
+  m_linkChangeCallbacks.ConnectWithoutContext(callback);
 }
 
-bool
-MockNetDevice::IsBroadcast (void) const
+bool MockNetDevice::IsBroadcast(void) const
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
   if (m_pointToPointMode)
-    {
-      return false;
-    }
-  if (Mac64Address::IsMatchingType (m_address))
-    {
-      return false;
-    }
-  if (Mac8Address::IsMatchingType (m_address))
-    {
-      return false;
-    }
+  {
+    return false;
+  }
+  if (Mac64Address::IsMatchingType(m_address))
+  {
+    return false;
+  }
+  if (Mac8Address::IsMatchingType(m_address))
+  {
+    return false;
+  }
 
   return true;
 }
 
-Address
-MockNetDevice::GetBroadcast (void) const
+Address MockNetDevice::GetBroadcast(void) const
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
 
   Address address;
 
-  if (Mac48Address::IsMatchingType (m_address))
-    {
-      address = Mac48Address::GetBroadcast ();
-    }
-  else if (Mac16Address::IsMatchingType (m_address))
-    {
-      address = Mac16Address::GetBroadcast ();
-    }
+  if (Mac48Address::IsMatchingType(m_address))
+  {
+    address = Mac48Address::GetBroadcast();
+  }
+  else if (Mac16Address::IsMatchingType(m_address))
+  {
+    address = Mac16Address::GetBroadcast();
+  }
 
   return address;
 }
 
-bool
-MockNetDevice::IsMulticast (void) const
+bool MockNetDevice::IsMulticast(void) const
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
   if (m_pointToPointMode)
-    {
-      return false;
-    }
-  if (Mac64Address::IsMatchingType (m_address))
-    {
-      return false;
-    }
-  if (Mac8Address::IsMatchingType (m_address))
-    {
-      return false;
-    }
+  {
+    return false;
+  }
+  if (Mac64Address::IsMatchingType(m_address))
+  {
+    return false;
+  }
+  if (Mac8Address::IsMatchingType(m_address))
+  {
+    return false;
+  }
 
   return true;
 }
 
-Address
-MockNetDevice::GetMulticast (Ipv4Address multicastGroup) const
+Address MockNetDevice::GetMulticast(Ipv4Address multicastGroup) const
 {
-  NS_LOG_FUNCTION (this << multicastGroup);
+  NS_LOG_FUNCTION(this << multicastGroup);
 
   Address address;
 
-  if (Mac48Address::IsMatchingType (m_address))
-    {
-      address = Mac48Address::GetMulticast (multicastGroup);
-    }
-  else if (Mac16Address::IsMatchingType (m_address))
-    {
-      address = Mac16Address::GetMulticast (Ipv6Address::MakeIpv4MappedAddress (multicastGroup));
-    }
+  if (Mac48Address::IsMatchingType(m_address))
+  {
+    address = Mac48Address::GetMulticast(multicastGroup);
+  }
+  else if (Mac16Address::IsMatchingType(m_address))
+  {
+    address = Mac16Address::GetMulticast(Ipv6Address::MakeIpv4MappedAddress(multicastGroup));
+  }
 
   return address;
 }
 
-Address
-MockNetDevice::GetMulticast (Ipv6Address addr) const
+Address MockNetDevice::GetMulticast(Ipv6Address addr) const
 {
-  NS_LOG_FUNCTION (this << addr);
+  NS_LOG_FUNCTION(this << addr);
   Address address;
 
-  if (Mac48Address::IsMatchingType (m_address))
-    {
-      address = Mac48Address::GetMulticast (addr);
-    }
-  else if (Mac16Address::IsMatchingType (m_address))
-    {
-      address = Mac16Address::GetMulticast (addr);
-    }
+  if (Mac48Address::IsMatchingType(m_address))
+  {
+    address = Mac48Address::GetMulticast(addr);
+  }
+  else if (Mac16Address::IsMatchingType(m_address))
+  {
+    address = Mac16Address::GetMulticast(addr);
+  }
 
   return address;
 }
 
-bool
-MockNetDevice::IsPointToPoint (void) const
+bool MockNetDevice::IsPointToPoint(void) const
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
   if (m_pointToPointMode)
-    {
-      return true;
-    }
+  {
+    return true;
+  }
   return false;
 }
 
-bool
-MockNetDevice::IsBridge (void) const
+bool MockNetDevice::IsBridge(void) const
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
   return false;
 }
 
-bool
-MockNetDevice::Send (Ptr<Packet> packet, const Address& dest, uint16_t protocolNumber)
+bool MockNetDevice::Send(Ptr<Packet> packet, const Address& dest, uint16_t protocolNumber)
 {
-  NS_LOG_FUNCTION (this << packet << dest << protocolNumber);
+  NS_LOG_FUNCTION(this << packet << dest << protocolNumber);
 
-  return SendFrom (packet, m_address, dest, protocolNumber);
+  return SendFrom(packet, m_address, dest, protocolNumber);
 }
 
-bool
-MockNetDevice::SendFrom (Ptr<Packet> p,
-                         const Address& source,
-                         const Address& dest,
-                         uint16_t protocolNumber)
+bool MockNetDevice::SendFrom(Ptr<Packet> p,
+                             const Address& source,
+                             const Address& dest,
+                             uint16_t protocolNumber)
 {
-  NS_LOG_FUNCTION (this << p << source << dest << protocolNumber);
-  if (p->GetSize () > GetMtu ())
-    {
-      return false;
-    }
+  NS_LOG_FUNCTION(this << p << source << dest << protocolNumber);
+  if (p->GetSize() > GetMtu())
+  {
+    return false;
+  }
 
-  if (!m_sendCallback.IsNull ())
-    {
-      m_sendCallback (this, p, protocolNumber, source, dest, NetDevice::PACKET_HOST);
-    }
+  if (!m_sendCallback.IsNull())
+  {
+    m_sendCallback(this, p, protocolNumber, source, dest, NetDevice::PACKET_HOST);
+  }
 
   return true;
 }
 
-Ptr<Node>
-MockNetDevice::GetNode (void) const
+Ptr<Node> MockNetDevice::GetNode(void) const
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
   return m_node;
 }
 
-void
-MockNetDevice::SetNode (Ptr<Node> node)
+void MockNetDevice::SetNode(Ptr<Node> node)
 {
-  NS_LOG_FUNCTION (this << node);
+  NS_LOG_FUNCTION(this << node);
   m_node = node;
 }
 
-bool
-MockNetDevice::NeedsArp (void) const
+bool MockNetDevice::NeedsArp(void) const
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
   if (m_pointToPointMode)
-    {
-      return false;
-    }
+  {
+    return false;
+  }
   return true;
 }
 
-void
-MockNetDevice::SetReceiveCallback (NetDevice::ReceiveCallback cb)
+void MockNetDevice::SetReceiveCallback(NetDevice::ReceiveCallback cb)
 {
-  NS_LOG_FUNCTION (this << &cb);
+  NS_LOG_FUNCTION(this << &cb);
   m_rxCallback = cb;
 }
 
-void
-MockNetDevice::DoDispose (void)
+void MockNetDevice::DoDispose(void)
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
   m_node = 0;
-  m_rxCallback.Nullify ();
-  m_promiscCallback.Nullify ();
-  m_sendCallback.Nullify ();
-  NetDevice::DoDispose ();
+  m_rxCallback.Nullify();
+  m_promiscCallback.Nullify();
+  m_sendCallback.Nullify();
+  NetDevice::DoDispose();
 }
 
-void
-MockNetDevice::SetPromiscReceiveCallback (PromiscReceiveCallback cb)
+void MockNetDevice::SetPromiscReceiveCallback(PromiscReceiveCallback cb)
 {
-  NS_LOG_FUNCTION (this << &cb);
+  NS_LOG_FUNCTION(this << &cb);
   m_promiscCallback = cb;
 }
 
-bool
-MockNetDevice::SupportsSendFrom (void) const
+bool MockNetDevice::SupportsSendFrom(void) const
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
   return true;
 }
 
-void
-MockNetDevice::SetSendCallback (PromiscReceiveCallback cb)
+void MockNetDevice::SetSendCallback(PromiscReceiveCallback cb)
 {
-  NS_LOG_FUNCTION (this << &cb);
+  NS_LOG_FUNCTION(this << &cb);
   m_sendCallback = cb;
 }
 

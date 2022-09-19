@@ -57,7 +57,7 @@ public:
    *
    * \return The TypeId for this class
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
   /**
    * \brief Create a PointToPointChannel
@@ -65,13 +65,13 @@ public:
    * By default, you get a channel that has an "infinitely" fast
    * transmission speed and zero delay.
    */
-  PointToPointChannel ();
+  PointToPointChannel();
 
   /**
    * \brief Attach a given netdevice to this channel
    * \param device pointer to the netdevice to attach to the channel
    */
-  void Attach (Ptr<PointToPointNetDevice> device);
+  void Attach(Ptr<PointToPointNetDevice> device);
 
   /**
    * \brief Transmit a packet over this channel
@@ -80,40 +80,40 @@ public:
    * \param txTime Transmit time to apply
    * \returns true if successful (currently always true)
    */
-  virtual bool TransmitStart (Ptr<const Packet> p, Ptr<PointToPointNetDevice> src, Time txTime);
+  virtual bool TransmitStart(Ptr<const Packet> p, Ptr<PointToPointNetDevice> src, Time txTime);
 
   /**
    * \brief Get number of devices on this channel
    * \returns number of devices on this channel
    */
-  virtual std::size_t GetNDevices (void) const;
+  virtual std::size_t GetNDevices(void) const;
 
   /**
    * \brief Get PointToPointNetDevice corresponding to index i on this channel
    * \param i Index number of the device requested
    * \returns Ptr to PointToPointNetDevice requested
    */
-  Ptr<PointToPointNetDevice> GetPointToPointDevice (std::size_t i) const;
+  Ptr<PointToPointNetDevice> GetPointToPointDevice(std::size_t i) const;
 
   /**
    * \brief Get NetDevice corresponding to index i on this channel
    * \param i Index number of the device requested
    * \returns Ptr to NetDevice requested
    */
-  virtual Ptr<NetDevice> GetDevice (std::size_t i) const;
+  virtual Ptr<NetDevice> GetDevice(std::size_t i) const;
 
 protected:
   /**
    * \brief Get the delay associated with this channel
    * \returns Time delay
    */
-  Time GetDelay (void) const;
+  Time GetDelay(void) const;
 
   /**
    * \brief Check to make sure the link is initialized
    * \returns true if initialized, asserts otherwise
    */
-  bool IsInitialized (void) const;
+  bool IsInitialized(void) const;
 
   /**
    * \brief Get the net-device source
@@ -121,7 +121,7 @@ protected:
    * \returns Ptr to PointToPointNetDevice source for the
    * specified link
    */
-  Ptr<PointToPointNetDevice> GetSource (uint32_t i) const;
+  Ptr<PointToPointNetDevice> GetSource(uint32_t i) const;
 
   /**
    * \brief Get the net-device destination
@@ -129,7 +129,7 @@ protected:
    * \returns Ptr to PointToPointNetDevice destination for
    * the specified link
    */
-  Ptr<PointToPointNetDevice> GetDestination (uint32_t i) const;
+  Ptr<PointToPointNetDevice> GetDestination(uint32_t i) const;
 
   /**
    * TracedCallback signature for packet transmission animation events.
@@ -142,11 +142,11 @@ protected:
    * \deprecated The non-const \c Ptr<NetDevice> argument is deprecated
    * and will be changed to \c Ptr<const NetDevice> in a future release.
    */
-  typedef void (*TxRxAnimationCallback) (Ptr<const Packet> packet,
-                                         Ptr<NetDevice> txDevice,
-                                         Ptr<NetDevice> rxDevice,
-                                         Time duration,
-                                         Time lastBitTime);
+  typedef void (*TxRxAnimationCallback)(Ptr<const Packet> packet,
+                                        Ptr<NetDevice> txDevice,
+                                        Ptr<NetDevice> rxDevice,
+                                        Time duration,
+                                        Time lastBitTime);
 
 private:
   /** Each point to point link has exactly two net devices. */
@@ -198,10 +198,10 @@ private:
     /** \brief Create the link, it will be in INITIALIZING state
      *
      */
-    Link ()
-        : m_state (INITIALIZING),
-          m_src (0),
-          m_dst (0)
+    Link()
+        : m_state(INITIALIZING),
+          m_src(0),
+          m_dst(0)
     {
     }
 

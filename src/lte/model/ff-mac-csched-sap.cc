@@ -23,11 +23,11 @@
 namespace ns3
 {
 
-FfMacCschedSapProvider::~FfMacCschedSapProvider ()
+FfMacCschedSapProvider::~FfMacCschedSapProvider()
 {
 }
 
-FfMacCschedSapUser::~FfMacCschedSapUser ()
+FfMacCschedSapUser::~FfMacCschedSapUser()
 {
 }
 

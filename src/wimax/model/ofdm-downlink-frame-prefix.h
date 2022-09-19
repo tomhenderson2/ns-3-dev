@@ -36,79 +36,79 @@ namespace ns3
 class DlFramePrefixIe
 {
 public:
-  DlFramePrefixIe ();
-  ~DlFramePrefixIe ();
+  DlFramePrefixIe();
+  ~DlFramePrefixIe();
 
   /**
    * Set rate ID field
    * \param rateId the rate ID
    */
-  void SetRateId (uint8_t rateId);
+  void SetRateId(uint8_t rateId);
   /**
    * Set DIUC field
    * \param diuc the DIUC
    */
-  void SetDiuc (uint8_t diuc);
+  void SetDiuc(uint8_t diuc);
   /**
    * Set preamble present field
    * \param preamblePresent the preambel present
    */
-  void SetPreamblePresent (uint8_t preamblePresent);
+  void SetPreamblePresent(uint8_t preamblePresent);
   /**
    * Set length field
    * \param length the length
    */
-  void SetLength (uint16_t length);
+  void SetLength(uint16_t length);
   /**
    * Set start time field
    * \param startTime the start time
    */
-  void SetStartTime (uint16_t startTime);
+  void SetStartTime(uint16_t startTime);
 
   /**
    * Get rate ID field
    * \returns the rate ID
    */
-  uint8_t GetRateId (void) const;
+  uint8_t GetRateId(void) const;
   /**
    * Get DIUC field
    * \returns the DIUC
    */
-  uint8_t GetDiuc (void) const;
+  uint8_t GetDiuc(void) const;
   /**
    * Get preamble present field
    * \returns the preamble present
    */
-  uint8_t GetPreamblePresent (void) const;
+  uint8_t GetPreamblePresent(void) const;
   /**
    * Get length field
    * \returns the length
    */
-  uint16_t GetLength (void) const;
+  uint16_t GetLength(void) const;
   /**
    * Get start time field
    * \returns the start time
    */
-  uint16_t GetStartTime (void) const;
+  uint16_t GetStartTime(void) const;
 
   /**
    * Get size field
    * \returns the size
    */
-  uint16_t GetSize (void) const;
+  uint16_t GetSize(void) const;
 
   /**
    * Write item function
    * \param start the iterator
    * \returns the updated iterator
    */
-  Buffer::Iterator Write (Buffer::Iterator start) const;
+  Buffer::Iterator Write(Buffer::Iterator start) const;
   /**
    * Read item function
    * \param start the iterator
    * \returns the updated iterator
    */
-  Buffer::Iterator Read (Buffer::Iterator start);
+  Buffer::Iterator Read(Buffer::Iterator start);
 
 private:
   uint8_t m_rateId;          ///< rate ID
@@ -141,76 +141,76 @@ namespace ns3
 class OfdmDownlinkFramePrefix : public Header
 {
 public:
-  OfdmDownlinkFramePrefix ();
-  ~OfdmDownlinkFramePrefix ();
+  OfdmDownlinkFramePrefix();
+  ~OfdmDownlinkFramePrefix();
 
   /**
    * Register this type.
    * \return The TypeId.
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
   /**
    * Set base station ID field
    * \param baseStationId the base station ID
    */
-  void SetBaseStationId (Mac48Address baseStationId);
+  void SetBaseStationId(Mac48Address baseStationId);
   /**
    * Set frame number field
    * \param frameNumber the frame number
    */
-  void SetFrameNumber (uint32_t frameNumber);
+  void SetFrameNumber(uint32_t frameNumber);
   /**
    * Set configuration change count field
    * \param configurationChangeCount the configuration change count
    */
-  void SetConfigurationChangeCount (uint8_t configurationChangeCount);
+  void SetConfigurationChangeCount(uint8_t configurationChangeCount);
   /**
    * Add DL frame prefix element field
    * \param dlFramePrefixElement the DL frane prefix element
    */
-  void AddDlFramePrefixElement (DlFramePrefixIe dlFramePrefixElement);
+  void AddDlFramePrefixElement(DlFramePrefixIe dlFramePrefixElement);
   /**
    * Set HCS field
    * \param hcs the HCS
    */
-  void SetHcs (uint8_t hcs);
+  void SetHcs(uint8_t hcs);
 
   /**
    * Get base station ID field
    * \returns the base station ID
    */
-  Mac48Address GetBaseStationId (void) const;
+  Mac48Address GetBaseStationId(void) const;
   /**
    * Get frame number field
    * \returns the frame number
    */
-  uint32_t GetFrameNumber (void) const;
+  uint32_t GetFrameNumber(void) const;
   /**
    * Get configuration change count field
    * \returns the configuration change count
    */
-  uint8_t GetConfigurationChangeCount (void) const;
+  uint8_t GetConfigurationChangeCount(void) const;
   /**
    * Get DL frame prefix elements
    * \returns the DL frame prefix elements
    */
-  std::vector<DlFramePrefixIe> GetDlFramePrefixElements (void) const;
+  std::vector<DlFramePrefixIe> GetDlFramePrefixElements(void) const;
   /**
    * Get HCS field
    * \returns the HCS
    */
-  uint8_t GetHcs (void) const;
+  uint8_t GetHcs(void) const;
 
   /**
    * Get name field
    * \returns the name
    */
-  std::string GetName (void) const;
-  void Print (std::ostream& os) const;
-  uint32_t GetSerializedSize (void) const;
-  void Serialize (Buffer::Iterator start) const;
-  uint32_t Deserialize (Buffer::Iterator start);
+  std::string GetName(void) const;
+  void Print(std::ostream& os) const;
+  uint32_t GetSerializedSize(void) const;
+  void Serialize(Buffer::Iterator start) const;
+  uint32_t Deserialize(Buffer::Iterator start);
 
 private:
   Mac48Address m_baseStationId; ///< base station ID

@@ -57,17 +57,17 @@ public:
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
   /**
    * Constructor for the ThreeGppV2vUrbanChannelConditionModel class
    */
-  ThreeGppV2vUrbanChannelConditionModel ();
+  ThreeGppV2vUrbanChannelConditionModel();
 
   /**
    * Destructor for the ThreeGppV2vUrbanChannelConditionModel class
    */
-  virtual ~ThreeGppV2vUrbanChannelConditionModel () override;
+  virtual ~ThreeGppV2vUrbanChannelConditionModel() override;
 
 private:
   /**
@@ -78,8 +78,7 @@ private:
    * \param b rx mobility model
    * \return the LOS probability
    */
-  virtual double ComputePlos (Ptr<const MobilityModel> a,
-                              Ptr<const MobilityModel> b) const override;
+  virtual double ComputePlos(Ptr<const MobilityModel> a, Ptr<const MobilityModel> b) const override;
 
   /**
    * Compute the NLOS probability. It determines the presence of obstructions
@@ -90,8 +89,8 @@ private:
    * \param b rx mobility model
    * \return the NLOS probability
    */
-  virtual double ComputePnlos (Ptr<const MobilityModel> a,
-                               Ptr<const MobilityModel> b) const override;
+  virtual double ComputePnlos(Ptr<const MobilityModel> a,
+                              Ptr<const MobilityModel> b) const override;
 
   Ptr<BuildingsChannelConditionModel>
       m_buildingsCcm; //!< used to determine the obstructions due to buildings
@@ -122,17 +121,17 @@ public:
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
   /**
    * Constructor for the ThreeGppV2vHighwayChannelConditionModel class
    */
-  ThreeGppV2vHighwayChannelConditionModel ();
+  ThreeGppV2vHighwayChannelConditionModel();
 
   /**
    * Destructor for the ThreeGppV2vHighwayChannelConditionModel class
    */
-  virtual ~ThreeGppV2vHighwayChannelConditionModel () override;
+  virtual ~ThreeGppV2vHighwayChannelConditionModel() override;
 
 private:
   /**
@@ -143,8 +142,7 @@ private:
    * \param b rx mobility model
    * \return the LOS probability
    */
-  virtual double ComputePlos (Ptr<const MobilityModel> a,
-                              Ptr<const MobilityModel> b) const override;
+  virtual double ComputePlos(Ptr<const MobilityModel> a, Ptr<const MobilityModel> b) const override;
 
   /**
    * Compute the NLOS probability. It determines the presence of obstructions
@@ -155,8 +153,8 @@ private:
    * \param b rx mobility model
    * \return the NLOS probability
    */
-  virtual double ComputePnlos (Ptr<const MobilityModel> a,
-                               Ptr<const MobilityModel> b) const override;
+  virtual double ComputePnlos(Ptr<const MobilityModel> a,
+                              Ptr<const MobilityModel> b) const override;
 
   /**
    * \brief The callback which is hooked to a method to compute channel condition.
@@ -171,7 +169,7 @@ private:
    * , which construct the ChannelCondtion object and set the condition to
    * outdoor to outdoor with LOS.
    */
-  std::function<Ptr<ChannelCondition> (Ptr<const MobilityModel>, Ptr<const MobilityModel>)>
+  std::function<Ptr<ChannelCondition>(Ptr<const MobilityModel>, Ptr<const MobilityModel>)>
       ComputeChCond;
 
   /**
@@ -184,8 +182,8 @@ private:
    * \param b rx mobility model
    * \return the the condition of the channel between \p a and \p b
    */
-  Ptr<ChannelCondition> GetChCondAndFixCallback (Ptr<const MobilityModel> a,
-                                                 Ptr<const MobilityModel> b);
+  Ptr<ChannelCondition> GetChCondAndFixCallback(Ptr<const MobilityModel> a,
+                                                Ptr<const MobilityModel> b);
 
   /**
    * \brief Get the channel condition between \p a and \p b
@@ -197,8 +195,8 @@ private:
    * \param b rx mobility model
    * \return the condition of the channel between \p a and \p b
    */
-  Ptr<ChannelCondition> GetChCondWithBuildings (Ptr<const MobilityModel> a,
-                                                Ptr<const MobilityModel> b) const;
+  Ptr<ChannelCondition> GetChCondWithBuildings(Ptr<const MobilityModel> a,
+                                               Ptr<const MobilityModel> b) const;
 
   /**
    * \brief Get the channel condition between \p a and \p b
@@ -209,8 +207,8 @@ private:
    * \param b rx mobility model
    * \return the condition of the channel between \p a and \p b
    */
-  Ptr<ChannelCondition> GetChCondWithNoBuildings (Ptr<const MobilityModel> a,
-                                                  Ptr<const MobilityModel> b) const;
+  Ptr<ChannelCondition> GetChCondWithNoBuildings(Ptr<const MobilityModel> a,
+                                                 Ptr<const MobilityModel> b) const;
 
   Ptr<BuildingsChannelConditionModel>
       m_buildingsCcm; //!< used to determine the obstructions due to buildings

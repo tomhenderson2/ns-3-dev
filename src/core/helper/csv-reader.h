@@ -245,7 +245,7 @@ public:
    * \param filepath Path to a file containing CSV data.
    * \param delimiter Character used to separate fields in the data file.
    */
-  CsvReader (const std::string& filepath, char delimiter = ',');
+  CsvReader(const std::string& filepath, char delimiter = ',');
 
   /**
    * Constructor
@@ -255,33 +255,33 @@ public:
    * \param stream Input stream containing csv data.
    * \param delimiter Character used to separate fields in the data stream.
    */
-  CsvReader (std::istream& stream, char delimiter = ',');
+  CsvReader(std::istream& stream, char delimiter = ',');
 
   /**
    * Destructor
    */
-  virtual ~CsvReader ();
+  virtual ~CsvReader();
 
   /**
    * Returns the number of columns in the csv data.
    *
    * \return Number of columns
    */
-  std::size_t ColumnCount () const;
+  std::size_t ColumnCount() const;
 
   /**
    * The number of lines that have been read.
    *
    * \return The number of lines that have been read.
    */
-  std::size_t RowNumber () const;
+  std::size_t RowNumber() const;
 
   /**
    * Returns the delimiter character specified during object construction.
    *
    * \return Character used as the column separator.
    */
-  char Delimiter () const;
+  char Delimiter() const;
 
   /**
    * Reads one line from the input until a new line is encountered.
@@ -291,7 +291,7 @@ public:
    * \return \c true if a line was read successfully or \c false if the
    * read failed or reached the end of the file.
    */
-  bool FetchNextRow ();
+  bool FetchNextRow();
 
   /**
    * Attempt to convert from the string data in the specified column
@@ -306,7 +306,7 @@ public:
    * was converted to the specified data type.
    */
   template <class T>
-  bool GetValue (std::size_t columnIndex, T& value) const;
+  bool GetValue(std::size_t columnIndex, T& value) const;
 
   /**
    * Check if the current row is blank.
@@ -318,7 +318,7 @@ public:
    *
    * \returns \c true if the input row is a blank line.
    */
-  bool IsBlankRow () const;
+  bool IsBlankRow() const;
 
 private:
   /**
@@ -332,31 +332,31 @@ private:
    * \c false otherwise.
    */
   /** @{ */
-  bool GetValueAs (std::string input, double& value) const;
+  bool GetValueAs(std::string input, double& value) const;
 
-  bool GetValueAs (std::string input, float& value) const;
+  bool GetValueAs(std::string input, float& value) const;
 
-  bool GetValueAs (std::string input, signed char& value) const;
+  bool GetValueAs(std::string input, signed char& value) const;
 
-  bool GetValueAs (std::string input, short& value) const;
+  bool GetValueAs(std::string input, short& value) const;
 
-  bool GetValueAs (std::string input, int& value) const;
+  bool GetValueAs(std::string input, int& value) const;
 
-  bool GetValueAs (std::string input, long& value) const;
+  bool GetValueAs(std::string input, long& value) const;
 
-  bool GetValueAs (std::string input, long long& value) const;
+  bool GetValueAs(std::string input, long long& value) const;
 
-  bool GetValueAs (std::string input, std::string& value) const;
+  bool GetValueAs(std::string input, std::string& value) const;
 
-  bool GetValueAs (std::string input, unsigned char& value) const;
+  bool GetValueAs(std::string input, unsigned char& value) const;
 
-  bool GetValueAs (std::string input, unsigned short& value) const;
+  bool GetValueAs(std::string input, unsigned short& value) const;
 
-  bool GetValueAs (std::string input, unsigned int& value) const;
+  bool GetValueAs(std::string input, unsigned int& value) const;
 
-  bool GetValueAs (std::string input, unsigned long& value) const;
+  bool GetValueAs(std::string input, unsigned long& value) const;
 
-  bool GetValueAs (std::string input, unsigned long long& value) const;
+  bool GetValueAs(std::string input, unsigned long long& value) const;
   /** @} */
 
   /**
@@ -366,14 +366,14 @@ private:
    * \return \c true if \pname{c} is the delimiter character,
    * \c false otherwise.
    */
-  bool IsDelimiter (char c) const;
+  bool IsDelimiter(char c) const;
 
   /**
    * Scans the string and splits it into individual columns based on the delimiter.
    *
    * \param [in] line String containing delimiter separated data.
    */
-  void ParseLine (const std::string& line);
+  void ParseLine(const std::string& line);
 
   /**
    * Extracts the data for one column in a csv row.
@@ -383,8 +383,9 @@ private:
    * \return A tuple containing the content of the column and an iterator
    * pointing to the position in the row where the column ended.
    */
-  std::tuple<std::string, std::string::const_iterator>
-  ParseColumn (std::string::const_iterator begin, std::string::const_iterator end);
+  std::tuple<std::string, std::string::const_iterator> ParseColumn(
+      std::string::const_iterator begin,
+      std::string::const_iterator end);
 
   /**
    * Container of CSV data.  Each entry represents one field in a row
@@ -411,17 +412,16 @@ private:
  ***************************************************/
 
 template <class T>
-bool
-CsvReader::GetValue (std::size_t columnIndex, T& value) const
+bool CsvReader::GetValue(std::size_t columnIndex, T& value) const
 {
-  if (columnIndex >= ColumnCount ())
-    {
-      return false;
-    }
+  if (columnIndex >= ColumnCount())
+  {
+    return false;
+  }
 
   std::string cell = m_columns[columnIndex];
 
-  return GetValueAs (std::move (cell), value);
+  return GetValueAs(std::move(cell), value);
 }
 
 } //  namespace ns3

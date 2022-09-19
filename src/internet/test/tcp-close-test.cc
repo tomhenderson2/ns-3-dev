@@ -27,7 +27,7 @@
 namespace ns3
 {
 
-NS_LOG_COMPONENT_DEFINE ("TcpCloseTestSuite");
+NS_LOG_COMPONENT_DEFINE("TcpCloseTestSuite");
 
 /**
  * \brief Check if the TCP correctly close the connection after receiving
@@ -40,26 +40,25 @@ public:
    * \brief Constructor
    * \param sackEnabled Enable or disable SACK
    */
-  TcpCloseWithLossTestCase (bool sackEnabled);
+  TcpCloseWithLossTestCase(bool sackEnabled);
 
 protected:
-  Ptr<ErrorModel> CreateReceiverErrorModel ();
-  virtual void ConfigureProperties ();
-  void Tx (const Ptr<const Packet> p, const TcpHeader& h, SocketWho who);
-  void Rx (const Ptr<const Packet> p, const TcpHeader& h, SocketWho who);
-  void FinalChecks ();
+  Ptr<ErrorModel> CreateReceiverErrorModel();
+  virtual void ConfigureProperties();
+  void Tx(const Ptr<const Packet> p, const TcpHeader& h, SocketWho who);
+  void Rx(const Ptr<const Packet> p, const TcpHeader& h, SocketWho who);
+  void FinalChecks();
 
-  virtual void
-  NormalClose (SocketWho who)
+  virtual void NormalClose(SocketWho who)
   {
     if (who == SENDER)
-      {
-        m_sendClose = true;
-      }
+    {
+      m_sendClose = true;
+    }
     else
-      {
-        m_recvClose = true;
-      }
+    {
+      m_recvClose = true;
+    }
   }
 
   /**
@@ -68,7 +67,7 @@ protected:
    * \param tcpH TCP header
    * \param pkt packet
    */
-  void PktDropped (const Ipv4Header& ipH, const TcpHeader& tcpH, Ptr<const Packet> pkt);
+  void PktDropped(const Ipv4Header& ipH, const TcpHeader& tcpH, Ptr<const Packet> pkt);
 
 private:
   Ptr<TcpSeqErrorModel> m_errorModel; //!< The error model
@@ -78,8 +77,8 @@ private:
   bool m_sackEnabled;                 //!< true if sack should be enabled
 };
 
-TcpCloseWithLossTestCase::TcpCloseWithLossTestCase (bool sackEnabled)
-    : TcpGeneralTest ("Testing connection closing with retransmissions")
+TcpCloseWithLossTestCase::TcpCloseWithLossTestCase(bool sackEnabled)
+    : TcpGeneralTest("Testing connection closing with retransmissions")
 {
   m_sendClose = false;
   m_recvClose = false;
@@ -87,71 +86,65 @@ TcpCloseWithLossTestCase::TcpCloseWithLossTestCase (bool sackEnabled)
   m_sackEnabled = sackEnabled;
 }
 
-void
-TcpCloseWithLossTestCase::ConfigureProperties ()
+void TcpCloseWithLossTestCase::ConfigureProperties()
 {
-  TcpGeneralTest::ConfigureProperties ();
-  SetAppPktSize (1400);
-  SetAppPktCount (1);
-  SetAppPktInterval (MilliSeconds (0));
-  SetInitialCwnd (SENDER, 4);
-  SetMTU (1452);
-  SetSegmentSize (SENDER, 700);
-  GetSenderSocket ()->SetAttribute ("Timestamp", BooleanValue (false));
-  GetReceiverSocket ()->SetAttribute ("Timestamp", BooleanValue (false));
-  GetSenderSocket ()->SetAttribute ("Sack", BooleanValue (m_sackEnabled));
+  TcpGeneralTest::ConfigureProperties();
+  SetAppPktSize(1400);
+  SetAppPktCount(1);
+  SetAppPktInterval(MilliSeconds(0));
+  SetInitialCwnd(SENDER, 4);
+  SetMTU(1452);
+  SetSegmentSize(SENDER, 700);
+  GetSenderSocket()->SetAttribute("Timestamp", BooleanValue(false));
+  GetReceiverSocket()->SetAttribute("Timestamp", BooleanValue(false));
+  GetSenderSocket()->SetAttribute("Sack", BooleanValue(m_sackEnabled));
 }
 
-void
-TcpCloseWithLossTestCase::FinalChecks ()
+void TcpCloseWithLossTestCase::FinalChecks()
 {
-  NS_TEST_ASSERT_MSG_EQ (m_sendClose, true, "Sender has not closed successfully the connection");
-  NS_TEST_ASSERT_MSG_EQ (m_recvClose, true, "Recv has not closed successfully the connection");
+  NS_TEST_ASSERT_MSG_EQ(m_sendClose, true, "Sender has not closed successfully the connection");
+  NS_TEST_ASSERT_MSG_EQ(m_recvClose, true, "Recv has not closed successfully the connection");
 }
 
-Ptr<ErrorModel>
-TcpCloseWithLossTestCase::CreateReceiverErrorModel ()
+Ptr<ErrorModel> TcpCloseWithLossTestCase::CreateReceiverErrorModel()
 {
-  m_errorModel = CreateObject<TcpSeqErrorModel> ();
-  m_errorModel->AddSeqToKill (SequenceNumber32 (1));
+  m_errorModel = CreateObject<TcpSeqErrorModel>();
+  m_errorModel->AddSeqToKill(SequenceNumber32(1));
 
-  m_errorModel->SetDropCallback (MakeCallback (&TcpCloseWithLossTestCase::PktDropped, this));
+  m_errorModel->SetDropCallback(MakeCallback(&TcpCloseWithLossTestCase::PktDropped, this));
 
   return m_errorModel;
 }
 
-void
-TcpCloseWithLossTestCase::PktDropped (const Ipv4Header& ipH,
-                                      const TcpHeader& tcpH,
-                                      Ptr<const Packet> pkt)
+void TcpCloseWithLossTestCase::PktDropped(const Ipv4Header& ipH,
+                                          const TcpHeader& tcpH,
+                                          Ptr<const Packet> pkt)
 {
-  NS_LOG_INFO ("Dropped " << tcpH);
+  NS_LOG_INFO("Dropped " << tcpH);
 }
 
-void
-TcpCloseWithLossTestCase::Tx (const Ptr<const Packet> p, const TcpHeader& h, SocketWho who)
+void TcpCloseWithLossTestCase::Tx(const Ptr<const Packet> p, const TcpHeader& h, SocketWho who)
 {
   if (who == SENDER)
-    {
-      NS_LOG_INFO ("Sender TX: " << h << " size " << p->GetSize ());
-    }
+  {
+    NS_LOG_INFO("Sender TX: " << h << " size " << p->GetSize());
+  }
   else
-    {
-      NS_LOG_INFO ("Receiver TX: " << h << " size " << p->GetSize ());
-    }
+  {
+    NS_LOG_INFO("Receiver TX: " << h << " size " << p->GetSize());
+  }
 }
 
-void
-TcpCloseWithLossTestCase::Rx (const Ptr<const Packet> p, const TcpHeader& h, SocketWho who)
+void TcpCloseWithLossTestCase::Rx(const Ptr<const Packet> p, const TcpHeader& h, SocketWho who)
 {
   if (who == SENDER)
-    {
-      NS_LOG_INFO ("Sender RX: " << h << " size " << p->GetSize ());
-    }
+  {
+    NS_LOG_INFO("Sender RX: " << h << " size " << p->GetSize());
+  }
   else
-    {
-      NS_LOG_INFO ("Receiver RX: " << h << " size " << p->GetSize ());
-    }
+  {
+    NS_LOG_INFO("Receiver RX: " << h << " size " << p->GetSize());
+  }
 }
 
 /**
@@ -160,11 +153,11 @@ TcpCloseWithLossTestCase::Rx (const Ptr<const Packet> p, const TcpHeader& h, Soc
 class TcpTcpCloseTestSuite : public TestSuite
 {
 public:
-  TcpTcpCloseTestSuite ()
-      : TestSuite ("tcp-close", UNIT)
+  TcpTcpCloseTestSuite()
+      : TestSuite("tcp-close", UNIT)
   {
-    AddTestCase (new TcpCloseWithLossTestCase (true), TestCase::QUICK);
-    AddTestCase (new TcpCloseWithLossTestCase (false), TestCase::QUICK);
+    AddTestCase(new TcpCloseWithLossTestCase(true), TestCase::QUICK);
+    AddTestCase(new TcpCloseWithLossTestCase(false), TestCase::QUICK);
   }
 };
 

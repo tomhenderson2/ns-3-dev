@@ -60,8 +60,8 @@ enum dot11sSynchronizationProtocolIdentifier
 // in 7.3.2.98.6 Authentication Protocol Identifier - 802.11s-2011
 enum dot11sAuthenticationProtocol
 {
-  AUTH_NULL
-  = 0x00, // No authentication method is required to establish mesh peerings within the MBSS
+  AUTH_NULL =
+      0x00, // No authentication method is required to establish mesh peerings within the MBSS
   AUTH_SAE = 0x01,  // SAE defined in 8.2a
   AUTH_IEEE = 0x02, // IEEE 802.1X authentication
 };
@@ -74,30 +74,30 @@ enum dot11sAuthenticationProtocol
 class Dot11sMeshCapability
 {
 public:
-  Dot11sMeshCapability ();
+  Dot11sMeshCapability();
   /**
    * Size of the field in bytes when serialized
    * \returns the serialized size in bytes
    */
-  uint8_t GetSerializedSize () const;
+  uint8_t GetSerializedSize() const;
   /**
    * Serialize to a buffer
    * \param i the iterator of the buffer to serialize to
    * \returns new value of the iterator
    */
-  Buffer::Iterator Serialize (Buffer::Iterator i) const;
+  Buffer::Iterator Serialize(Buffer::Iterator i) const;
   /**
    * Deserialize from a buffer
    * \param i the iterator from which to deserialize
    * \returns new value of the iterator
    */
-  Buffer::Iterator Deserialize (Buffer::Iterator i);
+  Buffer::Iterator Deserialize(Buffer::Iterator i);
   /**
    * The Mesh Capability is expressed in terms of 8 single bit fields.
    * This method returns the whole byte.
    * \returns the Mesh Capability byte
    */
-  uint8_t GetUint8 () const;
+  uint8_t GetUint8() const;
   bool acceptPeerLinks;    ///< accept peer links
   bool MCCASupported;      ///< MCCA supported
   bool MCCAEnabled;        ///< MCCA enabled
@@ -111,7 +111,7 @@ public:
    * \param n bit number to mask
    * \returns true if bit n is set in cap
    */
-  bool Is (uint8_t cap, uint8_t n) const;
+  bool Is(uint8_t cap, uint8_t n) const;
   /**
    * equality operator
    *
@@ -119,7 +119,7 @@ public:
    * \param b rhs
    * \returns true if equal
    */
-  friend bool operator== (const Dot11sMeshCapability& a, const Dot11sMeshCapability& b);
+  friend bool operator==(const Dot11sMeshCapability& a, const Dot11sMeshCapability& b);
 };
 
 /**
@@ -130,51 +130,51 @@ public:
 class IeConfiguration : public WifiInformationElement
 {
 public:
-  IeConfiguration ();
+  IeConfiguration();
   /**
    * Set routing value
    * \param routingId the routing ID
    */
-  void SetRouting (dot11sPathSelectionProtocol routingId);
+  void SetRouting(dot11sPathSelectionProtocol routingId);
   /**
    * Set metric value
    * \param metricId the path selection metric
    */
-  void SetMetric (dot11sPathSelectionMetric metricId);
+  void SetMetric(dot11sPathSelectionMetric metricId);
   /**
    * Is HWMP function
    * \returns true if Active Path Selection Protocol Identifier field set
    *          to HWMP
    */
-  bool IsHWMP ();
+  bool IsHWMP();
   /**
    * Is airtime function
    * \returns true if Active Path Selection Metric Identifier is set to
    *          airtime link metric
    */
-  bool IsAirtime ();
+  bool IsAirtime();
   /**
    * Set neighbor count
    * \param neighbors the number of neighbors
    */
-  void SetNeighborCount (uint8_t neighbors);
+  void SetNeighborCount(uint8_t neighbors);
   /**
    * Get neighbor count
    * \returns the the neighbor count
    */
-  uint8_t GetNeighborCount ();
+  uint8_t GetNeighborCount();
   /**
    * Mesh capability
    * \returns the dot11s mesh capability
    */
-  const Dot11sMeshCapability& MeshCapability ();
+  const Dot11sMeshCapability& MeshCapability();
 
   // Inherited from WifiInformationElement
-  virtual WifiInformationElementId ElementId () const;
-  virtual uint8_t GetInformationFieldSize () const;
-  virtual void SerializeInformationField (Buffer::Iterator i) const;
-  virtual uint8_t DeserializeInformationField (Buffer::Iterator i, uint8_t length);
-  virtual void Print (std::ostream& os) const;
+  virtual WifiInformationElementId ElementId() const;
+  virtual uint8_t GetInformationFieldSize() const;
+  virtual void SerializeInformationField(Buffer::Iterator i) const;
+  virtual uint8_t DeserializeInformationField(Buffer::Iterator i, uint8_t length);
+  virtual void Print(std::ostream& os) const;
 
 private:
   /** Active Path Selection Protocol ID */
@@ -197,12 +197,12 @@ private:
    * \param b rhs
    * \returns true if equal
    */
-  friend bool operator== (const IeConfiguration& a, const IeConfiguration& b);
+  friend bool operator==(const IeConfiguration& a, const IeConfiguration& b);
 };
 
-bool operator== (const IeConfiguration& a, const IeConfiguration& b);
-bool operator== (const Dot11sMeshCapability& a, const Dot11sMeshCapability& b);
-std::ostream& operator<< (std::ostream& os, const IeConfiguration& config);
+bool operator==(const IeConfiguration& a, const IeConfiguration& b);
+bool operator==(const Dot11sMeshCapability& a, const Dot11sMeshCapability& b);
+std::ostream& operator<<(std::ostream& os, const IeConfiguration& config);
 } // namespace dot11s
 } // namespace ns3
 #endif

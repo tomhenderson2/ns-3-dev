@@ -99,20 +99,20 @@ public:
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
-  PacketSocket ();
-  virtual ~PacketSocket ();
+  PacketSocket();
+  virtual ~PacketSocket();
 
   /**
    * \brief Set the associated node.
    * \param node the node
    */
-  void SetNode (Ptr<Node> node);
+  void SetNode(Ptr<Node> node);
 
-  virtual enum SocketErrno GetErrno (void) const;
-  virtual enum SocketType GetSocketType (void) const;
-  virtual Ptr<Node> GetNode (void) const;
+  virtual enum SocketErrno GetErrno(void) const;
+  virtual enum SocketType GetSocketType(void) const;
+  virtual Ptr<Node> GetNode(void) const;
   /**
    * \brief Bind the socket to the NetDevice and register the protocol handler.
    *
@@ -120,7 +120,7 @@ public:
    *
    * \returns 0 on success, -1 on failure.
    */
-  virtual int Bind (void);
+  virtual int Bind(void);
   /**
    * \brief Bind the socket to the NetDevice and register the protocol handler.
    *
@@ -128,7 +128,7 @@ public:
    *
    * \returns 0 on success, -1 on failure.
    */
-  virtual int Bind6 (void);
+  virtual int Bind6(void);
   /**
    * \brief Bind the socket to the NetDevice and register the
    *        protocol handler specified in the address.
@@ -136,22 +136,22 @@ public:
    * \param address the packet socket address
    * \returns 0 on success, -1 on failure.
    */
-  virtual int Bind (const Address& address);
-  virtual int Close (void);
-  virtual int ShutdownSend (void);
-  virtual int ShutdownRecv (void);
-  virtual int Connect (const Address& address);
-  virtual int Listen (void);
-  virtual uint32_t GetTxAvailable (void) const;
-  virtual int Send (Ptr<Packet> p, uint32_t flags);
-  virtual int SendTo (Ptr<Packet> p, uint32_t flags, const Address& toAddress);
-  virtual uint32_t GetRxAvailable (void) const;
-  virtual Ptr<Packet> Recv (uint32_t maxSize, uint32_t flags);
-  virtual Ptr<Packet> RecvFrom (uint32_t maxSize, uint32_t flags, Address& fromAddress);
-  virtual int GetSockName (Address& address) const;
-  virtual int GetPeerName (Address& address) const;
-  virtual bool SetAllowBroadcast (bool allowBroadcast);
-  virtual bool GetAllowBroadcast () const;
+  virtual int Bind(const Address& address);
+  virtual int Close(void);
+  virtual int ShutdownSend(void);
+  virtual int ShutdownRecv(void);
+  virtual int Connect(const Address& address);
+  virtual int Listen(void);
+  virtual uint32_t GetTxAvailable(void) const;
+  virtual int Send(Ptr<Packet> p, uint32_t flags);
+  virtual int SendTo(Ptr<Packet> p, uint32_t flags, const Address& toAddress);
+  virtual uint32_t GetRxAvailable(void) const;
+  virtual Ptr<Packet> Recv(uint32_t maxSize, uint32_t flags);
+  virtual Ptr<Packet> RecvFrom(uint32_t maxSize, uint32_t flags, Address& fromAddress);
+  virtual int GetSockName(Address& address) const;
+  virtual int GetPeerName(Address& address) const;
+  virtual bool SetAllowBroadcast(bool allowBroadcast);
+  virtual bool GetAllowBroadcast() const;
 
 private:
   /**
@@ -164,27 +164,27 @@ private:
    * \param to destination address
    * \param packetType packet type
    */
-  void ForwardUp (Ptr<NetDevice> device,
-                  Ptr<const Packet> packet,
-                  uint16_t protocol,
-                  const Address& from,
-                  const Address& to,
-                  NetDevice::PacketType packetType);
+  void ForwardUp(Ptr<NetDevice> device,
+                 Ptr<const Packet> packet,
+                 uint16_t protocol,
+                 const Address& from,
+                 const Address& to,
+                 NetDevice::PacketType packetType);
   /**
    * \brief Bind the socket to the NetDevice and register the
    *        protocol handler specified in the address.
    * \param address the packet socket address
    * \returns 0 on success, -1 on failure.
    */
-  int DoBind (const PacketSocketAddress& address);
+  int DoBind(const PacketSocketAddress& address);
 
   /**
    * \brief Get the minimum MTU supported by the NetDevices bound to a specific address
    * \param ad the socket address to check for
    * \returns The minimum MTU
    */
-  uint32_t GetMinMtu (PacketSocketAddress ad) const;
-  virtual void DoDispose (void);
+  uint32_t GetMinMtu(PacketSocketAddress ad) const;
+  virtual void DoDispose(void);
 
   /**
    * \brief States of the socket
@@ -227,38 +227,38 @@ public:
   /**
    *  Create an empty PacketSocketTag
    */
-  PacketSocketTag ();
+  PacketSocketTag();
   /**
    * Set the packet type
    * @param t the packet type of the corresponding packet
    */
-  void SetPacketType (NetDevice::PacketType t);
+  void SetPacketType(NetDevice::PacketType t);
   /**
    * Get the packet type
    * @return the packet type of the corresponding packet
    */
-  NetDevice::PacketType GetPacketType (void) const;
+  NetDevice::PacketType GetPacketType(void) const;
   /**
    * Set the destination address of the corresponding packet
    * @param a the destination address of the corresponding packet
    */
-  void SetDestAddress (Address a);
+  void SetDestAddress(Address a);
   /**
    * Get the destination address of the corresponding packet
    * @return the destination address of the corresponding packet
    */
-  Address GetDestAddress (void) const;
+  Address GetDestAddress(void) const;
 
   /**
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
-  virtual TypeId GetInstanceTypeId (void) const;
-  virtual uint32_t GetSerializedSize (void) const;
-  virtual void Serialize (TagBuffer i) const;
-  virtual void Deserialize (TagBuffer i);
-  virtual void Print (std::ostream& os) const;
+  static TypeId GetTypeId(void);
+  virtual TypeId GetInstanceTypeId(void) const;
+  virtual uint32_t GetSerializedSize(void) const;
+  virtual void Serialize(TagBuffer i) const;
+  virtual void Deserialize(TagBuffer i);
+  virtual void Print(std::ostream& os) const;
 
 private:
   NetDevice::PacketType m_packetType; //!< Packet type
@@ -275,27 +275,27 @@ public:
   /**
    * Create an empty DeviceNameTag
    */
-  DeviceNameTag ();
+  DeviceNameTag();
   /**
    * Set the device name
    * @param n the device name from where the corresponding packet is coming.
    */
-  void SetDeviceName (std::string n);
+  void SetDeviceName(std::string n);
   /**
    * Get the device name from where the corresponding packet is coming.
    * @return the device name from where the corresponding packet is coming.
    */
-  std::string GetDeviceName (void) const;
+  std::string GetDeviceName(void) const;
   /**
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
-  virtual TypeId GetInstanceTypeId (void) const;
-  virtual uint32_t GetSerializedSize (void) const;
-  virtual void Serialize (TagBuffer i) const;
-  virtual void Deserialize (TagBuffer i);
-  virtual void Print (std::ostream& os) const;
+  static TypeId GetTypeId(void);
+  virtual TypeId GetInstanceTypeId(void) const;
+  virtual uint32_t GetSerializedSize(void) const;
+  virtual void Serialize(TagBuffer i) const;
+  virtual void Deserialize(TagBuffer i);
+  virtual void Print(std::ostream& os) const;
 
 private:
   std::string m_deviceName; //!< Device name

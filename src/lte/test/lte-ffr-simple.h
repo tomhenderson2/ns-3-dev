@@ -48,26 +48,26 @@ public:
   /**
    * \brief Creates a trivial ffr algorithm instance.
    */
-  LteFfrSimple ();
+  LteFfrSimple();
 
-  virtual ~LteFfrSimple ();
+  virtual ~LteFfrSimple();
 
   /**
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId ();
+  static TypeId GetTypeId();
 
   /**
    * \brief Callback function that is used to be connected to trace ChangePdschConfigDedicated
    * \param change trace fired upon change of PdschConfigDedicated if true
    */
-  void ChangePdschConfigDedicated (bool change);
+  void ChangePdschConfigDedicated(bool change);
   /**
    * \brief Set PDSCH config dedicated function
    * \param pdschConfigDedicated LteRrcSap::PdschConfigDedicated object
    */
-  void SetPdschConfigDedicated (LteRrcSap::PdschConfigDedicated pdschConfigDedicated);
+  void SetPdschConfigDedicated(LteRrcSap::PdschConfigDedicated pdschConfigDedicated);
 
   /**
    * \brief Set transmission power control
@@ -75,14 +75,14 @@ public:
    * \param num number of TPC configurations in the test case
    * \param acculumatedMode whether TPC accumulated mode is used
    */
-  void SetTpc (uint32_t tpc, uint32_t num, bool acculumatedMode);
+  void SetTpc(uint32_t tpc, uint32_t num, bool acculumatedMode);
 
   // inherited from LteFfrAlgorithm
-  virtual void SetLteFfrSapUser (LteFfrSapUser* s);
-  virtual LteFfrSapProvider* GetLteFfrSapProvider ();
+  virtual void SetLteFfrSapUser(LteFfrSapUser* s);
+  virtual LteFfrSapProvider* GetLteFfrSapProvider();
 
-  virtual void SetLteFfrRrcSapUser (LteFfrRrcSapUser* s);
-  virtual LteFfrRrcSapProvider* GetLteFfrRrcSapProvider ();
+  virtual void SetLteFfrRrcSapUser(LteFfrRrcSapUser* s);
+  virtual LteFfrRrcSapProvider* GetLteFfrRrcSapProvider();
 
   /// let the forwarder class access the protected and private members
   friend class MemberLteFfrSapProvider<LteFfrSimple>;
@@ -95,35 +95,35 @@ public:
    * \param [in] rnti
    * \param [in] pdschPa PdschConfiDedicated.pa
    */
-  typedef void (*PdschTracedCallback) (uint16_t rnti, uint8_t pdschPa);
+  typedef void (*PdschTracedCallback)(uint16_t rnti, uint8_t pdschPa);
 
 protected:
   // inherited from Object
-  virtual void DoInitialize ();
-  virtual void DoDispose ();
+  virtual void DoInitialize();
+  virtual void DoDispose();
 
-  virtual void Reconfigure ();
+  virtual void Reconfigure();
 
   // FFR SAP PROVIDER IMPLEMENTATION
-  virtual std::vector<bool> DoGetAvailableDlRbg ();
-  virtual bool DoIsDlRbgAvailableForUe (int i, uint16_t rnti);
-  virtual std::vector<bool> DoGetAvailableUlRbg ();
-  virtual bool DoIsUlRbgAvailableForUe (int i, uint16_t rnti);
-  virtual void
-  DoReportDlCqiInfo (const struct FfMacSchedSapProvider::SchedDlCqiInfoReqParameters& params);
-  virtual void
-  DoReportUlCqiInfo (const struct FfMacSchedSapProvider::SchedUlCqiInfoReqParameters& params);
-  virtual void DoReportUlCqiInfo (std::map<uint16_t, std::vector<double>> ulCqiMap);
-  virtual uint8_t DoGetTpc (uint16_t rnti);
-  virtual uint16_t DoGetMinContinuousUlBandwidth ();
+  virtual std::vector<bool> DoGetAvailableDlRbg();
+  virtual bool DoIsDlRbgAvailableForUe(int i, uint16_t rnti);
+  virtual std::vector<bool> DoGetAvailableUlRbg();
+  virtual bool DoIsUlRbgAvailableForUe(int i, uint16_t rnti);
+  virtual void DoReportDlCqiInfo(
+      const struct FfMacSchedSapProvider::SchedDlCqiInfoReqParameters& params);
+  virtual void DoReportUlCqiInfo(
+      const struct FfMacSchedSapProvider::SchedUlCqiInfoReqParameters& params);
+  virtual void DoReportUlCqiInfo(std::map<uint16_t, std::vector<double>> ulCqiMap);
+  virtual uint8_t DoGetTpc(uint16_t rnti);
+  virtual uint16_t DoGetMinContinuousUlBandwidth();
 
   // FFR SAP RRC PROVIDER IMPLEMENTATION
-  virtual void DoReportUeMeas (uint16_t rnti, LteRrcSap::MeasResults measResults);
-  virtual void DoRecvLoadInformation (EpcX2Sap::LoadInformationParams params);
+  virtual void DoReportUeMeas(uint16_t rnti, LteRrcSap::MeasResults measResults);
+  virtual void DoRecvLoadInformation(EpcX2Sap::LoadInformationParams params);
 
 private:
   /// Update PDSCH config dedicated function
-  void UpdatePdschConfigDedicated ();
+  void UpdatePdschConfigDedicated();
 
   // FFR SAP
   LteFfrSapUser* m_ffrSapUser;         ///< FFR SAP user

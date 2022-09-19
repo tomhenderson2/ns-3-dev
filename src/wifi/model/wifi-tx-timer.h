@@ -67,9 +67,9 @@ public:
   };
 
   /** Default constructor */
-  WifiTxTimer ();
+  WifiTxTimer();
 
-  virtual ~WifiTxTimer ();
+  virtual ~WifiTxTimer();
 
   /**
    * This method is called when a frame soliciting a response is transmitted.
@@ -86,7 +86,7 @@ public:
    * \param args The arguments to pass to the invoked method
    */
   template <typename MEM, typename OBJ, typename... Args>
-  void Set (Reason reason, const Time& delay, MEM mem_ptr, OBJ obj, Args... args);
+  void Set(Reason reason, const Time& delay, MEM mem_ptr, OBJ obj, Args... args);
 
   /**
    * Reschedule the timer to time out the given amount of time from the moment
@@ -94,7 +94,7 @@ public:
    *
    * \param delay the time to the expiration of the timer
    */
-  void Reschedule (const Time& delay);
+  void Reschedule(const Time& delay);
 
   /**
    * Get the reason why the timer was started. Call
@@ -102,7 +102,7 @@ public:
    *
    * \return the reason why the timer was started
    */
-  Reason GetReason (void) const;
+  Reason GetReason(void) const;
 
   /**
    * Get a string associated with the given reason
@@ -110,19 +110,19 @@ public:
    * \param reason the given reason
    * \return a string associated with the given reason
    */
-  std::string GetReasonString (Reason reason) const;
+  std::string GetReasonString(Reason reason) const;
 
   /**
    * Return true if the timer is running
    *
    * \return true if the timer is running
    */
-  bool IsRunning (void) const;
+  bool IsRunning(void) const;
 
   /**
    * Cancel the timer.
    */
-  void Cancel (void);
+  void Cancel(void);
 
   /**
    * Get the remaining time until the timer will expire.
@@ -130,7 +130,7 @@ public:
    * \return the remaining time until the timer will expire.
    *         If the timer is not running, this method returns zero.
    */
-  Time GetDelayLeft (void) const;
+  Time GetDelayLeft(void) const;
 
   /**
    * MPDU response timeout callback typedef
@@ -155,7 +155,7 @@ public:
    * \param callback the callback to invoke when the TX timer following the transmission
    *                 of an MPDU expires
    */
-  void SetMpduResponseTimeoutCallback (MpduResponseTimeout callback) const;
+  void SetMpduResponseTimeoutCallback(MpduResponseTimeout callback) const;
 
   /**
    * Set the callback to invoke when the TX timer following the transmission of a PSDU expires.
@@ -163,7 +163,7 @@ public:
    * \param callback the callback to invoke when the TX timer following the transmission
    *                 of a PSDU expires
    */
-  void SetPsduResponseTimeoutCallback (PsduResponseTimeout callback) const;
+  void SetPsduResponseTimeoutCallback(PsduResponseTimeout callback) const;
 
   /**
    * Set the callback to invoke when the TX timer following the transmission of a PSDU map expires.
@@ -171,7 +171,7 @@ public:
    * \param callback the callback to invoke when the TX timer following the transmission
    *                 of a PSDU map expires
    */
-  void SetPsduMapResponseTimeoutCallback (PsduMapResponseTimeout callback) const;
+  void SetPsduMapResponseTimeoutCallback(PsduMapResponseTimeout callback) const;
 
 private:
   /**
@@ -186,12 +186,12 @@ private:
    * \param args The arguments to pass to the invoked method
    */
   template <typename MEM, typename OBJ, typename... Args>
-  void Timeout (MEM mem_ptr, OBJ obj, Args... args);
+  void Timeout(MEM mem_ptr, OBJ obj, Args... args);
 
   /**
    * Internal callback invoked when the timer expires.
    */
-  void Expire (void);
+  void Expire(void);
 
   /**
    * This method is called when the timer expires to feed the MPDU response
@@ -200,7 +200,7 @@ private:
    * \param item the MPDU followed by no response
    * \param txVector the TXVECTOR used to transmit the MPDU
    */
-  void FeedTraceSource (Ptr<WifiMacQueueItem> item, WifiTxVector txVector);
+  void FeedTraceSource(Ptr<WifiMacQueueItem> item, WifiTxVector txVector);
 
   /**
    * This method is called when the timer expires to feed the PSDU response
@@ -209,7 +209,7 @@ private:
    * \param psdu the PSDU followed by no response
    * \param txVector the TXVECTOR used to transmit the PSDU
    */
-  void FeedTraceSource (Ptr<WifiPsdu> psdu, WifiTxVector txVector);
+  void FeedTraceSource(Ptr<WifiPsdu> psdu, WifiTxVector txVector);
 
   /**
    * This method is called when the timer expires to feed the PSDU map response
@@ -219,9 +219,9 @@ private:
    * \param missingStations the set of stations that did not respond
    * \param nTotalStations the total number of expected responses
    */
-  void FeedTraceSource (WifiPsduMap* psduMap,
-                        std::set<Mac48Address>* missingStations,
-                        std::size_t nTotalStations);
+  void FeedTraceSource(WifiPsduMap* psduMap,
+                       std::set<Mac48Address>* missingStations,
+                       std::size_t nTotalStations);
 
   EventId m_timeoutEvent; //!< the timeout event after a missing response
   Reason m_reason;        //!< the reason why the timer was started
@@ -247,32 +247,30 @@ namespace ns3
 {
 
 template <typename MEM, typename OBJ, typename... Args>
-void
-WifiTxTimer::Set (Reason reason, const Time& delay, MEM mem_ptr, OBJ obj, Args... args)
+void WifiTxTimer::Set(Reason reason, const Time& delay, MEM mem_ptr, OBJ obj, Args... args)
 {
-  typedef void (WifiTxTimer::*TimeoutType) (MEM, OBJ, Args...);
+  typedef void (WifiTxTimer::*TimeoutType)(MEM, OBJ, Args...);
 
-  m_timeoutEvent = Simulator::Schedule (delay, &WifiTxTimer::Expire, this);
+  m_timeoutEvent = Simulator::Schedule(delay, &WifiTxTimer::Expire, this);
   m_reason = reason;
-  m_end = Simulator::Now () + delay;
+  m_end = Simulator::Now() + delay;
 
   // create an event to invoke when the timer expires
-  m_impl = Ptr<EventImpl> (MakeEvent<TimeoutType> (&WifiTxTimer::Timeout,
-                                                   this,
-                                                   mem_ptr,
-                                                   obj,
-                                                   std::forward<Args> (args)...),
-                           false);
+  m_impl = Ptr<EventImpl>(MakeEvent<TimeoutType>(&WifiTxTimer::Timeout,
+                                                 this,
+                                                 mem_ptr,
+                                                 obj,
+                                                 std::forward<Args>(args)...),
+                          false);
 }
 
 template <typename MEM, typename OBJ, typename... Args>
-void
-WifiTxTimer::Timeout (MEM mem_ptr, OBJ obj, Args... args)
+void WifiTxTimer::Timeout(MEM mem_ptr, OBJ obj, Args... args)
 {
-  FeedTraceSource (std::forward<Args> (args)...);
+  FeedTraceSource(std::forward<Args>(args)...);
 
   // Invoke the method set by the user
-  ((*obj).*mem_ptr) (std::forward<Args> (args)...);
+  ((*obj).*mem_ptr)(std::forward<Args>(args)...);
 }
 
 } // namespace ns3

@@ -45,14 +45,14 @@ public:
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
-  Kun2600MhzPropagationLossModel ();
-  virtual ~Kun2600MhzPropagationLossModel ();
+  Kun2600MhzPropagationLossModel();
+  virtual ~Kun2600MhzPropagationLossModel();
 
   // Delete copy constructor and assignment operator to avoid misuse
-  Kun2600MhzPropagationLossModel (const Kun2600MhzPropagationLossModel&) = delete;
-  Kun2600MhzPropagationLossModel& operator= (const Kun2600MhzPropagationLossModel&) = delete;
+  Kun2600MhzPropagationLossModel(const Kun2600MhzPropagationLossModel&) = delete;
+  Kun2600MhzPropagationLossModel& operator=(const Kun2600MhzPropagationLossModel&) = delete;
 
   /**
    * \param a the first mobility model
@@ -61,13 +61,14 @@ public:
    * \return the loss in dBm for the propagation between
    * the two given mobility models
    */
-  double GetLoss (Ptr<MobilityModel> a, Ptr<MobilityModel> b) const;
+  double GetLoss(Ptr<MobilityModel> a, Ptr<MobilityModel> b) const;
 
 private:
   // inherited from PropagationLossModel
-  double
-  DoCalcRxPower (double txPowerDbm, Ptr<MobilityModel> a, Ptr<MobilityModel> b) const override;
-  int64_t DoAssignStreams (int64_t stream) override;
+  double DoCalcRxPower(double txPowerDbm,
+                       Ptr<MobilityModel> a,
+                       Ptr<MobilityModel> b) const override;
+  int64_t DoAssignStreams(int64_t stream) override;
 };
 
 } // namespace ns3

@@ -35,8 +35,8 @@ class SpectrumValue;
 class LrWpanSpectrumValueHelper
 {
 public:
-  LrWpanSpectrumValueHelper (void);
-  virtual ~LrWpanSpectrumValueHelper (void);
+  LrWpanSpectrumValueHelper(void);
+  virtual ~LrWpanSpectrumValueHelper(void);
 
   /**
    * \brief create spectrum value
@@ -44,14 +44,14 @@ public:
    * \param channel the channel number per IEEE802.15.4
    * \return a Ptr to a newly created SpectrumValue instance
    */
-  Ptr<SpectrumValue> CreateTxPowerSpectralDensity (double txPower, uint32_t channel);
+  Ptr<SpectrumValue> CreateTxPowerSpectralDensity(double txPower, uint32_t channel);
 
   /**
    * \brief create spectrum value for noise
    * \param channel the channel number per IEEE802.15.4
    * \return a Ptr to a newly created SpectrumValue instance
    */
-  Ptr<SpectrumValue> CreateNoisePowerSpectralDensity (uint32_t channel);
+  Ptr<SpectrumValue> CreateNoisePowerSpectralDensity(uint32_t channel);
 
   /**
    * \brief total average power of the signal is the integral of the PSD using
@@ -60,7 +60,7 @@ public:
    * \param channel the channel number per IEEE802.15.4
    * \return total power (using composite trap. rule to numerally integrate)
    */
-  static double TotalAvgPower (Ptr<const SpectrumValue> psd, uint32_t channel);
+  static double TotalAvgPower(Ptr<const SpectrumValue> psd, uint32_t channel);
 
 private:
   /**

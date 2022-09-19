@@ -59,14 +59,14 @@ class LteFfrRrcSapProvider;
 class LteFfrAlgorithm : public Object
 {
 public:
-  LteFfrAlgorithm ();
-  virtual ~LteFfrAlgorithm ();
+  LteFfrAlgorithm();
+  virtual ~LteFfrAlgorithm();
 
   /**
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId ();
+  static TypeId GetTypeId();
 
   /**
    * \brief Set the "user" part of the LteFfrSap interface that
@@ -74,7 +74,7 @@ public:
    * \param s a reference to the "user" part of the interface, typically a
    *          member of an Scheduler instance
    */
-  virtual void SetLteFfrSapUser (LteFfrSapUser* s) = 0;
+  virtual void SetLteFfrSapUser(LteFfrSapUser* s) = 0;
 
   /**
    * \brief Set the "user" part of the LteFfrRrcSap interface that
@@ -82,60 +82,60 @@ public:
    * \param s a reference to the "user" part of the interface, typically a
    *          member of an LteEnbRrc instance
    */
-  virtual void SetLteFfrRrcSapUser (LteFfrRrcSapUser* s) = 0;
+  virtual void SetLteFfrRrcSapUser(LteFfrRrcSapUser* s) = 0;
 
   /**
    * \brief Export the "provider" part of the LteFfrSap interface.
    * \return the reference to the "provider" part of the interface, typically to
    *         be kept by an Scheduler instance
    */
-  virtual LteFfrSapProvider* GetLteFfrSapProvider () = 0;
+  virtual LteFfrSapProvider* GetLteFfrSapProvider() = 0;
 
   /**
    * \brief Export the "provider" part of the LteFfrRrcSap interface.
    * \return the reference to the "provider" part of the interface, typically to
    *         be kept by an LteEnbRrc instance
    */
-  virtual LteFfrRrcSapProvider* GetLteFfrRrcSapProvider () = 0;
+  virtual LteFfrRrcSapProvider* GetLteFfrRrcSapProvider() = 0;
 
   /**
    * \return the uplink bandwidth in RBs
    */
-  uint16_t GetUlBandwidth () const;
+  uint16_t GetUlBandwidth() const;
 
   /**
    * \param bw the uplink bandwidth in RBs
    */
-  void SetUlBandwidth (uint16_t bw);
+  void SetUlBandwidth(uint16_t bw);
 
   /**
    * \return the downlink bandwidth in RBs
    */
-  uint16_t GetDlBandwidth () const;
+  uint16_t GetDlBandwidth() const;
 
   /**
    * \param bw the downlink bandwidth in RBs
    */
-  void SetDlBandwidth (uint16_t bw);
+  void SetDlBandwidth(uint16_t bw);
 
   /**
    * \param cellTypeId for automatic FR configuration
    */
-  void SetFrCellTypeId (uint8_t cellTypeId);
+  void SetFrCellTypeId(uint8_t cellTypeId);
 
   /**
    * \return cellTypeId which is used for automatic FR configuration
    */
-  uint8_t GetFrCellTypeId () const;
+  uint8_t GetFrCellTypeId() const;
 
 protected:
   // inherited from Object
-  virtual void DoDispose ();
+  virtual void DoDispose();
 
   /**
    * \brief Automatic FR reconfiguration
    */
-  virtual void Reconfigure () = 0;
+  virtual void Reconfigure() = 0;
 
   // FFR SAP PROVIDER IMPLEMENTATION
 
@@ -144,7 +144,7 @@ protected:
    * \return vector of size (m_dlBandwidth/RbgSize); false indicates
    *                    that RBG is free to use, true otherwise
    */
-  virtual std::vector<bool> DoGetAvailableDlRbg () = 0;
+  virtual std::vector<bool> DoGetAvailableDlRbg() = 0;
 
   /**
    * \brief Implementation of LteFfrSapProvider::IsDlRbgAvailableForUe
@@ -153,14 +153,14 @@ protected:
    *             where the report originates from
    * \return true if UE can be served on i-th RB, false otherwise
    */
-  virtual bool DoIsDlRbgAvailableForUe (int rbId, uint16_t rnti) = 0;
+  virtual bool DoIsDlRbgAvailableForUe(int rbId, uint16_t rnti) = 0;
 
   /**
    * \brief Implementation of LteFfrSapProvider::GetAvailableUlRbg.
    * \return vector of size m_ulBandwidth; false indicates
    *                    that RB is free to use, true otherwise
    */
-  virtual std::vector<bool> DoGetAvailableUlRbg () = 0;
+  virtual std::vector<bool> DoGetAvailableUlRbg() = 0;
 
   /**
    * \brief Implementation of LteFfrSapProvider::IsUlRbgAvailableForUe.
@@ -169,45 +169,43 @@ protected:
    *             where the report originates from
    * \return true if UE can be served on i-th RB, false otherwise
    */
-  virtual bool DoIsUlRbgAvailableForUe (int rbId, uint16_t rnti) = 0;
+  virtual bool DoIsUlRbgAvailableForUe(int rbId, uint16_t rnti) = 0;
 
   /**
    * \brief DoReportDlCqiInfo
    * \param params
    *
    */
-  virtual void
-  DoReportDlCqiInfo (const struct FfMacSchedSapProvider::SchedDlCqiInfoReqParameters& params)
-      = 0;
+  virtual void DoReportDlCqiInfo(
+      const struct FfMacSchedSapProvider::SchedDlCqiInfoReqParameters& params) = 0;
 
   /**
    * \brief DoReportUlCqiInfo
    * \param params
    *
    */
-  virtual void
-  DoReportUlCqiInfo (const struct FfMacSchedSapProvider::SchedUlCqiInfoReqParameters& params)
-      = 0;
+  virtual void DoReportUlCqiInfo(
+      const struct FfMacSchedSapProvider::SchedUlCqiInfoReqParameters& params) = 0;
 
   /**
    * \brief DoReportUlCqiInfo
    * \param ulCqiMap
    *
    */
-  virtual void DoReportUlCqiInfo (std::map<uint16_t, std::vector<double>> ulCqiMap) = 0;
+  virtual void DoReportUlCqiInfo(std::map<uint16_t, std::vector<double>> ulCqiMap) = 0;
 
   /**
    * \brief DoGetTpc for UE
    * \param rnti
    * \return TPC value
    */
-  virtual uint8_t DoGetTpc (uint16_t rnti) = 0;
+  virtual uint8_t DoGetTpc(uint16_t rnti) = 0;
 
   /**
    * \brief DoGetMinContinuousUlBandwidth in number of RB
    * \return number of RB in min continuous UL Bandwidth
    */
-  virtual uint16_t DoGetMinContinuousUlBandwidth () = 0;
+  virtual uint16_t DoGetMinContinuousUlBandwidth() = 0;
 
   // FFR SAP RRC PROVIDER IMPLEMENTATION
 
@@ -215,14 +213,14 @@ protected:
    * \brief SetCellId
    * \param cellId the Cell Identifier
    */
-  virtual void DoSetCellId (uint16_t cellId);
+  virtual void DoSetCellId(uint16_t cellId);
 
   /**
    * \brief Implementation of LteFfrRrcSapProvider::SetBandwidth.
    * \param ulBandwidth UL bandwidth in number of RB
    * \param dlBandwidth DL bandwidth in number of RB
    */
-  virtual void DoSetBandwidth (uint16_t ulBandwidth, uint16_t dlBandwidth);
+  virtual void DoSetBandwidth(uint16_t ulBandwidth, uint16_t dlBandwidth);
 
   /**
    * \brief Implementation of LteFfrRrcSapProvider::ReportUeMeas.
@@ -230,21 +228,21 @@ protected:
    *             where the report originates from
    * \param measResults a single report of one measurement identity
    */
-  virtual void DoReportUeMeas (uint16_t rnti, LteRrcSap::MeasResults measResults) = 0;
+  virtual void DoReportUeMeas(uint16_t rnti, LteRrcSap::MeasResults measResults) = 0;
 
   /**
    * \brief DoRecvLoadInformation
    * \param params
    *
    */
-  virtual void DoRecvLoadInformation (EpcX2Sap::LoadInformationParams params) = 0;
+  virtual void DoRecvLoadInformation(EpcX2Sap::LoadInformationParams params) = 0;
 
   /**
    * \brief Get RBG size for DL Bandwidth according to table 7.1.6.1-1 of 36.213
    * \param dlbandwidth
    * \return size of RBG in number of RB
    */
-  int GetRbgSize (int dlbandwidth);
+  int GetRbgSize(int dlbandwidth);
 
   uint16_t m_cellId; /**< cell ID */
 

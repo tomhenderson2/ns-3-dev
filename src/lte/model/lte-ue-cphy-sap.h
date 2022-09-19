@@ -44,13 +44,13 @@ public:
   /**
    * destructor
    */
-  virtual ~LteUeCphySapProvider ();
+  virtual ~LteUeCphySapProvider();
 
   /**
    * reset the PHY
    *
    */
-  virtual void Reset () = 0;
+  virtual void Reset() = 0;
 
   /**
    * \brief Tell the PHY entity to listen to PSS from surrounding cells and
@@ -65,7 +65,7 @@ public:
    * and periodically returning measurement reports to RRC via
    * LteUeCphySapUser::ReportUeMeasurements function.
    */
-  virtual void StartCellSearch (uint32_t dlEarfcn) = 0;
+  virtual void StartCellSearch(uint32_t dlEarfcn) = 0;
 
   /**
    * \brief Tell the PHY entity to synchronize with a given eNodeB over the
@@ -82,7 +82,7 @@ public:
    * LteUeCphySapProvider::SetDlBandwidth can be called afterwards to increase
    * the bandwidth.
    */
-  virtual void SynchronizeWithEnb (uint16_t cellId) = 0;
+  virtual void SynchronizeWithEnb(uint16_t cellId) = 0;
 
   /**
    * \brief Tell the PHY entity to align to the given EARFCN and synchronize
@@ -100,24 +100,24 @@ public:
    * LteUeCphySapProvider::SetDlBandwidth can be called afterwards to increase
    * the bandwidth.
    */
-  virtual void SynchronizeWithEnb (uint16_t cellId, uint32_t dlEarfcn) = 0;
+  virtual void SynchronizeWithEnb(uint16_t cellId, uint32_t dlEarfcn) = 0;
 
   /**
    * \brief Get PHY cell ID
    * \return cell ID this PHY is synchronized to
    */
-  virtual uint16_t GetCellId () = 0;
+  virtual uint16_t GetCellId() = 0;
 
   /**
    * \brief Get PHY DL EARFCN
    * \return DL EARFCN this PHY is synchronized to
    */
-  virtual uint32_t GetDlEarfcn () = 0;
+  virtual uint32_t GetDlEarfcn() = 0;
 
   /**
    * \param dlBandwidth the DL bandwidth in number of PRBs
    */
-  virtual void SetDlBandwidth (uint16_t dlBandwidth) = 0;
+  virtual void SetDlBandwidth(uint16_t dlBandwidth) = 0;
 
   /**
    * \brief Configure uplink (normally done after reception of SIB2)
@@ -125,42 +125,42 @@ public:
    * \param ulEarfcn the uplink carrier frequency (EARFCN)
    * \param ulBandwidth the UL bandwidth in number of PRBs
    */
-  virtual void ConfigureUplink (uint32_t ulEarfcn, uint16_t ulBandwidth) = 0;
+  virtual void ConfigureUplink(uint32_t ulEarfcn, uint16_t ulBandwidth) = 0;
 
   /**
    * \brief Configure referenceSignalPower
    *
    * \param referenceSignalPower received from eNB in SIB2
    */
-  virtual void ConfigureReferenceSignalPower (int8_t referenceSignalPower) = 0;
+  virtual void ConfigureReferenceSignalPower(int8_t referenceSignalPower) = 0;
 
   /**
    * \brief Set Rnti function
    *
    * \param rnti the cell-specific UE identifier
    */
-  virtual void SetRnti (uint16_t rnti) = 0;
+  virtual void SetRnti(uint16_t rnti) = 0;
 
   /**
    * \brief Set transmission mode
    *
    * \param txMode the transmissionMode of the user
    */
-  virtual void SetTransmissionMode (uint8_t txMode) = 0;
+  virtual void SetTransmissionMode(uint8_t txMode) = 0;
 
   /**
    * \brief Set SRS configuration index
    *
    * \param srcCi the SRS configuration index
    */
-  virtual void SetSrsConfigurationIndex (uint16_t srcCi) = 0;
+  virtual void SetSrsConfigurationIndex(uint16_t srcCi) = 0;
 
   /**
    * \brief Set P_A value for UE power control
    *
    * \param pa the P_A value
    */
-  virtual void SetPa (double pa) = 0;
+  virtual void SetPa(double pa) = 0;
 
   /**
    * \brief Set RSRP filter coefficient.
@@ -171,7 +171,7 @@ public:
    *
    * \param rsrpFilterCoefficient value.
    */
-  virtual void SetRsrpFilterCoefficient (uint8_t rsrpFilterCoefficient) = 0;
+  virtual void SetRsrpFilterCoefficient(uint8_t rsrpFilterCoefficient) = 0;
 
   /**
    * \brief Reset the PHY after radio link failure function
@@ -179,7 +179,7 @@ public:
    * UE after RLF.
    *
    */
-  virtual void ResetPhyAfterRlf () = 0;
+  virtual void ResetPhyAfterRlf() = 0;
 
   /**
    * \brief Reset radio link failure parameters
@@ -189,7 +189,7 @@ public:
    * RLF parameters so, it can start RLF detection again.
    *
    */
-  virtual void ResetRlfParams () = 0;
+  virtual void ResetRlfParams() = 0;
 
   /**
    * \brief Start in-sync detection function
@@ -199,13 +199,13 @@ public:
    * consecutive times.
    *
    */
-  virtual void StartInSnycDetection () = 0;
+  virtual void StartInSnycDetection() = 0;
 
   /**
    * \brief A method call by UE RRC to communicate the IMSI to the UE PHY
    * \param imsi the IMSI of the UE
    */
-  virtual void SetImsi (uint64_t imsi) = 0;
+  virtual void SetImsi(uint64_t imsi) = 0;
 };
 
 /**
@@ -220,7 +220,7 @@ public:
   /**
    * destructor
    */
-  virtual ~LteUeCphySapUser ();
+  virtual ~LteUeCphySapUser();
 
   /**
    * Parameters of the ReportUeMeasurements primitive: RSRP [dBm] and RSRQ [dB]
@@ -249,8 +249,8 @@ public:
    * \param cellId the ID of the eNodeB where the message originates from
    * \param mib the Master Information Block message.
    */
-  virtual void RecvMasterInformationBlock (uint16_t cellId, LteRrcSap::MasterInformationBlock mib)
-      = 0;
+  virtual void RecvMasterInformationBlock(uint16_t cellId,
+                                          LteRrcSap::MasterInformationBlock mib) = 0;
 
   /**
    * \brief Relay an SIB1 message from the PHY entity to the RRC layer.
@@ -261,9 +261,8 @@ public:
    * \param cellId the ID of the eNodeB where the message originates from
    * \param sib1 the System Information Block Type 1 message
    */
-  virtual void RecvSystemInformationBlockType1 (uint16_t cellId,
-                                                LteRrcSap::SystemInformationBlockType1 sib1)
-      = 0;
+  virtual void RecvSystemInformationBlockType1(uint16_t cellId,
+                                               LteRrcSap::SystemInformationBlockType1 sib1) = 0;
 
   /**
    * \brief Send a report of RSRP and RSRQ values perceived from PSS by the PHY
@@ -271,7 +270,7 @@ public:
    *
    * \param params the structure containing a vector of cellId, RSRP and RSRQ
    */
-  virtual void ReportUeMeasurements (UeMeasurementsParameters params) = 0;
+  virtual void ReportUeMeasurements(UeMeasurementsParameters params) = 0;
 
   /**
    * \brief Send an out of sync indication to UE RRC.
@@ -279,7 +278,7 @@ public:
    * When the number of out-of-sync indications
    * are equal to N310, RRC starts the T310 timer.
    */
-  virtual void NotifyOutOfSync () = 0;
+  virtual void NotifyOutOfSync() = 0;
 
   /**
    * \brief Send an in sync indication to UE RRC.
@@ -287,7 +286,7 @@ public:
    * When the number of in-sync indications
    * are equal to N311, RRC stops the T310 timer.
    */
-  virtual void NotifyInSync () = 0;
+  virtual void NotifyInSync() = 0;
 
   /**
    * \brief Reset the sync indication counter.
@@ -295,7 +294,7 @@ public:
    * Resets the sync indication counter of RRC if the Qin or Qout condition
    * is not fulfilled for the number of consecutive frames.
    */
-  virtual void ResetSyncIndicationCounter () = 0;
+  virtual void ResetSyncIndicationCounter() = 0;
 };
 
 /**
@@ -312,168 +311,150 @@ public:
    *
    * \param owner the owner class
    */
-  MemberLteUeCphySapProvider (C* owner);
+  MemberLteUeCphySapProvider(C* owner);
 
   // inherited from LteUeCphySapProvider
-  virtual void Reset ();
-  virtual void StartCellSearch (uint32_t dlEarfcn);
-  virtual void SynchronizeWithEnb (uint16_t cellId);
-  virtual void SynchronizeWithEnb (uint16_t cellId, uint32_t dlEarfcn);
-  virtual uint16_t GetCellId ();
-  virtual uint32_t GetDlEarfcn ();
-  virtual void SetDlBandwidth (uint16_t dlBandwidth);
-  virtual void ConfigureUplink (uint32_t ulEarfcn, uint16_t ulBandwidth);
-  virtual void ConfigureReferenceSignalPower (int8_t referenceSignalPower);
-  virtual void SetRnti (uint16_t rnti);
-  virtual void SetTransmissionMode (uint8_t txMode);
-  virtual void SetSrsConfigurationIndex (uint16_t srcCi);
-  virtual void SetPa (double pa);
-  virtual void SetRsrpFilterCoefficient (uint8_t rsrpFilterCoefficient);
-  virtual void ResetPhyAfterRlf ();
-  virtual void ResetRlfParams ();
-  virtual void StartInSnycDetection ();
-  virtual void SetImsi (uint64_t imsi);
+  virtual void Reset();
+  virtual void StartCellSearch(uint32_t dlEarfcn);
+  virtual void SynchronizeWithEnb(uint16_t cellId);
+  virtual void SynchronizeWithEnb(uint16_t cellId, uint32_t dlEarfcn);
+  virtual uint16_t GetCellId();
+  virtual uint32_t GetDlEarfcn();
+  virtual void SetDlBandwidth(uint16_t dlBandwidth);
+  virtual void ConfigureUplink(uint32_t ulEarfcn, uint16_t ulBandwidth);
+  virtual void ConfigureReferenceSignalPower(int8_t referenceSignalPower);
+  virtual void SetRnti(uint16_t rnti);
+  virtual void SetTransmissionMode(uint8_t txMode);
+  virtual void SetSrsConfigurationIndex(uint16_t srcCi);
+  virtual void SetPa(double pa);
+  virtual void SetRsrpFilterCoefficient(uint8_t rsrpFilterCoefficient);
+  virtual void ResetPhyAfterRlf();
+  virtual void ResetRlfParams();
+  virtual void StartInSnycDetection();
+  virtual void SetImsi(uint64_t imsi);
 
 private:
-  MemberLteUeCphySapProvider ();
+  MemberLteUeCphySapProvider();
   C* m_owner; ///< the owner class
 };
 
 template <class C>
-MemberLteUeCphySapProvider<C>::MemberLteUeCphySapProvider (C* owner)
-    : m_owner (owner)
+MemberLteUeCphySapProvider<C>::MemberLteUeCphySapProvider(C* owner)
+    : m_owner(owner)
 {
 }
 
 template <class C>
-MemberLteUeCphySapProvider<C>::MemberLteUeCphySapProvider ()
+MemberLteUeCphySapProvider<C>::MemberLteUeCphySapProvider()
 {
 }
 
 template <class C>
-void
-MemberLteUeCphySapProvider<C>::Reset ()
+void MemberLteUeCphySapProvider<C>::Reset()
 {
-  m_owner->DoReset ();
+  m_owner->DoReset();
 }
 
 template <class C>
-void
-MemberLteUeCphySapProvider<C>::StartCellSearch (uint32_t dlEarfcn)
+void MemberLteUeCphySapProvider<C>::StartCellSearch(uint32_t dlEarfcn)
 {
-  m_owner->DoStartCellSearch (dlEarfcn);
+  m_owner->DoStartCellSearch(dlEarfcn);
 }
 
 template <class C>
-void
-MemberLteUeCphySapProvider<C>::SynchronizeWithEnb (uint16_t cellId)
+void MemberLteUeCphySapProvider<C>::SynchronizeWithEnb(uint16_t cellId)
 {
-  m_owner->DoSynchronizeWithEnb (cellId);
+  m_owner->DoSynchronizeWithEnb(cellId);
 }
 
 template <class C>
-void
-MemberLteUeCphySapProvider<C>::SynchronizeWithEnb (uint16_t cellId, uint32_t dlEarfcn)
+void MemberLteUeCphySapProvider<C>::SynchronizeWithEnb(uint16_t cellId, uint32_t dlEarfcn)
 {
-  m_owner->DoSynchronizeWithEnb (cellId, dlEarfcn);
+  m_owner->DoSynchronizeWithEnb(cellId, dlEarfcn);
 }
 
 template <class C>
-uint16_t
-MemberLteUeCphySapProvider<C>::GetCellId ()
+uint16_t MemberLteUeCphySapProvider<C>::GetCellId()
 {
-  return m_owner->DoGetCellId ();
+  return m_owner->DoGetCellId();
 }
 
 template <class C>
-uint32_t
-MemberLteUeCphySapProvider<C>::GetDlEarfcn ()
+uint32_t MemberLteUeCphySapProvider<C>::GetDlEarfcn()
 {
-  return m_owner->DoGetDlEarfcn ();
+  return m_owner->DoGetDlEarfcn();
 }
 
 template <class C>
-void
-MemberLteUeCphySapProvider<C>::SetDlBandwidth (uint16_t dlBandwidth)
+void MemberLteUeCphySapProvider<C>::SetDlBandwidth(uint16_t dlBandwidth)
 {
-  m_owner->DoSetDlBandwidth (dlBandwidth);
+  m_owner->DoSetDlBandwidth(dlBandwidth);
 }
 
 template <class C>
-void
-MemberLteUeCphySapProvider<C>::ConfigureUplink (uint32_t ulEarfcn, uint16_t ulBandwidth)
+void MemberLteUeCphySapProvider<C>::ConfigureUplink(uint32_t ulEarfcn, uint16_t ulBandwidth)
 {
-  m_owner->DoConfigureUplink (ulEarfcn, ulBandwidth);
+  m_owner->DoConfigureUplink(ulEarfcn, ulBandwidth);
 }
 
 template <class C>
-void
-MemberLteUeCphySapProvider<C>::ConfigureReferenceSignalPower (int8_t referenceSignalPower)
+void MemberLteUeCphySapProvider<C>::ConfigureReferenceSignalPower(int8_t referenceSignalPower)
 {
-  m_owner->DoConfigureReferenceSignalPower (referenceSignalPower);
+  m_owner->DoConfigureReferenceSignalPower(referenceSignalPower);
 }
 
 template <class C>
-void
-MemberLteUeCphySapProvider<C>::SetRnti (uint16_t rnti)
+void MemberLteUeCphySapProvider<C>::SetRnti(uint16_t rnti)
 {
-  m_owner->DoSetRnti (rnti);
+  m_owner->DoSetRnti(rnti);
 }
 
 template <class C>
-void
-MemberLteUeCphySapProvider<C>::SetTransmissionMode (uint8_t txMode)
+void MemberLteUeCphySapProvider<C>::SetTransmissionMode(uint8_t txMode)
 {
-  m_owner->DoSetTransmissionMode (txMode);
+  m_owner->DoSetTransmissionMode(txMode);
 }
 
 template <class C>
-void
-MemberLteUeCphySapProvider<C>::SetSrsConfigurationIndex (uint16_t srcCi)
+void MemberLteUeCphySapProvider<C>::SetSrsConfigurationIndex(uint16_t srcCi)
 {
-  m_owner->DoSetSrsConfigurationIndex (srcCi);
+  m_owner->DoSetSrsConfigurationIndex(srcCi);
 }
 
 template <class C>
-void
-MemberLteUeCphySapProvider<C>::SetPa (double pa)
+void MemberLteUeCphySapProvider<C>::SetPa(double pa)
 {
-  m_owner->DoSetPa (pa);
+  m_owner->DoSetPa(pa);
 }
 
 template <class C>
-void
-MemberLteUeCphySapProvider<C>::SetRsrpFilterCoefficient (uint8_t rsrpFilterCoefficient)
+void MemberLteUeCphySapProvider<C>::SetRsrpFilterCoefficient(uint8_t rsrpFilterCoefficient)
 {
-  m_owner->DoSetRsrpFilterCoefficient (rsrpFilterCoefficient);
+  m_owner->DoSetRsrpFilterCoefficient(rsrpFilterCoefficient);
 }
 
 template <class C>
-void
-MemberLteUeCphySapProvider<C>::ResetPhyAfterRlf ()
+void MemberLteUeCphySapProvider<C>::ResetPhyAfterRlf()
 {
-  m_owner->DoResetPhyAfterRlf ();
+  m_owner->DoResetPhyAfterRlf();
 }
 
 template <class C>
-void
-MemberLteUeCphySapProvider<C>::ResetRlfParams ()
+void MemberLteUeCphySapProvider<C>::ResetRlfParams()
 {
-  m_owner->DoResetRlfParams ();
+  m_owner->DoResetRlfParams();
 }
 
 template <class C>
-void
-MemberLteUeCphySapProvider<C>::StartInSnycDetection ()
+void MemberLteUeCphySapProvider<C>::StartInSnycDetection()
 {
-  m_owner->DoStartInSnycDetection ();
+  m_owner->DoStartInSnycDetection();
 }
 
 template <class C>
-void
-MemberLteUeCphySapProvider<C>::SetImsi (uint64_t imsi)
+void MemberLteUeCphySapProvider<C>::SetImsi(uint64_t imsi)
 {
-  m_owner->DoSetImsi (imsi);
+  m_owner->DoSetImsi(imsi);
 }
 
 /**
@@ -490,76 +471,71 @@ public:
    *
    * \param owner the owner class
    */
-  MemberLteUeCphySapUser (C* owner);
+  MemberLteUeCphySapUser(C* owner);
 
   // methods inherited from LteUeCphySapUser go here
-  virtual void RecvMasterInformationBlock (uint16_t cellId, LteRrcSap::MasterInformationBlock mib);
-  virtual void RecvSystemInformationBlockType1 (uint16_t cellId,
-                                                LteRrcSap::SystemInformationBlockType1 sib1);
-  virtual void ReportUeMeasurements (LteUeCphySapUser::UeMeasurementsParameters params);
-  virtual void NotifyOutOfSync ();
-  virtual void NotifyInSync ();
-  virtual void ResetSyncIndicationCounter ();
+  virtual void RecvMasterInformationBlock(uint16_t cellId, LteRrcSap::MasterInformationBlock mib);
+  virtual void RecvSystemInformationBlockType1(uint16_t cellId,
+                                               LteRrcSap::SystemInformationBlockType1 sib1);
+  virtual void ReportUeMeasurements(LteUeCphySapUser::UeMeasurementsParameters params);
+  virtual void NotifyOutOfSync();
+  virtual void NotifyInSync();
+  virtual void ResetSyncIndicationCounter();
 
 private:
-  MemberLteUeCphySapUser ();
+  MemberLteUeCphySapUser();
   C* m_owner; ///< the owner class
 };
 
 template <class C>
-MemberLteUeCphySapUser<C>::MemberLteUeCphySapUser (C* owner)
-    : m_owner (owner)
+MemberLteUeCphySapUser<C>::MemberLteUeCphySapUser(C* owner)
+    : m_owner(owner)
 {
 }
 
 template <class C>
-MemberLteUeCphySapUser<C>::MemberLteUeCphySapUser ()
+MemberLteUeCphySapUser<C>::MemberLteUeCphySapUser()
 {
 }
 
 template <class C>
-void
-MemberLteUeCphySapUser<C>::RecvMasterInformationBlock (uint16_t cellId,
-                                                       LteRrcSap::MasterInformationBlock mib)
+void MemberLteUeCphySapUser<C>::RecvMasterInformationBlock(uint16_t cellId,
+                                                           LteRrcSap::MasterInformationBlock mib)
 {
-  m_owner->DoRecvMasterInformationBlock (cellId, mib);
+  m_owner->DoRecvMasterInformationBlock(cellId, mib);
 }
 
 template <class C>
-void
-MemberLteUeCphySapUser<C>::RecvSystemInformationBlockType1 (
+void MemberLteUeCphySapUser<C>::RecvSystemInformationBlockType1(
     uint16_t cellId,
     LteRrcSap::SystemInformationBlockType1 sib1)
 {
-  m_owner->DoRecvSystemInformationBlockType1 (cellId, sib1);
+  m_owner->DoRecvSystemInformationBlockType1(cellId, sib1);
 }
 
 template <class C>
-void
-MemberLteUeCphySapUser<C>::ReportUeMeasurements (LteUeCphySapUser::UeMeasurementsParameters params)
+void MemberLteUeCphySapUser<C>::ReportUeMeasurements(
+    LteUeCphySapUser::UeMeasurementsParameters params)
 {
-  m_owner->DoReportUeMeasurements (params);
+  m_owner->DoReportUeMeasurements(params);
 }
 
 template <class C>
-void
-MemberLteUeCphySapUser<C>::NotifyOutOfSync ()
+void MemberLteUeCphySapUser<C>::NotifyOutOfSync()
 {
-  m_owner->DoNotifyOutOfSync ();
+  m_owner->DoNotifyOutOfSync();
 }
 
 template <class C>
-void
-MemberLteUeCphySapUser<C>::NotifyInSync ()
+void MemberLteUeCphySapUser<C>::NotifyInSync()
 {
-  m_owner->DoNotifyInSync ();
+  m_owner->DoNotifyInSync();
 }
 
 template <class C>
-void
-MemberLteUeCphySapUser<C>::ResetSyncIndicationCounter ()
+void MemberLteUeCphySapUser<C>::ResetSyncIndicationCounter()
 {
-  m_owner->DoResetSyncIndicationCounter ();
+  m_owner->DoResetSyncIndicationCounter();
 }
 
 } // namespace ns3

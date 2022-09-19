@@ -23,52 +23,46 @@
 namespace ns3
 {
 
-QueueDiscContainer::QueueDiscContainer ()
+QueueDiscContainer::QueueDiscContainer()
 {
 }
 
-QueueDiscContainer::QueueDiscContainer (Ptr<QueueDisc> qDisc)
+QueueDiscContainer::QueueDiscContainer(Ptr<QueueDisc> qDisc)
 {
-  m_queueDiscs.push_back (qDisc);
+  m_queueDiscs.push_back(qDisc);
 }
 
-QueueDiscContainer::ConstIterator
-QueueDiscContainer::Begin (void) const
+QueueDiscContainer::ConstIterator QueueDiscContainer::Begin(void) const
 {
-  return m_queueDiscs.begin ();
+  return m_queueDiscs.begin();
 }
 
-QueueDiscContainer::ConstIterator
-QueueDiscContainer::End (void) const
+QueueDiscContainer::ConstIterator QueueDiscContainer::End(void) const
 {
-  return m_queueDiscs.end ();
+  return m_queueDiscs.end();
 }
 
-std::size_t
-QueueDiscContainer::GetN (void) const
+std::size_t QueueDiscContainer::GetN(void) const
 {
-  return m_queueDiscs.size ();
+  return m_queueDiscs.size();
 }
 
-Ptr<QueueDisc>
-QueueDiscContainer::Get (std::size_t i) const
+Ptr<QueueDisc> QueueDiscContainer::Get(std::size_t i) const
 {
   return m_queueDiscs[i];
 }
 
-void
-QueueDiscContainer::Add (QueueDiscContainer other)
+void QueueDiscContainer::Add(QueueDiscContainer other)
 {
-  for (ConstIterator i = other.Begin (); i != other.End (); i++)
-    {
-      m_queueDiscs.push_back (*i);
-    }
+  for (ConstIterator i = other.Begin(); i != other.End(); i++)
+  {
+    m_queueDiscs.push_back(*i);
+  }
 }
 
-void
-QueueDiscContainer::Add (Ptr<QueueDisc> qDisc)
+void QueueDiscContainer::Add(Ptr<QueueDisc> qDisc)
 {
-  m_queueDiscs.push_back (qDisc);
+  m_queueDiscs.push_back(qDisc);
 }
 
 } // namespace ns3

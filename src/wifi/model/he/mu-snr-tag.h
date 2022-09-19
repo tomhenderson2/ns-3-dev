@@ -41,44 +41,44 @@ public:
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
-  TypeId GetInstanceTypeId (void) const override;
+  static TypeId GetTypeId(void);
+  TypeId GetInstanceTypeId(void) const override;
 
   /**
    * Create an empty MuSnrTag
    */
-  MuSnrTag ();
+  MuSnrTag();
 
-  uint32_t GetSerializedSize (void) const override;
-  void Serialize (TagBuffer i) const override;
-  void Deserialize (TagBuffer i) override;
-  void Print (std::ostream& os) const override;
+  uint32_t GetSerializedSize(void) const override;
+  void Serialize(TagBuffer i) const override;
+  void Deserialize(TagBuffer i) override;
+  void Print(std::ostream& os) const override;
 
   /**
    * Reset the content of the tag.
    */
-  void Reset (void);
+  void Reset(void);
   /**
    * Set the SNR for the given sender to the given value.
    *
    * \param staId the STA-ID of the given sender
    * \param snr the value of the SNR to set in linear scale
    */
-  void Set (uint16_t staId, double snr);
+  void Set(uint16_t staId, double snr);
   /**
    * Return true if the SNR value for the given STA-ID is present
    *
    * \param staId the STA-ID
    * \return true if the SNR value for the given STA-ID is present
    */
-  bool IsPresent (uint16_t staId) const;
+  bool IsPresent(uint16_t staId) const;
   /**
    * Return the SNR value for the given sender.
    *
    * \param staId the STA-ID of the given sender
    * \return the SNR value in linear scale
    */
-  double Get (uint16_t staId) const;
+  double Get(uint16_t staId) const;
 
 private:
   std::map<uint16_t, double> m_snrMap; //!< Map containing (STA-ID, SNR) pairs

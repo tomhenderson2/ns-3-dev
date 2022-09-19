@@ -48,29 +48,29 @@ public:
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
   /**
    * Constructor
    *
    * \param ss subscriber station device
    */
-  SSScheduler (Ptr<SubscriberStationNetDevice> ss);
-  ~SSScheduler (void);
+  SSScheduler(Ptr<SubscriberStationNetDevice> ss);
+  ~SSScheduler(void);
 
   // Delete copy constructor and assignment operator to avoid misuse
-  SSScheduler (const SSScheduler&) = delete;
-  SSScheduler& operator= (const SSScheduler&) = delete;
+  SSScheduler(const SSScheduler&) = delete;
+  SSScheduler& operator=(const SSScheduler&) = delete;
 
   /**
    * Set poll me value
    * \param pollMe the poll me flag
    */
-  void SetPollMe (bool pollMe);
+  void SetPollMe(bool pollMe);
   /**
    * Get the poll me value
    * \returns the poll me flag
    */
-  bool GetPollMe (void) const;
+  bool GetPollMe(void) const;
   /**
    * \return a list of packet to be sent in the next opportunity
    * \param availableSymbols the available resources in symbols
@@ -78,19 +78,19 @@ public:
    * \param packetType the type of packets to select from
    * \param connection the connection from which packets will be selected
    */
-  Ptr<PacketBurst> Schedule (uint16_t availableSymbols,
-                             WimaxPhy::ModulationType modulationType,
-                             MacHeaderType::HeaderType packetType,
-                             Ptr<WimaxConnection>& connection);
+  Ptr<PacketBurst> Schedule(uint16_t availableSymbols,
+                            WimaxPhy::ModulationType modulationType,
+                            MacHeaderType::HeaderType packetType,
+                            Ptr<WimaxConnection>& connection);
 
-  void DoDispose (void);
+  void DoDispose(void);
 
 private:
   /**
    * Select connection
    * \returns pointer to the wimax connection
    */
-  Ptr<WimaxConnection> SelectConnection (void);
+  Ptr<WimaxConnection> SelectConnection(void);
   Ptr<SubscriberStationNetDevice> m_ss; ///< the subscriber station
   bool m_pollMe;                        ///< poll me flag
 };

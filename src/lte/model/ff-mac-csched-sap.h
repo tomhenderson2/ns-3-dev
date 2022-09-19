@@ -46,7 +46,7 @@ namespace ns3
 class FfMacCschedSapProvider
 {
 public:
-  virtual ~FfMacCschedSapProvider ();
+  virtual ~FfMacCschedSapProvider();
 
   /**
    * Parameters of the API primitives
@@ -249,35 +249,35 @@ public:
    *
    * \param params CschedCellConfigReqParameters
    */
-  virtual void CschedCellConfigReq (const struct CschedCellConfigReqParameters& params) = 0;
+  virtual void CschedCellConfigReq(const struct CschedCellConfigReqParameters& params) = 0;
 
   /**
    * \brief CSCHED_UE_CONFIG_REQ
    *
    * \param params CschedUeConfigReqParameters
    */
-  virtual void CschedUeConfigReq (const struct CschedUeConfigReqParameters& params) = 0;
+  virtual void CschedUeConfigReq(const struct CschedUeConfigReqParameters& params) = 0;
 
   /**
    * \brief CSCHED_LC_CONFIG_REQ
    *
    * \param params CschedLcConfigReqParameters
    */
-  virtual void CschedLcConfigReq (const struct CschedLcConfigReqParameters& params) = 0;
+  virtual void CschedLcConfigReq(const struct CschedLcConfigReqParameters& params) = 0;
 
   /**
    * \brief CSCHED_LC_RELEASE_REQ
    *
    * \param params CschedLcReleaseReqParameters
    */
-  virtual void CschedLcReleaseReq (const struct CschedLcReleaseReqParameters& params) = 0;
+  virtual void CschedLcReleaseReq(const struct CschedLcReleaseReqParameters& params) = 0;
 
   /**
    * \brief CSCHED_UE_RELEASE_REQ
    *
    * \param params CschedUeReleaseReqParameters
    */
-  virtual void CschedUeReleaseReq (const struct CschedUeReleaseReqParameters& params) = 0;
+  virtual void CschedUeReleaseReq(const struct CschedUeReleaseReqParameters& params) = 0;
 
 private:
 };
@@ -288,7 +288,7 @@ private:
 class FfMacCschedSapUser
 {
 public:
-  virtual ~FfMacCschedSapUser ();
+  virtual ~FfMacCschedSapUser();
 
   /**
    * Parameters of the API primitives
@@ -397,50 +397,50 @@ public:
    *
    * \param params CschedCellConfigCnfParameters
    */
-  virtual void CschedCellConfigCnf (const struct CschedCellConfigCnfParameters& params) = 0;
+  virtual void CschedCellConfigCnf(const struct CschedCellConfigCnfParameters& params) = 0;
 
   /**
    * \brief CSCHED_UE_CONFIG_CNF
    *
    * \param params CschedUeConfigCnfParameters
    */
-  virtual void CschedUeConfigCnf (const struct CschedUeConfigCnfParameters& params) = 0;
+  virtual void CschedUeConfigCnf(const struct CschedUeConfigCnfParameters& params) = 0;
 
   /**
    * \brief CSCHED_LC_CONFIG_CNF
    *
    * \param params CschedLcConfigCnfParameters
    */
-  virtual void CschedLcConfigCnf (const struct CschedLcConfigCnfParameters& params) = 0;
+  virtual void CschedLcConfigCnf(const struct CschedLcConfigCnfParameters& params) = 0;
 
   /**
    * \brief CSCHED_LC_RELEASE_CNF
    *
    * \param params CschedLcReleaseCnfParameters
    */
-  virtual void CschedLcReleaseCnf (const struct CschedLcReleaseCnfParameters& params) = 0;
+  virtual void CschedLcReleaseCnf(const struct CschedLcReleaseCnfParameters& params) = 0;
 
   /**
    * \brief CSCHED_UE_RELEASE_CNF
    *
    * \param params CschedUeReleaseCnfParameters
    */
-  virtual void CschedUeReleaseCnf (const struct CschedUeReleaseCnfParameters& params) = 0;
+  virtual void CschedUeReleaseCnf(const struct CschedUeReleaseCnfParameters& params) = 0;
 
   /**
    * \brief CSCHED_UE_UPDATE_IND
    *
    * \param params CschedUeConfigUpdateIndParameters
    */
-  virtual void CschedUeConfigUpdateInd (const struct CschedUeConfigUpdateIndParameters& params) = 0;
+  virtual void CschedUeConfigUpdateInd(const struct CschedUeConfigUpdateIndParameters& params) = 0;
 
   /**
    * \brief CSCHED_UE_CONFIG_IND
    *
    * \param params CschedCellConfigUpdateIndParameters
    */
-  virtual void CschedCellConfigUpdateInd (const struct CschedCellConfigUpdateIndParameters& params)
-      = 0;
+  virtual void CschedCellConfigUpdateInd(
+      const struct CschedCellConfigUpdateIndParameters& params) = 0;
 
 private:
 };
@@ -455,64 +455,62 @@ public:
    *
    * \param scheduler the scheduler class
    */
-  MemberCschedSapProvider (C* scheduler);
+  MemberCschedSapProvider(C* scheduler);
 
   // inherited from FfMacCschedSapProvider
-  virtual void CschedCellConfigReq (const struct CschedCellConfigReqParameters& params);
-  virtual void CschedUeConfigReq (const struct CschedUeConfigReqParameters& params);
-  virtual void CschedLcConfigReq (const struct CschedLcConfigReqParameters& params);
-  virtual void CschedLcReleaseReq (const struct CschedLcReleaseReqParameters& params);
-  virtual void CschedUeReleaseReq (const struct CschedUeReleaseReqParameters& params);
+  virtual void CschedCellConfigReq(const struct CschedCellConfigReqParameters& params);
+  virtual void CschedUeConfigReq(const struct CschedUeConfigReqParameters& params);
+  virtual void CschedLcConfigReq(const struct CschedLcConfigReqParameters& params);
+  virtual void CschedLcReleaseReq(const struct CschedLcReleaseReqParameters& params);
+  virtual void CschedUeReleaseReq(const struct CschedUeReleaseReqParameters& params);
 
 private:
-  MemberCschedSapProvider ();
+  MemberCschedSapProvider();
   C* m_scheduler; ///< scheduler class
 };
 
 template <class C>
-MemberCschedSapProvider<C>::MemberCschedSapProvider ()
+MemberCschedSapProvider<C>::MemberCschedSapProvider()
 {
 }
 
 template <class C>
-MemberCschedSapProvider<C>::MemberCschedSapProvider (C* scheduler)
-    : m_scheduler (scheduler)
+MemberCschedSapProvider<C>::MemberCschedSapProvider(C* scheduler)
+    : m_scheduler(scheduler)
 {
 }
 
 template <class C>
-void
-MemberCschedSapProvider<C>::CschedCellConfigReq (const struct CschedCellConfigReqParameters& params)
+void MemberCschedSapProvider<C>::CschedCellConfigReq(
+    const struct CschedCellConfigReqParameters& params)
 {
-  m_scheduler->DoCschedCellConfigReq (params);
+  m_scheduler->DoCschedCellConfigReq(params);
 }
 
 template <class C>
-void
-MemberCschedSapProvider<C>::CschedUeConfigReq (const struct CschedUeConfigReqParameters& params)
+void MemberCschedSapProvider<C>::CschedUeConfigReq(const struct CschedUeConfigReqParameters& params)
 {
-  m_scheduler->DoCschedUeConfigReq (params);
+  m_scheduler->DoCschedUeConfigReq(params);
 }
 
 template <class C>
-void
-MemberCschedSapProvider<C>::CschedLcConfigReq (const struct CschedLcConfigReqParameters& params)
+void MemberCschedSapProvider<C>::CschedLcConfigReq(const struct CschedLcConfigReqParameters& params)
 {
-  m_scheduler->DoCschedLcConfigReq (params);
+  m_scheduler->DoCschedLcConfigReq(params);
 }
 
 template <class C>
-void
-MemberCschedSapProvider<C>::CschedLcReleaseReq (const struct CschedLcReleaseReqParameters& params)
+void MemberCschedSapProvider<C>::CschedLcReleaseReq(
+    const struct CschedLcReleaseReqParameters& params)
 {
-  m_scheduler->DoCschedLcReleaseReq (params);
+  m_scheduler->DoCschedLcReleaseReq(params);
 }
 
 template <class C>
-void
-MemberCschedSapProvider<C>::CschedUeReleaseReq (const struct CschedUeReleaseReqParameters& params)
+void MemberCschedSapProvider<C>::CschedUeReleaseReq(
+    const struct CschedUeReleaseReqParameters& params)
 {
-  m_scheduler->DoCschedUeReleaseReq (params);
+  m_scheduler->DoCschedUeReleaseReq(params);
 }
 
 } // end namespace ns3

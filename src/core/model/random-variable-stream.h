@@ -103,64 +103,64 @@ public:
    * \brief Register this type.
    * \return The object TypeId.
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
   /**
    * \brief Default constructor.
    */
-  RandomVariableStream ();
+  RandomVariableStream();
   /**
    * \brief Destructor.
    */
-  virtual ~RandomVariableStream ();
+  virtual ~RandomVariableStream();
 
   // Delete copy constructor and assignment operator to avoid misuse
-  RandomVariableStream (const RandomVariableStream&) = delete;
-  RandomVariableStream& operator= (const RandomVariableStream&) = delete;
+  RandomVariableStream(const RandomVariableStream&) = delete;
+  RandomVariableStream& operator=(const RandomVariableStream&) = delete;
 
   /**
    * \brief Specifies the stream number for the RngStream.
    * \param [in] stream The stream number for the RngStream.
    * -1 means "allocate a stream number automatically".
    */
-  void SetStream (int64_t stream);
+  void SetStream(int64_t stream);
 
   /**
    * \brief Returns the stream number for the RngStream.
    * \return The stream number for the RngStream.
    * -1 means this stream was allocated automatically.
    */
-  int64_t GetStream (void) const;
+  int64_t GetStream(void) const;
 
   /**
    * \brief Specify whether antithetic values should be generated.
    * \param [in] isAntithetic If \c true antithetic value will be generated.
    */
-  void SetAntithetic (bool isAntithetic);
+  void SetAntithetic(bool isAntithetic);
 
   /**
    * \brief Check if antithetic values will be generated.
    * \return \c true if antithetic values will be generated.
    */
-  bool IsAntithetic (void) const;
+  bool IsAntithetic(void) const;
 
   /**
    * \brief Get the next random value as a double drawn from the distribution.
    * \return A floating point random value.
    */
-  virtual double GetValue (void) = 0;
+  virtual double GetValue(void) = 0;
 
   /**
    * \brief Get the next random value as an integer drawn from the distribution.
    * \return  An integer random value.
    */
-  virtual uint32_t GetInteger (void) = 0;
+  virtual uint32_t GetInteger(void) = 0;
 
 protected:
   /**
    * \brief Get the pointer to the underlying RngStream.
    * \return The underlying RngStream
    */
-  RngStream* Peek (void) const;
+  RngStream* Peek(void) const;
 
 private:
   /** Pointer to the underlying RngStream. */
@@ -222,24 +222,24 @@ public:
    * \brief Register this type.
    * \return The object TypeId.
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
   /**
    * \brief Creates a uniform distribution RNG with the default range.
    */
-  UniformRandomVariable ();
+  UniformRandomVariable();
 
   /**
    * \brief Get the lower bound on randoms returned by GetValue(void).
    * \return The lower bound on values from GetValue(void).
    */
-  double GetMin (void) const;
+  double GetMin(void) const;
 
   /**
    * \brief Get the upper bound on values returned by GetValue(void).
    * \return The upper bound on values from GetValue(void).
    */
-  double GetMax (void) const;
+  double GetMax(void) const;
 
   /**
    * \brief Get the next random value, as a double in the specified range
@@ -251,7 +251,7 @@ public:
    * \param [in] max High end of the range (excluded).
    * \return A floating point random value.
    */
-  double GetValue (double min, double max);
+  double GetValue(double min, double max);
 
   /**
    * \brief Get the next random value, as an unsigned integer in the
@@ -263,7 +263,7 @@ public:
    * \param [in] max High end of the range.
    * \return A random unsigned integer value.
    */
-  uint32_t GetInteger (uint32_t min, uint32_t max);
+  uint32_t GetInteger(uint32_t min, uint32_t max);
 
   // Inherited from RandomVariableStream
   /**
@@ -271,13 +271,13 @@ public:
    * \return A floating point random value.
    * \note The upper limit is excluded from the output range.
    */
-  virtual double GetValue (void);
+  virtual double GetValue(void);
   /**
    * \brief Get the next random value as an integer drawn from the distribution.
    * \return  An integer random value.
    * \note The upper limit is included in the output range.
    */
-  virtual uint32_t GetInteger (void);
+  virtual uint32_t GetInteger(void);
 
 private:
   /** The lower bound on values that can be returned by this RNG stream. */
@@ -305,37 +305,37 @@ public:
    * \brief Register this type.
    * \return The object TypeId.
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
   /**
    * \brief Creates a constant RNG with the default constant value.
    */
-  ConstantRandomVariable ();
+  ConstantRandomVariable();
 
   /**
    * \brief Get the constant value returned by this RNG stream.
    * \return The constant value.
    */
-  double GetConstant (void) const;
+  double GetConstant(void) const;
 
   /**
    * \brief Get the next random value, as a double equal to the argument.
    * \param [in] constant The value to return.
    * \return The floating point argument.
    */
-  double GetValue (double constant);
+  double GetValue(double constant);
   /**
    * \brief Get the next random value, as an integer equal to the argument.
    * \param [in] constant The value to return.
    * \return The integer argument.
    */
-  uint32_t GetInteger (uint32_t constant);
+  uint32_t GetInteger(uint32_t constant);
 
   // Inherited from RandomVariableStream
   /* \note This RNG always returns the same value. */
-  virtual double GetValue (void);
+  virtual double GetValue(void);
   /* \note This RNG always returns the same value. */
-  virtual uint32_t GetInteger (void);
+  virtual uint32_t GetInteger(void);
 
 private:
   /** The constant value returned by this RNG stream. */
@@ -385,43 +385,43 @@ public:
    * \brief Register this type.
    * \return The object TypeId.
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
   /**
    * \brief Creates a sequential RNG with the default values
    * for the sequence parameters.
    */
-  SequentialRandomVariable ();
+  SequentialRandomVariable();
 
   /**
    * \brief Get the first value of the sequence.
    * \return The first value of the sequence.
    */
-  double GetMin (void) const;
+  double GetMin(void) const;
 
   /**
    * \brief Get the limit of the sequence, which is (at least)
    * one more than the last value of the sequence.
    * \return The limit of the sequence.
    */
-  double GetMax (void) const;
+  double GetMax(void) const;
 
   /**
    * \brief Get the increment for the sequence.
    * \return The increment between distinct values for the sequence.
    */
-  Ptr<RandomVariableStream> GetIncrement (void) const;
+  Ptr<RandomVariableStream> GetIncrement(void) const;
 
   /**
    * \brief Get the number of times each distinct value of the sequence
    * is repeated before incrementing to the next value.
    * \return The number of times each value is repeated.
    */
-  uint32_t GetConsecutive (void) const;
+  uint32_t GetConsecutive(void) const;
 
   // Inherited from RandomVariableStream
-  virtual double GetValue (void);
-  virtual uint32_t GetInteger (void);
+  virtual double GetValue(void);
+  virtual uint32_t GetInteger(void);
 
 private:
   /** The first value of the sequence. */
@@ -523,13 +523,13 @@ public:
    * \brief Register this type.
    * \return The object TypeId.
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
   /**
    * \brief Creates an exponential distribution RNG with the default
    * values for the mean and upper bound.
    */
-  ExponentialRandomVariable ();
+  ExponentialRandomVariable();
 
   /**
    * \brief Get the configured mean value of this RNG.
@@ -538,13 +538,13 @@ public:
    * truncated by a bound.
    * \return The configured mean value.
    */
-  double GetMean (void) const;
+  double GetMean(void) const;
 
   /**
    * \brief Get the configured upper bound of this RNG.
    * \return The upper bound.
    */
-  double GetBound (void) const;
+  double GetBound(void) const;
 
   /**
    * \brief Get the next random value, as a double from
@@ -553,7 +553,7 @@ public:
    * \param [in] bound Upper bound on values returned.
    * \return A floating point random value.
    */
-  double GetValue (double mean, double bound);
+  double GetValue(double mean, double bound);
 
   /**
    * \brief Get the next random value, as an unsigned integer from
@@ -562,11 +562,11 @@ public:
    * \param [in] bound Upper bound on values returned.
    * \return A random unsigned integer value.
    */
-  uint32_t GetInteger (uint32_t mean, uint32_t bound);
+  uint32_t GetInteger(uint32_t mean, uint32_t bound);
 
   // Inherited from RandomVariableStream
-  virtual double GetValue (void);
-  virtual uint32_t GetInteger (void);
+  virtual double GetValue(void);
+  virtual uint32_t GetInteger(void);
 
 private:
   /** The mean value of the unbounded exponential distribution. */
@@ -624,31 +624,31 @@ public:
    * \brief Register this type.
    * \return The object TypeId.
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
   /**
    * \brief Creates a Pareto distribution RNG with the default
    * values for the mean, the shape, and upper bound.
    */
-  ParetoRandomVariable ();
+  ParetoRandomVariable();
 
   /**
    * \brief Returns the scale parameter for the Pareto distribution returned by this RNG stream.
    * \return The scale parameter for the Pareto distribution returned by this RNG stream.
    */
-  double GetScale (void) const;
+  double GetScale(void) const;
 
   /**
    * \brief Returns the shape parameter for the Pareto distribution returned by this RNG stream.
    * \return The shape parameter for the Pareto distribution returned by this RNG stream.
    */
-  double GetShape (void) const;
+  double GetShape(void) const;
 
   /**
    * \brief Returns the upper bound on values that can be returned by this RNG stream.
    * \return The upper bound on values that can be returned by this RNG stream.
    */
-  double GetBound (void) const;
+  double GetBound(void) const;
 
   /**
    * \brief Returns a random double from a Pareto distribution with the specified scale, shape, and
@@ -675,7 +675,7 @@ public:
    *
    * which now involves the distance \f$u\f$ is from 1 in the denominator.
    */
-  double GetValue (double scale, double shape, double bound);
+  double GetValue(double scale, double shape, double bound);
 
   /**
    * \brief Returns a random unsigned integer from a Pareto distribution with the specified mean,
@@ -702,7 +702,7 @@ public:
    *
    * which now involves the distance \f$u\f$ is from 1 in the denominator.
    */
-  uint32_t GetInteger (uint32_t scale, uint32_t shape, uint32_t bound);
+  uint32_t GetInteger(uint32_t scale, uint32_t shape, uint32_t bound);
 
   /**
    * \brief Returns a random double from a Pareto distribution with the current mean, shape, and
@@ -736,7 +736,7 @@ public:
    * rules don't work well with overloads split between parent and child
    * classes.
    */
-  virtual double GetValue (void);
+  virtual double GetValue(void);
 
   /**
    * \brief Returns a random unsigned integer from a Pareto distribution with the current mean,
@@ -761,7 +761,7 @@ public:
    *
    * which now involves the distance \f$u\f$ is from 1 in the denominator.
    */
-  virtual uint32_t GetInteger (void);
+  virtual uint32_t GetInteger(void);
 
 private:
   /** The scale parameter for the Pareto distribution returned by this RNG stream. */
@@ -838,31 +838,31 @@ public:
    * \brief Register this type.
    * \return The object TypeId.
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
   /**
    * \brief Creates a Weibull distribution RNG with the default
    * values for the scale, shape, and upper bound.
    */
-  WeibullRandomVariable ();
+  WeibullRandomVariable();
 
   /**
    * \brief Returns the scale parameter for the Weibull distribution returned by this RNG stream.
    * \return The scale parameter for the Weibull distribution returned by this RNG stream.
    */
-  double GetScale (void) const;
+  double GetScale(void) const;
 
   /**
    * \brief Returns the shape parameter for the Weibull distribution returned by this RNG stream.
    * \return The shape parameter for the Weibull distribution returned by this RNG stream.
    */
-  double GetShape (void) const;
+  double GetShape(void) const;
 
   /**
    * \brief Returns the upper bound on values that can be returned by this RNG stream.
    * \return The upper bound on values that can be returned by this RNG stream.
    */
-  double GetBound (void) const;
+  double GetBound(void) const;
 
   /**
    * \brief Returns a random double from a Weibull distribution with the specified scale, shape, and
@@ -888,7 +888,7 @@ public:
    *
    * which now involves the log of the distance \f$u\f$ is from 1.
    */
-  double GetValue (double scale, double shape, double bound);
+  double GetValue(double scale, double shape, double bound);
 
   /**
    * \brief Returns a random unsigned integer from a Weibull distribution with the specified scale,
@@ -914,7 +914,7 @@ public:
    *
    * which now involves the log of the distance \f$u\f$ is from 1.
    */
-  uint32_t GetInteger (uint32_t scale, uint32_t shape, uint32_t bound);
+  uint32_t GetInteger(uint32_t scale, uint32_t shape, uint32_t bound);
 
   /**
    * \brief Returns a random double from a Weibull distribution with the current scale, shape, and
@@ -943,7 +943,7 @@ public:
    * rules don't work well with overloads split between parent and child
    * classes.
    */
-  virtual double GetValue (void);
+  virtual double GetValue(void);
 
   /**
    * \brief Returns a random unsigned integer from a Weibull distribution with the current scale,
@@ -967,7 +967,7 @@ public:
    *
    * which now involves the log of the distance \f$u\f$ is from 1.
    */
-  virtual uint32_t GetInteger (void);
+  virtual uint32_t GetInteger(void);
 
 private:
   /** The scale parameter for the Weibull distribution returned by this RNG stream. */
@@ -1024,31 +1024,31 @@ public:
    * \brief Register this type.
    * \return The object TypeId.
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
   /**
    * \brief Creates a normal distribution RNG with the default
    * values for the mean, variance, and bound.
    */
-  NormalRandomVariable ();
+  NormalRandomVariable();
 
   /**
    * \brief Returns the mean value for the normal distribution returned by this RNG stream.
    * \return The mean value for the normal distribution returned by this RNG stream.
    */
-  double GetMean (void) const;
+  double GetMean(void) const;
 
   /**
    * \brief Returns the variance value for the normal distribution returned by this RNG stream.
    * \return The variance value for the normal distribution returned by this RNG stream.
    */
-  double GetVariance (void) const;
+  double GetVariance(void) const;
 
   /**
    * \brief Returns the bound on values that can be returned by this RNG stream.
    * \return The bound on values that can be returned by this RNG stream.
    */
-  double GetBound (void) const;
+  double GetBound(void) const;
 
   /**
    * \brief Returns a random double from a normal distribution with the specified mean, variance,
@@ -1086,8 +1086,9 @@ public:
    *
    * which now involves the distances \f$u1\f$ and \f$u2\f$ are from 1.
    */
-  double
-  GetValue (double mean, double variance, double bound = NormalRandomVariable::INFINITE_VALUE);
+  double GetValue(double mean,
+                  double variance,
+                  double bound = NormalRandomVariable::INFINITE_VALUE);
 
   /**
    * \brief Returns a random unsigned integer from a normal distribution with the specified mean,
@@ -1125,7 +1126,7 @@ public:
    *
    * which now involves the distances \f$u1\f$ and \f$u2\f$ are from 1.
    */
-  uint32_t GetInteger (uint32_t mean, uint32_t variance, uint32_t bound);
+  uint32_t GetInteger(uint32_t mean, uint32_t variance, uint32_t bound);
 
   /**
    * \brief Returns a random double from a normal distribution with the current mean, variance, and
@@ -1166,7 +1167,7 @@ public:
    * rules don't work well with overloads split between parent and child
    * classes.
    */
-  virtual double GetValue (void);
+  virtual double GetValue(void);
 
   /**
    * \brief Returns a random unsigned integer from a normal distribution with the current mean,
@@ -1202,7 +1203,7 @@ public:
    *
    * which now involves the distances \f$u1\f$ and \f$u2\f$ are from 1.
    */
-  virtual uint32_t GetInteger (void);
+  virtual uint32_t GetInteger(void);
 
 private:
   /** The mean value for the normal distribution returned by this RNG stream. */
@@ -1274,25 +1275,25 @@ public:
    * \brief Register this type.
    * \return The object TypeId.
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
   /**
    * \brief Creates a log-normal distribution RNG with the default
    * values for mu and sigma.
    */
-  LogNormalRandomVariable ();
+  LogNormalRandomVariable();
 
   /**
    * \brief Returns the mu value for the log-normal distribution returned by this RNG stream.
    * \return The mu value for the log-normal distribution returned by this RNG stream.
    */
-  double GetMu (void) const;
+  double GetMu(void) const;
 
   /**
    * \brief Returns the sigma value for the log-normal distribution returned by this RNG stream.
    * \return The sigma value for the log-normal distribution returned by this RNG stream.
    */
-  double GetSigma (void) const;
+  double GetSigma(void) const;
 
   /**
    * \brief Returns a random double from a log-normal distribution with the specified mu and sigma.
@@ -1327,7 +1328,7 @@ public:
    *
    * which now involves the distances \f$u1\f$ and \f$u2\f$ are from 1.
    */
-  double GetValue (double mu, double sigma);
+  double GetValue(double mu, double sigma);
 
   /**
    * \brief Returns a random unsigned integer from a log-normal distribution with the specified mu
@@ -1361,7 +1362,7 @@ public:
    *
    * which now involves the distances \f$u1\f$ and \f$u2\f$ are from 1.
    */
-  uint32_t GetInteger (uint32_t mu, uint32_t sigma);
+  uint32_t GetInteger(uint32_t mu, uint32_t sigma);
 
   /**
    * \brief Returns a random double from a log-normal distribution with the current mu and sigma.
@@ -1399,7 +1400,7 @@ public:
    * rules don't work well with overloads split between parent and child
    * classes.
    */
-  virtual double GetValue (void);
+  virtual double GetValue(void);
 
   /**
    * \brief Returns a random unsigned integer from a log-normal distribution with the current mu and
@@ -1432,7 +1433,7 @@ public:
    *
    * which now involves the distances \f$u1\f$ and \f$u2\f$ are from 1.
    */
-  virtual uint32_t GetInteger (void);
+  virtual uint32_t GetInteger(void);
 
 private:
   /** The mu value for the log-normal distribution returned by this RNG stream. */
@@ -1481,25 +1482,25 @@ public:
    * \brief Register this type.
    * \return The object TypeId.
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
   /**
    * \brief Creates a gamma distribution RNG with the default values
    * for alpha and beta.
    */
-  GammaRandomVariable ();
+  GammaRandomVariable();
 
   /**
    * \brief Returns the alpha value for the gamma distribution returned by this RNG stream.
    * \return The alpha value for the gamma distribution returned by this RNG stream.
    */
-  double GetAlpha (void) const;
+  double GetAlpha(void) const;
 
   /**
    * \brief Returns the beta value for the gamma distribution returned by this RNG stream.
    * \return The beta value for the gamma distribution returned by this RNG stream.
    */
-  double GetBeta (void) const;
+  double GetBeta(void) const;
 
   /**
    * \brief Returns a random double from a gamma distribution with the specified alpha and beta.
@@ -1514,7 +1515,7 @@ public:
    * The value returned in the antithetic case, \f$x'\f$, uses (1-u),
    * which is the distance \f$u\f$ is from the 1.
    */
-  double GetValue (double alpha, double beta);
+  double GetValue(double alpha, double beta);
 
   /**
    * \brief Returns a random unsigned integer from a gamma distribution with the specified alpha and
@@ -1528,7 +1529,7 @@ public:
    * The value returned in the antithetic case, \f$x'\f$, uses (1-u),
    * which is the distance \f$u\f$ is from the 1.
    */
-  uint32_t GetInteger (uint32_t alpha, uint32_t beta);
+  uint32_t GetInteger(uint32_t alpha, uint32_t beta);
 
   /**
    * \brief Returns a random double from a gamma distribution with the current alpha and beta.
@@ -1546,7 +1547,7 @@ public:
    * rules don't work well with overloads split between parent and child
    * classes.
    */
-  virtual double GetValue (void);
+  virtual double GetValue(void);
 
   /**
    * \brief Returns a random unsigned integer from a gamma distribution with the current alpha and
@@ -1559,7 +1560,7 @@ public:
    * The value returned in the antithetic case, \f$x'\f$, uses (1-u),
    * which is the distance \f$u\f$ is from the 1.
    */
-  virtual uint32_t GetInteger (void);
+  virtual uint32_t GetInteger(void);
 
 private:
   /**
@@ -1598,7 +1599,7 @@ private:
    *
    * which now involves the distances \f$u1\f$ and \f$u2\f$ are from 1.
    */
-  double GetNormalValue (double mean, double variance, double bound);
+  double GetNormalValue(double mean, double variance, double bound);
 
   /** The alpha value for the gamma distribution returned by this RNG stream. */
   double m_alpha;
@@ -1658,25 +1659,25 @@ public:
    * \brief Register this type.
    * \return The object TypeId.
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
   /**
    * \brief Creates an Erlang distribution RNG with the default values
    * for k and lambda.
    */
-  ErlangRandomVariable ();
+  ErlangRandomVariable();
 
   /**
    * \brief Returns the k value for the Erlang distribution returned by this RNG stream.
    * \return The k value for the Erlang distribution returned by this RNG stream.
    */
-  uint32_t GetK (void) const;
+  uint32_t GetK(void) const;
 
   /**
    * \brief Returns the lambda value for the Erlang distribution returned by this RNG stream.
    * \return The lambda value for the Erlang distribution returned by this RNG stream.
    */
-  double GetLambda (void) const;
+  double GetLambda(void) const;
 
   /**
    * \brief Returns a random double from an Erlang distribution with the specified k and lambda.
@@ -1691,7 +1692,7 @@ public:
    * The value returned in the antithetic case, \f$x'\f$, uses (1-u),
    * which is the distance \f$u\f$ is from the 1.
    */
-  double GetValue (uint32_t k, double lambda);
+  double GetValue(uint32_t k, double lambda);
 
   /**
    * \brief Returns a random unsigned integer from an Erlang distribution with the specified k and
@@ -1705,7 +1706,7 @@ public:
    * The value returned in the antithetic case, \f$x'\f$, uses (1-u),
    * which is the distance \f$u\f$ is from the 1.
    */
-  uint32_t GetInteger (uint32_t k, uint32_t lambda);
+  uint32_t GetInteger(uint32_t k, uint32_t lambda);
 
   /**
    * \brief Returns a random double from an Erlang distribution with the current k and lambda.
@@ -1723,7 +1724,7 @@ public:
    * rules don't work well with overloads split between parent and child
    * classes.
    */
-  virtual double GetValue (void);
+  virtual double GetValue(void);
 
   /**
    * \brief Returns a random unsigned integer from an Erlang distribution with the current k and
@@ -1736,7 +1737,7 @@ public:
    * The value returned in the antithetic case, \f$x'\f$, uses (1-u),
    * which is the distance \f$u\f$ is from the 1.
    */
-  virtual uint32_t GetInteger (void);
+  virtual uint32_t GetInteger(void);
 
 private:
   /**
@@ -1762,7 +1763,7 @@ private:
    *
    * which now involves the log of the distance \f$u\f$ is from the 1.
    */
-  double GetExponentialValue (double mean, double bound);
+  double GetExponentialValue(double mean, double bound);
 
   /** The k value for the Erlang distribution returned by this RNG stream. */
   uint32_t m_k;
@@ -1807,31 +1808,31 @@ public:
    * \brief Register this type.
    * \return The object TypeId.
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
   /**
    * \brief Creates a triangular distribution RNG with the default
    * values for the mean, lower bound, and upper bound.
    */
-  TriangularRandomVariable ();
+  TriangularRandomVariable();
 
   /**
    * \brief Returns the mean value for the triangular distribution returned by this RNG stream.
    * \return The mean value for the triangular distribution returned by this RNG stream.
    */
-  double GetMean (void) const;
+  double GetMean(void) const;
 
   /**
    * \brief Returns the lower bound for the triangular distribution returned by this RNG stream.
    * \return The lower bound for the triangular distribution returned by this RNG stream.
    */
-  double GetMin (void) const;
+  double GetMin(void) const;
 
   /**
    * \brief Returns the upper bound on values that can be returned by this RNG stream.
    * \return The upper bound on values that can be returned by this RNG stream.
    */
-  double GetMax (void) const;
+  double GetMax(void) const;
 
   /**
    * \brief Returns a random double from a triangular distribution with the specified mean, min, and
@@ -1868,7 +1869,7 @@ public:
    *
    * which now involves the distance \f$u\f$ is from the 1.
    */
-  double GetValue (double mean, double min, double max);
+  double GetValue(double mean, double min, double max);
 
   /**
    * \brief Returns a random unsigned integer from a triangular distribution with the specified
@@ -1906,7 +1907,7 @@ public:
    *
    * which now involves the distance \f$u\f$ is from the 1.
    */
-  uint32_t GetInteger (uint32_t mean, uint32_t min, uint32_t max);
+  uint32_t GetInteger(uint32_t mean, uint32_t min, uint32_t max);
 
   /**
    * \brief Returns a random double from a triangular distribution with the current mean, min, and
@@ -1947,7 +1948,7 @@ public:
    * rules don't work well with overloads split between parent and child
    * classes.
    */
-  virtual double GetValue (void);
+  virtual double GetValue(void);
 
   /**
    * \brief Returns a random unsigned integer from a triangular distribution with the current mean,
@@ -1983,7 +1984,7 @@ public:
    *
    * which now involves the distance \f$u\f$ is from the 1.
    */
-  virtual uint32_t GetInteger (void);
+  virtual uint32_t GetInteger(void);
 
 private:
   /** The mean value for the triangular distribution returned by this RNG stream. */
@@ -2062,25 +2063,25 @@ public:
    * \brief Register this type.
    * \return The object TypeId.
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
   /**
    * \brief Creates a Zipf distribution RNG with the default values
    * for n and alpha.
    */
-  ZipfRandomVariable ();
+  ZipfRandomVariable();
 
   /**
    * \brief Returns the n value for the Zipf distribution returned by this RNG stream.
    * \return The n value for the Zipf distribution returned by this RNG stream.
    */
-  uint32_t GetN (void) const;
+  uint32_t GetN(void) const;
 
   /**
    * \brief Returns the alpha value for the Zipf distribution returned by this RNG stream.
    * \return The alpha value for the Zipf distribution returned by this RNG stream.
    */
-  double GetAlpha (void) const;
+  double GetAlpha(void) const;
 
   /**
    * \brief Returns a random double from a Zipf distribution with the specified n and alpha.
@@ -2095,7 +2096,7 @@ public:
    * The value returned in the antithetic case, \f$x'\f$, uses (1-u),
    * which is the distance \f$u\f$ is from the 1.
    */
-  double GetValue (uint32_t n, double alpha);
+  double GetValue(uint32_t n, double alpha);
 
   /**
    * \brief Returns a random unsigned integer from a Zipf distribution with the specified n and
@@ -2109,7 +2110,7 @@ public:
    * The value returned in the antithetic case, \f$x'\f$, uses (1-u),
    * which is the distance \f$u\f$ is from the 1.
    */
-  uint32_t GetInteger (uint32_t n, uint32_t alpha);
+  uint32_t GetInteger(uint32_t n, uint32_t alpha);
 
   /**
    * \brief Returns a random double from a Zipf distribution with the current n and alpha.
@@ -2127,7 +2128,7 @@ public:
    * rules don't work well with overloads split between parent and child
    * classes.
    */
-  virtual double GetValue (void);
+  virtual double GetValue(void);
 
   /**
    * \brief Returns a random unsigned integer from a Zipf distribution with the current n and alpha.
@@ -2140,7 +2141,7 @@ public:
    * The value returned in the antithetic case, \f$x'\f$, uses (1-u),
    * which is the distance \f$u\f$ is from the 1.
    */
-  virtual uint32_t GetInteger (void);
+  virtual uint32_t GetInteger(void);
 
 private:
   /** The n value for the Zipf distribution returned by this RNG stream. */
@@ -2201,19 +2202,19 @@ public:
    * \brief Register this type.
    * \return The object TypeId.
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
   /**
    * \brief Creates a zeta distribution RNG with the default value for
    * alpha.
    */
-  ZetaRandomVariable ();
+  ZetaRandomVariable();
 
   /**
    * \brief Returns the alpha value for the zeta distribution returned by this RNG stream.
    * \return The alpha value for the zeta distribution returned by this RNG stream.
    */
-  double GetAlpha (void) const;
+  double GetAlpha(void) const;
 
   /**
    * \brief Returns a random double from a zeta distribution with the specified alpha.
@@ -2227,7 +2228,7 @@ public:
    * The value returned in the antithetic case, \f$x'\f$, uses (1-u),
    * which is the distance \f$u\f$ is from the 1.
    */
-  double GetValue (double alpha);
+  double GetValue(double alpha);
 
   /**
    * \brief Returns a random unsigned integer from a zeta distribution with the specified alpha.
@@ -2241,7 +2242,7 @@ public:
    * The value returned in the antithetic case, \f$x'\f$, uses (1-u),
    * which is the distance \f$u\f$ is from the 1.
    */
-  uint32_t GetInteger (uint32_t alpha);
+  uint32_t GetInteger(uint32_t alpha);
 
   /**
    * \brief Returns a random double from a zeta distribution with the current alpha.
@@ -2259,7 +2260,7 @@ public:
    * rules don't work well with overloads split between parent and child
    * classes.
    */
-  virtual double GetValue (void);
+  virtual double GetValue(void);
 
   /**
    * \brief Returns a random unsigned integer from a zeta distribution with the current alpha.
@@ -2272,7 +2273,7 @@ public:
    * The value returned in the antithetic case, \f$x'\f$, uses (1-u),
    * which is the distance \f$u\f$ is from the 1.
    */
-  virtual uint32_t GetInteger (void);
+  virtual uint32_t GetInteger(void);
 
 private:
   /** The alpha value for the zeta distribution returned by this RNG stream. */
@@ -2320,14 +2321,14 @@ public:
    * \brief Register this type.
    * \return The object TypeId.
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
   /**
    * \brief Creates a deterministic RNG that will have a predetermined
    * sequence of values.
    */
-  DeterministicRandomVariable ();
-  virtual ~DeterministicRandomVariable ();
+  DeterministicRandomVariable();
+  virtual ~DeterministicRandomVariable();
 
   /**
    * \brief Sets the array of values that holds the predetermined sequence.
@@ -2337,19 +2338,19 @@ public:
    * Note that the values in the array are copied and stored
    * (deep-copy).
    */
-  void SetValueArray (double* values, std::size_t length);
+  void SetValueArray(double* values, std::size_t length);
 
   /**
    * \brief Returns the next value in the sequence.
    * \return The floating point next value in the sequence.
    */
-  virtual double GetValue (void);
+  virtual double GetValue(void);
 
   /**
    * \brief Returns the next value in the sequence.
    * \return The integer next value in the sequence.
    */
-  virtual uint32_t GetInteger (void);
+  virtual uint32_t GetInteger(void);
 
 private:
   /** Size of the array of values. */
@@ -2446,13 +2447,13 @@ public:
    * \brief Register this type.
    * \return The object TypeId.
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
   /**
    * \brief Creates an empirical RNG that has a specified, empirical
    * distribution, and configured for interpolating mode.
    */
-  EmpiricalRandomVariable (void);
+  EmpiricalRandomVariable(void);
 
   /**
    * \brief Specifies a point in the empirical distribution
@@ -2461,7 +2462,7 @@ public:
    * \param [in] v The function value for this point
    * \param [in] c Probability that the function is less than or equal to \p v
    */
-  void CDF (double v, double c); // Value, prob <= Value
+  void CDF(double v, double c); // Value, prob <= Value
 
   /**
    * \brief Returns the next value in the empirical distribution.
@@ -2477,7 +2478,7 @@ public:
    * The value returned in the antithetic case, \f$x'\f$, uses (1-u),
    * which is the distance \f$u\f$ is from the 1.
    */
-  virtual double GetValue (void);
+  virtual double GetValue(void);
 
   /**
    * \brief Returns the next value in the empirical distribution.
@@ -2492,7 +2493,7 @@ public:
    * The value returned in the antithetic case, \f$x'\f$, uses (1-u),
    * which is the distance \f$u\f$ is from the 1.
    */
-  virtual uint32_t GetInteger (void);
+  virtual uint32_t GetInteger(void);
 
   /**
    * \brief Returns the next value in the empirical distribution using
@@ -2500,7 +2501,7 @@ public:
    * \return The floating point next value in the empirical distribution
    * using linear interpolation.
    */
-  virtual double Interpolate (void);
+  virtual double Interpolate(void);
 
   /**
    * \brief Switch the mode between sampling the CDF and interpolating.
@@ -2508,7 +2509,7 @@ public:
    * \param [in] interpolate If \c true set to interpolation, otherwise sampling.
    * \returns The previous interpolate flag value.
    */
-  bool SetInterpolate (bool interpolate);
+  bool SetInterpolate(bool interpolate);
 
 private:
   /** \brief Helper to hold one point of the CDF. */
@@ -2516,14 +2517,14 @@ private:
   {
   public:
     /** \brief Constructor. */
-    ValueCDF (void);
+    ValueCDF(void);
     /**
      * \brief Construct from values.
      *
      * \param [in] v The argument value.
      * \param [in] c The CDF at the argument value \pname{v}
      */
-    ValueCDF (double v, double c);
+    ValueCDF(double v, double c);
 
     /** The argument value. */
     double value;
@@ -2541,7 +2542,7 @@ private:
    *
    * It is a fatal error to fail validation.
    */
-  void Validate (void);
+  void Validate(void);
   /**
    * \brief Do the initial rng draw and check against the extrema.
    *
@@ -2555,13 +2556,13 @@ private:
    * \returns \c true if \p value is the extremal result,
    *          or \c false if \p value is the URNG value.
    */
-  bool PreSample (double& value);
+  bool PreSample(double& value);
   /**
    * \brief Sample the CDF as a histogram (without interpolation).
    * \param [in] r The CDF value at which to sample the CDF.
    * \return The bin value corresponding to \c r.
    */
-  double DoSampleCDF (double r);
+  double DoSampleCDF(double r);
   /**
    * \brief Linear interpolation between two points on the CDF to estimate
    * the value at \p r.
@@ -2569,7 +2570,7 @@ private:
    * \param [in] r  The argument value to interpolate to.
    * \returns The interpolated CDF at \pname{r}
    */
-  double DoInterpolate (double r);
+  double DoInterpolate(double r);
 
   /**
    * \brief Comparison operator, for use by std::upper_bound

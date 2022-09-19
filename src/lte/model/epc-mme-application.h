@@ -54,20 +54,20 @@ public:
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
-  virtual void DoDispose ();
+  static TypeId GetTypeId(void);
+  virtual void DoDispose();
 
   /** Constructor */
-  EpcMmeApplication ();
+  EpcMmeApplication();
 
   /** Destructor */
-  virtual ~EpcMmeApplication ();
+  virtual ~EpcMmeApplication();
 
   /**
    *
    * \return the MME side of the S1-AP SAP
    */
-  EpcS1apSapMme* GetS1apSapMme ();
+  EpcS1apSapMme* GetS1apSapMme();
 
   /**
    * Add a new SGW to the MME
@@ -76,7 +76,7 @@ public:
    * \param mmeS11Addr IPv4 address of the MME S11 interface
    * \param mmeS11Socket socket of the MME S11 interface
    */
-  void AddSgw (Ipv4Address sgwS11Addr, Ipv4Address mmeS11Addr, Ptr<Socket> mmeS11Socket);
+  void AddSgw(Ipv4Address sgwS11Addr, Ipv4Address mmeS11Addr, Ptr<Socket> mmeS11Socket);
 
   /**
    * Add a new eNB to the MME
@@ -85,7 +85,7 @@ public:
    * \param enbS1UAddr IPv4 address of the eNB for S1-U communications
    * \param enbS1apSap the eNB side of the S1-AP SAP
    */
-  void AddEnb (uint16_t ecgi, Ipv4Address enbS1UAddr, EpcS1apSapEnb* enbS1apSap);
+  void AddEnb(uint16_t ecgi, Ipv4Address enbS1UAddr, EpcS1apSapEnb* enbS1apSap);
 
   /**
    * Add a new UE to the MME. This is the equivalent of storing the UE
@@ -93,7 +93,7 @@ public:
    *
    * \param imsi the unique identifier of the UE
    */
-  void AddUe (uint64_t imsi);
+  void AddUe(uint64_t imsi);
 
   /**
    * Add an EPS bearer to the list of bearers to be activated for this UE.
@@ -105,7 +105,7 @@ public:
    * \param bearer QoS characteristics of the bearer
    * \returns bearer ID
    */
-  uint8_t AddBearer (uint64_t imsi, Ptr<EpcTft> tft, EpsBearer bearer);
+  uint8_t AddBearer(uint64_t imsi, Ptr<EpcTft> tft, EpsBearer bearer);
 
 private:
   // S1-AP SAP MME forwarded methods
@@ -117,7 +117,7 @@ private:
    * \param imsi the IMSI
    * \param ecgi the ECGI
    */
-  void DoInitialUeMessage (uint64_t mmeUeS1Id, uint16_t enbUeS1Id, uint64_t imsi, uint16_t ecgi);
+  void DoInitialUeMessage(uint64_t mmeUeS1Id, uint16_t enbUeS1Id, uint64_t imsi, uint16_t ecgi);
 
   /**
    * Process the S1 Initial Context Setup Response received from an eNB
@@ -125,9 +125,9 @@ private:
    * \param enbUeS1Id the ENB UE S1 ID
    * \param erabSetupList the ERAB setup list
    */
-  void DoInitialContextSetupResponse (uint64_t mmeUeS1Id,
-                                      uint16_t enbUeS1Id,
-                                      std::list<EpcS1apSapMme::ErabSetupItem> erabSetupList);
+  void DoInitialContextSetupResponse(uint64_t mmeUeS1Id,
+                                     uint16_t enbUeS1Id,
+                                     std::list<EpcS1apSapMme::ErabSetupItem> erabSetupList);
 
   /**
    * Process the S1 Path Switch Request received from an eNB
@@ -136,7 +136,7 @@ private:
    * \param cgi the CGI
    * \param erabToBeSwitchedInDownlinkList the ERAB to be switched in downlink list
    */
-  void DoPathSwitchRequest (
+  void DoPathSwitchRequest(
       uint64_t enbUeS1Id,
       uint64_t mmeUeS1Id,
       uint16_t cgi,
@@ -148,7 +148,7 @@ private:
    * \param enbUeS1Id the ENB UE S1 ID
    * \param erabToBeReleaseIndication the ERAB to be release indication list
    */
-  void DoErabReleaseIndication (
+  void DoErabReleaseIndication(
       uint64_t mmeUeS1Id,
       uint16_t enbUeS1Id,
       std::list<EpcS1apSapMme::ErabToBeReleasedIndication> erabToBeReleaseIndication);
@@ -159,28 +159,28 @@ private:
    * Reads the S11 messages from a socket
    * \param socket the socket
    */
-  void RecvFromS11Socket (Ptr<Socket> socket);
+  void RecvFromS11Socket(Ptr<Socket> socket);
 
   /**
    * Process GTP-C Create Session Response message
    * \param header the GTP-C header
    * \param packet the packet containing the message
    */
-  void DoRecvCreateSessionResponse (GtpcHeader& header, Ptr<Packet> packet);
+  void DoRecvCreateSessionResponse(GtpcHeader& header, Ptr<Packet> packet);
 
   /**
    * Process GTP-C Modify Bearer Response message
    * \param header the GTP-C header
    * \param packet the packet containing the message
    */
-  void DoRecvModifyBearerResponse (GtpcHeader& header, Ptr<Packet> packet);
+  void DoRecvModifyBearerResponse(GtpcHeader& header, Ptr<Packet> packet);
 
   /**
    * Process GTP-C Delete Bearer Request message
    * \param header the GTP-C header
    * \param packet the packet containing the message
    */
-  void DoRecvDeleteBearerRequest (GtpcHeader& header, Ptr<Packet> packet);
+  void DoRecvDeleteBearerRequest(GtpcHeader& header, Ptr<Packet> packet);
 
   /**
    * Hold info on an EPS bearer to be activated
@@ -215,7 +215,7 @@ private:
    * \param ueInfo UE information pointer
    * \param epsBearerId Bearer Id which need to be removed corresponding to UE
    */
-  void RemoveBearer (Ptr<UeInfo> ueInfo, uint8_t epsBearerId);
+  void RemoveBearer(Ptr<UeInfo> ueInfo, uint8_t epsBearerId);
 
   /**
    * Hold info on an ENB

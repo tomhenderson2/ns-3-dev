@@ -132,7 +132,7 @@ namespace TracedValueCallback
  * \param [in] oldValue original value of the traced variable
  * \param [in] newValue new value of the traced variable
  */
-typedef void (*LrWpanMacState) (LrWpanMacState oldValue, LrWpanMacState newValue);
+typedef void (*LrWpanMacState)(LrWpanMacState oldValue, LrWpanMacState newValue);
 
 /**
  * \ingroup lr-wpan
@@ -141,7 +141,7 @@ typedef void (*LrWpanMacState) (LrWpanMacState oldValue, LrWpanMacState newValue
  * \param [in] oldValue original value of the traced variable
  * \param [in] newValue new value of the traced variable
  */
-typedef void (*SuperframeStatus) (SuperframeStatus oldValue, SuperframeStatus newValue);
+typedef void (*SuperframeStatus)(SuperframeStatus oldValue, SuperframeStatus newValue);
 
 } // namespace TracedValueCallback
 
@@ -344,13 +344,13 @@ struct PanDescriptor
  */
 struct McpsDataRequestParams
 {
-  LrWpanAddressMode m_srcAddrMode{ SHORT_ADDR }; //!< Source address mode
-  LrWpanAddressMode m_dstAddrMode{ SHORT_ADDR }; //!< Destination address mode
-  uint16_t m_dstPanId{ 0 };                      //!< Destination PAN identifier
-  Mac16Address m_dstAddr;                        //!< Destination address
-  Mac64Address m_dstExtAddr;                     //!< Destination extended address
-  uint8_t m_msduHandle{ 0 };                     //!< MSDU handle
-  uint8_t m_txOptions{ 0 };                      //!< Tx Options (bitfield)
+  LrWpanAddressMode m_srcAddrMode{SHORT_ADDR}; //!< Source address mode
+  LrWpanAddressMode m_dstAddrMode{SHORT_ADDR}; //!< Destination address mode
+  uint16_t m_dstPanId{0};                      //!< Destination PAN identifier
+  Mac16Address m_dstAddr;                      //!< Destination address
+  Mac64Address m_dstExtAddr;                   //!< Destination extended address
+  uint8_t m_msduHandle{0};                     //!< MSDU handle
+  uint8_t m_txOptions{0};                      //!< Tx Options (bitfield)
 };
 
 /**
@@ -416,25 +416,21 @@ struct MlmeAssociateResponseParams
  */
 struct MlmeStartRequestParams
 {
-  uint16_t m_PanId{ 0 }; //!< Pan Identifier used by the device.
+  uint16_t m_PanId{0}; //!< Pan Identifier used by the device.
   uint8_t m_logCh{
-    11
-  }; //!< Logical channel on which to start using the new superframe configuration.
+      11}; //!< Logical channel on which to start using the new superframe configuration.
   uint32_t m_logChPage{
-    0
-  }; //!< Logical channel page on which to start using the new superframe configuration.
-  uint32_t m_startTime{ 0 }; //!< Time at which to begin transmitting beacons (Used by Coordinator
+      0}; //!< Logical channel page on which to start using the new superframe configuration.
+  uint32_t m_startTime{0};   //!< Time at which to begin transmitting beacons (Used by Coordinator
                              //!< not PAN Coordinators). The time is specified in symbols.
-  uint8_t m_bcnOrd{ 15 };    //!< Beacon Order, Used to calculate the beacon interval, a value of 15
+  uint8_t m_bcnOrd{15};      //!< Beacon Order, Used to calculate the beacon interval, a value of 15
                              //!< indicates no periodic beacons will be transmitted.
-  uint8_t m_sfrmOrd{ 15 };   //!< Superframe Order, indicates the length of the CAP in time slots.
-  bool m_panCoor{ false };   //!< On true this device will become coordinator.
-  bool m_battLifeExt{
-    false
-  }; //!< Flag indicating whether or not the Battery life extension (BLE) features are used.
-  bool m_coorRealgn{
-    false
-  }; //!< True if a realignment request command is to be transmitted prior changing the superframe.
+  uint8_t m_sfrmOrd{15};     //!< Superframe Order, indicates the length of the CAP in time slots.
+  bool m_panCoor{false};     //!< On true this device will become coordinator.
+  bool m_battLifeExt{false}; //!< Flag indicating whether or not the Battery life extension (BLE)
+                             //!< features are used.
+  bool m_coorRealgn{false};  //!< True if a realignment request command is to be transmitted prior
+                             //!< changing the superframe.
 };
 
 /**
@@ -444,9 +440,9 @@ struct MlmeStartRequestParams
  */
 struct MlmeSyncRequestParams
 {
-  uint8_t m_logCh;          //!< The channel number on which to attempt coordinator synchronization.
-  bool m_trackBcn{ false }; //!< True if the mlme sync with the next beacon and attempts to track
-                            //!< future beacons. False if mlme sync only the next beacon.
+  uint8_t m_logCh;        //!< The channel number on which to attempt coordinator synchronization.
+  bool m_trackBcn{false}; //!< True if the mlme sync with the next beacon and attempts to track
+                          //!< future beacons. False if mlme sync only the next beacon.
 };
 
 /**
@@ -457,9 +453,8 @@ struct MlmeSyncRequestParams
 struct MlmePollRequestParams
 {
   LrWpanAddressMode m_coorAddrMode{
-    SHORT_ADDR
-  }; //!< The addressing mode of the coordinator to which the pool is intended.
-  uint16_t m_coorPanId{ 0 };    //!< The PAN id of the coordinator to which the poll is intended.
+      SHORT_ADDR}; //!< The addressing mode of the coordinator to which the pool is intended.
+  uint16_t m_coorPanId{0};      //!< The PAN id of the coordinator to which the poll is intended.
   Mac16Address m_coorShortAddr; //!< Coordinator short address.
   Mac64Address m_coorExtAddr;   //!< Coordinator extended address.
 };
@@ -471,12 +466,12 @@ struct MlmePollRequestParams
  */
 struct MlmeScanRequestParams
 {
-  LrWpanMlmeScanType m_scanType{}; //!< Indicates the type of scan performed as described in IEEE
-                                   //!< 802.15.4-2011 (5.1.2.1).
-  uint32_t m_scanChannels{ 0x7FFFFFF }; //!< The channel numbers to be scanned.
-  uint8_t m_scanDuration{ 14 }; //!< A value used to calculate the length of time to spend scanning
-                                //!< [aBaseSuperframeDuration * (2^m_scanDuration +)].
-  uint32_t m_chPage;            //!< The channel page on which to perform scan.
+  LrWpanMlmeScanType m_scanType{};    //!< Indicates the type of scan performed as described in IEEE
+                                      //!< 802.15.4-2011 (5.1.2.1).
+  uint32_t m_scanChannels{0x7FFFFFF}; //!< The channel numbers to be scanned.
+  uint8_t m_scanDuration{14}; //!< A value used to calculate the length of time to spend scanning
+                              //!< [aBaseSuperframeDuration * (2^m_scanDuration +)].
+  uint32_t m_chPage;          //!< The channel page on which to perform scan.
 };
 
 /**
@@ -506,12 +501,11 @@ struct MlmeScanConfirmParams
  */
 struct MlmeAssociateRequestParams
 {
-  uint8_t m_chNum{ 11 };  //!< The channel number on which to attempt association.
-  uint32_t m_chPage{ 0 }; //!< The channel page on which to attempt association.
+  uint8_t m_chNum{11};  //!< The channel number on which to attempt association.
+  uint32_t m_chPage{0}; //!< The channel page on which to attempt association.
   uint8_t m_coordAddrMode{
-    SHORT_ADDR
-  }; //!< The coordinator addressing mode for this primitive and subsequent MPDU.
-  uint16_t m_coordPanId{ 0 };    //!< The identifier of the PAN with which to associate.
+      SHORT_ADDR}; //!< The coordinator addressing mode for this primitive and subsequent MPDU.
+  uint16_t m_coordPanId{0};      //!< The identifier of the PAN with which to associate.
   Mac16Address m_coordShortAddr; //!< The short address of the coordinator with which to associate.
   Mac64Address m_coordExtAddr; //!< The extended address of the coordinator with which to associate.
   CapabilityField
@@ -713,7 +707,7 @@ public:
    *
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
   // MAC sublayer constants
   /**
    * The minimum number of octets added by the MAC sublayer to the PSDU.
@@ -758,22 +752,22 @@ public:
   /**
    * Default constructor.
    */
-  LrWpanMac (void);
-  virtual ~LrWpanMac (void);
+  LrWpanMac(void);
+  virtual ~LrWpanMac(void);
 
   /**
    * Check if the receiver will be enabled when the MAC is idle.
    *
    * \return true, if the receiver is enabled during idle periods, false otherwise
    */
-  bool GetRxOnWhenIdle (void);
+  bool GetRxOnWhenIdle(void);
 
   /**
    * Set if the receiver should be enabled when the MAC is idle.
    *
    * \param rxOnWhenIdle set to true to enable the receiver during idle periods
    */
-  void SetRxOnWhenIdle (bool rxOnWhenIdle);
+  void SetRxOnWhenIdle(bool rxOnWhenIdle);
 
   // XXX these setters will become obsolete if we use the attribute system
   /**
@@ -781,42 +775,42 @@ public:
    *
    * \param address the new address
    */
-  void SetShortAddress (Mac16Address address);
+  void SetShortAddress(Mac16Address address);
 
   /**
    * Get the short address of this MAC.
    *
    * \return the short address
    */
-  Mac16Address GetShortAddress (void) const;
+  Mac16Address GetShortAddress(void) const;
 
   /**
    * Set the extended address of this MAC.
    *
    * \param address the new address
    */
-  void SetExtendedAddress (Mac64Address address);
+  void SetExtendedAddress(Mac64Address address);
 
   /**
    * Get the extended address of this MAC.
    *
    * \return the extended address
    */
-  Mac64Address GetExtendedAddress (void) const;
+  Mac64Address GetExtendedAddress(void) const;
 
   /**
    * Set the PAN id used by this MAC.
    *
    * \param panId the new PAN id.
    */
-  void SetPanId (uint16_t panId);
+  void SetPanId(uint16_t panId);
 
   /**
    * Get the PAN id used by this MAC.
    *
    * \return the PAN id.
    */
-  uint16_t GetPanId (void) const;
+  uint16_t GetPanId(void) const;
 
   /**
    *  IEEE 802.15.4-2006, section 7.1.1.1
@@ -826,7 +820,7 @@ public:
    *  \param params the request parameters
    *  \param p the packet to be transmitted
    */
-  void McpsDataRequest (McpsDataRequestParams params, Ptr<Packet> p);
+  void McpsDataRequest(McpsDataRequestParams params, Ptr<Packet> p);
 
   /**
    *  IEEE 802.15.4-2006, section 7.1.14.1
@@ -836,7 +830,7 @@ public:
    *
    *  \param params the request parameters
    */
-  void MlmeStartRequest (MlmeStartRequestParams params);
+  void MlmeStartRequest(MlmeStartRequestParams params);
 
   /**
    *  IEEE 802.15.4-2011, section 6.2.10.1
@@ -845,7 +839,7 @@ public:
    *
    *  \param params the scan request parameters
    */
-  void MlmeScanRequest (MlmeScanRequestParams params);
+  void MlmeScanRequest(MlmeScanRequestParams params);
 
   /**
    *  IEEE 802.15.4-2011, section 6.2.13.1
@@ -855,7 +849,7 @@ public:
    *
    *  \param params the request parameters
    */
-  void MlmeSyncRequest (MlmeSyncRequestParams params);
+  void MlmeSyncRequest(MlmeSyncRequestParams params);
 
   /**
    *  IEEE 802.15.4-2011, section 6.2.14.2
@@ -864,28 +858,28 @@ public:
    *
    *  \param params the request parameters
    */
-  void MlmePollRequest (MlmePollRequestParams params);
+  void MlmePollRequest(MlmePollRequestParams params);
 
   /**
    * Set the CSMA/CA implementation to be used by the MAC.
    *
    * \param csmaCa the CSMA/CA implementation
    */
-  void SetCsmaCa (Ptr<LrWpanCsmaCa> csmaCa);
+  void SetCsmaCa(Ptr<LrWpanCsmaCa> csmaCa);
 
   /**
    * Set the underlying PHY for the MAC.
    *
    * \param phy the PHY
    */
-  void SetPhy (Ptr<LrWpanPhy> phy);
+  void SetPhy(Ptr<LrWpanPhy> phy);
 
   /**
    * Get the underlying PHY of the MAC.
    *
    * \return the PHY
    */
-  Ptr<LrWpanPhy> GetPhy (void);
+  Ptr<LrWpanPhy> GetPhy(void);
 
   /**
    * Set the callback for the indication of an incoming data packet.
@@ -894,7 +888,7 @@ public:
    *
    * \param c the callback
    */
-  void SetMcpsDataIndicationCallback (McpsDataIndicationCallback c);
+  void SetMcpsDataIndicationCallback(McpsDataIndicationCallback c);
 
   /**
    * Set the callback for the indication of an incoming associate request command.
@@ -903,7 +897,7 @@ public:
    *
    * \param c the callback
    */
-  void SetMlmeAssociateIndicationCallback (MlmeAssociateIndicationCallback c);
+  void SetMlmeAssociateIndicationCallback(MlmeAssociateIndicationCallback c);
 
   /**
    * Set the callback for the indication to a response primitive.
@@ -912,7 +906,7 @@ public:
    *
    * \param c the callback
    */
-  void SetMlmeCommStatusIndicationCallback (MlmeCommStatusIndicationCallback c);
+  void SetMlmeCommStatusIndicationCallback(MlmeCommStatusIndicationCallback c);
 
   /**
    * Set the callback for the confirmation of a data transmission request.
@@ -921,7 +915,7 @@ public:
    *
    * \param c the callback
    */
-  void SetMcpsDataConfirmCallback (McpsDataConfirmCallback c);
+  void SetMcpsDataConfirmCallback(McpsDataConfirmCallback c);
 
   /**
    * Set the callback for the confirmation of a data transmission request.
@@ -930,7 +924,7 @@ public:
    *
    * \param c the callback
    */
-  void SetMlmeStartConfirmCallback (MlmeStartConfirmCallback c);
+  void SetMlmeStartConfirmCallback(MlmeStartConfirmCallback c);
 
   /**
    * Set the callback for the confirmation of a data transmission request.
@@ -939,7 +933,7 @@ public:
    *
    * \param c the callback
    */
-  void SetMlmeScanConfirmCallback (MlmeScanConfirmCallback c);
+  void SetMlmeScanConfirmCallback(MlmeScanConfirmCallback c);
 
   /**
    * Set the callback for the confirmation of a data transmission request.
@@ -948,7 +942,7 @@ public:
    *
    * \param c the callback
    */
-  void SetMlmeAssociateConfirmCallback (MlmeAssociateConfirmCallback c);
+  void SetMlmeAssociateConfirmCallback(MlmeAssociateConfirmCallback c);
 
   /**
    * Set the callback for the indication of an incoming beacon packet.
@@ -957,7 +951,7 @@ public:
    *
    * \param c the callback
    */
-  void SetMlmeBeaconNotifyIndicationCallback (MlmeBeaconNotifyIndicationCallback c);
+  void SetMlmeBeaconNotifyIndicationCallback(MlmeBeaconNotifyIndicationCallback c);
 
   /**
    * Set the callback for the loss of synchronization with a coordinator.
@@ -966,7 +960,7 @@ public:
    *
    * \param c the callback
    */
-  void SetMlmeSyncLossIndicationCallback (MlmeSyncLossIndicationCallback c);
+  void SetMlmeSyncLossIndicationCallback(MlmeSyncLossIndicationCallback c);
 
   /**
    * Set the callback for the confirmation of a data transmission request.
@@ -975,7 +969,7 @@ public:
    *
    * \param c the callback
    */
-  void SetMlmePollConfirmCallback (MlmePollConfirmCallback c);
+  void SetMlmePollConfirmCallback(MlmePollConfirmCallback c);
 
   // interfaces between MAC and PHY
 
@@ -987,7 +981,7 @@ public:
    *  @param p the packet to be transmitted
    *  @param lqi Link quality (LQI) value measured during reception of the PPDU
    */
-  void PdDataIndication (uint32_t psduLength, Ptr<Packet> p, uint8_t lqi);
+  void PdDataIndication(uint32_t psduLength, Ptr<Packet> p, uint8_t lqi);
 
   /**
    *  IEEE 802.15.4-2006 section 6.2.1.2
@@ -995,14 +989,14 @@ public:
    *  @param status to report to MAC
    *         PHY PD-DATA.confirm status
    */
-  void PdDataConfirm (LrWpanPhyEnumeration status);
+  void PdDataConfirm(LrWpanPhyEnumeration status);
 
   /**
    *  IEEE 802.15.4-2006 section 6.2.2.2
    *  PLME-CCA.confirm status
    *  @param status TRX_OFF, BUSY or IDLE
    */
-  void PlmeCcaConfirm (LrWpanPhyEnumeration status);
+  void PlmeCcaConfirm(LrWpanPhyEnumeration status);
 
   /**
    *  IEEE 802.15.4-2006 section 6.2.2.4
@@ -1010,7 +1004,7 @@ public:
    *  @param status SUCCESS, TRX_OFF or TX_ON
    *  @param energyLevel 0x00-0xff ED level for the channel
    */
-  void PlmeEdConfirm (LrWpanPhyEnumeration status, uint8_t energyLevel);
+  void PlmeEdConfirm(LrWpanPhyEnumeration status, uint8_t energyLevel);
 
   /**
    *  IEEE 802.15.4-2006 section 6.2.2.6
@@ -1020,9 +1014,9 @@ public:
    *  @param id the attributed identifier
    *  @param attribute the attribute value
    */
-  void PlmeGetAttributeConfirm (LrWpanPhyEnumeration status,
-                                LrWpanPibAttributeIdentifier id,
-                                LrWpanPhyPibAttributes* attribute);
+  void PlmeGetAttributeConfirm(LrWpanPhyEnumeration status,
+                               LrWpanPibAttributeIdentifier id,
+                               LrWpanPhyPibAttributes* attribute);
 
   /**
    *  IEEE 802.15.4-2006 section 6.2.2.8
@@ -1030,7 +1024,7 @@ public:
    *  Set PHY state
    *  @param status in RX_ON,TRX_OFF,FORCE_TRX_OFF,TX_ON
    */
-  void PlmeSetTRXStateConfirm (LrWpanPhyEnumeration status);
+  void PlmeSetTRXStateConfirm(LrWpanPhyEnumeration status);
 
   /**
    *  IEEE 802.15.4-2006 section 6.2.2.10
@@ -1039,28 +1033,28 @@ public:
    *  @param status SUCCESS, UNSUPPORTED_ATTRIBUTE, INVALID_PARAMETER, or READ_ONLY
    *  @param id the attributed identifier
    */
-  void PlmeSetAttributeConfirm (LrWpanPhyEnumeration status, LrWpanPibAttributeIdentifier id);
+  void PlmeSetAttributeConfirm(LrWpanPhyEnumeration status, LrWpanPibAttributeIdentifier id);
 
   /**
    * CSMA-CA algorithm calls back the MAC after executing channel assessment.
    *
    * \param macState indicate BUSY oder IDLE channel condition
    */
-  void SetLrWpanMacState (LrWpanMacState macState);
+  void SetLrWpanMacState(LrWpanMacState macState);
 
   /**
    * Get the current association status.
    *
    * \return current association status
    */
-  LrWpanAssociationStatus GetAssociationStatus (void) const;
+  LrWpanAssociationStatus GetAssociationStatus(void) const;
 
   /**
    * Set the current association status.
    *
    * \param status new association status
    */
-  void SetAssociationStatus (LrWpanAssociationStatus status);
+  void SetAssociationStatus(LrWpanAssociationStatus status);
 
   // MAC PIB attributes
 
@@ -1284,74 +1278,74 @@ public:
    *
    * \return the maximum number symbols to wait for an acknowledgment frame
    */
-  uint64_t GetMacAckWaitDuration (void) const;
+  uint64_t GetMacAckWaitDuration(void) const;
 
   /**
    * Get the macMaxFrameRetries attribute value.
    *
    * \return the maximum number of retries
    */
-  uint8_t GetMacMaxFrameRetries (void) const;
+  uint8_t GetMacMaxFrameRetries(void) const;
 
   /**
    * Print the number of elements in the packet transmit queue.
    */
-  void PrintTransmitQueueSize (void);
+  void PrintTransmitQueueSize(void);
 
   /**
    * Set the macMaxFrameRetries attribute value.
    *
    * \param retries the maximum number of retries
    */
-  void SetMacMaxFrameRetries (uint8_t retries);
+  void SetMacMaxFrameRetries(uint8_t retries);
 
   /**
    * Check if the packet destination is its coordinator
    *
    * \return True if m_txPkt (packet awaiting to be sent) destination is its coordinator
    */
-  bool isCoordDest (void);
+  bool isCoordDest(void);
 
   /**
    * Check if the packet destination is its coordinator
    *
    *\param mac The coordinator short MAC Address
    */
-  void SetAssociatedCoor (Mac16Address mac);
+  void SetAssociatedCoor(Mac16Address mac);
 
   /**
    * Check if the packet destination is its coordinator
    *
    *\param mac The coordinator extended MAC Address
    */
-  void SetAssociatedCoor (Mac64Address mac);
+  void SetAssociatedCoor(Mac64Address mac);
 
   /**
    * Get the size of the Interframe Space according to MPDU size (m_txPkt).
    *
    * \return the IFS size in symbols
    */
-  uint32_t GetIfsSize ();
+  uint32_t GetIfsSize();
 
   /**
    * Obtain the number of symbols in the packet which is currently being sent by the MAC layer.
    *
    *\return packet number of symbols
    * */
-  uint64_t GetTxPacketSymbols (void);
+  uint64_t GetTxPacketSymbols(void);
 
   /**
    * Check if the packet to transmit requires acknowledgment
    *
    *\return True if the Tx packet requires acknowledgment
    * */
-  bool isTxAckReq (void);
+  bool isTxAckReq(void);
 
   /**
    * Print the Pending transaction list.
    * \param os The reference to the output stream used by this print function.
    */
-  void PrintPendTxQ (std::ostream& os) const;
+  void PrintPendTxQ(std::ostream& os) const;
 
   /**
    * TracedCallback signature for sent packets.
@@ -1360,7 +1354,7 @@ public:
    * \param [in] retries The number of retries.
    * \param [in] backoffs The number of CSMA backoffs.
    */
-  typedef void (*SentTracedCallback) (Ptr<const Packet> packet, uint8_t retries, uint8_t backoffs);
+  typedef void (*SentTracedCallback)(Ptr<const Packet> packet, uint8_t retries, uint8_t backoffs);
 
   /**
    * TracedCallback signature for LrWpanMacState change events.
@@ -1371,12 +1365,12 @@ public:
    * TracedValue \c MacStateValue. The \c MacState TracedCallback will
    * be removed in a future release.
    */
-  typedef void (*StateTracedCallback) (LrWpanMacState oldState, LrWpanMacState newState);
+  typedef void (*StateTracedCallback)(LrWpanMacState oldState, LrWpanMacState newState);
 
 protected:
   // Inherited from Object.
-  virtual void DoInitialize (void);
-  virtual void DoDispose (void);
+  virtual void DoInitialize(void);
+  virtual void DoDispose(void);
 
 private:
   /**
@@ -1403,27 +1397,27 @@ private:
   /**
    * Called to send a single beacon frame.
    */
-  void SendOneBeacon (void);
+  void SendOneBeacon(void);
 
   /**
    * Called to send a beacon request command.
    */
-  void SendBeaconRequestCommand (void);
+  void SendBeaconRequestCommand(void);
 
   /**
    * Called to end a MLME-START.request after changing the page and channel number.
    */
-  void EndStartRequest (void);
+  void EndStartRequest(void);
 
   /**
    * Called at the end of the current channel scan (Active or Passive) for a given duration.
    */
-  void EndChannelScan (void);
+  void EndChannelScan(void);
 
   /**
    * Called at the end of one ED channel scan.
    */
-  void EndChannelEnergyScan (void);
+  void EndChannelEnergyScan(void);
 
   /**
    * Called to begin the Contention Free Period (CFP) in a
@@ -1431,7 +1425,7 @@ private:
    *
    * \param superframeType The incoming or outgoing superframe reference
    */
-  void StartCFP (SuperframeType superframeType);
+  void StartCFP(SuperframeType superframeType);
 
   /**
    * Called to begin the Contention Access Period (CAP) in a
@@ -1439,7 +1433,7 @@ private:
    *
    * \param superframeType The incoming or outgoing superframe reference
    */
-  void StartCAP (SuperframeType superframeType);
+  void StartCAP(SuperframeType superframeType);
 
   /**
    * Start the Inactive Period in a beacon-enabled mode.
@@ -1447,44 +1441,44 @@ private:
    * \param superframeType The incoming or outgoing superframe reference
    *
    */
-  void StartInactivePeriod (SuperframeType superframeType);
+  void StartInactivePeriod(SuperframeType superframeType);
 
   /**
    * Called after the end of an INCOMING superframe to start the moment a
    * device waits for a new incoming beacon.
    */
-  void AwaitBeacon (void);
+  void AwaitBeacon(void);
 
   /**
    * Called if the device is unable to locate a beacon in the time set by MLME-SYNC.request.
    */
-  void BeaconSearchTimeout (void);
+  void BeaconSearchTimeout(void);
 
   /**
    * Send an acknowledgment packet for the given sequence number.
    *
    * \param seqno the sequence number for the ACK
    */
-  void SendAck (uint8_t seqno);
+  void SendAck(uint8_t seqno);
 
   /**
    * Remove the tip of the transmission queue, including clean up related to the
    * last packet transmission.
    */
-  void RemoveFirstTxQElement ();
+  void RemoveFirstTxQElement();
 
   /**
    * Change the current MAC state to the given new state.
    *
    * \param newState the new state
    */
-  void ChangeMacState (LrWpanMacState newState);
+  void ChangeMacState(LrWpanMacState newState);
 
   /**
    * Handle an ACK timeout with a packet retransmission, if there are
    * retransmission left, or a packet drop.
    */
-  void AckWaitTimeout (void);
+  void AckWaitTimeout(void);
 
   /**
    * After a successful transmission of a frame (beacon, data) or an ack frame reception,
@@ -1493,7 +1487,7 @@ private:
    *
    * \param ifsTime IFS time
    */
-  void IfsWaitTimeout (Time ifsTime);
+  void IfsWaitTimeout(Time ifsTime);
 
   /**
    * Check for remaining retransmissions for the packet currently being sent.
@@ -1501,14 +1495,14 @@ private:
    *
    * \return true, if the packet should be retransmitted, false otherwise.
    */
-  bool PrepareRetransmission (void);
+  bool PrepareRetransmission(void);
 
   /**
    * Adds a packet to the pending transactions list (Indirect transmissions).
    *
    * \param p The packet added to pending transaction list.
    */
-  void EnqueueInd (Ptr<Packet> p);
+  void EnqueueInd(Ptr<Packet> p);
 
   /**
    * Extracts a packet from pending transactions list (Indirect transmissions).
@@ -1516,26 +1510,26 @@ private:
    * list. \param entry The dequeued element from the pending transaction list. \return The status
    * of the dequeue
    */
-  bool DequeueInd (Mac64Address dst, IndTxQueueElement* entry);
+  bool DequeueInd(Mac64Address dst, IndTxQueueElement* entry);
 
   /**
    * Purge expired transactions from the pending transactions list.
    */
-  void PurgeInd (void);
+  void PurgeInd(void);
 
   /**
    * Remove an element from the pending transaction list.
    *
    * \param p The packet to be removed from the pending transaction list.
    */
-  void RemovePendTxQElement (Ptr<Packet> p);
+  void RemovePendTxQElement(Ptr<Packet> p);
 
   /**
    * Check the transmission queue. If there are packets in the transmission
    * queue and the MAC is idle, pick the first one and initiate a packet
    * transmission.
    */
-  void CheckQueue (void);
+  void CheckQueue(void);
 
   /**
    * Constructs a Superframe specification field from the local information,
@@ -1543,7 +1537,7 @@ private:
    *
    * \returns the Superframe specification field
    */
-  SuperframeField GetSuperframeField (void);
+  SuperframeField GetSuperframeField(void);
 
   /**
    * Constructs the Guaranteed Time Slots (GTS) Fields from local information.
@@ -1551,7 +1545,7 @@ private:
    *
    * \returns the Guaranteed Time Slots (GTS) Fields
    */
-  GtsFields GetGtsFields (void);
+  GtsFields GetGtsFields(void);
 
   /**
    * Constructs Pending Address Fields from the local information,
@@ -1559,7 +1553,7 @@ private:
    *
    * \returns the Pending Address Fields
    */
-  PendingAddrFields GetPendingAddrFields (void);
+  PendingAddrFields GetPendingAddrFields(void);
 
   /**
    * The trace source is fired at the end of any Interframe Space (IFS).

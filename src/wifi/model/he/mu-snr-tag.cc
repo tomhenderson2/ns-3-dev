@@ -23,90 +23,78 @@
 namespace ns3
 {
 
-NS_OBJECT_ENSURE_REGISTERED (MuSnrTag);
+NS_OBJECT_ENSURE_REGISTERED(MuSnrTag);
 
-TypeId
-MuSnrTag::GetTypeId (void)
+TypeId MuSnrTag::GetTypeId(void)
 {
-  static TypeId tid = TypeId ("ns3::MuSnrTag")
-                          .SetParent<Tag> ()
-                          .SetGroupName ("Wifi")
-                          .AddConstructor<MuSnrTag> ();
+  static TypeId tid =
+      TypeId("ns3::MuSnrTag").SetParent<Tag>().SetGroupName("Wifi").AddConstructor<MuSnrTag>();
   return tid;
 }
 
-TypeId
-MuSnrTag::GetInstanceTypeId (void) const
+TypeId MuSnrTag::GetInstanceTypeId(void) const
 {
-  return GetTypeId ();
+  return GetTypeId();
 }
 
-MuSnrTag::MuSnrTag ()
+MuSnrTag::MuSnrTag()
 {
 }
 
-void
-MuSnrTag::Reset (void)
+void MuSnrTag::Reset(void)
 {
-  m_snrMap.clear ();
+  m_snrMap.clear();
 }
 
-void
-MuSnrTag::Set (uint16_t staId, double snr)
+void MuSnrTag::Set(uint16_t staId, double snr)
 {
   m_snrMap[staId] = snr;
 }
 
-bool
-MuSnrTag::IsPresent (uint16_t staId) const
+bool MuSnrTag::IsPresent(uint16_t staId) const
 {
-  return (m_snrMap.find (staId) != m_snrMap.end ());
+  return (m_snrMap.find(staId) != m_snrMap.end());
 }
 
-double
-MuSnrTag::Get (uint16_t staId) const
+double MuSnrTag::Get(uint16_t staId) const
 {
-  NS_ASSERT (IsPresent (staId));
-  return m_snrMap.at (staId);
+  NS_ASSERT(IsPresent(staId));
+  return m_snrMap.at(staId);
 }
 
-uint32_t
-MuSnrTag::GetSerializedSize (void) const
+uint32_t MuSnrTag::GetSerializedSize(void) const
 {
-  return (sizeof (uint16_t) + sizeof (double)) * m_snrMap.size () + 1;
+  return (sizeof(uint16_t) + sizeof(double)) * m_snrMap.size() + 1;
 }
 
-void
-MuSnrTag::Serialize (TagBuffer i) const
+void MuSnrTag::Serialize(TagBuffer i) const
 {
-  i.WriteU8 (m_snrMap.size ());
+  i.WriteU8(m_snrMap.size());
 
   for (const auto& staIdSnrPair : m_snrMap)
-    {
-      i.WriteU16 (staIdSnrPair.first);
-      i.WriteDouble (staIdSnrPair.second);
-    }
+  {
+    i.WriteU16(staIdSnrPair.first);
+    i.WriteDouble(staIdSnrPair.second);
+  }
 }
 
-void
-MuSnrTag::Deserialize (TagBuffer i)
+void MuSnrTag::Deserialize(TagBuffer i)
 {
-  uint8_t n = i.ReadU8 ();
+  uint8_t n = i.ReadU8();
   for (uint8_t j = 0; j < n; j++)
-    {
-      uint16_t staId = i.ReadU16 ();
-      double snr = i.ReadDouble ();
-      m_snrMap.insert ({ staId, snr });
-    }
+  {
+    uint16_t staId = i.ReadU16();
+    double snr = i.ReadDouble();
+    m_snrMap.insert({staId, snr});
+  }
 }
 
-void
-MuSnrTag::Print (std::ostream& os) const
+void MuSnrTag::Print(std::ostream& os) const
 {
   for (const auto& staIdSnrPair : m_snrMap)
-    {
-      os << "{STA-ID=" << staIdSnrPair.first << " Snr=" << staIdSnrPair.second << "} ";
-    }
+  {
+    os << "{STA-ID=" << staIdSnrPair.first << " Snr=" << staIdSnrPair.second << "} ";
+  }
   os << std::endl;
 }
 

@@ -81,13 +81,12 @@ public:
    * \param rhs right hand value
    * \return returns true if the first is less than or equal to the second.
    */
-  bool
-  operator() (const T& lhs, const T& rhs) const
+  bool operator()(const T& lhs, const T& rhs) const
   {
     if (rhs == 0 || lhs == 0)
-      {
-        return false;
-      }
+    {
+      return false;
+    }
     return lhs <= rhs;
   }
 };
@@ -107,13 +106,12 @@ public:
    * \param rhs right hand value
    * \return returns true if the first is greater than or equal to the second.
    */
-  bool
-  operator() (const T& lhs, const T& rhs) const
+  bool operator()(const T& lhs, const T& rhs) const
   {
     if (rhs == 0 || lhs == 0)
-      {
-        return false;
-      }
+    {
+      return false;
+    }
     return lhs >= rhs;
   }
 };
@@ -141,7 +139,7 @@ public:
   /**
    * \brief contructor
    */
-  WindowedFilter ()
+  WindowedFilter()
   {
   }
 
@@ -152,12 +150,12 @@ public:
    * zeroValue should be an invalid value for a true sample.
    * \param zeroTime is the time of instance record time.
    */
-  WindowedFilter (TimeDeltaT windowLength, T zeroValue, TimeT zeroTime)
-      : m_windowLength (windowLength),
-        m_zeroValue (zeroValue),
-        m_samples{ Sample (m_zeroValue, zeroTime),
-                   Sample (m_zeroValue, zeroTime),
-                   Sample (m_zeroValue, zeroTime) }
+  WindowedFilter(TimeDeltaT windowLength, T zeroValue, TimeT zeroTime)
+      : m_windowLength(windowLength),
+        m_zeroValue(zeroValue),
+        m_samples{Sample(m_zeroValue, zeroTime),
+                  Sample(m_zeroValue, zeroTime),
+                  Sample(m_zeroValue, zeroTime)}
   {
   }
 
@@ -165,8 +163,7 @@ public:
    * \brief Changes the window length.  Does not update any current samples.
    * \param windowLength is the period after which a best estimate expires.
    */
-  void
-  SetWindowLength (TimeDeltaT windowLength)
+  void SetWindowLength(TimeDeltaT windowLength)
   {
     m_windowLength = windowLength;
   }
@@ -178,60 +175,59 @@ public:
    * \param new_sample update new sample.
    * \param new_time record time of the new sample.
    */
-  void
-  Update (T new_sample, TimeT new_time)
+  void Update(T new_sample, TimeT new_time)
   {
     // Reset all estimates if they have not yet been initialized, if new sample
     // is a new best, or if the newest recorded estimate is too old.
-    if (m_samples[0].sample == m_zeroValue || Compare () (new_sample, m_samples[0].sample)
-        || new_time - m_samples[2].time > m_windowLength)
-      {
-        Reset (new_sample, new_time);
-        return;
-      }
-    if (Compare () (new_sample, m_samples[1].sample))
-      {
-        m_samples[1] = Sample (new_sample, new_time);
-        m_samples[2] = m_samples[1];
-      }
-    else if (Compare () (new_sample, m_samples[2].sample))
-      {
-        m_samples[2] = Sample (new_sample, new_time);
-      }
+    if (m_samples[0].sample == m_zeroValue || Compare()(new_sample, m_samples[0].sample) ||
+        new_time - m_samples[2].time > m_windowLength)
+    {
+      Reset(new_sample, new_time);
+      return;
+    }
+    if (Compare()(new_sample, m_samples[1].sample))
+    {
+      m_samples[1] = Sample(new_sample, new_time);
+      m_samples[2] = m_samples[1];
+    }
+    else if (Compare()(new_sample, m_samples[2].sample))
+    {
+      m_samples[2] = Sample(new_sample, new_time);
+    }
     // Expire and update estimates as necessary.
     if (new_time - m_samples[0].time > m_windowLength)
+    {
+      // The best estimate hasn't been updated for an entire window, so promote
+      // second and third best estimates.
+      m_samples[0] = m_samples[1];
+      m_samples[1] = m_samples[2];
+      m_samples[2] = Sample(new_sample, new_time);
+      // Need to iterate one more time. Check if the new best estimate is
+      // outside the window as well, since it may also have been recorded a
+      // long time ago. Don't need to iterate once more since we cover that
+      // case at the beginning of the method.
+      if (new_time - m_samples[0].time > m_windowLength)
       {
-        // The best estimate hasn't been updated for an entire window, so promote
-        // second and third best estimates.
         m_samples[0] = m_samples[1];
         m_samples[1] = m_samples[2];
-        m_samples[2] = Sample (new_sample, new_time);
-        // Need to iterate one more time. Check if the new best estimate is
-        // outside the window as well, since it may also have been recorded a
-        // long time ago. Don't need to iterate once more since we cover that
-        // case at the beginning of the method.
-        if (new_time - m_samples[0].time > m_windowLength)
-          {
-            m_samples[0] = m_samples[1];
-            m_samples[1] = m_samples[2];
-          }
-        return;
       }
-    if (m_samples[1].sample == m_samples[0].sample
-        && new_time - m_samples[1].time > m_windowLength >> 2)
-      {
-        // A quarter of the window has passed without a better sample, so the
-        // second-best estimate is taken from the second quarter of the window.
-        m_samples[2] = m_samples[1] = Sample (new_sample, new_time);
-        return;
-      }
-    if (m_samples[2].sample == m_samples[1].sample
-        && new_time - m_samples[2].time > m_windowLength >> 1)
-      {
-        // We've passed a half of the window without a better estimate, so take
-        // a third-best estimate from the second half of the window.
-        m_samples[2] = Sample (new_sample, new_time);
-      }
+      return;
+    }
+    if (m_samples[1].sample == m_samples[0].sample &&
+        new_time - m_samples[1].time > m_windowLength >> 2)
+    {
+      // A quarter of the window has passed without a better sample, so the
+      // second-best estimate is taken from the second quarter of the window.
+      m_samples[2] = m_samples[1] = Sample(new_sample, new_time);
+      return;
+    }
+    if (m_samples[2].sample == m_samples[1].sample &&
+        new_time - m_samples[2].time > m_windowLength >> 1)
+    {
+      // We've passed a half of the window without a better estimate, so take
+      // a third-best estimate from the second half of the window.
+      m_samples[2] = Sample(new_sample, new_time);
+    }
   }
 
   /**
@@ -239,18 +235,16 @@ public:
    * \param new_sample update new sample.
    * \param new_time record time of the new sample.
    */
-  void
-  Reset (T new_sample, TimeT new_time)
+  void Reset(T new_sample, TimeT new_time)
   {
-    m_samples[0] = m_samples[1] = m_samples[2] = Sample (new_sample, new_time);
+    m_samples[0] = m_samples[1] = m_samples[2] = Sample(new_sample, new_time);
   }
 
   /**
    * \brief Returns Max/Min value so far among the windowed samples.
    * \return returns Best (max/min) value so far among the windowed samples.
    */
-  T
-  GetBest () const
+  T GetBest() const
   {
     return m_samples[0].sample;
   }
@@ -259,8 +253,7 @@ public:
    * \brief Returns second Max/Min value so far among the windowed samples.
    * \return returns second Best (max/min) value so far among the windowed samples.
    */
-  T
-  GetSecondBest () const
+  T GetSecondBest() const
   {
     return m_samples[1].sample;
   }
@@ -269,8 +262,7 @@ public:
    * \brief Returns third Max/Min value so far among the windowed samples.
    * \return returns third Best (max/min) value so far among the windowed samples.
    */
-  T
-  GetThirdBest () const
+  T GetThirdBest() const
   {
     return m_samples[2].sample;
   }
@@ -286,7 +278,7 @@ public:
     /**
      * \brief constructor
      */
-    Sample ()
+    Sample()
     {
     }
 
@@ -295,9 +287,9 @@ public:
      * \param init_sample value of sample.
      * \param init_time time when the sample was recorded..
      */
-    Sample (T init_sample, TimeT init_time)
-        : sample (init_sample),
-          time (init_time)
+    Sample(T init_sample, TimeT init_time)
+        : sample(init_sample),
+          time(init_time)
     {
     }
   };

@@ -231,7 +231,7 @@ class CommandLine
 {
 public:
   /** Constructor */
-  CommandLine (void);
+  CommandLine(void);
   /**
    * Construct and register the source file name.
    * This would typically be called by
@@ -242,29 +242,29 @@ public:
    *
    * \param [in] filename The source file name.
    */
-  CommandLine (const std::string filename);
+  CommandLine(const std::string filename);
   /**
    * Copy constructor
    *
    * \param [in] cmd The CommandLine to copy from
    */
-  CommandLine (const CommandLine& cmd);
+  CommandLine(const CommandLine& cmd);
   /**
    * Assignment
    *
    * \param [in] cmd The CommandLine to assign from
    * \return The CommandLine
    */
-  CommandLine& operator= (const CommandLine& cmd);
+  CommandLine& operator=(const CommandLine& cmd);
   /** Destructor */
-  ~CommandLine ();
+  ~CommandLine();
 
   /**
    * Supply the program usage and documentation.
    *
    * \param [in] usage Program usage message to write with \c \--help.
    */
-  void Usage (const std::string usage);
+  void Usage(const std::string usage);
 
   /**
    * Add a program argument, assigning to POD
@@ -276,7 +276,7 @@ public:
    *        is parsed, this variable is not modified).
    */
   template <typename T>
-  void AddValue (const std::string& name, const std::string& help, T& value);
+  void AddValue(const std::string& name, const std::string& help, T& value);
 
   /**
    * Callback function signature for
@@ -284,7 +284,7 @@ public:
    *
    * \param [in] value The argument value.
    */
-  typedef bool (*Callback) (const std::string value);
+  typedef bool (*Callback)(const std::string value);
 
   /**
    * Add a program argument, using a Callback to parse the value
@@ -298,10 +298,10 @@ public:
    * The callback should have the signature
    * CommandLine::Callback
    */
-  void AddValue (const std::string& name,
-                 const std::string& help,
-                 ns3::Callback<bool, std::string> callback,
-                 const std::string defaultValue = "");
+  void AddValue(const std::string& name,
+                const std::string& help,
+                ns3::Callback<bool, std::string> callback,
+                const std::string defaultValue = "");
 
   /**
    * Add a program argument as a shorthand for an Attribute.
@@ -309,7 +309,7 @@ public:
    * \param [in] name The name of the program-supplied argument.
    * \param [out] attributePath The fully-qualified name of the Attribute
    */
-  void AddValue (const std::string& name, const std::string& attributePath);
+  void AddValue(const std::string& name, const std::string& attributePath);
 
   /**
    * Add a non-option argument, assigning to POD
@@ -321,7 +321,7 @@ public:
    *        is parsed, this variable is not modified).
    */
   template <typename T>
-  void AddNonOption (const std::string name, const std::string help, T& value);
+  void AddNonOption(const std::string name, const std::string help, T& value);
 
   /**
    * Get extra non-option arguments by index.
@@ -333,7 +333,7 @@ public:
    * \param [in] i The index of the non-option argument to return.
    * \return The i'th non-option argument, as a string.
    */
-  std::string GetExtraNonOption (std::size_t i) const;
+  std::string GetExtraNonOption(std::size_t i) const;
 
   /**
    * Get the total number of non-option arguments found,
@@ -344,7 +344,7 @@ public:
    *
    * \returns the number of non-option arguments found.
    */
-  std::size_t GetNExtraNonOptions (void) const;
+  std::size_t GetNExtraNonOptions(void) const;
 
   /**
    * Parse the program arguments
@@ -360,7 +360,7 @@ public:
    * As a side effect, this method saves the program basename, which
    * can be retrieved by GetName().
    */
-  void Parse (int argc, char* argv[]);
+  void Parse(int argc, char* argv[]);
 
   /**
    * Parse the program arguments.
@@ -371,14 +371,14 @@ public:
    *
    * \param [in] args The vector of arguments.
    */
-  void Parse (std::vector<std::string> args);
+  void Parse(std::vector<std::string> args);
 
   /**
    * Get the program name
    *
    * \return The program name.  Only valid after calling Parse()
    */
-  std::string GetName () const;
+  std::string GetName() const;
 
   /**
    * \brief Print program usage to the desired output stream
@@ -396,14 +396,14 @@ public:
    *
    * \param [in,out] os The output stream to print on.
    */
-  void PrintHelp (std::ostream& os) const;
+  void PrintHelp(std::ostream& os) const;
 
   /**
    * Get the program version.
    *
    * \return The program version
    */
-  std::string GetVersion () const;
+  std::string GetVersion() const;
 
   /**
    * Print ns-3 version to the desired output stream
@@ -412,7 +412,7 @@ public:
    *
    * \param [in,out] os The output stream to print on.
    */
-  void PrintVersion (std::ostream& os) const;
+  void PrintVersion(std::ostream& os) const;
 
 private:
   /**
@@ -424,22 +424,22 @@ private:
   public:
     std::string m_name; /**< Argument label:  \c \--m_name=... */
     std::string m_help; /**< Argument help string */
-    virtual ~Item ();   /**< Destructor */
+    virtual ~Item();    /**< Destructor */
     /**
      * Parse from a string.
      *
      * \param [in] value The string representation
      * \return \c true if parsing the value succeeded
      */
-    virtual bool Parse (const std::string value) = 0;
+    virtual bool Parse(const std::string value) = 0;
     /**
      * \return \c true if this item has a default value.
      */
-    virtual bool HasDefault () const;
+    virtual bool HasDefault() const;
     /**
      * \return The default value
      */
-    virtual std::string GetDefault () const = 0;
+    virtual std::string GetDefault() const = 0;
   }; // class Item
 
   /**
@@ -451,9 +451,9 @@ private:
   {
   public:
     // Inherited
-    virtual bool Parse (const std::string value);
-    bool HasDefault () const;
-    std::string GetDefault () const;
+    virtual bool Parse(const std::string value);
+    bool HasDefault() const;
+    std::string GetDefault() const;
 
     T* m_valuePtr;         /**< Pointer to the POD location */
     std::string m_default; /**< String representation of default value */
@@ -467,9 +467,9 @@ private:
   {
   public:
     // Inherited
-    bool Parse (const std::string value);
-    bool HasDefault (void) const;
-    std::string GetDefault (void) const;
+    bool Parse(const std::string value);
+    bool HasDefault(void) const;
+    std::string GetDefault(void) const;
 
     std::string m_value; /**< The argument value. */
   };                     // class StringItem
@@ -482,8 +482,8 @@ private:
   {
   public:
     // Inherited
-    bool HasDefault (void) const;
-    std::string GetDefault (void) const;
+    bool HasDefault(void) const;
+    std::string GetDefault(void) const;
 
     /**
      * Parse from a string.
@@ -491,7 +491,7 @@ private:
      * \param [in] value The string representation
      * \return \c true if parsing the value succeeded
      */
-    virtual bool Parse (const std::string value);
+    virtual bool Parse(const std::string value);
     ns3::Callback<bool, std::string> m_callback; /**< The Callback */
     std::string m_default; /**< The default value, as a string, if it exists. */
   };                       // class CallbackItem
@@ -502,7 +502,7 @@ private:
    * \param [in] param The option string.
    * \returns \c true if this was really an option.
    */
-  bool HandleOption (const std::string& param) const;
+  bool HandleOption(const std::string& param) const;
 
   /**
    * Handle a non-option
@@ -510,7 +510,7 @@ private:
    * \param [in] value The command line non-option value.
    * \return \c true if \c value could be parsed correctly.
    */
-  bool HandleNonOption (const std::string& value);
+  bool HandleNonOption(const std::string& value);
 
   /**
    * Match name against the program or general arguments,
@@ -519,7 +519,7 @@ private:
    * \param [in] name The argument name
    * \param [in] value The command line value
    */
-  void HandleArgument (const std::string& name, const std::string& value) const;
+  void HandleArgument(const std::string& name, const std::string& value) const;
   /**
    * Callback function to handle attributes.
    *
@@ -527,13 +527,13 @@ private:
    * \param [in] value The value to assign to \pname{name}.
    * \return \c true if the value was set successfully, false otherwise.
    */
-  static bool HandleAttribute (const std::string name, const std::string value);
+  static bool HandleAttribute(const std::string name, const std::string value);
 
   /**
    * Handler for \c \--PrintGlobals:  print all global variables and values
    * \param [in,out] os The output stream to print on.
    */
-  void PrintGlobals (std::ostream& os) const;
+  void PrintGlobals(std::ostream& os) const;
   /**
    * Handler for \c \--PrintAttributes:  print the attributes for a given type
    * as well as its parents.
@@ -541,7 +541,7 @@ private:
    * \param [in,out] os the output stream.
    * \param [in] type The type name whose Attributes should be displayed,
    */
-  void PrintAttributes (std::ostream& os, const std::string& type) const;
+  void PrintAttributes(std::ostream& os, const std::string& type) const;
   /**
    * Print the Attributes for a single type.
    *
@@ -549,40 +549,40 @@ private:
    * \param [in] tid The TypeId whose Attributes should be displayed,
    * \param [in] header A header line to print if \c tid has Attributes
    */
-  void PrintAttributeList (std::ostream& os, const TypeId tid, std::stringstream& header) const;
+  void PrintAttributeList(std::ostream& os, const TypeId tid, std::stringstream& header) const;
   /**
    * Handler for \c \--PrintGroup:  print all types belonging to a given group.
    *
    * \param [in,out] os The output stream.
    * \param [in] group The name of the TypeId group to display
    */
-  void PrintGroup (std::ostream& os, const std::string& group) const;
+  void PrintGroup(std::ostream& os, const std::string& group) const;
   /**
    * Handler for \c \--PrintTypeIds:  print all TypeId names.
    *
    * \param [in,out] os The output stream.
    */
-  void PrintTypeIds (std::ostream& os) const;
+  void PrintTypeIds(std::ostream& os) const;
   /**
    * Handler for \c \--PrintGroups:  print all TypeId group names
    *
    * \param [in,out] os The output stream.
    */
-  void PrintGroups (std::ostream& os) const;
+  void PrintGroups(std::ostream& os) const;
   /**
    * Copy constructor
    *
    * \param [in] cmd CommandLine to copy
    */
-  void Copy (const CommandLine& cmd);
+  void Copy(const CommandLine& cmd);
   /** Remove all arguments, Usage(), name */
-  void Clear (void);
+  void Clear(void);
   /**
    * Append usage message in Doxygen format to the file indicated
    * by the NS_COMMANDLINE_INTROSPECTION environment variable.
    * This is typically only called once, by Parse().
    */
-  void PrintDoxygenUsage (void) const;
+  void PrintDoxygenUsage(void) const;
 
   typedef std::vector<Item*> Items; /**< Argument list container */
   Items m_options;                  /**< The list of option arguments */
@@ -615,7 +615,7 @@ namespace CommandLineHelper
  * \return \c true if parsing was successful
  */
 template <typename T>
-bool UserItemParse (const std::string value, T& val);
+bool UserItemParse(const std::string value, T& val);
 /**
  * \brief Specialization of CommandLine::UserItem to \c bool
  *
@@ -624,7 +624,7 @@ bool UserItemParse (const std::string value, T& val);
  * \return \c true if parsing was successful
  */
 template <>
-bool UserItemParse<bool> (const std::string value, bool& val);
+bool UserItemParse<bool>(const std::string value, bool& val);
 /**
  * \brief Specialization of CommandLine::UserItem to \c uint8_t
  * to distinguish from \c char
@@ -634,7 +634,7 @@ bool UserItemParse<bool> (const std::string value, bool& val);
  * \return \c true if parsing was successful
  */
 template <>
-bool UserItemParse<uint8_t> (const std::string value, uint8_t& val);
+bool UserItemParse<uint8_t>(const std::string value, uint8_t& val);
 
 /**
  * \ingroup commandlinehelper
@@ -646,11 +646,11 @@ bool UserItemParse<uint8_t> (const std::string value, uint8_t& val);
  * @{
  */
 template <typename T>
-std::string GetDefault (const T& val);
+std::string GetDefault(const T& val);
 template <>
-std::string GetDefault<bool> (const bool& val);
+std::string GetDefault<bool>(const bool& val);
 template <>
-std::string GetDefault<Time> (const Time& val);
+std::string GetDefault<Time>(const Time& val);
 /**@}*/
 
 } // namespace CommandLineHelper
@@ -665,10 +665,9 @@ namespace ns3
 {
 
 template <typename T>
-void
-CommandLine::AddValue (const std::string& name, const std::string& help, T& value)
+void CommandLine::AddValue(const std::string& name, const std::string& help, T& value)
 {
-  UserItem<T>* item = new UserItem<T> ();
+  UserItem<T>* item = new UserItem<T>();
   item->m_name = name;
   item->m_help = help;
   item->m_valuePtr = &value;
@@ -677,14 +676,13 @@ CommandLine::AddValue (const std::string& name, const std::string& help, T& valu
   ss << value;
   ss >> item->m_default;
 
-  m_options.push_back (item);
+  m_options.push_back(item);
 }
 
 template <typename T>
-void
-CommandLine::AddNonOption (const std::string name, const std::string help, T& value)
+void CommandLine::AddNonOption(const std::string name, const std::string help, T& value)
 {
-  UserItem<T>* item = new UserItem<T> ();
+  UserItem<T>* item = new UserItem<T>();
   item->m_name = name;
   item->m_help = help;
   item->m_valuePtr = &value;
@@ -692,48 +690,43 @@ CommandLine::AddNonOption (const std::string name, const std::string help, T& va
   std::stringstream ss;
   ss << value;
   ss >> item->m_default;
-  m_nonOptions.push_back (item);
+  m_nonOptions.push_back(item);
   ++m_NNonOptions;
 }
 
 template <typename T>
-bool
-CommandLine::UserItem<T>::HasDefault () const
+bool CommandLine::UserItem<T>::HasDefault() const
 {
-  return (m_default.size () > 0);
+  return (m_default.size() > 0);
 }
 
 template <typename T>
-std::string
-CommandLine::UserItem<T>::GetDefault () const
+std::string CommandLine::UserItem<T>::GetDefault() const
 {
-  return CommandLineHelper::GetDefault<T> (*m_valuePtr);
+  return CommandLineHelper::GetDefault<T>(*m_valuePtr);
 }
 
 template <typename T>
-std::string
-CommandLineHelper::GetDefault (const T& val)
+std::string CommandLineHelper::GetDefault(const T& val)
 {
   std::ostringstream oss;
   oss << val;
-  return oss.str ();
+  return oss.str();
 }
 
 template <typename T>
-bool
-CommandLine::UserItem<T>::Parse (const std::string value)
+bool CommandLine::UserItem<T>::Parse(const std::string value)
 {
-  return CommandLineHelper::UserItemParse<T> (value, *m_valuePtr);
+  return CommandLineHelper::UserItemParse<T>(value, *m_valuePtr);
 }
 
 template <typename T>
-bool
-CommandLineHelper::UserItemParse (const std::string value, T& val)
+bool CommandLineHelper::UserItemParse(const std::string value, T& val)
 {
   std::istringstream iss;
-  iss.str (value);
+  iss.str(value);
   iss >> val;
-  return !iss.bad () && !iss.fail ();
+  return !iss.bad() && !iss.fail();
 }
 
 /**
@@ -755,7 +748,7 @@ CommandLineHelper::UserItemParse (const std::string value, T& val)
  * \param [in] cmd The CommandLine describing the program.
  * \returns The stream.
  */
-std::ostream& operator<< (std::ostream& os, const CommandLine& cmd);
+std::ostream& operator<<(std::ostream& os, const CommandLine& cmd);
 
 } // namespace ns3
 

@@ -42,52 +42,52 @@ public:
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
   /**
    * \brief constructor
    */
-  SeqTsEchoHeader ();
+  SeqTsEchoHeader();
 
   /**
    * \param seq the sequence number
    */
-  void SetSeq (uint32_t seq);
+  void SetSeq(uint32_t seq);
 
   /**
    * \return the sequence number
    */
-  uint32_t GetSeq (void) const;
+  uint32_t GetSeq(void) const;
 
   /**
    * \return A time value set by the sender
    */
-  Time GetTsValue (void) const;
+  Time GetTsValue(void) const;
 
   /**
    * \return A time value echoing the received timestamp
    */
-  Time GetTsEchoReply (void) const;
+  Time GetTsEchoReply(void) const;
 
   /**
    * \brief Set the sender's time value
    * \param ts Time value to set
    */
-  void SetTsValue (Time ts);
+  void SetTsValue(Time ts);
 
   /**
    * \brief Upon SeqTsEchoHeader reception, the host answers via echoing
    * back the received timestamp
    * \param ts received timestamp. If not called, will contain 0
    */
-  void SetTsEchoReply (Time ts);
+  void SetTsEchoReply(Time ts);
 
   // Inherited
-  virtual TypeId GetInstanceTypeId (void) const override;
-  virtual void Print (std::ostream& os) const override;
-  virtual uint32_t GetSerializedSize (void) const override;
-  virtual void Serialize (Buffer::Iterator start) const override;
-  virtual uint32_t Deserialize (Buffer::Iterator start) override;
+  virtual TypeId GetInstanceTypeId(void) const override;
+  virtual void Print(std::ostream& os) const override;
+  virtual uint32_t GetSerializedSize(void) const override;
+  virtual void Serialize(Buffer::Iterator start) const override;
+  virtual uint32_t Deserialize(Buffer::Iterator start) override;
 
 private:
   uint32_t m_seq;     //!< Sequence number

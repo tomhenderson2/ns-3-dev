@@ -53,10 +53,10 @@ public:
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
-  TimeSeriesAdaptor ();
-  virtual ~TimeSeriesAdaptor ();
+  TimeSeriesAdaptor();
+  virtual ~TimeSeriesAdaptor();
 
   /**
    * \brief Trace sink for receiving data from double valued trace
@@ -67,7 +67,7 @@ public:
    * This method serves as a trace sink to double valued trace
    * sources.
    */
-  void TraceSinkDouble (double oldData, double newData);
+  void TraceSinkDouble(double oldData, double newData);
 
   /**
    * \brief Trace sink for receiving data from bool valued trace
@@ -78,7 +78,7 @@ public:
    * This method serves as a trace sink to bool valued trace
    * sources.
    */
-  void TraceSinkBoolean (bool oldData, bool newData);
+  void TraceSinkBoolean(bool oldData, bool newData);
 
   /**
    * \brief Trace sink for receiving data from uint8_t valued trace
@@ -89,7 +89,7 @@ public:
    * This method serves as a trace sink to uint8_t valued trace
    * sources.
    */
-  void TraceSinkUinteger8 (uint8_t oldData, uint8_t newData);
+  void TraceSinkUinteger8(uint8_t oldData, uint8_t newData);
 
   /**
    * \brief Trace sink for receiving data from uint16_t valued trace
@@ -100,7 +100,7 @@ public:
    * This method serves as a trace sink to uint16_t valued trace
    * sources.
    */
-  void TraceSinkUinteger16 (uint16_t oldData, uint16_t newData);
+  void TraceSinkUinteger16(uint16_t oldData, uint16_t newData);
 
   /**
    * \brief Trace sink for receiving data from uint32_t valued trace
@@ -111,7 +111,7 @@ public:
    * This method serves as a trace sink to uint32_t valued trace
    * sources.
    */
-  void TraceSinkUinteger32 (uint32_t oldData, uint32_t newData);
+  void TraceSinkUinteger32(uint32_t oldData, uint32_t newData);
 
   /**
    * TracedCallback signature for output trace.
@@ -119,7 +119,7 @@ public:
    * \param [in] now The current time, in seconds.
    * \param [in] data The new data value.
    */
-  typedef void (*OutputTracedCallback) (const double now, const double data);
+  typedef void (*OutputTracedCallback)(const double now, const double data);
 
 private:
   TracedCallback<double, double> m_output; //!< output trace

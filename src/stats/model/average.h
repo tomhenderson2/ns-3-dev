@@ -42,10 +42,10 @@ template <typename T = double>
 class Average
 {
 public:
-  Average ()
-      : m_size (0),
-        m_min (std::numeric_limits<T>::max ()),
-        m_max (0)
+  Average()
+      : m_size(0),
+        m_min(std::numeric_limits<T>::max()),
+        m_max(0)
   {
   }
 
@@ -53,25 +53,23 @@ public:
    * Add new sample
    * \param x The sample
    */
-  void
-  Update (T const& x)
+  void Update(T const& x)
   {
     // Give the variance calculator the next value.
-    m_varianceCalculator.Update (x);
+    m_varianceCalculator.Update(x);
 
-    m_min = std::min (x, m_min);
-    m_max = std::max (x, m_max);
+    m_min = std::min(x, m_min);
+    m_max = std::max(x, m_max);
     m_size++;
   }
 
   /// Reset statistics
-  void
-  Reset ()
+  void Reset()
   {
-    m_varianceCalculator.Reset ();
+    m_varianceCalculator.Reset();
 
     m_size = 0;
-    m_min = std::numeric_limits<T>::max ();
+    m_min = std::numeric_limits<T>::max();
     m_max = 0;
   }
 
@@ -80,8 +78,7 @@ public:
    * Sample size
    * \return the sample size
    */
-  uint32_t
-  Count () const
+  uint32_t Count() const
   {
     return m_size;
   }
@@ -90,8 +87,7 @@ public:
    * Sample minimum
    * \return the minimum of the sample
    */
-  T
-  Min () const
+  T Min() const
   {
     return m_min;
   }
@@ -100,8 +96,7 @@ public:
    * Sample maximum
    * \return the maximum of the sample
    */
-  T
-  Max () const
+  T Max() const
   {
     return m_max;
   }
@@ -110,40 +105,36 @@ public:
    * Sample average
    * \return the average of the sample
    */
-  double
-  Avg () const
+  double Avg() const
   {
-    return m_varianceCalculator.getMean ();
+    return m_varianceCalculator.getMean();
   }
 
   /**
    * Sample estimate of mean, alias to Avg
    * \return the average of the sample
    */
-  double
-  Mean () const
+  double Mean() const
   {
-    return Avg ();
+    return Avg();
   }
 
   /**
    * Sample unbiased nbiased estimate of variance
    * \return the unbiased nbiased estimate of variance
    */
-  double
-  Var () const
+  double Var() const
   {
-    return m_varianceCalculator.getVariance ();
+    return m_varianceCalculator.getVariance();
   }
 
   /**
    * Sample standard deviation
    * \return the standard deviation
    */
-  double
-  Stddev () const
+  double Stddev() const
   {
-    return std::sqrt (Var ());
+    return std::sqrt(Var());
   }
 
   /**
@@ -161,10 +152,9 @@ public:
    *
    * \returns Margin of error of the mean for 90% confidence level
    */
-  double
-  Error90 () const
+  double Error90() const
   {
-    return 1.645 * std::sqrt (Var () / Count ());
+    return 1.645 * std::sqrt(Var() / Count());
   }
 
   /**
@@ -177,10 +167,9 @@ public:
    *
    * \returns Margin of error of the mean for 95% confidence level
    */
-  double
-  Error95 () const
+  double Error95() const
   {
-    return 1.960 * std::sqrt (Var () / Count ());
+    return 1.960 * std::sqrt(Var() / Count());
   }
 
   /**
@@ -194,10 +183,9 @@ public:
    * \returns Margin of error of the mean for 99% confidence level
    *
    */
-  double
-  Error99 () const
+  double Error99() const
   {
-    return 2.576 * std::sqrt (Var () / Count ());
+    return 2.576 * std::sqrt(Var() / Count());
   }
 
   /**@}*/
@@ -216,17 +204,16 @@ private:
  * \return the ouput stream.
  */
 template <typename T>
-std::ostream&
-operator<< (std::ostream& os, const Average<T>& x)
+std::ostream& operator<<(std::ostream& os, const Average<T>& x)
 {
-  if (x.Count () != 0)
-    {
-      os << x.Avg () << " (" << x.Stddev () << ") [" << x.Min () << ", " << x.Max () << "]";
-    }
+  if (x.Count() != 0)
+  {
+    os << x.Avg() << " (" << x.Stddev() << ") [" << x.Min() << ", " << x.Max() << "]";
+  }
   else
-    {
-      os << "NA"; // not available
-    }
+  {
+    os << "NA"; // not available
+  }
   return os;
 }
 } // namespace ns3

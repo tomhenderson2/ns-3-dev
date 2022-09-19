@@ -69,7 +69,7 @@ public:
    *
    * \return The TypeId for this class
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
   /**
    * Construct a PointToPointNetDevice
@@ -78,18 +78,18 @@ public:
    * parameter a pointer to the Node to which this device is connected,
    * as well as an optional DataRate object.
    */
-  PointToPointNetDevice ();
+  PointToPointNetDevice();
 
   /**
    * Destroy a PointToPointNetDevice
    *
    * This is the destructor for the PointToPointNetDevice.
    */
-  virtual ~PointToPointNetDevice ();
+  virtual ~PointToPointNetDevice();
 
   // Delete copy constructor and assignment operator to avoid misuse
-  PointToPointNetDevice& operator= (const PointToPointNetDevice&) = delete;
-  PointToPointNetDevice (const PointToPointNetDevice&) = delete;
+  PointToPointNetDevice& operator=(const PointToPointNetDevice&) = delete;
+  PointToPointNetDevice(const PointToPointNetDevice&) = delete;
 
   /**
    * Set the Data Rate used for transmission of packets.  The data rate is
@@ -98,7 +98,7 @@ public:
    *
    * \param bps the data rate at which this object operates
    */
-  void SetDataRate (DataRate bps);
+  void SetDataRate(DataRate bps);
 
   /**
    * Set the interframe gap used to separate packets.  The interframe gap
@@ -106,7 +106,7 @@ public:
    *
    * \param t the interframe gap time
    */
-  void SetInterframeGap (Time t);
+  void SetInterframeGap(Time t);
 
   /**
    * Attach the device to a channel.
@@ -114,7 +114,7 @@ public:
    * \param ch Ptr to the channel to which this object is being attached.
    * \return true if the operation was successful (always true actually)
    */
-  bool Attach (Ptr<PointToPointChannel> ch);
+  bool Attach(Ptr<PointToPointChannel> ch);
 
   /**
    * Attach a queue to the PointToPointNetDevice.
@@ -124,14 +124,14 @@ public:
    *
    * \param queue Ptr to the new queue.
    */
-  void SetQueue (Ptr<Queue<Packet>> queue);
+  void SetQueue(Ptr<Queue<Packet>> queue);
 
   /**
    * Get a copy of the attached Queue.
    *
    * \returns Ptr to the queue.
    */
-  Ptr<Queue<Packet>> GetQueue (void) const;
+  Ptr<Queue<Packet>> GetQueue(void) const;
 
   /**
    * Attach a receive ErrorModel to the PointToPointNetDevice.
@@ -141,7 +141,7 @@ public:
    *
    * \param em Ptr to the ErrorModel.
    */
-  void SetReceiveErrorModel (Ptr<ErrorModel> em);
+  void SetReceiveErrorModel(Ptr<ErrorModel> em);
 
   /**
    * Receive a packet from a connected PointToPointChannel.
@@ -153,51 +153,51 @@ public:
    *
    * \param p Ptr to the received packet.
    */
-  void Receive (Ptr<Packet> p);
+  void Receive(Ptr<Packet> p);
 
   // The remaining methods are documented in ns3::NetDevice*
 
-  virtual void SetIfIndex (const uint32_t index);
-  virtual uint32_t GetIfIndex (void) const;
+  virtual void SetIfIndex(const uint32_t index);
+  virtual uint32_t GetIfIndex(void) const;
 
-  virtual Ptr<Channel> GetChannel (void) const;
+  virtual Ptr<Channel> GetChannel(void) const;
 
-  virtual void SetAddress (Address address);
-  virtual Address GetAddress (void) const;
+  virtual void SetAddress(Address address);
+  virtual Address GetAddress(void) const;
 
-  virtual bool SetMtu (const uint16_t mtu);
-  virtual uint16_t GetMtu (void) const;
+  virtual bool SetMtu(const uint16_t mtu);
+  virtual uint16_t GetMtu(void) const;
 
-  virtual bool IsLinkUp (void) const;
+  virtual bool IsLinkUp(void) const;
 
-  virtual void AddLinkChangeCallback (Callback<void> callback);
+  virtual void AddLinkChangeCallback(Callback<void> callback);
 
-  virtual bool IsBroadcast (void) const;
-  virtual Address GetBroadcast (void) const;
+  virtual bool IsBroadcast(void) const;
+  virtual Address GetBroadcast(void) const;
 
-  virtual bool IsMulticast (void) const;
-  virtual Address GetMulticast (Ipv4Address multicastGroup) const;
+  virtual bool IsMulticast(void) const;
+  virtual Address GetMulticast(Ipv4Address multicastGroup) const;
 
-  virtual bool IsPointToPoint (void) const;
-  virtual bool IsBridge (void) const;
+  virtual bool IsPointToPoint(void) const;
+  virtual bool IsBridge(void) const;
 
-  virtual bool Send (Ptr<Packet> packet, const Address& dest, uint16_t protocolNumber);
-  virtual bool SendFrom (Ptr<Packet> packet,
-                         const Address& source,
-                         const Address& dest,
-                         uint16_t protocolNumber);
+  virtual bool Send(Ptr<Packet> packet, const Address& dest, uint16_t protocolNumber);
+  virtual bool SendFrom(Ptr<Packet> packet,
+                        const Address& source,
+                        const Address& dest,
+                        uint16_t protocolNumber);
 
-  virtual Ptr<Node> GetNode (void) const;
-  virtual void SetNode (Ptr<Node> node);
+  virtual Ptr<Node> GetNode(void) const;
+  virtual void SetNode(Ptr<Node> node);
 
-  virtual bool NeedsArp (void) const;
+  virtual bool NeedsArp(void) const;
 
-  virtual void SetReceiveCallback (NetDevice::ReceiveCallback cb);
+  virtual void SetReceiveCallback(NetDevice::ReceiveCallback cb);
 
-  virtual Address GetMulticast (Ipv6Address addr) const;
+  virtual Address GetMulticast(Ipv6Address addr) const;
 
-  virtual void SetPromiscReceiveCallback (PromiscReceiveCallback cb);
-  virtual bool SupportsSendFrom (void) const;
+  virtual void SetPromiscReceiveCallback(PromiscReceiveCallback cb);
+  virtual bool SupportsSendFrom(void) const;
 
 protected:
   /**
@@ -205,19 +205,19 @@ protected:
    *
    * \param p Packet received
    */
-  void DoMpiReceive (Ptr<Packet> p);
+  void DoMpiReceive(Ptr<Packet> p);
 
 private:
   /**
    * \brief Dispose of the object
    */
-  virtual void DoDispose (void);
+  virtual void DoDispose(void);
 
   /**
    * \returns the address of the remote device connected to this device
    * through the point to point channel.
    */
-  Address GetRemote (void) const;
+  Address GetRemote(void) const;
 
   /**
    * Adds the necessary headers and trailers to a packet of data in order to
@@ -225,7 +225,7 @@ private:
    * \param p packet
    * \param protocolNumber protocol number
    */
-  void AddHeader (Ptr<Packet> p, uint16_t protocolNumber);
+  void AddHeader(Ptr<Packet> p, uint16_t protocolNumber);
 
   /**
    * Removes, from a packet of data, all headers and trailers that
@@ -235,7 +235,7 @@ private:
    * \return Returns true if the packet should be forwarded up the
    * protocol stack.
    */
-  bool ProcessHeader (Ptr<Packet> p, uint16_t& param);
+  bool ProcessHeader(Ptr<Packet> p, uint16_t& param);
 
   /**
    * Start Sending a Packet Down the Wire.
@@ -252,7 +252,7 @@ private:
    * \param p a reference to the packet to send
    * \returns true if success, false on failure
    */
-  bool TransmitStart (Ptr<Packet> p);
+  bool TransmitStart(Ptr<Packet> p);
 
   /**
    * Stop Sending a Packet Down the Wire and Begin the Interframe Gap.
@@ -260,14 +260,14 @@ private:
    * The TransmitComplete method is used internally to finish the process
    * of sending a packet out on the channel.
    */
-  void TransmitComplete (void);
+  void TransmitComplete(void);
 
   /**
    * \brief Make the link up and running
    *
    * It calls also the linkChange callback.
    */
-  void NotifyLinkUp (void);
+  void NotifyLinkUp(void);
 
   /**
    * Enumeration of the states of the transmit machine of the net device.
@@ -450,14 +450,14 @@ private:
    * \param protocol A PPP protocol number
    * \return The corresponding Ethernet protocol number
    */
-  static uint16_t PppToEther (uint16_t protocol);
+  static uint16_t PppToEther(uint16_t protocol);
 
   /**
    * \brief Ethernet to PPP protocol number mapping
    * \param protocol An Ethernet protocol number
    * \return The corresponding PPP protocol number
    */
-  static uint16_t EtherToPpp (uint16_t protocol);
+  static uint16_t EtherToPpp(uint16_t protocol);
 };
 
 } // namespace ns3

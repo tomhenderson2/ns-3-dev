@@ -67,7 +67,7 @@ public:
    */
   Time m_slotTime;
 
-  Backoff (void);
+  Backoff(void);
   /**
    * \brief Constructor
    * \param slotTime Length of one slot
@@ -76,34 +76,34 @@ public:
    * \param ceiling Cap to the exponential function
    * \param maxRetries Maximum number of transmission retries
    */
-  Backoff (Time slotTime,
-           uint32_t minSlots,
-           uint32_t maxSlots,
-           uint32_t ceiling,
-           uint32_t maxRetries);
+  Backoff(Time slotTime,
+          uint32_t minSlots,
+          uint32_t maxSlots,
+          uint32_t ceiling,
+          uint32_t maxRetries);
 
   /**
    * \return The amount of time that the net device should wait before
    * trying to retransmit the packet
    */
-  Time GetBackoffTime ();
+  Time GetBackoffTime();
 
   /**
    * Indicates to the backoff object that the last packet was
    * successfully transmitted and that the number of retries should be
    * reset to 0.
    */
-  void ResetBackoffTime (void);
+  void ResetBackoffTime(void);
 
   /**
    * \return True if the maximum number of retries has been reached
    */
-  bool MaxRetriesReached (void);
+  bool MaxRetriesReached(void);
 
   /**
    * Increments the number of retries by 1.
    */
-  void IncrNumRetries (void);
+  void IncrNumRetries(void);
 
   /**
    * Assign a fixed random variable stream number to the random variables
@@ -113,7 +113,7 @@ public:
    * \param stream first stream index to use
    * \return the number of stream indices assigned by this model
    */
-  int64_t AssignStreams (int64_t stream);
+  int64_t AssignStreams(int64_t stream);
 
 private:
   /**

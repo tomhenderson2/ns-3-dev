@@ -26,75 +26,67 @@
 namespace ns3
 {
 
-NS_LOG_COMPONENT_DEFINE ("SeqTsSizeHeader");
+NS_LOG_COMPONENT_DEFINE("SeqTsSizeHeader");
 
-NS_OBJECT_ENSURE_REGISTERED (SeqTsSizeHeader);
+NS_OBJECT_ENSURE_REGISTERED(SeqTsSizeHeader);
 
-SeqTsSizeHeader::SeqTsSizeHeader ()
-    : SeqTsHeader ()
+SeqTsSizeHeader::SeqTsSizeHeader()
+    : SeqTsHeader()
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
 }
 
-TypeId
-SeqTsSizeHeader::GetTypeId (void)
+TypeId SeqTsSizeHeader::GetTypeId(void)
 {
-  static TypeId tid = TypeId ("ns3::SeqTsSizeHeader")
-                          .SetParent<SeqTsHeader> ()
-                          .SetGroupName ("Applications")
-                          .AddConstructor<SeqTsSizeHeader> ();
+  static TypeId tid = TypeId("ns3::SeqTsSizeHeader")
+                          .SetParent<SeqTsHeader>()
+                          .SetGroupName("Applications")
+                          .AddConstructor<SeqTsSizeHeader>();
   return tid;
 }
 
-TypeId
-SeqTsSizeHeader::GetInstanceTypeId (void) const
+TypeId SeqTsSizeHeader::GetInstanceTypeId(void) const
 {
-  return GetTypeId ();
+  return GetTypeId();
 }
 
-void
-SeqTsSizeHeader::SetSize (uint64_t size)
+void SeqTsSizeHeader::SetSize(uint64_t size)
 {
   m_size = size;
 }
 
-uint64_t
-SeqTsSizeHeader::GetSize (void) const
+uint64_t SeqTsSizeHeader::GetSize(void) const
 {
   return m_size;
 }
 
-void
-SeqTsSizeHeader::Print (std::ostream& os) const
+void SeqTsSizeHeader::Print(std::ostream& os) const
 {
-  NS_LOG_FUNCTION (this << &os);
+  NS_LOG_FUNCTION(this << &os);
   os << "(size=" << m_size << ") AND ";
-  SeqTsHeader::Print (os);
+  SeqTsHeader::Print(os);
 }
 
-uint32_t
-SeqTsSizeHeader::GetSerializedSize (void) const
+uint32_t SeqTsSizeHeader::GetSerializedSize(void) const
 {
-  return SeqTsHeader::GetSerializedSize () + 8;
+  return SeqTsHeader::GetSerializedSize() + 8;
 }
 
-void
-SeqTsSizeHeader::Serialize (Buffer::Iterator start) const
+void SeqTsSizeHeader::Serialize(Buffer::Iterator start) const
 {
-  NS_LOG_FUNCTION (this << &start);
+  NS_LOG_FUNCTION(this << &start);
   Buffer::Iterator i = start;
-  i.WriteHtonU64 (m_size);
-  SeqTsHeader::Serialize (i);
+  i.WriteHtonU64(m_size);
+  SeqTsHeader::Serialize(i);
 }
 
-uint32_t
-SeqTsSizeHeader::Deserialize (Buffer::Iterator start)
+uint32_t SeqTsSizeHeader::Deserialize(Buffer::Iterator start)
 {
-  NS_LOG_FUNCTION (this << &start);
+  NS_LOG_FUNCTION(this << &start);
   Buffer::Iterator i = start;
-  m_size = i.ReadNtohU64 ();
-  SeqTsHeader::Deserialize (i);
-  return GetSerializedSize ();
+  m_size = i.ReadNtohU64();
+  SeqTsHeader::Deserialize(i);
+  return GetSerializedSize();
 }
 
 } // namespace ns3

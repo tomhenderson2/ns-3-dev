@@ -56,32 +56,31 @@ public:
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
-  TcpCongestionOps ();
+  TcpCongestionOps();
 
   /**
    * \brief Copy constructor.
    * \param other object to copy.
    */
-  TcpCongestionOps (const TcpCongestionOps& other);
+  TcpCongestionOps(const TcpCongestionOps& other);
 
-  virtual ~TcpCongestionOps ();
+  virtual ~TcpCongestionOps();
 
   /**
    * \brief Get the name of the congestion control algorithm
    *
    * \return A string identifying the name
    */
-  virtual std::string GetName () const = 0;
+  virtual std::string GetName() const = 0;
 
   /**
    * \brief Set configuration required by congestion control algorithm
    *
    * \param tcb internal congestion state
    */
-  virtual void
-  Init ([[maybe_unused]] Ptr<TcpSocketState> tcb)
+  virtual void Init([[maybe_unused]] Ptr<TcpSocketState> tcb)
   {
   }
 
@@ -99,7 +98,7 @@ public:
    * \param bytesInFlight total bytes in flight
    * \return Slow start threshold
    */
-  virtual uint32_t GetSsThresh (Ptr<const TcpSocketState> tcb, uint32_t bytesInFlight) = 0;
+  virtual uint32_t GetSsThresh(Ptr<const TcpSocketState> tcb, uint32_t bytesInFlight) = 0;
 
   /**
    * \brief Congestion avoidance algorithm implementation
@@ -112,7 +111,7 @@ public:
    * \param tcb internal congestion state
    * \param segmentsAcked count of segments acked
    */
-  virtual void IncreaseWindow (Ptr<TcpSocketState> tcb, uint32_t segmentsAcked);
+  virtual void IncreaseWindow(Ptr<TcpSocketState> tcb, uint32_t segmentsAcked);
 
   /**
    * \brief Timing information on received ACK
@@ -126,7 +125,7 @@ public:
    * \param segmentsAcked count of segments acked
    * \param rtt last rtt
    */
-  virtual void PktsAcked (Ptr<TcpSocketState> tcb, uint32_t segmentsAcked, const Time& rtt);
+  virtual void PktsAcked(Ptr<TcpSocketState> tcb, uint32_t segmentsAcked, const Time& rtt);
 
   /**
    * \brief Trigger events/calculations specific to a congestion state
@@ -144,8 +143,8 @@ public:
    * \param tcb internal congestion state
    * \param newState new congestion state to which the TCP is going to switch
    */
-  virtual void CongestionStateSet (Ptr<TcpSocketState> tcb,
-                                   const TcpSocketState::TcpCongState_t newState);
+  virtual void CongestionStateSet(Ptr<TcpSocketState> tcb,
+                                  const TcpSocketState::TcpCongState_t newState);
 
   /**
    * \brief Trigger events/calculations on occurrence of congestion window event
@@ -156,7 +155,7 @@ public:
    * \param tcb internal congestion state
    * \param event the event which triggered this function
    */
-  virtual void CwndEvent (Ptr<TcpSocketState> tcb, const TcpSocketState::TcpCAEvent_t event);
+  virtual void CwndEvent(Ptr<TcpSocketState> tcb, const TcpSocketState::TcpCAEvent_t event);
 
   /**
    * \brief Returns true when Congestion Control Algorithm implements CongControl
@@ -170,7 +169,7 @@ public:
    * CongControl is present. Therefore, this check should return true for any
    * congestion controls that implements the CongControl optional function.
    */
-  virtual bool HasCongControl () const;
+  virtual bool HasCongControl() const;
 
   /**
    * \brief Called when packets are delivered to update cwnd and pacing rate
@@ -182,9 +181,9 @@ public:
    * \param rc Rate information for the connection
    * \param rs Rate sample (over a period of time) information
    */
-  virtual void CongControl (Ptr<TcpSocketState> tcb,
-                            const TcpRateOps::TcpRateConnection& rc,
-                            const TcpRateOps::TcpRateSample& rs);
+  virtual void CongControl(Ptr<TcpSocketState> tcb,
+                           const TcpRateOps::TcpRateConnection& rc,
+                           const TcpRateOps::TcpRateSample& rs);
 
   // Present in Linux but not in ns-3 yet:
   /* call when ack arrives (optional) */
@@ -199,7 +198,7 @@ public:
    *
    * \return a pointer of the copied object
    */
-  virtual Ptr<TcpCongestionOps> Fork () = 0;
+  virtual Ptr<TcpCongestionOps> Fork() = 0;
 };
 
 /**
@@ -217,27 +216,27 @@ public:
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
-  TcpNewReno ();
+  TcpNewReno();
 
   /**
    * \brief Copy constructor.
    * \param sock object to copy.
    */
-  TcpNewReno (const TcpNewReno& sock);
+  TcpNewReno(const TcpNewReno& sock);
 
-  ~TcpNewReno ();
+  ~TcpNewReno();
 
-  std::string GetName () const;
+  std::string GetName() const;
 
-  virtual void IncreaseWindow (Ptr<TcpSocketState> tcb, uint32_t segmentsAcked);
-  virtual uint32_t GetSsThresh (Ptr<const TcpSocketState> tcb, uint32_t bytesInFlight);
-  virtual Ptr<TcpCongestionOps> Fork ();
+  virtual void IncreaseWindow(Ptr<TcpSocketState> tcb, uint32_t segmentsAcked);
+  virtual uint32_t GetSsThresh(Ptr<const TcpSocketState> tcb, uint32_t bytesInFlight);
+  virtual Ptr<TcpCongestionOps> Fork();
 
 protected:
-  virtual uint32_t SlowStart (Ptr<TcpSocketState> tcb, uint32_t segmentsAcked);
-  virtual void CongestionAvoidance (Ptr<TcpSocketState> tcb, uint32_t segmentsAcked);
+  virtual uint32_t SlowStart(Ptr<TcpSocketState> tcb, uint32_t segmentsAcked);
+  virtual void CongestionAvoidance(Ptr<TcpSocketState> tcb, uint32_t segmentsAcked);
 };
 
 } // namespace ns3

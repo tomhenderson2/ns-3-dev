@@ -45,24 +45,24 @@ namespace ns3
 class RrcAsn1Header : public Asn1Header
 {
 public:
-  RrcAsn1Header ();
+  RrcAsn1Header();
   /**
    * Get message type
    *
    * \returns the message type
    */
-  int GetMessageType ();
+  int GetMessageType();
 
 protected:
   /**
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
   // Inherited from Asn1Header
-  virtual TypeId GetInstanceTypeId (void) const;
-  uint32_t Deserialize (Buffer::Iterator bIterator) = 0;
-  virtual void PreSerialize (void) const = 0;
+  virtual TypeId GetInstanceTypeId(void) const;
+  uint32_t Deserialize(Buffer::Iterator bIterator) = 0;
+  virtual void PreSerialize(void) const = 0;
 
   // Auxiliary functions
   /**
@@ -71,14 +71,14 @@ protected:
    * \param bandwidth Bandwidth in RBs: 6, 15, 25, 50, 75, 100
    * \returns ENUMERATED value: 0, 1, 2, 3, 4, 5
    */
-  int BandwidthToEnum (uint16_t bandwidth) const;
+  int BandwidthToEnum(uint16_t bandwidth) const;
   /**
    * Convert from ENUMERATED value to bandwidth (in RBs)
    *
    * \param n ENUMERATED value: 0, 1, 2, 3, 4, 5
    * \returns bandwidth Bandwidth in RBs: 6, 15, 25, 50, 75, 100
    */
-  uint16_t EnumToBandwidth (int n) const;
+  uint16_t EnumToBandwidth(int n) const;
 
   // Serialization functions
   /**
@@ -86,124 +86,124 @@ protected:
    *
    * \param srbToAddModList std::list<LteRrcSap::SrbToAddMod>
    */
-  void SerializeSrbToAddModList (std::list<LteRrcSap::SrbToAddMod> srbToAddModList) const;
+  void SerializeSrbToAddModList(std::list<LteRrcSap::SrbToAddMod> srbToAddModList) const;
   /**
    * Serialize DRB to add mod list function
    *
    * \param drbToAddModList std::list<LteRrcSap::SrbToAddMod>
    */
-  void SerializeDrbToAddModList (std::list<LteRrcSap::DrbToAddMod> drbToAddModList) const;
+  void SerializeDrbToAddModList(std::list<LteRrcSap::DrbToAddMod> drbToAddModList) const;
   /**
    * Serialize logicala channel config function
    *
    * \param logicalChannelConfig LteRrcSap::LogicalChannelConfig
    */
-  void SerializeLogicalChannelConfig (LteRrcSap::LogicalChannelConfig logicalChannelConfig) const;
+  void SerializeLogicalChannelConfig(LteRrcSap::LogicalChannelConfig logicalChannelConfig) const;
   /**
    * Serialize radio resource config function
    *
    * \param radioResourceConfigDedicated LteRrcSap::RadioResourceConfigDedicated
    */
-  void SerializeRadioResourceConfigDedicated (
+  void SerializeRadioResourceConfigDedicated(
       LteRrcSap::RadioResourceConfigDedicated radioResourceConfigDedicated) const;
   /**
    * Serialize physical config dedicated function
    *
    * \param physicalConfigDedicated LteRrcSap::PhysicalConfigDedicated
    */
-  void SerializePhysicalConfigDedicated (
+  void SerializePhysicalConfigDedicated(
       LteRrcSap::PhysicalConfigDedicated physicalConfigDedicated) const;
   /**
    * Serialize physical config dedicated function
    *
    * \param pcdsc LteRrcSap::PhysicalConfigDedicatedSCell
    */
-  void SerializePhysicalConfigDedicatedSCell (LteRrcSap::PhysicalConfigDedicatedSCell pcdsc) const;
+  void SerializePhysicalConfigDedicatedSCell(LteRrcSap::PhysicalConfigDedicatedSCell pcdsc) const;
   /**
    * Serialize system information block type 1 function
    *
    * \param systemInformationBlockType1 LteRrcSap::SystemInformationBlockType1
    */
-  void SerializeSystemInformationBlockType1 (
+  void SerializeSystemInformationBlockType1(
       LteRrcSap::SystemInformationBlockType1 systemInformationBlockType1) const;
   /**
    * Serialize system information block type 2 function
    *
    * \param systemInformationBlockType2 LteRrcSap::SystemInformationBlockType2
    */
-  void SerializeSystemInformationBlockType2 (
+  void SerializeSystemInformationBlockType2(
       LteRrcSap::SystemInformationBlockType2 systemInformationBlockType2) const;
   /**
    * Serialize system information block type 2 function
    *
    * \param radioResourceConfigCommon LteRrcSap::RadioResourceConfigCommon
    */
-  void SerializeRadioResourceConfigCommon (
+  void SerializeRadioResourceConfigCommon(
       LteRrcSap::RadioResourceConfigCommon radioResourceConfigCommon) const;
   /**
    * Serialize radio resource config common SIB function
    *
    * \param radioResourceConfigCommonSib LteRrcSap::RadioResourceConfigCommonSib
    */
-  void SerializeRadioResourceConfigCommonSib (
+  void SerializeRadioResourceConfigCommonSib(
       LteRrcSap::RadioResourceConfigCommonSib radioResourceConfigCommonSib) const;
   /**
    * Serialize measure results function
    *
    * \param measResults LteRrcSap::MeasResults
    */
-  void SerializeMeasResults (LteRrcSap::MeasResults measResults) const;
+  void SerializeMeasResults(LteRrcSap::MeasResults measResults) const;
   /**
    * Serialize PLMN identity function
    *
    * \param plmnId the PLMN ID
    */
-  void SerializePlmnIdentity (uint32_t plmnId) const;
+  void SerializePlmnIdentity(uint32_t plmnId) const;
   /**
    * Serialize RACH config common function
    *
    * \param rachConfigCommon LteRrcSap::RachConfigCommon
    */
-  void SerializeRachConfigCommon (LteRrcSap::RachConfigCommon rachConfigCommon) const;
+  void SerializeRachConfigCommon(LteRrcSap::RachConfigCommon rachConfigCommon) const;
   /**
    * Serialize measure config function
    *
    * \param measConfig LteRrcSap::MeasConfig
    */
-  void SerializeMeasConfig (LteRrcSap::MeasConfig measConfig) const;
+  void SerializeMeasConfig(LteRrcSap::MeasConfig measConfig) const;
   /**
    * Serialize non critical extension config function
    *
    * \param nonCriticalExtensionConfiguration LteRrcSap::NonCriticalExtensionConfiguration
    */
-  void SerializeNonCriticalExtensionConfiguration (
+  void SerializeNonCriticalExtensionConfiguration(
       LteRrcSap::NonCriticalExtensionConfiguration nonCriticalExtensionConfiguration) const;
   /**
    * Serialize radio resource config common SCell function
    *
    * \param rrccsc LteRrcSap::RadioResourceConfigCommonSCell
    */
-  void
-  SerializeRadioResourceConfigCommonSCell (LteRrcSap::RadioResourceConfigCommonSCell rrccsc) const;
+  void SerializeRadioResourceConfigCommonSCell(
+      LteRrcSap::RadioResourceConfigCommonSCell rrccsc) const;
   /**
    * Serialize radio resource dedicated SCell function
    *
    * \param rrcdsc LteRrcSap::RadioResourceConfigDedicatedSCell
    */
-  void
-  SerializeRadioResourceDedicatedSCell (LteRrcSap::RadioResourceConfigDedicatedSCell rrcdsc) const;
+  void SerializeRadioResourceDedicatedSCell(
+      LteRrcSap::RadioResourceConfigDedicatedSCell rrcdsc) const;
   /**
    * Serialize Q offset range function
    *
    * \param qOffsetRange q offset range
    */
-  void SerializeQoffsetRange (int8_t qOffsetRange) const;
+  void SerializeQoffsetRange(int8_t qOffsetRange) const;
   /**
    * Serialize threshold eutra function
    *
    * \param thresholdEutra LteRrcSap::ThresholdEutra
    */
-  void SerializeThresholdEutra (LteRrcSap::ThresholdEutra thresholdEutra) const;
+  void SerializeThresholdEutra(LteRrcSap::ThresholdEutra thresholdEutra) const;
 
   // Deserialization functions
   /**
@@ -213,8 +213,8 @@ protected:
    * \param bIterator buffer iterator
    * \returns buffer iterator
    */
-  Buffer::Iterator DeserializeDrbToAddModList (std::list<LteRrcSap::DrbToAddMod>* drbToAddModLis,
-                                               Buffer::Iterator bIterator);
+  Buffer::Iterator DeserializeDrbToAddModList(std::list<LteRrcSap::DrbToAddMod>* drbToAddModLis,
+                                              Buffer::Iterator bIterator);
   /**
    * Deserialize SRB to add mod list function
    *
@@ -222,8 +222,8 @@ protected:
    * \param bIterator buffer iterator
    * \returns buffer iterator
    */
-  Buffer::Iterator DeserializeSrbToAddModList (std::list<LteRrcSap::SrbToAddMod>* srbToAddModList,
-                                               Buffer::Iterator bIterator);
+  Buffer::Iterator DeserializeSrbToAddModList(std::list<LteRrcSap::SrbToAddMod>* srbToAddModList,
+                                              Buffer::Iterator bIterator);
   /**
    * Deserialize logical channel config function
    *
@@ -231,9 +231,9 @@ protected:
    * \param bIterator buffer iterator
    * \returns buffer iterator
    */
-  Buffer::Iterator
-  DeserializeLogicalChannelConfig (LteRrcSap::LogicalChannelConfig* logicalChannelConfig,
-                                   Buffer::Iterator bIterator);
+  Buffer::Iterator DeserializeLogicalChannelConfig(
+      LteRrcSap::LogicalChannelConfig* logicalChannelConfig,
+      Buffer::Iterator bIterator);
   /**
    * Deserialize radio resource config dedicated function
    *
@@ -241,7 +241,7 @@ protected:
    * \param bIterator buffer iterator
    * \returns buffer iterator
    */
-  Buffer::Iterator DeserializeRadioResourceConfigDedicated (
+  Buffer::Iterator DeserializeRadioResourceConfigDedicated(
       LteRrcSap::RadioResourceConfigDedicated* radioResourceConfigDedicated,
       Buffer::Iterator bIterator);
   /**
@@ -251,9 +251,9 @@ protected:
    * \param bIterator buffer iterator
    * \returns buffer iterator
    */
-  Buffer::Iterator
-  DeserializePhysicalConfigDedicated (LteRrcSap::PhysicalConfigDedicated* physicalConfigDedicated,
-                                      Buffer::Iterator bIterator);
+  Buffer::Iterator DeserializePhysicalConfigDedicated(
+      LteRrcSap::PhysicalConfigDedicated* physicalConfigDedicated,
+      Buffer::Iterator bIterator);
   /**
    * Deserialize system information block type 1 function
    *
@@ -261,7 +261,7 @@ protected:
    * \param bIterator buffer iterator
    * \returns buffer iterator
    */
-  Buffer::Iterator DeserializeSystemInformationBlockType1 (
+  Buffer::Iterator DeserializeSystemInformationBlockType1(
       LteRrcSap::SystemInformationBlockType1* systemInformationBlockType1,
       Buffer::Iterator bIterator);
   /**
@@ -271,7 +271,7 @@ protected:
    * \param bIterator buffer iterator
    * \returns buffer iterator
    */
-  Buffer::Iterator DeserializeSystemInformationBlockType2 (
+  Buffer::Iterator DeserializeSystemInformationBlockType2(
       LteRrcSap::SystemInformationBlockType2* systemInformationBlockType2,
       Buffer::Iterator bIterator);
   /**
@@ -281,7 +281,7 @@ protected:
    * \param bIterator buffer iterator
    * \returns buffer iterator
    */
-  Buffer::Iterator DeserializeRadioResourceConfigCommon (
+  Buffer::Iterator DeserializeRadioResourceConfigCommon(
       LteRrcSap::RadioResourceConfigCommon* radioResourceConfigCommon,
       Buffer::Iterator bIterator);
   /**
@@ -291,7 +291,7 @@ protected:
    * \param bIterator buffer iterator
    * \returns buffer iterator
    */
-  Buffer::Iterator DeserializeRadioResourceConfigCommonSib (
+  Buffer::Iterator DeserializeRadioResourceConfigCommonSib(
       LteRrcSap::RadioResourceConfigCommonSib* radioResourceConfigCommonSib,
       Buffer::Iterator bIterator);
   /**
@@ -301,8 +301,8 @@ protected:
    * \param bIterator buffer iterator
    * \returns buffer iterator
    */
-  Buffer::Iterator DeserializeMeasResults (LteRrcSap::MeasResults* measResults,
-                                           Buffer::Iterator bIterator);
+  Buffer::Iterator DeserializeMeasResults(LteRrcSap::MeasResults* measResults,
+                                          Buffer::Iterator bIterator);
   /**
    * Deserialize PLMN identity function
    *
@@ -310,7 +310,7 @@ protected:
    * \param bIterator buffer iterator
    * \returns buffer iterator
    */
-  Buffer::Iterator DeserializePlmnIdentity (uint32_t* plmnId, Buffer::Iterator bIterator);
+  Buffer::Iterator DeserializePlmnIdentity(uint32_t* plmnId, Buffer::Iterator bIterator);
   /**
    * Deserialize RACH config common function
    *
@@ -318,8 +318,8 @@ protected:
    * \param bIterator buffer iterator
    * \returns buffer iterator
    */
-  Buffer::Iterator DeserializeRachConfigCommon (LteRrcSap::RachConfigCommon* rachConfigCommon,
-                                                Buffer::Iterator bIterator);
+  Buffer::Iterator DeserializeRachConfigCommon(LteRrcSap::RachConfigCommon* rachConfigCommon,
+                                               Buffer::Iterator bIterator);
   /**
    * Deserialize measure config function
    *
@@ -327,8 +327,8 @@ protected:
    * \param bIterator buffer iterator
    * \returns buffer iterator
    */
-  Buffer::Iterator DeserializeMeasConfig (LteRrcSap::MeasConfig* measConfig,
-                                          Buffer::Iterator bIterator);
+  Buffer::Iterator DeserializeMeasConfig(LteRrcSap::MeasConfig* measConfig,
+                                         Buffer::Iterator bIterator);
   /**
    * Deserialize Qoffset range function
    *
@@ -336,7 +336,7 @@ protected:
    * \param bIterator buffer iterator
    * \returns buffer iterator
    */
-  Buffer::Iterator DeserializeQoffsetRange (int8_t* qOffsetRange, Buffer::Iterator bIterator);
+  Buffer::Iterator DeserializeQoffsetRange(int8_t* qOffsetRange, Buffer::Iterator bIterator);
   /**
    * Deserialize threshold eutra function
    *
@@ -344,8 +344,8 @@ protected:
    * \param bIterator buffer iterator
    * \returns buffer iterator
    */
-  Buffer::Iterator DeserializeThresholdEutra (LteRrcSap::ThresholdEutra* thresholdEutra,
-                                              Buffer::Iterator bIterator);
+  Buffer::Iterator DeserializeThresholdEutra(LteRrcSap::ThresholdEutra* thresholdEutra,
+                                             Buffer::Iterator bIterator);
   /**
    * Deserialize non critical extension config function
    *
@@ -353,7 +353,7 @@ protected:
    * \param bIterator buffer iterator
    * \returns buffer iterator
    */
-  Buffer::Iterator DeserializeNonCriticalExtensionConfig (
+  Buffer::Iterator DeserializeNonCriticalExtensionConfig(
       LteRrcSap::NonCriticalExtensionConfiguration* nonCriticalExtension,
       Buffer::Iterator bIterator);
   /**
@@ -363,8 +363,8 @@ protected:
    * \param bIterator buffer iterator
    * \returns buffer iterator
    */
-  Buffer::Iterator DeserializeCellIdentification (LteRrcSap::CellIdentification* ci,
-                                                  Buffer::Iterator bIterator);
+  Buffer::Iterator DeserializeCellIdentification(LteRrcSap::CellIdentification* ci,
+                                                 Buffer::Iterator bIterator);
   /**
    * Deserialize radio resource config common SCell function
    *
@@ -372,9 +372,9 @@ protected:
    * \param bIterator buffer iterator
    * \returns buffer iterator
    */
-  Buffer::Iterator
-  DeserializeRadioResourceConfigCommonSCell (LteRrcSap::RadioResourceConfigCommonSCell* rrccsc,
-                                             Buffer::Iterator bIterator);
+  Buffer::Iterator DeserializeRadioResourceConfigCommonSCell(
+      LteRrcSap::RadioResourceConfigCommonSCell* rrccsc,
+      Buffer::Iterator bIterator);
   /**
    * Deserialize radio resource config dedicated SCell function
    *
@@ -382,7 +382,7 @@ protected:
    * \param bIterator buffer iterator
    * \returns buffer iterator
    */
-  Buffer::Iterator DeserializeRadioResourceConfigDedicatedSCell (
+  Buffer::Iterator DeserializeRadioResourceConfigDedicatedSCell(
       LteRrcSap::RadioResourceConfigDedicatedSCell* rrcdsc,
       Buffer::Iterator bIterator);
   /**
@@ -392,22 +392,22 @@ protected:
    * \param bIterator buffer iterator
    * \returns buffer iterator
    */
-  Buffer::Iterator
-  DeserializePhysicalConfigDedicatedSCell (LteRrcSap::PhysicalConfigDedicatedSCell* pcdsc,
-                                           Buffer::Iterator bIterator);
+  Buffer::Iterator DeserializePhysicalConfigDedicatedSCell(
+      LteRrcSap::PhysicalConfigDedicatedSCell* pcdsc,
+      Buffer::Iterator bIterator);
 
   /**
    * This function prints the object, for debugging purposes.
    * @param os The output stream to use (i.e. std::cout)
    */
-  void Print (std::ostream& os) const;
+  void Print(std::ostream& os) const;
   /**
    * This function prints RadioResourceConfigDedicated IE, for debugging purposes.
    * @param os The output stream to use (i.e. std::cout)
    * @param radioResourceConfigDedicated The information element to be printed
    */
-  void Print (std::ostream& os,
-              LteRrcSap::RadioResourceConfigDedicated radioResourceConfigDedicated) const;
+  void Print(std::ostream& os,
+             LteRrcSap::RadioResourceConfigDedicated radioResourceConfigDedicated) const;
 
   /// Stores RRC message type, according to 3GPP TS 36.331
   int m_messageType;
@@ -420,13 +420,13 @@ protected:
 class RrcUlDcchMessage : public RrcAsn1Header
 {
 public:
-  RrcUlDcchMessage ();
-  ~RrcUlDcchMessage ();
+  RrcUlDcchMessage();
+  ~RrcUlDcchMessage();
 
   // Inherited from RrcAsn1Header
-  uint32_t Deserialize (Buffer::Iterator bIterator);
-  void Print (std::ostream& os) const;
-  void PreSerialize () const;
+  uint32_t Deserialize(Buffer::Iterator bIterator);
+  void Print(std::ostream& os) const;
+  void PreSerialize() const;
 
 protected:
   /**
@@ -434,14 +434,14 @@ protected:
    *
    * \param msgType message type
    */
-  void SerializeUlDcchMessage (int msgType) const;
+  void SerializeUlDcchMessage(int msgType) const;
   /**
    * Deserialize UL DCCH message function
    *
    * \param bIterator buffer iterator
    * \returns buffer iterator
    */
-  Buffer::Iterator DeserializeUlDcchMessage (Buffer::Iterator bIterator);
+  Buffer::Iterator DeserializeUlDcchMessage(Buffer::Iterator bIterator);
 };
 
 /**
@@ -451,13 +451,13 @@ protected:
 class RrcDlDcchMessage : public RrcAsn1Header
 {
 public:
-  RrcDlDcchMessage ();
-  ~RrcDlDcchMessage ();
+  RrcDlDcchMessage();
+  ~RrcDlDcchMessage();
 
   // Inherited from RrcAsn1Header
-  uint32_t Deserialize (Buffer::Iterator bIterator);
-  void Print (std::ostream& os) const;
-  void PreSerialize () const;
+  uint32_t Deserialize(Buffer::Iterator bIterator);
+  void Print(std::ostream& os) const;
+  void PreSerialize() const;
 
 protected:
   /**
@@ -465,14 +465,14 @@ protected:
    *
    * \param msgType message type
    */
-  void SerializeDlDcchMessage (int msgType) const;
+  void SerializeDlDcchMessage(int msgType) const;
   /**
    * Deserialize DL DCCH message function
    *
    * \param bIterator buffer iterator
    * \returns buffer iterator
    */
-  Buffer::Iterator DeserializeDlDcchMessage (Buffer::Iterator bIterator);
+  Buffer::Iterator DeserializeDlDcchMessage(Buffer::Iterator bIterator);
 };
 
 /**
@@ -482,13 +482,13 @@ protected:
 class RrcUlCcchMessage : public RrcAsn1Header
 {
 public:
-  RrcUlCcchMessage ();
-  ~RrcUlCcchMessage ();
+  RrcUlCcchMessage();
+  ~RrcUlCcchMessage();
 
   // Inherited from RrcAsn1Header
-  uint32_t Deserialize (Buffer::Iterator bIterator);
-  void Print (std::ostream& os) const;
-  void PreSerialize () const;
+  uint32_t Deserialize(Buffer::Iterator bIterator);
+  void Print(std::ostream& os) const;
+  void PreSerialize() const;
 
 protected:
   /**
@@ -496,14 +496,14 @@ protected:
    *
    * \param msgType message type
    */
-  void SerializeUlCcchMessage (int msgType) const;
+  void SerializeUlCcchMessage(int msgType) const;
   /**
    * Deserialize DL CCCH message function
    *
    * \param bIterator buffer iterator
    * \returns buffer iterator
    */
-  Buffer::Iterator DeserializeUlCcchMessage (Buffer::Iterator bIterator);
+  Buffer::Iterator DeserializeUlCcchMessage(Buffer::Iterator bIterator);
 };
 
 /**
@@ -513,13 +513,13 @@ protected:
 class RrcDlCcchMessage : public RrcAsn1Header
 {
 public:
-  RrcDlCcchMessage ();
-  ~RrcDlCcchMessage ();
+  RrcDlCcchMessage();
+  ~RrcDlCcchMessage();
 
   // Inherited from RrcAsn1Header
-  uint32_t Deserialize (Buffer::Iterator bIterator);
-  void Print (std::ostream& os) const;
-  void PreSerialize () const;
+  uint32_t Deserialize(Buffer::Iterator bIterator);
+  void Print(std::ostream& os) const;
+  void PreSerialize() const;
 
 protected:
   /**
@@ -527,14 +527,14 @@ protected:
    *
    * \param msgType message type
    */
-  void SerializeDlCcchMessage (int msgType) const;
+  void SerializeDlCcchMessage(int msgType) const;
   /**
    * Deserialize DL CCCH message function
    *
    * \param bIterator buffer iterator
    * \returns buffer iterator
    */
-  Buffer::Iterator DeserializeDlCcchMessage (Buffer::Iterator bIterator);
+  Buffer::Iterator DeserializeDlCcchMessage(Buffer::Iterator bIterator);
 };
 
 /**
@@ -543,42 +543,42 @@ protected:
 class RrcConnectionRequestHeader : public RrcUlCcchMessage
 {
 public:
-  RrcConnectionRequestHeader ();
-  ~RrcConnectionRequestHeader ();
+  RrcConnectionRequestHeader();
+  ~RrcConnectionRequestHeader();
 
   /**
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
   // Inherited from RrcAsn1Header
-  void PreSerialize () const;
-  uint32_t Deserialize (Buffer::Iterator bIterator);
-  void Print (std::ostream& os) const;
+  void PreSerialize() const;
+  uint32_t Deserialize(Buffer::Iterator bIterator);
+  void Print(std::ostream& os) const;
 
   /**
    * Receives a RrcConnectionRequest IE and stores the contents into the class attributes
    * @param msg The information element to parse
    */
-  void SetMessage (LteRrcSap::RrcConnectionRequest msg);
+  void SetMessage(LteRrcSap::RrcConnectionRequest msg);
 
   /**
    * Returns a RrcConnectionRequest IE from the values in the class attributes
    * @return A RrcConnectionRequest, as defined in LteRrcSap
    */
-  LteRrcSap::RrcConnectionRequest GetMessage () const;
+  LteRrcSap::RrcConnectionRequest GetMessage() const;
 
   /**
    * Get MMEC attribute
    * @return m_mmec attribute
    */
-  std::bitset<8> GetMmec () const;
+  std::bitset<8> GetMmec() const;
 
   /**
    * Get M-TMSI attribute
    * @return m_tmsi attribute
    */
-  std::bitset<32> GetMtmsi () const;
+  std::bitset<32> GetMtmsi() const;
 
 private:
   std::bitset<8> m_mmec;   ///< MMEC
@@ -606,67 +606,67 @@ private:
 class RrcConnectionSetupHeader : public RrcDlCcchMessage
 {
 public:
-  RrcConnectionSetupHeader ();
-  ~RrcConnectionSetupHeader ();
+  RrcConnectionSetupHeader();
+  ~RrcConnectionSetupHeader();
 
   // Inherited from RrcAsn1Header
-  void PreSerialize () const;
-  uint32_t Deserialize (Buffer::Iterator bIterator);
-  void Print (std::ostream& os) const;
+  void PreSerialize() const;
+  uint32_t Deserialize(Buffer::Iterator bIterator);
+  void Print(std::ostream& os) const;
 
   /**
    * Receives a RrcConnectionSetup IE and stores the contents into the class attributes
    * @param msg The information element to parse
    */
-  void SetMessage (LteRrcSap::RrcConnectionSetup msg);
+  void SetMessage(LteRrcSap::RrcConnectionSetup msg);
 
   /**
    * Returns a RrcConnectionSetup IE from the values in the class attributes
    * @return A RrcConnectionSetup, as defined in LteRrcSap
    */
-  LteRrcSap::RrcConnectionSetup GetMessage () const;
+  LteRrcSap::RrcConnectionSetup GetMessage() const;
 
   /**
    * Getter for m_rrcTransactionIdentifier
    * @return m_rrcTransactionIdentifier
    */
-  uint8_t GetRrcTransactionIdentifier () const;
+  uint8_t GetRrcTransactionIdentifier() const;
 
   /**
    * Getter for m_radioResourceConfigDedicated
    * @return m_radioResourceConfigDedicated
    */
-  LteRrcSap::RadioResourceConfigDedicated GetRadioResourceConfigDedicated () const;
+  LteRrcSap::RadioResourceConfigDedicated GetRadioResourceConfigDedicated() const;
 
   /**
    * Gets m_radioResourceConfigDedicated.havePhysicalConfigDedicated
    * @return m_radioResourceConfigDedicated.havePhysicalConfigDedicated
    */
-  bool HavePhysicalConfigDedicated () const;
+  bool HavePhysicalConfigDedicated() const;
 
   /**
    * Gets m_radioResourceConfigDedicated.physicalConfigDedicated
    * @return m_radioResourceConfigDedicated.physicalConfigDedicated
    */
-  LteRrcSap::PhysicalConfigDedicated GetPhysicalConfigDedicated () const;
+  LteRrcSap::PhysicalConfigDedicated GetPhysicalConfigDedicated() const;
 
   /**
    * Gets m_radioResourceConfigDedicated.srbToAddModList
    * @return m_radioResourceConfigDedicated.srbToAddModList
    */
-  std::list<LteRrcSap::SrbToAddMod> GetSrbToAddModList () const;
+  std::list<LteRrcSap::SrbToAddMod> GetSrbToAddModList() const;
 
   /**
    * Gets m_radioResourceConfigDedicated.drbToAddModList
    * @return m_radioResourceConfigDedicated.drbToAddModList
    */
-  std::list<LteRrcSap::DrbToAddMod> GetDrbToAddModList () const;
+  std::list<LteRrcSap::DrbToAddMod> GetDrbToAddModList() const;
 
   /**
    * Gets m_radioResourceConfigDedicated.drbToReleaseList
    * @return m_radioResourceConfigDedicated.drbToReleaseList
    */
-  std::list<uint8_t> GetDrbToReleaseList () const;
+  std::list<uint8_t> GetDrbToReleaseList() const;
 
 private:
   uint8_t m_rrcTransactionIdentifier; ///< RRC transaction identifier
@@ -680,31 +680,31 @@ private:
 class RrcConnectionSetupCompleteHeader : public RrcUlDcchMessage
 {
 public:
-  RrcConnectionSetupCompleteHeader ();
-  ~RrcConnectionSetupCompleteHeader ();
+  RrcConnectionSetupCompleteHeader();
+  ~RrcConnectionSetupCompleteHeader();
 
   // Inherited from RrcAsn1Header
-  void PreSerialize () const;
-  uint32_t Deserialize (Buffer::Iterator bIterator);
-  void Print (std::ostream& os) const;
+  void PreSerialize() const;
+  uint32_t Deserialize(Buffer::Iterator bIterator);
+  void Print(std::ostream& os) const;
 
   /**
    * Receives a RrcConnectionSetupCompleted IE and stores the contents into the class attributes
    * @param msg The information element to parse
    */
-  void SetMessage (LteRrcSap::RrcConnectionSetupCompleted msg);
+  void SetMessage(LteRrcSap::RrcConnectionSetupCompleted msg);
 
   /**
    * Returns a RrcConnectionSetupCompleted IE from the values in the class attributes
    * @return A RrcConnectionSetupCompleted, as defined in LteRrcSap
    */
-  LteRrcSap::RrcConnectionSetupCompleted GetMessage () const;
+  LteRrcSap::RrcConnectionSetupCompleted GetMessage() const;
 
   /**
    * Getter for m_rrcTransactionIdentifier
    * @return m_rrcTransactionIdentifier
    */
-  uint8_t GetRrcTransactionIdentifier () const;
+  uint8_t GetRrcTransactionIdentifier() const;
 
 private:
   uint8_t m_rrcTransactionIdentifier; ///< RRC transaction identifier
@@ -716,32 +716,32 @@ private:
 class RrcConnectionReconfigurationCompleteHeader : public RrcUlDcchMessage
 {
 public:
-  RrcConnectionReconfigurationCompleteHeader ();
-  ~RrcConnectionReconfigurationCompleteHeader ();
+  RrcConnectionReconfigurationCompleteHeader();
+  ~RrcConnectionReconfigurationCompleteHeader();
 
   // Inherited from RrcAsn1Header
-  void PreSerialize () const;
-  uint32_t Deserialize (Buffer::Iterator bIterator);
-  void Print (std::ostream& os) const;
+  void PreSerialize() const;
+  uint32_t Deserialize(Buffer::Iterator bIterator);
+  void Print(std::ostream& os) const;
 
   /**
    * Receives a RrcConnectionReconfigurationCompleted IE and stores the contents into the class
    * attributes
    * @param msg The information element to parse
    */
-  void SetMessage (LteRrcSap::RrcConnectionReconfigurationCompleted msg);
+  void SetMessage(LteRrcSap::RrcConnectionReconfigurationCompleted msg);
 
   /**
    * Returns a RrcConnectionReconfigurationCompleted IE from the values in the class attributes
    * @return A RrcConnectionReconfigurationCompleted, as defined in LteRrcSap
    */
-  LteRrcSap::RrcConnectionReconfigurationCompleted GetMessage () const;
+  LteRrcSap::RrcConnectionReconfigurationCompleted GetMessage() const;
 
   /**
    * Getter for m_rrcTransactionIdentifier
    * @return m_rrcTransactionIdentifier
    */
-  uint8_t GetRrcTransactionIdentifier () const;
+  uint8_t GetRrcTransactionIdentifier() const;
 
 private:
   uint8_t m_rrcTransactionIdentifier; ///< RRC transaction identifier
@@ -753,115 +753,115 @@ private:
 class RrcConnectionReconfigurationHeader : public RrcDlDcchMessage
 {
 public:
-  RrcConnectionReconfigurationHeader ();
-  ~RrcConnectionReconfigurationHeader ();
+  RrcConnectionReconfigurationHeader();
+  ~RrcConnectionReconfigurationHeader();
 
   // Inherited from RrcAsn1Header
-  void PreSerialize () const;
-  uint32_t Deserialize (Buffer::Iterator bIterator);
-  void Print (std::ostream& os) const;
+  void PreSerialize() const;
+  uint32_t Deserialize(Buffer::Iterator bIterator);
+  void Print(std::ostream& os) const;
 
   /**
    * Receives a RrcConnectionReconfiguration IE and stores the contents into the class attributes
    * @param msg The information element to parse
    */
-  void SetMessage (LteRrcSap::RrcConnectionReconfiguration msg);
+  void SetMessage(LteRrcSap::RrcConnectionReconfiguration msg);
 
   /**
    * Returns a RrcConnectionReconfiguration IE from the values in the class attributes
    * @return A RrcConnectionReconfiguration, as defined in LteRrcSap
    */
-  LteRrcSap::RrcConnectionReconfiguration GetMessage () const;
+  LteRrcSap::RrcConnectionReconfiguration GetMessage() const;
 
   /**
    * Getter for m_haveMeasConfig
    * @return m_haveMeasConfig
    */
-  bool GetHaveMeasConfig ();
+  bool GetHaveMeasConfig();
 
   /**
    * Getter for m_measConfig
    * @return m_measConfig
    */
-  LteRrcSap::MeasConfig GetMeasConfig ();
+  LteRrcSap::MeasConfig GetMeasConfig();
 
   /**
    * Getter for m_haveMobilityControlInfo
    * @return m_haveMobilityControlInfo
    */
-  bool GetHaveMobilityControlInfo ();
+  bool GetHaveMobilityControlInfo();
 
   /**
    * Getter for m_mobilityControlInfo
    * @return m_mobilityControlInfo
    */
-  LteRrcSap::MobilityControlInfo GetMobilityControlInfo ();
+  LteRrcSap::MobilityControlInfo GetMobilityControlInfo();
 
   /**
    * Getter for m_haveRadioResourceConfigDedicated
    * @return m_haveRadioResourceConfigDedicated
    */
-  bool GetHaveRadioResourceConfigDedicated ();
+  bool GetHaveRadioResourceConfigDedicated();
 
   /**
    * Getter for m_radioResourceConfigDedicated
    * @return m_radioResourceConfigDedicated
    */
-  LteRrcSap::RadioResourceConfigDedicated GetRadioResourceConfigDedicated ();
+  LteRrcSap::RadioResourceConfigDedicated GetRadioResourceConfigDedicated();
 
   /**
    * Getter for m_rrcTransactionIdentifier
    * @return m_rrcTransactionIdentifier
    */
-  uint8_t GetRrcTransactionIdentifier () const;
+  uint8_t GetRrcTransactionIdentifier() const;
 
   /**
    * Getter for m_radioResourceConfigDedicated
    * @return m_radioResourceConfigDedicated
    */
-  LteRrcSap::RadioResourceConfigDedicated GetRadioResourceConfigDedicated () const;
+  LteRrcSap::RadioResourceConfigDedicated GetRadioResourceConfigDedicated() const;
 
   /**
    * Getter for m_haveNonCriticalExtension
    * @return m_haveNonCriticalExtension
    */
-  bool GetHaveNonCriticalExtensionConfig ();
+  bool GetHaveNonCriticalExtensionConfig();
 
   /**
    * Getter for m_nonCriticalExtension
    * @return m_nonCriticalExtension
    */
-  LteRrcSap::NonCriticalExtensionConfiguration GetNonCriticalExtensionConfig ();
+  LteRrcSap::NonCriticalExtensionConfiguration GetNonCriticalExtensionConfig();
 
   /**
    * Gets m_radioResourceConfigDedicated.havePhysicalConfigDedicated
    * @return m_radioResourceConfigDedicated.havePhysicalConfigDedicated
    */
-  bool HavePhysicalConfigDedicated () const;
+  bool HavePhysicalConfigDedicated() const;
 
   /**
    * Gets m_radioResourceConfigDedicated.physicalConfigDedicated
    * @return m_radioResourceConfigDedicated.physicalConfigDedicated
    */
-  LteRrcSap::PhysicalConfigDedicated GetPhysicalConfigDedicated () const;
+  LteRrcSap::PhysicalConfigDedicated GetPhysicalConfigDedicated() const;
 
   /**
    * Gets m_radioResourceConfigDedicated.srbToAddModList
    * @return m_radioResourceConfigDedicated.srbToAddModList
    */
-  std::list<LteRrcSap::SrbToAddMod> GetSrbToAddModList () const;
+  std::list<LteRrcSap::SrbToAddMod> GetSrbToAddModList() const;
 
   /**
    * Gets m_radioResourceConfigDedicated.drbToAddModList
    * @return m_radioResourceConfigDedicated.drbToAddModList
    */
-  std::list<LteRrcSap::DrbToAddMod> GetDrbToAddModList () const;
+  std::list<LteRrcSap::DrbToAddMod> GetDrbToAddModList() const;
 
   /**
    * Gets m_radioResourceConfigDedicated.drbToReleaseList
    * @return m_radioResourceConfigDedicated.drbToReleaseList
    */
-  std::list<uint8_t> GetDrbToReleaseList () const;
+  std::list<uint8_t> GetDrbToReleaseList() const;
 
 private:
   uint8_t m_rrcTransactionIdentifier;                   ///< RRC transaction identifier
@@ -883,30 +883,30 @@ private:
 class HandoverPreparationInfoHeader : public RrcAsn1Header
 {
 public:
-  HandoverPreparationInfoHeader ();
+  HandoverPreparationInfoHeader();
 
   // Inherited from RrcAsn1Header
-  void PreSerialize () const;
-  uint32_t Deserialize (Buffer::Iterator bIterator);
-  void Print (std::ostream& os) const;
+  void PreSerialize() const;
+  uint32_t Deserialize(Buffer::Iterator bIterator);
+  void Print(std::ostream& os) const;
 
   /**
    * Receives a HandoverPreparationInfo IE and stores the contents into the class attributes
    * @param msg The information element to parse
    */
-  void SetMessage (LteRrcSap::HandoverPreparationInfo msg);
+  void SetMessage(LteRrcSap::HandoverPreparationInfo msg);
 
   /**
    * Returns a HandoverPreparationInfo IE from the values in the class attributes
    * @return A HandoverPreparationInfo, as defined in LteRrcSap
    */
-  LteRrcSap::HandoverPreparationInfo GetMessage () const;
+  LteRrcSap::HandoverPreparationInfo GetMessage() const;
 
   /**
    * Getter for m_asConfig
    * @return m_asConfig
    */
-  LteRrcSap::AsConfig GetAsConfig () const;
+  LteRrcSap::AsConfig GetAsConfig() const;
 
 private:
   LteRrcSap::AsConfig m_asConfig; ///< AS config
@@ -918,38 +918,38 @@ private:
 class RrcConnectionReestablishmentRequestHeader : public RrcUlCcchMessage
 {
 public:
-  RrcConnectionReestablishmentRequestHeader ();
-  ~RrcConnectionReestablishmentRequestHeader ();
+  RrcConnectionReestablishmentRequestHeader();
+  ~RrcConnectionReestablishmentRequestHeader();
 
   // Inherited from RrcAsn1Header
-  void PreSerialize () const;
-  uint32_t Deserialize (Buffer::Iterator bIterator);
-  void Print (std::ostream& os) const;
+  void PreSerialize() const;
+  uint32_t Deserialize(Buffer::Iterator bIterator);
+  void Print(std::ostream& os) const;
 
   /**
    * Receives a RrcConnectionReestablishmentRequest IE and stores the contents into the class
    * attributes
    * @param msg The information element to parse
    */
-  void SetMessage (LteRrcSap::RrcConnectionReestablishmentRequest msg);
+  void SetMessage(LteRrcSap::RrcConnectionReestablishmentRequest msg);
 
   /**
    * Returns a RrcConnectionReestablishmentRequest IE from the values in the class attributes
    * @return A RrcConnectionReestablishmentRequest, as defined in LteRrcSap
    */
-  LteRrcSap::RrcConnectionReestablishmentRequest GetMessage () const;
+  LteRrcSap::RrcConnectionReestablishmentRequest GetMessage() const;
 
   /**
    * Getter for m_ueIdentity
    * @return m_ueIdentity
    */
-  LteRrcSap::ReestabUeIdentity GetUeIdentity () const;
+  LteRrcSap::ReestabUeIdentity GetUeIdentity() const;
 
   /**
    * Getter for m_reestablishmentCause
    * @return m_reestablishmentCause
    */
-  LteRrcSap::ReestablishmentCause GetReestablishmentCause () const;
+  LteRrcSap::ReestablishmentCause GetReestablishmentCause() const;
 
 private:
   LteRrcSap::ReestabUeIdentity m_ueIdentity;              ///< UE identity
@@ -962,37 +962,37 @@ private:
 class RrcConnectionReestablishmentHeader : public RrcDlCcchMessage
 {
 public:
-  RrcConnectionReestablishmentHeader ();
-  ~RrcConnectionReestablishmentHeader ();
+  RrcConnectionReestablishmentHeader();
+  ~RrcConnectionReestablishmentHeader();
 
   // Inherited from RrcAsn1Header
-  void PreSerialize () const;
-  uint32_t Deserialize (Buffer::Iterator bIterator);
-  void Print (std::ostream& os) const;
+  void PreSerialize() const;
+  uint32_t Deserialize(Buffer::Iterator bIterator);
+  void Print(std::ostream& os) const;
 
   /**
    * Receives a RrcConnectionReestablishment IE and stores the contents into the class attributes
    * @param msg The information element to parse
    */
-  void SetMessage (LteRrcSap::RrcConnectionReestablishment msg);
+  void SetMessage(LteRrcSap::RrcConnectionReestablishment msg);
 
   /**
    * Returns a RrcConnectionReestablishment IE from the values in the class attributes
    * @return A RrcConnectionReestablishment, as defined in LteRrcSap
    */
-  LteRrcSap::RrcConnectionReestablishment GetMessage () const;
+  LteRrcSap::RrcConnectionReestablishment GetMessage() const;
 
   /**
    * Getter for m_rrcTransactionIdentifier attribute
    * @return m_rrcTransactionIdentifier
    */
-  uint8_t GetRrcTransactionIdentifier () const;
+  uint8_t GetRrcTransactionIdentifier() const;
 
   /**
    * Getter for m_radioResourceConfigDedicated attribute
    * @return m_radioResourceConfigDedicated
    */
-  LteRrcSap::RadioResourceConfigDedicated GetRadioResourceConfigDedicated () const;
+  LteRrcSap::RadioResourceConfigDedicated GetRadioResourceConfigDedicated() const;
 
 private:
   uint8_t m_rrcTransactionIdentifier; ///< RRC transaction identifier
@@ -1006,31 +1006,31 @@ private:
 class RrcConnectionReestablishmentCompleteHeader : public RrcUlDcchMessage
 {
 public:
-  RrcConnectionReestablishmentCompleteHeader ();
+  RrcConnectionReestablishmentCompleteHeader();
 
   // Inherited from RrcAsn1Header
-  void PreSerialize () const;
-  uint32_t Deserialize (Buffer::Iterator bIterator);
-  void Print (std::ostream& os) const;
+  void PreSerialize() const;
+  uint32_t Deserialize(Buffer::Iterator bIterator);
+  void Print(std::ostream& os) const;
 
   /**
    * Receives a RrcConnectionReestablishmentComplete IE and stores the contents into the class
    * attributes
    * @param msg The information element to parse
    */
-  void SetMessage (LteRrcSap::RrcConnectionReestablishmentComplete msg);
+  void SetMessage(LteRrcSap::RrcConnectionReestablishmentComplete msg);
 
   /**
    * Returns a RrcConnectionReestablishmentComplete IE from the values in the class attributes
    * @return A RrcConnectionReestablishmentComplete, as defined in LteRrcSap
    */
-  LteRrcSap::RrcConnectionReestablishmentComplete GetMessage () const;
+  LteRrcSap::RrcConnectionReestablishmentComplete GetMessage() const;
 
   /**
    * Getter for m_rrcTransactionIdentifier attribute
    * @return m_rrcTransactionIdentifier
    */
-  uint8_t GetRrcTransactionIdentifier () const;
+  uint8_t GetRrcTransactionIdentifier() const;
 
 private:
   uint8_t m_rrcTransactionIdentifier; ///< RRC transaction identifier
@@ -1042,26 +1042,26 @@ private:
 class RrcConnectionReestablishmentRejectHeader : public RrcDlCcchMessage
 {
 public:
-  RrcConnectionReestablishmentRejectHeader ();
-  ~RrcConnectionReestablishmentRejectHeader ();
+  RrcConnectionReestablishmentRejectHeader();
+  ~RrcConnectionReestablishmentRejectHeader();
 
   // Inherited from RrcAsn1Header
-  void PreSerialize () const;
-  uint32_t Deserialize (Buffer::Iterator bIterator);
-  void Print (std::ostream& os) const;
+  void PreSerialize() const;
+  uint32_t Deserialize(Buffer::Iterator bIterator);
+  void Print(std::ostream& os) const;
 
   /**
    * Receives a RrcConnectionReestablishmentReject IE and stores the contents into the class
    * attributes
    * @param msg The information element to parse
    */
-  void SetMessage (LteRrcSap::RrcConnectionReestablishmentReject msg);
+  void SetMessage(LteRrcSap::RrcConnectionReestablishmentReject msg);
 
   /**
    * Returns a RrcConnectionReestablishmentReject IE from the values in the class attributes
    * @return A RrcConnectionReestablishmentReject, as defined in LteRrcSap
    */
-  LteRrcSap::RrcConnectionReestablishmentReject GetMessage () const;
+  LteRrcSap::RrcConnectionReestablishmentReject GetMessage() const;
 
 private:
   LteRrcSap::RrcConnectionReestablishmentReject
@@ -1074,25 +1074,25 @@ private:
 class RrcConnectionReleaseHeader : public RrcDlDcchMessage
 {
 public:
-  RrcConnectionReleaseHeader ();
-  ~RrcConnectionReleaseHeader ();
+  RrcConnectionReleaseHeader();
+  ~RrcConnectionReleaseHeader();
 
   // Inherited from RrcAsn1Header
-  void PreSerialize () const;
-  uint32_t Deserialize (Buffer::Iterator bIterator);
-  void Print (std::ostream& os) const;
+  void PreSerialize() const;
+  uint32_t Deserialize(Buffer::Iterator bIterator);
+  void Print(std::ostream& os) const;
 
   /**
    * Receives a RrcConnectionRelease IE and stores the contents into the class attributes
    * @param msg The information element to parse
    */
-  void SetMessage (LteRrcSap::RrcConnectionRelease msg);
+  void SetMessage(LteRrcSap::RrcConnectionRelease msg);
 
   /**
    * Returns a RrcConnectionRelease IE from the values in the class attributes
    * @return A RrcConnectionRelease, as defined in LteRrcSap
    */
-  LteRrcSap::RrcConnectionRelease GetMessage () const;
+  LteRrcSap::RrcConnectionRelease GetMessage() const;
 
 private:
   LteRrcSap::RrcConnectionRelease m_rrcConnectionRelease; ///< RRC connection release
@@ -1104,25 +1104,25 @@ private:
 class RrcConnectionRejectHeader : public RrcDlCcchMessage
 {
 public:
-  RrcConnectionRejectHeader ();
-  ~RrcConnectionRejectHeader ();
+  RrcConnectionRejectHeader();
+  ~RrcConnectionRejectHeader();
 
   // Inherited from RrcAsn1Header
-  void PreSerialize () const;
-  uint32_t Deserialize (Buffer::Iterator bIterator);
-  void Print (std::ostream& os) const;
+  void PreSerialize() const;
+  uint32_t Deserialize(Buffer::Iterator bIterator);
+  void Print(std::ostream& os) const;
 
   /**
    * Receives a RrcConnectionReject IE and stores the contents into the class attributes
    * @param msg The information element to parse
    */
-  void SetMessage (LteRrcSap::RrcConnectionReject msg);
+  void SetMessage(LteRrcSap::RrcConnectionReject msg);
 
   /**
    * Returns a RrcConnectionReject IE from the values in the class attributes
    * @return A RrcConnectionReject, as defined in LteRrcSap
    */
-  LteRrcSap::RrcConnectionReject GetMessage () const;
+  LteRrcSap::RrcConnectionReject GetMessage() const;
 
 private:
   LteRrcSap::RrcConnectionReject m_rrcConnectionReject; ///< RRC connection reject
@@ -1134,25 +1134,25 @@ private:
 class MeasurementReportHeader : public RrcUlDcchMessage
 {
 public:
-  MeasurementReportHeader ();
-  ~MeasurementReportHeader ();
+  MeasurementReportHeader();
+  ~MeasurementReportHeader();
 
   // Inherited from RrcAsn1Header
-  void PreSerialize () const;
-  uint32_t Deserialize (Buffer::Iterator bIterator);
-  void Print (std::ostream& os) const;
+  void PreSerialize() const;
+  uint32_t Deserialize(Buffer::Iterator bIterator);
+  void Print(std::ostream& os) const;
 
   /**
    * Receives a MeasurementReport IE and stores the contents into the class attributes
    * @param msg The information element to parse
    */
-  void SetMessage (LteRrcSap::MeasurementReport msg);
+  void SetMessage(LteRrcSap::MeasurementReport msg);
 
   /**
    * Returns a MeasurementReport IE from the values in the class attributes
    * @return A MeasurementReport, as defined in LteRrcSap
    */
-  LteRrcSap::MeasurementReport GetMessage () const;
+  LteRrcSap::MeasurementReport GetMessage() const;
 
 private:
   LteRrcSap::MeasurementReport m_measurementReport; ///< measurement report

@@ -53,14 +53,14 @@ public:
    * \brief Get the type ID.
    * \return the object TypeId.
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
-  OrbisTopologyReader ();
-  virtual ~OrbisTopologyReader ();
+  OrbisTopologyReader();
+  virtual ~OrbisTopologyReader();
 
   // Delete copy constructor and assignment operator to avoid misuse
-  OrbisTopologyReader (const OrbisTopologyReader&) = delete;
-  OrbisTopologyReader& operator= (const OrbisTopologyReader&) = delete;
+  OrbisTopologyReader(const OrbisTopologyReader&) = delete;
+  OrbisTopologyReader& operator=(const OrbisTopologyReader&) = delete;
 
   /**
    * \brief Main topology reading function.
@@ -72,7 +72,7 @@ public:
    *
    * \return The container of the nodes created (or empty container if there was an error)
    */
-  virtual NodeContainer Read (void);
+  virtual NodeContainer Read(void);
 
   // end class OrbisTopologyReader
 };

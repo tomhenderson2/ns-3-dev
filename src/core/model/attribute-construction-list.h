@@ -55,7 +55,7 @@ public:
   typedef std::list<struct Item>::const_iterator CIterator;
 
   /** Constructor */
-  AttributeConstructionList ();
+  AttributeConstructionList();
 
   /**
    * Add an Attribute to the list.
@@ -64,7 +64,7 @@ public:
    * \param [in] checker The checker to use for this Attribute.
    * \param [in] value The AttributeValue to add.
    */
-  void Add (std::string name, Ptr<const AttributeChecker> checker, Ptr<AttributeValue> value);
+  void Add(std::string name, Ptr<const AttributeChecker> checker, Ptr<AttributeValue> value);
 
   /**
    * Find an Attribute in the list from its AttributeChecker.
@@ -73,12 +73,12 @@ public:
    *             AttributeChecker from TypeId::AttributeInformation.
    * \returns The AttributeValue.
    */
-  Ptr<AttributeValue> Find (Ptr<const AttributeChecker> checker) const;
+  Ptr<AttributeValue> Find(Ptr<const AttributeChecker> checker) const;
 
   /** \returns The first item in the list */
-  CIterator Begin (void) const;
+  CIterator Begin(void) const;
   /** \returns The end of the list (iterator to one past the last). */
-  CIterator End (void) const;
+  CIterator End(void) const;
 
 private:
   /** The list of Items */

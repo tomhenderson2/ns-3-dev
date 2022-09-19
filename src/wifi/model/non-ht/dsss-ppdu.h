@@ -53,45 +53,45 @@ public:
   class DsssSigHeader : public Header
   {
   public:
-    DsssSigHeader ();
-    virtual ~DsssSigHeader ();
+    DsssSigHeader();
+    virtual ~DsssSigHeader();
 
     /**
      * \brief Get the type ID.
      * \return the object TypeId
      */
-    static TypeId GetTypeId (void);
+    static TypeId GetTypeId(void);
 
-    TypeId GetInstanceTypeId (void) const override;
-    void Print (std::ostream& os) const override;
-    uint32_t GetSerializedSize (void) const override;
-    void Serialize (Buffer::Iterator start) const override;
-    uint32_t Deserialize (Buffer::Iterator start) override;
+    TypeId GetInstanceTypeId(void) const override;
+    void Print(std::ostream& os) const override;
+    uint32_t GetSerializedSize(void) const override;
+    void Serialize(Buffer::Iterator start) const override;
+    uint32_t Deserialize(Buffer::Iterator start) override;
 
     /**
      * Fill the RATE field of L-SIG (in bit/s).
      *
      * \param rate the RATE field of L-SIG expressed in bit/s
      */
-    void SetRate (uint64_t rate);
+    void SetRate(uint64_t rate);
     /**
      * Return the RATE field of L-SIG (in bit/s).
      *
      * \return the RATE field of L-SIG expressed in bit/s
      */
-    uint64_t GetRate (void) const;
+    uint64_t GetRate(void) const;
     /**
      * Fill the LENGTH field of L-SIG (in bytes).
      *
      * \param length the LENGTH field of L-SIG expressed in bytes
      */
-    void SetLength (uint16_t length);
+    void SetLength(uint16_t length);
     /**
      * Return the LENGTH field of L-SIG (in bytes).
      *
      * \return the LENGTH field of L-SIG expressed in bytes
      */
-    uint16_t GetLength (void) const;
+    uint16_t GetLength(void) const;
 
   private:
     uint8_t m_rate;    ///< RATE field
@@ -107,21 +107,21 @@ public:
    * \param ppduDuration the transmission duration of this PPDU
    * \param uid the unique ID of this PPDU
    */
-  DsssPpdu (Ptr<const WifiPsdu> psdu,
-            const WifiTxVector& txVector,
-            uint16_t txCenterFreq,
-            Time ppduDuration,
-            uint64_t uid);
+  DsssPpdu(Ptr<const WifiPsdu> psdu,
+           const WifiTxVector& txVector,
+           uint16_t txCenterFreq,
+           Time ppduDuration,
+           uint64_t uid);
   /**
    * Destructor for DsssPpdu.
    */
-  virtual ~DsssPpdu ();
+  virtual ~DsssPpdu();
 
-  Time GetTxDuration (void) const override;
-  Ptr<WifiPpdu> Copy (void) const override;
+  Time GetTxDuration(void) const override;
+  Ptr<WifiPpdu> Copy(void) const override;
 
 private:
-  WifiTxVector DoGetTxVector (void) const override;
+  WifiTxVector DoGetTxVector(void) const override;
 
   DsssSigHeader m_dsssSig; //!< the DSSS SIG PHY header
 };                         // class DsssPpdu

@@ -29,7 +29,7 @@
 namespace ns3
 {
 
-NS_LOG_COMPONENT_DEFINE ("GlobalRouteManager");
+NS_LOG_COMPONENT_DEFINE("GlobalRouteManager");
 
 // ---------------------------------------------------------------------------
 //
@@ -37,31 +37,27 @@ NS_LOG_COMPONENT_DEFINE ("GlobalRouteManager");
 //
 // ---------------------------------------------------------------------------
 
-void
-GlobalRouteManager::DeleteGlobalRoutes ()
+void GlobalRouteManager::DeleteGlobalRoutes()
 {
-  NS_LOG_FUNCTION_NOARGS ();
-  SimulationSingleton<GlobalRouteManagerImpl>::Get ()->DeleteGlobalRoutes ();
+  NS_LOG_FUNCTION_NOARGS();
+  SimulationSingleton<GlobalRouteManagerImpl>::Get()->DeleteGlobalRoutes();
 }
 
-void
-GlobalRouteManager::BuildGlobalRoutingDatabase (void)
+void GlobalRouteManager::BuildGlobalRoutingDatabase(void)
 {
-  NS_LOG_FUNCTION_NOARGS ();
-  SimulationSingleton<GlobalRouteManagerImpl>::Get ()->BuildGlobalRoutingDatabase ();
+  NS_LOG_FUNCTION_NOARGS();
+  SimulationSingleton<GlobalRouteManagerImpl>::Get()->BuildGlobalRoutingDatabase();
 }
 
-void
-GlobalRouteManager::InitializeRoutes (void)
+void GlobalRouteManager::InitializeRoutes(void)
 {
-  NS_LOG_FUNCTION_NOARGS ();
-  SimulationSingleton<GlobalRouteManagerImpl>::Get ()->InitializeRoutes ();
+  NS_LOG_FUNCTION_NOARGS();
+  SimulationSingleton<GlobalRouteManagerImpl>::Get()->InitializeRoutes();
 }
 
-uint32_t
-GlobalRouteManager::AllocateRouterId (void)
+uint32_t GlobalRouteManager::AllocateRouterId(void)
 {
-  NS_LOG_FUNCTION_NOARGS ();
+  NS_LOG_FUNCTION_NOARGS();
   static uint32_t routerId = 0;
   return routerId++;
 }

@@ -29,32 +29,30 @@
 namespace ns3
 {
 
-NS_LOG_COMPONENT_DEFINE ("EpcHelper");
+NS_LOG_COMPONENT_DEFINE("EpcHelper");
 
-NS_OBJECT_ENSURE_REGISTERED (EpcHelper);
+NS_OBJECT_ENSURE_REGISTERED(EpcHelper);
 
-EpcHelper::EpcHelper ()
+EpcHelper::EpcHelper()
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
 }
 
-EpcHelper::~EpcHelper ()
+EpcHelper::~EpcHelper()
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
 }
 
-TypeId
-EpcHelper::GetTypeId (void)
+TypeId EpcHelper::GetTypeId(void)
 {
-  static TypeId tid = TypeId ("ns3::EpcHelper").SetParent<Object> ().SetGroupName ("Lte");
+  static TypeId tid = TypeId("ns3::EpcHelper").SetParent<Object>().SetGroupName("Lte");
   return tid;
 }
 
-void
-EpcHelper::DoDispose ()
+void EpcHelper::DoDispose()
 {
-  NS_LOG_FUNCTION (this);
-  Object::DoDispose ();
+  NS_LOG_FUNCTION(this);
+  Object::DoDispose();
 }
 
 } // namespace ns3

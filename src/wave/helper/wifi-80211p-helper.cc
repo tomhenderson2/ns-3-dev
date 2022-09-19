@@ -33,70 +33,66 @@
 namespace ns3
 {
 
-Wifi80211pHelper::Wifi80211pHelper ()
+Wifi80211pHelper::Wifi80211pHelper()
 {
 }
 
-Wifi80211pHelper::~Wifi80211pHelper ()
+Wifi80211pHelper::~Wifi80211pHelper()
 {
 }
 
-Wifi80211pHelper
-Wifi80211pHelper::Default (void)
+Wifi80211pHelper Wifi80211pHelper::Default(void)
 {
   Wifi80211pHelper helper;
-  helper.SetStandard (WIFI_STANDARD_80211p);
-  helper.SetRemoteStationManager ("ns3::ConstantRateWifiManager",
-                                  "DataMode",
-                                  StringValue ("OfdmRate6MbpsBW10MHz"),
-                                  "ControlMode",
-                                  StringValue ("OfdmRate6MbpsBW10MHz"),
-                                  "NonUnicastMode",
-                                  StringValue ("OfdmRate6MbpsBW10MHz"));
+  helper.SetStandard(WIFI_STANDARD_80211p);
+  helper.SetRemoteStationManager("ns3::ConstantRateWifiManager",
+                                 "DataMode",
+                                 StringValue("OfdmRate6MbpsBW10MHz"),
+                                 "ControlMode",
+                                 StringValue("OfdmRate6MbpsBW10MHz"),
+                                 "NonUnicastMode",
+                                 StringValue("OfdmRate6MbpsBW10MHz"));
   return helper;
 }
 
-void
-Wifi80211pHelper::SetStandard (enum WifiStandard standard)
+void Wifi80211pHelper::SetStandard(enum WifiStandard standard)
 {
   if (standard == WIFI_STANDARD_80211p)
-    {
-      WifiHelper::SetStandard (standard);
-    }
+  {
+    WifiHelper::SetStandard(standard);
+  }
   else
-    {
-      NS_FATAL_ERROR ("wrong standard selected!");
-    }
+  {
+    NS_FATAL_ERROR("wrong standard selected!");
+  }
 }
 
-void
-Wifi80211pHelper::EnableLogComponents (void)
+void Wifi80211pHelper::EnableLogComponents(void)
 {
-  WifiHelper::EnableLogComponents ();
+  WifiHelper::EnableLogComponents();
 
-  LogComponentEnable ("OcbWifiMac", LOG_LEVEL_ALL);
-  LogComponentEnable ("VendorSpecificAction", LOG_LEVEL_ALL);
+  LogComponentEnable("OcbWifiMac", LOG_LEVEL_ALL);
+  LogComponentEnable("VendorSpecificAction", LOG_LEVEL_ALL);
 }
 
-NetDeviceContainer
-Wifi80211pHelper::Install (const WifiPhyHelper& phyHelper,
-                           const WifiMacHelper& macHelper,
-                           NodeContainer c) const
+NetDeviceContainer Wifi80211pHelper::Install(const WifiPhyHelper& phyHelper,
+                                             const WifiMacHelper& macHelper,
+                                             NodeContainer c) const
 {
-  [[maybe_unused]] const QosWaveMacHelper* qosMac
-      = dynamic_cast<const QosWaveMacHelper*> (&macHelper);
+  [[maybe_unused]] const QosWaveMacHelper* qosMac =
+      dynamic_cast<const QosWaveMacHelper*>(&macHelper);
   if (qosMac == 0)
+  {
+    [[maybe_unused]] const NqosWaveMacHelper* nqosMac =
+        dynamic_cast<const NqosWaveMacHelper*>(&macHelper);
+    if (nqosMac == 0)
     {
-      [[maybe_unused]] const NqosWaveMacHelper* nqosMac
-          = dynamic_cast<const NqosWaveMacHelper*> (&macHelper);
-      if (nqosMac == 0)
-        {
-          NS_FATAL_ERROR ("the macHelper should be either QosWaveMacHelper or NqosWaveMacHelper"
-                          ", or should be the subclass of QosWaveMacHelper or NqosWaveMacHelper");
-        }
+      NS_FATAL_ERROR("the macHelper should be either QosWaveMacHelper or NqosWaveMacHelper"
+                     ", or should be the subclass of QosWaveMacHelper or NqosWaveMacHelper");
     }
+  }
 
-  return WifiHelper::Install (phyHelper, macHelper, c);
+  return WifiHelper::Install(phyHelper, macHelper, c);
 }
 
 } // namespace ns3

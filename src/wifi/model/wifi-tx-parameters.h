@@ -47,30 +47,30 @@ struct WifiAcknowledgment;
 class WifiTxParameters
 {
 public:
-  WifiTxParameters ();
+  WifiTxParameters();
   /**
    * Copy constructor.
    *
    * \param txParams the WifiTxParameters to copy
    */
-  WifiTxParameters (const WifiTxParameters& txParams);
+  WifiTxParameters(const WifiTxParameters& txParams);
 
   /**
    * Copy assignment operator.
    * \param txParams the TX parameters to assign to this object
    * \return the reference to this object
    */
-  WifiTxParameters& operator= (const WifiTxParameters& txParams);
+  WifiTxParameters& operator=(const WifiTxParameters& txParams);
 
   WifiTxVector m_txVector;                              //!< TXVECTOR of the frame being prepared
   std::unique_ptr<WifiProtection> m_protection;         //!< protection method
   std::unique_ptr<WifiAcknowledgment> m_acknowledgment; //!< acknowledgment method
-  Time m_txDuration{ Time::Min () };                    //!< TX duration of the frame
+  Time m_txDuration{Time::Min()};                       //!< TX duration of the frame
 
   /**
    * Reset the TX parameters.
    */
-  void Clear (void);
+  void Clear(void);
 
   /**
    * Record that an MPDU is being added to the current frame. If an MPDU addressed
@@ -78,7 +78,7 @@ public:
    *
    * \param mpdu the MPDU being added
    */
-  void AddMpdu (Ptr<const WifiMacQueueItem> mpdu);
+  void AddMpdu(Ptr<const WifiMacQueueItem> mpdu);
 
   /**
    * Record that an MSDU is being aggregated to the last MPDU added to the frame
@@ -86,7 +86,7 @@ public:
    *
    * \param msdu the MSDU being aggregated
    */
-  void AggregateMsdu (Ptr<const WifiMacQueueItem> msdu);
+  void AggregateMsdu(Ptr<const WifiMacQueueItem> msdu);
 
   /**
    * Get the size in bytes of the frame in case the given MPDU is added.
@@ -94,7 +94,7 @@ public:
    * \param mpdu the given MPDU
    * \return the size in bytes of the frame in case the given MPDU is added
    */
-  uint32_t GetSizeIfAddMpdu (Ptr<const WifiMacQueueItem> mpdu) const;
+  uint32_t GetSizeIfAddMpdu(Ptr<const WifiMacQueueItem> mpdu) const;
 
   /**
    * Get the size in bytes of the frame in case the given MSDU is aggregated.
@@ -103,7 +103,7 @@ public:
    * \return a pair (size in bytes of the current A-MSDU, size in bytes of the frame)
              in case the given MSDU is aggregated
    */
-  std::pair<uint32_t, uint32_t> GetSizeIfAggregateMsdu (Ptr<const WifiMacQueueItem> msdu) const;
+  std::pair<uint32_t, uint32_t> GetSizeIfAggregateMsdu(Ptr<const WifiMacQueueItem> msdu) const;
 
   /**
    * Get the size in bytes of the (A-)MPDU addressed to the given receiver.
@@ -111,7 +111,7 @@ public:
    * \param receiver the MAC address of the given receiver
    * \return the size in bytes of the (A-)MPDU addressed to the given receiver
    */
-  uint32_t GetSize (Mac48Address receiver) const;
+  uint32_t GetSize(Mac48Address receiver) const;
 
   /// information about the frame being prepared for a specific receiver
   struct PsduInfo
@@ -132,7 +132,7 @@ public:
    * \param receiver the MAC address of the receiver
    * \return a pointer to an entry in the PSDU information map or a null pointer
    */
-  const PsduInfo* GetPsduInfo (Mac48Address receiver) const;
+  const PsduInfo* GetPsduInfo(Mac48Address receiver) const;
 
   /// Map containing information about the PSDUs addressed to every receiver
   typedef std::map<Mac48Address, PsduInfo> PsduInfoMap;
@@ -142,13 +142,13 @@ public:
    *
    * \return a const reference to the map containing information about PSDUs
    */
-  const PsduInfoMap& GetPsduInfoMap (void) const;
+  const PsduInfoMap& GetPsduInfoMap(void) const;
 
   /**
    * \brief Print the object contents.
    * \param os output stream in which the data should be printed.
    */
-  void Print (std::ostream& os) const;
+  void Print(std::ostream& os) const;
 
 private:
   PsduInfoMap m_info; //!< information about the frame being prepared. Handles
@@ -162,7 +162,7 @@ private:
  * \param txParams the TX parameters
  * \returns a reference to the stream
  */
-std::ostream& operator<< (std::ostream& os, const WifiTxParameters* txParams);
+std::ostream& operator<<(std::ostream& os, const WifiTxParameters* txParams);
 
 } // namespace ns3
 

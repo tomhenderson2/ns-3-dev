@@ -44,7 +44,7 @@ public:
    * Constructs a file helper that will create a space separated file
    * named "file-helper.txt" unless it is later configured otherwise.
    */
-  FileHelper ();
+  FileHelper();
 
   /**
    * \param outputFileNameWithoutExtension name of output file to
@@ -56,10 +56,10 @@ public:
    * from wildcard matches plus ".txt" with values printed as
    * specified by fileType.  The default file type is space-separated.
    */
-  FileHelper (const std::string& outputFileNameWithoutExtension,
-              enum FileAggregator::FileType fileType = FileAggregator::SPACE_SEPARATED);
+  FileHelper(const std::string& outputFileNameWithoutExtension,
+             enum FileAggregator::FileType fileType = FileAggregator::SPACE_SEPARATED);
 
-  virtual ~FileHelper ();
+  virtual ~FileHelper();
 
   /**
    * \param outputFileNameWithoutExtension name of output file to
@@ -72,8 +72,8 @@ public:
    * values printed as specified by fileType.  The default file type
    * is space-separated.
    */
-  void ConfigureFile (const std::string& outputFileNameWithoutExtension,
-                      enum FileAggregator::FileType fileType = FileAggregator::SPACE_SEPARATED);
+  void ConfigureFile(const std::string& outputFileNameWithoutExtension,
+                     enum FileAggregator::FileType fileType = FileAggregator::SPACE_SEPARATED);
 
   /**
    * \param typeId the type ID for the probe used when it is created.
@@ -105,16 +105,16 @@ public:
    *
    * A fatal error will result if an unknown probe type is used.
    */
-  void WriteProbe (const std::string& typeId,
-                   const std::string& path,
-                   const std::string& probeTraceSource);
+  void WriteProbe(const std::string& typeId,
+                  const std::string& path,
+                  const std::string& probeTraceSource);
 
   /**
    * \param adaptorName the timeSeriesAdaptor's name.
    *
    * \brief Adds a time series adaptor to be used to write the file.
    */
-  void AddTimeSeriesAdaptor (const std::string& adaptorName);
+  void AddTimeSeriesAdaptor(const std::string& adaptorName);
 
   /**
    * \param aggregatorName the aggregator's name.
@@ -124,16 +124,16 @@ public:
    *
    * \brief Adds an aggregator to be used to write values to files.
    */
-  void AddAggregator (const std::string& aggregatorName,
-                      const std::string& outputFileName,
-                      bool onlyOneAggregator);
+  void AddAggregator(const std::string& aggregatorName,
+                     const std::string& outputFileName,
+                     bool onlyOneAggregator);
 
   /**
    * \param probeName the probe's name.
    * \return Ptr to the probe
    * \brief Gets the specified probe.
    */
-  Ptr<Probe> GetProbe (std::string probeName) const;
+  Ptr<Probe> GetProbe(std::string probeName) const;
 
   /**
    * \return Ptr to a FileAggregator object
@@ -142,7 +142,7 @@ public:
    * This function is non-const because an aggregator may be lazily
    * created by this method.
    */
-  Ptr<FileAggregator> GetAggregatorSingle ();
+  Ptr<FileAggregator> GetAggregatorSingle();
 
   /**
    * \param aggregatorName name for aggregator.
@@ -153,8 +153,8 @@ public:
    * This function is non-const because an aggregator may be lazily
    * created by this method.
    */
-  Ptr<FileAggregator> GetAggregatorMultiple (const std::string& aggregatorName,
-                                             const std::string& outputFileName);
+  Ptr<FileAggregator> GetAggregatorMultiple(const std::string& aggregatorName,
+                                            const std::string& outputFileName);
 
   /**
    * \param heading the heading string.
@@ -165,7 +165,7 @@ public:
    * Note that the heading string will only be printed if it has been
    * set by calling this function.
    */
-  void SetHeading (const std::string& heading);
+  void SetHeading(const std::string& heading);
 
   /**
    * \param format the 1D format string.
@@ -173,7 +173,7 @@ public:
    * \brief Sets the 1D format string for the C-style sprintf()
    * function.
    */
-  void Set1dFormat (const std::string& format);
+  void Set1dFormat(const std::string& format);
 
   /**
    * \param format the 2D format string.
@@ -181,7 +181,7 @@ public:
    * \brief Sets the 2D format string for the C-style sprintf()
    * function.
    */
-  void Set2dFormat (const std::string& format);
+  void Set2dFormat(const std::string& format);
 
   /**
    * \param format the 3D format string.
@@ -189,7 +189,7 @@ public:
    * \brief Sets the 3D format string for the C-style sprintf()
    * function.
    */
-  void Set3dFormat (const std::string& format);
+  void Set3dFormat(const std::string& format);
 
   /**
    * \param format the 4D format string.
@@ -197,7 +197,7 @@ public:
    * \brief Sets the 4D format string for the C-style sprintf()
    * function.
    */
-  void Set4dFormat (const std::string& format);
+  void Set4dFormat(const std::string& format);
 
   /**
    * \param format the 5D format string.
@@ -205,7 +205,7 @@ public:
    * \brief Sets the 5D format string for the C-style sprintf()
    * function.
    */
-  void Set5dFormat (const std::string& format);
+  void Set5dFormat(const std::string& format);
 
   /**
    * \param format the 6D format string.
@@ -213,7 +213,7 @@ public:
    * \brief Sets the 6D format string for the C-style sprintf()
    * function.
    */
-  void Set6dFormat (const std::string& format);
+  void Set6dFormat(const std::string& format);
 
   /**
    * \param format the 7D format string.
@@ -221,7 +221,7 @@ public:
    * \brief Sets the 7D format string for the C-style sprintf()
    * function.
    */
-  void Set7dFormat (const std::string& format);
+  void Set7dFormat(const std::string& format);
 
   /**
    * \param format the 8D format string.
@@ -229,7 +229,7 @@ public:
    * \brief Sets the 8D format string for the C-style sprintf()
    * function.
    */
-  void Set8dFormat (const std::string& format);
+  void Set8dFormat(const std::string& format);
 
   /**
    * \param format the 9D format string.
@@ -237,7 +237,7 @@ public:
    * \brief Sets the 9D format string for the C-style sprintf()
    * function.
    */
-  void Set9dFormat (const std::string& format);
+  void Set9dFormat(const std::string& format);
 
   /**
    * \param format the 10D format string.
@@ -245,7 +245,7 @@ public:
    * \brief Sets the 10D format string for the C-style sprintf()
    * function.
    */
-  void Set10dFormat (const std::string& format);
+  void Set10dFormat(const std::string& format);
 
 private:
   /**
@@ -255,7 +255,7 @@ private:
    *
    * \brief Adds a probe to be used to write values to files.
    */
-  void AddProbe (const std::string& typeId, const std::string& probeName, const std::string& path);
+  void AddProbe(const std::string& typeId, const std::string& probeName, const std::string& path);
 
   /**
    * \param typeId the type ID for the probe used when it is created.
@@ -272,12 +272,12 @@ private:
    *
    * A fatal error will result if an unknown probe type is used.
    */
-  void ConnectProbeToAggregator (const std::string& typeId,
-                                 const std::string& matchIdentifier,
-                                 const std::string& path,
-                                 const std::string& probeTraceSource,
-                                 const std::string& outputFileNameWithoutExtension,
-                                 bool onlyOneAggregator);
+  void ConnectProbeToAggregator(const std::string& typeId,
+                                const std::string& matchIdentifier,
+                                const std::string& path,
+                                const std::string& probeTraceSource,
+                                const std::string& outputFileNameWithoutExtension,
+                                bool onlyOneAggregator);
 
   /// Used to create the probes and collectors as they are added.
   ObjectFactory m_factory;

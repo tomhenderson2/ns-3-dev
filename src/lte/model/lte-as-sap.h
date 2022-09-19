@@ -40,7 +40,7 @@ namespace ns3
 class LteAsSapProvider
 {
 public:
-  virtual ~LteAsSapProvider ();
+  virtual ~LteAsSapProvider();
 
   /**
    * \brief Set the selected Closed Subscriber Group subscription list to be
@@ -48,14 +48,14 @@ public:
    *
    * \param csgId identity of the subscribed CSG
    */
-  virtual void SetCsgWhiteList (uint32_t csgId) = 0;
+  virtual void SetCsgWhiteList(uint32_t csgId) = 0;
 
   /**
    * \brief Initiate Idle mode cell selection procedure.
    *
    * \param dlEarfcn the downlink carrier frequency (EARFCN)
    */
-  virtual void StartCellSelection (uint32_t dlEarfcn) = 0;
+  virtual void StartCellSelection(uint32_t dlEarfcn) = 0;
 
   /**
    * \brief Force the RRC entity to stay camped on a certain eNodeB.
@@ -63,7 +63,7 @@ public:
    * \param cellId the cell ID identifying the eNodeB
    * \param dlEarfcn the downlink carrier frequency (EARFCN)
    */
-  virtual void ForceCampedOnEnb (uint16_t cellId, uint32_t dlEarfcn) = 0;
+  virtual void ForceCampedOnEnb(uint16_t cellId, uint32_t dlEarfcn) = 0;
 
   /**
    * \brief Tell the RRC entity to enter Connected mode.
@@ -73,7 +73,7 @@ public:
    * attempt to connect at the earliest possible time (e.g. after it camps to a
    * suitable cell).
    */
-  virtual void Connect (void) = 0;
+  virtual void Connect(void) = 0;
 
   /**
    * \brief Send a data packet.
@@ -81,13 +81,13 @@ public:
    * \param packet the packet
    * \param bid the EPS bearer ID
    */
-  virtual void SendData (Ptr<Packet> packet, uint8_t bid) = 0;
+  virtual void SendData(Ptr<Packet> packet, uint8_t bid) = 0;
 
   /**
    * \brief Tell the RRC entity to release the connection.
    *
    */
-  virtual void Disconnect () = 0;
+  virtual void Disconnect() = 0;
 };
 
 /**
@@ -101,32 +101,32 @@ public:
 class LteAsSapUser
 {
 public:
-  virtual ~LteAsSapUser ();
+  virtual ~LteAsSapUser();
 
   /**
    * \brief Notify the NAS that RRC Connection Establishment was successful.
    *
    */
-  virtual void NotifyConnectionSuccessful () = 0;
+  virtual void NotifyConnectionSuccessful() = 0;
 
   /**
    * \brief Notify the NAS that RRC Connection Establishment failed.
    *
    */
-  virtual void NotifyConnectionFailed () = 0;
+  virtual void NotifyConnectionFailed() = 0;
 
   /**
    * Notify the NAS that RRC Connection was released
    *
    */
-  virtual void NotifyConnectionReleased () = 0;
+  virtual void NotifyConnectionReleased() = 0;
 
   /**
    * receive a data packet
    *
    * \param packet the packet
    */
-  virtual void RecvData (Ptr<Packet> packet) = 0;
+  virtual void RecvData(Ptr<Packet> packet) = 0;
 };
 
 /**
@@ -143,72 +143,66 @@ public:
    *
    * \param owner the owner class
    */
-  MemberLteAsSapProvider (C* owner);
+  MemberLteAsSapProvider(C* owner);
 
   // inherited from LteAsSapProvider
-  virtual void SetCsgWhiteList (uint32_t csgId);
-  virtual void StartCellSelection (uint32_t dlEarfcn);
-  virtual void ForceCampedOnEnb (uint16_t cellId, uint32_t dlEarfcn);
-  virtual void Connect (void);
-  virtual void SendData (Ptr<Packet> packet, uint8_t bid);
-  virtual void Disconnect ();
+  virtual void SetCsgWhiteList(uint32_t csgId);
+  virtual void StartCellSelection(uint32_t dlEarfcn);
+  virtual void ForceCampedOnEnb(uint16_t cellId, uint32_t dlEarfcn);
+  virtual void Connect(void);
+  virtual void SendData(Ptr<Packet> packet, uint8_t bid);
+  virtual void Disconnect();
 
 private:
-  MemberLteAsSapProvider ();
+  MemberLteAsSapProvider();
   C* m_owner; ///< the owner class
 };
 
 template <class C>
-MemberLteAsSapProvider<C>::MemberLteAsSapProvider (C* owner)
-    : m_owner (owner)
+MemberLteAsSapProvider<C>::MemberLteAsSapProvider(C* owner)
+    : m_owner(owner)
 {
 }
 
 template <class C>
-MemberLteAsSapProvider<C>::MemberLteAsSapProvider ()
+MemberLteAsSapProvider<C>::MemberLteAsSapProvider()
 {
 }
 
 template <class C>
-void
-MemberLteAsSapProvider<C>::SetCsgWhiteList (uint32_t csgId)
+void MemberLteAsSapProvider<C>::SetCsgWhiteList(uint32_t csgId)
 {
-  m_owner->DoSetCsgWhiteList (csgId);
+  m_owner->DoSetCsgWhiteList(csgId);
 }
 
 template <class C>
-void
-MemberLteAsSapProvider<C>::StartCellSelection (uint32_t dlEarfcn)
+void MemberLteAsSapProvider<C>::StartCellSelection(uint32_t dlEarfcn)
 {
-  m_owner->DoStartCellSelection (dlEarfcn);
+  m_owner->DoStartCellSelection(dlEarfcn);
 }
 
 template <class C>
-void
-MemberLteAsSapProvider<C>::ForceCampedOnEnb (uint16_t cellId, uint32_t dlEarfcn)
+void MemberLteAsSapProvider<C>::ForceCampedOnEnb(uint16_t cellId, uint32_t dlEarfcn)
 {
-  m_owner->DoForceCampedOnEnb (cellId, dlEarfcn);
+  m_owner->DoForceCampedOnEnb(cellId, dlEarfcn);
 }
 
 template <class C>
-void
-MemberLteAsSapProvider<C>::Connect ()
+void MemberLteAsSapProvider<C>::Connect()
 {
-  m_owner->DoConnect ();
+  m_owner->DoConnect();
 }
 
 template <class C>
-void
-MemberLteAsSapProvider<C>::SendData (Ptr<Packet> packet, uint8_t bid)
+void MemberLteAsSapProvider<C>::SendData(Ptr<Packet> packet, uint8_t bid)
 {
-  m_owner->DoSendData (packet, bid);
+  m_owner->DoSendData(packet, bid);
 }
 
 template <class C>
-void
-MemberLteAsSapProvider<C>::Disconnect ()
+void MemberLteAsSapProvider<C>::Disconnect()
 {
-  m_owner->DoDisconnect ();
+  m_owner->DoDisconnect();
 }
 
 /**
@@ -225,56 +219,52 @@ public:
    *
    * \param owner the owner class
    */
-  MemberLteAsSapUser (C* owner);
+  MemberLteAsSapUser(C* owner);
 
   // inherited from LteAsSapUser
-  virtual void NotifyConnectionSuccessful ();
-  virtual void NotifyConnectionFailed ();
-  virtual void RecvData (Ptr<Packet> packet);
-  virtual void NotifyConnectionReleased ();
+  virtual void NotifyConnectionSuccessful();
+  virtual void NotifyConnectionFailed();
+  virtual void RecvData(Ptr<Packet> packet);
+  virtual void NotifyConnectionReleased();
 
 private:
-  MemberLteAsSapUser ();
+  MemberLteAsSapUser();
   C* m_owner; ///< the owner class
 };
 
 template <class C>
-MemberLteAsSapUser<C>::MemberLteAsSapUser (C* owner)
-    : m_owner (owner)
+MemberLteAsSapUser<C>::MemberLteAsSapUser(C* owner)
+    : m_owner(owner)
 {
 }
 
 template <class C>
-MemberLteAsSapUser<C>::MemberLteAsSapUser ()
+MemberLteAsSapUser<C>::MemberLteAsSapUser()
 {
 }
 
 template <class C>
-void
-MemberLteAsSapUser<C>::NotifyConnectionSuccessful ()
+void MemberLteAsSapUser<C>::NotifyConnectionSuccessful()
 {
-  m_owner->DoNotifyConnectionSuccessful ();
+  m_owner->DoNotifyConnectionSuccessful();
 }
 
 template <class C>
-void
-MemberLteAsSapUser<C>::NotifyConnectionFailed ()
+void MemberLteAsSapUser<C>::NotifyConnectionFailed()
 {
-  m_owner->DoNotifyConnectionFailed ();
+  m_owner->DoNotifyConnectionFailed();
 }
 
 template <class C>
-void
-MemberLteAsSapUser<C>::RecvData (Ptr<Packet> packet)
+void MemberLteAsSapUser<C>::RecvData(Ptr<Packet> packet)
 {
-  m_owner->DoRecvData (packet);
+  m_owner->DoRecvData(packet);
 }
 
 template <class C>
-void
-MemberLteAsSapUser<C>::NotifyConnectionReleased ()
+void MemberLteAsSapUser<C>::NotifyConnectionReleased()
 {
-  m_owner->DoNotifyConnectionReleased ();
+  m_owner->DoNotifyConnectionReleased();
 }
 
 } // namespace ns3

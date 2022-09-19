@@ -55,12 +55,12 @@ public:
    * \brief Get the type ID.
    * \return The object TypeId.
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
   /**
    * Creates an empty EnergyHarvesterContainer.
    */
-  EnergyHarvesterContainer ();
-  ~EnergyHarvesterContainer ();
+  EnergyHarvesterContainer();
+  ~EnergyHarvesterContainer();
 
   /**
    * \param harvester Pointer to an EnergyHarvester.
@@ -68,7 +68,7 @@ public:
    * Creates a EnergyHarvesterContainer with exactly one EnergyHarvester
    * previously instantiated.
    */
-  EnergyHarvesterContainer (Ptr<EnergyHarvester> harvester);
+  EnergyHarvesterContainer(Ptr<EnergyHarvester> harvester);
 
   /**
    * \param harvesterName Name of EnergyHarvester.
@@ -77,7 +77,7 @@ public:
    * previously instantiated and assigned a name using the Object name service.
    * This EnergyHarvester is specified by its assigned name.
    */
-  EnergyHarvesterContainer (std::string harvesterName);
+  EnergyHarvesterContainer(std::string harvesterName);
 
   /**
    * \param a A EnergyHarvesterContainer.
@@ -90,7 +90,7 @@ public:
    * will be calling EnergyHarvesterContainer constructor with Ptr<EnergyHarvester>
    * first.
    */
-  EnergyHarvesterContainer (const EnergyHarvesterContainer& a, const EnergyHarvesterContainer& b);
+  EnergyHarvesterContainer(const EnergyHarvesterContainer& a, const EnergyHarvesterContainer& b);
 
   /**
    * \brief Get an iterator which refers to the first EnergyHarvester pointer
@@ -111,7 +111,7 @@ public:
    *     }
    * \endcode
    */
-  Iterator Begin (void) const;
+  Iterator Begin(void) const;
 
   /**
    * \brief Get an iterator which refers to the last EnergyHarvester pointer
@@ -132,14 +132,14 @@ public:
    *     }
    * \endcode
    */
-  Iterator End (void) const;
+  Iterator End(void) const;
 
   /**
    * \brief Get the number of Ptr<EnergyHarvester> stored in this container.
    *
    * \returns The number of Ptr<EnergyHarvester> stored in this container.
    */
-  uint32_t GetN (void) const;
+  uint32_t GetN(void) const;
 
   /**
    * \brief Get the i-th Ptr<EnergyHarvester> stored in this container.
@@ -147,7 +147,7 @@ public:
    * \param i Index of the requested Ptr<EnergyHarvester>.
    * \returns The requested Ptr<EnergyHarvester>.
    */
-  Ptr<EnergyHarvester> Get (uint32_t i) const;
+  Ptr<EnergyHarvester> Get(uint32_t i) const;
 
   /**
    * \param container Another EnergyHarvesterContainer.
@@ -155,14 +155,14 @@ public:
    * Appends the contents of another EnergyHarvesterContainer to the end of
    * this EnergyHarvesterContainer.
    */
-  void Add (EnergyHarvesterContainer container);
+  void Add(EnergyHarvesterContainer container);
 
   /**
    * \brief Append a single Ptr<EnergyHarvester> to the end of this container.
    *
    * \param harvester Pointer to an EnergyHarvester.
    */
-  void Add (Ptr<EnergyHarvester> harvester);
+  void Add(Ptr<EnergyHarvester> harvester);
 
   /**
    * \brief Append a single Ptr<EnergyHarvester> referred to by its object
@@ -170,20 +170,20 @@ public:
    *
    * \param harvesterName Name of EnergyHarvester object.
    */
-  void Add (std::string harvesterName);
+  void Add(std::string harvesterName);
 
   /**
    * \brief Removes all elements in the container.
    */
-  void Clear (void);
+  void Clear(void);
 
 private:
-  virtual void DoDispose (void);
+  virtual void DoDispose(void);
 
   /**
    * \brief Calls Object::Initialize () for all EnergySource objects.
    */
-  virtual void DoInitialize (void);
+  virtual void DoInitialize(void);
 
 private:
   std::vector<Ptr<EnergyHarvester>> m_harvesters; //!< Harvester container

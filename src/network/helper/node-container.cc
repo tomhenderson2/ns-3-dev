@@ -25,112 +25,101 @@
 namespace ns3
 {
 
-NodeContainer
-NodeContainer::GetGlobal ()
+NodeContainer NodeContainer::GetGlobal()
 {
   NodeContainer c;
-  for (NodeList::Iterator i = NodeList::Begin (); i != NodeList::End (); ++i)
-    {
-      c.Add (*i);
-    }
+  for (NodeList::Iterator i = NodeList::Begin(); i != NodeList::End(); ++i)
+  {
+    c.Add(*i);
+  }
   return c;
 }
 
-NodeContainer::NodeContainer ()
+NodeContainer::NodeContainer()
 {
 }
 
-NodeContainer::NodeContainer (Ptr<Node> node)
+NodeContainer::NodeContainer(Ptr<Node> node)
 {
-  m_nodes.push_back (node);
+  m_nodes.push_back(node);
 }
 
-NodeContainer::NodeContainer (std::string nodeName)
+NodeContainer::NodeContainer(std::string nodeName)
 {
-  Ptr<Node> node = Names::Find<Node> (nodeName);
-  m_nodes.push_back (node);
+  Ptr<Node> node = Names::Find<Node>(nodeName);
+  m_nodes.push_back(node);
 }
 
-NodeContainer::NodeContainer (uint32_t n, uint32_t systemId /* = 0 */)
+NodeContainer::NodeContainer(uint32_t n, uint32_t systemId /* = 0 */)
 {
-  m_nodes.reserve (n);
-  Create (n, systemId);
+  m_nodes.reserve(n);
+  Create(n, systemId);
 }
 
-NodeContainer::Iterator
-NodeContainer::Begin (void) const
+NodeContainer::Iterator NodeContainer::Begin(void) const
 {
-  return m_nodes.begin ();
+  return m_nodes.begin();
 }
 
-NodeContainer::Iterator
-NodeContainer::End (void) const
+NodeContainer::Iterator NodeContainer::End(void) const
 {
-  return m_nodes.end ();
+  return m_nodes.end();
 }
 
-uint32_t
-NodeContainer::GetN (void) const
+uint32_t NodeContainer::GetN(void) const
 {
-  return m_nodes.size ();
+  return m_nodes.size();
 }
 
-Ptr<Node>
-NodeContainer::Get (uint32_t i) const
+Ptr<Node> NodeContainer::Get(uint32_t i) const
 {
   return m_nodes[i];
 }
 
-void
-NodeContainer::Create (uint32_t n)
+void NodeContainer::Create(uint32_t n)
 {
   for (uint32_t i = 0; i < n; i++)
-    {
-      m_nodes.push_back (CreateObject<Node> ());
-    }
+  {
+    m_nodes.push_back(CreateObject<Node>());
+  }
 }
 
-void
-NodeContainer::Create (uint32_t n, uint32_t systemId)
+void NodeContainer::Create(uint32_t n, uint32_t systemId)
 {
   for (uint32_t i = 0; i < n; i++)
+  {
+    m_nodes.push_back(CreateObject<Node>(systemId));
+  }
+}
+
+void NodeContainer::Add(const NodeContainer& nc)
+{
+  for (Iterator i = nc.Begin(); i != nc.End(); i++)
+  {
+    m_nodes.push_back(*i);
+  }
+}
+
+void NodeContainer::Add(Ptr<Node> node)
+{
+  m_nodes.push_back(node);
+}
+
+void NodeContainer::Add(std::string nodeName)
+{
+  Ptr<Node> node = Names::Find<Node>(nodeName);
+  m_nodes.push_back(node);
+}
+
+bool NodeContainer::Contains(uint32_t id) const
+{
+  for (uint32_t i = 0; i < m_nodes.size(); i++)
+  {
+    if (m_nodes[i]->GetId() == id)
     {
-      m_nodes.push_back (CreateObject<Node> (systemId));
+      return true;
     }
-}
-
-void
-NodeContainer::Add (const NodeContainer& nc)
-{
-  for (Iterator i = nc.Begin (); i != nc.End (); i++)
-    {
-      m_nodes.push_back (*i);
-    }
-}
-
-void
-NodeContainer::Add (Ptr<Node> node)
-{
-  m_nodes.push_back (node);
-}
-
-void
-NodeContainer::Add (std::string nodeName)
-{
-  Ptr<Node> node = Names::Find<Node> (nodeName);
-  m_nodes.push_back (node);
-}
-
-bool
-NodeContainer::Contains (uint32_t id) const
-{
-  for (uint32_t i = 0; i < m_nodes.size (); i++)
-    {
-      if (m_nodes[i]->GetId () == id)
-        {
-          return true;
-        }
-    }
+  }
   return false;
 }
 

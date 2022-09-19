@@ -40,13 +40,13 @@ class LtePdcp;
 class LteRadioBearerInfo : public Object
 {
 public:
-  LteRadioBearerInfo (void);
-  virtual ~LteRadioBearerInfo (void);
+  LteRadioBearerInfo(void);
+  virtual ~LteRadioBearerInfo(void);
   /**
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
   Ptr<LteRlc> m_rlc;   ///< RLC
   Ptr<LtePdcp> m_pdcp; ///< PDCP
@@ -63,7 +63,7 @@ public:
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
   uint8_t m_srbIdentity;                                  ///< SRB indentity
   LteRrcSap::LogicalChannelConfig m_logicalChannelConfig; ///< logical channel config
@@ -80,7 +80,7 @@ public:
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
   EpsBearer m_epsBearer;                                  ///< EPS bearer
   uint8_t m_epsBearerIdentity;                            ///< EPS bearer identity

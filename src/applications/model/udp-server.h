@@ -54,26 +54,26 @@ public:
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
-  UdpServer ();
-  virtual ~UdpServer ();
+  static TypeId GetTypeId(void);
+  UdpServer();
+  virtual ~UdpServer();
   /**
    * \brief Returns the number of lost packets
    * \return the number of lost packets
    */
-  uint32_t GetLost (void) const;
+  uint32_t GetLost(void) const;
 
   /**
    * \brief Returns the number of received packets
    * \return the number of received packets
    */
-  uint64_t GetReceived (void) const;
+  uint64_t GetReceived(void) const;
 
   /**
    * \brief Returns the size of the window used for checking loss.
    * \return the size of the window used for checking loss.
    */
-  uint16_t GetPacketWindowSize () const;
+  uint16_t GetPacketWindowSize() const;
 
   /**
    * \brief Set the size of the window used for checking loss. This value should
@@ -81,14 +81,14 @@ public:
    * \param size the size of the window used for checking loss. This value should
    *  be a multiple of 8
    */
-  void SetPacketWindowSize (uint16_t size);
+  void SetPacketWindowSize(uint16_t size);
 
 protected:
-  virtual void DoDispose (void);
+  virtual void DoDispose(void);
 
 private:
-  virtual void StartApplication (void);
-  virtual void StopApplication (void);
+  virtual void StartApplication(void);
+  virtual void StopApplication(void);
 
   /**
    * \brief Handle a packet reception.
@@ -97,7 +97,7 @@ private:
    *
    * \param socket the socket the packet was received to.
    */
-  void HandleRead (Ptr<Socket> socket);
+  void HandleRead(Ptr<Socket> socket);
 
   uint16_t m_port;                 //!< Port on which we listen for incoming packets.
   Ptr<Socket> m_socket;            //!< IPv4 Socket

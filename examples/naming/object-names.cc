@@ -31,28 +31,26 @@
 
 using namespace ns3;
 
-NS_LOG_COMPONENT_DEFINE ("ObjectNamesExample");
+NS_LOG_COMPONENT_DEFINE("ObjectNamesExample");
 
 uint32_t bytesReceived = 0;
 
-void
-RxEvent (std::string context, Ptr<const Packet> packet)
+void RxEvent(std::string context, Ptr<const Packet> packet)
 {
-  std::cout << Simulator::Now ().GetSeconds () << "s " << context << " packet size "
-            << packet->GetSize () << std::endl;
-  bytesReceived += packet->GetSize ();
+  std::cout << Simulator::Now().GetSeconds() << "s " << context << " packet size "
+            << packet->GetSize() << std::endl;
+  bytesReceived += packet->GetSize();
 }
 
-int
-main (int argc, char* argv[])
+int main(int argc, char* argv[])
 {
   bool outputValidated = true;
 
-  CommandLine cmd (__FILE__);
-  cmd.Parse (argc, argv);
+  CommandLine cmd(__FILE__);
+  cmd.Parse(argc, argv);
 
   NodeContainer n;
-  n.Create (4);
+  n.Create(4);
 
   //
   // We're going to use the zeroth node in the container as the client, and
@@ -67,8 +65,8 @@ main (int argc, char* argv[])
   //
   // will produce identical results.
   //
-  Names::Add ("clientZero", n.Get (0));
-  Names::Add ("/Names/server", n.Get (1));
+  Names::Add("clientZero", n.Get(0));
+  Names::Add("/Names/server", n.Get(1));
 
   //
   // It is possible to rename a node that has been previously named.  This is
@@ -79,16 +77,16 @@ main (int argc, char* argv[])
   // As is typical of the object name service, you can either provide or elide
   // the "/Names" prefix as you choose.
   //
-  Names::Rename ("clientZero", "client");
+  Names::Rename("clientZero", "client");
 
   InternetStackHelper internet;
-  internet.Install (n);
+  internet.Install(n);
 
   CsmaHelper csma;
-  csma.SetChannelAttribute ("DataRate", DataRateValue (DataRate (5000000)));
-  csma.SetChannelAttribute ("Delay", TimeValue (MilliSeconds (2)));
-  csma.SetDeviceAttribute ("Mtu", UintegerValue (1400));
-  NetDeviceContainer d = csma.Install (n);
+  csma.SetChannelAttribute("DataRate", DataRateValue(DataRate(5000000)));
+  csma.SetChannelAttribute("Delay", TimeValue(MilliSeconds(2)));
+  csma.SetDeviceAttribute("Mtu", UintegerValue(1400));
+  NetDeviceContainer d = csma.Install(n);
 
   //
   // Add some human readable names for the devices we'll be interested in.
@@ -97,8 +95,8 @@ main (int argc, char* argv[])
   // In this case, we again omit the "/Names/" prefix on one call to illustrate
   // the shortcut.
   //
-  Names::Add ("/Names/client/eth0", d.Get (0));
-  Names::Add ("server/eth0", d.Get (1));
+  Names::Add("/Names/client/eth0", d.Get(0));
+  Names::Add("server/eth0", d.Get(1));
 
   //
   // You can use the object names that you've assigned in calls to the Config
@@ -108,21 +106,21 @@ main (int argc, char* argv[])
   // system always expects to see a fully qualified path name.
   //
 
-  Ptr<CsmaNetDevice> csmaNetDevice = d.Get (0)->GetObject<CsmaNetDevice> ();
+  Ptr<CsmaNetDevice> csmaNetDevice = d.Get(0)->GetObject<CsmaNetDevice>();
   UintegerValue val;
-  csmaNetDevice->GetAttribute ("Mtu", val);
-  std::cout << "MTU on device 0 before configuration is " << val.Get () << std::endl;
+  csmaNetDevice->GetAttribute("Mtu", val);
+  std::cout << "MTU on device 0 before configuration is " << val.Get() << std::endl;
 
-  Config::Set ("/Names/client/eth0/Mtu", UintegerValue (1234));
+  Config::Set("/Names/client/eth0/Mtu", UintegerValue(1234));
 
   // Check the attribute again
-  csmaNetDevice->GetAttribute ("Mtu", val);
-  std::cout << "MTU on device 0 after configuration is " << val.Get () << std::endl;
+  csmaNetDevice->GetAttribute("Mtu", val);
+  std::cout << "MTU on device 0 after configuration is " << val.Get() << std::endl;
 
-  if (val.Get () != 1234)
-    {
-      outputValidated = false;
-    }
+  if (val.Get() != 1234)
+  {
+    outputValidated = false;
+  }
 
   //
   // You can mix and match names and Attributes in calls to the Config system.
@@ -134,36 +132,36 @@ main (int argc, char* argv[])
   // Note that the config path now begins with a path in the "/NodeList"
   // namespace.
   //
-  Config::Set ("/NodeList/1/eth0/Mtu", UintegerValue (1234));
+  Config::Set("/NodeList/1/eth0/Mtu", UintegerValue(1234));
 
   Ipv4AddressHelper ipv4;
-  ipv4.SetBase ("10.1.1.0", "255.255.255.0");
-  Ipv4InterfaceContainer i = ipv4.Assign (d);
+  ipv4.SetBase("10.1.1.0", "255.255.255.0");
+  Ipv4InterfaceContainer i = ipv4.Assign(d);
 
   uint16_t port = 9;
-  UdpEchoServerHelper server (port);
+  UdpEchoServerHelper server(port);
   //
   // Install the UdpEchoServer application on the server node using its name
   // directly.
   //
-  ApplicationContainer apps = server.Install ("/Names/server");
-  apps.Start (Seconds (1.0));
-  apps.Stop (Seconds (10.0));
+  ApplicationContainer apps = server.Install("/Names/server");
+  apps.Start(Seconds(1.0));
+  apps.Stop(Seconds(10.0));
 
   uint32_t packetSize = 1024;
   uint32_t maxPacketCount = 1;
-  Time interPacketInterval = Seconds (1.);
-  UdpEchoClientHelper client (i.GetAddress (1), port);
-  client.SetAttribute ("MaxPackets", UintegerValue (maxPacketCount));
-  client.SetAttribute ("Interval", TimeValue (interPacketInterval));
-  client.SetAttribute ("PacketSize", UintegerValue (packetSize));
+  Time interPacketInterval = Seconds(1.);
+  UdpEchoClientHelper client(i.GetAddress(1), port);
+  client.SetAttribute("MaxPackets", UintegerValue(maxPacketCount));
+  client.SetAttribute("Interval", TimeValue(interPacketInterval));
+  client.SetAttribute("PacketSize", UintegerValue(packetSize));
   //
   // Install the UdpEchoClient application on the server node using its name
   // directly.
   //
-  apps = client.Install ("/Names/client");
-  apps.Start (Seconds (2.0));
-  apps.Stop (Seconds (10.0));
+  apps = client.Install("/Names/client");
+  apps.Start(Seconds(2.0));
+  apps.Stop(Seconds(10.0));
 
   //
   // Use the Config system to connect a trace source using the object name
@@ -171,7 +169,7 @@ main (int argc, char* argv[])
   // prefix is always required since the _Config_ system always expects to
   // see a fully qualified path name
   //
-  Config::Connect ("/Names/client/eth0/MacRx", MakeCallback (&RxEvent));
+  Config::Connect("/Names/client/eth0/MacRx", MakeCallback(&RxEvent));
 
   //
   // Set up some pcap tracing on the CSMA devices.  The names of the trace
@@ -189,28 +187,28 @@ main (int argc, char* argv[])
   //
   // since nodes two and three have no associated names.
   //
-  csma.EnablePcapAll ("object-names");
+  csma.EnablePcapAll("object-names");
 
   //
   // We can also create a trace file with a name we completely control by
   // overriding a couple of default parameters.
   //
-  csma.EnablePcap ("client-device.pcap", d.Get (0), false, true);
+  csma.EnablePcap("client-device.pcap", d.Get(0), false, true);
 
   std::cout << "Running simulation..." << std::endl;
-  Simulator::Run ();
-  Simulator::Destroy ();
+  Simulator::Run();
+  Simulator::Destroy();
 
   // Expected to see ARP exchange and one packet
   // 64 bytes (minimum Ethernet frame size) x 2, plus (1024 + 8 + 20 + 18)
   if (bytesReceived != (64 + 64 + 1070))
-    {
-      outputValidated = false;
-    }
+  {
+    outputValidated = false;
+  }
 
   if (outputValidated == false)
-    {
-      std::cerr << "Program internal checking failed; returning with error" << std::endl;
-      return (1);
-    }
+  {
+    std::cerr << "Program internal checking failed; returning with error" << std::endl;
+    return (1);
+  }
 }

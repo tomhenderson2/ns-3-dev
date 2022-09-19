@@ -40,11 +40,11 @@ public:
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
-  QosFrameExchangeManager ();
-  virtual ~QosFrameExchangeManager ();
+  static TypeId GetTypeId(void);
+  QosFrameExchangeManager();
+  virtual ~QosFrameExchangeManager();
 
-  bool StartTransmission (Ptr<Txop> edca, uint16_t allowedWidth) override;
+  bool StartTransmission(Ptr<Txop> edca, uint16_t allowedWidth) override;
 
   /**
    * Recompute the protection and acknowledgment methods to use if the given MPDU
@@ -59,9 +59,9 @@ public:
    * \param availableTime the time limit on the frame exchange sequence
    * \return true if the given MPDU can be added to the frame being built
    */
-  bool TryAddMpdu (Ptr<const WifiMacQueueItem> mpdu,
-                   WifiTxParameters& txParams,
-                   Time availableTime) const;
+  bool TryAddMpdu(Ptr<const WifiMacQueueItem> mpdu,
+                  WifiTxParameters& txParams,
+                  Time availableTime) const;
 
   /**
    * Check whether the given MPDU can be added to the frame being built (as described
@@ -73,9 +73,9 @@ public:
    * \param ppduDurationLimit the time limit on the PPDU transmission duration
    * \return true if the given MPDU can be added to the frame being built
    */
-  virtual bool IsWithinLimitsIfAddMpdu (Ptr<const WifiMacQueueItem> mpdu,
-                                        const WifiTxParameters& txParams,
-                                        Time ppduDurationLimit) const;
+  virtual bool IsWithinLimitsIfAddMpdu(Ptr<const WifiMacQueueItem> mpdu,
+                                       const WifiTxParameters& txParams,
+                                       Time ppduDurationLimit) const;
 
   /**
    * Check whether the transmission time of the frame being built (as described
@@ -90,31 +90,32 @@ public:
    * \param ppduDurationLimit the limit on the PPDU duration
    * \return true if the constraints on the PPDU duration limit and the maximum PSDU size are met
    */
-  virtual bool IsWithinSizeAndTimeLimits (uint32_t ppduPayloadSize,
-                                          Mac48Address receiver,
-                                          const WifiTxParameters& txParams,
-                                          Time ppduDurationLimit) const;
+  virtual bool IsWithinSizeAndTimeLimits(uint32_t ppduPayloadSize,
+                                         Mac48Address receiver,
+                                         const WifiTxParameters& txParams,
+                                         Time ppduDurationLimit) const;
 
 protected:
-  void DoDispose () override;
+  void DoDispose() override;
 
-  void ReceiveMpdu (Ptr<WifiMacQueueItem> mpdu,
-                    RxSignalInfo rxSignalInfo,
-                    const WifiTxVector& txVector,
-                    bool inAmpdu) override;
-  void PreProcessFrame (Ptr<const WifiPsdu> psdu, const WifiTxVector& txVector) override;
-  Time GetFrameDurationId (const WifiMacHeader& header,
-                           uint32_t size,
-                           const WifiTxParameters& txParams,
-                           Ptr<Packet> fragmentedPacket) const override;
-  Time
-  GetRtsDurationId (const WifiTxVector& rtsTxVector, Time txDuration, Time response) const override;
-  Time GetCtsToSelfDurationId (const WifiTxVector& ctsTxVector,
-                               Time txDuration,
-                               Time response) const override;
-  void TransmissionSucceeded (void) override;
-  void TransmissionFailed (void) override;
-  void ForwardMpduDown (Ptr<WifiMacQueueItem> mpdu, WifiTxVector& txVector) override;
+  void ReceiveMpdu(Ptr<WifiMacQueueItem> mpdu,
+                   RxSignalInfo rxSignalInfo,
+                   const WifiTxVector& txVector,
+                   bool inAmpdu) override;
+  void PreProcessFrame(Ptr<const WifiPsdu> psdu, const WifiTxVector& txVector) override;
+  Time GetFrameDurationId(const WifiMacHeader& header,
+                          uint32_t size,
+                          const WifiTxParameters& txParams,
+                          Ptr<Packet> fragmentedPacket) const override;
+  Time GetRtsDurationId(const WifiTxVector& rtsTxVector,
+                        Time txDuration,
+                        Time response) const override;
+  Time GetCtsToSelfDurationId(const WifiTxVector& ctsTxVector,
+                              Time txDuration,
+                              Time response) const override;
+  void TransmissionSucceeded(void) override;
+  void TransmissionFailed(void) override;
+  void ForwardMpduDown(Ptr<WifiMacQueueItem> mpdu, WifiTxVector& txVector) override;
 
   /**
    * Request the FrameExchangeManager to start a frame exchange sequence.
@@ -125,7 +126,7 @@ protected:
    *                     given EDCAF is non-zero)
    * \return true if a frame exchange sequence was started, false otherwise
    */
-  virtual bool StartTransmission (Ptr<QosTxop> edca, Time txopDuration);
+  virtual bool StartTransmission(Ptr<QosTxop> edca, Time txopDuration);
 
   /**
    * Start a frame exchange (including protection frames and acknowledgment frames
@@ -140,14 +141,14 @@ protected:
    *                     limit can be exceeded
    * \return true if a frame exchange is started, false otherwise
    */
-  virtual bool StartFrameExchange (Ptr<QosTxop> edca, Time availableTime, bool initialFrame);
+  virtual bool StartFrameExchange(Ptr<QosTxop> edca, Time availableTime, bool initialFrame);
 
   /**
    * Perform a PIFS recovery as a response to transmission failure within a TXOP.
    * If the carrier sense indicates that the medium is idle, continue the TXOP.
    * Otherwise, release the channel.
    */
-  void PifsRecovery (void);
+  void PifsRecovery(void);
 
   /**
    * Send a CF-End frame to indicate the completion of the TXOP, provided that
@@ -155,7 +156,7 @@ protected:
    *
    * \return true if a CF-End frame was sent, false otherwise
    */
-  virtual bool SendCfEndIfNeeded (void);
+  virtual bool SendCfEndIfNeeded(void);
 
   /**
    * Set the TXOP holder, if needed, based on the received frame
@@ -163,7 +164,7 @@ protected:
    * \param psdu the received PSDU
    * \param txVector TX vector of the received PSDU
    */
-  virtual void SetTxopHolder (Ptr<const WifiPsdu> psdu, const WifiTxVector& txVector);
+  virtual void SetTxopHolder(Ptr<const WifiPsdu> psdu, const WifiTxVector& txVector);
 
   Ptr<QosTxop> m_edca;       //!< the EDCAF that gained channel access
   Mac48Address m_txopHolder; //!< MAC address of the TXOP holder
@@ -175,7 +176,7 @@ private:
    * Cancel the PIFS recovery event and have the EDCAF attempting PIFS recovery
    * release the channel.
    */
-  void CancelPifsRecovery (void);
+  void CancelPifsRecovery(void);
 
   bool m_initialFrame;         //!< true if transmitting the initial frame of a TXOP
   bool m_pifsRecovery;         //!< true if performing a PIFS recovery after failure

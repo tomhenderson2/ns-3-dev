@@ -56,18 +56,18 @@ struct SpectrumSignalParameters : public SimpleRefCount<SpectrumSignalParameters
   /**
    * default constructor
    */
-  SpectrumSignalParameters ();
+  SpectrumSignalParameters();
 
   /**
    * destructor
    */
-  virtual ~SpectrumSignalParameters ();
+  virtual ~SpectrumSignalParameters();
 
   /**
    * copy constructor
    * \param p object to copy
    */
-  SpectrumSignalParameters (const SpectrumSignalParameters& p);
+  SpectrumSignalParameters(const SpectrumSignalParameters& p);
 
   /**
    * make a "virtual" copy of this class, where "virtual" refers to
@@ -80,7 +80,7 @@ struct SpectrumSignalParameters : public SimpleRefCount<SpectrumSignalParameters
    *
    * \return a copy of the (possibly derived) class
    */
-  virtual Ptr<SpectrumSignalParameters> Copy () const;
+  virtual Ptr<SpectrumSignalParameters> Copy() const;
 
   /**
    * The Power Spectral Density of the

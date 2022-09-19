@@ -27,45 +27,44 @@
 namespace ns3
 {
 
-NS_LOG_COMPONENT_DEFINE ("OutputStreamWrapper");
+NS_LOG_COMPONENT_DEFINE("OutputStreamWrapper");
 
-OutputStreamWrapper::OutputStreamWrapper (std::string filename, std::ios::openmode filemode)
-    : m_destroyable (true)
+OutputStreamWrapper::OutputStreamWrapper(std::string filename, std::ios::openmode filemode)
+    : m_destroyable(true)
 {
-  NS_LOG_FUNCTION (this << filename << filemode);
-  std::ofstream* os = new std::ofstream ();
-  os->open (filename.c_str (), filemode);
+  NS_LOG_FUNCTION(this << filename << filemode);
+  std::ofstream* os = new std::ofstream();
+  os->open(filename.c_str(), filemode);
   m_ostream = os;
-  FatalImpl::RegisterStream (m_ostream);
-  NS_ABORT_MSG_UNLESS (os->is_open (),
-                       "AsciiTraceHelper::CreateFileStream():  "
-                           << "Unable to Open " << filename << " for mode " << filemode);
+  FatalImpl::RegisterStream(m_ostream);
+  NS_ABORT_MSG_UNLESS(os->is_open(),
+                      "AsciiTraceHelper::CreateFileStream():  "
+                          << "Unable to Open " << filename << " for mode " << filemode);
 }
 
-OutputStreamWrapper::OutputStreamWrapper (std::ostream* os)
-    : m_ostream (os),
-      m_destroyable (false)
+OutputStreamWrapper::OutputStreamWrapper(std::ostream* os)
+    : m_ostream(os),
+      m_destroyable(false)
 {
-  NS_LOG_FUNCTION (this << os);
-  FatalImpl::RegisterStream (m_ostream);
-  NS_ABORT_MSG_UNLESS (m_ostream->good (), "Output stream is not valid for writing.");
+  NS_LOG_FUNCTION(this << os);
+  FatalImpl::RegisterStream(m_ostream);
+  NS_ABORT_MSG_UNLESS(m_ostream->good(), "Output stream is not valid for writing.");
 }
 
-OutputStreamWrapper::~OutputStreamWrapper ()
+OutputStreamWrapper::~OutputStreamWrapper()
 {
-  NS_LOG_FUNCTION (this);
-  FatalImpl::UnregisterStream (m_ostream);
+  NS_LOG_FUNCTION(this);
+  FatalImpl::UnregisterStream(m_ostream);
   if (m_destroyable)
-    {
-      delete m_ostream;
-    }
+  {
+    delete m_ostream;
+  }
   m_ostream = 0;
 }
 
-std::ostream*
-OutputStreamWrapper::GetStream (void)
+std::ostream* OutputStreamWrapper::GetStream(void)
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
   return m_ostream;
 }
 

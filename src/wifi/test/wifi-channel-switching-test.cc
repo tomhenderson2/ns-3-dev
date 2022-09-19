@@ -38,7 +38,7 @@
 
 using namespace ns3;
 
-NS_LOG_COMPONENT_DEFINE ("WifiChannelSwitchingTest");
+NS_LOG_COMPONENT_DEFINE("WifiChannelSwitchingTest");
 
 /**
  * \ingroup wifi-test
@@ -56,10 +56,10 @@ public:
   /**
    * \brief Constructor
    */
-  WifiChannelSwitchingTest ();
-  virtual ~WifiChannelSwitchingTest ();
+  WifiChannelSwitchingTest();
+  virtual ~WifiChannelSwitchingTest();
 
-  virtual void DoRun (void);
+  virtual void DoRun(void);
 
   /**
    * Callback invoked when a station associates with an AP. Tracks the number of
@@ -67,7 +67,7 @@ public:
    *
    * \param bssid the BSSID
    */
-  void Associated (Mac48Address bssid);
+  void Associated(Mac48Address bssid);
   /**
    * Callback invoked when PHY receives a PSDU to transmit from the MAC. Tracks the
    * number of times a QoS data frame is transmitted by the AP.
@@ -76,22 +76,22 @@ public:
    * \param txVector the TX vector
    * \param txPowerW the tx power in Watts
    */
-  void Transmit (WifiConstPsduMap psduMap, WifiTxVector txVector, double txPowerW);
+  void Transmit(WifiConstPsduMap psduMap, WifiTxVector txVector, double txPowerW);
   /**
    * Function to trace packets received by the server application
    *
    * \param p the packet
    * \param addr the address
    */
-  void L7Receive (Ptr<const Packet> p, const Address& addr);
+  void L7Receive(Ptr<const Packet> p, const Address& addr);
   /**
    * Send a packet from the AP to the STA through a packet socket
    */
-  void SendPacket (void);
+  void SendPacket(void);
   /**
    * Request channel switch on both AP and STA
    */
-  void ChannelSwitch (void);
+  void ChannelSwitch(void);
   /**
    * Callback invoked when the PHY on the given node changes state.
    *
@@ -100,7 +100,7 @@ public:
    * \param duration the time the PHY will stay in the new state
    * \param state the new PHY state
    */
-  void StateChange (uint32_t nodeId, Time start, Time duration, WifiPhyState state);
+  void StateChange(uint32_t nodeId, Time start, Time duration, WifiPhyState state);
 
 private:
   NodeContainer m_apNode;         ///< AP node container
@@ -111,199 +111,190 @@ private:
   uint8_t m_txCount;              ///< count of transmissions
   uint64_t m_rxBytes;             ///< RX bytes
   uint32_t m_payloadSize;         ///< payload size in bytes
-  std::array<uint8_t, 2> m_channelSwitchCount{ 0, 0 }; ///< Per-node number of channel switch events
+  std::array<uint8_t, 2> m_channelSwitchCount{0, 0}; ///< Per-node number of channel switch events
 };
 
-WifiChannelSwitchingTest::WifiChannelSwitchingTest ()
-    : TestCase ("Test case for resuming data transmission when the recipient moves back"),
-      m_assocCount (0),
-      m_txCount (0),
-      m_rxBytes (0),
-      m_payloadSize (2000)
+WifiChannelSwitchingTest::WifiChannelSwitchingTest()
+    : TestCase("Test case for resuming data transmission when the recipient moves back"),
+      m_assocCount(0),
+      m_txCount(0),
+      m_rxBytes(0),
+      m_payloadSize(2000)
 {
 }
 
-WifiChannelSwitchingTest::~WifiChannelSwitchingTest ()
+WifiChannelSwitchingTest::~WifiChannelSwitchingTest()
 {
 }
 
-void
-WifiChannelSwitchingTest::Associated (Mac48Address bssid)
+void WifiChannelSwitchingTest::Associated(Mac48Address bssid)
 {
   m_assocCount++;
 }
 
-void
-WifiChannelSwitchingTest::Transmit (WifiConstPsduMap psduMap,
-                                    WifiTxVector txVector,
-                                    double txPowerW)
+void WifiChannelSwitchingTest::Transmit(WifiConstPsduMap psduMap,
+                                        WifiTxVector txVector,
+                                        double txPowerW)
 {
   for (const auto& psduPair : psduMap)
-    {
-      std::stringstream ss;
-      ss << " " << psduPair.second->GetHeader (0).GetTypeString () << " seq "
-         << psduPair.second->GetHeader (0).GetSequenceNumber () << " from "
-         << psduPair.second->GetAddr2 () << " to " << psduPair.second->GetAddr1 ();
-      NS_LOG_INFO (ss.str ());
-    }
-  NS_LOG_INFO (" TXVECTOR " << txVector << "\n");
+  {
+    std::stringstream ss;
+    ss << " " << psduPair.second->GetHeader(0).GetTypeString() << " seq "
+       << psduPair.second->GetHeader(0).GetSequenceNumber() << " from "
+       << psduPair.second->GetAddr2() << " to " << psduPair.second->GetAddr1();
+    NS_LOG_INFO(ss.str());
+  }
+  NS_LOG_INFO(" TXVECTOR " << txVector << "\n");
 
-  if (psduMap.begin ()->second->GetHeader (0).IsQosData ())
-    {
-      m_txCount++;
+  if (psduMap.begin()->second->GetHeader(0).IsQosData())
+  {
+    m_txCount++;
 
-      if (!psduMap.begin ()->second->GetHeader (0).IsRetry ())
-        {
-          // packet transmitted after first association. Switch channel during its
-          // transmission
-          Time txDuration = WifiPhy::CalculateTxDuration (psduMap, txVector, WIFI_PHY_BAND_5GHZ);
-          Simulator::Schedule (txDuration / 2, &WifiChannelSwitchingTest::ChannelSwitch, this);
-        }
+    if (!psduMap.begin()->second->GetHeader(0).IsRetry())
+    {
+      // packet transmitted after first association. Switch channel during its
+      // transmission
+      Time txDuration = WifiPhy::CalculateTxDuration(psduMap, txVector, WIFI_PHY_BAND_5GHZ);
+      Simulator::Schedule(txDuration / 2, &WifiChannelSwitchingTest::ChannelSwitch, this);
     }
+  }
 }
 
-void
-WifiChannelSwitchingTest::L7Receive (Ptr<const Packet> p, const Address& addr)
+void WifiChannelSwitchingTest::L7Receive(Ptr<const Packet> p, const Address& addr)
 {
-  if (p->GetSize () == m_payloadSize)
-    {
-      m_rxBytes += m_payloadSize;
-    }
+  if (p->GetSize() == m_payloadSize)
+  {
+    m_rxBytes += m_payloadSize;
+  }
 }
 
-void
-WifiChannelSwitchingTest::SendPacket (void)
+void WifiChannelSwitchingTest::SendPacket(void)
 {
   PacketSocketAddress socket;
-  socket.SetSingleDevice (m_apDevice.Get (0)->GetIfIndex ());
-  socket.SetPhysicalAddress (m_staDevice.Get (0)->GetAddress ());
-  socket.SetProtocol (1);
+  socket.SetSingleDevice(m_apDevice.Get(0)->GetIfIndex());
+  socket.SetPhysicalAddress(m_staDevice.Get(0)->GetAddress());
+  socket.SetProtocol(1);
 
   // give packet socket powers to nodes.
   PacketSocketHelper packetSocket;
-  packetSocket.Install (m_staNode);
-  packetSocket.Install (m_apNode);
+  packetSocket.Install(m_staNode);
+  packetSocket.Install(m_apNode);
 
-  Ptr<PacketSocketClient> client = CreateObject<PacketSocketClient> ();
-  client->SetAttribute ("PacketSize", UintegerValue (m_payloadSize));
-  client->SetAttribute ("MaxPackets", UintegerValue (1));
-  client->SetAttribute ("Interval", TimeValue (MicroSeconds (0)));
-  client->SetRemote (socket);
-  m_apNode.Get (0)->AddApplication (client);
-  client->SetStartTime (Seconds (0.5));
-  client->SetStopTime (Seconds (1.0));
+  Ptr<PacketSocketClient> client = CreateObject<PacketSocketClient>();
+  client->SetAttribute("PacketSize", UintegerValue(m_payloadSize));
+  client->SetAttribute("MaxPackets", UintegerValue(1));
+  client->SetAttribute("Interval", TimeValue(MicroSeconds(0)));
+  client->SetRemote(socket);
+  m_apNode.Get(0)->AddApplication(client);
+  client->SetStartTime(Seconds(0.5));
+  client->SetStopTime(Seconds(1.0));
 
-  Ptr<PacketSocketServer> server = CreateObject<PacketSocketServer> ();
-  server->SetLocal (socket);
-  m_staNode.Get (0)->AddApplication (server);
-  server->SetStartTime (Seconds (0.0));
-  server->SetStopTime (Seconds (1.0));
+  Ptr<PacketSocketServer> server = CreateObject<PacketSocketServer>();
+  server->SetLocal(socket);
+  m_staNode.Get(0)->AddApplication(server);
+  server->SetStartTime(Seconds(0.0));
+  server->SetStopTime(Seconds(1.0));
 }
 
-void
-WifiChannelSwitchingTest::ChannelSwitch (void)
+void WifiChannelSwitchingTest::ChannelSwitch(void)
 {
-  NS_LOG_INFO ("CHANNEL SWITCH\n");
-  Config::Set ("/NodeList/*/DeviceList/*/$ns3::WifiNetDevice/Phy/$ns3::WifiPhy/ChannelSettings",
-               StringValue ("{1, 20, BAND_2_4GHZ, 0}"));
+  NS_LOG_INFO("CHANNEL SWITCH\n");
+  Config::Set("/NodeList/*/DeviceList/*/$ns3::WifiNetDevice/Phy/$ns3::WifiPhy/ChannelSettings",
+              StringValue("{1, 20, BAND_2_4GHZ, 0}"));
 }
 
-void
-WifiChannelSwitchingTest::StateChange (uint32_t nodeId,
-                                       ns3::Time start,
-                                       ns3::Time duration,
-                                       WifiPhyState state)
+void WifiChannelSwitchingTest::StateChange(uint32_t nodeId,
+                                           ns3::Time start,
+                                           ns3::Time duration,
+                                           WifiPhyState state)
 {
   if (state == WifiPhyState::SWITCHING)
-    {
-      m_channelSwitchCount[nodeId]++;
-    }
+  {
+    m_channelSwitchCount[nodeId]++;
+  }
 }
 
-void
-WifiChannelSwitchingTest::DoRun (void)
+void WifiChannelSwitchingTest::DoRun(void)
 {
-  Time simulationTime (Seconds (6.0));
+  Time simulationTime(Seconds(6.0));
 
-  RngSeedManager::SetSeed (1);
-  RngSeedManager::SetRun (40);
+  RngSeedManager::SetSeed(1);
+  RngSeedManager::SetRun(40);
   int64_t streamNumber = 100;
 
-  m_apNode.Create (1);
-  m_staNode.Create (1);
+  m_apNode.Create(1);
+  m_staNode.Create(1);
 
-  Ptr<MultiModelSpectrumChannel> spectrumChannel = CreateObject<MultiModelSpectrumChannel> ();
-  Ptr<FriisPropagationLossModel> lossModel = CreateObject<FriisPropagationLossModel> ();
-  spectrumChannel->AddPropagationLossModel (lossModel);
-  Ptr<ConstantSpeedPropagationDelayModel> delayModel
-      = CreateObject<ConstantSpeedPropagationDelayModel> ();
-  spectrumChannel->SetPropagationDelayModel (delayModel);
+  Ptr<MultiModelSpectrumChannel> spectrumChannel = CreateObject<MultiModelSpectrumChannel>();
+  Ptr<FriisPropagationLossModel> lossModel = CreateObject<FriisPropagationLossModel>();
+  spectrumChannel->AddPropagationLossModel(lossModel);
+  Ptr<ConstantSpeedPropagationDelayModel> delayModel =
+      CreateObject<ConstantSpeedPropagationDelayModel>();
+  spectrumChannel->SetPropagationDelayModel(delayModel);
 
   SpectrumWifiPhyHelper phy;
-  phy.SetChannel (spectrumChannel);
-  phy.Set ("ChannelSettings", StringValue ("{36, 20, BAND_5GHZ, 0}"));
+  phy.SetChannel(spectrumChannel);
+  phy.Set("ChannelSettings", StringValue("{36, 20, BAND_5GHZ, 0}"));
 
   WifiHelper wifi;
-  wifi.SetStandard (WIFI_STANDARD_80211ax);
-  wifi.SetRemoteStationManager ("ns3::IdealWifiManager");
+  wifi.SetStandard(WIFI_STANDARD_80211ax);
+  wifi.SetRemoteStationManager("ns3::IdealWifiManager");
 
   WifiMacHelper mac;
-  mac.SetType ("ns3::StaWifiMac", "Ssid", SsidValue (Ssid ("channel-switching-test")));
+  mac.SetType("ns3::StaWifiMac", "Ssid", SsidValue(Ssid("channel-switching-test")));
 
-  m_staDevice = wifi.Install (phy, mac, m_staNode);
+  m_staDevice = wifi.Install(phy, mac, m_staNode);
 
-  mac.SetType ("ns3::ApWifiMac",
-               "Ssid",
-               SsidValue (Ssid ("channel-switching-test")),
-               "EnableBeaconJitter",
-               BooleanValue (false));
+  mac.SetType("ns3::ApWifiMac",
+              "Ssid",
+              SsidValue(Ssid("channel-switching-test")),
+              "EnableBeaconJitter",
+              BooleanValue(false));
 
-  m_apDevice = wifi.Install (phy, mac, m_apNode);
+  m_apDevice = wifi.Install(phy, mac, m_apNode);
 
   // Assign fixed streams to random variables in use
-  wifi.AssignStreams (m_apDevice, streamNumber);
+  wifi.AssignStreams(m_apDevice, streamNumber);
 
   MobilityHelper mobility;
-  Ptr<ListPositionAllocator> positionAlloc = CreateObject<ListPositionAllocator> ();
+  Ptr<ListPositionAllocator> positionAlloc = CreateObject<ListPositionAllocator>();
 
-  positionAlloc->Add (Vector (0.0, 0.0, 0.0));
-  positionAlloc->Add (Vector (5.0, 0.0, 0.0));
-  mobility.SetPositionAllocator (positionAlloc);
+  positionAlloc->Add(Vector(0.0, 0.0, 0.0));
+  positionAlloc->Add(Vector(5.0, 0.0, 0.0));
+  mobility.SetPositionAllocator(positionAlloc);
 
-  mobility.SetMobilityModel ("ns3::ConstantPositionMobilityModel");
-  mobility.Install (m_apNode);
-  mobility.Install (m_staNode);
+  mobility.SetMobilityModel("ns3::ConstantPositionMobilityModel");
+  mobility.Install(m_apNode);
+  mobility.Install(m_staNode);
 
-  SendPacket ();
+  SendPacket();
 
-  Config::ConnectWithoutContext (
+  Config::ConnectWithoutContext(
       "/NodeList/*/DeviceList/*/$ns3::WifiNetDevice/Mac/$ns3::StaWifiMac/Assoc",
-      MakeCallback (&WifiChannelSwitchingTest::Associated, this));
-  Config::ConnectWithoutContext ("/NodeList/*/DeviceList/*/$ns3::WifiNetDevice/Phy/PhyTxPsduBegin",
-                                 MakeCallback (&WifiChannelSwitchingTest::Transmit, this));
-  Config::ConnectWithoutContext ("/NodeList/*/ApplicationList/0/$ns3::PacketSocketServer/Rx",
-                                 MakeCallback (&WifiChannelSwitchingTest::L7Receive, this));
-  Config::ConnectWithoutContext (
-      "/NodeList/0/DeviceList/*/$ns3::WifiNetDevice/Phy/State/State",
-      MakeCallback (&WifiChannelSwitchingTest::StateChange, this).Bind (0));
-  Config::ConnectWithoutContext (
-      "/NodeList/1/DeviceList/*/$ns3::WifiNetDevice/Phy/State/State",
-      MakeCallback (&WifiChannelSwitchingTest::StateChange, this).Bind (1));
+      MakeCallback(&WifiChannelSwitchingTest::Associated, this));
+  Config::ConnectWithoutContext("/NodeList/*/DeviceList/*/$ns3::WifiNetDevice/Phy/PhyTxPsduBegin",
+                                MakeCallback(&WifiChannelSwitchingTest::Transmit, this));
+  Config::ConnectWithoutContext("/NodeList/*/ApplicationList/0/$ns3::PacketSocketServer/Rx",
+                                MakeCallback(&WifiChannelSwitchingTest::L7Receive, this));
+  Config::ConnectWithoutContext("/NodeList/0/DeviceList/*/$ns3::WifiNetDevice/Phy/State/State",
+                                MakeCallback(&WifiChannelSwitchingTest::StateChange, this).Bind(0));
+  Config::ConnectWithoutContext("/NodeList/1/DeviceList/*/$ns3::WifiNetDevice/Phy/State/State",
+                                MakeCallback(&WifiChannelSwitchingTest::StateChange, this).Bind(1));
 
-  Simulator::Stop (Seconds (2));
-  Simulator::Run ();
+  Simulator::Stop(Seconds(2));
+  Simulator::Run();
 
-  NS_TEST_EXPECT_MSG_EQ (+m_assocCount, 2, "STA did not associate twice");
-  NS_TEST_EXPECT_MSG_EQ (+m_txCount,
-                         2,
-                         "The QoS Data frame should have been transmitted twice by the AP");
-  NS_TEST_EXPECT_MSG_EQ (m_rxBytes,
-                         m_payloadSize,
-                         "The QoS Data frame should have been received once by the STA");
-  NS_TEST_EXPECT_MSG_EQ (+m_channelSwitchCount[0], 1, "AP had to perform one channel switch");
-  NS_TEST_EXPECT_MSG_EQ (+m_channelSwitchCount[1], 1, "STA had to perform one channel switch");
+  NS_TEST_EXPECT_MSG_EQ(+m_assocCount, 2, "STA did not associate twice");
+  NS_TEST_EXPECT_MSG_EQ(+m_txCount,
+                        2,
+                        "The QoS Data frame should have been transmitted twice by the AP");
+  NS_TEST_EXPECT_MSG_EQ(m_rxBytes,
+                        m_payloadSize,
+                        "The QoS Data frame should have been received once by the STA");
+  NS_TEST_EXPECT_MSG_EQ(+m_channelSwitchCount[0], 1, "AP had to perform one channel switch");
+  NS_TEST_EXPECT_MSG_EQ(+m_channelSwitchCount[1], 1, "STA had to perform one channel switch");
 
-  Simulator::Destroy ();
+  Simulator::Destroy();
 }
 
 /**
@@ -315,13 +306,13 @@ WifiChannelSwitchingTest::DoRun (void)
 class WifiChannelSwitchingTestSuite : public TestSuite
 {
 public:
-  WifiChannelSwitchingTestSuite ();
+  WifiChannelSwitchingTestSuite();
 };
 
-WifiChannelSwitchingTestSuite::WifiChannelSwitchingTestSuite ()
-    : TestSuite ("wifi-channel-switching", UNIT)
+WifiChannelSwitchingTestSuite::WifiChannelSwitchingTestSuite()
+    : TestSuite("wifi-channel-switching", UNIT)
 {
-  AddTestCase (new WifiChannelSwitchingTest, TestCase::QUICK);
+  AddTestCase(new WifiChannelSwitchingTest, TestCase::QUICK);
 }
 
 static WifiChannelSwitchingTestSuite g_issue211TestSuite; ///< the test suite

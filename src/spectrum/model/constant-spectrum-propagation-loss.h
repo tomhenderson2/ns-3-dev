@@ -34,29 +34,29 @@ namespace ns3
 class ConstantSpectrumPropagationLossModel : public SpectrumPropagationLossModel
 {
 public:
-  ConstantSpectrumPropagationLossModel ();
-  ~ConstantSpectrumPropagationLossModel ();
+  ConstantSpectrumPropagationLossModel();
+  ~ConstantSpectrumPropagationLossModel();
 
   /**
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId ();
+  static TypeId GetTypeId();
 
-  virtual Ptr<SpectrumValue>
-  DoCalcRxPowerSpectralDensity (Ptr<const SpectrumSignalParameters> params,
-                                Ptr<const MobilityModel> a,
-                                Ptr<const MobilityModel> b) const;
+  virtual Ptr<SpectrumValue> DoCalcRxPowerSpectralDensity(
+      Ptr<const SpectrumSignalParameters> params,
+      Ptr<const MobilityModel> a,
+      Ptr<const MobilityModel> b) const;
   /**
    * Set the propagation loss
    * \param lossDb the propagation loss [dB]
    */
-  void SetLossDb (double lossDb);
+  void SetLossDb(double lossDb);
   /**
    * Get the propagation loss
    * \returns the propagation loss [dB]
    */
-  double GetLossDb () const;
+  double GetLossDb() const;
 
 protected:
   double m_lossDb;     //!< Propagation loss [dB]

@@ -25,128 +25,117 @@
 
 using namespace ns3;
 
-NS_LOG_COMPONENT_DEFINE ("DataCalculator");
+NS_LOG_COMPONENT_DEFINE("DataCalculator");
 
 static double zero = 0;
 const double ns3::NaN = zero / zero;
 
 //--------------------------------------------------------------
 //----------------------------------------------
-DataCalculator::DataCalculator ()
-    : m_enabled (true)
+DataCalculator::DataCalculator()
+    : m_enabled(true)
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
 }
 
-DataCalculator::~DataCalculator ()
+DataCalculator::~DataCalculator()
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
 }
 
 /* static */
-TypeId
-DataCalculator::GetTypeId (void)
+TypeId DataCalculator::GetTypeId(void)
 {
-  static TypeId tid = TypeId ("ns3::DataCalculator").SetParent<Object> ().SetGroupName ("Stats")
+  static TypeId tid = TypeId("ns3::DataCalculator").SetParent<Object>().SetGroupName("Stats")
       // No AddConstructor because this is an abstract class.
       ;
   return tid;
 }
 
-void
-DataCalculator::DoDispose (void)
+void DataCalculator::DoDispose(void)
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
 
-  Simulator::Cancel (m_startEvent);
-  Simulator::Cancel (m_stopEvent);
+  Simulator::Cancel(m_startEvent);
+  Simulator::Cancel(m_stopEvent);
 
-  Object::DoDispose ();
+  Object::DoDispose();
   // DataCalculator::DoDispose
 }
 
 //----------------------------------------------
-void
-DataCalculator::SetKey (const std::string key)
+void DataCalculator::SetKey(const std::string key)
 {
-  NS_LOG_FUNCTION (this << key);
+  NS_LOG_FUNCTION(this << key);
 
   m_key = key;
   // end DataCalculator::SetKey
 }
 
-std::string
-DataCalculator::GetKey () const
+std::string DataCalculator::GetKey() const
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
 
   return m_key;
   // end DataCalculator::GetKey
 }
 
 //----------------------------------------------
-void
-DataCalculator::SetContext (const std::string context)
+void DataCalculator::SetContext(const std::string context)
 {
-  NS_LOG_FUNCTION (this << context);
+  NS_LOG_FUNCTION(this << context);
 
   m_context = context;
   // end DataCalculator::SetContext
 }
 
-std::string
-DataCalculator::GetContext () const
+std::string DataCalculator::GetContext() const
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
 
   return m_context;
   // end DataCalculator::GetContext
 }
 
 //----------------------------------------------
-void
-DataCalculator::Enable ()
+void DataCalculator::Enable()
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
 
   m_enabled = true;
   // end DataCalculator::Enable
 }
 
-void
-DataCalculator::Disable ()
+void DataCalculator::Disable()
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
 
   m_enabled = false;
   // end DataCalculator::Disable
 }
 
-bool
-DataCalculator::GetEnabled () const
+bool DataCalculator::GetEnabled() const
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
 
   return m_enabled;
   // end DataCalculator::GetEnabled
 }
 
 //----------------------------------------------
-void
-DataCalculator::Start (const Time& startTime)
+void DataCalculator::Start(const Time& startTime)
 {
-  NS_LOG_FUNCTION (this << startTime);
+  NS_LOG_FUNCTION(this << startTime);
 
-  m_startEvent = Simulator::Schedule (startTime, &DataCalculator::Enable, this);
+  m_startEvent = Simulator::Schedule(startTime, &DataCalculator::Enable, this);
 
   // end DataCalculator::Start
 }
 
-void
-DataCalculator::Stop (const Time& stopTime)
+void DataCalculator::Stop(const Time& stopTime)
 {
-  NS_LOG_FUNCTION (this << stopTime);
+  NS_LOG_FUNCTION(this << stopTime);
 
-  m_stopEvent = Simulator::Schedule (stopTime, &DataCalculator::Disable, this);
+  m_stopEvent = Simulator::Schedule(stopTime, &DataCalculator::Disable, this);
   // end DataCalculator::Stop
 }

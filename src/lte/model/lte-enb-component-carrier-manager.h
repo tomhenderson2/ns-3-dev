@@ -79,13 +79,13 @@ class LteCcmMacSapProvider;
 class LteEnbComponentCarrierManager : public Object
 {
 public:
-  LteEnbComponentCarrierManager ();
-  virtual ~LteEnbComponentCarrierManager ();
+  LteEnbComponentCarrierManager();
+  virtual ~LteEnbComponentCarrierManager();
   /**
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId ();
+  static TypeId GetTypeId();
 
   /**
    * \brief Set the "user" part of the ComponentCarrier Management SAP interface that
@@ -93,14 +93,14 @@ public:
    * \param s a reference to the "user" part of the interface, typically a
    *          member of an LteEnbRrc instance
    */
-  virtual void SetLteCcmRrcSapUser (LteCcmRrcSapUser* s);
+  virtual void SetLteCcmRrcSapUser(LteCcmRrcSapUser* s);
 
   /**
    * \brief Export the "provider" part of the ComponentCarrier Management SAP interface.
    * \return the reference to the "provider" part of the interface, typically to
    *         be kept by an LteEnbRlc instance
    */
-  virtual LteCcmRrcSapProvider* GetLteCcmRrcSapProvider ();
+  virtual LteCcmRrcSapProvider* GetLteCcmRrcSapProvider();
 
   /**
    * \brief This function returns a pointer to the LteCcmMacSapUser interface, which
@@ -110,7 +110,7 @@ public:
    *
    * \returns LteCcmMacSapUser*
    */
-  virtual LteCcmMacSapUser* GetLteCcmMacSapUser ();
+  virtual LteCcmMacSapUser* GetLteCcmMacSapUser();
 
   /**
    * \brief Returns the pointer to the LteMacSapProvider interface, the
@@ -122,7 +122,7 @@ public:
    *
    * \returns LteMacSapProvider*
    */
-  virtual LteMacSapProvider* GetLteMacSapProvider ();
+  virtual LteMacSapProvider* GetLteMacSapProvider();
 
   /**
    * \brief Set LteMacSapProvider interface for the MAC object of
@@ -132,7 +132,7 @@ public:
    * \param sap the MAC SAP provider
    * \returns true if successful
    */
-  virtual bool SetMacSapProvider (uint8_t componentCarrierId, LteMacSapProvider* sap);
+  virtual bool SetMacSapProvider(uint8_t componentCarrierId, LteMacSapProvider* sap);
 
   /**
    * \brief Set LteCcmMacSapProvider interface for the MAC object of
@@ -143,17 +143,17 @@ public:
    * \param sap the MAC SAP provider
    * \returns true if successful
    */
-  virtual bool SetCcmMacSapProviders (uint8_t componentCarrierId, LteCcmMacSapProvider* sap);
+  virtual bool SetCcmMacSapProviders(uint8_t componentCarrierId, LteCcmMacSapProvider* sap);
 
   /**
    * \brief Sets the total number of component carriers.
    * \param noOfComponentCarriers number of component carriers
    */
-  virtual void SetNumberOfComponentCarriers (uint16_t noOfComponentCarriers);
+  virtual void SetNumberOfComponentCarriers(uint16_t noOfComponentCarriers);
 
 protected:
   // inherited from Object
-  virtual void DoDispose ();
+  virtual void DoDispose();
 
   /**
    * \brief Implementation of ReportUeMeas.
@@ -161,7 +161,7 @@ protected:
    *             where the report originates from
    * \param measResults a single report of one measurement identity
    */
-  virtual void DoReportUeMeas (uint16_t rnti, LteRrcSap::MeasResults measResults) = 0;
+  virtual void DoReportUeMeas(uint16_t rnti, LteRrcSap::MeasResults measResults) = 0;
 
   /**
    * \brief Structure to represent UE info

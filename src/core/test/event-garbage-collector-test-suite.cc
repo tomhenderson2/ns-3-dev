@@ -50,55 +50,53 @@ class EventGarbageCollectorTestCase : public TestCase
   EventGarbageCollector* m_events; //!< Object under test.
 
   /** Callback to record event invocations. */
-  void EventGarbageCollectorCallback ();
+  void EventGarbageCollectorCallback();
 
 public:
   /** Constructor. */
-  EventGarbageCollectorTestCase ();
+  EventGarbageCollectorTestCase();
   /** Destructor. */
-  virtual ~EventGarbageCollectorTestCase ();
-  virtual void DoRun (void);
+  virtual ~EventGarbageCollectorTestCase();
+  virtual void DoRun(void);
 };
 
-EventGarbageCollectorTestCase::EventGarbageCollectorTestCase ()
-    : TestCase ("EventGarbageCollector"),
-      m_counter (0),
-      m_events (0)
+EventGarbageCollectorTestCase::EventGarbageCollectorTestCase()
+    : TestCase("EventGarbageCollector"),
+      m_counter(0),
+      m_events(0)
 {
 }
 
-EventGarbageCollectorTestCase::~EventGarbageCollectorTestCase ()
+EventGarbageCollectorTestCase::~EventGarbageCollectorTestCase()
 {
 }
 
-void
-EventGarbageCollectorTestCase::EventGarbageCollectorCallback ()
+void EventGarbageCollectorTestCase::EventGarbageCollectorCallback()
 {
   m_counter++;
   if (m_counter == 50)
-    {
-      // this should cause the remaining (50) events to be cancelled
-      delete m_events;
-      m_events = 0;
-    }
+  {
+    // this should cause the remaining (50) events to be cancelled
+    delete m_events;
+    m_events = 0;
+  }
 }
 
-void
-EventGarbageCollectorTestCase::DoRun (void)
+void EventGarbageCollectorTestCase::DoRun(void)
 {
-  m_events = new EventGarbageCollector ();
+  m_events = new EventGarbageCollector();
 
   for (int n = 0; n < 100; n++)
-    {
-      m_events->Track (
-          Simulator::Schedule (Simulator::Now (),
-                               &EventGarbageCollectorTestCase::EventGarbageCollectorCallback,
-                               this));
-    }
-  Simulator::Run ();
-  NS_TEST_EXPECT_MSG_EQ (m_events, 0, "");
-  NS_TEST_EXPECT_MSG_EQ (m_counter, 50, "");
-  Simulator::Destroy ();
+  {
+    m_events->Track(
+        Simulator::Schedule(Simulator::Now(),
+                            &EventGarbageCollectorTestCase::EventGarbageCollectorCallback,
+                            this));
+  }
+  Simulator::Run();
+  NS_TEST_EXPECT_MSG_EQ(m_events, 0, "");
+  NS_TEST_EXPECT_MSG_EQ(m_counter, 50, "");
+  Simulator::Destroy();
 }
 
 /**
@@ -108,10 +106,10 @@ EventGarbageCollectorTestCase::DoRun (void)
 class EventGarbageCollectorTestSuite : public TestSuite
 {
 public:
-  EventGarbageCollectorTestSuite ()
-      : TestSuite ("event-garbage-collector")
+  EventGarbageCollectorTestSuite()
+      : TestSuite("event-garbage-collector")
   {
-    AddTestCase (new EventGarbageCollectorTestCase ());
+    AddTestCase(new EventGarbageCollectorTestCase());
   }
 };
 

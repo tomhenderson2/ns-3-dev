@@ -35,47 +35,47 @@ namespace ns3
 class ThreeGppAntennaModel : public AntennaModel
 {
 public:
-  ThreeGppAntennaModel (void);
-  virtual ~ThreeGppAntennaModel (void) override;
+  ThreeGppAntennaModel(void);
+  virtual ~ThreeGppAntennaModel(void) override;
 
   /**
    * \brief Get the type ID.
    * \return The object TypeId.
    */
-  static TypeId GetTypeId ();
+  static TypeId GetTypeId();
 
   // inherited from AntennaModel
-  virtual double GetGainDb (Angles a) override;
+  virtual double GetGainDb(Angles a) override;
 
   /**
    * Get the vertical beamwidth of the antenna element.
    * \return the vertical beamwidth in degrees
    */
-  double GetVerticalBeamwidth () const;
+  double GetVerticalBeamwidth() const;
 
   /**
    * Get the horizontal beamwidth of the antenna element.
    * \return the horizontal beamwidth in degrees
    */
-  double GetHorizontalBeamwidth () const;
+  double GetHorizontalBeamwidth() const;
 
   /**
    * Get the side-lobe attenuation in the vertical direction of the antenna element.
    * \return side-lobe attenuation in the vertical direction in dB
    */
-  double GetSlaV () const;
+  double GetSlaV() const;
 
   /**
    * Get the naximum attenuation of the antenna element.
    * \return the naximum attenuation in dB
    */
-  double GetMaxAttenuation () const;
+  double GetMaxAttenuation() const;
 
   /**
    * Get the maximum directional gain of the antenna element.
    * \return the maximum directional gain in dBi
    */
-  double GetAntennaElementGain () const;
+  double GetAntennaElementGain() const;
 
 private:
   double m_verticalBeamwidthDegrees;   //!< beamwidth in the vertical direction \f$(\theta_{3dB})\f$

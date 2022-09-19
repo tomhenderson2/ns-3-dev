@@ -34,21 +34,20 @@
 namespace ns3
 {
 
-NS_LOG_COMPONENT_DEFINE ("WallClockSynchronizer");
+NS_LOG_COMPONENT_DEFINE("WallClockSynchronizer");
 
-NS_OBJECT_ENSURE_REGISTERED (WallClockSynchronizer);
+NS_OBJECT_ENSURE_REGISTERED(WallClockSynchronizer);
 
-TypeId
-WallClockSynchronizer::GetTypeId (void)
+TypeId WallClockSynchronizer::GetTypeId(void)
 {
-  static TypeId tid
-      = TypeId ("ns3::WallClockSynchronizer").SetParent<Synchronizer> ().SetGroupName ("Core");
+  static TypeId tid =
+      TypeId("ns3::WallClockSynchronizer").SetParent<Synchronizer>().SetGroupName("Core");
   return tid;
 }
 
-WallClockSynchronizer::WallClockSynchronizer ()
+WallClockSynchronizer::WallClockSynchronizer()
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
   //
   // In Linux, the basic timekeeping unit is derived from a variable called HZ
   // HZ is the frequency in hertz of the system timer.  The system timer fires
@@ -76,34 +75,31 @@ WallClockSynchronizer::WallClockSynchronizer ()
   // If the underlying OS does not support posix clocks, we'll just assume a
   // one millisecond quantum and deal with this as best we can
 
-  m_jiffy = std::chrono::system_clock::period::num * std::nano::den
-            / std::chrono::system_clock::period::den;
-  NS_LOG_INFO ("Jiffy is " << m_jiffy << " ns");
+  m_jiffy = std::chrono::system_clock::period::num * std::nano::den /
+            std::chrono::system_clock::period::den;
+  NS_LOG_INFO("Jiffy is " << m_jiffy << " ns");
 }
 
-WallClockSynchronizer::~WallClockSynchronizer ()
+WallClockSynchronizer::~WallClockSynchronizer()
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
 }
 
-bool
-WallClockSynchronizer::DoRealtime (void)
+bool WallClockSynchronizer::DoRealtime(void)
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
   return true;
 }
 
-uint64_t
-WallClockSynchronizer::DoGetCurrentRealtime (void)
+uint64_t WallClockSynchronizer::DoGetCurrentRealtime(void)
 {
-  NS_LOG_FUNCTION (this);
-  return GetNormalizedRealtime ();
+  NS_LOG_FUNCTION(this);
+  return GetNormalizedRealtime();
 }
 
-void
-WallClockSynchronizer::DoSetOrigin (uint64_t ns)
+void WallClockSynchronizer::DoSetOrigin(uint64_t ns)
 {
-  NS_LOG_FUNCTION (this << ns);
+  NS_LOG_FUNCTION(this << ns);
   //
   // In order to make sure we're really locking the simulation time to some
   // wall-clock time, we need to be able to compare that simulation time to
@@ -112,14 +108,13 @@ WallClockSynchronizer::DoSetOrigin (uint64_t ns)
   // save the real time away so we can subtract it from "now" later and get
   // a count of nanoseconds in real time since the simulation started.
   //
-  m_realtimeOriginNano = GetRealtime ();
-  NS_LOG_INFO ("origin = " << m_realtimeOriginNano);
+  m_realtimeOriginNano = GetRealtime();
+  NS_LOG_INFO("origin = " << m_realtimeOriginNano);
 }
 
-int64_t
-WallClockSynchronizer::DoGetDrift (uint64_t ns)
+int64_t WallClockSynchronizer::DoGetDrift(uint64_t ns)
 {
-  NS_LOG_FUNCTION (this << ns);
+  NS_LOG_FUNCTION(this << ns);
   //
   // In order to make sure we're really locking the simulation time to some
   // wall-clock time, we need to be able to compare that simulation time to
@@ -136,30 +131,29 @@ WallClockSynchronizer::DoGetDrift (uint64_t ns)
   // implementations; and we'll use the ability to report an early result in
   // DoSynchronize below.
   //
-  uint64_t nsNow = GetNormalizedRealtime ();
+  uint64_t nsNow = GetNormalizedRealtime();
 
   if (nsNow > ns)
-    {
-      //
-      // Real time (nsNow) is larger/later than the simulator time (ns).  We are
-      // behind real time and the difference (drift) is positive.
-      //
-      return (int64_t)(nsNow - ns);
-    }
+  {
+    //
+    // Real time (nsNow) is larger/later than the simulator time (ns).  We are
+    // behind real time and the difference (drift) is positive.
+    //
+    return (int64_t)(nsNow - ns);
+  }
   else
-    {
-      //
-      // Real time (nsNow) is smaller/earlier than the simulator time (ns).  We are
-      // ahead of real time and the difference (drift) is negative.
-      //
-      return -(int64_t)(ns - nsNow);
-    }
+  {
+    //
+    // Real time (nsNow) is smaller/earlier than the simulator time (ns).  We are
+    // ahead of real time and the difference (drift) is negative.
+    //
+    return -(int64_t)(ns - nsNow);
+  }
 }
 
-bool
-WallClockSynchronizer::DoSynchronize (uint64_t nsCurrent, uint64_t nsDelay)
+bool WallClockSynchronizer::DoSynchronize(uint64_t nsCurrent, uint64_t nsDelay)
 {
-  NS_LOG_FUNCTION (this << nsCurrent << nsDelay);
+  NS_LOG_FUNCTION(this << nsCurrent << nsDelay);
   //
   // This is the belly of the beast.  We have received two parameters from the
   // simulator proper -- a current simulation time (nsCurrent) and a simulation
@@ -182,8 +176,8 @@ WallClockSynchronizer::DoSynchronize (uint64_t nsCurrent, uint64_t nsDelay)
   // hand, print warning messages, or just ignore the situation and hope it will
   // go away.
   //
-  uint64_t ns = DriftCorrect (nsCurrent, nsDelay);
-  NS_LOG_INFO ("Synchronize ns = " << ns);
+  uint64_t ns = DriftCorrect(nsCurrent, nsDelay);
+  NS_LOG_INFO("Synchronize ns = " << ns);
   //
   // Once we've decided on how long we need to delay, we need to split this
   // time into sleep waits and busy waits.  The reason for this is described
@@ -196,7 +190,7 @@ WallClockSynchronizer::DoSynchronize (uint64_t nsCurrent, uint64_t nsDelay)
   // for some number of jiffies and then busy wait for any leftover time.
   //
   uint64_t numberJiffies = ns / m_jiffy;
-  NS_LOG_INFO ("Synchronize numberJiffies = " << numberJiffies);
+  NS_LOG_INFO("Synchronize numberJiffies = " << numberJiffies);
   //
   // This is where the real world interjects its very ugly head.  The code
   // immediately below reflects the fact that a sleep is actually quite probably
@@ -219,22 +213,22 @@ WallClockSynchronizer::DoSynchronize (uint64_t nsCurrent, uint64_t nsDelay)
   // \todo Hardcoded tunable parameter below.
   //
   if (numberJiffies > 3)
+  {
+    NS_LOG_INFO("SleepWait for " << numberJiffies * m_jiffy << " ns");
+    NS_LOG_INFO("SleepWait until " << nsCurrent + numberJiffies * m_jiffy << " ns");
+    //
+    // SleepWait is interruptible.  If it returns true it meant that the sleep
+    // went until the end.  If it returns false, it means that the sleep was
+    // interrupted by a Signal.  In this case, we need to return and let the
+    // simulator re-evaluate what to do.
+    //
+    if (SleepWait((numberJiffies - 3) * m_jiffy) == false)
     {
-      NS_LOG_INFO ("SleepWait for " << numberJiffies * m_jiffy << " ns");
-      NS_LOG_INFO ("SleepWait until " << nsCurrent + numberJiffies * m_jiffy << " ns");
-      //
-      // SleepWait is interruptible.  If it returns true it meant that the sleep
-      // went until the end.  If it returns false, it means that the sleep was
-      // interrupted by a Signal.  In this case, we need to return and let the
-      // simulator re-evaluate what to do.
-      //
-      if (SleepWait ((numberJiffies - 3) * m_jiffy) == false)
-        {
-          NS_LOG_INFO ("SleepWait interrupted");
-          return false;
-        }
+      NS_LOG_INFO("SleepWait interrupted");
+      return false;
     }
-  NS_LOG_INFO ("Done with SleepWait");
+  }
+  NS_LOG_INFO("Done with SleepWait");
   //
   // We asked the system to sleep for some number of jiffies, but that doesn't
   // mean we actually did.  Let's re-evaluate what we need to do here.  Maybe
@@ -251,17 +245,17 @@ WallClockSynchronizer::DoSynchronize (uint64_t nsCurrent, uint64_t nsDelay)
   // nanoseconds.  The place were we want to be is described by the parameters
   // we were passed by the simulator.
   //
-  int64_t nsDrift = DoGetDrift (nsCurrent + nsDelay);
+  int64_t nsDrift = DoGetDrift(nsCurrent + nsDelay);
   //
   // If the drift is positive, we are already late and we need to just bail out
   // of here as fast as we can.  Return true to indicate that the requested time
   // has, in fact, passed.
   //
   if (nsDrift >= 0)
-    {
-      NS_LOG_INFO ("Back from SleepWait: IML8 " << nsDrift);
-      return true;
-    }
+  {
+    NS_LOG_INFO("Back from SleepWait: IML8 " << nsDrift);
+    return true;
+  }
   //
   // There are some number of nanoseconds left over and we need to wait until
   // the time defined by nsDrift.  We'll do a SpinWait since the usual case
@@ -269,95 +263,88 @@ WallClockSynchronizer::DoSynchronize (uint64_t nsCurrent, uint64_t nsDelay)
   // using the SleepWait above.  If SpinWait completes to the end, it will
   // return true; if it is interrupted by a signal it will return false.
   //
-  NS_LOG_INFO ("SpinWait until " << nsCurrent + nsDelay);
-  return SpinWait (nsCurrent + nsDelay);
+  NS_LOG_INFO("SpinWait until " << nsCurrent + nsDelay);
+  return SpinWait(nsCurrent + nsDelay);
 }
 
-void
-WallClockSynchronizer::DoSignal (void)
+void WallClockSynchronizer::DoSignal(void)
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
 
-  std::unique_lock<std::mutex> lock (m_mutex);
+  std::unique_lock<std::mutex> lock(m_mutex);
   m_condition = true;
 
   // Manual unlocking is done before notifying, to avoid waking up
   // the waiting thread only to block again (see notify_one for details).
   // Reference: https://en.cppreference.com/w/cpp/thread/condition_variable
-  lock.unlock ();
-  m_conditionVariable.notify_one ();
+  lock.unlock();
+  m_conditionVariable.notify_one();
 }
 
-void
-WallClockSynchronizer::DoSetCondition (bool cond)
+void WallClockSynchronizer::DoSetCondition(bool cond)
 {
-  NS_LOG_FUNCTION (this << cond);
+  NS_LOG_FUNCTION(this << cond);
   m_condition = cond;
 }
 
-void
-WallClockSynchronizer::DoEventStart (void)
+void WallClockSynchronizer::DoEventStart(void)
 {
-  NS_LOG_FUNCTION (this);
-  m_nsEventStart = GetNormalizedRealtime ();
+  NS_LOG_FUNCTION(this);
+  m_nsEventStart = GetNormalizedRealtime();
 }
 
-uint64_t
-WallClockSynchronizer::DoEventEnd (void)
+uint64_t WallClockSynchronizer::DoEventEnd(void)
 {
-  NS_LOG_FUNCTION (this);
-  return GetNormalizedRealtime () - m_nsEventStart;
+  NS_LOG_FUNCTION(this);
+  return GetNormalizedRealtime() - m_nsEventStart;
 }
 
-bool
-WallClockSynchronizer::SpinWait (uint64_t ns)
+bool WallClockSynchronizer::SpinWait(uint64_t ns)
 {
-  NS_LOG_FUNCTION (this << ns);
+  NS_LOG_FUNCTION(this << ns);
   // We just sit here and spin, wasting CPU cycles until we get to the right
   // time or are told to leave.
   for (;;)
+  {
+    if (GetNormalizedRealtime() >= ns)
     {
-      if (GetNormalizedRealtime () >= ns)
-        {
-          return true;
-        }
-      if (m_condition)
-        {
-          return false;
-        }
+      return true;
     }
+    if (m_condition)
+    {
+      return false;
+    }
+  }
   // Quiet compiler
   return true;
 }
 
-bool
-WallClockSynchronizer::SleepWait (uint64_t ns)
+bool WallClockSynchronizer::SleepWait(uint64_t ns)
 {
-  NS_LOG_FUNCTION (this << ns);
+  NS_LOG_FUNCTION(this << ns);
 
-  std::unique_lock<std::mutex> lock (m_mutex);
-  bool finishedWaiting
-      = m_conditionVariable.wait_for (lock,
-                                      std::chrono::nanoseconds (ns),      // Timeout
-                                      [this] () { return m_condition; }); // Wait condition
+  std::unique_lock<std::mutex> lock(m_mutex);
+  bool finishedWaiting =
+      m_conditionVariable.wait_for(lock,
+                                   std::chrono::nanoseconds(ns),      // Timeout
+                                   [this]() { return m_condition; }); // Wait condition
 
   return finishedWaiting;
 }
 
-uint64_t
-WallClockSynchronizer::DriftCorrect (uint64_t nsNow, uint64_t nsDelay)
+uint64_t WallClockSynchronizer::DriftCorrect(uint64_t nsNow, uint64_t nsDelay)
 {
-  NS_LOG_FUNCTION (this << nsNow << nsDelay);
-  int64_t drift = DoGetDrift (nsNow);
+  NS_LOG_FUNCTION(this << nsNow << nsDelay);
+  int64_t drift = DoGetDrift(nsNow);
   //
   // If we're running late, drift will be positive and we need to correct by
   // delaying for less time.  If we're early for some bizarre reason, we don't
   // do anything since we'll almost instantly self-correct.
   //
   if (drift < 0)
-    {
-      return nsDelay;
-    }
+  {
+    return nsDelay;
+  }
   //
   // If we've drifted out of sync by less than the requested delay, then just
   // subtract the drift from the delay and fix up the drift in one go.  If we
@@ -366,28 +353,26 @@ WallClockSynchronizer::DriftCorrect (uint64_t nsNow, uint64_t nsDelay)
   //
   uint64_t correction = (uint64_t)drift;
   if (correction <= nsDelay)
-    {
-      return nsDelay - correction;
-    }
+  {
+    return nsDelay - correction;
+  }
   else
-    {
-      return 0;
-    }
+  {
+    return 0;
+  }
 }
 
-uint64_t
-WallClockSynchronizer::GetRealtime (void)
+uint64_t WallClockSynchronizer::GetRealtime(void)
 {
-  NS_LOG_FUNCTION (this);
-  auto now = std::chrono::system_clock::now ().time_since_epoch ();
-  return std::chrono::duration_cast<std::chrono::nanoseconds> (now).count ();
+  NS_LOG_FUNCTION(this);
+  auto now = std::chrono::system_clock::now().time_since_epoch();
+  return std::chrono::duration_cast<std::chrono::nanoseconds>(now).count();
 }
 
-uint64_t
-WallClockSynchronizer::GetNormalizedRealtime (void)
+uint64_t WallClockSynchronizer::GetNormalizedRealtime(void)
 {
-  NS_LOG_FUNCTION (this);
-  return GetRealtime () - m_realtimeOriginNano;
+  NS_LOG_FUNCTION(this);
+  return GetRealtime() - m_realtimeOriginNano;
 }
 
 } // namespace ns3

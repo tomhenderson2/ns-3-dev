@@ -33,7 +33,7 @@
 
 using namespace ns3;
 
-NS_LOG_COMPONENT_DEFINE ("TestStringValueFormatting");
+NS_LOG_COMPONENT_DEFINE("TestStringValueFormatting");
 
 namespace
 {
@@ -53,42 +53,40 @@ public:
    * \brief Register this type and get the TypeId.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
   /** Default constructor */
-  FormattingTestObject ();
+  FormattingTestObject();
   /**
    * Get the test variable
    * \returns the test variable
    */
-  Ptr<RandomVariableStream> GetTestVariable (void) const;
+  Ptr<RandomVariableStream> GetTestVariable(void) const;
 
 private:
   Ptr<RandomVariableStream> m_testVariable; //!< The test variable
 };
 
-NS_OBJECT_ENSURE_REGISTERED (FormattingTestObject);
+NS_OBJECT_ENSURE_REGISTERED(FormattingTestObject);
 
-TypeId
-FormattingTestObject::GetTypeId (void)
+TypeId FormattingTestObject::GetTypeId(void)
 {
-  static TypeId tid
-      = TypeId ("ns3::FormattingTestObject")
-            .SetParent<Object> ()
-            .AddConstructor<FormattingTestObject> ()
-            .AddAttribute ("OnTime",
-                           "A RandomVariableStream used to pick the duration of the 'On' state.",
-                           StringValue ("ns3::ConstantRandomVariable[Constant=1.0]"),
-                           MakePointerAccessor (&FormattingTestObject::m_testVariable),
-                           MakePointerChecker<RandomVariableStream> ());
+  static TypeId tid =
+      TypeId("ns3::FormattingTestObject")
+          .SetParent<Object>()
+          .AddConstructor<FormattingTestObject>()
+          .AddAttribute("OnTime",
+                        "A RandomVariableStream used to pick the duration of the 'On' state.",
+                        StringValue("ns3::ConstantRandomVariable[Constant=1.0]"),
+                        MakePointerAccessor(&FormattingTestObject::m_testVariable),
+                        MakePointerChecker<RandomVariableStream>());
   return tid;
 }
 
-FormattingTestObject::FormattingTestObject ()
+FormattingTestObject::FormattingTestObject()
 {
 }
 
-Ptr<RandomVariableStream>
-FormattingTestObject::GetTestVariable (void) const
+Ptr<RandomVariableStream> FormattingTestObject::GetTestVariable(void) const
 {
   return m_testVariable;
 }
@@ -102,63 +100,60 @@ class FormattingTestObjectHelper
 {
 public:
   /** Default constructor */
-  FormattingTestObjectHelper ();
+  FormattingTestObjectHelper();
   /**
    * Set an attribute by name
    * \param name the attribute
    * \param value the attribute value
    */
-  void SetAttribute (std::string name, const AttributeValue& value);
+  void SetAttribute(std::string name, const AttributeValue& value);
   /**
    * Create an Object as configured by SetAttribute
    * \returns the newly created Object
    */
-  Ptr<Object> CreateFromFactory (void);
+  Ptr<Object> CreateFromFactory(void);
 
 private:
   ObjectFactory m_factory; //!< Object factory
 };
 
-FormattingTestObjectHelper::FormattingTestObjectHelper ()
+FormattingTestObjectHelper::FormattingTestObjectHelper()
 {
-  m_factory.SetTypeId (FormattingTestObject::GetTypeId ());
+  m_factory.SetTypeId(FormattingTestObject::GetTypeId());
 }
 
-void
-FormattingTestObjectHelper::SetAttribute (std::string name, const AttributeValue& value)
+void FormattingTestObjectHelper::SetAttribute(std::string name, const AttributeValue& value)
 {
-  m_factory.Set (name, value);
+  m_factory.Set(name, value);
 }
 
-Ptr<Object>
-FormattingTestObjectHelper::CreateFromFactory (void)
+Ptr<Object> FormattingTestObjectHelper::CreateFromFactory(void)
 {
-  return m_factory.Create ();
+  return m_factory.Create();
 }
 
 } // unnamed namespace
 
-int
-main (int argc, char* argv[])
+int main(int argc, char* argv[])
 {
   // CreateObject parsing
-  Ptr<FormattingTestObject> obj = CreateObject<FormattingTestObject> ();
-  obj->SetAttribute ("OnTime", StringValue ("ns3::UniformRandomVariable"));
-  obj->SetAttribute ("OnTime", StringValue ("ns3::UniformRandomVariable[Min=0.]"));
-  obj->SetAttribute ("OnTime", StringValue ("ns3::UniformRandomVariable[Min=0.|Max=1.]"));
-  obj->SetAttribute ("OnTime", StringValue ("ns3::UniformRandomVariable[Min=50.|Max=100.]"));
+  Ptr<FormattingTestObject> obj = CreateObject<FormattingTestObject>();
+  obj->SetAttribute("OnTime", StringValue("ns3::UniformRandomVariable"));
+  obj->SetAttribute("OnTime", StringValue("ns3::UniformRandomVariable[Min=0.]"));
+  obj->SetAttribute("OnTime", StringValue("ns3::UniformRandomVariable[Min=0.|Max=1.]"));
+  obj->SetAttribute("OnTime", StringValue("ns3::UniformRandomVariable[Min=50.|Max=100.]"));
 
-  Ptr<RandomVariableStream> rvStream = obj->GetTestVariable ();
+  Ptr<RandomVariableStream> rvStream = obj->GetTestVariable();
   // Either GetObject () or DynamicCast may be used to get subclass pointer
-  Ptr<UniformRandomVariable> uniformStream = rvStream->GetObject<UniformRandomVariable> ();
-  NS_ASSERT (uniformStream);
+  Ptr<UniformRandomVariable> uniformStream = rvStream->GetObject<UniformRandomVariable>();
+  NS_ASSERT(uniformStream);
 
   // Check that the last setting of Min to 50 and Max to 100 worked
   DoubleValue val;
-  uniformStream->GetAttribute ("Min", val);
-  NS_ASSERT_MSG (val.Get () == 50, "Minimum not set to 50");
-  uniformStream->GetAttribute ("Max", val);
-  NS_ASSERT_MSG (val.Get () == 100, "Maximum not set to 100");
+  uniformStream->GetAttribute("Min", val);
+  NS_ASSERT_MSG(val.Get() == 50, "Minimum not set to 50");
+  uniformStream->GetAttribute("Max", val);
+  NS_ASSERT_MSG(val.Get() == 100, "Maximum not set to 100");
 
   // The following malformed values should result in an error exit
   // if uncommented
@@ -176,8 +171,8 @@ main (int argc, char* argv[])
 
   // ObjectFactory parsing
   FormattingTestObjectHelper formattingHelper;
-  formattingHelper.SetAttribute ("OnTime",
-                                 StringValue ("ns3::UniformRandomVariable[Min=30.|Max=60.0]"));
+  formattingHelper.SetAttribute("OnTime",
+                                StringValue("ns3::UniformRandomVariable[Min=30.|Max=60.0]"));
   // Attribute doesn't exist
   // formattingHelper.SetAttribute ("OnTime", StringValue ("ns3::UniformRandomVariable[A=0.]"));
   // Missing right bracket
@@ -193,15 +188,15 @@ main (int argc, char* argv[])
   // ("ns3::UniformRandomVariable[Min=30.|Max]"));
 
   // verify that creation occurs correctly
-  Ptr<Object> outputObj = formattingHelper.CreateFromFactory ();
-  Ptr<FormattingTestObject> fto = DynamicCast<FormattingTestObject> (outputObj);
-  NS_ASSERT_MSG (fto, "object creation failed");
-  rvStream = fto->GetTestVariable ();
-  uniformStream = rvStream->GetObject<UniformRandomVariable> ();
-  NS_ASSERT (uniformStream);
+  Ptr<Object> outputObj = formattingHelper.CreateFromFactory();
+  Ptr<FormattingTestObject> fto = DynamicCast<FormattingTestObject>(outputObj);
+  NS_ASSERT_MSG(fto, "object creation failed");
+  rvStream = fto->GetTestVariable();
+  uniformStream = rvStream->GetObject<UniformRandomVariable>();
+  NS_ASSERT(uniformStream);
   // Check that the last setting of Min to 30 and Max to 60 worked
-  uniformStream->GetAttribute ("Min", val);
-  NS_ASSERT_MSG (val.Get () == 30, "Minimum not set to 30");
-  uniformStream->GetAttribute ("Max", val);
-  NS_ASSERT_MSG (val.Get () == 60, "Maximum not set to 60");
+  uniformStream->GetAttribute("Min", val);
+  NS_ASSERT_MSG(val.Get() == 30, "Minimum not set to 30");
+  uniformStream->GetAttribute("Max", val);
+  NS_ASSERT_MSG(val.Get() == 60, "Maximum not set to 60");
 }

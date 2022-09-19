@@ -49,8 +49,8 @@ public:
    * Constructor
    * \param lifetime the lifetime for added entries
    */
-  DuplicatePacketDetection (Time lifetime)
-      : m_idCache (lifetime)
+  DuplicatePacketDetection(Time lifetime)
+      : m_idCache(lifetime)
   {
   }
 
@@ -60,17 +60,17 @@ public:
    * \param header the IP header to check
    * \returns true if duplicate
    */
-  bool IsDuplicate (Ptr<const Packet> p, const Ipv4Header& header);
+  bool IsDuplicate(Ptr<const Packet> p, const Ipv4Header& header);
   /**
    * Set duplicate record lifetime
    * \param lifetime the lifetime for duplicate records
    */
-  void SetLifetime (Time lifetime);
+  void SetLifetime(Time lifetime);
   /**
    * Get duplicate record lifetime
    * \returns the duplicate record lifetime
    */
-  Time GetLifetime () const;
+  Time GetLifetime() const;
 
 private:
   /// Impl

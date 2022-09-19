@@ -34,7 +34,7 @@ namespace ns3
  * \param degrees the angle in degrees
  * \return the angle in radians
  */
-double DegreesToRadians (double degrees);
+double DegreesToRadians(double degrees);
 
 /**
  * \brief converts degrees to radians
@@ -42,7 +42,7 @@ double DegreesToRadians (double degrees);
  * \param degrees the angles in degrees
  * \return the angles in radians
  */
-std::vector<double> DegreesToRadians (const std::vector<double>& degrees);
+std::vector<double> DegreesToRadians(const std::vector<double>& degrees);
 
 /**
  * \brief converts radians to degrees
@@ -50,7 +50,7 @@ std::vector<double> DegreesToRadians (const std::vector<double>& degrees);
  * \param radians the angle in radians
  * \return the angle in degrees
  */
-double RadiansToDegrees (double radians);
+double RadiansToDegrees(double radians);
 
 /**
  * \brief converts radians to degrees
@@ -58,7 +58,7 @@ double RadiansToDegrees (double radians);
  * \param radians the angles in radians
  * \return the angles in degrees
  */
-std::vector<double> RadiansToDegrees (const std::vector<double>& radians);
+std::vector<double> RadiansToDegrees(const std::vector<double>& radians);
 
 /**
  * \brief Wrap angle in [0, 360)
@@ -66,7 +66,7 @@ std::vector<double> RadiansToDegrees (const std::vector<double>& radians);
  * \param a the angle in degrees
  * \return the wrapped angle in degrees
  */
-double WrapTo360 (double a);
+double WrapTo360(double a);
 
 /**
  * \brief Wrap angle in [-180, 180)
@@ -74,7 +74,7 @@ double WrapTo360 (double a);
  * \param a the angle in degrees
  * \return the wrapped angle in degrees
  */
-double WrapTo180 (double a);
+double WrapTo180(double a);
 
 /**
  * \brief Wrap angle in [0, 2*M_PI)
@@ -82,7 +82,7 @@ double WrapTo180 (double a);
  * \param a the angle in radians
  * \return the wrapped angle in radians
  */
-double WrapTo2Pi (double a);
+double WrapTo2Pi(double a);
 
 /**
  * \brief Wrap angle in [-M_PI, M_PI)
@@ -90,7 +90,7 @@ double WrapTo2Pi (double a);
  * \param a the angle in radians
  * \return the wrapped angle in radians
  */
-double WrapToPi (double a);
+double WrapToPi(double a);
 
 /**
  *
@@ -126,7 +126,7 @@ public:
    * \param azimuth the azimuth angle in radians
    * \param inclination the inclination angle in radians
    */
-  Angles (double azimuth, double inclination);
+  Angles(double azimuth, double inclination);
 
   /**
    * This constructor will initialize azimuth and inclination by converting the
@@ -137,7 +137,7 @@ public:
    * \param v the 3D vector in cartesian coordinates
    *
    */
-  Angles (Vector v);
+  Angles(Vector v);
 
   /**
    * This constructor initializes an Angles instance with the angles
@@ -147,35 +147,35 @@ public:
    * \param o the origin (in cartesian coordinates) of the spherical coordinate system
    *
    */
-  Angles (Vector v, Vector o);
+  Angles(Vector v, Vector o);
 
   /**
    * Setter for azimuth angle
    *
    * \param azimuth angle in radians
    */
-  void SetAzimuth (double azimuth);
+  void SetAzimuth(double azimuth);
 
   /**
    * Setter for inclination angle
    *
    * \param inclination angle in radians. Must be in [0, M_PI]
    */
-  void SetInclination (double inclination);
+  void SetInclination(double inclination);
 
   /**
    * Getter for azimuth angle
    *
    * \return azimuth angle in radians
    */
-  double GetAzimuth (void) const;
+  double GetAzimuth(void) const;
 
   /**
    * Getter for inclination angle
    *
    * \return inclination angle in radians
    */
-  double GetInclination (void) const;
+  double GetInclination(void) const;
 
   // friend methods
   /**
@@ -185,7 +185,7 @@ public:
    * \param [in] a The angle.
    * \returns The reference to the output stream.
    */
-  friend std::ostream& operator<< (std::ostream& os, const Angles& a);
+  friend std::ostream& operator<<(std::ostream& os, const Angles& a);
   /**
    * \brief Stream extraction operator.
    *
@@ -193,7 +193,7 @@ public:
    * \param [out] a The angle.
    * \returns The reference to the input stream.
    */
-  friend std::istream& operator>> (std::istream& is, Angles& a);
+  friend std::istream& operator>>(std::istream& is, Angles& a);
 
   static bool m_printDeg; //!< flag for printing in radians or degrees units
 
@@ -201,7 +201,7 @@ private:
   /**
    * Default constructor is disabled
    */
-  Angles ();
+  Angles();
 
   /**
    * Normalize the angle azimuth angle range between in [-M_PI, M_PI)
@@ -212,14 +212,14 @@ private:
    * and can be wrapped in [-M_PI, M_PI), an inclination angle outside
    * the [0, M_PI] range can be ambiguos and is thus not valid.
    */
-  void NormalizeAngles (void);
+  void NormalizeAngles(void);
 
   /**
    * Check if Angle is valid or not
    * Warns the user if the Angle is undefined (non-finite azimuth or inclination),
    * throws an assert if the inclination angle is invalid (not in [0, M_PI])
    */
-  void CheckIfValid (void) const;
+  void CheckIfValid(void) const;
 
   double m_azimuth;     //!< the azimuth angle in radians
   double m_inclination; //!< the inclination angle in radians

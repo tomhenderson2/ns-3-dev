@@ -74,24 +74,24 @@ public:
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
-  TcpCubic ();
+  TcpCubic();
 
   /**
    * Copy constructor
    * \param sock Socket to copy
    */
-  TcpCubic (const TcpCubic& sock);
+  TcpCubic(const TcpCubic& sock);
 
-  virtual std::string GetName () const;
-  virtual void PktsAcked (Ptr<TcpSocketState> tcb, uint32_t segmentsAcked, const Time& rtt);
-  virtual void IncreaseWindow (Ptr<TcpSocketState> tcb, uint32_t segmentsAcked);
-  virtual uint32_t GetSsThresh (Ptr<const TcpSocketState> tcb, uint32_t bytesInFlight);
-  virtual void CongestionStateSet (Ptr<TcpSocketState> tcb,
-                                   const TcpSocketState::TcpCongState_t newState);
+  virtual std::string GetName() const;
+  virtual void PktsAcked(Ptr<TcpSocketState> tcb, uint32_t segmentsAcked, const Time& rtt);
+  virtual void IncreaseWindow(Ptr<TcpSocketState> tcb, uint32_t segmentsAcked);
+  virtual uint32_t GetSsThresh(Ptr<const TcpSocketState> tcb, uint32_t bytesInFlight);
+  virtual void CongestionStateSet(Ptr<TcpSocketState> tcb,
+                                  const TcpSocketState::TcpCongState_t newState);
 
-  virtual Ptr<TcpCongestionOps> Fork ();
+  virtual Ptr<TcpCongestionOps> Fork();
 
 private:
   /**
@@ -140,20 +140,20 @@ private:
    * \brief Reset HyStart parameters
    * \param tcb Transmission Control Block of the connection
    */
-  void HystartReset (Ptr<const TcpSocketState> tcb);
+  void HystartReset(Ptr<const TcpSocketState> tcb);
 
   /**
    * \brief Reset Cubic parameters
    * \param tcb Transmission Control Block of the connection
    */
-  void CubicReset (Ptr<const TcpSocketState> tcb);
+  void CubicReset(Ptr<const TcpSocketState> tcb);
 
   /**
    * \brief Cubic window update after a new ack received
    * \param tcb Transmission Control Block of the connection
    * \returns the congestion window update counter
    */
-  uint32_t Update (Ptr<TcpSocketState> tcb);
+  uint32_t Update(Ptr<TcpSocketState> tcb);
 
   /**
    * \brief Update HyStart parameters
@@ -161,7 +161,7 @@ private:
    * \param tcb Transmission Control Block of the connection
    * \param delay Delay for HyStart algorithm
    */
-  void HystartUpdate (Ptr<TcpSocketState> tcb, const Time& delay);
+  void HystartUpdate(Ptr<TcpSocketState> tcb, const Time& delay);
 
   /**
    * \brief Clamp time value in a range
@@ -173,7 +173,7 @@ private:
    * \return t itself if it is in range, otherwise the min or max
    * value
    */
-  Time HystartDelayThresh (const Time& t) const;
+  Time HystartDelayThresh(const Time& t) const;
 };
 
 } // namespace ns3

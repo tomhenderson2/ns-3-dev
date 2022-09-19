@@ -47,7 +47,7 @@ public:
    *
    * \param remote The address which should be traced
    */
-  V4TraceRouteHelper (Ipv4Address remote);
+  V4TraceRouteHelper(Ipv4Address remote);
 
   /**
    * Install a TraceRoute application on each Node in the provided NodeContainer.
@@ -57,7 +57,7 @@ public:
    *
    * \returns A list of TraceRoute applications, one for each input node
    */
-  ApplicationContainer Install (NodeContainer nodes) const;
+  ApplicationContainer Install(NodeContainer nodes) const;
 
   /**
    * Install a TraceRoute application on the provided Node.  The Node is specified
@@ -67,7 +67,7 @@ public:
    *
    * \returns An ApplicationContainer holding the TraceRoute application created.
    */
-  ApplicationContainer Install (Ptr<Node> node) const;
+  ApplicationContainer Install(Ptr<Node> node) const;
 
   /**
    * Install a TraceRoute application on the provided Node.  The Node is specified
@@ -78,20 +78,20 @@ public:
    *
    * \returns An ApplicationContainer holding the TraceRoute application created.
    */
-  ApplicationContainer Install (std::string nodeName) const;
+  ApplicationContainer Install(std::string nodeName) const;
 
   /**
    * \brief Configure traceRoute applications attribute
    * \param name   attribute's name
    * \param value  attribute's value
    */
-  void SetAttribute (std::string name, const AttributeValue& value);
+  void SetAttribute(std::string name, const AttributeValue& value);
   /**
    * \brief Print the resulting trace routes from given node.
    * \param node The origin node where the traceroute is initiated.
    * \param stream The outputstream used to print the resulting traced routes.
    */
-  static void PrintTraceRouteAt (Ptr<Node> node, Ptr<OutputStreamWrapper> stream);
+  static void PrintTraceRouteAt(Ptr<Node> node, Ptr<OutputStreamWrapper> stream);
 
 private:
   /**
@@ -99,7 +99,7 @@ private:
    * \param node the node
    * \returns a Smart pointer to the installed application
    */
-  Ptr<Application> InstallPriv (Ptr<Node> node) const;
+  Ptr<Application> InstallPriv(Ptr<Node> node) const;
   /// Object factory
   ObjectFactory m_factory;
 };

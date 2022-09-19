@@ -37,15 +37,15 @@ namespace ns3
 class LteHexGridEnbTopologyHelper : public Object
 {
 public:
-  LteHexGridEnbTopologyHelper (void);
-  virtual ~LteHexGridEnbTopologyHelper (void);
+  LteHexGridEnbTopologyHelper(void);
+  virtual ~LteHexGridEnbTopologyHelper(void);
 
   /**
    *  Register this type.
    *  \return The object TypeId.
    */
-  static TypeId GetTypeId (void);
-  virtual void DoDispose (void);
+  static TypeId GetTypeId(void);
+  virtual void DoDispose(void);
 
   /**
    * Set the LteHelper to be used to actually create the EnbNetDevices
@@ -59,7 +59,7 @@ public:
    *
    * \param h a pointer to the EpcHelper to be used
    */
-  void SetLteHelper (Ptr<LteHelper> h);
+  void SetLteHelper(Ptr<LteHelper> h);
 
   /**
    * Position the nodes on a hex grid and install the corresponding
@@ -69,7 +69,7 @@ public:
    *
    * \return the NetDeviceContainer with the newly created devices
    */
-  NetDeviceContainer SetPositionAndInstallEnbDevice (NodeContainer c);
+  NetDeviceContainer SetPositionAndInstallEnbDevice(NodeContainer c);
 
 private:
   /**

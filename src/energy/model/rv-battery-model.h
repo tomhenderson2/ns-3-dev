@@ -56,30 +56,30 @@ public:
    * \brief Get the type ID.
    * \return The object TypeId.
    */
-  static TypeId GetTypeId (void);
-  RvBatteryModel ();
-  virtual ~RvBatteryModel ();
+  static TypeId GetTypeId(void);
+  RvBatteryModel();
+  virtual ~RvBatteryModel();
 
   /**
    * \return Initial energy stored (theoretical capacity) in the battery, in Joules.
    *
    * Implements GetInitialEnergy.
    */
-  virtual double GetInitialEnergy (void) const;
+  virtual double GetInitialEnergy(void) const;
 
   /**
    * \returns Supply voltage at the energy source.
    *
    * Implements GetSupplyVoltage.
    */
-  virtual double GetSupplyVoltage (void) const;
+  virtual double GetSupplyVoltage(void) const;
 
   /**
    * \return Remaining energy in energy source, in Joules
    *
    * Implements GetRemainingEnergy.
    */
-  virtual double GetRemainingEnergy (void);
+  virtual double GetRemainingEnergy(void);
 
   /**
    * \returns Energy fraction.
@@ -87,83 +87,83 @@ public:
    * Implements GetEnergyFraction. For the RV battery model, energy fraction is
    * equivalent to battery level.
    */
-  virtual double GetEnergyFraction (void);
+  virtual double GetEnergyFraction(void);
 
   /**
    * Implements UpdateEnergySource. This function samples the total load (total
    * current) from all devices to discharge the battery.
    */
-  virtual void UpdateEnergySource (void);
+  virtual void UpdateEnergySource(void);
 
   /**
    * \param interval Energy update interval.
    *
    * This function sets the interval between each energy update.
    */
-  void SetSamplingInterval (Time interval);
+  void SetSamplingInterval(Time interval);
 
   /**
    * \returns The interval between each energy update.
    */
-  Time GetSamplingInterval (void) const;
+  Time GetSamplingInterval(void) const;
 
   /**
    * \brief Sets open circuit voltage of battery.
    *
    * \param voltage Open circuit voltage.
    */
-  void SetOpenCircuitVoltage (double voltage);
+  void SetOpenCircuitVoltage(double voltage);
 
   /**
    * \return Open circuit voltage of battery.
    */
-  double GetOpenCircuitVoltage (void) const;
+  double GetOpenCircuitVoltage(void) const;
 
   /**
    * \brief Sets cutoff voltage of battery.
    *
    * \param voltage Cutoff voltage.
    */
-  void SetCutoffVoltage (double voltage);
+  void SetCutoffVoltage(double voltage);
 
   /**
    * \returns Cutoff voltage of battery.
    */
-  double GetCutoffVoltage (void) const;
+  double GetCutoffVoltage(void) const;
 
   /**
    * \brief Sets the alpha value for the battery model.
    *
    * \param alpha Alpha.
    */
-  void SetAlpha (double alpha);
+  void SetAlpha(double alpha);
 
   /**
    * \returns The alpha value used by the battery model.
    */
-  double GetAlpha (void) const;
+  double GetAlpha(void) const;
 
   /**
    * \brief Sets the beta value for the battery model.
    *
    * \param beta Beta.
    */
-  void SetBeta (double beta);
+  void SetBeta(double beta);
 
   /**
    * \returns The beta value used by the battery model.
    */
-  double GetBeta (void) const;
+  double GetBeta(void) const;
 
   /**
    * \returns Battery level [0, 1].
    */
-  double GetBatteryLevel (void);
+  double GetBatteryLevel(void);
 
   /**
    * \returns Lifetime of the battery.
    */
-  Time GetLifetime (void) const;
+  Time GetLifetime(void) const;
 
   /**
    * \brief Sets the number of terms of the infinite sum for estimating battery
@@ -171,27 +171,27 @@ public:
    *
    * \param num Number of terms.
    */
-  void SetNumOfTerms (int num);
+  void SetNumOfTerms(int num);
 
   /**
    * \returns The number of terms of the infinite sum for estimating battery
    * level.
    */
-  int GetNumOfTerms (void) const;
+  int GetNumOfTerms(void) const;
 
 private:
   /// Defined in ns3::Object
-  virtual void DoInitialize (void);
+  virtual void DoInitialize(void);
 
   /// Defined in ns3::Object
-  virtual void DoDispose (void);
+  virtual void DoDispose(void);
 
   /**
    * Handles the remaining energy going to zero event. This function notifies
    * all the energy models aggregated to the node about the energy being
    * depleted. Each energy model is then responsible for its own handler.
    */
-  void HandleEnergyDrainedEvent (void);
+  void HandleEnergyDrainedEvent(void);
 
   /**
    * \brief Discharges the battery.
@@ -206,7 +206,7 @@ private:
    *
    * Note that the load value passed to Discharge has to be in mA.
    */
-  double Discharge (double load, Time t);
+  double Discharge(double load, Time t);
 
   /**
    * \brief RV model A function.
@@ -219,7 +219,7 @@ private:
    *
    * This function computes alpha value using the recorded load profile.
    */
-  double RvModelAFunction (Time t, Time sk, Time sk_1, double beta);
+  double RvModelAFunction(Time t, Time sk, Time sk_1, double beta);
 
 private:
   double m_openCircuitVoltage; //!< Open circuit voltage (in Volts)

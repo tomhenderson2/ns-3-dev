@@ -41,7 +41,7 @@ namespace ns3
 class LteFfrSapProvider
 {
 public:
-  virtual ~LteFfrSapProvider ();
+  virtual ~LteFfrSapProvider();
 
   /**
    * \brief Get vector of available RBG in DL for this Cell
@@ -53,7 +53,7 @@ public:
    * generates vector of RBG which can be used and which can not be used
    * by Scheduler to schedule transmission.
    */
-  virtual std::vector<bool> GetAvailableDlRbg () = 0;
+  virtual std::vector<bool> GetAvailableDlRbg() = 0;
 
   /**
    * \brief Check if UE can be served on i-th RB in DL
@@ -68,7 +68,7 @@ public:
    * If yes, Scheduler will try to allocate this RBG for UE, if not this UE
    * will not be served with this RBG.
    */
-  virtual bool IsDlRbgAvailableForUe (int i, uint16_t rnti) = 0;
+  virtual bool IsDlRbgAvailableForUe(int i, uint16_t rnti) = 0;
 
   /**
    * \brief Get vector of available RB in UL for this Cell
@@ -80,7 +80,7 @@ public:
    * generates vector of RB which can be used and which can not be used
    * by Scheduler to schedule transmission.
    */
-  virtual std::vector<bool> GetAvailableUlRbg () = 0;
+  virtual std::vector<bool> GetAvailableUlRbg() = 0;
 
   /**
    * \brief Check if UE can be served on i-th RB in UL
@@ -95,42 +95,40 @@ public:
    * If yes, Scheduler will try to allocate this RB for UE, if not this UE
    * will not be served with this RB.
    */
-  virtual bool IsUlRbgAvailableForUe (int i, uint16_t rnti) = 0;
+  virtual bool IsUlRbgAvailableForUe(int i, uint16_t rnti) = 0;
 
   /**
    * \brief ReportDlCqiInfo
    * \param params the struct FfMacSchedSapProvider::SchedDlCqiInfoReqParameters
    */
-  virtual void
-  ReportDlCqiInfo (const struct FfMacSchedSapProvider::SchedDlCqiInfoReqParameters& params)
-      = 0;
+  virtual void ReportDlCqiInfo(
+      const struct FfMacSchedSapProvider::SchedDlCqiInfoReqParameters& params) = 0;
 
   /**
    * \brief ReportUlCqiInfo
    * \param params the struct FfMacSchedSapProvider::SchedUlCqiInfoReqParameters
    */
-  virtual void
-  ReportUlCqiInfo (const struct FfMacSchedSapProvider::SchedUlCqiInfoReqParameters& params)
-      = 0;
+  virtual void ReportUlCqiInfo(
+      const struct FfMacSchedSapProvider::SchedUlCqiInfoReqParameters& params) = 0;
 
   /**
    * \brief ReportUlCqiInfo
    * \param ulCqiMap the UL CQI map
    */
-  virtual void ReportUlCqiInfo (std::map<uint16_t, std::vector<double>> ulCqiMap) = 0;
+  virtual void ReportUlCqiInfo(std::map<uint16_t, std::vector<double>> ulCqiMap) = 0;
 
   /**
    * \brief GetTpc
    * \param rnti the RNTI
    * \returns the TCP
    */
-  virtual uint8_t GetTpc (uint16_t rnti) = 0;
+  virtual uint8_t GetTpc(uint16_t rnti) = 0;
 
   /**
    * \brief Get the minimum continuous Ul bandwidth
    * \returns the minimum continuous UL bandwidth
    */
-  virtual uint16_t GetMinContinuousUlBandwidth () = 0;
+  virtual uint16_t GetMinContinuousUlBandwidth() = 0;
 }; // end of class LteFfrSapProvider
 
 /**
@@ -143,7 +141,7 @@ public:
 class LteFfrSapUser
 {
 public:
-  virtual ~LteFfrSapUser ();
+  virtual ~LteFfrSapUser();
 
 }; // end of class LteFfrSapUser
 
@@ -161,23 +159,23 @@ public:
    *
    * \param owner the owner class
    */
-  MemberLteFfrSapProvider (C* owner);
+  MemberLteFfrSapProvider(C* owner);
 
   // Delete default constructor to avoid misuse
-  MemberLteFfrSapProvider () = delete;
+  MemberLteFfrSapProvider() = delete;
 
   // inherited from LteFfrSapProvider
-  virtual std::vector<bool> GetAvailableDlRbg ();
-  virtual bool IsDlRbgAvailableForUe (int i, uint16_t rnti);
-  virtual std::vector<bool> GetAvailableUlRbg ();
-  virtual bool IsUlRbgAvailableForUe (int i, uint16_t rnti);
-  virtual void
-  ReportDlCqiInfo (const struct FfMacSchedSapProvider::SchedDlCqiInfoReqParameters& params);
-  virtual void
-  ReportUlCqiInfo (const struct FfMacSchedSapProvider::SchedUlCqiInfoReqParameters& params);
-  virtual void ReportUlCqiInfo (std::map<uint16_t, std::vector<double>> ulCqiMap);
-  virtual uint8_t GetTpc (uint16_t rnti);
-  virtual uint16_t GetMinContinuousUlBandwidth ();
+  virtual std::vector<bool> GetAvailableDlRbg();
+  virtual bool IsDlRbgAvailableForUe(int i, uint16_t rnti);
+  virtual std::vector<bool> GetAvailableUlRbg();
+  virtual bool IsUlRbgAvailableForUe(int i, uint16_t rnti);
+  virtual void ReportDlCqiInfo(
+      const struct FfMacSchedSapProvider::SchedDlCqiInfoReqParameters& params);
+  virtual void ReportUlCqiInfo(
+      const struct FfMacSchedSapProvider::SchedUlCqiInfoReqParameters& params);
+  virtual void ReportUlCqiInfo(std::map<uint16_t, std::vector<double>> ulCqiMap);
+  virtual uint8_t GetTpc(uint16_t rnti);
+  virtual uint16_t GetMinContinuousUlBandwidth();
 
 private:
   C* m_owner; ///< the owner class
@@ -185,74 +183,65 @@ private:
 }; // end of class MemberLteFfrSapProvider
 
 template <class C>
-MemberLteFfrSapProvider<C>::MemberLteFfrSapProvider (C* owner)
-    : m_owner (owner)
+MemberLteFfrSapProvider<C>::MemberLteFfrSapProvider(C* owner)
+    : m_owner(owner)
 {
 }
 
 template <class C>
-std::vector<bool>
-MemberLteFfrSapProvider<C>::GetAvailableDlRbg ()
+std::vector<bool> MemberLteFfrSapProvider<C>::GetAvailableDlRbg()
 {
-  return m_owner->DoGetAvailableDlRbg ();
+  return m_owner->DoGetAvailableDlRbg();
 }
 
 template <class C>
-bool
-MemberLteFfrSapProvider<C>::IsDlRbgAvailableForUe (int i, uint16_t rnti)
+bool MemberLteFfrSapProvider<C>::IsDlRbgAvailableForUe(int i, uint16_t rnti)
 {
-  return m_owner->DoIsDlRbgAvailableForUe (i, rnti);
+  return m_owner->DoIsDlRbgAvailableForUe(i, rnti);
 }
 
 template <class C>
-std::vector<bool>
-MemberLteFfrSapProvider<C>::GetAvailableUlRbg ()
+std::vector<bool> MemberLteFfrSapProvider<C>::GetAvailableUlRbg()
 {
-  return m_owner->DoGetAvailableUlRbg ();
+  return m_owner->DoGetAvailableUlRbg();
 }
 
 template <class C>
-bool
-MemberLteFfrSapProvider<C>::IsUlRbgAvailableForUe (int i, uint16_t rnti)
+bool MemberLteFfrSapProvider<C>::IsUlRbgAvailableForUe(int i, uint16_t rnti)
 {
-  return m_owner->DoIsUlRbgAvailableForUe (i, rnti);
+  return m_owner->DoIsUlRbgAvailableForUe(i, rnti);
 }
 
 template <class C>
-void
-MemberLteFfrSapProvider<C>::ReportDlCqiInfo (
+void MemberLteFfrSapProvider<C>::ReportDlCqiInfo(
     const struct FfMacSchedSapProvider::SchedDlCqiInfoReqParameters& params)
 {
-  m_owner->DoReportDlCqiInfo (params);
+  m_owner->DoReportDlCqiInfo(params);
 }
 
 template <class C>
-void
-MemberLteFfrSapProvider<C>::ReportUlCqiInfo (
+void MemberLteFfrSapProvider<C>::ReportUlCqiInfo(
     const struct FfMacSchedSapProvider::SchedUlCqiInfoReqParameters& params)
 {
-  m_owner->DoReportUlCqiInfo (params);
+  m_owner->DoReportUlCqiInfo(params);
 }
 
 template <class C>
-void
-MemberLteFfrSapProvider<C>::ReportUlCqiInfo (std::map<uint16_t, std::vector<double>> ulCqiMap)
+void MemberLteFfrSapProvider<C>::ReportUlCqiInfo(std::map<uint16_t, std::vector<double>> ulCqiMap)
 {
-  m_owner->DoReportUlCqiInfo (ulCqiMap);
+  m_owner->DoReportUlCqiInfo(ulCqiMap);
 }
 
 template <class C>
-uint8_t
-MemberLteFfrSapProvider<C>::GetTpc (uint16_t rnti)
+uint8_t MemberLteFfrSapProvider<C>::GetTpc(uint16_t rnti)
 {
-  return m_owner->DoGetTpc (rnti);
+  return m_owner->DoGetTpc(rnti);
 }
 
 template <class C>
-uint16_t
-MemberLteFfrSapProvider<C>::GetMinContinuousUlBandwidth ()
+uint16_t MemberLteFfrSapProvider<C>::GetMinContinuousUlBandwidth()
 {
-  return m_owner->DoGetMinContinuousUlBandwidth ();
+  return m_owner->DoGetMinContinuousUlBandwidth();
 }
 
 /**
@@ -269,10 +258,10 @@ public:
    *
    * \param owner the owner class
    */
-  MemberLteFfrSapUser (C* owner);
+  MemberLteFfrSapUser(C* owner);
 
   // Delete default constructor to avoid misuse
-  MemberLteFfrSapUser () = delete;
+  MemberLteFfrSapUser() = delete;
 
 private:
   C* m_owner; ///< the owner class
@@ -280,8 +269,8 @@ private:
 }; // end of class LteFfrSapUser
 
 template <class C>
-MemberLteFfrSapUser<C>::MemberLteFfrSapUser (C* owner)
-    : m_owner (owner)
+MemberLteFfrSapUser<C>::MemberLteFfrSapUser(C* owner)
+    : m_owner(owner)
 {
 }
 

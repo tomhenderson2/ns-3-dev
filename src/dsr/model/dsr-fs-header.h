@@ -86,91 +86,91 @@ public:
    * \brief Get the type identificator.
    * \return type identificator
    */
-  static TypeId GetTypeId ();
+  static TypeId GetTypeId();
   /**
    * \brief Get the instance type ID.
    * \return instance type ID
    */
-  virtual TypeId GetInstanceTypeId () const;
+  virtual TypeId GetInstanceTypeId() const;
   /**
    * \brief Constructor.
    */
-  DsrFsHeader ();
+  DsrFsHeader();
   /**
    * \brief Destructor.
    */
-  virtual ~DsrFsHeader ();
+  virtual ~DsrFsHeader();
   /**
    * \brief Set the "Next header" field.
    * \param protocol the next header number
    */
-  void SetNextHeader (uint8_t protocol);
+  void SetNextHeader(uint8_t protocol);
   /**
    * \brief Get the next header.
    * \return the next header number
    */
-  uint8_t GetNextHeader () const;
+  uint8_t GetNextHeader() const;
   /**
    * brief Set the message type of the header.
    * \param messageType the message type of the header
    */
-  void SetMessageType (uint8_t messageType);
+  void SetMessageType(uint8_t messageType);
   /**
    * brief Get the message type of the header.
    * \return message type the message type of the header
    */
-  uint8_t GetMessageType () const;
+  uint8_t GetMessageType() const;
   /**
    * brief Set the source ID of the header.
    * \param sourceId the source ID of the header
    */
-  void SetSourceId (uint16_t sourceId);
+  void SetSourceId(uint16_t sourceId);
   /**
    * brief Get the source ID of the header.
    * \return source ID the source ID of the header
    */
-  uint16_t GetSourceId () const;
+  uint16_t GetSourceId() const;
   /**
    * brief Set the dest ID of the header.
    * \param destId the destination ID of the header
    */
-  void SetDestId (uint16_t destId);
+  void SetDestId(uint16_t destId);
   /**
    * brief Get the dest ID of the header.
    * \return dest ID the dest ID of the header
    */
-  uint16_t GetDestId () const;
+  uint16_t GetDestId() const;
   /**
    * brief Set the payload length of the header.
    * \param length the payload length of the header in bytes
    */
-  void SetPayloadLength (uint16_t length);
+  void SetPayloadLength(uint16_t length);
   /**
    * \brief Get the payload length of the header.
    * \return the payload length of the header
    */
-  uint16_t GetPayloadLength () const;
+  uint16_t GetPayloadLength() const;
   /**
    * \brief Print some information about the packet.
    * \param os output stream
    */
-  virtual void Print (std::ostream& os) const;
+  virtual void Print(std::ostream& os) const;
   /**
    * \brief Get the serialized size of the packet.
    * \return size
    */
-  virtual uint32_t GetSerializedSize () const;
+  virtual uint32_t GetSerializedSize() const;
   /**
    * \brief Serialize the packet.
    * \param start Buffer iterator
    */
-  virtual void Serialize (Buffer::Iterator start) const;
+  virtual void Serialize(Buffer::Iterator start) const;
   /**
    * \brief Deserialize the packet.
    * \param start Buffer iterator
    * \return size of the packet
    */
-  virtual uint32_t Deserialize (Buffer::Iterator start);
+  virtual uint32_t Deserialize(Buffer::Iterator start);
 
 private:
   /**
@@ -216,44 +216,44 @@ public:
    * \brief Constructor.
    * \param optionsOffset option offset
    */
-  DsrOptionField (uint32_t optionsOffset);
+  DsrOptionField(uint32_t optionsOffset);
   /**
    * \brief Destructor.
    */
-  ~DsrOptionField ();
+  ~DsrOptionField();
   /**
    * \brief Get the serialized size of the packet.
    * \return size
    */
-  uint32_t GetSerializedSize () const;
+  uint32_t GetSerializedSize() const;
   /**
    * \brief Serialize all added options.
    * \param start Buffer iterator
    */
-  void Serialize (Buffer::Iterator start) const;
+  void Serialize(Buffer::Iterator start) const;
   /**
    * \brief Deserialize the packet.
    * \param start Buffer iterator
    * \param length length
    * \return size of the packet
    */
-  uint32_t Deserialize (Buffer::Iterator start, uint32_t length);
+  uint32_t Deserialize(Buffer::Iterator start, uint32_t length);
   /**
    * \brief Serialize the option, prepending pad1 or padn option as necessary
    * \param option the option header to serialize
    */
-  void AddDsrOption (const DsrOptionHeader& option);
+  void AddDsrOption(const DsrOptionHeader& option);
   /**
    * \brief Get the offset where the options begin, measured from the start of
    * the extension header.
    * \return the offset from the start of the extension header
    */
-  uint32_t GetDsrOptionsOffset ();
+  uint32_t GetDsrOptionsOffset();
   /**
    * \brief Get the buffer.
    * \return buffer
    */
-  Buffer GetDsrOptionBuffer ();
+  Buffer GetDsrOptionBuffer();
 
 private:
   /**
@@ -261,7 +261,7 @@ private:
    * \param alignment alignment
    * \return the number of bytes required to pad
    */
-  uint32_t CalculatePad (DsrOptionHeader::Alignment alignment) const;
+  uint32_t CalculatePad(DsrOptionHeader::Alignment alignment) const;
   /**
    * \brief Data payload.
    */
@@ -283,47 +283,46 @@ public:
    * \brief Get the type identificator.
    * \return type identificator
    */
-  static TypeId GetTypeId ();
+  static TypeId GetTypeId();
   /**
    * \brief Get the instance type ID.
    * \return instance type ID
    */
-  virtual TypeId GetInstanceTypeId () const;
+  virtual TypeId GetInstanceTypeId() const;
   /**
    * \brief Constructor.
    */
-  DsrRoutingHeader ();
+  DsrRoutingHeader();
   /**
    * \brief Destructor.
    */
-  virtual ~DsrRoutingHeader ();
+  virtual ~DsrRoutingHeader();
   /**
    * \brief Print some information about the packet.
    * \param os output stream
    */
-  virtual void Print (std::ostream& os) const;
+  virtual void Print(std::ostream& os) const;
   /**
    * \brief Get the serialized size of the packet.
    * \return size
    */
-  virtual uint32_t GetSerializedSize () const;
+  virtual uint32_t GetSerializedSize() const;
   /**
    * \brief Serialize the packet.
    * \param start Buffer iterator
    */
-  virtual void Serialize (Buffer::Iterator start) const;
+  virtual void Serialize(Buffer::Iterator start) const;
   /**
    * \brief Deserialize the packet.
    * \param start Buffer iterator
    * \return size of the packet
    */
-  virtual uint32_t Deserialize (Buffer::Iterator start);
+  virtual uint32_t Deserialize(Buffer::Iterator start);
 };
 
-static inline std::ostream&
-operator<< (std::ostream& os, const DsrRoutingHeader& dsr)
+static inline std::ostream& operator<<(std::ostream& os, const DsrRoutingHeader& dsr)
 {
-  dsr.Print (os);
+  dsr.Print(os);
   return os;
 }
 

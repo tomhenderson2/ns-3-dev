@@ -50,29 +50,29 @@ public:
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
-  NetDeviceQueueLock ();
-  virtual ~NetDeviceQueueLock ();
+  NetDeviceQueueLock();
+  virtual ~NetDeviceQueueLock();
 
   /**
    * Called by the device to start this device transmission queue.
    * This is the analogous to the netif_tx_start_queue function of the Linux kernel.
    */
-  virtual void Start (void);
+  virtual void Start(void);
 
   /**
    * Called by the device to stop this device transmission queue.
    * This is the analogous to the netif_tx_stop_queue function of the Linux kernel.
    */
-  virtual void Stop (void);
+  virtual void Stop(void);
 
   /**
    * Called by the device to wake the queue disc associated with this
    * device transmission queue. This is done by invoking the wake callback.
    * This is the analogous to the netif_tx_wake_queue function of the Linux kernel.
    */
-  virtual void Wake (void);
+  virtual void Wake(void);
 
   /**
    * \brief Get the status of the device transmission queue.
@@ -81,19 +81,19 @@ public:
    * Called by queue discs to enquire about the status of a given transmission queue.
    * This is the analogous to the netif_xmit_stopped function of the Linux kernel.
    */
-  virtual bool IsStopped (void) const;
+  virtual bool IsStopped(void) const;
 
   /**
    * \brief Called by the netdevice to report the number of bytes queued to the device queue
    * \param bytes number of bytes queued to the device queue
    */
-  virtual void NotifyQueuedBytes (uint32_t bytes);
+  virtual void NotifyQueuedBytes(uint32_t bytes);
 
   /**
    * \brief Called by the netdevice to report the number of bytes it is going to transmit
    * \param bytes number of bytes the device is going to transmit
    */
-  virtual void NotifyTransmittedBytes (uint32_t bytes);
+  virtual void NotifyTransmittedBytes(uint32_t bytes);
 
 private:
   mutable std::mutex m_mutex; //!< Mutex to serialize the operations performed on the queue
@@ -107,22 +107,22 @@ private:
 class NetmapNetDeviceFdReader : public FdReader
 {
 public:
-  NetmapNetDeviceFdReader ();
+  NetmapNetDeviceFdReader();
 
   /**
    * \brief Set size of the read buffer.
    * \param bufferSize the size of the read buffer
    */
-  void SetBufferSize (uint32_t bufferSize);
+  void SetBufferSize(uint32_t bufferSize);
 
   /**
    * \brief Set netmap interface representation.
    * \param nifp the netmap interface representation
    */
-  void SetNetmapIfp (struct netmap_if* nifp);
+  void SetNetmapIfp(struct netmap_if* nifp);
 
 private:
-  FdReader::Data DoRead (void);
+  FdReader::Data DoRead(void);
 
   uint32_t m_bufferSize;    //!< size of the read buffer
   struct netmap_if* m_nifp; //!< Netmap interface representation
@@ -143,48 +143,48 @@ public:
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
-  NetmapNetDevice ();
-  virtual ~NetmapNetDevice ();
+  NetmapNetDevice();
+  virtual ~NetmapNetDevice();
 
   /**
    * \brief Get the number of bytes currently in the netmap transmission ring.
    * \return the number of bytes in the netmap transmission ring.
    */
-  uint32_t GetBytesInNetmapTxRing ();
+  uint32_t GetBytesInNetmapTxRing();
 
   /**
    * \brief Get the number of slots currently available in the netmap transmission ring.
    * \return the number of slots currently available in the netmap transmission ring.
    */
-  int GetSpaceInNetmapTxRing () const;
+  int GetSpaceInNetmapTxRing() const;
 
   /**
    * \brief Set the NetDeviceQueue
    * \param queue the NetDeviceQueue
    */
-  void SetNetDeviceQueue (Ptr<NetDeviceQueue> queue);
+  void SetNetDeviceQueue(Ptr<NetDeviceQueue> queue);
 
   /**
    * \brief Set the netmap interface representation
    * \param nifp the pointer to netmap interface representation
    */
-  void SetNetmapInterfaceRepresentation (struct netmap_if* nifp);
+  void SetNetmapInterfaceRepresentation(struct netmap_if* nifp);
 
   /**
    * \brief Set the netmap transmission rings info
    * \param nTxRings the number of transmission rings
    * \param nTxRingsSlots the number of slots for each transmission ring
    */
-  void SetTxRingsInfo (uint32_t nTxRings, uint32_t nTxRingsSlots);
+  void SetTxRingsInfo(uint32_t nTxRings, uint32_t nTxRingsSlots);
 
   /**
    * \brief Set the netmap receiver rings info
    * \param nRxRings the number of receiver rings
    * \param nRxRingsSlots the number of slots for each receiver ring
    */
-  void SetRxRingsInfo (uint32_t nRxRings, uint32_t nRxRingsSlots);
+  void SetRxRingsInfo(uint32_t nRxRings, uint32_t nRxRingsSlots);
 
   /**
    * \brief The function Writes a packet into the netmap transmission ring.
@@ -192,18 +192,18 @@ public:
    * \param length the packet length
    * \return the number of written bytes
    */
-  virtual ssize_t Write (uint8_t* buffer, size_t length);
+  virtual ssize_t Write(uint8_t* buffer, size_t length);
 
 private:
-  Ptr<FdReader> DoCreateFdReader (void);
-  void DoFinishStartingDevice (void);
-  void DoFinishStoppingDevice (void);
+  Ptr<FdReader> DoCreateFdReader(void);
+  void DoFinishStartingDevice(void);
+  void DoFinishStoppingDevice(void);
 
   /**
    * \brief This function syncs netmap ring and notifies netdevice queue.
    * This function runs in a separate thread.
    */
-  virtual void SyncAndNotifyQueue ();
+  virtual void SyncAndNotifyQueue();
 
   struct netmap_if* m_nifp;                        //!< Netmap interface representation
   uint32_t m_nTxRings;                             //!< Number of transmission rings

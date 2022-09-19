@@ -46,25 +46,25 @@ public:
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
-  WifiSpectrumPhyInterface ();
+  static TypeId GetTypeId(void);
+  WifiSpectrumPhyInterface();
   /**
    * Connect SpectrumWifiPhy object
    * \param phy SpectrumWifiPhy object to be connected to this object
    */
-  void SetSpectrumWifiPhy (const Ptr<SpectrumWifiPhy> phy);
+  void SetSpectrumWifiPhy(const Ptr<SpectrumWifiPhy> phy);
 
-  Ptr<NetDevice> GetDevice () const override;
-  void SetDevice (const Ptr<NetDevice> d) override;
-  void SetMobility (const Ptr<MobilityModel> m) override;
-  Ptr<MobilityModel> GetMobility () const override;
-  void SetChannel (const Ptr<SpectrumChannel> c) override;
-  Ptr<const SpectrumModel> GetRxSpectrumModel () const override;
-  Ptr<Object> GetAntenna () const override;
-  void StartRx (Ptr<SpectrumSignalParameters> params) override;
+  Ptr<NetDevice> GetDevice() const override;
+  void SetDevice(const Ptr<NetDevice> d) override;
+  void SetMobility(const Ptr<MobilityModel> m) override;
+  Ptr<MobilityModel> GetMobility() const override;
+  void SetChannel(const Ptr<SpectrumChannel> c) override;
+  Ptr<const SpectrumModel> GetRxSpectrumModel() const override;
+  Ptr<Object> GetAntenna() const override;
+  void StartRx(Ptr<SpectrumSignalParameters> params) override;
 
 private:
-  void DoDispose (void) override;
+  void DoDispose(void) override;
 
   Ptr<SpectrumWifiPhy> m_spectrumWifiPhy; ///< spectrum PHY
   Ptr<NetDevice> m_netDevice;             ///< the device

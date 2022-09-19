@@ -41,55 +41,55 @@ class Ipv6FlowClassifier;
 class FlowMonitorHelper
 {
 public:
-  FlowMonitorHelper ();
-  ~FlowMonitorHelper ();
+  FlowMonitorHelper();
+  ~FlowMonitorHelper();
 
   // Delete copy constructor and assignment operator to avoid misuse
-  FlowMonitorHelper (const FlowMonitorHelper&) = delete;
-  FlowMonitorHelper& operator= (const FlowMonitorHelper&) = delete;
+  FlowMonitorHelper(const FlowMonitorHelper&) = delete;
+  FlowMonitorHelper& operator=(const FlowMonitorHelper&) = delete;
 
   /**
    * \brief Set an attribute for the to-be-created FlowMonitor object
    * \param n1 attribute name
    * \param v1 attribute value
    */
-  void SetMonitorAttribute (std::string n1, const AttributeValue& v1);
+  void SetMonitorAttribute(std::string n1, const AttributeValue& v1);
 
   /**
    * \brief Enable flow monitoring on a set of nodes
    * \param nodes A NodeContainer holding the set of nodes to work with.
    * \returns a pointer to the FlowMonitor object
    */
-  Ptr<FlowMonitor> Install (NodeContainer nodes);
+  Ptr<FlowMonitor> Install(NodeContainer nodes);
   /**
    * \brief Enable flow monitoring on a single node
    * \param node A Ptr<Node> to the node on which to enable flow monitoring.
    * \returns a pointer to the FlowMonitor object
    */
-  Ptr<FlowMonitor> Install (Ptr<Node> node);
+  Ptr<FlowMonitor> Install(Ptr<Node> node);
   /**
    * \brief Enable flow monitoring on all nodes
    * \returns a pointer to the FlowMonitor object
    */
-  Ptr<FlowMonitor> InstallAll ();
+  Ptr<FlowMonitor> InstallAll();
 
   /**
    * \brief Retrieve the FlowMonitor object created by the Install* methods
    * \returns a pointer to the FlowMonitor object
    */
-  Ptr<FlowMonitor> GetMonitor ();
+  Ptr<FlowMonitor> GetMonitor();
 
   /**
    * \brief Retrieve the FlowClassifier object for IPv4 created by the Install* methods
    * \returns a pointer to the FlowClassifier object
    */
-  Ptr<FlowClassifier> GetClassifier ();
+  Ptr<FlowClassifier> GetClassifier();
 
   /**
    * \brief Retrieve the FlowClassifier object for IPv6 created by the Install* methods
    * \returns a pointer to the FlowClassifier object
    */
-  Ptr<FlowClassifier> GetClassifier6 ();
+  Ptr<FlowClassifier> GetClassifier6();
 
   /**
    * Serializes the results to an std::ostream in XML format
@@ -98,10 +98,10 @@ public:
    * \param enableHistograms if true, include also the histograms in the output
    * \param enableProbes if true, include also the per-probe/flow pair statistics in the output
    */
-  void SerializeToXmlStream (std::ostream& os,
-                             uint16_t indent,
-                             bool enableHistograms,
-                             bool enableProbes);
+  void SerializeToXmlStream(std::ostream& os,
+                            uint16_t indent,
+                            bool enableHistograms,
+                            bool enableProbes);
 
   /**
    * Same as SerializeToXmlStream, but returns the output as a std::string
@@ -110,7 +110,7 @@ public:
    * \param enableProbes if true, include also the per-probe/flow pair statistics in the output
    * \return the XML output as string
    */
-  std::string SerializeToXmlString (uint16_t indent, bool enableHistograms, bool enableProbes);
+  std::string SerializeToXmlString(uint16_t indent, bool enableHistograms, bool enableProbes);
 
   /**
    * Same as SerializeToXmlStream, but writes to a file instead
@@ -118,7 +118,7 @@ public:
    * \param enableHistograms if true, include also the histograms in the output
    * \param enableProbes if true, include also the per-probe/flow pair statistics in the output
    */
-  void SerializeToXmlFile (std::string fileName, bool enableHistograms, bool enableProbes);
+  void SerializeToXmlFile(std::string fileName, bool enableHistograms, bool enableProbes);
 
 private:
   ObjectFactory m_monitorFactory;        //!< Object factory

@@ -35,7 +35,7 @@ namespace ns3
 // Note:  Logging in this file is largely avoided due to the
 // number of calls that are made to these functions and the possibility
 // of causing recursions leading to stack overflow
-NS_LOG_COMPONENT_DEFINE ("int64x64-128");
+NS_LOG_COMPONENT_DEFINE("int64x64-128");
 
 /**
  * \ingroup highprec
@@ -48,8 +48,7 @@ NS_LOG_COMPONENT_DEFINE ("int64x64-128");
  * \param [out] ub The unsigned magnitude of the second operand.
  * \returns \c true if the result will be negative.
  */
-static inline bool
-output_sign (const int128_t sa, const int128_t sb, uint128_t& ua, uint128_t& ub)
+static inline bool output_sign(const int128_t sa, const int128_t sb, uint128_t& ua, uint128_t& ub)
 {
   bool negA = sa < 0;
   bool negB = sb < 0;
@@ -58,17 +57,15 @@ output_sign (const int128_t sa, const int128_t sb, uint128_t& ua, uint128_t& ub)
   return negA != negB;
 }
 
-void
-int64x64_t::Mul (const int64x64_t& o)
+void int64x64_t::Mul(const int64x64_t& o)
 {
   uint128_t a, b;
-  bool negative = output_sign (_v, o._v, a, b);
-  uint128_t result = Umul (a, b);
+  bool negative = output_sign(_v, o._v, a, b);
+  uint128_t result = Umul(a, b);
   _v = negative ? -result : result;
 }
 
-uint128_t
-int64x64_t::Umul (const uint128_t a, const uint128_t b)
+uint128_t int64x64_t::Umul(const uint128_t a, const uint128_t b)
 {
   uint128_t aL = a & HP_MASK_LO;
   uint128_t bL = b & HP_MASK_LO;
@@ -89,8 +86,8 @@ int64x64_t::Umul (const uint128_t a, const uint128_t b)
   // compute the high part 2^128 a.h b.h
   hiPart = aH * bH;
   // if the high part is not zero, put a warning
-  NS_ABORT_MSG_IF ((hiPart & HP_MASK_HI) != 0,
-                   "High precision 128 bits multiplication error: multiplication overflow.");
+  NS_ABORT_MSG_IF((hiPart & HP_MASK_HI) != 0,
+                  "High precision 128 bits multiplication error: multiplication overflow.");
 
   // Adding 64-bit terms to get 128-bit results, with carries
   res1 = loPart >> 64;
@@ -107,17 +104,15 @@ int64x64_t::Umul (const uint128_t a, const uint128_t b)
   return result;
 }
 
-void
-int64x64_t::Div (const int64x64_t& o)
+void int64x64_t::Div(const int64x64_t& o)
 {
   uint128_t a, b;
-  bool negative = output_sign (_v, o._v, a, b);
-  int128_t result = Udiv (a, b);
+  bool negative = output_sign(_v, o._v, a, b);
+  int128_t result = Udiv(a, b);
   _v = negative ? -result : result;
 }
 
-uint128_t
-int64x64_t::Udiv (const uint128_t a, const uint128_t b)
+uint128_t int64x64_t::Udiv(const uint128_t a, const uint128_t b)
 {
   uint128_t rem = a;
   uint128_t den = b;
@@ -129,70 +124,68 @@ int64x64_t::Udiv (const uint128_t a, const uint128_t b)
   const uint64_t DIGITS = 64; // Number of fraction digits (bits) we need
   const uint128_t ZERO = 0;
 
-  NS_ASSERT_MSG (rem < den, "Remainder not less than divisor");
+  NS_ASSERT_MSG(rem < den, "Remainder not less than divisor");
 
   uint64_t digis = 0; // Number of digits we have already
   uint64_t shift = 0; // Number we are going to get this round
 
   // Skip trailing zeros in divisor
   while ((shift < DIGITS) && !(den & 0x1))
+  {
+    ++shift;
+    den >>= 1;
+  }
+
+  while ((digis < DIGITS) && (rem != ZERO))
+  {
+    // Skip leading zeros in remainder
+    while ((digis + shift < DIGITS) && !(rem & HP128_MASK_HI_BIT))
+    {
+      ++shift;
+      rem <<= 1;
+    }
+
+    // Cast off denominator bits if:
+    //   Need more digits and
+    //     LSB is zero or
+    //     rem < den
+    while ((digis + shift < DIGITS) && (!(den & 0x1) || (rem < den)))
     {
       ++shift;
       den >>= 1;
     }
 
-  while ((digis < DIGITS) && (rem != ZERO))
-    {
-      // Skip leading zeros in remainder
-      while ((digis + shift < DIGITS) && !(rem & HP128_MASK_HI_BIT))
-        {
-          ++shift;
-          rem <<= 1;
-        }
+    // Do the division
+    quo = rem / den;
+    rem = rem % den;
 
-      // Cast off denominator bits if:
-      //   Need more digits and
-      //     LSB is zero or
-      //     rem < den
-      while ((digis + shift < DIGITS) && (!(den & 0x1) || (rem < den)))
-        {
-          ++shift;
-          den >>= 1;
-        }
+    // Add in the quotient as shift bits of the fraction
+    result <<= shift;
+    result += quo;
 
-      // Do the division
-      quo = rem / den;
-      rem = rem % den;
-
-      // Add in the quotient as shift bits of the fraction
-      result <<= shift;
-      result += quo;
-
-      digis += shift;
-      shift = 0;
-    }
+    digis += shift;
+    shift = 0;
+  }
   // Did we run out of remainder?
   if (digis < DIGITS)
-    {
-      shift = DIGITS - digis;
-      result <<= shift;
-    }
+  {
+    shift = DIGITS - digis;
+    result <<= shift;
+  }
 
   return result;
 }
 
-void
-int64x64_t::MulByInvert (const int64x64_t& o)
+void int64x64_t::MulByInvert(const int64x64_t& o)
 {
   bool negResult = _v < 0;
   uint128_t a = negResult ? -_v : _v;
-  uint128_t result = UmulByInvert (a, o._v);
+  uint128_t result = UmulByInvert(a, o._v);
 
   _v = negResult ? -result : result;
 }
 
-uint128_t
-int64x64_t::UmulByInvert (const uint128_t a, const uint128_t b)
+uint128_t int64x64_t::UmulByInvert(const uint128_t a, const uint128_t b)
 {
   uint128_t result, ah, bh, al, bl;
   uint128_t hi, mid;
@@ -207,21 +200,20 @@ int64x64_t::UmulByInvert (const uint128_t a, const uint128_t b)
   return result;
 }
 
-int64x64_t
-int64x64_t::Invert (const uint64_t v)
+int64x64_t int64x64_t::Invert(const uint64_t v)
 {
-  NS_ASSERT (v > 1);
+  NS_ASSERT(v > 1);
   uint128_t a;
   a = 1;
   a <<= 64;
   int64x64_t result;
-  result._v = Udiv (a, v);
-  int64x64_t tmp = int64x64_t (v, false);
-  tmp.MulByInvert (result);
-  if (tmp.GetHigh () != 1)
-    {
-      result._v += 1;
-    }
+  result._v = Udiv(a, v);
+  int64x64_t tmp = int64x64_t(v, false);
+  tmp.MulByInvert(result);
+  if (tmp.GetHigh() != 1)
+  {
+    result._v += 1;
+  }
   return result;
 }
 

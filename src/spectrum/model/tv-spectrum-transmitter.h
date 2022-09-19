@@ -55,32 +55,32 @@ public:
     TVTYPE_COFDM
   };
 
-  TvSpectrumTransmitter ();
-  virtual ~TvSpectrumTransmitter ();
+  TvSpectrumTransmitter();
+  virtual ~TvSpectrumTransmitter();
 
   /**
    * Register this type.
    * \return The object TypeId.
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
   // inherited from SpectrumPhy
-  void SetChannel (Ptr<SpectrumChannel> c);
-  void SetMobility (Ptr<MobilityModel> m);
-  void SetDevice (Ptr<NetDevice> d);
-  Ptr<MobilityModel> GetMobility () const;
-  Ptr<NetDevice> GetDevice () const;
+  void SetChannel(Ptr<SpectrumChannel> c);
+  void SetMobility(Ptr<MobilityModel> m);
+  void SetDevice(Ptr<NetDevice> d);
+  Ptr<MobilityModel> GetMobility() const;
+  Ptr<NetDevice> GetDevice() const;
   // device does not use Rx but these pure virtual methods must be implemented
-  Ptr<const SpectrumModel> GetRxSpectrumModel () const;
-  Ptr<Object> GetAntenna () const;
-  void StartRx (Ptr<SpectrumSignalParameters> params);
+  Ptr<const SpectrumModel> GetRxSpectrumModel() const;
+  Ptr<Object> GetAntenna() const;
+  void StartRx(Ptr<SpectrumSignalParameters> params);
 
   /**
    * Get the spectrum channel
    *
    * @return a pointer to the assigned spectrum channel
    */
-  Ptr<SpectrumChannel> GetChannel () const;
+  Ptr<SpectrumChannel> GetChannel() const;
 
   /**
    * Creates power spectral density (PSD) spectrum of the TV transmitter and
@@ -102,24 +102,24 @@ public:
    * Stephen Shellhammer, Ahmed Sadek, and Wenyi Zhang. "Technical Challenges
    * for Cognitive Radio in the TV White Space Spectrum." Qualcomm Incorporated.
    */
-  virtual void CreateTvPsd ();
+  virtual void CreateTvPsd();
 
   /**
    * Get the power spectral density of the TV transmitter's signal
    *
    * @return a pointer to the PSD
    */
-  Ptr<SpectrumValue> GetTxPsd () const;
+  Ptr<SpectrumValue> GetTxPsd() const;
 
   /**
    * Starts the TV Transmitter's transmission on the spectrum channel
    */
-  virtual void Start ();
+  virtual void Start();
 
   /**
    * Stops the TV Transmitter's transmission on the spectrum channel
    */
-  virtual void Stop ();
+  virtual void Stop();
 
 private:
   Ptr<MobilityModel> m_mobility;  //!< Pointer to mobility model object
@@ -128,7 +128,7 @@ private:
   Ptr<SpectrumChannel> m_channel; //!< Pointer to spectrum channel object
 
   /** Sets up signal to be transmitted */
-  virtual void SetupTx ();
+  virtual void SetupTx();
 
   enum TvType m_tvType;      //!< Type of TV transmitter
   double m_startFrequency;   //!< Start frequency (in Hz) of TV transmitter's signal

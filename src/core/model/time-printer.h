@@ -41,14 +41,14 @@ namespace ns3
  *
  * \param [in,out] os The output stream to print on.
  */
-typedef void (*TimePrinter) (std::ostream& os);
+typedef void (*TimePrinter)(std::ostream& os);
 
 /**
  * Default Time printer.
  *
  * \param [in,out] os The output stream to print on.
  */
-void DefaultTimePrinter (std::ostream& os);
+void DefaultTimePrinter(std::ostream& os);
 
 } // namespace ns3
 

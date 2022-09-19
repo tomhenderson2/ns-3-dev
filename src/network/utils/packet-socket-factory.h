@@ -40,16 +40,16 @@ public:
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
-  PacketSocketFactory ();
+  PacketSocketFactory();
 
   /**
    * Creates a PacketSocket and returns a pointer to it.
    *
    * \return a pointer to the created socket
    */
-  virtual Ptr<Socket> CreateSocket (void);
+  virtual Ptr<Socket> CreateSocket(void);
 };
 
 } // namespace ns3

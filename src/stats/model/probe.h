@@ -44,14 +44,14 @@ public:
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId ();
-  Probe ();
-  virtual ~Probe ();
+  static TypeId GetTypeId();
+  Probe();
+  virtual ~Probe();
 
   /**
    * \return true if Probe is currently enabled
    */
-  virtual bool IsEnabled (void) const;
+  virtual bool IsEnabled(void) const;
 
   /**
    * \brief connect to a trace source attribute provided by a given object
@@ -60,7 +60,7 @@ public:
    * \param obj ns3::Object to connect to
    * \return true if the trace source was successfully connected
    */
-  virtual bool ConnectByObject (std::string traceSource, Ptr<Object> obj) = 0;
+  virtual bool ConnectByObject(std::string traceSource, Ptr<Object> obj) = 0;
 
   /**
    * \brief connect to a trace source provided by a config path
@@ -70,7 +70,7 @@ public:
    * Note, if an invalid path is provided, the probe will not be connected
    * to anything.
    */
-  virtual void ConnectByPath (std::string path) = 0;
+  virtual void ConnectByPath(std::string path) = 0;
 
 protected:
   /// Time when logging starts.

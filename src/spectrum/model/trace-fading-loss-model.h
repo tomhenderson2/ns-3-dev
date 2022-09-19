@@ -42,16 +42,16 @@ class MobilityModel;
 class TraceFadingLossModel : public SpectrumPropagationLossModel
 {
 public:
-  TraceFadingLossModel ();
-  virtual ~TraceFadingLossModel ();
+  TraceFadingLossModel();
+  virtual ~TraceFadingLossModel();
 
   /**
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId ();
+  static TypeId GetTypeId();
 
-  virtual void DoInitialize (void);
+  virtual void DoInitialize(void);
 
   /**
    * \brief The couple of mobility node that form a fading channel realization
@@ -66,7 +66,7 @@ public:
    * \param stream first stream index to use
    * \return the number of stream indices assigned by this model
    */
-  int64_t AssignStreams (int64_t stream);
+  int64_t AssignStreams(int64_t stream);
 
 private:
   /**
@@ -76,9 +76,9 @@ private:
    * \return set of values vs frequency representing the received
    *         power in the same units used for the txPsd parameter.
    */
-  Ptr<SpectrumValue> DoCalcRxPowerSpectralDensity (Ptr<const SpectrumSignalParameters> params,
-                                                   Ptr<const MobilityModel> a,
-                                                   Ptr<const MobilityModel> b) const;
+  Ptr<SpectrumValue> DoCalcRxPowerSpectralDensity(Ptr<const SpectrumSignalParameters> params,
+                                                  Ptr<const MobilityModel> a,
+                                                  Ptr<const MobilityModel> b) const;
 
   /**
    * \brief Get the value for a particular sub channel and a given speed
@@ -86,21 +86,21 @@ private:
    * \param speed the relative speed of the two devices
    * \return the loss for a particular sub channel
    */
-  double GetValue (int subChannel, double speed);
+  double GetValue(int subChannel, double speed);
 
   /**
    * \brief Set the trace file name
    * \param fileName the trace file
    */
-  void SetTraceFileName (std::string fileName);
+  void SetTraceFileName(std::string fileName);
   /**
    * \brief Set the trace time
    * \param t the trace time
    */
-  void SetTraceLength (Time t);
+  void SetTraceLength(Time t);
 
   /// Load trace function
-  void LoadTrace ();
+  void LoadTrace();
 
   mutable std::map<ChannelRealizationId_t, int> m_windowOffsetsMap; ///< windows offsets map
 

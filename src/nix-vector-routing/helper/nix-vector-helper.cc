@@ -32,62 +32,58 @@ namespace ns3
 {
 
 template <typename T>
-NixVectorHelper<T>::NixVectorHelper ()
+NixVectorHelper<T>::NixVectorHelper()
 {
   std::string name = (IsIpv4::value ? "Ipv4" : "Ipv6");
-  m_agentFactory.SetTypeId ("ns3::" + name + "NixVectorRouting");
+  m_agentFactory.SetTypeId("ns3::" + name + "NixVectorRouting");
 }
 
 template <typename T>
-NixVectorHelper<T>::NixVectorHelper (const NixVectorHelper<T>& o)
-    : m_agentFactory (o.m_agentFactory)
+NixVectorHelper<T>::NixVectorHelper(const NixVectorHelper<T>& o)
+    : m_agentFactory(o.m_agentFactory)
 {
   // Check if the T is Ipv4RoutingHelper or Ipv6RoutingHelper.
-  NS_ASSERT_MSG ((IsIpv4::value || std::is_same<Ipv6RoutingHelper, T>::value),
-                 "Template parameter is not Ipv4RoutingHelper or Ipv6Routing Helper");
+  NS_ASSERT_MSG((IsIpv4::value || std::is_same<Ipv6RoutingHelper, T>::value),
+                "Template parameter is not Ipv4RoutingHelper or Ipv6Routing Helper");
 }
 
 template <typename T>
-NixVectorHelper<T>*
-NixVectorHelper<T>::Copy (void) const
+NixVectorHelper<T>* NixVectorHelper<T>::Copy(void) const
 {
-  return new NixVectorHelper<T> (*this);
+  return new NixVectorHelper<T>(*this);
 }
 
 template <typename T>
-Ptr<typename NixVectorHelper<T>::IpRoutingProtocol>
-NixVectorHelper<T>::Create (Ptr<Node> node) const
+Ptr<typename NixVectorHelper<T>::IpRoutingProtocol> NixVectorHelper<T>::Create(Ptr<Node> node) const
 {
-  Ptr<NixVectorRouting<IpRoutingProtocol>> agent
-      = m_agentFactory.Create<NixVectorRouting<IpRoutingProtocol>> ();
-  agent->SetNode (node);
-  node->AggregateObject (agent);
+  Ptr<NixVectorRouting<IpRoutingProtocol>> agent =
+      m_agentFactory.Create<NixVectorRouting<IpRoutingProtocol>>();
+  agent->SetNode(node);
+  node->AggregateObject(agent);
   return agent;
 }
 
 template <typename T>
-void
-NixVectorHelper<T>::PrintRoutingPathAt (Time printTime,
-                                        Ptr<Node> source,
-                                        IpAddress dest,
-                                        Ptr<OutputStreamWrapper> stream,
-                                        Time::Unit unit)
+void NixVectorHelper<T>::PrintRoutingPathAt(Time printTime,
+                                            Ptr<Node> source,
+                                            IpAddress dest,
+                                            Ptr<OutputStreamWrapper> stream,
+                                            Time::Unit unit)
 {
-  Simulator::Schedule (printTime, &NixVectorHelper<T>::PrintRoute, source, dest, stream, unit);
+  Simulator::Schedule(printTime, &NixVectorHelper<T>::PrintRoute, source, dest, stream, unit);
 }
 
 template <typename T>
-void
-NixVectorHelper<T>::PrintRoute (Ptr<Node> source,
-                                IpAddress dest,
-                                Ptr<OutputStreamWrapper> stream,
-                                Time::Unit unit)
+void NixVectorHelper<T>::PrintRoute(Ptr<Node> source,
+                                    IpAddress dest,
+                                    Ptr<OutputStreamWrapper> stream,
+                                    Time::Unit unit)
 {
-  Ptr<NixVectorRouting<IpRoutingProtocol>> rp
-      = T::template GetRouting<NixVectorRouting<IpRoutingProtocol>> (
-          source->GetObject<Ip> ()->GetRoutingProtocol ());
-  NS_ASSERT (rp);
-  rp->PrintRoutingPath (source, dest, stream, unit);
+  Ptr<NixVectorRouting<IpRoutingProtocol>> rp =
+      T::template GetRouting<NixVectorRouting<IpRoutingProtocol>>(
+          source->GetObject<Ip>()->GetRoutingProtocol());
+  NS_ASSERT(rp);
+  rp->PrintRoutingPath(source, dest, stream, unit);
 }
 
 template class NixVectorHelper<Ipv4RoutingHelper>;

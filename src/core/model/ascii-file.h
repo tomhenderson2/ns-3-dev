@@ -38,17 +38,17 @@ namespace ns3
 class AsciiFile
 {
 public:
-  AsciiFile ();
-  ~AsciiFile ();
+  AsciiFile();
+  ~AsciiFile();
 
   /**
    * \return true if the 'fail' bit is set in the underlying iostream, false otherwise.
    */
-  bool Fail (void) const;
+  bool Fail(void) const;
   /**
    * \return true if the 'eof' bit is set in the underlying iostream, false otherwise.
    */
-  bool Eof (void) const;
+  bool Eof(void) const;
 
   /**
    * Create a new ascii file or open an existing ascii file.
@@ -56,12 +56,12 @@ public:
    * \param filename String containing the name of the file.
    * \param mode the access mode for the file.
    */
-  void Open (const std::string& filename, std::ios::openmode mode);
+  void Open(const std::string& filename, std::ios::openmode mode);
 
   /**
    * Close the underlying file.
    */
-  void Close (void);
+  void Close(void);
 
   /**
    * \brief Read next line from file
@@ -69,7 +69,7 @@ public:
    * \param line    [out] line from file
    *
    */
-  void Read (std::string& line);
+  void Read(std::string& line);
 
   /**
    * \brief Compare two ASCII files line-by-line
@@ -80,7 +80,7 @@ public:
    * \param  f2         Second ASCII file name
    * \param  lineNumber   [out] Line number of first different line.
    */
-  static bool Diff (const std::string& f1, const std::string& f2, uint64_t& lineNumber);
+  static bool Diff(const std::string& f1, const std::string& f2, uint64_t& lineNumber);
 
 private:
   std::string m_filename; //!< output file name

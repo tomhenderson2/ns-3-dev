@@ -45,38 +45,38 @@ public:
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
-  ComponentCarrierUe ();
+  ComponentCarrierUe();
 
-  virtual ~ComponentCarrierUe (void);
-  virtual void DoDispose (void);
+  virtual ~ComponentCarrierUe(void);
+  virtual void DoDispose(void);
 
   /**
    * \return a pointer to the physical layer.
    */
-  Ptr<LteUePhy> GetPhy (void) const;
+  Ptr<LteUePhy> GetPhy(void) const;
 
   /**
    * \return a pointer to the MAC layer.
    */
-  Ptr<LteUeMac> GetMac (void) const;
+  Ptr<LteUeMac> GetMac(void) const;
 
   /**
    * Set LteUePhy
    * \param s a pointer to the LteUePhy
    */
-  void SetPhy (Ptr<LteUePhy> s);
+  void SetPhy(Ptr<LteUePhy> s);
 
   /**
    * Set the LteEnbMac
    * \param s a pointer to the LteEnbMac
    */
-  void SetMac (Ptr<LteUeMac> s);
+  void SetMac(Ptr<LteUeMac> s);
 
 protected:
   // inherited from Object
-  virtual void DoInitialize (void);
+  virtual void DoInitialize(void);
 
 private:
   Ptr<LteUePhy> m_phy; ///< the Phy instance of this eNodeB component carrier

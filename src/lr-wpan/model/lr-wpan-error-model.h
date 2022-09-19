@@ -40,9 +40,9 @@ public:
    *
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
-  LrWpanErrorModel (void);
+  LrWpanErrorModel(void);
 
   /**
    * Return chunk success rate for given SNR.
@@ -51,7 +51,7 @@ public:
    * \param snr SNR expressed as a power ratio (i.e. not in dB)
    * \param nbits number of bits in the chunk
    */
-  double GetChunkSuccessRate (double snr, uint32_t nbits) const;
+  double GetChunkSuccessRate(double snr, uint32_t nbits) const;
 
 private:
   /**

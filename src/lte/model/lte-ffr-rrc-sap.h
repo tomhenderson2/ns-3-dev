@@ -39,13 +39,13 @@ namespace ns3
 class LteFfrRrcSapProvider
 {
 public:
-  virtual ~LteFfrRrcSapProvider ();
+  virtual ~LteFfrRrcSapProvider();
 
   /**
    * \brief SetCellId
    * \param cellId the Cell Identifier
    */
-  virtual void SetCellId (uint16_t cellId) = 0;
+  virtual void SetCellId(uint16_t cellId) = 0;
 
   /**
    * \brief Configure DL and UL bandwidth in Frequency Reuse Algorithm
@@ -53,7 +53,7 @@ public:
    * \param ulBandwidth UL bandwidth in number of RB
    * \param dlBandwidth DL bandwidth in number of RB
    */
-  virtual void SetBandwidth (uint8_t ulBandwidth, uint8_t dlBandwidth) = 0;
+  virtual void SetBandwidth(uint8_t ulBandwidth, uint8_t dlBandwidth) = 0;
 
   /**
    * \brief Send a UE measurement report to Frequency Reuse algorithm.
@@ -67,13 +67,13 @@ public:
    * may be stored and utilised for the purpose of making decisions within which
    * sub-band UE should be served.
    */
-  virtual void ReportUeMeas (uint16_t rnti, LteRrcSap::MeasResults measResults) = 0;
+  virtual void ReportUeMeas(uint16_t rnti, LteRrcSap::MeasResults measResults) = 0;
 
   /**
    * \brief RecvLoadInformation
    * \param params the EpcX2Sap::LoadInformationParams
    */
-  virtual void RecvLoadInformation (EpcX2Sap::LoadInformationParams params) = 0;
+  virtual void RecvLoadInformation(EpcX2Sap::LoadInformationParams params) = 0;
 
 }; // end of class LteFfrRrcSapProvider
 
@@ -87,7 +87,7 @@ public:
 class LteFfrRrcSapUser
 {
 public:
-  virtual ~LteFfrRrcSapUser ();
+  virtual ~LteFfrRrcSapUser();
 
   /**
    * \brief Request a certain reporting configuration to be fulfilled by the UEs
@@ -105,7 +105,7 @@ public:
    *
    * \note This function is only valid before the simulation begins.
    */
-  virtual uint8_t AddUeMeasReportConfigForFfr (LteRrcSap::ReportConfigEutra reportConfig) = 0;
+  virtual uint8_t AddUeMeasReportConfigForFfr(LteRrcSap::ReportConfigEutra reportConfig) = 0;
 
   /**
    * \brief Instruct the eNodeB RRC entity to perform RrcConnectionReconfiguration
@@ -122,15 +122,14 @@ public:
    * algorithm. It is typically based on the reported UE measurements, which are
    * received through the LteFfrRrcSapProvider::ReportUeMeas function.
    */
-  virtual void SetPdschConfigDedicated (uint16_t rnti,
-                                        LteRrcSap::PdschConfigDedicated pdschConfigDedicated)
-      = 0;
+  virtual void SetPdschConfigDedicated(uint16_t rnti,
+                                       LteRrcSap::PdschConfigDedicated pdschConfigDedicated) = 0;
 
   /**
    * \brief SendLoadInformation
    * \param params the EpcX2Sap::LoadInformationParams
    */
-  virtual void SendLoadInformation (EpcX2Sap::LoadInformationParams params) = 0;
+  virtual void SendLoadInformation(EpcX2Sap::LoadInformationParams params) = 0;
 
 }; // end of class LteFfrRrcSapUser
 
@@ -147,16 +146,16 @@ public:
    * Constructor
    * \param owner the owner class
    */
-  MemberLteFfrRrcSapProvider (C* owner);
+  MemberLteFfrRrcSapProvider(C* owner);
 
   // Delete default constructor to avoid misuse
-  MemberLteFfrRrcSapProvider () = delete;
+  MemberLteFfrRrcSapProvider() = delete;
 
   // inherited from LteHandoverManagementSapProvider
-  virtual void SetCellId (uint16_t cellId);
-  virtual void SetBandwidth (uint8_t ulBandwidth, uint8_t dlBandwidth);
-  virtual void ReportUeMeas (uint16_t rnti, LteRrcSap::MeasResults measResults);
-  virtual void RecvLoadInformation (EpcX2Sap::LoadInformationParams params);
+  virtual void SetCellId(uint16_t cellId);
+  virtual void SetBandwidth(uint8_t ulBandwidth, uint8_t dlBandwidth);
+  virtual void ReportUeMeas(uint16_t rnti, LteRrcSap::MeasResults measResults);
+  virtual void RecvLoadInformation(EpcX2Sap::LoadInformationParams params);
 
 private:
   C* m_owner; ///< the owner class
@@ -164,37 +163,33 @@ private:
 }; // end of class MemberLteFfrRrcSapProvider
 
 template <class C>
-MemberLteFfrRrcSapProvider<C>::MemberLteFfrRrcSapProvider (C* owner)
-    : m_owner (owner)
+MemberLteFfrRrcSapProvider<C>::MemberLteFfrRrcSapProvider(C* owner)
+    : m_owner(owner)
 {
 }
 
 template <class C>
-void
-MemberLteFfrRrcSapProvider<C>::SetCellId (uint16_t cellId)
+void MemberLteFfrRrcSapProvider<C>::SetCellId(uint16_t cellId)
 {
-  m_owner->DoSetCellId (cellId);
+  m_owner->DoSetCellId(cellId);
 }
 
 template <class C>
-void
-MemberLteFfrRrcSapProvider<C>::SetBandwidth (uint8_t ulBandwidth, uint8_t dlBandwidth)
+void MemberLteFfrRrcSapProvider<C>::SetBandwidth(uint8_t ulBandwidth, uint8_t dlBandwidth)
 {
-  m_owner->DoSetBandwidth (ulBandwidth, dlBandwidth);
+  m_owner->DoSetBandwidth(ulBandwidth, dlBandwidth);
 }
 
 template <class C>
-void
-MemberLteFfrRrcSapProvider<C>::ReportUeMeas (uint16_t rnti, LteRrcSap::MeasResults measResults)
+void MemberLteFfrRrcSapProvider<C>::ReportUeMeas(uint16_t rnti, LteRrcSap::MeasResults measResults)
 {
-  m_owner->DoReportUeMeas (rnti, measResults);
+  m_owner->DoReportUeMeas(rnti, measResults);
 }
 
 template <class C>
-void
-MemberLteFfrRrcSapProvider<C>::RecvLoadInformation (EpcX2Sap::LoadInformationParams params)
+void MemberLteFfrRrcSapProvider<C>::RecvLoadInformation(EpcX2Sap::LoadInformationParams params)
 {
-  m_owner->DoRecvLoadInformation (params);
+  m_owner->DoRecvLoadInformation(params);
 }
 
 /**
@@ -211,18 +206,18 @@ public:
    *
    * \param owner the owner class
    */
-  MemberLteFfrRrcSapUser (C* owner);
+  MemberLteFfrRrcSapUser(C* owner);
 
   // Delete default constructor to avoid misuse
-  MemberLteFfrRrcSapUser () = delete;
+  MemberLteFfrRrcSapUser() = delete;
 
   // inherited from LteFfrRrcSapUser
-  virtual uint8_t AddUeMeasReportConfigForFfr (LteRrcSap::ReportConfigEutra reportConfig);
+  virtual uint8_t AddUeMeasReportConfigForFfr(LteRrcSap::ReportConfigEutra reportConfig);
 
-  virtual void SetPdschConfigDedicated (uint16_t rnti,
-                                        LteRrcSap::PdschConfigDedicated pdschConfigDedicated);
+  virtual void SetPdschConfigDedicated(uint16_t rnti,
+                                       LteRrcSap::PdschConfigDedicated pdschConfigDedicated);
 
-  virtual void SendLoadInformation (EpcX2Sap::LoadInformationParams params);
+  virtual void SendLoadInformation(EpcX2Sap::LoadInformationParams params);
 
 private:
   C* m_owner; ///< the owner class
@@ -230,32 +225,30 @@ private:
 }; // end of class LteFfrRrcSapUser
 
 template <class C>
-MemberLteFfrRrcSapUser<C>::MemberLteFfrRrcSapUser (C* owner)
-    : m_owner (owner)
+MemberLteFfrRrcSapUser<C>::MemberLteFfrRrcSapUser(C* owner)
+    : m_owner(owner)
 {
 }
 
 template <class C>
-uint8_t
-MemberLteFfrRrcSapUser<C>::AddUeMeasReportConfigForFfr (LteRrcSap::ReportConfigEutra reportConfig)
+uint8_t MemberLteFfrRrcSapUser<C>::AddUeMeasReportConfigForFfr(
+    LteRrcSap::ReportConfigEutra reportConfig)
 {
-  return m_owner->DoAddUeMeasReportConfigForFfr (reportConfig);
+  return m_owner->DoAddUeMeasReportConfigForFfr(reportConfig);
 }
 
 template <class C>
-void
-MemberLteFfrRrcSapUser<C>::SetPdschConfigDedicated (
+void MemberLteFfrRrcSapUser<C>::SetPdschConfigDedicated(
     uint16_t rnti,
     LteRrcSap::PdschConfigDedicated pdschConfigDedicated)
 {
-  m_owner->DoSetPdschConfigDedicated (rnti, pdschConfigDedicated);
+  m_owner->DoSetPdschConfigDedicated(rnti, pdschConfigDedicated);
 }
 
 template <class C>
-void
-MemberLteFfrRrcSapUser<C>::SendLoadInformation (EpcX2Sap::LoadInformationParams params)
+void MemberLteFfrRrcSapUser<C>::SendLoadInformation(EpcX2Sap::LoadInformationParams params)
 {
-  m_owner->DoSendLoadInformation (params);
+  m_owner->DoSendLoadInformation(params);
 }
 
 } // end of namespace ns3

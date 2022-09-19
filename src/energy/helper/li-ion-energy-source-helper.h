@@ -38,13 +38,13 @@ namespace ns3
 class LiIonEnergySourceHelper : public EnergySourceHelper
 {
 public:
-  LiIonEnergySourceHelper ();
-  ~LiIonEnergySourceHelper ();
+  LiIonEnergySourceHelper();
+  ~LiIonEnergySourceHelper();
 
-  void Set (std::string name, const AttributeValue& v);
+  void Set(std::string name, const AttributeValue& v);
 
 private:
-  virtual Ptr<EnergySource> DoInstall (Ptr<Node> node) const;
+  virtual Ptr<EnergySource> DoInstall(Ptr<Node> node) const;
 
 private:
   ObjectFactory m_liIonEnergySource; //!< LiIon Battery factory

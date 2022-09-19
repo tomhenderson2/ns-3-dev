@@ -50,9 +50,9 @@ public:
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId ();
+  static TypeId GetTypeId();
   /// virtual D-tor for subclasses
-  virtual ~MeshL2RoutingProtocol ();
+  virtual ~MeshL2RoutingProtocol();
   /**
    * Callback to be invoked when route discovery  procedure is completed.
    *
@@ -101,13 +101,12 @@ public:
    * \param routeReply    callback to be invoked after route discovery procedure, supposed
    *                      to really send packet using routing information.
    */
-  virtual bool RequestRoute (uint32_t sourceIface,
-                             const Mac48Address source,
-                             const Mac48Address destination,
-                             Ptr<const Packet> packet,
-                             uint16_t protocolType,
-                             RouteReplyCallback routeReply)
-      = 0;
+  virtual bool RequestRoute(uint32_t sourceIface,
+                            const Mac48Address source,
+                            const Mac48Address destination,
+                            Ptr<const Packet> packet,
+                            uint16_t protocolType,
+                            RouteReplyCallback routeReply) = 0;
   /**
    * \brief When packet is ready to go to upper layer, protocol must
    * remove all its information: tags, header, etc. So,
@@ -122,24 +121,23 @@ public:
    * \attention protocol type is passed by reference, because may be
    * changed
    */
-  virtual bool RemoveRoutingStuff (uint32_t fromIface,
-                                   const Mac48Address source,
-                                   const Mac48Address destination,
-                                   Ptr<Packet> packet,
-                                   uint16_t& protocolType)
-      = 0;
+  virtual bool RemoveRoutingStuff(uint32_t fromIface,
+                                  const Mac48Address source,
+                                  const Mac48Address destination,
+                                  Ptr<Packet> packet,
+                                  uint16_t& protocolType) = 0;
   /**
    * Set host mesh point, analog of SetNode (...) methods for upper layer protocols.
    *
    * \param mp the mesh point device
    */
-  void SetMeshPoint (Ptr<MeshPointDevice> mp);
+  void SetMeshPoint(Ptr<MeshPointDevice> mp);
   /**
    * Each mesh protocol must be installed on the mesh point to work.
    *
    * \returns the mesh point device
    */
-  Ptr<MeshPointDevice> GetMeshPoint () const;
+  Ptr<MeshPointDevice> GetMeshPoint() const;
 
 protected:
   /// Host mesh point

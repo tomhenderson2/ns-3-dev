@@ -45,22 +45,22 @@ public:
   /**
    * \brief Creates a NoOP FR algorithm instance.
    */
-  LteFrNoOpAlgorithm ();
+  LteFrNoOpAlgorithm();
 
-  virtual ~LteFrNoOpAlgorithm ();
+  virtual ~LteFrNoOpAlgorithm();
 
   /**
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId ();
+  static TypeId GetTypeId();
 
   // inherited from LteFfrAlgorithm
-  virtual void SetLteFfrSapUser (LteFfrSapUser* s);
-  virtual LteFfrSapProvider* GetLteFfrSapProvider ();
+  virtual void SetLteFfrSapUser(LteFfrSapUser* s);
+  virtual LteFfrSapProvider* GetLteFfrSapProvider();
 
-  virtual void SetLteFfrRrcSapUser (LteFfrRrcSapUser* s);
-  virtual LteFfrRrcSapProvider* GetLteFfrRrcSapProvider ();
+  virtual void SetLteFfrRrcSapUser(LteFfrRrcSapUser* s);
+  virtual LteFfrRrcSapProvider* GetLteFfrRrcSapProvider();
 
   /// let the forwarder class access the protected and private members
   friend class MemberLteFfrSapProvider<LteFrNoOpAlgorithm>;
@@ -69,27 +69,27 @@ public:
 
 protected:
   // inherited from Object
-  virtual void DoInitialize ();
-  virtual void DoDispose ();
+  virtual void DoInitialize();
+  virtual void DoDispose();
 
-  virtual void Reconfigure ();
+  virtual void Reconfigure();
 
   // FFR SAP PROVIDER IMPLEMENTATION
-  virtual std::vector<bool> DoGetAvailableDlRbg ();
-  virtual bool DoIsDlRbgAvailableForUe (int i, uint16_t rnti);
-  virtual std::vector<bool> DoGetAvailableUlRbg ();
-  virtual bool DoIsUlRbgAvailableForUe (int i, uint16_t rnti);
-  virtual void
-  DoReportDlCqiInfo (const struct FfMacSchedSapProvider::SchedDlCqiInfoReqParameters& params);
-  virtual void
-  DoReportUlCqiInfo (const struct FfMacSchedSapProvider::SchedUlCqiInfoReqParameters& params);
-  virtual void DoReportUlCqiInfo (std::map<uint16_t, std::vector<double>> ulCqiMap);
-  virtual uint8_t DoGetTpc (uint16_t rnti);
-  virtual uint16_t DoGetMinContinuousUlBandwidth ();
+  virtual std::vector<bool> DoGetAvailableDlRbg();
+  virtual bool DoIsDlRbgAvailableForUe(int i, uint16_t rnti);
+  virtual std::vector<bool> DoGetAvailableUlRbg();
+  virtual bool DoIsUlRbgAvailableForUe(int i, uint16_t rnti);
+  virtual void DoReportDlCqiInfo(
+      const struct FfMacSchedSapProvider::SchedDlCqiInfoReqParameters& params);
+  virtual void DoReportUlCqiInfo(
+      const struct FfMacSchedSapProvider::SchedUlCqiInfoReqParameters& params);
+  virtual void DoReportUlCqiInfo(std::map<uint16_t, std::vector<double>> ulCqiMap);
+  virtual uint8_t DoGetTpc(uint16_t rnti);
+  virtual uint16_t DoGetMinContinuousUlBandwidth();
 
   // FFR SAP RRC PROVIDER IMPLEMENTATION
-  virtual void DoReportUeMeas (uint16_t rnti, LteRrcSap::MeasResults measResults);
-  virtual void DoRecvLoadInformation (EpcX2Sap::LoadInformationParams params);
+  virtual void DoReportUeMeas(uint16_t rnti, LteRrcSap::MeasResults measResults);
+  virtual void DoRecvLoadInformation(EpcX2Sap::LoadInformationParams params);
 
 private:
   // FFR SAP

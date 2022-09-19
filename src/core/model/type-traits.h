@@ -229,7 +229,7 @@ private:
    *  \tparam U \deduced Return type.
    */
   template <typename U>
-  struct FunctionPtrTraits<U (*) (void)>
+  struct FunctionPtrTraits<U (*)(void)>
   {
     /** Value. */
     enum
@@ -251,7 +251,7 @@ private:
    *  \tparam V1 \deduced Argument type.
    */
   template <typename U, typename V1>
-  struct FunctionPtrTraits<U (*) (V1)>
+  struct FunctionPtrTraits<U (*)(V1)>
   {
     /** Value. */
     enum
@@ -275,7 +275,7 @@ private:
    *  \tparam V2 \deduced Argument type.
    */
   template <typename U, typename V1, typename V2>
-  struct FunctionPtrTraits<U (*) (V1, V2)>
+  struct FunctionPtrTraits<U (*)(V1, V2)>
   {
     /** Value. */
     enum
@@ -301,7 +301,7 @@ private:
    *  \tparam V3 \deduced Argument type.
    */
   template <typename U, typename V1, typename V2, typename V3>
-  struct FunctionPtrTraits<U (*) (V1, V2, V3)>
+  struct FunctionPtrTraits<U (*)(V1, V2, V3)>
   {
     /** Value. */
     enum
@@ -329,7 +329,7 @@ private:
    *  \tparam V4 \deduced Argument type.
    */
   template <typename U, typename V1, typename V2, typename V3, typename V4>
-  struct FunctionPtrTraits<U (*) (V1, V2, V3, V4)>
+  struct FunctionPtrTraits<U (*)(V1, V2, V3, V4)>
   {
     /** Value. */
     enum
@@ -359,7 +359,7 @@ private:
    *  \tparam V5 \deduced Argument type.
    */
   template <typename U, typename V1, typename V2, typename V3, typename V4, typename V5>
-  struct FunctionPtrTraits<U (*) (V1, V2, V3, V4, V5)>
+  struct FunctionPtrTraits<U (*)(V1, V2, V3, V4, V5)>
   {
     /** Value. */
     enum
@@ -397,7 +397,7 @@ private:
             typename V4,
             typename V5,
             typename V6>
-  struct FunctionPtrTraits<U (*) (V1, V2, V3, V4, V5, V6)>
+  struct FunctionPtrTraits<U (*)(V1, V2, V3, V4, V5, V6)>
   {
     /** Value. */
     enum
@@ -439,7 +439,7 @@ private:
    *  \tparam V \deduced Class type.
    */
   template <typename U, typename V>
-  struct PtrToMemberTraits<U (V::*) (void)>
+  struct PtrToMemberTraits<U (V::*)(void)>
   {
     /** Value. */
     enum
@@ -461,7 +461,7 @@ private:
    *  \tparam V \deduced Class type.
    */
   template <typename U, typename V>
-  struct PtrToMemberTraits<U (V::*) (void) const>
+  struct PtrToMemberTraits<U (V::*)(void) const>
   {
     /** Value. */
     enum
@@ -484,7 +484,7 @@ private:
    *  \tparam W1 \deduced Argument type.
    */
   template <typename U, typename V, typename W1>
-  struct PtrToMemberTraits<U (V::*) (W1)>
+  struct PtrToMemberTraits<U (V::*)(W1)>
   {
     /** Value. */
     enum
@@ -508,7 +508,7 @@ private:
    *  \tparam W1 \deduced Argument type.
    */
   template <typename U, typename V, typename W1>
-  struct PtrToMemberTraits<U (V::*) (W1) const>
+  struct PtrToMemberTraits<U (V::*)(W1) const>
   {
     /** Value. */
     enum
@@ -533,7 +533,7 @@ private:
    *  \tparam W2 \deduced Argument type.
    */
   template <typename U, typename V, typename W1, typename W2>
-  struct PtrToMemberTraits<U (V::*) (W1, W2)>
+  struct PtrToMemberTraits<U (V::*)(W1, W2)>
   {
     /** Value. */
     enum
@@ -559,7 +559,7 @@ private:
    *  \tparam W2 \deduced Argument type.
    */
   template <typename U, typename V, typename W1, typename W2>
-  struct PtrToMemberTraits<U (V::*) (W1, W2) const>
+  struct PtrToMemberTraits<U (V::*)(W1, W2) const>
   {
     /** Value. */
     enum
@@ -586,7 +586,7 @@ private:
    *  \tparam W3 \deduced Argument type.
    */
   template <typename U, typename V, typename W1, typename W2, typename W3>
-  struct PtrToMemberTraits<U (V::*) (W1, W2, W3)>
+  struct PtrToMemberTraits<U (V::*)(W1, W2, W3)>
   {
     /** Value. */
     enum
@@ -614,7 +614,7 @@ private:
    *  \tparam W3 \deduced Argument type.
    */
   template <typename U, typename V, typename W1, typename W2, typename W3>
-  struct PtrToMemberTraits<U (V::*) (W1, W2, W3) const>
+  struct PtrToMemberTraits<U (V::*)(W1, W2, W3) const>
   {
     /** Value. */
     enum
@@ -643,7 +643,7 @@ private:
    *  \tparam W4 \deduced Argument type.
    */
   template <typename U, typename V, typename W1, typename W2, typename W3, typename W4>
-  struct PtrToMemberTraits<U (V::*) (W1, W2, W3, W4)>
+  struct PtrToMemberTraits<U (V::*)(W1, W2, W3, W4)>
   {
     /** Value. */
     enum
@@ -673,7 +673,7 @@ private:
    *  \tparam W4 \deduced Argument type.
    */
   template <typename U, typename V, typename W1, typename W2, typename W3, typename W4>
-  struct PtrToMemberTraits<U (V::*) (W1, W2, W3, W4) const>
+  struct PtrToMemberTraits<U (V::*)(W1, W2, W3, W4) const>
   {
     /** Value. */
     enum
@@ -704,7 +704,7 @@ private:
    *  \tparam W5 \deduced Argument type.
    */
   template <typename U, typename V, typename W1, typename W2, typename W3, typename W4, typename W5>
-  struct PtrToMemberTraits<U (V::*) (W1, W2, W3, W4, W5)>
+  struct PtrToMemberTraits<U (V::*)(W1, W2, W3, W4, W5)>
   {
     /** Value. */
     enum
@@ -736,7 +736,7 @@ private:
    *  \tparam W5 \deduced Argument type.
    */
   template <typename U, typename V, typename W1, typename W2, typename W3, typename W4, typename W5>
-  struct PtrToMemberTraits<U (V::*) (W1, W2, W3, W4, W5) const>
+  struct PtrToMemberTraits<U (V::*)(W1, W2, W3, W4, W5) const>
   {
     /** Value. */
     enum
@@ -776,7 +776,7 @@ private:
             typename W4,
             typename W5,
             typename W6>
-  struct PtrToMemberTraits<U (V::*) (W1, W2, W3, W4, W5, W6)>
+  struct PtrToMemberTraits<U (V::*)(W1, W2, W3, W4, W5, W6)>
   {
     /** Value. */
     enum
@@ -817,7 +817,7 @@ private:
             typename W4,
             typename W5,
             typename W6>
-  struct PtrToMemberTraits<U (V::*) (W1, W2, W3, W4, W5, W6) const>
+  struct PtrToMemberTraits<U (V::*)(W1, W2, W3, W4, W5, W6) const>
   {
     /** Value. */
     enum

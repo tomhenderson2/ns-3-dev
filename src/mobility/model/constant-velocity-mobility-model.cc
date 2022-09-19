@@ -24,53 +24,48 @@
 namespace ns3
 {
 
-NS_OBJECT_ENSURE_REGISTERED (ConstantVelocityMobilityModel);
+NS_OBJECT_ENSURE_REGISTERED(ConstantVelocityMobilityModel);
 
-TypeId
-ConstantVelocityMobilityModel::GetTypeId (void)
+TypeId ConstantVelocityMobilityModel::GetTypeId(void)
 {
-  static TypeId tid = TypeId ("ns3::ConstantVelocityMobilityModel")
-                          .SetParent<MobilityModel> ()
-                          .SetGroupName ("Mobility")
-                          .AddConstructor<ConstantVelocityMobilityModel> ();
+  static TypeId tid = TypeId("ns3::ConstantVelocityMobilityModel")
+                          .SetParent<MobilityModel>()
+                          .SetGroupName("Mobility")
+                          .AddConstructor<ConstantVelocityMobilityModel>();
   return tid;
 }
 
-ConstantVelocityMobilityModel::ConstantVelocityMobilityModel ()
+ConstantVelocityMobilityModel::ConstantVelocityMobilityModel()
 {
 }
 
-ConstantVelocityMobilityModel::~ConstantVelocityMobilityModel ()
+ConstantVelocityMobilityModel::~ConstantVelocityMobilityModel()
 {
 }
 
-void
-ConstantVelocityMobilityModel::SetVelocity (const Vector& speed)
+void ConstantVelocityMobilityModel::SetVelocity(const Vector& speed)
 {
-  m_helper.Update ();
-  m_helper.SetVelocity (speed);
-  m_helper.Unpause ();
-  NotifyCourseChange ();
+  m_helper.Update();
+  m_helper.SetVelocity(speed);
+  m_helper.Unpause();
+  NotifyCourseChange();
 }
 
-Vector
-ConstantVelocityMobilityModel::DoGetPosition (void) const
+Vector ConstantVelocityMobilityModel::DoGetPosition(void) const
 {
-  m_helper.Update ();
-  return m_helper.GetCurrentPosition ();
+  m_helper.Update();
+  return m_helper.GetCurrentPosition();
 }
 
-void
-ConstantVelocityMobilityModel::DoSetPosition (const Vector& position)
+void ConstantVelocityMobilityModel::DoSetPosition(const Vector& position)
 {
-  m_helper.SetPosition (position);
-  NotifyCourseChange ();
+  m_helper.SetPosition(position);
+  NotifyCourseChange();
 }
 
-Vector
-ConstantVelocityMobilityModel::DoGetVelocity (void) const
+Vector ConstantVelocityMobilityModel::DoGetVelocity(void) const
 {
-  return m_helper.GetVelocity ();
+  return m_helper.GetVelocity();
 }
 
 } // namespace ns3

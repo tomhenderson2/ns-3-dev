@@ -86,24 +86,24 @@ public:
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
   /**
    * \brief Constructor
    */
-  TcpBic ();
+  TcpBic();
 
   /**
    * Copy constructor.
    * \param sock The socket to copy from.
    */
-  TcpBic (const TcpBic& sock);
+  TcpBic(const TcpBic& sock);
 
-  virtual std::string GetName () const;
-  virtual void IncreaseWindow (Ptr<TcpSocketState> tcb, uint32_t segmentsAcked);
-  virtual uint32_t GetSsThresh (Ptr<const TcpSocketState> tcb, uint32_t bytesInFlight);
+  virtual std::string GetName() const;
+  virtual void IncreaseWindow(Ptr<TcpSocketState> tcb, uint32_t segmentsAcked);
+  virtual uint32_t GetSsThresh(Ptr<const TcpSocketState> tcb, uint32_t bytesInFlight);
 
-  virtual Ptr<TcpCongestionOps> Fork ();
+  virtual Ptr<TcpCongestionOps> Fork();
 
 protected:
   /**
@@ -111,7 +111,7 @@ protected:
    * \param tcb the socket state.
    * \returns The number of segments acked since the last cwnd increment.
    */
-  virtual uint32_t Update (Ptr<TcpSocketState> tcb);
+  virtual uint32_t Update(Ptr<TcpSocketState> tcb);
 
 private:
   /**

@@ -43,8 +43,8 @@ class UanTxMode;
 class UanTxMode
 {
 public:
-  UanTxMode ();  //!< Constructor.
-  ~UanTxMode (); //!< Destructor.
+  UanTxMode();  //!< Constructor.
+  ~UanTxMode(); //!< Destructor.
 
   /**
    * Modulation type.
@@ -62,54 +62,54 @@ public:
    *
    * \return The modulation type.
    */
-  ModulationType GetModType (void) const;
+  ModulationType GetModType(void) const;
   /**
    * Get the data rate of the transmit mode.
    *
    * \return Data rate of the TX mode, in bits per second.
    */
-  uint32_t GetDataRateBps (void) const;
+  uint32_t GetDataRateBps(void) const;
   /**
    * Get the physical signaling rate.
    *
    * \return PHY rate in symbols per second.
    */
-  uint32_t GetPhyRateSps (void) const;
+  uint32_t GetPhyRateSps(void) const;
   /**
    * Get the transmission center frequency.
    *
    * \return Center frequency, in Hz.
    */
-  uint32_t GetCenterFreqHz (void) const;
+  uint32_t GetCenterFreqHz(void) const;
   /**
    * Get the transmission signal bandwidth.
    *
    * \return Bandwidth in Hz.
    */
-  uint32_t GetBandwidthHz (void) const;
+  uint32_t GetBandwidthHz(void) const;
   /**
    * Get the number of constellation points in the modulation scheme.
    *
    * \return Number of constellation points.
    */
-  uint32_t GetConstellationSize (void) const;
+  uint32_t GetConstellationSize(void) const;
   /**
    * Get the mode name.
    *
    * \return Name
    */
-  std::string GetName (void) const;
+  std::string GetName(void) const;
   /**
    * Get a unique id for the mode.
    *
    * \return Unique ID.
    */
-  uint32_t GetUid (void) const;
+  uint32_t GetUid(void) const;
 
 private:
   friend class UanTxModeFactory;
-  friend std::ostream& operator<< (std::ostream& os, const UanTxMode& mode);
-  friend std::istream& operator>> (std::istream& is, UanTxMode& mode);
+  friend std::ostream& operator<<(std::ostream& os, const UanTxMode& mode);
+  friend std::istream& operator>>(std::istream& is, UanTxMode& mode);
 
   uint32_t m_uid; //!< Mode id
 
@@ -122,7 +122,7 @@ private:
  * \param mode The mode.
  * \return The stream.
  */
-std::ostream& operator<< (std::ostream& os, const UanTxMode& mode);
+std::ostream& operator<<(std::ostream& os, const UanTxMode& mode);
 /**
  * Reads tx mode entry from stream is
  *
@@ -130,7 +130,7 @@ std::ostream& operator<< (std::ostream& os, const UanTxMode& mode);
  * \param mode The mode.
  * \return The stream.
  */
-std::istream& operator>> (std::istream& is, UanTxMode& mode);
+std::istream& operator>>(std::istream& is, UanTxMode& mode);
 
 /**
  * \ingroup uan
@@ -140,8 +140,8 @@ std::istream& operator>> (std::istream& is, UanTxMode& mode);
 class UanTxModeFactory
 {
 public:
-  UanTxModeFactory ();  //!< Constructor.
-  ~UanTxModeFactory (); //!< Destructor.
+  UanTxModeFactory();  //!< Constructor.
+  ~UanTxModeFactory(); //!< Destructor.
 
   /**
    *
@@ -155,13 +155,13 @@ public:
    *
    * \return the transmit mode object
    */
-  static UanTxMode CreateMode (UanTxMode::ModulationType type,
-                               uint32_t dataRateBps,
-                               uint32_t phyRateSps,
-                               uint32_t cfHz,
-                               uint32_t bwHz,
-                               uint32_t constSize,
-                               std::string name);
+  static UanTxMode CreateMode(UanTxMode::ModulationType type,
+                              uint32_t dataRateBps,
+                              uint32_t phyRateSps,
+                              uint32_t cfHz,
+                              uint32_t bwHz,
+                              uint32_t constSize,
+                              std::string name);
 
   /**
    * Get a mode by name.
@@ -169,14 +169,14 @@ public:
    * \param name String name of mode.
    * \return Mode with given name.
    */
-  static UanTxMode GetMode (std::string name);
+  static UanTxMode GetMode(std::string name);
   /**
    * Get a mode by id.
    *
    * \param uid Unique ID of mode.
    * \return The mode with given uid.
    */
-  static UanTxMode GetMode (uint32_t uid);
+  static UanTxMode GetMode(uint32_t uid);
 
 private:
   friend class UanTxMode;
@@ -215,14 +215,14 @@ private:
    * \param name The mode name to test.
    * \return True if \pname{name} exists.
    */
-  bool NameUsed (std::string name);
+  bool NameUsed(std::string name);
 
   /**
    * Construct and get the static global factory instance.
    *
    * \return The global instance.
    */
-  static UanTxModeFactory& GetFactory (void);
+  static UanTxModeFactory& GetFactory(void);
 
   /**
    * Get a mode by id.
@@ -230,14 +230,14 @@ private:
    * \param uid The unique id to find.
    * \return The corresponding mode.
    */
-  UanTxModeItem& GetModeItem (uint32_t uid);
+  UanTxModeItem& GetModeItem(uint32_t uid);
 
   /**
    * Get a mode by name.
    * \param name The mode name to find.
    * \return The corresponding mode.
    */
-  UanTxModeItem& GetModeItem (std::string name);
+  UanTxModeItem& GetModeItem(std::string name);
 
   /**
    * Create a public UanTxMode from an internal UanTxModeItem.
@@ -245,7 +245,7 @@ private:
    * \param item The UanTxModeItem to reference.
    * \return A public UanTxMode.
    */
-  UanTxMode MakeModeFromItem (const UanTxModeItem& item);
+  UanTxMode MakeModeFromItem(const UanTxModeItem& item);
 
 }; // class UanTxModeFactory
 
@@ -259,39 +259,39 @@ private:
 class UanModesList
 {
 public:
-  UanModesList ();          //!< Constructor
-  virtual ~UanModesList (); //!< Destructor
+  UanModesList();          //!< Constructor
+  virtual ~UanModesList(); //!< Destructor
 
   /**
    * Add mode to this list.
    * \param mode The mode to add.
    */
-  void AppendMode (UanTxMode mode);
+  void AppendMode(UanTxMode mode);
   /**
    * Delete the mode at given index.
    * \param num Index of mode to delete.
    */
-  void DeleteMode (uint32_t num);
+  void DeleteMode(uint32_t num);
   /**
    * Retrieve a mode by index.
    *
    * \param index Mode index.
    * \return Mode at given index.
    */
-  UanTxMode operator[] (uint32_t index) const;
+  UanTxMode operator[](uint32_t index) const;
   /**
    * Get the number of modes in this list.
    *
    * \return Number of modes.
    */
-  uint32_t GetNModes (void) const;
+  uint32_t GetNModes(void) const;
 
 private:
   /** The vector of modes in this list. */
   std::vector<UanTxMode> m_modes;
 
-  friend std::ostream& operator<< (std::ostream& os, const UanModesList& ml);
-  friend std::istream& operator>> (std::istream& is, UanModesList& ml);
+  friend std::ostream& operator<<(std::ostream& os, const UanModesList& ml);
+  friend std::istream& operator>>(std::istream& is, UanModesList& ml);
 
 }; // class UanModesList
 
@@ -302,7 +302,7 @@ private:
  * \param ml The mode list.
  * \return The stream.
  */
-std::ostream& operator<< (std::ostream& os, const UanModesList& ml);
+std::ostream& operator<<(std::ostream& os, const UanModesList& ml);
 /**
  * Read UanModesList from stream is.
  *
@@ -310,9 +310,9 @@ std::ostream& operator<< (std::ostream& os, const UanModesList& ml);
  * \param ml The mode list to fill.
  * \return The stream.
  */
-std::istream& operator>> (std::istream& is, UanModesList& ml);
+std::istream& operator>>(std::istream& is, UanModesList& ml);
 
-ATTRIBUTE_HELPER_HEADER (UanModesList);
+ATTRIBUTE_HELPER_HEADER(UanModesList);
 
 } // namespace ns3
 

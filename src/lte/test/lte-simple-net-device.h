@@ -44,25 +44,25 @@ public:
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
-  LteSimpleNetDevice (void);
+  LteSimpleNetDevice(void);
   /**
    * Constructor
    *
    * \param node the Node
    */
-  LteSimpleNetDevice (Ptr<Node> node);
+  LteSimpleNetDevice(Ptr<Node> node);
 
-  virtual ~LteSimpleNetDevice (void);
-  virtual void DoDispose ();
+  virtual ~LteSimpleNetDevice(void);
+  virtual void DoDispose();
 
   // inherited from NetDevice
-  virtual bool Send (Ptr<Packet> packet, const Address& dest, uint16_t protocolNumber);
+  virtual bool Send(Ptr<Packet> packet, const Address& dest, uint16_t protocolNumber);
 
 protected:
   // inherited from Object
-  virtual void DoInitialize (void);
+  virtual void DoInitialize(void);
 };
 
 } // namespace ns3

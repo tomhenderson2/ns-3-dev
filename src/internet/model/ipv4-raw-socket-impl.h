@@ -33,47 +33,47 @@ public:
    * \brief Get the type ID of this class.
    * \return type ID
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
-  Ipv4RawSocketImpl ();
+  Ipv4RawSocketImpl();
 
   /**
    * \brief Set the node associated with this socket.
    * \param node node to set
    */
-  void SetNode (Ptr<Node> node);
+  void SetNode(Ptr<Node> node);
 
-  virtual enum Socket::SocketErrno GetErrno () const;
+  virtual enum Socket::SocketErrno GetErrno() const;
 
   /**
    * \brief Get socket type (NS3_SOCK_RAW)
    * \return socket type
    */
-  virtual enum Socket::SocketType GetSocketType (void) const;
+  virtual enum Socket::SocketType GetSocketType(void) const;
 
-  virtual Ptr<Node> GetNode (void) const;
-  virtual int Bind (const Address& address);
-  virtual int Bind ();
-  virtual int Bind6 ();
-  virtual int GetSockName (Address& address) const;
-  virtual int GetPeerName (Address& address) const;
-  virtual int Close (void);
-  virtual int ShutdownSend (void);
-  virtual int ShutdownRecv (void);
-  virtual int Connect (const Address& address);
-  virtual int Listen (void);
-  virtual uint32_t GetTxAvailable (void) const;
-  virtual int Send (Ptr<Packet> p, uint32_t flags);
-  virtual int SendTo (Ptr<Packet> p, uint32_t flags, const Address& toAddress);
-  virtual uint32_t GetRxAvailable (void) const;
-  virtual Ptr<Packet> Recv (uint32_t maxSize, uint32_t flags);
-  virtual Ptr<Packet> RecvFrom (uint32_t maxSize, uint32_t flags, Address& fromAddress);
+  virtual Ptr<Node> GetNode(void) const;
+  virtual int Bind(const Address& address);
+  virtual int Bind();
+  virtual int Bind6();
+  virtual int GetSockName(Address& address) const;
+  virtual int GetPeerName(Address& address) const;
+  virtual int Close(void);
+  virtual int ShutdownSend(void);
+  virtual int ShutdownRecv(void);
+  virtual int Connect(const Address& address);
+  virtual int Listen(void);
+  virtual uint32_t GetTxAvailable(void) const;
+  virtual int Send(Ptr<Packet> p, uint32_t flags);
+  virtual int SendTo(Ptr<Packet> p, uint32_t flags, const Address& toAddress);
+  virtual uint32_t GetRxAvailable(void) const;
+  virtual Ptr<Packet> Recv(uint32_t maxSize, uint32_t flags);
+  virtual Ptr<Packet> RecvFrom(uint32_t maxSize, uint32_t flags, Address& fromAddress);
 
   /**
    * \brief Set protocol field.
    * \param protocol protocol to set
    */
-  void SetProtocol (uint16_t protocol);
+  void SetProtocol(uint16_t protocol);
 
   /**
    * \brief Forward up to receive method.
@@ -82,12 +82,12 @@ public:
    * \param incomingInterface incoming interface
    * \return true if forwarded, false otherwise
    */
-  bool ForwardUp (Ptr<const Packet> p, Ipv4Header ipHeader, Ptr<Ipv4Interface> incomingInterface);
-  virtual bool SetAllowBroadcast (bool allowBroadcast);
-  virtual bool GetAllowBroadcast () const;
+  bool ForwardUp(Ptr<const Packet> p, Ipv4Header ipHeader, Ptr<Ipv4Interface> incomingInterface);
+  virtual bool SetAllowBroadcast(bool allowBroadcast);
+  virtual bool GetAllowBroadcast() const;
 
 private:
-  virtual void DoDispose (void);
+  virtual void DoDispose(void);
 
   /**
    * \struct Data

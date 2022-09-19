@@ -35,130 +35,130 @@ namespace ns3
 class ExtendedCapabilities : public WifiInformationElement
 {
 public:
-  ExtendedCapabilities ();
+  ExtendedCapabilities();
 
   // Implementations of pure virtual methods of WifiInformationElement
-  WifiInformationElementId ElementId () const override;
-  uint8_t GetInformationFieldSize () const override;
-  void SerializeInformationField (Buffer::Iterator start) const override;
-  uint8_t DeserializeInformationField (Buffer::Iterator start, uint8_t length) override;
+  WifiInformationElementId ElementId() const override;
+  uint8_t GetInformationFieldSize() const override;
+  void SerializeInformationField(Buffer::Iterator start) const override;
+  uint8_t DeserializeInformationField(Buffer::Iterator start, uint8_t length) override;
   /* This information element is a bit special in that it is only
      included if the STA is a HT STA. To support this we
      override the Serialize and GetSerializedSize methods of
      WifiInformationElement. */
-  Buffer::Iterator Serialize (Buffer::Iterator start) const override;
-  uint16_t GetSerializedSize () const override;
+  Buffer::Iterator Serialize(Buffer::Iterator start) const override;
+  uint16_t GetSerializedSize() const override;
 
   /**
    * Set the HT Supported flag.
    *
    * \param htSupported flag whether HT is supported
    */
-  void SetHtSupported (uint8_t htSupported);
+  void SetHtSupported(uint8_t htSupported);
   /**
    * Set the VHT Supported flag.
    *
    * \param vhtSupported flag whether VHT is supported
    */
-  void SetVhtSupported (uint8_t vhtSupported);
+  void SetVhtSupported(uint8_t vhtSupported);
 
   /**
    * Set the first byte in the Extended Capabilities information element.
    *
    * \param ctrl the first byte in the Extended Capabilities information element
    */
-  void SetExtendedCapabilitiesByte1 (uint8_t ctrl);
+  void SetExtendedCapabilitiesByte1(uint8_t ctrl);
   /**
    * Set the second byte in the Extended Capabilities information element.
    *
    * \param ctrl the second byte in the Extended Capabilities information element
    */
-  void SetExtendedCapabilitiesByte2 (uint8_t ctrl);
+  void SetExtendedCapabilitiesByte2(uint8_t ctrl);
   /**
    * Set the third byte in the Extended Capabilities information element.
    *
    * \param ctrl the third byte in the Extended Capabilities information element
    */
-  void SetExtendedCapabilitiesByte3 (uint8_t ctrl);
+  void SetExtendedCapabilitiesByte3(uint8_t ctrl);
   /**
    * Set the fourth byte in the Extended Capabilities information element.
    *
    * \param ctrl the fourth byte in the Extended Capabilities information element
    */
-  void SetExtendedCapabilitiesByte4 (uint8_t ctrl);
+  void SetExtendedCapabilitiesByte4(uint8_t ctrl);
   /**
    * Set the fifth byte in the Extended Capabilities information element.
    *
    * \param ctrl the fifth byte in the Extended Capabilities information element
    */
-  void SetExtendedCapabilitiesByte5 (uint8_t ctrl);
+  void SetExtendedCapabilitiesByte5(uint8_t ctrl);
   /**
    * Set the sixth byte in the Extended Capabilities information element.
    *
    * \param ctrl the sixth byte in the Extended Capabilities information element
    */
-  void SetExtendedCapabilitiesByte6 (uint8_t ctrl);
+  void SetExtendedCapabilitiesByte6(uint8_t ctrl);
   /**
    * Set the seventh byte in the Extended Capabilities information element.
    *
    * \param ctrl the seventh byte in the Extended Capabilities information element
    */
-  void SetExtendedCapabilitiesByte7 (uint8_t ctrl);
+  void SetExtendedCapabilitiesByte7(uint8_t ctrl);
   /**
    * Set the eighth byte in the Extended Capabilities information element.
    *
    * \param ctrl the eighth byte in the Extended Capabilities information element
    */
-  void SetExtendedCapabilitiesByte8 (uint8_t ctrl);
+  void SetExtendedCapabilitiesByte8(uint8_t ctrl);
 
   /**
    * Return the first byte in the Extended Capabilities information element.
    *
    * \return the first byte in the Extended Capabilities information element
    */
-  uint8_t GetExtendedCapabilitiesByte1 (void) const;
+  uint8_t GetExtendedCapabilitiesByte1(void) const;
   /**
    * Return the second byte in the Extended Capabilities information element.
    *
    * \return the second byte in the Extended Capabilities information element
    */
-  uint8_t GetExtendedCapabilitiesByte2 (void) const;
+  uint8_t GetExtendedCapabilitiesByte2(void) const;
   /**
    * Return the third byte in the Extended Capabilities information element.
    *
    * \return the third byte in the Extended Capabilities information element
    */
-  uint8_t GetExtendedCapabilitiesByte3 (void) const;
+  uint8_t GetExtendedCapabilitiesByte3(void) const;
   /**
    * Return the fourth byte in the Extended Capabilities information element.
    *
    * \return the fourth byte in the Extended Capabilities information element
    */
-  uint8_t GetExtendedCapabilitiesByte4 (void) const;
+  uint8_t GetExtendedCapabilitiesByte4(void) const;
   /**
    * Return the fifth byte in the Extended Capabilities information element.
    *
    * \return the fifth byte in the Extended Capabilities information element
    */
-  uint8_t GetExtendedCapabilitiesByte5 (void) const;
+  uint8_t GetExtendedCapabilitiesByte5(void) const;
   /**
    * Return the sixth byte in the Extended Capabilities information element.
    *
    * \return the sixth byte in the Extended Capabilities information element
    */
-  uint8_t GetExtendedCapabilitiesByte6 (void) const;
+  uint8_t GetExtendedCapabilitiesByte6(void) const;
   /**
    * Return the seventh byte in the Extended Capabilities information element.
    *
    * \return the seventh byte in the Extended Capabilities information element
    */
-  uint8_t GetExtendedCapabilitiesByte7 (void) const;
+  uint8_t GetExtendedCapabilitiesByte7(void) const;
   /**
    * Return the eighth byte in the Extended Capabilities information element.
    *
    * \return the eighth byte in the Extended Capabilities information element
    */
-  uint8_t GetExtendedCapabilitiesByte8 (void) const;
+  uint8_t GetExtendedCapabilitiesByte8(void) const;
 
 private:
   // fields if HT supported
@@ -242,7 +242,7 @@ private:
  *
  * \returns output stream
  */
-std::ostream& operator<< (std::ostream& os, const ExtendedCapabilities& extendedCapabilities);
+std::ostream& operator<<(std::ostream& os, const ExtendedCapabilities& extendedCapabilities);
 
 } // namespace ns3
 

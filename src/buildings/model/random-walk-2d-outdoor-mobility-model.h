@@ -61,7 +61,7 @@ public:
    * Register this type with the TypeId system.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
   /** An enum representing the different working modes of this module. */
   enum Mode
@@ -75,23 +75,23 @@ private:
    * \brief Performs the rebound of the node if it reaches a boundary
    * \param timeLeft The remaining time of the walk
    */
-  void Rebound (Time timeLeft);
+  void Rebound(Time timeLeft);
   /**
    * \brief Avoid a building
    * \param delayLeft The remaining time of the walk
    * \param intersectPosition The position at which the building is intersected
    */
-  void AvoidBuilding (Time delayLeft, Vector intersectPosition);
+  void AvoidBuilding(Time delayLeft, Vector intersectPosition);
   /**
    * Walk according to position and velocity, until distance is reached,
    * time is reached, or intersection with the bounding box, or building
    * \param delayLeft The remaining time of the walk
    */
-  void DoWalk (Time delayLeft);
+  void DoWalk(Time delayLeft);
   /**
    * Perform initialization of the object before MobilityModel::DoInitialize ()
    */
-  void DoInitializePrivate (void);
+  void DoInitializePrivate(void);
   /**
    * Check if there is a building between two positions (or if the nextPosition is inside a
    * building). The code is taken from MmWave3gppBuildingsPropagationLossModel from the NYU/UNIPD
@@ -100,8 +100,8 @@ private:
    * does not intersect building), and a pointer which is 0 if the boolean is true, or it points to
    * the building which is intersected
    */
-  std::pair<bool, Ptr<Building>> IsLineClearOfBuildings (Vector currentPosition,
-                                                         Vector nextPosition) const;
+  std::pair<bool, Ptr<Building>> IsLineClearOfBuildings(Vector currentPosition,
+                                                        Vector nextPosition) const;
   /**
    * Compute the intersecting point of the box represented by boundaries and the line between
    * current and next Notice that we only consider a 2d plane \param current The current position
@@ -109,16 +109,16 @@ private:
    * \param boundaries The boundaries of the building we will intersect
    * \return a vector with the position of the intersection
    */
-  Vector CalculateIntersectionFromOutside (const Vector& current,
-                                           const Vector& next,
-                                           const Box boundaries) const;
+  Vector CalculateIntersectionFromOutside(const Vector& current,
+                                          const Vector& next,
+                                          const Box boundaries) const;
 
-  virtual void DoDispose (void);
-  virtual void DoInitialize (void);
-  virtual Vector DoGetPosition (void) const;
-  virtual void DoSetPosition (const Vector& position);
-  virtual Vector DoGetVelocity (void) const;
-  virtual int64_t DoAssignStreams (int64_t);
+  virtual void DoDispose(void);
+  virtual void DoInitialize(void);
+  virtual Vector DoGetPosition(void) const;
+  virtual void DoSetPosition(const Vector& position);
+  virtual Vector DoGetVelocity(void) const;
+  virtual int64_t DoAssignStreams(int64_t);
 
   ConstantVelocityHelper m_helper;       //!< helper for this object
   EventId m_event;                       //!< stored event ID

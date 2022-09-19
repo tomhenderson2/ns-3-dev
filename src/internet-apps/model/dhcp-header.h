@@ -86,17 +86,17 @@ public:
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
   /**
    * \brief Constructor
    */
-  DhcpHeader ();
+  DhcpHeader();
 
   /**
    * \brief Destructor
    */
-  ~DhcpHeader ();
+  ~DhcpHeader();
 
   /// BOOTP options
   enum Options
@@ -126,37 +126,37 @@ public:
    * \brief Set the type of BOOTP and DHCP messages
    * \param type The type of message
    */
-  void SetType (uint8_t type);
+  void SetType(uint8_t type);
 
   /**
    * \brief Return the type of DHCP message
    * \return The type of message
    */
-  uint8_t GetType (void) const;
+  uint8_t GetType(void) const;
 
   /**
    * \brief Set the hardware information
    * \param htype Hardware type
    * \param hlen Hardware length
    */
-  void SetHWType (uint8_t htype, uint8_t hlen);
+  void SetHWType(uint8_t htype, uint8_t hlen);
 
   /**
    * \brief Set the transaction ID
    * \param tran The transaction number
    */
-  void SetTran (uint32_t tran);
+  void SetTran(uint32_t tran);
 
   /**
    * \brief Get the transaction id
    * \return The transaction id
    */
-  uint32_t GetTran (void) const;
+  uint32_t GetTran(void) const;
 
   /**
    * \brief Set the time when message is sent
    */
-  void SetTime ();
+  void SetTime();
 
   /**
    * \brief Set the Address of the device.
@@ -165,14 +165,14 @@ public:
    *
    * \param addr Address of the device
    */
-  void SetChaddr (Address addr);
+  void SetChaddr(Address addr);
 
   /**
    * \brief Set the Address of the device
    * \param addr Address of the device
    * \param len Address length
    */
-  void SetChaddr (uint8_t* addr, uint8_t len);
+  void SetChaddr(uint8_t* addr, uint8_t len);
 
   /**
    * \brief Get the Address of the client.
@@ -181,115 +181,115 @@ public:
    *
    * \return Address of the client
    */
-  Address GetChaddr (void);
+  Address GetChaddr(void);
 
   /**
    * \brief Set the IPv4Address of the client
    * \param addr The client Ipv4Address
    */
-  void SetYiaddr (Ipv4Address addr);
+  void SetYiaddr(Ipv4Address addr);
 
   /**
    * \brief Get the IPv4Address of the client
    * \return IPv4Address of the client
    */
-  Ipv4Address GetYiaddr (void) const;
+  Ipv4Address GetYiaddr(void) const;
 
   /**
    * \brief Set the DHCP server information
    * \param addr IPv4Address of the server
    */
-  void SetDhcps (Ipv4Address addr);
+  void SetDhcps(Ipv4Address addr);
 
   /**
    * \brief Get the information about the DHCP server
    * \return IPv4Address of DHCP server
    */
-  Ipv4Address GetDhcps (void) const;
+  Ipv4Address GetDhcps(void) const;
 
   /**
    * \brief Set the Ipv4Address requested by the client
    * \param addr Ipv4Address requested by the client
    */
-  void SetReq (Ipv4Address addr);
+  void SetReq(Ipv4Address addr);
 
   /**
    * \brief Get the IPv4Address requested by the client
    * \return IPv4Address requested by the client
    */
-  Ipv4Address GetReq (void) const;
+  Ipv4Address GetReq(void) const;
 
   /**
    * \brief Set the mask of the IPv4Address
    * \param addr 32 bit mask
    */
-  void SetMask (uint32_t addr);
+  void SetMask(uint32_t addr);
 
   /**
    * \brief Return the mask of the network
    * \return 32 bit mask
    */
-  uint32_t GetMask (void) const;
+  uint32_t GetMask(void) const;
 
   /**
    * \brief Set the Ipv4Address of gateway to be used
    * \param addr The Ipv4Address of the gateway
    */
-  void SetRouter (Ipv4Address addr);
+  void SetRouter(Ipv4Address addr);
 
   /**
    * \brief Return the Ipv4Address of gateway to be used
    * \return The Ipv4Address of the gateway
    */
-  Ipv4Address GetRouter (void) const;
+  Ipv4Address GetRouter(void) const;
 
   /**
    * \brief Set the lease time of the IPv4Address
    * \param time 32 bit time
    */
-  void SetLease (uint32_t time);
+  void SetLease(uint32_t time);
 
   /**
    * \brief Return the lease time of the IPv4Address
    * \return 32 bit time
    */
-  uint32_t GetLease (void) const;
+  uint32_t GetLease(void) const;
 
   /**
    * \brief Set the Renewal time of the IPv4Address
    * \param time 32 bit time
    */
-  void SetRenew (uint32_t time);
+  void SetRenew(uint32_t time);
 
   /**
    * \brief Return the Renewal time of the address
    * \return 32 bit time
    */
-  uint32_t GetRenew (void) const;
+  uint32_t GetRenew(void) const;
 
   /**
    * \brief Set the Rebind time of the IPv4Address
    * \param time 32 bit time
    */
-  void SetRebind (uint32_t time);
+  void SetRebind(uint32_t time);
 
   /**
    * \brief Return the Rebind time of the address
    * \return 32 bit time
    */
-  uint32_t GetRebind (void) const;
+  uint32_t GetRebind(void) const;
 
   /**
    * \brief Reset the BOOTP options
    */
-  void ResetOpt ();
+  void ResetOpt();
 
 private:
-  virtual TypeId GetInstanceTypeId (void) const;
-  virtual void Print (std::ostream& os) const;
-  virtual uint32_t GetSerializedSize (void) const;
-  virtual void Serialize (Buffer::Iterator start) const;
-  virtual uint32_t Deserialize (Buffer::Iterator start);
+  virtual TypeId GetInstanceTypeId(void) const;
+  virtual void Print(std::ostream& os) const;
+  virtual uint32_t GetSerializedSize(void) const;
+  virtual void Serialize(Buffer::Iterator start) const;
+  virtual uint32_t Deserialize(Buffer::Iterator start);
 
   uint8_t m_op;              //!< The DHCP Message type
   uint8_t m_bootp;           //!< The BOOTP Message type

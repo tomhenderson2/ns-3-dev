@@ -55,9 +55,9 @@ public:
    * \brief Get the type ID.
    * \return The object TypeId.
    */
-  static TypeId GetTypeId (void);
-  DeviceEnergyModel ();
-  virtual ~DeviceEnergyModel ();
+  static TypeId GetTypeId(void);
+  DeviceEnergyModel();
+  virtual ~DeviceEnergyModel();
 
   /**
    * \param source Pointer to energy source installed on node.
@@ -65,14 +65,14 @@ public:
    * This function sets the pointer to energy source installed on node. Should
    * be called only by DeviceEnergyModel helper classes.
    */
-  virtual void SetEnergySource (Ptr<EnergySource> source) = 0;
+  virtual void SetEnergySource(Ptr<EnergySource> source) = 0;
 
   /**
    * \returns Total energy consumption of the device.
    *
    * DeviceEnergyModel records its own energy consumption during simulation.
    */
-  virtual double GetTotalEnergyConsumption (void) const = 0;
+  virtual double GetTotalEnergyConsumption(void) const = 0;
 
   /**
    * \param newState New state the device is in.
@@ -81,7 +81,7 @@ public:
    * all child of DeviceEnergyModel to change the model's state. States are to
    * be defined by each child using an enum (int).
    */
-  virtual void ChangeState (int newState) = 0;
+  virtual void ChangeState(int newState) = 0;
 
   /**
    * \returns Current draw of the device, in Ampere.
@@ -90,25 +90,25 @@ public:
    * This function is called from the EnergySource to obtain the total current
    * draw at any given time during simulation.
    */
-  double GetCurrentA (void) const;
+  double GetCurrentA(void) const;
 
   /**
    * This function is called by the EnergySource object when energy stored in
    * the energy source is depleted. Should be implemented by child classes.
    */
-  virtual void HandleEnergyDepletion (void) = 0;
+  virtual void HandleEnergyDepletion(void) = 0;
 
   /**
    * This function is called by the EnergySource object when energy stored in
    * the energy source is recharged. Should be implemented by child classes.
    */
-  virtual void HandleEnergyRecharged (void) = 0;
+  virtual void HandleEnergyRecharged(void) = 0;
 
   /**
    * This function is called by the EnergySource object when energy stored in
    * the energy source is changed. Should be implemented by child classes.
    */
-  virtual void HandleEnergyChanged (void) = 0;
+  virtual void HandleEnergyChanged(void) = 0;
 
 private:
   /**
@@ -119,7 +119,7 @@ private:
    * devices who does know the current draw of its states, this method must be
    * overwritten.
    */
-  virtual double DoGetCurrentA (void) const;
+  virtual double DoGetCurrentA(void) const;
 };
 
 } // namespace ns3

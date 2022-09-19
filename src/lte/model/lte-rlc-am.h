@@ -37,33 +37,33 @@ namespace ns3
 class LteRlcAm : public LteRlc
 {
 public:
-  LteRlcAm ();
-  virtual ~LteRlcAm ();
+  LteRlcAm();
+  virtual ~LteRlcAm();
   /**
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
-  virtual void DoDispose ();
+  static TypeId GetTypeId(void);
+  virtual void DoDispose();
 
   /**
    * RLC SAP
    *
    * \param p packet
    */
-  virtual void DoTransmitPdcpPdu (Ptr<Packet> p);
+  virtual void DoTransmitPdcpPdu(Ptr<Packet> p);
 
   /**
    * MAC SAP
    *
    * \param txOpParams the LteMacSapUser::TxOpportunityParameters
    */
-  virtual void DoNotifyTxOpportunity (LteMacSapUser::TxOpportunityParameters txOpParams);
+  virtual void DoNotifyTxOpportunity(LteMacSapUser::TxOpportunityParameters txOpParams);
   /**
    * Notify HARQ delivery failure
    */
-  virtual void DoNotifyHarqDeliveryFailure ();
-  virtual void DoReceivePdu (LteMacSapUser::ReceivePduParameters rxPduParams);
+  virtual void DoNotifyHarqDeliveryFailure();
+  virtual void DoReceivePdu(LteMacSapUser::ReceivePduParameters rxPduParams);
 
 private:
   /**
@@ -71,17 +71,17 @@ private:
    * in the future, unless a timer is already running for the cache,
    * in which case this method does nothing.
    */
-  void ExpireReorderingTimer (void);
+  void ExpireReorderingTimer(void);
   /// Expire poll retransmitter
-  void ExpirePollRetransmitTimer (void);
+  void ExpirePollRetransmitTimer(void);
   /// Expire RBS timer
-  void ExpireRbsTimer (void);
+  void ExpireRbsTimer(void);
 
   /**
    * method called when the T_status_prohibit timer expires
    *
    */
-  void ExpireStatusProhibitTimer (void);
+  void ExpireStatusProhibitTimer(void);
 
   /**
    * method called when the T_status_prohibit timer expires
@@ -89,7 +89,7 @@ private:
    * \param seqNumber SequenceNumber10
    * \returns true is inside receivign window
    */
-  bool IsInsideReceivingWindow (SequenceNumber10 seqNumber);
+  bool IsInsideReceivingWindow(SequenceNumber10 seqNumber);
   //
   //   void ReassembleOutsideWindow (void);
   //   void ReassembleSnLessThan (uint16_t seqNumber);
@@ -100,12 +100,12 @@ private:
    *
    * \param packet the packet
    */
-  void ReassembleAndDeliver (Ptr<Packet> packet);
+  void ReassembleAndDeliver(Ptr<Packet> packet);
 
   /**
    * Report buffer status
    */
-  void DoReportBufferStatus ();
+  void DoReportBufferStatus();
 
 private:
   /**
@@ -118,13 +118,13 @@ private:
      * \param pdu the PDU
      * \param time the arrival time
      */
-    TxPdu (const Ptr<Packet>& pdu, const Time& time)
-        : m_pdu (pdu),
-          m_waitingSince (time)
+    TxPdu(const Ptr<Packet>& pdu, const Time& time)
+        : m_pdu(pdu),
+          m_waitingSince(time)
     {
     }
 
-    TxPdu () = delete;
+    TxPdu() = delete;
 
     Ptr<Packet> m_pdu;   ///< PDU
     Time m_waitingSince; ///< Layer arrival time

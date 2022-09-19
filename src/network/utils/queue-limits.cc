@@ -26,20 +26,19 @@
 namespace ns3
 {
 
-NS_LOG_COMPONENT_DEFINE ("QueueLimits");
+NS_LOG_COMPONENT_DEFINE("QueueLimits");
 
-NS_OBJECT_ENSURE_REGISTERED (QueueLimits);
+NS_OBJECT_ENSURE_REGISTERED(QueueLimits);
 
-TypeId
-QueueLimits::GetTypeId (void)
+TypeId QueueLimits::GetTypeId(void)
 {
-  static TypeId tid = TypeId ("ns3::QueueLimits").SetParent<Object> ().SetGroupName ("Network");
+  static TypeId tid = TypeId("ns3::QueueLimits").SetParent<Object>().SetGroupName("Network");
   return tid;
 }
 
-QueueLimits::~QueueLimits ()
+QueueLimits::~QueueLimits()
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
 }
 
 } // namespace ns3

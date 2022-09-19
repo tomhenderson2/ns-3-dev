@@ -38,22 +38,22 @@ public:
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
   /**
    * Constructor
    */
-  ThreeGppV2vUrbanPropagationLossModel ();
+  ThreeGppV2vUrbanPropagationLossModel();
 
   /**
    * Destructor
    */
-  virtual ~ThreeGppV2vUrbanPropagationLossModel () override;
+  virtual ~ThreeGppV2vUrbanPropagationLossModel() override;
 
   // Delete copy constructor and assignment operator to avoid misuse
-  ThreeGppV2vUrbanPropagationLossModel (const ThreeGppV2vUrbanPropagationLossModel&) = delete;
-  ThreeGppV2vUrbanPropagationLossModel& operator= (const ThreeGppV2vUrbanPropagationLossModel&)
-      = delete;
+  ThreeGppV2vUrbanPropagationLossModel(const ThreeGppV2vUrbanPropagationLossModel&) = delete;
+  ThreeGppV2vUrbanPropagationLossModel& operator=(const ThreeGppV2vUrbanPropagationLossModel&) =
+      delete;
 
 private:
   /**
@@ -65,8 +65,10 @@ private:
    * \param hBs the height of the BS in meters
    * \return pathloss value in dB
    */
-  virtual double
-  GetLossLos (double distance2D, double distance3D, double hUt, double hBs) const override;
+  virtual double GetLossLos(double distance2D,
+                            double distance3D,
+                            double hUt,
+                            double hBs) const override;
 
   /**
    * \brief Computes the pathloss between a and b considering that the line of
@@ -77,8 +79,10 @@ private:
    * \param hBs the height of the BS in meters
    * \return pathloss value in dB
    */
-  virtual double
-  GetLossNlosv (double distance2D, double distance3D, double hUt, double hBs) const override;
+  virtual double GetLossNlosv(double distance2D,
+                              double distance3D,
+                              double hUt,
+                              double hBs) const override;
 
   /**
    * \brief Computes the pathloss between a and b considering that the line of
@@ -89,8 +93,10 @@ private:
    * \param hBs the height of the BS in meters
    * \return pathloss value in dB
    */
-  virtual double
-  GetLossNlos (double distance2D, double distance3D, double hUt, double hBs) const override;
+  virtual double GetLossNlos(double distance2D,
+                             double distance3D,
+                             double hUt,
+                             double hBs) const override;
 
   /**
    * \brief Computes the additional loss due to an obstruction caused by a vehicle
@@ -99,7 +105,7 @@ private:
    * \param hBs the height of the BS in meters
    * \return pathloss value in dB
    */
-  double GetAdditionalNlosvLoss (double distance3D, double hUt, double hBs) const;
+  double GetAdditionalNlosvLoss(double distance3D, double hUt, double hBs) const;
 
   /**
    * \brief Returns the shadow fading standard deviation
@@ -108,17 +114,17 @@ private:
    * \param cond the LOS/NLOS channel condition
    * \return shadowing std in dB
    */
-  virtual double GetShadowingStd (Ptr<MobilityModel> a,
-                                  Ptr<MobilityModel> b,
-                                  ChannelCondition::LosConditionValue cond) const override;
+  virtual double GetShadowingStd(Ptr<MobilityModel> a,
+                                 Ptr<MobilityModel> b,
+                                 ChannelCondition::LosConditionValue cond) const override;
 
   /**
    * \brief Returns the shadow fading correlation distance
    * \param cond the LOS/NLOS channel condition
    * \return shadowing correlation distance in meters
    */
-  virtual double
-  GetShadowingCorrelationDistance (ChannelCondition::LosConditionValue cond) const override;
+  virtual double GetShadowingCorrelationDistance(
+      ChannelCondition::LosConditionValue cond) const override;
 
   double m_percType3Vehicles; //!< percentage of Type 3 vehicles in the scenario (i.e., trucks)
   Ptr<UniformRandomVariable> m_uniformVar;  //!< uniform random variable
@@ -138,17 +144,17 @@ public:
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
   /**
    * Constructor
    */
-  ThreeGppV2vHighwayPropagationLossModel ();
+  ThreeGppV2vHighwayPropagationLossModel();
 
   /**
    * Destructor
    */
-  virtual ~ThreeGppV2vHighwayPropagationLossModel () override;
+  virtual ~ThreeGppV2vHighwayPropagationLossModel() override;
 
 private:
   /**
@@ -160,8 +166,10 @@ private:
    * \param hBs the height of the BS in meters
    * \return pathloss value in dB
    */
-  virtual double
-  GetLossLos (double distance2D, double distance3D, double hUt, double hBs) const override;
+  virtual double GetLossLos(double distance2D,
+                            double distance3D,
+                            double hUt,
+                            double hBs) const override;
 };
 
 } // namespace ns3

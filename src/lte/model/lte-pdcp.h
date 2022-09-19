@@ -41,56 +41,56 @@ class LtePdcp : public Object // SimpleRefCount<LtePdcp>
   friend class LtePdcpSpecificLtePdcpSapProvider<LtePdcp>;
 
 public:
-  LtePdcp ();
-  virtual ~LtePdcp ();
+  LtePdcp();
+  virtual ~LtePdcp();
   /**
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
-  virtual void DoDispose ();
+  static TypeId GetTypeId(void);
+  virtual void DoDispose();
 
   /**
    *
    *
    * \param rnti
    */
-  void SetRnti (uint16_t rnti);
+  void SetRnti(uint16_t rnti);
 
   /**
    *
    *
    * \param lcId
    */
-  void SetLcId (uint8_t lcId);
+  void SetLcId(uint8_t lcId);
 
   /**
    *
    *
    * \param s the PDCP SAP user to be used by this LTE_PDCP
    */
-  void SetLtePdcpSapUser (LtePdcpSapUser* s);
+  void SetLtePdcpSapUser(LtePdcpSapUser* s);
 
   /**
    *
    *
    * \return the PDCP SAP Provider interface offered to the RRC by this LTE_PDCP
    */
-  LtePdcpSapProvider* GetLtePdcpSapProvider ();
+  LtePdcpSapProvider* GetLtePdcpSapProvider();
 
   /**
    *
    *
    * \param s the RLC SAP Provider to be used by this LTE_PDCP
    */
-  void SetLteRlcSapProvider (LteRlcSapProvider* s);
+  void SetLteRlcSapProvider(LteRlcSapProvider* s);
 
   /**
    *
    *
    * \return the RLC SAP User interface offered to the RLC by this LTE_PDCP
    */
-  LteRlcSapUser* GetLteRlcSapUser ();
+  LteRlcSapUser* GetLteRlcSapUser();
 
   /// maximum PDCP SN
   static const uint16_t MAX_PDCP_SN = 4096;
@@ -108,14 +108,14 @@ public:
    *
    * \return the current status of the PDCP
    */
-  Status GetStatus ();
+  Status GetStatus();
 
   /**
    * Set the status of the PDCP
    *
    * \param s
    */
-  void SetStatus (Status s);
+  void SetStatus(Status s);
 
   /**
    * TracedCallback for PDU transmission event.
@@ -125,7 +125,7 @@ public:
    *             the sending RLC instance.
    * \param [in] size Packet size.
    */
-  typedef void (*PduTxTracedCallback) (uint16_t rnti, uint8_t lcid, uint32_t size);
+  typedef void (*PduTxTracedCallback)(uint16_t rnti, uint8_t lcid, uint32_t size);
 
   /**
    * TracedCallback signature for PDU receive event.
@@ -136,10 +136,10 @@ public:
    * \param [in] size Packet size.
    * \param [in] delay Delay since packet sent, in ns..
    */
-  typedef void (*PduRxTracedCallback) (const uint16_t rnti,
-                                       const uint8_t lcid,
-                                       const uint32_t size,
-                                       const uint64_t delay);
+  typedef void (*PduRxTracedCallback)(const uint16_t rnti,
+                                      const uint8_t lcid,
+                                      const uint32_t size,
+                                      const uint64_t delay);
 
 protected:
   /**
@@ -147,7 +147,7 @@ protected:
    *
    * \param params the TransmitPdcpSduParameters
    */
-  virtual void DoTransmitPdcpSdu (LtePdcpSapProvider::TransmitPdcpSduParameters params);
+  virtual void DoTransmitPdcpSdu(LtePdcpSapProvider::TransmitPdcpSduParameters params);
 
   LtePdcpSapUser* m_pdcpSapUser;         ///< PDCP SAP user
   LtePdcpSapProvider* m_pdcpSapProvider; ///< PDCP SAP provider
@@ -157,7 +157,7 @@ protected:
    *
    * \param p packet
    */
-  virtual void DoReceivePdu (Ptr<Packet> p);
+  virtual void DoReceivePdu(Ptr<Packet> p);
 
   LteRlcSapUser* m_rlcSapUser;         ///< RLC SAP user
   LteRlcSapProvider* m_rlcSapProvider; ///< RLC SAP provider

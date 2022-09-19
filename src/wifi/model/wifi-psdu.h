@@ -51,7 +51,7 @@ public:
    * \param p the payload of the MPDU.
    * \param header the Wifi MAC header of the MPDU.
    */
-  WifiPsdu (Ptr<const Packet> p, const WifiMacHeader& header);
+  WifiPsdu(Ptr<const Packet> p, const WifiMacHeader& header);
 
   /**
    * Create a PSDU storing an MPDU or S-MPDU. Typically used for QoS data
@@ -60,7 +60,7 @@ public:
    * \param mpdu the MPDU.
    * \param isSingle true for an S-MPDU
    */
-  WifiPsdu (Ptr<WifiMacQueueItem> mpdu, bool isSingle);
+  WifiPsdu(Ptr<WifiMacQueueItem> mpdu, bool isSingle);
 
   /**
    * Create a PSDU storing an MPDU or S-MPDU. Typically used for QoS data
@@ -69,99 +69,99 @@ public:
    * \param mpdu the MPDU.
    * \param isSingle true for an S-MPDU
    */
-  WifiPsdu (Ptr<const WifiMacQueueItem> mpdu, bool isSingle);
+  WifiPsdu(Ptr<const WifiMacQueueItem> mpdu, bool isSingle);
 
   /**
    * Create a PSDU storing an S-MPDU or A-MPDU.
    *
    * \param mpduList the list of constituent MPDUs.
    */
-  WifiPsdu (std::vector<Ptr<WifiMacQueueItem>> mpduList);
+  WifiPsdu(std::vector<Ptr<WifiMacQueueItem>> mpduList);
 
-  virtual ~WifiPsdu ();
+  virtual ~WifiPsdu();
 
   /**
    * Return true if the PSDU is an S-MPDU
    * \return true if the PSDU is an S-MPDU.
    */
-  bool IsSingle (void) const;
+  bool IsSingle(void) const;
 
   /**
    * Return true if the PSDU is an S-MPDU or A-MPDU
    * \return true if the PSDU is an S-MPDU or A-MPDU.
    */
-  bool IsAggregate (void) const;
+  bool IsAggregate(void) const;
 
   /**
    * \brief Get the PSDU as a single packet
    * \return the PSDU.
    */
-  Ptr<const Packet> GetPacket (void) const;
+  Ptr<const Packet> GetPacket(void) const;
 
   /**
    * \brief Get the header of the i-th MPDU
    * \param i index in the list of MPDUs
    * \return the header of the i-th MPDU.
    */
-  const WifiMacHeader& GetHeader (std::size_t i) const;
+  const WifiMacHeader& GetHeader(std::size_t i) const;
 
   /**
    * \brief Get the header of the i-th MPDU
    * \param i index in the list of MPDUs
    * \return the header of the i-th MPDU.
    */
-  WifiMacHeader& GetHeader (std::size_t i);
+  WifiMacHeader& GetHeader(std::size_t i);
 
   /**
    * \brief Get the payload of the i-th MPDU
    * \param i index in the list of MPDUs
    * \return the payload of the i-th MPDU.
    */
-  Ptr<const Packet> GetPayload (std::size_t i) const;
+  Ptr<const Packet> GetPayload(std::size_t i) const;
 
   /**
    * \brief Get the timestamp of the i-th MPDU
    * \param i index in the list of MPDUs
    * \return the timestamp of the i-th MPDU.
    */
-  Time GetTimeStamp (std::size_t i) const;
+  Time GetTimeStamp(std::size_t i) const;
 
   /**
    * \brief Get a copy of the i-th A-MPDU subframe (includes subframe header, MPDU, and possibly
    * padding) \param i the index in the list of A-MPDU subframes \return the i-th A-MPDU subframe.
    */
-  Ptr<Packet> GetAmpduSubframe (std::size_t i) const;
+  Ptr<Packet> GetAmpduSubframe(std::size_t i) const;
 
   /**
    * \brief Return the size of the i-th A-MPDU subframe.
    * \param i the index in the list of A-MPDU subframes
    * \return the size of the i-th A-MPDU subframe.
    */
-  std::size_t GetAmpduSubframeSize (std::size_t i) const;
+  std::size_t GetAmpduSubframeSize(std::size_t i) const;
 
   /**
    * Get the Receiver Address (RA), which is common to all the MPDUs
    * \return the Receiver Address.
    */
-  Mac48Address GetAddr1 (void) const;
+  Mac48Address GetAddr1(void) const;
 
   /**
    * Get the Transmitter Address (TA), which is common to all the MPDUs
    * \return the Transmitter Address.
    */
-  Mac48Address GetAddr2 (void) const;
+  Mac48Address GetAddr2(void) const;
 
   /**
    * Get the duration from the Duration/ID field, which is common to all the MPDUs
    * \return the duration from the Duration/ID field.
    */
-  Time GetDuration (void) const;
+  Time GetDuration(void) const;
 
   /**
    * Set the Duration/ID field on all the MPDUs
    * \param duration the value for the Duration/ID field.
    */
-  void SetDuration (Time duration);
+  void SetDuration(Time duration);
 
   /**
    * Get the set of TIDs of the QoS Data frames included in the PSDU. Note that
@@ -170,7 +170,7 @@ public:
    *
    * \return the set of TIDs of the QoS Data frames included in the PSDU.
    */
-  std::set<uint8_t> GetTids (void) const;
+  std::set<uint8_t> GetTids(void) const;
 
   /**
    * Get the QoS Ack Policy of the QoS Data frames included in the PSDU that
@@ -181,7 +181,7 @@ public:
    * \param tid the given TID
    * \return the QoS Ack Policy common to all QoS Data frames having the given TID.
    */
-  WifiMacHeader::QosAckPolicy GetAckPolicyForTid (uint8_t tid) const;
+  WifiMacHeader::QosAckPolicy GetAckPolicyForTid(uint8_t tid) const;
 
   /**
    * Set the QoS Ack Policy of the QoS Data frames included in the PSDU that
@@ -190,7 +190,7 @@ public:
    * \param tid the given TID
    * \param policy the given QoS Ack policy
    */
-  void SetAckPolicyForTid (uint8_t tid, WifiMacHeader::QosAckPolicy policy);
+  void SetAckPolicyForTid(uint8_t tid, WifiMacHeader::QosAckPolicy policy);
 
   /**
    * Get the maximum distance between the sequence number of any QoS Data frame
@@ -202,55 +202,55 @@ public:
    * \return the maximum distance between the sequence numbers included in the
    *         PSDU and the given starting sequence number
    */
-  uint16_t GetMaxDistFromStartingSeq (uint16_t startingSeq) const;
+  uint16_t GetMaxDistFromStartingSeq(uint16_t startingSeq) const;
 
   /**
    * \brief Return the size of the PSDU in bytes
    *
    * \return the size of the PSDU.
    */
-  uint32_t GetSize (void) const;
+  uint32_t GetSize(void) const;
 
   /**
    * \brief Return the number of MPDUs constituting the PSDU
    *
    * \return the number of MPDUs constituting the PSDU.
    */
-  std::size_t GetNMpdus (void) const;
+  std::size_t GetNMpdus(void) const;
 
   /**
    * \brief Return a const iterator to the first MPDU
    *
    * \return a const iterator to the first MPDU.
    */
-  std::vector<Ptr<WifiMacQueueItem>>::const_iterator begin (void) const;
+  std::vector<Ptr<WifiMacQueueItem>>::const_iterator begin(void) const;
 
   /**
    * \brief Return an iterator to the first MPDU
    *
    * \return an iterator to the first MPDU.
    */
-  std::vector<Ptr<WifiMacQueueItem>>::iterator begin (void);
+  std::vector<Ptr<WifiMacQueueItem>>::iterator begin(void);
 
   /**
    * \brief Return a const iterator to past-the-last MPDU
    *
    * \return a const iterator to past-the-last MPDU.
    */
-  std::vector<Ptr<WifiMacQueueItem>>::const_iterator end (void) const;
+  std::vector<Ptr<WifiMacQueueItem>>::const_iterator end(void) const;
 
   /**
    * \brief Return an iterator to past-the-last MPDU
    *
    * \return an iterator to past-the-last MPDU.
    */
-  std::vector<Ptr<WifiMacQueueItem>>::iterator end (void);
+  std::vector<Ptr<WifiMacQueueItem>>::iterator end(void);
 
   /**
    * \brief Print the PSDU contents.
    * \param os output stream in which the data should be printed.
    */
-  void Print (std::ostream& os) const;
+  void Print(std::ostream& os) const;
 
 private:
   bool m_isSingle;                               //!< true for an S-MPDU
@@ -265,7 +265,7 @@ private:
  * \param psdu the PSDU
  * \returns a reference to the stream
  */
-std::ostream& operator<< (std::ostream& os, const WifiPsdu& psdu);
+std::ostream& operator<<(std::ostream& os, const WifiPsdu& psdu);
 
 } // namespace ns3
 

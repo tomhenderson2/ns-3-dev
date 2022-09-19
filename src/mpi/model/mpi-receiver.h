@@ -52,22 +52,22 @@ public:
    *  Register this type.
    *  \return The object TypeId.
    */
-  static TypeId GetTypeId (void);
-  virtual ~MpiReceiver ();
+  static TypeId GetTypeId(void);
+  virtual ~MpiReceiver();
 
   /**
    * \brief Direct an incoming packet to the device Receive() method
    * \param p Packet to receive
    */
-  void Receive (Ptr<Packet> p);
+  void Receive(Ptr<Packet> p);
   /**
    * \brief Set the receive callback to get packets to net devices
    * \param callback the callback itself
    */
-  void SetReceiveCallback (Callback<void, Ptr<Packet>> callback);
+  void SetReceiveCallback(Callback<void, Ptr<Packet>> callback);
 
 private:
-  virtual void DoDispose (void);
+  virtual void DoDispose(void);
 
   /** Callback to send received packets to. */
   Callback<void, Ptr<Packet>> m_rxCallback;

@@ -36,13 +36,13 @@ namespace ns3
 class RvBatteryModelHelper : public EnergySourceHelper
 {
 public:
-  RvBatteryModelHelper ();
-  ~RvBatteryModelHelper ();
+  RvBatteryModelHelper();
+  ~RvBatteryModelHelper();
 
-  void Set (std::string name, const AttributeValue& v);
+  void Set(std::string name, const AttributeValue& v);
 
 private:
-  virtual Ptr<EnergySource> DoInstall (Ptr<Node> node) const;
+  virtual Ptr<EnergySource> DoInstall(Ptr<Node> node) const;
 
 private:
   ObjectFactory m_rvBatteryModel; //!< RV Battery factory

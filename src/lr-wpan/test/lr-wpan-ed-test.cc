@@ -34,7 +34,7 @@
 
 using namespace ns3;
 
-NS_LOG_COMPONENT_DEFINE ("lr-wpan-energy-detection-test");
+NS_LOG_COMPONENT_DEFINE("lr-wpan-energy-detection-test");
 
 /**
  * \ingroup lr-wpan-test
@@ -45,41 +45,39 @@ NS_LOG_COMPONENT_DEFINE ("lr-wpan-energy-detection-test");
 class LrWpanEdTestCase : public TestCase
 {
 public:
-  LrWpanEdTestCase ();
+  LrWpanEdTestCase();
 
 private:
-  virtual void DoRun (void);
+  virtual void DoRun(void);
 
   /**
    * \brief Function called when PlmeEdConfirm is hit.
    * \param status The PHY status.
    * \param level The ED level.
    */
-  void PlmeEdConfirm (LrWpanPhyEnumeration status, uint8_t level);
+  void PlmeEdConfirm(LrWpanPhyEnumeration status, uint8_t level);
 
   LrWpanPhyEnumeration m_status; //!< PHY status.
   uint8_t m_level;               //!< ED level.
 };
 
-LrWpanEdTestCase::LrWpanEdTestCase ()
-    : TestCase ("Test the 802.15.4 energie detection")
+LrWpanEdTestCase::LrWpanEdTestCase()
+    : TestCase("Test the 802.15.4 energie detection")
 {
   m_status = IEEE_802_15_4_PHY_UNSPECIFIED;
   m_level = 0;
 }
 
-void
-LrWpanEdTestCase::PlmeEdConfirm (LrWpanPhyEnumeration status, uint8_t level)
+void LrWpanEdTestCase::PlmeEdConfirm(LrWpanPhyEnumeration status, uint8_t level)
 {
-  NS_LOG_UNCOND ("Energy Detection completed with status "
-                 << LrWpanHelper::LrWpanPhyEnumerationPrinter (status) << " and energy level "
-                 << static_cast<uint32_t> (level));
+  NS_LOG_UNCOND("Energy Detection completed with status "
+                << LrWpanHelper::LrWpanPhyEnumerationPrinter(status) << " and energy level "
+                << static_cast<uint32_t>(level));
   m_status = status;
   m_level = level;
 }
 
-void
-LrWpanEdTestCase::DoRun (void)
+void LrWpanEdTestCase::DoRun(void)
 {
   // Tx Power: 0 dBm
   // Receiver Sensitivity: -106.58 dBm
@@ -101,157 +99,157 @@ LrWpanEdTestCase::DoRun (void)
   // wireshark. GlobalValue::Bind ("ChecksumEnabled", BooleanValue (true));
 
   // Set the random seed and run number for this test
-  RngSeedManager::SetSeed (1);
-  RngSeedManager::SetRun (6);
+  RngSeedManager::SetSeed(1);
+  RngSeedManager::SetRun(6);
 
   // Create 2 nodes, and a NetDevice for each one
-  Ptr<Node> n0 = CreateObject<Node> ();
-  Ptr<Node> n1 = CreateObject<Node> ();
+  Ptr<Node> n0 = CreateObject<Node>();
+  Ptr<Node> n1 = CreateObject<Node>();
 
-  Ptr<LrWpanNetDevice> dev0 = CreateObject<LrWpanNetDevice> ();
-  Ptr<LrWpanNetDevice> dev1 = CreateObject<LrWpanNetDevice> ();
+  Ptr<LrWpanNetDevice> dev0 = CreateObject<LrWpanNetDevice>();
+  Ptr<LrWpanNetDevice> dev1 = CreateObject<LrWpanNetDevice>();
 
   // Make random variable stream assignment deterministic
-  dev0->AssignStreams (0);
-  dev1->AssignStreams (10);
+  dev0->AssignStreams(0);
+  dev1->AssignStreams(10);
 
-  dev0->SetAddress (Mac16Address ("00:01"));
-  dev1->SetAddress (Mac16Address ("00:02"));
+  dev0->SetAddress(Mac16Address("00:01"));
+  dev1->SetAddress(Mac16Address("00:02"));
 
   // Each device must be attached to the same channel
-  Ptr<SingleModelSpectrumChannel> channel = CreateObject<SingleModelSpectrumChannel> ();
-  Ptr<FixedRssLossModel> propModel = CreateObject<FixedRssLossModel> ();
-  Ptr<ConstantSpeedPropagationDelayModel> delayModel
-      = CreateObject<ConstantSpeedPropagationDelayModel> ();
-  channel->AddPropagationLossModel (propModel);
-  channel->SetPropagationDelayModel (delayModel);
+  Ptr<SingleModelSpectrumChannel> channel = CreateObject<SingleModelSpectrumChannel>();
+  Ptr<FixedRssLossModel> propModel = CreateObject<FixedRssLossModel>();
+  Ptr<ConstantSpeedPropagationDelayModel> delayModel =
+      CreateObject<ConstantSpeedPropagationDelayModel>();
+  channel->AddPropagationLossModel(propModel);
+  channel->SetPropagationDelayModel(delayModel);
 
-  dev0->SetChannel (channel);
-  dev1->SetChannel (channel);
+  dev0->SetChannel(channel);
+  dev1->SetChannel(channel);
 
   // To complete configuration, a LrWpanNetDevice must be added to a node
-  n0->AddDevice (dev0);
-  n1->AddDevice (dev1);
+  n0->AddDevice(dev0);
+  n1->AddDevice(dev1);
 
-  Ptr<ConstantPositionMobilityModel> sender0Mobility
-      = CreateObject<ConstantPositionMobilityModel> ();
-  sender0Mobility->SetPosition (Vector (0, 0, 0));
-  dev0->GetPhy ()->SetMobility (sender0Mobility);
-  Ptr<ConstantPositionMobilityModel> sender1Mobility
-      = CreateObject<ConstantPositionMobilityModel> ();
+  Ptr<ConstantPositionMobilityModel> sender0Mobility =
+      CreateObject<ConstantPositionMobilityModel>();
+  sender0Mobility->SetPosition(Vector(0, 0, 0));
+  dev0->GetPhy()->SetMobility(sender0Mobility);
+  Ptr<ConstantPositionMobilityModel> sender1Mobility =
+      CreateObject<ConstantPositionMobilityModel>();
   // Configure position 10 m distance
-  sender1Mobility->SetPosition (Vector (0, 10, 0));
-  dev1->GetPhy ()->SetMobility (sender1Mobility);
+  sender1Mobility->SetPosition(Vector(0, 10, 0));
+  dev1->GetPhy()->SetMobility(sender1Mobility);
 
   // Set the ED confirm callback.
-  dev0->GetPhy ()->SetPlmeEdConfirmCallback (MakeCallback (&LrWpanEdTestCase::PlmeEdConfirm, this));
-  dev1->GetPhy ()->SetPlmeEdConfirmCallback (MakeCallback (&LrWpanEdTestCase::PlmeEdConfirm, this));
+  dev0->GetPhy()->SetPlmeEdConfirmCallback(MakeCallback(&LrWpanEdTestCase::PlmeEdConfirm, this));
+  dev1->GetPhy()->SetPlmeEdConfirmCallback(MakeCallback(&LrWpanEdTestCase::PlmeEdConfirm, this));
 
   // Configure the RX Power to be -107.58 dBm, i.e. 1 dB below receiver sensitivity.
-  propModel->SetRss (-107.58);
+  propModel->SetRss(-107.58);
 
   m_status = IEEE_802_15_4_PHY_UNSPECIFIED;
   m_level = 0;
-  Ptr<Packet> p0 = Create<Packet> (100); // 100 bytes of dummy data
+  Ptr<Packet> p0 = Create<Packet>(100); // 100 bytes of dummy data
   McpsDataRequestParams params;
   params.m_srcAddrMode = SHORT_ADDR;
   params.m_dstAddrMode = SHORT_ADDR;
   params.m_dstPanId = 0;
-  params.m_dstAddr = Mac16Address ("00:02");
+  params.m_dstAddr = Mac16Address("00:02");
   params.m_msduHandle = 0;
   params.m_txOptions = TX_OPTION_NONE;
-  Simulator::ScheduleNow (&LrWpanMac::McpsDataRequest, dev0->GetMac (), params, p0);
+  Simulator::ScheduleNow(&LrWpanMac::McpsDataRequest, dev0->GetMac(), params, p0);
 
-  Simulator::Schedule (Seconds (0.0025), &LrWpanPhy::PlmeEdRequest, dev1->GetPhy ());
+  Simulator::Schedule(Seconds(0.0025), &LrWpanPhy::PlmeEdRequest, dev1->GetPhy());
 
-  Simulator::Run ();
+  Simulator::Run();
 
-  NS_TEST_EXPECT_MSG_EQ (m_status, IEEE_802_15_4_PHY_SUCCESS, "ED status SUCCESS (as expected)");
-  NS_TEST_EXPECT_MSG_EQ (m_level, 0, "ED reported signal level 0 (as expected)");
+  NS_TEST_EXPECT_MSG_EQ(m_status, IEEE_802_15_4_PHY_SUCCESS, "ED status SUCCESS (as expected)");
+  NS_TEST_EXPECT_MSG_EQ(m_level, 0, "ED reported signal level 0 (as expected)");
 
   // Configure the RX Power to be -106.58 dBm, i.e. exectly to receiver sensitivity.
-  propModel->SetRss (-106.58);
+  propModel->SetRss(-106.58);
 
   m_status = IEEE_802_15_4_PHY_UNSPECIFIED;
   m_level = 0;
-  Ptr<Packet> p1 = Create<Packet> (100); // 100 bytes of dummy data
+  Ptr<Packet> p1 = Create<Packet>(100); // 100 bytes of dummy data
   params.m_srcAddrMode = SHORT_ADDR;
   params.m_dstAddrMode = SHORT_ADDR;
   params.m_dstPanId = 0;
-  params.m_dstAddr = Mac16Address ("00:02");
+  params.m_dstAddr = Mac16Address("00:02");
   params.m_msduHandle = 0;
   params.m_txOptions = TX_OPTION_NONE;
-  Simulator::ScheduleNow (&LrWpanMac::McpsDataRequest, dev0->GetMac (), params, p1);
+  Simulator::ScheduleNow(&LrWpanMac::McpsDataRequest, dev0->GetMac(), params, p1);
 
-  Simulator::Schedule (Seconds (0.0025), &LrWpanPhy::PlmeEdRequest, dev1->GetPhy ());
+  Simulator::Schedule(Seconds(0.0025), &LrWpanPhy::PlmeEdRequest, dev1->GetPhy());
 
-  Simulator::Run ();
+  Simulator::Run();
 
-  NS_TEST_EXPECT_MSG_EQ (m_status, IEEE_802_15_4_PHY_SUCCESS, "ED status SUCCESS (as expected)");
-  NS_TEST_EXPECT_MSG_EQ (m_level, 0, "ED reported signal level 0 (as expected)");
+  NS_TEST_EXPECT_MSG_EQ(m_status, IEEE_802_15_4_PHY_SUCCESS, "ED status SUCCESS (as expected)");
+  NS_TEST_EXPECT_MSG_EQ(m_level, 0, "ED reported signal level 0 (as expected)");
 
   // Configure the RX Power to be -81.58 dBm, i.e. 25 dB above receiver sensitivity.
-  propModel->SetRss (-81.58);
+  propModel->SetRss(-81.58);
 
   m_status = IEEE_802_15_4_PHY_UNSPECIFIED;
   m_level = 0;
-  Ptr<Packet> p2 = Create<Packet> (100); // 100 bytes of dummy data
+  Ptr<Packet> p2 = Create<Packet>(100); // 100 bytes of dummy data
   params.m_srcAddrMode = SHORT_ADDR;
   params.m_dstAddrMode = SHORT_ADDR;
   params.m_dstPanId = 0;
-  params.m_dstAddr = Mac16Address ("00:02");
+  params.m_dstAddr = Mac16Address("00:02");
   params.m_msduHandle = 0;
   params.m_txOptions = TX_OPTION_NONE;
-  Simulator::ScheduleNow (&LrWpanMac::McpsDataRequest, dev0->GetMac (), params, p2);
+  Simulator::ScheduleNow(&LrWpanMac::McpsDataRequest, dev0->GetMac(), params, p2);
 
-  Simulator::Schedule (Seconds (0.0025), &LrWpanPhy::PlmeEdRequest, dev1->GetPhy ());
+  Simulator::Schedule(Seconds(0.0025), &LrWpanPhy::PlmeEdRequest, dev1->GetPhy());
 
-  Simulator::Run ();
+  Simulator::Run();
 
-  NS_TEST_EXPECT_MSG_EQ (m_status, IEEE_802_15_4_PHY_SUCCESS, "ED status SUCCESS (as expected)");
-  NS_TEST_EXPECT_MSG_EQ (m_level, 127, "ED reported signal level 127 (as expected)");
+  NS_TEST_EXPECT_MSG_EQ(m_status, IEEE_802_15_4_PHY_SUCCESS, "ED status SUCCESS (as expected)");
+  NS_TEST_EXPECT_MSG_EQ(m_level, 127, "ED reported signal level 127 (as expected)");
 
   // Configure the RX Power to be -66.58 dBm, i.e. 40 dB above receiver sensitivity.
-  propModel->SetRss (-66.58);
+  propModel->SetRss(-66.58);
 
   m_status = IEEE_802_15_4_PHY_UNSPECIFIED;
   m_level = 0;
-  Ptr<Packet> p3 = Create<Packet> (100); // 100 bytes of dummy data
+  Ptr<Packet> p3 = Create<Packet>(100); // 100 bytes of dummy data
   params.m_srcAddrMode = SHORT_ADDR;
   params.m_dstAddrMode = SHORT_ADDR;
   params.m_dstPanId = 0;
-  params.m_dstAddr = Mac16Address ("00:02");
+  params.m_dstAddr = Mac16Address("00:02");
   params.m_msduHandle = 0;
   params.m_txOptions = TX_OPTION_NONE;
-  Simulator::ScheduleNow (&LrWpanMac::McpsDataRequest, dev0->GetMac (), params, p3);
+  Simulator::ScheduleNow(&LrWpanMac::McpsDataRequest, dev0->GetMac(), params, p3);
 
-  Simulator::Schedule (Seconds (0.0025), &LrWpanPhy::PlmeEdRequest, dev1->GetPhy ());
+  Simulator::Schedule(Seconds(0.0025), &LrWpanPhy::PlmeEdRequest, dev1->GetPhy());
 
-  Simulator::Run ();
+  Simulator::Run();
 
-  NS_TEST_EXPECT_MSG_EQ (m_status, IEEE_802_15_4_PHY_SUCCESS, "ED status SUCCESS (as expected)");
-  NS_TEST_EXPECT_MSG_EQ (m_level, 255, "ED reported signal level 255 (as expected)");
+  NS_TEST_EXPECT_MSG_EQ(m_status, IEEE_802_15_4_PHY_SUCCESS, "ED status SUCCESS (as expected)");
+  NS_TEST_EXPECT_MSG_EQ(m_level, 255, "ED reported signal level 255 (as expected)");
 
   // Test ED at sender.
   m_status = IEEE_802_15_4_PHY_UNSPECIFIED;
   m_level = 0;
-  Ptr<Packet> p4 = Create<Packet> (100); // 100 bytes of dummy data
+  Ptr<Packet> p4 = Create<Packet>(100); // 100 bytes of dummy data
   params.m_srcAddrMode = SHORT_ADDR;
   params.m_dstAddrMode = SHORT_ADDR;
   params.m_dstPanId = 0;
-  params.m_dstAddr = Mac16Address ("00:02");
+  params.m_dstAddr = Mac16Address("00:02");
   params.m_msduHandle = 0;
   params.m_txOptions = TX_OPTION_NONE;
-  Simulator::ScheduleNow (&LrWpanMac::McpsDataRequest, dev0->GetMac (), params, p4);
+  Simulator::ScheduleNow(&LrWpanMac::McpsDataRequest, dev0->GetMac(), params, p4);
 
-  Simulator::Schedule (Seconds (0.0025), &LrWpanPhy::PlmeEdRequest, dev0->GetPhy ());
+  Simulator::Schedule(Seconds(0.0025), &LrWpanPhy::PlmeEdRequest, dev0->GetPhy());
 
-  Simulator::Run ();
+  Simulator::Run();
 
-  NS_TEST_EXPECT_MSG_EQ (m_status, IEEE_802_15_4_PHY_TX_ON, "ED status TX_ON (as expected)");
-  NS_TEST_EXPECT_MSG_EQ (m_level, 0, "ED reported signal level 0 (as expected)");
+  NS_TEST_EXPECT_MSG_EQ(m_status, IEEE_802_15_4_PHY_TX_ON, "ED status TX_ON (as expected)");
+  NS_TEST_EXPECT_MSG_EQ(m_level, 0, "ED reported signal level 0 (as expected)");
 
-  Simulator::Destroy ();
+  Simulator::Destroy();
 }
 
 /**
@@ -263,13 +261,13 @@ LrWpanEdTestCase::DoRun (void)
 class LrWpanEdTestSuite : public TestSuite
 {
 public:
-  LrWpanEdTestSuite ();
+  LrWpanEdTestSuite();
 };
 
-LrWpanEdTestSuite::LrWpanEdTestSuite ()
-    : TestSuite ("lr-wpan-energy-detection", UNIT)
+LrWpanEdTestSuite::LrWpanEdTestSuite()
+    : TestSuite("lr-wpan-energy-detection", UNIT)
 {
-  AddTestCase (new LrWpanEdTestCase, TestCase::QUICK);
+  AddTestCase(new LrWpanEdTestCase, TestCase::QUICK);
 }
 
 static LrWpanEdTestSuite g_lrWpanEdTestSuite; //!< Static variable for test initialization

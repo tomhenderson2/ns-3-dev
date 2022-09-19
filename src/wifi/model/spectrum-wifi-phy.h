@@ -64,23 +64,23 @@ public:
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
-  SpectrumWifiPhy ();
-  virtual ~SpectrumWifiPhy ();
+  SpectrumWifiPhy();
+  virtual ~SpectrumWifiPhy();
 
   // Implementation of pure virtual method.
-  void StartTx (Ptr<const WifiPpdu> ppdu) override;
-  Ptr<Channel> GetChannel (void) const override;
-  uint16_t GetGuardBandwidth (uint16_t currentChannelWidth) const override;
-  std::tuple<double, double, double> GetTxMaskRejectionParams (void) const override;
+  void StartTx(Ptr<const WifiPpdu> ppdu) override;
+  Ptr<Channel> GetChannel(void) const override;
+  uint16_t GetGuardBandwidth(uint16_t currentChannelWidth) const override;
+  std::tuple<double, double, double> GetTxMaskRejectionParams(void) const override;
 
   /**
    * Set the SpectrumChannel this SpectrumWifiPhy is to be connected to.
    *
    * \param channel the SpectrumChannel this SpectrumWifiPhy is to be connected to
    */
-  void SetChannel (const Ptr<SpectrumChannel> channel);
+  void SetChannel(const Ptr<SpectrumChannel> channel);
 
   /**
    * Input method for delivering a signal from the spectrum channel
@@ -88,7 +88,7 @@ public:
    *
    * \param rxParams Input signal parameters
    */
-  void StartRx (Ptr<SpectrumSignalParameters> rxParams);
+  void StartRx(Ptr<SpectrumSignalParameters> rxParams);
 
   /**
    * Method to encapsulate the creation of the WifiSpectrumPhyInterface
@@ -97,7 +97,7 @@ public:
    *
    * \param device pointer to the NetDevice object including this new object
    */
-  void CreateWifiSpectrumPhyInterface (Ptr<NetDevice> device);
+  void CreateWifiSpectrumPhyInterface(Ptr<NetDevice> device);
   /**
    * \param antenna an AntennaModel to include in the transmitted
    *                SpectrumSignalParameters (in case any objects downstream of the
@@ -109,24 +109,24 @@ public:
    * Note:  this method may be split into separate SetTx and SetRx
    * methods in the future if the modeling need for this arises
    */
-  void SetAntenna (const Ptr<AntennaModel> antenna);
+  void SetAntenna(const Ptr<AntennaModel> antenna);
   /**
    * Get the antenna model used for reception
    *
    * \return the AntennaModel used for reception
    */
-  Ptr<Object> GetAntenna (void) const;
+  Ptr<Object> GetAntenna(void) const;
   /**
    * \return the SpectrumModel that this SpectrumPhy expects to be used
    *         for all SpectrumValues that are passed to StartRx. If 0 is
    *         returned, it means that any model will be accepted.
    */
-  Ptr<const SpectrumModel> GetRxSpectrumModel ();
+  Ptr<const SpectrumModel> GetRxSpectrumModel();
 
   /**
    * \return the width of each band (Hz)
    */
-  uint32_t GetBandBandwidth (void) const;
+  uint32_t GetBandBandwidth(void) const;
 
   /**
    * Callback invoked when the PHY model starts to process a signal
@@ -136,14 +136,14 @@ public:
    * \param rxPower received signal power (dBm)
    * \param duration Signal duration
    */
-  typedef void (*SignalArrivalCallback) (bool signalType,
-                                         uint32_t senderNodeId,
-                                         double rxPower,
-                                         Time duration);
+  typedef void (*SignalArrivalCallback)(bool signalType,
+                                        uint32_t senderNodeId,
+                                        double rxPower,
+                                        Time duration);
 
   // The following method calls the base WifiPhy class method
   // but also generates a new SpectrumModel if called during runtime
-  void DoChannelSwitch (void) override;
+  void DoChannelSwitch(void) override;
 
   /**
    * This function is sending the signal to the Spectrum channel
@@ -151,11 +151,11 @@ public:
    *
    * \param txParams the parameters to be provided to the Spectrum channel
    */
-  void Transmit (Ptr<WifiSpectrumSignalParameters> txParams);
+  void Transmit(Ptr<WifiSpectrumSignalParameters> txParams);
 
 protected:
-  void DoDispose (void) override;
-  void DoInitialize (void) override;
+  void DoDispose(void) override;
+  void DoInitialize(void) override;
 
   /**
    * Get the start band index and the stop band index for a given band
@@ -165,7 +165,7 @@ protected:
    *
    * \return a pair of start and stop indexes that defines the band
    */
-  WifiSpectrumBand GetBand (uint16_t bandWidth, uint8_t bandIndex = 0) override;
+  WifiSpectrumBand GetBand(uint16_t bandWidth, uint8_t bandIndex = 0) override;
 
 private:
   /**
@@ -179,19 +179,19 @@ private:
    * This is a helper function to convert HE RU subcarriers, which are relative to the center
    * frequency subcarrier, to the indexes used by the Spectrum model.
    */
-  WifiSpectrumBand ConvertHeRuSubcarriers (uint16_t bandWidth,
-                                           uint16_t guardBandwidth,
-                                           HeRu::SubcarrierRange range,
-                                           uint8_t bandIndex = 0) const override;
+  WifiSpectrumBand ConvertHeRuSubcarriers(uint16_t bandWidth,
+                                          uint16_t guardBandwidth,
+                                          HeRu::SubcarrierRange range,
+                                          uint8_t bandIndex = 0) const override;
 
   /**
    * Perform run-time spectrum model change
    */
-  void ResetSpectrumModel (void);
+  void ResetSpectrumModel(void);
   /**
    * This function is called to update the bands handled by the InterferenceHelper.
    */
-  void UpdateInterferenceHelperBands (void);
+  void UpdateInterferenceHelperBands(void);
 
   Ptr<SpectrumChannel> m_channel; //!< SpectrumChannel that this SpectrumWifiPhy is connected to
 

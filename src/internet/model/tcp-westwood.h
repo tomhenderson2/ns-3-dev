@@ -72,15 +72,15 @@ public:
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
-  TcpWestwood (void);
+  TcpWestwood(void);
   /**
    * \brief Copy constructor
    * \param sock the object to copy
    */
-  TcpWestwood (const TcpWestwood& sock);
-  virtual ~TcpWestwood (void);
+  TcpWestwood(const TcpWestwood& sock);
+  virtual ~TcpWestwood(void);
 
   /**
    * \brief Protocol variant (Westwood or Westwood+)
@@ -100,11 +100,11 @@ public:
     TUSTIN
   };
 
-  virtual uint32_t GetSsThresh (Ptr<const TcpSocketState> tcb, uint32_t bytesInFlight);
+  virtual uint32_t GetSsThresh(Ptr<const TcpSocketState> tcb, uint32_t bytesInFlight);
 
-  virtual void PktsAcked (Ptr<TcpSocketState> tcb, uint32_t packetsAcked, const Time& rtt);
+  virtual void PktsAcked(Ptr<TcpSocketState> tcb, uint32_t packetsAcked, const Time& rtt);
 
-  virtual Ptr<TcpCongestionOps> Fork ();
+  virtual Ptr<TcpCongestionOps> Fork();
 
 private:
   /**
@@ -112,7 +112,7 @@ private:
    *
    * \param [in] acked the number of packets the currently received ACK acknowledges
    */
-  void UpdateAckedSegments (int acked);
+  void UpdateAckedSegments(int acked);
 
   /**
    * Estimate the network's bandwidth
@@ -120,7 +120,7 @@ private:
    * \param [in] rtt the RTT estimation.
    * \param [in] tcb the socket state.
    */
-  void EstimateBW (const Time& rtt, Ptr<TcpSocketState> tcb);
+  void EstimateBW(const Time& rtt, Ptr<TcpSocketState> tcb);
 
 protected:
   TracedValue<DataRate> m_currentBW; //!< Current value of the estimated BW

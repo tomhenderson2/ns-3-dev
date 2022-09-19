@@ -43,86 +43,86 @@ public:
   /**
    * Constructor
    */
-  LteStatsCalculator ();
+  LteStatsCalculator();
 
   /**
    * Destructor
    */
-  virtual ~LteStatsCalculator ();
+  virtual ~LteStatsCalculator();
 
   /**
    *  Register this type.
    *  \return The object TypeId.
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
   /**
    * Set the name of the file where the uplink statistics will be stored.
    *
    * \param outputFilename string with the name of the file
    */
-  void SetUlOutputFilename (std::string outputFilename);
+  void SetUlOutputFilename(std::string outputFilename);
 
   /**
    * Get the name of the file where the uplink statistics will be stored.
    * @return the name of the file where the uplink statistics will be stored
    */
-  std::string GetUlOutputFilename (void);
+  std::string GetUlOutputFilename(void);
 
   /**
    * Set the name of the file where the downlink statistics will be stored.
    *
    * @param outputFilename string with the name of the file
    */
-  void SetDlOutputFilename (std::string outputFilename);
+  void SetDlOutputFilename(std::string outputFilename);
 
   /**
    * Get the name of the file where the downlink statistics will be stored.
    * @return the name of the file where the downlink statistics will be stored
    */
-  std::string GetDlOutputFilename (void);
+  std::string GetDlOutputFilename(void);
 
   /**
    * Checks if there is an already stored IMSI for the given path
    * @param path Path in the attribute system to check
    * @return true if the path exists, false otherwise
    */
-  bool ExistsImsiPath (std::string path);
+  bool ExistsImsiPath(std::string path);
 
   /**
    * Stores the (path, imsi) pairs in a map
    * @param path Path in the attribute system to store
    * @param imsi IMSI value to store
    */
-  void SetImsiPath (std::string path, uint64_t imsi);
+  void SetImsiPath(std::string path, uint64_t imsi);
 
   /**
    * Retrieves the imsi information for the given path
    * @param path Path in the attribute system to get
    * @return the IMSI associated with the given path
    */
-  uint64_t GetImsiPath (std::string path);
+  uint64_t GetImsiPath(std::string path);
 
   /**
    * Checks if there is an already stored cell id for the given path
    * @param path Path in the attribute system to check
    * @return true if the path exists, false otherwise
    */
-  bool ExistsCellIdPath (std::string path);
+  bool ExistsCellIdPath(std::string path);
 
   /**
    * Stores the (path, cellId) pairs in a map
    * @param path Path in the attribute system to store
    * @param cellId cell id value to store
    */
-  void SetCellIdPath (std::string path, uint16_t cellId);
+  void SetCellIdPath(std::string path, uint16_t cellId);
 
   /**
    * Retrieves the cell id information for the given path
    * @param path Path in the attribute system to get
    * @return the cell ID associated with the given path
    */
-  uint16_t GetCellIdPath (std::string path);
+  uint16_t GetCellIdPath(std::string path);
 
 protected:
   /**
@@ -130,28 +130,28 @@ protected:
    * @param path Path in the attribute system to get
    * @return the IMSI associated with the given path
    */
-  static uint64_t FindImsiFromEnbRlcPath (std::string path);
+  static uint64_t FindImsiFromEnbRlcPath(std::string path);
 
   /**
    * Retrieves IMSI from Ue PHY path in the attribute system
    * @param path Path in the attribute system to get
    * @return the IMSI associated with the given path
    */
-  static uint64_t FindImsiFromUePhy (std::string path);
+  static uint64_t FindImsiFromUePhy(std::string path);
 
   /**
    * Retrieves IMSI from LteNetDevice path in the attribute system
    * @param path Path in the attribute system to get
    * @return the IMSI associated with the given path
    */
-  static uint64_t FindImsiFromLteNetDevice (std::string path);
+  static uint64_t FindImsiFromLteNetDevice(std::string path);
 
   /**
    * Retrieves CellId from Enb RLC path in the attribute system
    * @param path Path in the attribute system to get
    * @return the CellId associated with the given path
    */
-  static uint16_t FindCellIdFromEnbRlcPath (std::string path);
+  static uint16_t FindCellIdFromEnbRlcPath(std::string path);
 
   /**
    * Retrieves IMSI from Enb MAC path in the attribute system
@@ -159,7 +159,7 @@ protected:
    * @param rnti RNTI of UE for which IMSI is needed
    * @return the IMSI associated with the given path and RNTI
    */
-  static uint64_t FindImsiFromEnbMac (std::string path, uint16_t rnti);
+  static uint64_t FindImsiFromEnbMac(std::string path, uint16_t rnti);
 
   /**
    * Retrieves CellId from Enb MAC path in the attribute system
@@ -167,7 +167,7 @@ protected:
    * @param rnti RNTI of UE for which CellId is needed
    * @return the CellId associated with the given path and RNTI
    */
-  static uint16_t FindCellIdFromEnbMac (std::string path, uint16_t rnti);
+  static uint16_t FindCellIdFromEnbMac(std::string path, uint16_t rnti);
 
   /**
    * Retrieves IMSI from path for Enb in the attribute system
@@ -175,7 +175,7 @@ protected:
    * @param rnti RNTI of UE for which IMSI is needed
    * @return the IMSI associated with the given path and RNTI
    */
-  static uint64_t FindImsiForEnb (std::string path, uint16_t rnti);
+  static uint64_t FindImsiForEnb(std::string path, uint16_t rnti);
 
   /**
    * Retrieves IMSI from path for Ue in the attribute system
@@ -183,7 +183,7 @@ protected:
    * @param rnti RNTI of UE for which IMSI is needed
    * @return the IMSI associated with the given path and RNTI
    */
-  static uint64_t FindImsiForUe (std::string path, uint16_t rnti);
+  static uint64_t FindImsiForUe(std::string path, uint16_t rnti);
 
 private:
   /**

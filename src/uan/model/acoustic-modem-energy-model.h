@@ -67,138 +67,138 @@ public:
    * Register this type.
    * \return The object TypeId.
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
   /** Constructor. */
-  AcousticModemEnergyModel ();
+  AcousticModemEnergyModel();
   /** Dummy destructor, see DoDispose */
-  virtual ~AcousticModemEnergyModel ();
+  virtual ~AcousticModemEnergyModel();
 
   /**
    * Sets pointer to node.
    *
    * \param node Pointer to node.
    */
-  virtual void SetNode (Ptr<Node> node);
+  virtual void SetNode(Ptr<Node> node);
 
   /**
    * Gets pointer to node.
    *
    * \return Pointer to node.
    */
-  virtual Ptr<Node> GetNode (void) const;
+  virtual Ptr<Node> GetNode(void) const;
 
   // Inherited methods.
-  virtual void SetEnergySource (Ptr<EnergySource> source);
-  virtual double GetTotalEnergyConsumption (void) const;
+  virtual void SetEnergySource(Ptr<EnergySource> source);
+  virtual double GetTotalEnergyConsumption(void) const;
 
   /**
    * Get the transmission power of the modem.
    *
    * \return The transmission power in Watts.
    */
-  double GetTxPowerW (void) const;
+  double GetTxPowerW(void) const;
 
   /**
    * Set the transmission power of the modem.
    *
    * \param txPowerW Transmission power in watts.
    */
-  void SetTxPowerW (double txPowerW);
+  void SetTxPowerW(double txPowerW);
 
   /**
    * Get the receiving power.
    *
    * \return The receiving power in Watts
    */
-  double GetRxPowerW (void) const;
+  double GetRxPowerW(void) const;
 
   /**
    * Set the receiving power of the modem.
    *
    * \param rxPowerW Receiving power in watts
    */
-  void SetRxPowerW (double rxPowerW);
+  void SetRxPowerW(double rxPowerW);
 
   /**
    *Get the idle power of the modem.
    *
    * \return The idle power in Watts
    */
-  double GetIdlePowerW (void) const;
+  double GetIdlePowerW(void) const;
 
   /**
    * Set the idle state power of the modem.
    *
    * \param idlePowerW Idle power of the modem in watts.
    */
-  void SetIdlePowerW (double idlePowerW);
+  void SetIdlePowerW(double idlePowerW);
 
   /**
    * Get the sleep state power of the modem.
    *
    * \return Sleep power of the modem in Watts
    */
-  double GetSleepPowerW (void) const;
+  double GetSleepPowerW(void) const;
 
   /**
    * Set the sleep power of the modem.
    *
    * \param sleepPowerW Sleep power of the modem in watts.
    */
-  void SetSleepPowerW (double sleepPowerW);
+  void SetSleepPowerW(double sleepPowerW);
 
   /**
    * Get the current state of the modem.
    *
    * \return Current state.
    */
-  int GetCurrentState (void) const;
+  int GetCurrentState(void) const;
 
   /**
    * \param callback Callback function.
    *
    * Sets callback for energy depletion handling.
    */
-  void SetEnergyDepletionCallback (AcousticModemEnergyDepletionCallback callback);
+  void SetEnergyDepletionCallback(AcousticModemEnergyDepletionCallback callback);
 
   /**
    * \param callback Callback function.
    *
    * Sets callback for energy recharge handling.
    */
-  void SetEnergyRechargeCallback (AcousticModemEnergyRechargeCallback callback);
+  void SetEnergyRechargeCallback(AcousticModemEnergyRechargeCallback callback);
 
   /**
    * Changes state of the AcousticModemEnergyModel.
    *
    * \param newState New state the modem is in.
    */
-  virtual void ChangeState (int newState);
+  virtual void ChangeState(int newState);
 
   /**
    * \brief Handles energy depletion.
    */
-  virtual void HandleEnergyDepletion (void);
+  virtual void HandleEnergyDepletion(void);
 
   /**
    * \brief Handles energy recharged.
    */
-  virtual void HandleEnergyRecharged (void);
+  virtual void HandleEnergyRecharged(void);
 
   /**
    * \brief Handles energy changed.
    *
    * Not implemented
    */
-  virtual void HandleEnergyChanged (void);
+  virtual void HandleEnergyChanged(void);
 
 private:
-  void DoDispose (void);
+  void DoDispose(void);
 
   /**
    * \return Current draw of device, at current state.
    */
-  virtual double DoGetCurrentA (void) const;
+  virtual double DoGetCurrentA(void) const;
 
   /**
    * \param destState Modem state to switch to.
@@ -206,7 +206,7 @@ private:
    *
    * This function checks if a given modem state transition is allowed.
    */
-  bool IsStateTransitionValid (const int destState);
+  bool IsStateTransitionValid(const int destState);
 
   /**
    * \param state New state the modem is currently in.
@@ -214,7 +214,7 @@ private:
    * Sets current state. This function is private so that only the energy model
    * can change its own state.
    */
-  void SetMicroModemState (const int state);
+  void SetMicroModemState(const int state);
 
 private:
   Ptr<Node> m_node;           //!< The node hosting this transducer.

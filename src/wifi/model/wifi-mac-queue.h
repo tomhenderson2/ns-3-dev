@@ -66,16 +66,16 @@ public:
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
   /**
    * Constructor
    *
    * \param ac the Access Category of the packets stored in this queue
    */
-  WifiMacQueue (AcIndex ac = AC_UNDEF);
+  WifiMacQueue(AcIndex ac = AC_UNDEF);
 
-  ~WifiMacQueue ();
+  ~WifiMacQueue();
 
   /// drop policy
   enum DropPolicy
@@ -94,13 +94,13 @@ public:
    *
    * \param delay the maximum delay
    */
-  void SetMaxDelay (Time delay);
+  void SetMaxDelay(Time delay);
   /**
    * Return the maximum delay before the packet is discarded.
    *
    * \return the maximum delay
    */
-  Time GetMaxDelay (void) const;
+  Time GetMaxDelay(void) const;
 
   /**
    * Enqueue the given Wifi MAC queue item at the <i>end</i> of the queue.
@@ -108,32 +108,32 @@ public:
    * \param item the Wifi MAC queue item to be enqueued at the end
    * \return true if success, false if the packet has been dropped
    */
-  bool Enqueue (Ptr<WifiMacQueueItem> item) override;
+  bool Enqueue(Ptr<WifiMacQueueItem> item) override;
   /**
    * Enqueue the given Wifi MAC queue item at the <i>front</i> of the queue.
    *
    * \param item the Wifi MAC queue item to be enqueued at the front
    * \return true if success, false if the packet has been dropped
    */
-  bool PushFront (Ptr<WifiMacQueueItem> item);
+  bool PushFront(Ptr<WifiMacQueueItem> item);
   /**
    * Dequeue the packet in the front of the queue.
    *
    * \return the packet
    */
-  Ptr<WifiMacQueueItem> Dequeue (void) override;
+  Ptr<WifiMacQueueItem> Dequeue(void) override;
   /**
    * Dequeue the given MPDU if it is stored in this queue.
    *
    * \param mpdu the given MPDU
    */
-  void DequeueIfQueued (Ptr<const WifiMacQueueItem> mpdu);
+  void DequeueIfQueued(Ptr<const WifiMacQueueItem> mpdu);
   /**
    * Peek the packet in the front of the queue. The packet is not removed.
    *
    * \return the packet
    */
-  Ptr<const WifiMacQueueItem> Peek (void) const override;
+  Ptr<const WifiMacQueueItem> Peek(void) const override;
   /**
    * Search and return, if present in the queue, the first packet (either Data
    * frame or QoS Data frame) having the receiver address equal to <i>addr</i>.
@@ -146,8 +146,8 @@ public:
    *
    * \return the peeked packet or nullptr if no packet was found
    */
-  Ptr<const WifiMacQueueItem> PeekByAddress (Mac48Address dest,
-                                             Ptr<const WifiMacQueueItem> item = nullptr) const;
+  Ptr<const WifiMacQueueItem> PeekByAddress(Mac48Address dest,
+                                            Ptr<const WifiMacQueueItem> item = nullptr) const;
   /**
    * Search and return, if present in the queue, the first packet having the
    * TID equal to <i>tid</i>. If <i>item</i> is not a null pointer, the search
@@ -160,8 +160,8 @@ public:
    *
    * \return the peeked packet or nullptr if no packet was found
    */
-  Ptr<const WifiMacQueueItem> PeekByTid (uint8_t tid,
-                                         Ptr<const WifiMacQueueItem> item = nullptr) const;
+  Ptr<const WifiMacQueueItem> PeekByTid(uint8_t tid,
+                                        Ptr<const WifiMacQueueItem> item = nullptr) const;
   /**
    * Search and return, if present in the queue, the first packet having the
    * receiver address equal to <i>dest</i>, and TID equal to <i>tid</i>.
@@ -177,10 +177,9 @@ public:
    *
    * \return the peeked packet or nullptr if no packet was found
    */
-  Ptr<const WifiMacQueueItem> PeekByTidAndAddress (uint8_t tid,
-                                                   Mac48Address dest,
-                                                   Ptr<const WifiMacQueueItem> item
-                                                   = nullptr) const;
+  Ptr<const WifiMacQueueItem> PeekByTidAndAddress(uint8_t tid,
+                                                  Mac48Address dest,
+                                                  Ptr<const WifiMacQueueItem> item = nullptr) const;
   /**
    * Return first available packet for transmission. If <i>item</i> is not a null
    * pointer, the search starts from the packet following <i>item</i> in the queue;
@@ -192,15 +191,15 @@ public:
    *
    * \return the peeked packet or nullptr if no packet was found
    */
-  Ptr<const WifiMacQueueItem> PeekFirstAvailable (const Ptr<QosBlockedDestinations> blockedPackets
-                                                  = nullptr,
-                                                  Ptr<const WifiMacQueueItem> item = nullptr) const;
+  Ptr<const WifiMacQueueItem> PeekFirstAvailable(
+      const Ptr<QosBlockedDestinations> blockedPackets = nullptr,
+      Ptr<const WifiMacQueueItem> item = nullptr) const;
   /**
    * Remove the packet in the front of the queue.
    *
    * \return the packet
    */
-  Ptr<WifiMacQueueItem> Remove (void) override;
+  Ptr<WifiMacQueueItem> Remove(void) override;
   /**
    * Remove the given item from the queue and return the item following the
    * removed one, if any, or a null pointer otherwise. If <i>removeExpired</i> is
@@ -211,7 +210,7 @@ public:
    * \param removeExpired true to remove expired items
    * \return the item following the removed one, if any, or a null pointer, otherwise
    */
-  Ptr<const WifiMacQueueItem> Remove (Ptr<const WifiMacQueueItem> item, bool removeExpired = false);
+  Ptr<const WifiMacQueueItem> Remove(Ptr<const WifiMacQueueItem> item, bool removeExpired = false);
 
   /**
    * Replace the given current item with the given new item. Actually, the current
@@ -221,7 +220,7 @@ public:
    * \param currentItem the given current item
    * \param newItem the given new item
    */
-  void Replace (Ptr<const WifiMacQueueItem> currentItem, Ptr<WifiMacQueueItem> newItem);
+  void Replace(Ptr<const WifiMacQueueItem> currentItem, Ptr<WifiMacQueueItem> newItem);
   /**
    * Transform the given item by invoking the given function with the given item
    * as parameter. The given function must be an object of a callable type
@@ -247,7 +246,7 @@ public:
    * \param func the given function object
    */
   template <class CALLABLE>
-  void Transform (Ptr<const WifiMacQueueItem> item, CALLABLE func);
+  void Transform(Ptr<const WifiMacQueueItem> item, CALLABLE func);
 
   /**
    * Return the number of packets having destination address specified by
@@ -257,7 +256,7 @@ public:
    *
    * \return the number of packets
    */
-  uint32_t GetNPacketsByAddress (Mac48Address dest);
+  uint32_t GetNPacketsByAddress(Mac48Address dest);
   /**
    * Return the number of QoS packets having TID equal to <i>tid</i> and
    * destination address equal to <i>dest</i>.  The complexity is linear in
@@ -268,7 +267,7 @@ public:
    *
    * \return the number of QoS packets
    */
-  uint32_t GetNPacketsByTidAndAddress (uint8_t tid, Mac48Address dest);
+  uint32_t GetNPacketsByTidAndAddress(uint8_t tid, Mac48Address dest);
 
   /**
    * Return the number of QoS packets in the queue having tid equal to <i>tid</i>
@@ -281,7 +280,7 @@ public:
    *
    * \return the number of QoS packets in the queue
    */
-  uint32_t GetNPackets (uint8_t tid, Mac48Address dest) const;
+  uint32_t GetNPackets(uint8_t tid, Mac48Address dest) const;
   /**
    * Return the number of bytes in the queue having tid equal to <i>tid</i> and
    * destination address equal to <i>dest</i>. The complexity in the average
@@ -293,28 +292,28 @@ public:
    *
    * \return the number of bytes in the queue
    */
-  uint32_t GetNBytes (uint8_t tid, Mac48Address dest) const;
+  uint32_t GetNBytes(uint8_t tid, Mac48Address dest) const;
 
   /**
    * \return true if the queue is empty; false otherwise
    *
    * Overrides the IsEmpty method provided by QueueBase
    */
-  bool IsEmpty (void);
+  bool IsEmpty(void);
 
   /**
    * \return The number of packets currently stored in the Queue
    *
    * Overrides the GetNPackets method provided by QueueBase
    */
-  uint32_t GetNPackets (void);
+  uint32_t GetNPackets(void);
 
   /**
    * \return The number of bytes currently occupied by the packets in the Queue
    *
    * Overrides the GetNBytes method provided by QueueBase
    */
-  uint32_t GetNBytes (void);
+  uint32_t GetNBytes(void);
 
   /**
    * Remove the given item if it has been in the queue for too long. Return true
@@ -324,7 +323,7 @@ public:
    * \param now a copy of Simulator::Now()
    * \return true if the item is removed, false otherwise
    */
-  bool TtlExceeded (Ptr<const WifiMacQueueItem> item, const Time& now);
+  bool TtlExceeded(Ptr<const WifiMacQueueItem> item, const Time& now);
 
 private:
   /**
@@ -336,7 +335,7 @@ private:
    * \param now a copy of Simulator::Now()
    * \return true if the item is removed, false otherwise
    */
-  inline bool TtlExceeded (ConstIterator& it, const Time& now);
+  inline bool TtlExceeded(ConstIterator& it, const Time& now);
 
   /**
    * Enqueue the given Wifi MAC queue item before the given position.
@@ -345,7 +344,7 @@ private:
    * \param item the Wifi MAC queue item to be enqueued
    * \return true if success, false if the packet has been dropped
    */
-  bool Insert (ConstIterator pos, Ptr<WifiMacQueueItem> item);
+  bool Insert(ConstIterator pos, Ptr<WifiMacQueueItem> item);
   /**
    * Wrapper for the DoEnqueue method provided by the base class that additionally
    * sets the iterator field of the item and updates internal statistics, if
@@ -355,7 +354,7 @@ private:
    * \param item the item to enqueue
    * \return true if success, false if the packet has been dropped.
    */
-  bool DoEnqueue (ConstIterator pos, Ptr<WifiMacQueueItem> item);
+  bool DoEnqueue(ConstIterator pos, Ptr<WifiMacQueueItem> item);
   /**
    * Wrapper for the DoDequeue method provided by the base class that additionally
    * resets the iterator field of the item and updates internal statistics, if
@@ -364,7 +363,7 @@ private:
    * \param pos the position of the item to dequeue
    * \return the item.
    */
-  Ptr<WifiMacQueueItem> DoDequeue (ConstIterator pos);
+  Ptr<WifiMacQueueItem> DoDequeue(ConstIterator pos);
   /**
    * Wrapper for the DoRemove method provided by the base class that additionally
    * resets the iterator field of the item and updates internal statistics, if
@@ -373,7 +372,7 @@ private:
    * \param pos the position of the item to drop
    * \return the item.
    */
-  Ptr<WifiMacQueueItem> DoRemove (ConstIterator pos);
+  Ptr<WifiMacQueueItem> DoRemove(ConstIterator pos);
 
   Time m_maxDelay;         //!< Time to live for packets in the queue
   DropPolicy m_dropPolicy; //!< Drop behavior of queue
@@ -400,21 +399,20 @@ namespace ns3
 {
 
 template <class CALLABLE>
-void
-WifiMacQueue::Transform (Ptr<const WifiMacQueueItem> item, CALLABLE func)
+void WifiMacQueue::Transform(Ptr<const WifiMacQueueItem> item, CALLABLE func)
 {
-  NS_ASSERT (item->IsQueued ());
-  NS_ASSERT (item->m_queueAc == m_ac);
-  NS_ASSERT (*item->m_queueIt == item);
+  NS_ASSERT(item->IsQueued());
+  NS_ASSERT(item->m_queueAc == m_ac);
+  NS_ASSERT(*item->m_queueIt == item);
 
-  auto pos = std::next (item->m_queueIt);
-  Ptr<WifiMacQueueItem> mpdu = DoDequeue (item->m_queueIt);
-  NS_ASSERT (mpdu);
-  func (mpdu); // python bindings scanning does not like std::invoke (func, mpdu);
-  bool ret = Insert (pos, mpdu);
+  auto pos = std::next(item->m_queueIt);
+  Ptr<WifiMacQueueItem> mpdu = DoDequeue(item->m_queueIt);
+  NS_ASSERT(mpdu);
+  func(mpdu); // python bindings scanning does not like std::invoke (func, mpdu);
+  bool ret = Insert(pos, mpdu);
   // The size of a WifiMacQueue is measured as number of packets. We dequeued
   // one packet, so there is certainly room for inserting one packet
-  NS_ABORT_IF (!ret);
+  NS_ABORT_IF(!ret);
 }
 
 } // namespace ns3

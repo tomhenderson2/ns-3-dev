@@ -70,15 +70,15 @@ public:
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
-  DynamicQueueLimits ();
-  virtual ~DynamicQueueLimits ();
+  DynamicQueueLimits();
+  virtual ~DynamicQueueLimits();
 
-  virtual void Reset ();
-  virtual void Completed (uint32_t count);
-  virtual int32_t Available () const;
-  virtual void Queued (uint32_t count);
+  virtual void Reset();
+  virtual void Completed(uint32_t count);
+  virtual int32_t Available() const;
+  virtual void Queued(uint32_t count);
 
 private:
   /**
@@ -88,23 +88,23 @@ private:
    * \param b Second operator.
    * \returns the difference between a and b if positive, zero otherwise.
    */
-  int32_t Posdiff (int32_t a, int32_t b);
+  int32_t Posdiff(int32_t a, int32_t b);
 
   // Fields accessed in enqueue path
-  uint32_t m_numQueued{ 0 };  //!< Total ever queued
-  uint32_t m_adjLimit{ 0 };   //!< limit + num_completed
-  uint32_t m_lastObjCnt{ 0 }; //!< Count at last queuing
+  uint32_t m_numQueued{0};  //!< Total ever queued
+  uint32_t m_adjLimit{0};   //!< limit + num_completed
+  uint32_t m_lastObjCnt{0}; //!< Count at last queuing
 
   // Fields accessed only by completion path
   TracedValue<uint32_t> m_limit; //!< Current limit
-  uint32_t m_numCompleted{ 0 };  //!< Total ever completed
+  uint32_t m_numCompleted{0};    //!< Total ever completed
 
-  uint32_t m_prevOvlimit{ 0 };    //!< Previous over limit
-  uint32_t m_prevNumQueued{ 0 };  //!< Previous queue total
-  uint32_t m_prevLastObjCnt{ 0 }; //!< Previous queuing cnt
+  uint32_t m_prevOvlimit{0};    //!< Previous over limit
+  uint32_t m_prevNumQueued{0};  //!< Previous queue total
+  uint32_t m_prevLastObjCnt{0}; //!< Previous queuing cnt
 
-  uint32_t m_lowestSlack{ std::numeric_limits<uint32_t>::max () }; //!< Lowest slack found
-  Time m_slackStartTime{ Seconds (0) };                            //!< Time slacks seen
+  uint32_t m_lowestSlack{std::numeric_limits<uint32_t>::max()}; //!< Lowest slack found
+  Time m_slackStartTime{Seconds(0)};                            //!< Time slacks seen
 
   // Configuration
   uint32_t m_maxLimit;  //!< Max limit

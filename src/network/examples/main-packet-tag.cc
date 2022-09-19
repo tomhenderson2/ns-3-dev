@@ -37,107 +37,98 @@ public:
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
-  virtual TypeId GetInstanceTypeId (void) const;
-  virtual uint32_t GetSerializedSize (void) const;
-  virtual void Serialize (TagBuffer i) const;
-  virtual void Deserialize (TagBuffer i);
-  virtual void Print (std::ostream& os) const;
+  static TypeId GetTypeId(void);
+  virtual TypeId GetInstanceTypeId(void) const;
+  virtual uint32_t GetSerializedSize(void) const;
+  virtual void Serialize(TagBuffer i) const;
+  virtual void Deserialize(TagBuffer i);
+  virtual void Print(std::ostream& os) const;
 
   // these are our accessors to our tag structure
   /**
    * Set the tag value
    * \param value The tag value.
    */
-  void SetSimpleValue (uint8_t value);
+  void SetSimpleValue(uint8_t value);
   /**
    * Get the tag value
    * \return the tag value.
    */
-  uint8_t GetSimpleValue (void) const;
+  uint8_t GetSimpleValue(void) const;
 
 private:
   uint8_t m_simpleValue; //!< tag value
 };
 
-TypeId
-MyTag::GetTypeId (void)
+TypeId MyTag::GetTypeId(void)
 {
-  static TypeId tid = TypeId ("ns3::MyTag")
-                          .SetParent<Tag> ()
-                          .AddConstructor<MyTag> ()
-                          .AddAttribute ("SimpleValue",
-                                         "A simple value",
-                                         EmptyAttributeValue (),
-                                         MakeUintegerAccessor (&MyTag::GetSimpleValue),
-                                         MakeUintegerChecker<uint8_t> ());
+  static TypeId tid = TypeId("ns3::MyTag")
+                          .SetParent<Tag>()
+                          .AddConstructor<MyTag>()
+                          .AddAttribute("SimpleValue",
+                                        "A simple value",
+                                        EmptyAttributeValue(),
+                                        MakeUintegerAccessor(&MyTag::GetSimpleValue),
+                                        MakeUintegerChecker<uint8_t>());
   return tid;
 }
 
-TypeId
-MyTag::GetInstanceTypeId (void) const
+TypeId MyTag::GetInstanceTypeId(void) const
 {
-  return GetTypeId ();
+  return GetTypeId();
 }
 
-uint32_t
-MyTag::GetSerializedSize (void) const
+uint32_t MyTag::GetSerializedSize(void) const
 {
   return 1;
 }
 
-void
-MyTag::Serialize (TagBuffer i) const
+void MyTag::Serialize(TagBuffer i) const
 {
-  i.WriteU8 (m_simpleValue);
+  i.WriteU8(m_simpleValue);
 }
 
-void
-MyTag::Deserialize (TagBuffer i)
+void MyTag::Deserialize(TagBuffer i)
 {
-  m_simpleValue = i.ReadU8 ();
+  m_simpleValue = i.ReadU8();
 }
 
-void
-MyTag::Print (std::ostream& os) const
+void MyTag::Print(std::ostream& os) const
 {
   os << "v=" << (uint32_t)m_simpleValue;
 }
 
-void
-MyTag::SetSimpleValue (uint8_t value)
+void MyTag::SetSimpleValue(uint8_t value)
 {
   m_simpleValue = value;
 }
 
-uint8_t
-MyTag::GetSimpleValue (void) const
+uint8_t MyTag::GetSimpleValue(void) const
 {
   return m_simpleValue;
 }
 
-int
-main (int argc, char* argv[])
+int main(int argc, char* argv[])
 {
   // create a tag.
   MyTag tag;
-  tag.SetSimpleValue (0x56);
+  tag.SetSimpleValue(0x56);
 
   // store the tag in a packet.
-  Ptr<Packet> p = Create<Packet> (100);
-  p->AddPacketTag (tag);
+  Ptr<Packet> p = Create<Packet>(100);
+  p->AddPacketTag(tag);
 
   // create a copy of the packet
-  Ptr<Packet> aCopy = p->Copy ();
+  Ptr<Packet> aCopy = p->Copy();
 
   // read the tag from the packet copy
   MyTag tagCopy;
-  p->PeekPacketTag (tagCopy);
+  p->PeekPacketTag(tagCopy);
 
   // the copy and the original are the same !
-  NS_ASSERT (tagCopy.GetSimpleValue () == tag.GetSimpleValue ());
+  NS_ASSERT(tagCopy.GetSimpleValue() == tag.GetSimpleValue());
 
-  aCopy->PrintPacketTags (std::cout);
+  aCopy->PrintPacketTags(std::cout);
   std::cout << std::endl;
 
   return 0;

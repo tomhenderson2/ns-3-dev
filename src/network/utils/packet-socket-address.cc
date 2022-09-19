@@ -25,80 +25,71 @@
 namespace ns3
 {
 
-NS_LOG_COMPONENT_DEFINE ("PacketSocketAddress");
+NS_LOG_COMPONENT_DEFINE("PacketSocketAddress");
 
-PacketSocketAddress::PacketSocketAddress ()
+PacketSocketAddress::PacketSocketAddress()
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
 }
 
-void
-PacketSocketAddress::SetProtocol (uint16_t protocol)
+void PacketSocketAddress::SetProtocol(uint16_t protocol)
 {
-  NS_LOG_FUNCTION (this << protocol);
+  NS_LOG_FUNCTION(this << protocol);
   m_protocol = protocol;
 }
 
-void
-PacketSocketAddress::SetAllDevices (void)
+void PacketSocketAddress::SetAllDevices(void)
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
   m_isSingleDevice = false;
   m_device = 0;
 }
 
-void
-PacketSocketAddress::SetSingleDevice (uint32_t index)
+void PacketSocketAddress::SetSingleDevice(uint32_t index)
 {
-  NS_LOG_FUNCTION (this << index);
+  NS_LOG_FUNCTION(this << index);
   m_isSingleDevice = true;
   m_device = index;
 }
 
-void
-PacketSocketAddress::SetPhysicalAddress (const Address address)
+void PacketSocketAddress::SetPhysicalAddress(const Address address)
 {
-  NS_LOG_FUNCTION (this << address);
+  NS_LOG_FUNCTION(this << address);
   m_address = address;
 }
 
-uint16_t
-PacketSocketAddress::GetProtocol (void) const
+uint16_t PacketSocketAddress::GetProtocol(void) const
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
   return m_protocol;
 }
 
-bool
-PacketSocketAddress::IsSingleDevice (void) const
+bool PacketSocketAddress::IsSingleDevice(void) const
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
   return m_isSingleDevice;
 }
 
-uint32_t
-PacketSocketAddress::GetSingleDevice (void) const
+uint32_t PacketSocketAddress::GetSingleDevice(void) const
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
   return m_device;
 }
 
-Address
-PacketSocketAddress::GetPhysicalAddress (void) const
+Address PacketSocketAddress::GetPhysicalAddress(void) const
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
   return m_address;
 }
 
-PacketSocketAddress::operator Address () const
+PacketSocketAddress::operator Address() const
 {
-  return ConvertTo ();
+  return ConvertTo();
 }
 
-Address
-PacketSocketAddress::ConvertTo (void) const
+Address PacketSocketAddress::ConvertTo(void) const
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
   Address address;
   uint8_t buffer[Address::MAX_SIZE];
   buffer[0] = m_protocol & 0xff;
@@ -108,17 +99,16 @@ PacketSocketAddress::ConvertTo (void) const
   buffer[4] = (m_device >> 8) & 0xff;
   buffer[5] = (m_device >> 0) & 0xff;
   buffer[6] = m_isSingleDevice ? 1 : 0;
-  uint32_t copied = m_address.CopyAllTo (buffer + 7, Address::MAX_SIZE - 7);
-  return Address (GetType (), buffer, 7 + copied);
+  uint32_t copied = m_address.CopyAllTo(buffer + 7, Address::MAX_SIZE - 7);
+  return Address(GetType(), buffer, 7 + copied);
 }
 
-PacketSocketAddress
-PacketSocketAddress::ConvertFrom (const Address& address)
+PacketSocketAddress PacketSocketAddress::ConvertFrom(const Address& address)
 {
-  NS_LOG_FUNCTION (address);
-  NS_ASSERT (IsMatchingType (address));
+  NS_LOG_FUNCTION(address);
+  NS_ASSERT(IsMatchingType(address));
   uint8_t buffer[Address::MAX_SIZE];
-  address.CopyTo (buffer);
+  address.CopyTo(buffer);
   uint16_t protocol = buffer[0] | (buffer[1] << 8);
   uint32_t device = 0;
   device |= buffer[2];
@@ -130,33 +120,31 @@ PacketSocketAddress::ConvertFrom (const Address& address)
   device |= buffer[5];
   bool isSingleDevice = (buffer[6] == 1);
   Address physical;
-  physical.CopyAllFrom (buffer + 7, Address::MAX_SIZE - 7);
+  physical.CopyAllFrom(buffer + 7, Address::MAX_SIZE - 7);
   PacketSocketAddress ad;
-  ad.SetProtocol (protocol);
+  ad.SetProtocol(protocol);
   if (isSingleDevice)
-    {
-      ad.SetSingleDevice (device);
-    }
+  {
+    ad.SetSingleDevice(device);
+  }
   else
-    {
-      ad.SetAllDevices ();
-    }
-  ad.SetPhysicalAddress (physical);
+  {
+    ad.SetAllDevices();
+  }
+  ad.SetPhysicalAddress(physical);
   return ad;
 }
 
-bool
-PacketSocketAddress::IsMatchingType (const Address& address)
+bool PacketSocketAddress::IsMatchingType(const Address& address)
 {
-  NS_LOG_FUNCTION (address);
-  return address.IsMatchingType (GetType ());
+  NS_LOG_FUNCTION(address);
+  return address.IsMatchingType(GetType());
 }
 
-uint8_t
-PacketSocketAddress::GetType (void)
+uint8_t PacketSocketAddress::GetType(void)
 {
-  NS_LOG_FUNCTION_NOARGS ();
-  static uint8_t type = Address::Register ();
+  NS_LOG_FUNCTION_NOARGS();
+  static uint8_t type = Address::Register();
   return type;
 }
 

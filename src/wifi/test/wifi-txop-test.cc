@@ -56,8 +56,8 @@ public:
    * Constructor
    * \param pifsRecovery whether PIFS recovery is used after failure of a non-initial frame
    */
-  WifiTxopTest (bool pifsRecovery);
-  virtual ~WifiTxopTest ();
+  WifiTxopTest(bool pifsRecovery);
+  virtual ~WifiTxopTest();
 
   /**
    * Function to trace packets received by the server application
@@ -65,7 +65,7 @@ public:
    * \param p the packet
    * \param addr the address
    */
-  void L7Receive (std::string context, Ptr<const Packet> p, const Address& addr);
+  void L7Receive(std::string context, Ptr<const Packet> p, const Address& addr);
   /**
    * Callback invoked when PHY receives a PSDU to transmit
    * \param context the context
@@ -73,15 +73,17 @@ public:
    * \param txVector the TX vector
    * \param txPowerW the tx power in Watts
    */
-  void
-  Transmit (std::string context, WifiConstPsduMap psduMap, WifiTxVector txVector, double txPowerW);
+  void Transmit(std::string context,
+                WifiConstPsduMap psduMap,
+                WifiTxVector txVector,
+                double txPowerW);
   /**
    * Check correctness of transmitted frames
    */
-  void CheckResults (void);
+  void CheckResults(void);
 
 private:
-  void DoRun (void) override;
+  void DoRun(void) override;
 
   /// Information about transmitted frames
   struct FrameInfo
@@ -103,249 +105,243 @@ private:
   bool m_pifsRecovery;              ///< whether to use PIFS recovery
 };
 
-WifiTxopTest::WifiTxopTest (bool pifsRecovery)
-    : TestCase ("Check correct operation within TXOPs"),
-      m_nStations (3),
-      m_txopLimit (MicroSeconds (4768)),
-      m_received (0),
-      m_pifsRecovery (pifsRecovery)
+WifiTxopTest::WifiTxopTest(bool pifsRecovery)
+    : TestCase("Check correct operation within TXOPs"),
+      m_nStations(3),
+      m_txopLimit(MicroSeconds(4768)),
+      m_received(0),
+      m_pifsRecovery(pifsRecovery)
 {
 }
 
-WifiTxopTest::~WifiTxopTest ()
+WifiTxopTest::~WifiTxopTest()
 {
 }
 
-void
-WifiTxopTest::L7Receive (std::string context, Ptr<const Packet> p, const Address& addr)
+void WifiTxopTest::L7Receive(std::string context, Ptr<const Packet> p, const Address& addr)
 {
-  if (p->GetSize () >= 500)
-    {
-      m_received++;
-    }
+  if (p->GetSize() >= 500)
+  {
+    m_received++;
+  }
 }
 
-void
-WifiTxopTest::Transmit (std::string context,
-                        WifiConstPsduMap psduMap,
-                        WifiTxVector txVector,
-                        double txPowerW)
+void WifiTxopTest::Transmit(std::string context,
+                            WifiConstPsduMap psduMap,
+                            WifiTxVector txVector,
+                            double txPowerW)
 {
   // Log all transmitted frames that are not beacon frames and have been transmitted
   // after 400ms (so as to skip association requests/responses)
-  if (!psduMap.begin ()->second->GetHeader (0).IsBeacon ()
-      && Simulator::Now () > MilliSeconds (400))
-    {
-      m_txPsdus.push_back ({ Simulator::Now (),
-                             WifiPhy::CalculateTxDuration (psduMap, txVector, WIFI_PHY_BAND_5GHZ),
-                             psduMap[SU_STA_ID]->GetHeader (0),
-                             txVector });
-    }
+  if (!psduMap.begin()->second->GetHeader(0).IsBeacon() && Simulator::Now() > MilliSeconds(400))
+  {
+    m_txPsdus.push_back({Simulator::Now(),
+                         WifiPhy::CalculateTxDuration(psduMap, txVector, WIFI_PHY_BAND_5GHZ),
+                         psduMap[SU_STA_ID]->GetHeader(0),
+                         txVector});
+  }
 
   // Print all the transmitted frames if the test is executed through test-runner
-  std::cout << Simulator::Now () << " " << psduMap.begin ()->second->GetHeader (0).GetTypeString ()
-            << " seq " << psduMap.begin ()->second->GetHeader (0).GetSequenceNumber () << " to "
-            << psduMap.begin ()->second->GetAddr1 () << " TX duration "
-            << WifiPhy::CalculateTxDuration (psduMap, txVector, WIFI_PHY_BAND_5GHZ)
-            << " duration/ID " << psduMap.begin ()->second->GetHeader (0).GetDuration ()
-            << std::endl;
+  std::cout << Simulator::Now() << " " << psduMap.begin()->second->GetHeader(0).GetTypeString()
+            << " seq " << psduMap.begin()->second->GetHeader(0).GetSequenceNumber() << " to "
+            << psduMap.begin()->second->GetAddr1() << " TX duration "
+            << WifiPhy::CalculateTxDuration(psduMap, txVector, WIFI_PHY_BAND_5GHZ)
+            << " duration/ID " << psduMap.begin()->second->GetHeader(0).GetDuration() << std::endl;
 }
 
-void
-WifiTxopTest::DoRun (void)
+void WifiTxopTest::DoRun(void)
 {
-  RngSeedManager::SetSeed (1);
-  RngSeedManager::SetRun (40);
+  RngSeedManager::SetSeed(1);
+  RngSeedManager::SetRun(40);
   int64_t streamNumber = 100;
 
   NodeContainer wifiApNode;
-  wifiApNode.Create (1);
+  wifiApNode.Create(1);
 
   NodeContainer wifiStaNodes;
-  wifiStaNodes.Create (m_nStations);
+  wifiStaNodes.Create(m_nStations);
 
-  Ptr<SingleModelSpectrumChannel> spectrumChannel = CreateObject<SingleModelSpectrumChannel> ();
-  Ptr<FriisPropagationLossModel> lossModel = CreateObject<FriisPropagationLossModel> ();
-  spectrumChannel->AddPropagationLossModel (lossModel);
-  Ptr<ConstantSpeedPropagationDelayModel> delayModel
-      = CreateObject<ConstantSpeedPropagationDelayModel> ();
-  spectrumChannel->SetPropagationDelayModel (delayModel);
+  Ptr<SingleModelSpectrumChannel> spectrumChannel = CreateObject<SingleModelSpectrumChannel>();
+  Ptr<FriisPropagationLossModel> lossModel = CreateObject<FriisPropagationLossModel>();
+  spectrumChannel->AddPropagationLossModel(lossModel);
+  Ptr<ConstantSpeedPropagationDelayModel> delayModel =
+      CreateObject<ConstantSpeedPropagationDelayModel>();
+  spectrumChannel->SetPropagationDelayModel(delayModel);
 
   SpectrumWifiPhyHelper phy;
-  phy.SetChannel (spectrumChannel);
+  phy.SetChannel(spectrumChannel);
 
-  Config::SetDefault ("ns3::QosFrameExchangeManager::PifsRecovery", BooleanValue (m_pifsRecovery));
-  Config::SetDefault ("ns3::WifiRemoteStationManager::RtsCtsThreshold", UintegerValue (1900));
+  Config::SetDefault("ns3::QosFrameExchangeManager::PifsRecovery", BooleanValue(m_pifsRecovery));
+  Config::SetDefault("ns3::WifiRemoteStationManager::RtsCtsThreshold", UintegerValue(1900));
 
   WifiHelper wifi;
-  wifi.SetStandard (WIFI_STANDARD_80211a);
-  wifi.SetRemoteStationManager ("ns3::ConstantRateWifiManager",
-                                "DataMode",
-                                StringValue ("OfdmRate12Mbps"),
-                                "ControlMode",
-                                StringValue ("OfdmRate6Mbps"));
+  wifi.SetStandard(WIFI_STANDARD_80211a);
+  wifi.SetRemoteStationManager("ns3::ConstantRateWifiManager",
+                               "DataMode",
+                               StringValue("OfdmRate12Mbps"),
+                               "ControlMode",
+                               StringValue("OfdmRate6Mbps"));
 
   WifiMacHelper mac;
-  mac.SetType ("ns3::StaWifiMac",
-               "QosSupported",
-               BooleanValue (true),
-               "Ssid",
-               SsidValue (Ssid ("non-existent-ssid")));
+  mac.SetType("ns3::StaWifiMac",
+              "QosSupported",
+              BooleanValue(true),
+              "Ssid",
+              SsidValue(Ssid("non-existent-ssid")));
 
-  m_staDevices = wifi.Install (phy, mac, wifiStaNodes);
+  m_staDevices = wifi.Install(phy, mac, wifiStaNodes);
 
-  mac.SetType ("ns3::ApWifiMac",
-               "QosSupported",
-               BooleanValue (true),
-               "Ssid",
-               SsidValue (Ssid ("wifi-txop-ssid")),
-               "BeaconInterval",
-               TimeValue (MicroSeconds (102400)),
-               "EnableBeaconJitter",
-               BooleanValue (false));
+  mac.SetType("ns3::ApWifiMac",
+              "QosSupported",
+              BooleanValue(true),
+              "Ssid",
+              SsidValue(Ssid("wifi-txop-ssid")),
+              "BeaconInterval",
+              TimeValue(MicroSeconds(102400)),
+              "EnableBeaconJitter",
+              BooleanValue(false));
 
-  m_apDevices = wifi.Install (phy, mac, wifiApNode);
+  m_apDevices = wifi.Install(phy, mac, wifiApNode);
 
   // schedule association requests at different times
-  Time init = MilliSeconds (100);
+  Time init = MilliSeconds(100);
   Ptr<WifiNetDevice> dev;
 
   for (uint16_t i = 0; i < m_nStations; i++)
-    {
-      dev = DynamicCast<WifiNetDevice> (m_staDevices.Get (i));
-      Simulator::Schedule (init + i * MicroSeconds (102400),
-                           &WifiMac::SetSsid,
-                           dev->GetMac (),
-                           Ssid ("wifi-txop-ssid"));
-    }
+  {
+    dev = DynamicCast<WifiNetDevice>(m_staDevices.Get(i));
+    Simulator::Schedule(init + i * MicroSeconds(102400),
+                        &WifiMac::SetSsid,
+                        dev->GetMac(),
+                        Ssid("wifi-txop-ssid"));
+  }
 
   // Assign fixed streams to random variables in use
-  wifi.AssignStreams (m_apDevices, streamNumber);
+  wifi.AssignStreams(m_apDevices, streamNumber);
 
   MobilityHelper mobility;
-  Ptr<ListPositionAllocator> positionAlloc = CreateObject<ListPositionAllocator> ();
+  Ptr<ListPositionAllocator> positionAlloc = CreateObject<ListPositionAllocator>();
 
-  positionAlloc->Add (Vector (0.0, 0.0, 0.0));
-  positionAlloc->Add (Vector (1.0, 0.0, 0.0));
-  positionAlloc->Add (Vector (0.0, 1.0, 0.0));
-  positionAlloc->Add (Vector (-1.0, 0.0, 0.0));
-  mobility.SetPositionAllocator (positionAlloc);
+  positionAlloc->Add(Vector(0.0, 0.0, 0.0));
+  positionAlloc->Add(Vector(1.0, 0.0, 0.0));
+  positionAlloc->Add(Vector(0.0, 1.0, 0.0));
+  positionAlloc->Add(Vector(-1.0, 0.0, 0.0));
+  mobility.SetPositionAllocator(positionAlloc);
 
-  mobility.SetMobilityModel ("ns3::ConstantPositionMobilityModel");
-  mobility.Install (wifiApNode);
-  mobility.Install (wifiStaNodes);
+  mobility.SetMobilityModel("ns3::ConstantPositionMobilityModel");
+  mobility.Install(wifiApNode);
+  mobility.Install(wifiStaNodes);
 
   // set the TXOP limit on BE AC
-  dev = DynamicCast<WifiNetDevice> (m_apDevices.Get (0));
+  dev = DynamicCast<WifiNetDevice>(m_apDevices.Get(0));
   PointerValue ptr;
-  dev->GetMac ()->GetAttribute ("BE_Txop", ptr);
-  ptr.Get<QosTxop> ()->SetTxopLimit (m_txopLimit);
-  m_aifsn = ptr.Get<QosTxop> ()->Txop::GetAifsn ();
-  m_cwMin = ptr.Get<QosTxop> ()->Txop::GetMinCw ();
+  dev->GetMac()->GetAttribute("BE_Txop", ptr);
+  ptr.Get<QosTxop>()->SetTxopLimit(m_txopLimit);
+  m_aifsn = ptr.Get<QosTxop>()->Txop::GetAifsn();
+  m_cwMin = ptr.Get<QosTxop>()->Txop::GetMinCw();
 
   PacketSocketHelper packetSocket;
-  packetSocket.Install (wifiApNode);
-  packetSocket.Install (wifiStaNodes);
+  packetSocket.Install(wifiApNode);
+  packetSocket.Install(wifiStaNodes);
 
   // DL frames
   for (uint16_t i = 0; i < m_nStations; i++)
-    {
-      PacketSocketAddress socket;
-      socket.SetSingleDevice (m_apDevices.Get (0)->GetIfIndex ());
-      socket.SetPhysicalAddress (m_staDevices.Get (i)->GetAddress ());
-      socket.SetProtocol (1);
+  {
+    PacketSocketAddress socket;
+    socket.SetSingleDevice(m_apDevices.Get(0)->GetIfIndex());
+    socket.SetPhysicalAddress(m_staDevices.Get(i)->GetAddress());
+    socket.SetProtocol(1);
 
-      // Send one QoS data frame (not protected by RTS/CTS) to each station
-      Ptr<PacketSocketClient> client1 = CreateObject<PacketSocketClient> ();
-      client1->SetAttribute ("PacketSize", UintegerValue (500));
-      client1->SetAttribute ("MaxPackets", UintegerValue (1));
-      client1->SetAttribute ("Interval", TimeValue (MicroSeconds (1)));
-      client1->SetRemote (socket);
-      wifiApNode.Get (0)->AddApplication (client1);
-      client1->SetStartTime (MilliSeconds (410));
-      client1->SetStopTime (Seconds (1.0));
+    // Send one QoS data frame (not protected by RTS/CTS) to each station
+    Ptr<PacketSocketClient> client1 = CreateObject<PacketSocketClient>();
+    client1->SetAttribute("PacketSize", UintegerValue(500));
+    client1->SetAttribute("MaxPackets", UintegerValue(1));
+    client1->SetAttribute("Interval", TimeValue(MicroSeconds(1)));
+    client1->SetRemote(socket);
+    wifiApNode.Get(0)->AddApplication(client1);
+    client1->SetStartTime(MilliSeconds(410));
+    client1->SetStopTime(Seconds(1.0));
 
-      // Send one QoS data frame (protected by RTS/CTS) to each station
-      Ptr<PacketSocketClient> client2 = CreateObject<PacketSocketClient> ();
-      client2->SetAttribute ("PacketSize", UintegerValue (2000));
-      client2->SetAttribute ("MaxPackets", UintegerValue (1));
-      client2->SetAttribute ("Interval", TimeValue (MicroSeconds (1)));
-      client2->SetRemote (socket);
-      wifiApNode.Get (0)->AddApplication (client2);
-      client2->SetStartTime (MilliSeconds (520));
-      client2->SetStopTime (Seconds (1.0));
+    // Send one QoS data frame (protected by RTS/CTS) to each station
+    Ptr<PacketSocketClient> client2 = CreateObject<PacketSocketClient>();
+    client2->SetAttribute("PacketSize", UintegerValue(2000));
+    client2->SetAttribute("MaxPackets", UintegerValue(1));
+    client2->SetAttribute("Interval", TimeValue(MicroSeconds(1)));
+    client2->SetRemote(socket);
+    wifiApNode.Get(0)->AddApplication(client2);
+    client2->SetStartTime(MilliSeconds(520));
+    client2->SetStopTime(Seconds(1.0));
 
-      Ptr<PacketSocketServer> server = CreateObject<PacketSocketServer> ();
-      server->SetLocal (socket);
-      wifiStaNodes.Get (i)->AddApplication (server);
-      server->SetStartTime (Seconds (0.0));
-      server->SetStopTime (Seconds (1.0));
-    }
+    Ptr<PacketSocketServer> server = CreateObject<PacketSocketServer>();
+    server->SetLocal(socket);
+    wifiStaNodes.Get(i)->AddApplication(server);
+    server->SetStartTime(Seconds(0.0));
+    server->SetStopTime(Seconds(1.0));
+  }
 
   // The AP does not correctly receive the Ack sent in response to the QoS
   // data frame sent to the first station
-  Ptr<ReceiveListErrorModel> apPem = CreateObject<ReceiveListErrorModel> ();
-  apPem->SetList ({ 9 });
-  dev = DynamicCast<WifiNetDevice> (m_apDevices.Get (0));
-  dev->GetMac ()->GetWifiPhy ()->SetPostReceptionErrorModel (apPem);
+  Ptr<ReceiveListErrorModel> apPem = CreateObject<ReceiveListErrorModel>();
+  apPem->SetList({9});
+  dev = DynamicCast<WifiNetDevice>(m_apDevices.Get(0));
+  dev->GetMac()->GetWifiPhy()->SetPostReceptionErrorModel(apPem);
 
   // The second station does not correctly receive the first QoS
   // data frame sent by the AP
-  Ptr<ReceiveListErrorModel> sta2Pem = CreateObject<ReceiveListErrorModel> ();
-  sta2Pem->SetList ({ 24 });
-  dev = DynamicCast<WifiNetDevice> (m_staDevices.Get (1));
-  dev->GetMac ()->GetWifiPhy ()->SetPostReceptionErrorModel (sta2Pem);
+  Ptr<ReceiveListErrorModel> sta2Pem = CreateObject<ReceiveListErrorModel>();
+  sta2Pem->SetList({24});
+  dev = DynamicCast<WifiNetDevice>(m_staDevices.Get(1));
+  dev->GetMac()->GetWifiPhy()->SetPostReceptionErrorModel(sta2Pem);
 
   // UL Traffic (the first station sends one frame to the AP)
   {
     PacketSocketAddress socket;
-    socket.SetSingleDevice (m_staDevices.Get (0)->GetIfIndex ());
-    socket.SetPhysicalAddress (m_apDevices.Get (0)->GetAddress ());
-    socket.SetProtocol (1);
+    socket.SetSingleDevice(m_staDevices.Get(0)->GetIfIndex());
+    socket.SetPhysicalAddress(m_apDevices.Get(0)->GetAddress());
+    socket.SetProtocol(1);
 
-    Ptr<PacketSocketClient> client = CreateObject<PacketSocketClient> ();
-    client->SetAttribute ("PacketSize", UintegerValue (1500));
-    client->SetAttribute ("MaxPackets", UintegerValue (1));
-    client->SetAttribute ("Interval", TimeValue (MicroSeconds (0)));
-    client->SetRemote (socket);
-    wifiStaNodes.Get (0)->AddApplication (client);
-    client->SetStartTime (MilliSeconds (412));
-    client->SetStopTime (Seconds (1.0));
+    Ptr<PacketSocketClient> client = CreateObject<PacketSocketClient>();
+    client->SetAttribute("PacketSize", UintegerValue(1500));
+    client->SetAttribute("MaxPackets", UintegerValue(1));
+    client->SetAttribute("Interval", TimeValue(MicroSeconds(0)));
+    client->SetRemote(socket);
+    wifiStaNodes.Get(0)->AddApplication(client);
+    client->SetStartTime(MilliSeconds(412));
+    client->SetStopTime(Seconds(1.0));
 
-    Ptr<PacketSocketServer> server = CreateObject<PacketSocketServer> ();
-    server->SetLocal (socket);
-    wifiApNode.Get (0)->AddApplication (server);
-    server->SetStartTime (Seconds (0.0));
-    server->SetStopTime (Seconds (1.0));
+    Ptr<PacketSocketServer> server = CreateObject<PacketSocketServer>();
+    server->SetLocal(socket);
+    wifiApNode.Get(0)->AddApplication(server);
+    server->SetStartTime(Seconds(0.0));
+    server->SetStopTime(Seconds(1.0));
   }
 
-  Config::Connect ("/NodeList/*/ApplicationList/*/$ns3::PacketSocketServer/Rx",
-                   MakeCallback (&WifiTxopTest::L7Receive, this));
+  Config::Connect("/NodeList/*/ApplicationList/*/$ns3::PacketSocketServer/Rx",
+                  MakeCallback(&WifiTxopTest::L7Receive, this));
   // Trace PSDUs passed to the PHY on all devices
-  Config::Connect ("/NodeList/*/DeviceList/*/$ns3::WifiNetDevice/Phy/PhyTxPsduBegin",
-                   MakeCallback (&WifiTxopTest::Transmit, this));
+  Config::Connect("/NodeList/*/DeviceList/*/$ns3::WifiNetDevice/Phy/PhyTxPsduBegin",
+                  MakeCallback(&WifiTxopTest::Transmit, this));
 
-  Simulator::Stop (Seconds (1));
-  Simulator::Run ();
+  Simulator::Stop(Seconds(1));
+  Simulator::Run();
 
-  CheckResults ();
+  CheckResults();
 
-  Simulator::Destroy ();
+  Simulator::Destroy();
 }
 
-void
-WifiTxopTest::CheckResults (void)
+void WifiTxopTest::CheckResults(void)
 {
-  Time tEnd,                        // TX end for a frame
-      tStart,                       // TX start fot the next frame
-      txopStart,                    // TXOP start time
-      tolerance = NanoSeconds (50), // due to propagation delay
-      sifs = DynamicCast<WifiNetDevice> (m_apDevices.Get (0))->GetPhy ()->GetSifs (),
-      slot = DynamicCast<WifiNetDevice> (m_apDevices.Get (0))->GetPhy ()->GetSlot (), navEnd;
+  Time tEnd,                       // TX end for a frame
+      tStart,                      // TX start fot the next frame
+      txopStart,                   // TXOP start time
+      tolerance = NanoSeconds(50), // due to propagation delay
+      sifs = DynamicCast<WifiNetDevice>(m_apDevices.Get(0))->GetPhy()->GetSifs(),
+      slot = DynamicCast<WifiNetDevice>(m_apDevices.Get(0))->GetPhy()->GetSlot(), navEnd;
 
   // lambda to round Duration/ID (in microseconds) up to the next higher integer
-  auto RoundDurationId = [] (Time t) {
-    return MicroSeconds (ceil (static_cast<double> (t.GetNanoSeconds ()) / 1000));
+  auto RoundDurationId = [](Time t) {
+    return MicroSeconds(ceil(static_cast<double>(t.GetNanoSeconds()) / 1000));
   };
 
   /*
@@ -369,35 +365,34 @@ WifiTxopTest::CheckResults (void)
    *   To: STA1   [AP]           STA1    AP   [STA2]              STA2    AP    STA3    AP     all
    */
 
-  NS_TEST_ASSERT_MSG_EQ (m_txPsdus.size (), 25, "Expected 25 transmitted frames");
+  NS_TEST_ASSERT_MSG_EQ(m_txPsdus.size(), 25, "Expected 25 transmitted frames");
 
   // the first frame sent after 400ms is a QoS data frame sent by the AP to STA1
   txopStart = m_txPsdus[0].txStart;
 
-  NS_TEST_ASSERT_MSG_EQ (m_txPsdus[0].header.IsQosData (), true, "Expected a QoS data frame");
-  NS_TEST_ASSERT_MSG_EQ (
-      m_txPsdus[0].header.GetAddr1 (),
-      DynamicCast<WifiNetDevice> (m_staDevices.Get (0))->GetMac ()->GetAddress (),
-      "Expected a frame sent by the AP to the first station");
-  NS_TEST_ASSERT_MSG_EQ (m_txPsdus[0].header.GetDuration (),
-                         RoundDurationId (m_txopLimit - m_txPsdus[0].txDuration),
-                         "Duration/ID of the first frame must cover the whole TXOP");
+  NS_TEST_ASSERT_MSG_EQ(m_txPsdus[0].header.IsQosData(), true, "Expected a QoS data frame");
+  NS_TEST_ASSERT_MSG_EQ(m_txPsdus[0].header.GetAddr1(),
+                        DynamicCast<WifiNetDevice>(m_staDevices.Get(0))->GetMac()->GetAddress(),
+                        "Expected a frame sent by the AP to the first station");
+  NS_TEST_ASSERT_MSG_EQ(m_txPsdus[0].header.GetDuration(),
+                        RoundDurationId(m_txopLimit - m_txPsdus[0].txDuration),
+                        "Duration/ID of the first frame must cover the whole TXOP");
 
   // a Normal Ack is sent by STA1
   tEnd = m_txPsdus[0].txStart + m_txPsdus[0].txDuration;
   tStart = m_txPsdus[1].txStart;
 
-  NS_TEST_ASSERT_MSG_LT (tEnd + sifs, tStart, "Ack in response to the first frame sent too early");
-  NS_TEST_ASSERT_MSG_LT (tStart,
-                         tEnd + sifs + tolerance,
-                         "Ack in response to the first frame sent too late");
-  NS_TEST_ASSERT_MSG_EQ (m_txPsdus[1].header.IsAck (), true, "Expected a Normal Ack");
-  NS_TEST_ASSERT_MSG_EQ (m_txPsdus[1].header.GetAddr1 (),
-                         DynamicCast<WifiNetDevice> (m_apDevices.Get (0))->GetMac ()->GetAddress (),
-                         "Expected a Normal Ack sent to the AP");
-  NS_TEST_ASSERT_MSG_EQ (
-      m_txPsdus[1].header.GetDuration (),
-      RoundDurationId (m_txPsdus[0].header.GetDuration () - sifs - m_txPsdus[1].txDuration),
+  NS_TEST_ASSERT_MSG_LT(tEnd + sifs, tStart, "Ack in response to the first frame sent too early");
+  NS_TEST_ASSERT_MSG_LT(tStart,
+                        tEnd + sifs + tolerance,
+                        "Ack in response to the first frame sent too late");
+  NS_TEST_ASSERT_MSG_EQ(m_txPsdus[1].header.IsAck(), true, "Expected a Normal Ack");
+  NS_TEST_ASSERT_MSG_EQ(m_txPsdus[1].header.GetAddr1(),
+                        DynamicCast<WifiNetDevice>(m_apDevices.Get(0))->GetMac()->GetAddress(),
+                        "Expected a Normal Ack sent to the AP");
+  NS_TEST_ASSERT_MSG_EQ(
+      m_txPsdus[1].header.GetDuration(),
+      RoundDurationId(m_txPsdus[0].header.GetDuration() - sifs - m_txPsdus[1].txDuration),
       "Duration/ID of the Ack must be derived from that of the first frame");
 
   // the AP receives a corrupted Ack in response to the frame it sent, which is the initial
@@ -408,197 +403,192 @@ WifiTxopTest::CheckResults (void)
   tEnd = m_txPsdus[1].txStart + m_txPsdus[1].txDuration;
   tStart = m_txPsdus[2].txStart;
 
-  NS_TEST_ASSERT_MSG_GT_OR_EQ (tStart - tEnd,
-                               sifs + m_aifsn * slot,
-                               "Less than AIFS elapsed between AckTimeout and the next TXOP start");
-  NS_TEST_ASSERT_MSG_LT_OR_EQ (
+  NS_TEST_ASSERT_MSG_GT_OR_EQ(tStart - tEnd,
+                              sifs + m_aifsn * slot,
+                              "Less than AIFS elapsed between AckTimeout and the next TXOP start");
+  NS_TEST_ASSERT_MSG_LT_OR_EQ(
       tStart - tEnd,
       sifs + m_aifsn * slot + (2 * (m_cwMin + 1) - 1) * slot,
       "More than AIFS+BO elapsed between AckTimeout and the next TXOP start");
-  NS_TEST_ASSERT_MSG_EQ (m_txPsdus[2].header.IsQosData (),
-                         true,
-                         "Expected to retransmit a QoS data frame");
-  NS_TEST_ASSERT_MSG_EQ (
-      m_txPsdus[2].header.GetAddr1 (),
-      DynamicCast<WifiNetDevice> (m_staDevices.Get (0))->GetMac ()->GetAddress (),
-      "Expected to retransmit a frame to the first station");
-  NS_TEST_ASSERT_MSG_EQ (m_txPsdus[2].header.GetDuration (),
-                         RoundDurationId (m_txopLimit - m_txPsdus[2].txDuration),
-                         "Duration/ID of the retransmitted frame must cover the whole TXOP");
+  NS_TEST_ASSERT_MSG_EQ(m_txPsdus[2].header.IsQosData(),
+                        true,
+                        "Expected to retransmit a QoS data frame");
+  NS_TEST_ASSERT_MSG_EQ(m_txPsdus[2].header.GetAddr1(),
+                        DynamicCast<WifiNetDevice>(m_staDevices.Get(0))->GetMac()->GetAddress(),
+                        "Expected to retransmit a frame to the first station");
+  NS_TEST_ASSERT_MSG_EQ(m_txPsdus[2].header.GetDuration(),
+                        RoundDurationId(m_txopLimit - m_txPsdus[2].txDuration),
+                        "Duration/ID of the retransmitted frame must cover the whole TXOP");
 
   // a Normal Ack is then sent by STA1
   tEnd = m_txPsdus[2].txStart + m_txPsdus[2].txDuration;
   tStart = m_txPsdus[3].txStart;
 
-  NS_TEST_ASSERT_MSG_LT (tEnd + sifs, tStart, "Ack in response to the first frame sent too early");
-  NS_TEST_ASSERT_MSG_LT (tStart,
-                         tEnd + sifs + tolerance,
-                         "Ack in response to the first frame sent too late");
-  NS_TEST_ASSERT_MSG_EQ (m_txPsdus[3].header.IsAck (), true, "Expected a Normal Ack");
-  NS_TEST_ASSERT_MSG_EQ (m_txPsdus[3].header.GetAddr1 (),
-                         DynamicCast<WifiNetDevice> (m_apDevices.Get (0))->GetMac ()->GetAddress (),
-                         "Expected a Normal Ack sent to the AP");
-  NS_TEST_ASSERT_MSG_EQ (
-      m_txPsdus[3].header.GetDuration (),
-      RoundDurationId (m_txPsdus[2].header.GetDuration () - sifs - m_txPsdus[3].txDuration),
+  NS_TEST_ASSERT_MSG_LT(tEnd + sifs, tStart, "Ack in response to the first frame sent too early");
+  NS_TEST_ASSERT_MSG_LT(tStart,
+                        tEnd + sifs + tolerance,
+                        "Ack in response to the first frame sent too late");
+  NS_TEST_ASSERT_MSG_EQ(m_txPsdus[3].header.IsAck(), true, "Expected a Normal Ack");
+  NS_TEST_ASSERT_MSG_EQ(m_txPsdus[3].header.GetAddr1(),
+                        DynamicCast<WifiNetDevice>(m_apDevices.Get(0))->GetMac()->GetAddress(),
+                        "Expected a Normal Ack sent to the AP");
+  NS_TEST_ASSERT_MSG_EQ(
+      m_txPsdus[3].header.GetDuration(),
+      RoundDurationId(m_txPsdus[2].header.GetDuration() - sifs - m_txPsdus[3].txDuration),
       "Duration/ID of the Ack must be derived from that of the previous frame");
 
   // the AP sends a frame to STA2
   tEnd = m_txPsdus[3].txStart + m_txPsdus[3].txDuration;
   tStart = m_txPsdus[4].txStart;
 
-  NS_TEST_ASSERT_MSG_LT (tEnd + sifs, tStart, "Second frame sent too early");
-  NS_TEST_ASSERT_MSG_LT (tStart, tEnd + sifs + tolerance, "Second frame sent too late");
-  NS_TEST_ASSERT_MSG_EQ (m_txPsdus[4].header.IsQosData (), true, "Expected a QoS data frame");
-  NS_TEST_ASSERT_MSG_EQ (
-      m_txPsdus[4].header.GetAddr1 (),
-      DynamicCast<WifiNetDevice> (m_staDevices.Get (1))->GetMac ()->GetAddress (),
-      "Expected a frame sent by the AP to the second station");
-  NS_TEST_ASSERT_MSG_EQ (
-      m_txPsdus[4].header.GetDuration (),
-      RoundDurationId (m_txopLimit - (m_txPsdus[4].txStart - txopStart) - m_txPsdus[4].txDuration),
+  NS_TEST_ASSERT_MSG_LT(tEnd + sifs, tStart, "Second frame sent too early");
+  NS_TEST_ASSERT_MSG_LT(tStart, tEnd + sifs + tolerance, "Second frame sent too late");
+  NS_TEST_ASSERT_MSG_EQ(m_txPsdus[4].header.IsQosData(), true, "Expected a QoS data frame");
+  NS_TEST_ASSERT_MSG_EQ(m_txPsdus[4].header.GetAddr1(),
+                        DynamicCast<WifiNetDevice>(m_staDevices.Get(1))->GetMac()->GetAddress(),
+                        "Expected a frame sent by the AP to the second station");
+  NS_TEST_ASSERT_MSG_EQ(
+      m_txPsdus[4].header.GetDuration(),
+      RoundDurationId(m_txopLimit - (m_txPsdus[4].txStart - txopStart) - m_txPsdus[4].txDuration),
       "Duration/ID of the second frame does not cover the remaining TXOP");
 
   // STA2 receives a corrupted frame and hence it does not send the Ack. When the AckTimeout
   // expires, the AP performs PIFS recovery or invoke backoff, without terminating the TXOP,
   // because a non-initial frame of the TXOP failed
-  tEnd = m_txPsdus[4].txStart + m_txPsdus[4].txDuration + sifs + slot
-         + WifiPhy::CalculatePhyPreambleAndHeaderDuration (m_txPsdus[4].txVector); // AckTimeout
+  tEnd = m_txPsdus[4].txStart + m_txPsdus[4].txDuration + sifs + slot +
+         WifiPhy::CalculatePhyPreambleAndHeaderDuration(m_txPsdus[4].txVector); // AckTimeout
   tStart = m_txPsdus[5].txStart;
 
   if (m_pifsRecovery)
-    {
-      NS_TEST_ASSERT_MSG_EQ (tEnd + sifs + slot,
-                             tStart,
-                             "Second frame must have been sent after a PIFS");
-    }
+  {
+    NS_TEST_ASSERT_MSG_EQ(tEnd + sifs + slot,
+                          tStart,
+                          "Second frame must have been sent after a PIFS");
+  }
   else
-    {
-      NS_TEST_ASSERT_MSG_GT_OR_EQ (
-          tStart - tEnd,
-          sifs + m_aifsn * slot,
-          "Less than AIFS elapsed between AckTimeout and the next transmission");
-      NS_TEST_ASSERT_MSG_LT_OR_EQ (
-          tStart - tEnd,
-          sifs + m_aifsn * slot + (2 * (m_cwMin + 1) - 1) * slot,
-          "More than AIFS+BO elapsed between AckTimeout and the next TXOP start");
-    }
-  NS_TEST_ASSERT_MSG_EQ (m_txPsdus[5].header.IsQosData (), true, "Expected a QoS data frame");
-  NS_TEST_ASSERT_MSG_EQ (
-      m_txPsdus[5].header.GetAddr1 (),
-      DynamicCast<WifiNetDevice> (m_staDevices.Get (1))->GetMac ()->GetAddress (),
-      "Expected a frame sent by the AP to the second station");
-  NS_TEST_ASSERT_MSG_EQ (
-      m_txPsdus[5].header.GetDuration (),
-      RoundDurationId (m_txopLimit - (m_txPsdus[5].txStart - txopStart) - m_txPsdus[5].txDuration),
+  {
+    NS_TEST_ASSERT_MSG_GT_OR_EQ(
+        tStart - tEnd,
+        sifs + m_aifsn * slot,
+        "Less than AIFS elapsed between AckTimeout and the next transmission");
+    NS_TEST_ASSERT_MSG_LT_OR_EQ(
+        tStart - tEnd,
+        sifs + m_aifsn * slot + (2 * (m_cwMin + 1) - 1) * slot,
+        "More than AIFS+BO elapsed between AckTimeout and the next TXOP start");
+  }
+  NS_TEST_ASSERT_MSG_EQ(m_txPsdus[5].header.IsQosData(), true, "Expected a QoS data frame");
+  NS_TEST_ASSERT_MSG_EQ(m_txPsdus[5].header.GetAddr1(),
+                        DynamicCast<WifiNetDevice>(m_staDevices.Get(1))->GetMac()->GetAddress(),
+                        "Expected a frame sent by the AP to the second station");
+  NS_TEST_ASSERT_MSG_EQ(
+      m_txPsdus[5].header.GetDuration(),
+      RoundDurationId(m_txopLimit - (m_txPsdus[5].txStart - txopStart) - m_txPsdus[5].txDuration),
       "Duration/ID of the second frame does not cover the remaining TXOP");
 
   // a Normal Ack is then sent by STA2
   tEnd = m_txPsdus[5].txStart + m_txPsdus[5].txDuration;
   tStart = m_txPsdus[6].txStart;
 
-  NS_TEST_ASSERT_MSG_LT (tEnd + sifs, tStart, "Ack in response to the second frame sent too early");
-  NS_TEST_ASSERT_MSG_LT (tStart,
-                         tEnd + sifs + tolerance,
-                         "Ack in response to the second frame sent too late");
-  NS_TEST_ASSERT_MSG_EQ (m_txPsdus[6].header.IsAck (), true, "Expected a Normal Ack");
-  NS_TEST_ASSERT_MSG_EQ (m_txPsdus[6].header.GetAddr1 (),
-                         DynamicCast<WifiNetDevice> (m_apDevices.Get (0))->GetMac ()->GetAddress (),
-                         "Expected a Normal Ack sent to the AP");
-  NS_TEST_ASSERT_MSG_EQ (
-      m_txPsdus[6].header.GetDuration (),
-      RoundDurationId (m_txPsdus[5].header.GetDuration () - sifs - m_txPsdus[6].txDuration),
+  NS_TEST_ASSERT_MSG_LT(tEnd + sifs, tStart, "Ack in response to the second frame sent too early");
+  NS_TEST_ASSERT_MSG_LT(tStart,
+                        tEnd + sifs + tolerance,
+                        "Ack in response to the second frame sent too late");
+  NS_TEST_ASSERT_MSG_EQ(m_txPsdus[6].header.IsAck(), true, "Expected a Normal Ack");
+  NS_TEST_ASSERT_MSG_EQ(m_txPsdus[6].header.GetAddr1(),
+                        DynamicCast<WifiNetDevice>(m_apDevices.Get(0))->GetMac()->GetAddress(),
+                        "Expected a Normal Ack sent to the AP");
+  NS_TEST_ASSERT_MSG_EQ(
+      m_txPsdus[6].header.GetDuration(),
+      RoundDurationId(m_txPsdus[5].header.GetDuration() - sifs - m_txPsdus[6].txDuration),
       "Duration/ID of the Ack must be derived from that of the previous frame");
 
   // the AP sends a frame to STA3
   tEnd = m_txPsdus[6].txStart + m_txPsdus[6].txDuration;
   tStart = m_txPsdus[7].txStart;
 
-  NS_TEST_ASSERT_MSG_LT (tEnd + sifs, tStart, "Third frame sent too early");
-  NS_TEST_ASSERT_MSG_LT (tStart, tEnd + sifs + tolerance, "Third frame sent too late");
-  NS_TEST_ASSERT_MSG_EQ (m_txPsdus[7].header.IsQosData (), true, "Expected a QoS data frame");
-  NS_TEST_ASSERT_MSG_EQ (
-      m_txPsdus[7].header.GetAddr1 (),
-      DynamicCast<WifiNetDevice> (m_staDevices.Get (2))->GetMac ()->GetAddress (),
-      "Expected a frame sent by the AP to the third station");
-  NS_TEST_ASSERT_MSG_EQ (
-      m_txPsdus[7].header.GetDuration (),
-      RoundDurationId (m_txopLimit - (m_txPsdus[7].txStart - txopStart) - m_txPsdus[7].txDuration),
+  NS_TEST_ASSERT_MSG_LT(tEnd + sifs, tStart, "Third frame sent too early");
+  NS_TEST_ASSERT_MSG_LT(tStart, tEnd + sifs + tolerance, "Third frame sent too late");
+  NS_TEST_ASSERT_MSG_EQ(m_txPsdus[7].header.IsQosData(), true, "Expected a QoS data frame");
+  NS_TEST_ASSERT_MSG_EQ(m_txPsdus[7].header.GetAddr1(),
+                        DynamicCast<WifiNetDevice>(m_staDevices.Get(2))->GetMac()->GetAddress(),
+                        "Expected a frame sent by the AP to the third station");
+  NS_TEST_ASSERT_MSG_EQ(
+      m_txPsdus[7].header.GetDuration(),
+      RoundDurationId(m_txopLimit - (m_txPsdus[7].txStart - txopStart) - m_txPsdus[7].txDuration),
       "Duration/ID of the third frame does not cover the remaining TXOP");
 
   // a Normal Ack is then sent by STA3
   tEnd = m_txPsdus[7].txStart + m_txPsdus[7].txDuration;
   tStart = m_txPsdus[8].txStart;
 
-  NS_TEST_ASSERT_MSG_LT (tEnd + sifs, tStart, "Ack in response to the third frame sent too early");
-  NS_TEST_ASSERT_MSG_LT (tStart,
-                         tEnd + sifs + tolerance,
-                         "Ack in response to the third frame sent too late");
-  NS_TEST_ASSERT_MSG_EQ (m_txPsdus[8].header.IsAck (), true, "Expected a Normal Ack");
-  NS_TEST_ASSERT_MSG_EQ (m_txPsdus[8].header.GetAddr1 (),
-                         DynamicCast<WifiNetDevice> (m_apDevices.Get (0))->GetMac ()->GetAddress (),
-                         "Expected a Normal Ack sent to the AP");
-  NS_TEST_ASSERT_MSG_EQ (
-      m_txPsdus[8].header.GetDuration (),
-      RoundDurationId (m_txPsdus[7].header.GetDuration () - sifs - m_txPsdus[8].txDuration),
+  NS_TEST_ASSERT_MSG_LT(tEnd + sifs, tStart, "Ack in response to the third frame sent too early");
+  NS_TEST_ASSERT_MSG_LT(tStart,
+                        tEnd + sifs + tolerance,
+                        "Ack in response to the third frame sent too late");
+  NS_TEST_ASSERT_MSG_EQ(m_txPsdus[8].header.IsAck(), true, "Expected a Normal Ack");
+  NS_TEST_ASSERT_MSG_EQ(m_txPsdus[8].header.GetAddr1(),
+                        DynamicCast<WifiNetDevice>(m_apDevices.Get(0))->GetMac()->GetAddress(),
+                        "Expected a Normal Ack sent to the AP");
+  NS_TEST_ASSERT_MSG_EQ(
+      m_txPsdus[8].header.GetDuration(),
+      RoundDurationId(m_txPsdus[7].header.GetDuration() - sifs - m_txPsdus[8].txDuration),
       "Duration/ID of the Ack must be derived from that of the previous frame");
 
   // the TXOP limit is such that enough time for sending a CF-End frame remains
   tEnd = m_txPsdus[8].txStart + m_txPsdus[8].txDuration;
   tStart = m_txPsdus[9].txStart;
 
-  NS_TEST_ASSERT_MSG_LT (tEnd + sifs, tStart, "CF-End sent too early");
-  NS_TEST_ASSERT_MSG_LT (tStart, tEnd + sifs + tolerance, "CF-End sent too late");
-  NS_TEST_ASSERT_MSG_EQ (m_txPsdus[9].header.IsCfEnd (), true, "Expected a CF-End frame");
-  NS_TEST_ASSERT_MSG_EQ (m_txPsdus[9].header.GetDuration (),
-                         Seconds (0),
-                         "Duration/ID must be set to 0 for CF-End frames");
+  NS_TEST_ASSERT_MSG_LT(tEnd + sifs, tStart, "CF-End sent too early");
+  NS_TEST_ASSERT_MSG_LT(tStart, tEnd + sifs + tolerance, "CF-End sent too late");
+  NS_TEST_ASSERT_MSG_EQ(m_txPsdus[9].header.IsCfEnd(), true, "Expected a CF-End frame");
+  NS_TEST_ASSERT_MSG_EQ(m_txPsdus[9].header.GetDuration(),
+                        Seconds(0),
+                        "Duration/ID must be set to 0 for CF-End frames");
 
   // the CF-End frame resets the NAV on STA1, which can now transmit
   tEnd = m_txPsdus[9].txStart + m_txPsdus[9].txDuration;
   tStart = m_txPsdus[10].txStart;
 
-  NS_TEST_ASSERT_MSG_GT_OR_EQ (tStart - tEnd,
-                               sifs + m_aifsn * slot,
-                               "Less than AIFS elapsed between two TXOPs");
-  NS_TEST_ASSERT_MSG_LT_OR_EQ (tStart - tEnd,
-                               sifs + m_aifsn * slot + m_cwMin * slot + tolerance,
-                               "More than AIFS+BO elapsed between two TXOPs");
-  NS_TEST_ASSERT_MSG_EQ (m_txPsdus[10].header.IsQosData (), true, "Expected a QoS data frame");
-  NS_TEST_ASSERT_MSG_EQ (m_txPsdus[10].header.GetAddr1 (),
-                         DynamicCast<WifiNetDevice> (m_apDevices.Get (0))->GetMac ()->GetAddress (),
-                         "Expected a frame sent by the first station to the AP");
-  NS_TEST_ASSERT_MSG_EQ (
-      m_txPsdus[10].header.GetDuration (),
-      RoundDurationId (m_txopLimit - m_txPsdus[10].txDuration),
+  NS_TEST_ASSERT_MSG_GT_OR_EQ(tStart - tEnd,
+                              sifs + m_aifsn * slot,
+                              "Less than AIFS elapsed between two TXOPs");
+  NS_TEST_ASSERT_MSG_LT_OR_EQ(tStart - tEnd,
+                              sifs + m_aifsn * slot + m_cwMin * slot + tolerance,
+                              "More than AIFS+BO elapsed between two TXOPs");
+  NS_TEST_ASSERT_MSG_EQ(m_txPsdus[10].header.IsQosData(), true, "Expected a QoS data frame");
+  NS_TEST_ASSERT_MSG_EQ(m_txPsdus[10].header.GetAddr1(),
+                        DynamicCast<WifiNetDevice>(m_apDevices.Get(0))->GetMac()->GetAddress(),
+                        "Expected a frame sent by the first station to the AP");
+  NS_TEST_ASSERT_MSG_EQ(
+      m_txPsdus[10].header.GetDuration(),
+      RoundDurationId(m_txopLimit - m_txPsdus[10].txDuration),
       "Duration/ID of the frame sent by the first station does not cover the remaining TXOP");
 
   // a Normal Ack is then sent by the AP
   tEnd = m_txPsdus[10].txStart + m_txPsdus[10].txDuration;
   tStart = m_txPsdus[11].txStart;
 
-  NS_TEST_ASSERT_MSG_LT (tEnd + sifs, tStart, "Ack sent too early");
-  NS_TEST_ASSERT_MSG_LT (tStart, tEnd + sifs + tolerance, "Ack sent too late");
-  NS_TEST_ASSERT_MSG_EQ (m_txPsdus[11].header.IsAck (), true, "Expected a Normal Ack");
-  NS_TEST_ASSERT_MSG_EQ (
-      m_txPsdus[11].header.GetAddr1 (),
-      DynamicCast<WifiNetDevice> (m_staDevices.Get (0))->GetMac ()->GetAddress (),
-      "Expected a Normal Ack sent to the first station");
-  NS_TEST_ASSERT_MSG_EQ (
-      m_txPsdus[11].header.GetDuration (),
-      RoundDurationId (m_txPsdus[10].header.GetDuration () - sifs - m_txPsdus[11].txDuration),
+  NS_TEST_ASSERT_MSG_LT(tEnd + sifs, tStart, "Ack sent too early");
+  NS_TEST_ASSERT_MSG_LT(tStart, tEnd + sifs + tolerance, "Ack sent too late");
+  NS_TEST_ASSERT_MSG_EQ(m_txPsdus[11].header.IsAck(), true, "Expected a Normal Ack");
+  NS_TEST_ASSERT_MSG_EQ(m_txPsdus[11].header.GetAddr1(),
+                        DynamicCast<WifiNetDevice>(m_staDevices.Get(0))->GetMac()->GetAddress(),
+                        "Expected a Normal Ack sent to the first station");
+  NS_TEST_ASSERT_MSG_EQ(
+      m_txPsdus[11].header.GetDuration(),
+      RoundDurationId(m_txPsdus[10].header.GetDuration() - sifs - m_txPsdus[11].txDuration),
       "Duration/ID of the Ack must be derived from that of the previous frame");
 
   // the TXOP limit is such that enough time for sending a CF-End frame remains
   tEnd = m_txPsdus[11].txStart + m_txPsdus[11].txDuration;
   tStart = m_txPsdus[12].txStart;
 
-  NS_TEST_ASSERT_MSG_LT (tEnd + sifs, tStart, "CF-End sent too early");
-  NS_TEST_ASSERT_MSG_LT (tStart, tEnd + sifs + tolerance, "CF-End sent too late");
-  NS_TEST_ASSERT_MSG_EQ (m_txPsdus[12].header.IsCfEnd (), true, "Expected a CF-End frame");
-  NS_TEST_ASSERT_MSG_EQ (m_txPsdus[12].header.GetDuration (),
-                         Seconds (0),
-                         "Duration/ID must be set to 0 for CF-End frames");
+  NS_TEST_ASSERT_MSG_LT(tEnd + sifs, tStart, "CF-End sent too early");
+  NS_TEST_ASSERT_MSG_LT(tStart, tEnd + sifs + tolerance, "CF-End sent too late");
+  NS_TEST_ASSERT_MSG_EQ(m_txPsdus[12].header.IsCfEnd(), true, "Expected a CF-End frame");
+  NS_TEST_ASSERT_MSG_EQ(m_txPsdus[12].header.GetDuration(),
+                        Seconds(0),
+                        "Duration/ID must be set to 0 for CF-End frames");
 
   /*
    * Verify that the Duration/ID of RTS/CTS frames is set correctly, that the TXOP holder is
@@ -627,217 +617,208 @@ WifiTxopTest::CheckResults (void)
   // the first frame is an RTS frame sent by the AP to STA1
   txopStart = m_txPsdus[13].txStart;
 
-  NS_TEST_ASSERT_MSG_EQ (m_txPsdus[13].header.IsRts (), true, "Expected an RTS frame");
-  NS_TEST_ASSERT_MSG_EQ (
-      m_txPsdus[13].header.GetAddr1 (),
-      DynamicCast<WifiNetDevice> (m_staDevices.Get (0))->GetMac ()->GetAddress (),
-      "Expected an RTS frame sent by the AP to the first station");
-  NS_TEST_ASSERT_MSG_EQ (m_txPsdus[13].header.GetDuration (),
-                         RoundDurationId (m_txopLimit - m_txPsdus[13].txDuration),
-                         "Duration/ID of the first RTS frame must cover the whole TXOP");
+  NS_TEST_ASSERT_MSG_EQ(m_txPsdus[13].header.IsRts(), true, "Expected an RTS frame");
+  NS_TEST_ASSERT_MSG_EQ(m_txPsdus[13].header.GetAddr1(),
+                        DynamicCast<WifiNetDevice>(m_staDevices.Get(0))->GetMac()->GetAddress(),
+                        "Expected an RTS frame sent by the AP to the first station");
+  NS_TEST_ASSERT_MSG_EQ(m_txPsdus[13].header.GetDuration(),
+                        RoundDurationId(m_txopLimit - m_txPsdus[13].txDuration),
+                        "Duration/ID of the first RTS frame must cover the whole TXOP");
 
   // a CTS is sent by STA1
   tEnd = m_txPsdus[13].txStart + m_txPsdus[13].txDuration;
   tStart = m_txPsdus[14].txStart;
 
-  NS_TEST_ASSERT_MSG_LT (tEnd + sifs,
-                         tStart,
-                         "CTS in response to the first RTS frame sent too early");
-  NS_TEST_ASSERT_MSG_LT (tStart,
-                         tEnd + sifs + tolerance,
-                         "CTS in response to the first RTS frame sent too late");
-  NS_TEST_ASSERT_MSG_EQ (m_txPsdus[14].header.IsCts (), true, "Expected a CTS");
-  NS_TEST_ASSERT_MSG_EQ (m_txPsdus[14].header.GetAddr1 (),
-                         DynamicCast<WifiNetDevice> (m_apDevices.Get (0))->GetMac ()->GetAddress (),
-                         "Expected a CTS frame sent to the AP");
-  NS_TEST_ASSERT_MSG_EQ (
-      m_txPsdus[14].header.GetDuration (),
-      RoundDurationId (m_txPsdus[13].header.GetDuration () - sifs - m_txPsdus[14].txDuration),
+  NS_TEST_ASSERT_MSG_LT(tEnd + sifs,
+                        tStart,
+                        "CTS in response to the first RTS frame sent too early");
+  NS_TEST_ASSERT_MSG_LT(tStart,
+                        tEnd + sifs + tolerance,
+                        "CTS in response to the first RTS frame sent too late");
+  NS_TEST_ASSERT_MSG_EQ(m_txPsdus[14].header.IsCts(), true, "Expected a CTS");
+  NS_TEST_ASSERT_MSG_EQ(m_txPsdus[14].header.GetAddr1(),
+                        DynamicCast<WifiNetDevice>(m_apDevices.Get(0))->GetMac()->GetAddress(),
+                        "Expected a CTS frame sent to the AP");
+  NS_TEST_ASSERT_MSG_EQ(
+      m_txPsdus[14].header.GetDuration(),
+      RoundDurationId(m_txPsdus[13].header.GetDuration() - sifs - m_txPsdus[14].txDuration),
       "Duration/ID of the CTS frame must be derived from that of the RTS frame");
 
   // the AP sends a frame to STA1
   tEnd = m_txPsdus[14].txStart + m_txPsdus[14].txDuration;
   tStart = m_txPsdus[15].txStart;
 
-  NS_TEST_ASSERT_MSG_LT (tEnd + sifs, tStart, "First QoS data frame sent too early");
-  NS_TEST_ASSERT_MSG_LT (tStart, tEnd + sifs + tolerance, "First QoS data frame sent too late");
-  NS_TEST_ASSERT_MSG_EQ (m_txPsdus[15].header.IsQosData (), true, "Expected a QoS data frame");
-  NS_TEST_ASSERT_MSG_EQ (
-      m_txPsdus[15].header.GetAddr1 (),
-      DynamicCast<WifiNetDevice> (m_staDevices.Get (0))->GetMac ()->GetAddress (),
-      "Expected a frame sent by the AP to the first station");
-  NS_TEST_ASSERT_MSG_EQ (
-      m_txPsdus[15].header.GetDuration (),
-      RoundDurationId (m_txopLimit - (m_txPsdus[15].txStart - txopStart)
-                       - m_txPsdus[15].txDuration),
+  NS_TEST_ASSERT_MSG_LT(tEnd + sifs, tStart, "First QoS data frame sent too early");
+  NS_TEST_ASSERT_MSG_LT(tStart, tEnd + sifs + tolerance, "First QoS data frame sent too late");
+  NS_TEST_ASSERT_MSG_EQ(m_txPsdus[15].header.IsQosData(), true, "Expected a QoS data frame");
+  NS_TEST_ASSERT_MSG_EQ(m_txPsdus[15].header.GetAddr1(),
+                        DynamicCast<WifiNetDevice>(m_staDevices.Get(0))->GetMac()->GetAddress(),
+                        "Expected a frame sent by the AP to the first station");
+  NS_TEST_ASSERT_MSG_EQ(
+      m_txPsdus[15].header.GetDuration(),
+      RoundDurationId(m_txopLimit - (m_txPsdus[15].txStart - txopStart) - m_txPsdus[15].txDuration),
       "Duration/ID of the first QoS data frame does not cover the remaining TXOP");
 
   // a Normal Ack is then sent by STA1
   tEnd = m_txPsdus[15].txStart + m_txPsdus[15].txDuration;
   tStart = m_txPsdus[16].txStart;
 
-  NS_TEST_ASSERT_MSG_LT (tEnd + sifs,
-                         tStart,
-                         "Ack in response to the first QoS data frame sent too early");
-  NS_TEST_ASSERT_MSG_LT (tStart,
-                         tEnd + sifs + tolerance,
-                         "Ack in response to the first QoS data frame sent too late");
-  NS_TEST_ASSERT_MSG_EQ (m_txPsdus[16].header.IsAck (), true, "Expected a Normal Ack");
-  NS_TEST_ASSERT_MSG_EQ (m_txPsdus[16].header.GetAddr1 (),
-                         DynamicCast<WifiNetDevice> (m_apDevices.Get (0))->GetMac ()->GetAddress (),
-                         "Expected a Normal Ack sent to the AP");
-  NS_TEST_ASSERT_MSG_EQ (
-      m_txPsdus[16].header.GetDuration (),
-      RoundDurationId (m_txPsdus[15].header.GetDuration () - sifs - m_txPsdus[16].txDuration),
+  NS_TEST_ASSERT_MSG_LT(tEnd + sifs,
+                        tStart,
+                        "Ack in response to the first QoS data frame sent too early");
+  NS_TEST_ASSERT_MSG_LT(tStart,
+                        tEnd + sifs + tolerance,
+                        "Ack in response to the first QoS data frame sent too late");
+  NS_TEST_ASSERT_MSG_EQ(m_txPsdus[16].header.IsAck(), true, "Expected a Normal Ack");
+  NS_TEST_ASSERT_MSG_EQ(m_txPsdus[16].header.GetAddr1(),
+                        DynamicCast<WifiNetDevice>(m_apDevices.Get(0))->GetMac()->GetAddress(),
+                        "Expected a Normal Ack sent to the AP");
+  NS_TEST_ASSERT_MSG_EQ(
+      m_txPsdus[16].header.GetDuration(),
+      RoundDurationId(m_txPsdus[15].header.GetDuration() - sifs - m_txPsdus[16].txDuration),
       "Duration/ID of the Ack must be derived from that of the previous frame");
 
   // An RTS frame is sent by the AP to STA2
   tEnd = m_txPsdus[16].txStart + m_txPsdus[16].txDuration;
   tStart = m_txPsdus[17].txStart;
 
-  NS_TEST_ASSERT_MSG_LT (tEnd + sifs, tStart, "Second RTS frame sent too early");
-  NS_TEST_ASSERT_MSG_LT (tStart, tEnd + sifs + tolerance, "Second RTS frame sent too late");
-  NS_TEST_ASSERT_MSG_EQ (m_txPsdus[17].header.IsRts (), true, "Expected an RTS frame");
-  NS_TEST_ASSERT_MSG_EQ (
-      m_txPsdus[17].header.GetAddr1 (),
-      DynamicCast<WifiNetDevice> (m_staDevices.Get (1))->GetMac ()->GetAddress (),
-      "Expected an RTS frame sent by the AP to the second station");
-  NS_TEST_ASSERT_MSG_EQ (m_txPsdus[17].header.GetDuration (),
-                         RoundDurationId (m_txopLimit - (m_txPsdus[17].txStart - txopStart)
-                                          - m_txPsdus[17].txDuration),
-                         "Duration/ID of the second RTS frame must cover the whole TXOP");
+  NS_TEST_ASSERT_MSG_LT(tEnd + sifs, tStart, "Second RTS frame sent too early");
+  NS_TEST_ASSERT_MSG_LT(tStart, tEnd + sifs + tolerance, "Second RTS frame sent too late");
+  NS_TEST_ASSERT_MSG_EQ(m_txPsdus[17].header.IsRts(), true, "Expected an RTS frame");
+  NS_TEST_ASSERT_MSG_EQ(m_txPsdus[17].header.GetAddr1(),
+                        DynamicCast<WifiNetDevice>(m_staDevices.Get(1))->GetMac()->GetAddress(),
+                        "Expected an RTS frame sent by the AP to the second station");
+  NS_TEST_ASSERT_MSG_EQ(
+      m_txPsdus[17].header.GetDuration(),
+      RoundDurationId(m_txopLimit - (m_txPsdus[17].txStart - txopStart) - m_txPsdus[17].txDuration),
+      "Duration/ID of the second RTS frame must cover the whole TXOP");
 
   // a CTS is sent by STA2 (which ignores the NAV)
   tEnd = m_txPsdus[17].txStart + m_txPsdus[17].txDuration;
   tStart = m_txPsdus[18].txStart;
 
-  NS_TEST_ASSERT_MSG_LT (tEnd + sifs,
-                         tStart,
-                         "CTS in response to the second RTS frame sent too early");
-  NS_TEST_ASSERT_MSG_LT (tStart,
-                         tEnd + sifs + tolerance,
-                         "CTS in response to the second RTS frame sent too late");
-  NS_TEST_ASSERT_MSG_EQ (m_txPsdus[18].header.IsCts (), true, "Expected a CTS");
-  NS_TEST_ASSERT_MSG_EQ (m_txPsdus[18].header.GetAddr1 (),
-                         DynamicCast<WifiNetDevice> (m_apDevices.Get (0))->GetMac ()->GetAddress (),
-                         "Expected a CTS frame sent to the AP");
-  NS_TEST_ASSERT_MSG_EQ (
-      m_txPsdus[18].header.GetDuration (),
-      RoundDurationId (m_txPsdus[17].header.GetDuration () - sifs - m_txPsdus[18].txDuration),
+  NS_TEST_ASSERT_MSG_LT(tEnd + sifs,
+                        tStart,
+                        "CTS in response to the second RTS frame sent too early");
+  NS_TEST_ASSERT_MSG_LT(tStart,
+                        tEnd + sifs + tolerance,
+                        "CTS in response to the second RTS frame sent too late");
+  NS_TEST_ASSERT_MSG_EQ(m_txPsdus[18].header.IsCts(), true, "Expected a CTS");
+  NS_TEST_ASSERT_MSG_EQ(m_txPsdus[18].header.GetAddr1(),
+                        DynamicCast<WifiNetDevice>(m_apDevices.Get(0))->GetMac()->GetAddress(),
+                        "Expected a CTS frame sent to the AP");
+  NS_TEST_ASSERT_MSG_EQ(
+      m_txPsdus[18].header.GetDuration(),
+      RoundDurationId(m_txPsdus[17].header.GetDuration() - sifs - m_txPsdus[18].txDuration),
       "Duration/ID of the CTS frame must be derived from that of the RTS frame");
 
   // the AP sends a frame to STA2
   tEnd = m_txPsdus[18].txStart + m_txPsdus[18].txDuration;
   tStart = m_txPsdus[19].txStart;
 
-  NS_TEST_ASSERT_MSG_LT (tEnd + sifs, tStart, "Second QoS data frame sent too early");
-  NS_TEST_ASSERT_MSG_LT (tStart, tEnd + sifs + tolerance, "Second QoS data frame sent too late");
-  NS_TEST_ASSERT_MSG_EQ (m_txPsdus[19].header.IsQosData (), true, "Expected a QoS data frame");
-  NS_TEST_ASSERT_MSG_EQ (
-      m_txPsdus[19].header.GetAddr1 (),
-      DynamicCast<WifiNetDevice> (m_staDevices.Get (1))->GetMac ()->GetAddress (),
-      "Expected a frame sent by the AP to the second station");
-  NS_TEST_ASSERT_MSG_EQ (
-      m_txPsdus[19].header.GetDuration (),
-      RoundDurationId (m_txopLimit - (m_txPsdus[19].txStart - txopStart)
-                       - m_txPsdus[19].txDuration),
+  NS_TEST_ASSERT_MSG_LT(tEnd + sifs, tStart, "Second QoS data frame sent too early");
+  NS_TEST_ASSERT_MSG_LT(tStart, tEnd + sifs + tolerance, "Second QoS data frame sent too late");
+  NS_TEST_ASSERT_MSG_EQ(m_txPsdus[19].header.IsQosData(), true, "Expected a QoS data frame");
+  NS_TEST_ASSERT_MSG_EQ(m_txPsdus[19].header.GetAddr1(),
+                        DynamicCast<WifiNetDevice>(m_staDevices.Get(1))->GetMac()->GetAddress(),
+                        "Expected a frame sent by the AP to the second station");
+  NS_TEST_ASSERT_MSG_EQ(
+      m_txPsdus[19].header.GetDuration(),
+      RoundDurationId(m_txopLimit - (m_txPsdus[19].txStart - txopStart) - m_txPsdus[19].txDuration),
       "Duration/ID of the second QoS data frame does not cover the remaining TXOP");
 
   // a Normal Ack is then sent by STA2
   tEnd = m_txPsdus[19].txStart + m_txPsdus[19].txDuration;
   tStart = m_txPsdus[20].txStart;
 
-  NS_TEST_ASSERT_MSG_LT (tEnd + sifs,
-                         tStart,
-                         "Ack in response to the second QoS data frame sent too early");
-  NS_TEST_ASSERT_MSG_LT (tStart,
-                         tEnd + sifs + tolerance,
-                         "Ack in response to the second QoS data frame sent too late");
-  NS_TEST_ASSERT_MSG_EQ (m_txPsdus[20].header.IsAck (), true, "Expected a Normal Ack");
-  NS_TEST_ASSERT_MSG_EQ (m_txPsdus[20].header.GetAddr1 (),
-                         DynamicCast<WifiNetDevice> (m_apDevices.Get (0))->GetMac ()->GetAddress (),
-                         "Expected a Normal Ack sent to the AP");
-  NS_TEST_ASSERT_MSG_EQ (
-      m_txPsdus[20].header.GetDuration (),
-      RoundDurationId (m_txPsdus[19].header.GetDuration () - sifs - m_txPsdus[20].txDuration),
+  NS_TEST_ASSERT_MSG_LT(tEnd + sifs,
+                        tStart,
+                        "Ack in response to the second QoS data frame sent too early");
+  NS_TEST_ASSERT_MSG_LT(tStart,
+                        tEnd + sifs + tolerance,
+                        "Ack in response to the second QoS data frame sent too late");
+  NS_TEST_ASSERT_MSG_EQ(m_txPsdus[20].header.IsAck(), true, "Expected a Normal Ack");
+  NS_TEST_ASSERT_MSG_EQ(m_txPsdus[20].header.GetAddr1(),
+                        DynamicCast<WifiNetDevice>(m_apDevices.Get(0))->GetMac()->GetAddress(),
+                        "Expected a Normal Ack sent to the AP");
+  NS_TEST_ASSERT_MSG_EQ(
+      m_txPsdus[20].header.GetDuration(),
+      RoundDurationId(m_txPsdus[19].header.GetDuration() - sifs - m_txPsdus[20].txDuration),
       "Duration/ID of the Ack must be derived from that of the previous frame");
 
   // An RTS frame is sent by the AP to STA3
   tEnd = m_txPsdus[20].txStart + m_txPsdus[20].txDuration;
   tStart = m_txPsdus[21].txStart;
 
-  NS_TEST_ASSERT_MSG_LT (tEnd + sifs, tStart, "Third RTS frame sent too early");
-  NS_TEST_ASSERT_MSG_LT (tStart, tEnd + sifs + tolerance, "Third RTS frame sent too late");
-  NS_TEST_ASSERT_MSG_EQ (m_txPsdus[21].header.IsRts (), true, "Expected an RTS frame");
-  NS_TEST_ASSERT_MSG_EQ (
-      m_txPsdus[21].header.GetAddr1 (),
-      DynamicCast<WifiNetDevice> (m_staDevices.Get (2))->GetMac ()->GetAddress (),
-      "Expected an RTS frame sent by the AP to the third station");
-  NS_TEST_ASSERT_MSG_EQ (m_txPsdus[21].header.GetDuration (),
-                         RoundDurationId (m_txopLimit - (m_txPsdus[21].txStart - txopStart)
-                                          - m_txPsdus[21].txDuration),
-                         "Duration/ID of the third RTS frame must cover the whole TXOP");
+  NS_TEST_ASSERT_MSG_LT(tEnd + sifs, tStart, "Third RTS frame sent too early");
+  NS_TEST_ASSERT_MSG_LT(tStart, tEnd + sifs + tolerance, "Third RTS frame sent too late");
+  NS_TEST_ASSERT_MSG_EQ(m_txPsdus[21].header.IsRts(), true, "Expected an RTS frame");
+  NS_TEST_ASSERT_MSG_EQ(m_txPsdus[21].header.GetAddr1(),
+                        DynamicCast<WifiNetDevice>(m_staDevices.Get(2))->GetMac()->GetAddress(),
+                        "Expected an RTS frame sent by the AP to the third station");
+  NS_TEST_ASSERT_MSG_EQ(
+      m_txPsdus[21].header.GetDuration(),
+      RoundDurationId(m_txopLimit - (m_txPsdus[21].txStart - txopStart) - m_txPsdus[21].txDuration),
+      "Duration/ID of the third RTS frame must cover the whole TXOP");
 
   // a CTS is sent by STA3 (which ignores the NAV)
   tEnd = m_txPsdus[21].txStart + m_txPsdus[21].txDuration;
   tStart = m_txPsdus[22].txStart;
 
-  NS_TEST_ASSERT_MSG_LT (tEnd + sifs,
-                         tStart,
-                         "CTS in response to the third RTS frame sent too early");
-  NS_TEST_ASSERT_MSG_LT (tStart,
-                         tEnd + sifs + tolerance,
-                         "CTS in response to the third RTS frame sent too late");
-  NS_TEST_ASSERT_MSG_EQ (m_txPsdus[22].header.IsCts (), true, "Expected a CTS");
-  NS_TEST_ASSERT_MSG_EQ (m_txPsdus[22].header.GetAddr1 (),
-                         DynamicCast<WifiNetDevice> (m_apDevices.Get (0))->GetMac ()->GetAddress (),
-                         "Expected a CTS frame sent to the AP");
-  NS_TEST_ASSERT_MSG_EQ (
-      m_txPsdus[22].header.GetDuration (),
-      RoundDurationId (m_txPsdus[21].header.GetDuration () - sifs - m_txPsdus[22].txDuration),
+  NS_TEST_ASSERT_MSG_LT(tEnd + sifs,
+                        tStart,
+                        "CTS in response to the third RTS frame sent too early");
+  NS_TEST_ASSERT_MSG_LT(tStart,
+                        tEnd + sifs + tolerance,
+                        "CTS in response to the third RTS frame sent too late");
+  NS_TEST_ASSERT_MSG_EQ(m_txPsdus[22].header.IsCts(), true, "Expected a CTS");
+  NS_TEST_ASSERT_MSG_EQ(m_txPsdus[22].header.GetAddr1(),
+                        DynamicCast<WifiNetDevice>(m_apDevices.Get(0))->GetMac()->GetAddress(),
+                        "Expected a CTS frame sent to the AP");
+  NS_TEST_ASSERT_MSG_EQ(
+      m_txPsdus[22].header.GetDuration(),
+      RoundDurationId(m_txPsdus[21].header.GetDuration() - sifs - m_txPsdus[22].txDuration),
       "Duration/ID of the CTS frame must be derived from that of the RTS frame");
 
   // the AP sends a frame to STA3
   tEnd = m_txPsdus[22].txStart + m_txPsdus[22].txDuration;
   tStart = m_txPsdus[23].txStart;
 
-  NS_TEST_ASSERT_MSG_LT (tEnd + sifs, tStart, "Third QoS data frame sent too early");
-  NS_TEST_ASSERT_MSG_LT (tStart, tEnd + sifs + tolerance, "Third QoS data frame sent too late");
-  NS_TEST_ASSERT_MSG_EQ (m_txPsdus[23].header.IsQosData (), true, "Expected a QoS data frame");
-  NS_TEST_ASSERT_MSG_EQ (
-      m_txPsdus[23].header.GetAddr1 (),
-      DynamicCast<WifiNetDevice> (m_staDevices.Get (2))->GetMac ()->GetAddress (),
-      "Expected a frame sent by the AP to the third station");
-  NS_TEST_ASSERT_MSG_EQ (
-      m_txPsdus[23].header.GetDuration (),
-      RoundDurationId (m_txopLimit - (m_txPsdus[23].txStart - txopStart)
-                       - m_txPsdus[23].txDuration),
+  NS_TEST_ASSERT_MSG_LT(tEnd + sifs, tStart, "Third QoS data frame sent too early");
+  NS_TEST_ASSERT_MSG_LT(tStart, tEnd + sifs + tolerance, "Third QoS data frame sent too late");
+  NS_TEST_ASSERT_MSG_EQ(m_txPsdus[23].header.IsQosData(), true, "Expected a QoS data frame");
+  NS_TEST_ASSERT_MSG_EQ(m_txPsdus[23].header.GetAddr1(),
+                        DynamicCast<WifiNetDevice>(m_staDevices.Get(2))->GetMac()->GetAddress(),
+                        "Expected a frame sent by the AP to the third station");
+  NS_TEST_ASSERT_MSG_EQ(
+      m_txPsdus[23].header.GetDuration(),
+      RoundDurationId(m_txopLimit - (m_txPsdus[23].txStart - txopStart) - m_txPsdus[23].txDuration),
       "Duration/ID of the third QoS data frame does not cover the remaining TXOP");
 
   // a Normal Ack is then sent by STA3
   tEnd = m_txPsdus[23].txStart + m_txPsdus[23].txDuration;
   tStart = m_txPsdus[24].txStart;
 
-  NS_TEST_ASSERT_MSG_LT (tEnd + sifs,
-                         tStart,
-                         "Ack in response to the third QoS data frame sent too early");
-  NS_TEST_ASSERT_MSG_LT (tStart,
-                         tEnd + sifs + tolerance,
-                         "Ack in response to the third QoS data frame sent too late");
-  NS_TEST_ASSERT_MSG_EQ (m_txPsdus[24].header.IsAck (), true, "Expected a Normal Ack");
-  NS_TEST_ASSERT_MSG_EQ (m_txPsdus[24].header.GetAddr1 (),
-                         DynamicCast<WifiNetDevice> (m_apDevices.Get (0))->GetMac ()->GetAddress (),
-                         "Expected a Normal Ack sent to the AP");
-  NS_TEST_ASSERT_MSG_EQ (
-      m_txPsdus[24].header.GetDuration (),
-      RoundDurationId (m_txPsdus[23].header.GetDuration () - sifs - m_txPsdus[24].txDuration),
+  NS_TEST_ASSERT_MSG_LT(tEnd + sifs,
+                        tStart,
+                        "Ack in response to the third QoS data frame sent too early");
+  NS_TEST_ASSERT_MSG_LT(tStart,
+                        tEnd + sifs + tolerance,
+                        "Ack in response to the third QoS data frame sent too late");
+  NS_TEST_ASSERT_MSG_EQ(m_txPsdus[24].header.IsAck(), true, "Expected a Normal Ack");
+  NS_TEST_ASSERT_MSG_EQ(m_txPsdus[24].header.GetAddr1(),
+                        DynamicCast<WifiNetDevice>(m_apDevices.Get(0))->GetMac()->GetAddress(),
+                        "Expected a Normal Ack sent to the AP");
+  NS_TEST_ASSERT_MSG_EQ(
+      m_txPsdus[24].header.GetDuration(),
+      RoundDurationId(m_txPsdus[23].header.GetDuration() - sifs - m_txPsdus[24].txDuration),
       "Duration/ID of the Ack must be derived from that of the previous frame");
 
   // there is no time remaining for sending a CF-End frame. This is verified by checking
   // that 25 frames are transmitted (done at the beginning of this method)
 
   // 3 DL packets (without RTS/CTS), 1 UL packet and 3 DL packets (with RTS/CTS)
-  NS_TEST_ASSERT_MSG_EQ (m_received, 7, "Unexpected number of packets received");
+  NS_TEST_ASSERT_MSG_EQ(m_received, 7, "Unexpected number of packets received");
 }
 
 /**
@@ -849,14 +830,14 @@ WifiTxopTest::CheckResults (void)
 class WifiTxopTestSuite : public TestSuite
 {
 public:
-  WifiTxopTestSuite ();
+  WifiTxopTestSuite();
 };
 
-WifiTxopTestSuite::WifiTxopTestSuite ()
-    : TestSuite ("wifi-txop", UNIT)
+WifiTxopTestSuite::WifiTxopTestSuite()
+    : TestSuite("wifi-txop", UNIT)
 {
-  AddTestCase (new WifiTxopTest (true), TestCase::QUICK);
-  AddTestCase (new WifiTxopTest (false), TestCase::QUICK);
+  AddTestCase(new WifiTxopTest(true), TestCase::QUICK);
+  AddTestCase(new WifiTxopTest(false), TestCase::QUICK);
 }
 
 static WifiTxopTestSuite g_wifiTxopTestSuite; ///< the test suite

@@ -50,126 +50,124 @@
 namespace ns3
 {
 
-NS_LOG_COMPONENT_DEFINE ("TapBridge");
+NS_LOG_COMPONENT_DEFINE("TapBridge");
 
-FdReader::Data
-TapBridgeFdReader::DoRead (void)
+FdReader::Data TapBridgeFdReader::DoRead(void)
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
 
   uint32_t bufferSize = 65536;
-  uint8_t* buf = (uint8_t*)std::malloc (bufferSize);
-  NS_ABORT_MSG_IF (buf == 0, "malloc() failed");
+  uint8_t* buf = (uint8_t*)std::malloc(bufferSize);
+  NS_ABORT_MSG_IF(buf == 0, "malloc() failed");
 
-  NS_LOG_LOGIC ("Calling read on tap device fd " << m_fd);
-  ssize_t len = read (m_fd, buf, bufferSize);
+  NS_LOG_LOGIC("Calling read on tap device fd " << m_fd);
+  ssize_t len = read(m_fd, buf, bufferSize);
   if (len <= 0)
-    {
-      NS_LOG_INFO ("TapBridgeFdReader::DoRead(): done");
-      std::free (buf);
-      buf = 0;
-      len = 0;
-    }
+  {
+    NS_LOG_INFO("TapBridgeFdReader::DoRead(): done");
+    std::free(buf);
+    buf = 0;
+    len = 0;
+  }
 
-  return FdReader::Data (buf, len);
+  return FdReader::Data(buf, len);
 }
 
 #define TAP_MAGIC 95549
 
-NS_OBJECT_ENSURE_REGISTERED (TapBridge);
+NS_OBJECT_ENSURE_REGISTERED(TapBridge);
 
-TypeId
-TapBridge::GetTypeId (void)
+TypeId TapBridge::GetTypeId(void)
 {
-  static TypeId tid
-      = TypeId ("ns3::TapBridge")
-            .SetParent<NetDevice> ()
-            .SetGroupName ("TapBridge")
-            .AddConstructor<TapBridge> ()
-            .AddAttribute ("Mtu",
-                           "The MAC-level Maximum Transmission Unit",
-                           UintegerValue (0),
-                           MakeUintegerAccessor (&TapBridge::SetMtu, &TapBridge::GetMtu),
-                           MakeUintegerChecker<uint16_t> ())
-            .AddAttribute ("DeviceName",
-                           "The name of the tap device to create.",
-                           StringValue (""),
-                           MakeStringAccessor (&TapBridge::m_tapDeviceName),
-                           MakeStringChecker ())
-            .AddAttribute ("Gateway",
-                           "The IP address of the default gateway to assign to the host machine, "
-                           "when in ConfigureLocal mode.",
-                           Ipv4AddressValue ("255.255.255.255"),
-                           MakeIpv4AddressAccessor (&TapBridge::m_tapGateway),
-                           MakeIpv4AddressChecker ())
-            .AddAttribute (
-                "IpAddress",
-                "The IP address to assign to the tap device, when in ConfigureLocal mode.  "
-                "This address will override the discovered IP address of the simulated device.",
-                Ipv4AddressValue ("255.255.255.255"),
-                MakeIpv4AddressAccessor (&TapBridge::m_tapIp),
-                MakeIpv4AddressChecker ())
-            .AddAttribute (
-                "MacAddress",
-                "The MAC address to assign to the tap device, when in ConfigureLocal mode.  "
-                "This address will override the discovered MAC address of the simulated device.",
-                Mac48AddressValue (Mac48Address ("ff:ff:ff:ff:ff:ff")),
-                MakeMac48AddressAccessor (&TapBridge::m_tapMac),
-                MakeMac48AddressChecker ())
-            .AddAttribute (
-                "Netmask",
-                "The network mask to assign to the tap device, when in ConfigureLocal mode.  "
-                "This address will override the discovered MAC address of the simulated device.",
-                Ipv4MaskValue ("255.255.255.255"),
-                MakeIpv4MaskAccessor (&TapBridge::m_tapNetmask),
-                MakeIpv4MaskChecker ())
-            .AddAttribute ("Start",
-                           "The simulation time at which to spin up the tap device read thread.",
-                           TimeValue (Seconds (0.)),
-                           MakeTimeAccessor (&TapBridge::m_tStart),
-                           MakeTimeChecker ())
-            .AddAttribute ("Stop",
-                           "The simulation time at which to tear down the tap device read thread.",
-                           TimeValue (Seconds (0.)),
-                           MakeTimeAccessor (&TapBridge::m_tStop),
-                           MakeTimeChecker ())
-            .AddAttribute ("Mode",
-                           "The operating and configuration mode to use.",
-                           EnumValue (USE_LOCAL),
-                           MakeEnumAccessor (&TapBridge::SetMode),
-                           MakeEnumChecker (CONFIGURE_LOCAL,
-                                            "ConfigureLocal",
-                                            USE_LOCAL,
-                                            "UseLocal",
-                                            USE_BRIDGE,
-                                            "UseBridge"))
-            .AddAttribute ("Verbose",
-                           "Enable verbose output from tap-creator child process",
-                           BooleanValue (false),
-                           MakeBooleanAccessor (&TapBridge::m_verbose),
-                           MakeBooleanChecker ());
+  static TypeId tid =
+      TypeId("ns3::TapBridge")
+          .SetParent<NetDevice>()
+          .SetGroupName("TapBridge")
+          .AddConstructor<TapBridge>()
+          .AddAttribute("Mtu",
+                        "The MAC-level Maximum Transmission Unit",
+                        UintegerValue(0),
+                        MakeUintegerAccessor(&TapBridge::SetMtu, &TapBridge::GetMtu),
+                        MakeUintegerChecker<uint16_t>())
+          .AddAttribute("DeviceName",
+                        "The name of the tap device to create.",
+                        StringValue(""),
+                        MakeStringAccessor(&TapBridge::m_tapDeviceName),
+                        MakeStringChecker())
+          .AddAttribute("Gateway",
+                        "The IP address of the default gateway to assign to the host machine, "
+                        "when in ConfigureLocal mode.",
+                        Ipv4AddressValue("255.255.255.255"),
+                        MakeIpv4AddressAccessor(&TapBridge::m_tapGateway),
+                        MakeIpv4AddressChecker())
+          .AddAttribute(
+              "IpAddress",
+              "The IP address to assign to the tap device, when in ConfigureLocal mode.  "
+              "This address will override the discovered IP address of the simulated device.",
+              Ipv4AddressValue("255.255.255.255"),
+              MakeIpv4AddressAccessor(&TapBridge::m_tapIp),
+              MakeIpv4AddressChecker())
+          .AddAttribute(
+              "MacAddress",
+              "The MAC address to assign to the tap device, when in ConfigureLocal mode.  "
+              "This address will override the discovered MAC address of the simulated device.",
+              Mac48AddressValue(Mac48Address("ff:ff:ff:ff:ff:ff")),
+              MakeMac48AddressAccessor(&TapBridge::m_tapMac),
+              MakeMac48AddressChecker())
+          .AddAttribute(
+              "Netmask",
+              "The network mask to assign to the tap device, when in ConfigureLocal mode.  "
+              "This address will override the discovered MAC address of the simulated device.",
+              Ipv4MaskValue("255.255.255.255"),
+              MakeIpv4MaskAccessor(&TapBridge::m_tapNetmask),
+              MakeIpv4MaskChecker())
+          .AddAttribute("Start",
+                        "The simulation time at which to spin up the tap device read thread.",
+                        TimeValue(Seconds(0.)),
+                        MakeTimeAccessor(&TapBridge::m_tStart),
+                        MakeTimeChecker())
+          .AddAttribute("Stop",
+                        "The simulation time at which to tear down the tap device read thread.",
+                        TimeValue(Seconds(0.)),
+                        MakeTimeAccessor(&TapBridge::m_tStop),
+                        MakeTimeChecker())
+          .AddAttribute("Mode",
+                        "The operating and configuration mode to use.",
+                        EnumValue(USE_LOCAL),
+                        MakeEnumAccessor(&TapBridge::SetMode),
+                        MakeEnumChecker(CONFIGURE_LOCAL,
+                                        "ConfigureLocal",
+                                        USE_LOCAL,
+                                        "UseLocal",
+                                        USE_BRIDGE,
+                                        "UseBridge"))
+          .AddAttribute("Verbose",
+                        "Enable verbose output from tap-creator child process",
+                        BooleanValue(false),
+                        MakeBooleanAccessor(&TapBridge::m_verbose),
+                        MakeBooleanChecker());
   return tid;
 }
 
-TapBridge::TapBridge ()
-    : m_node (0),
-      m_ifIndex (0),
-      m_sock (-1),
-      m_startEvent (),
-      m_stopEvent (),
-      m_fdReader (0),
-      m_ns3AddressRewritten (false)
+TapBridge::TapBridge()
+    : m_node(0),
+      m_ifIndex(0),
+      m_sock(-1),
+      m_startEvent(),
+      m_stopEvent(),
+      m_fdReader(0),
+      m_ns3AddressRewritten(false)
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
   m_packetBuffer = new uint8_t[65536];
-  Start (m_tStart);
+  Start(m_tStart);
 }
 
-TapBridge::~TapBridge ()
+TapBridge::~TapBridge()
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
 
-  StopTapDevice ();
+  StopTapDevice();
 
   delete[] m_packetBuffer;
   m_packetBuffer = 0;
@@ -177,42 +175,38 @@ TapBridge::~TapBridge ()
   m_bridgedDevice = 0;
 }
 
-void
-TapBridge::DoDispose ()
+void TapBridge::DoDispose()
 {
-  NS_LOG_FUNCTION (this);
-  NetDevice::DoDispose ();
+  NS_LOG_FUNCTION(this);
+  NetDevice::DoDispose();
 }
 
-void
-TapBridge::Start (Time tStart)
+void TapBridge::Start(Time tStart)
 {
-  NS_LOG_FUNCTION (this << tStart);
+  NS_LOG_FUNCTION(this << tStart);
 
   //
   // Cancel any pending start event and schedule a new one at some relative time in the future.
   //
-  Simulator::Cancel (m_startEvent);
-  m_startEvent = Simulator::Schedule (tStart, &TapBridge::StartTapDevice, this);
+  Simulator::Cancel(m_startEvent);
+  m_startEvent = Simulator::Schedule(tStart, &TapBridge::StartTapDevice, this);
 }
 
-void
-TapBridge::Stop (Time tStop)
+void TapBridge::Stop(Time tStop)
 {
-  NS_LOG_FUNCTION (this << tStop);
+  NS_LOG_FUNCTION(this << tStop);
   //
   // Cancel any pending stop event and schedule a new one at some relative time in the future.
   //
-  Simulator::Cancel (m_stopEvent);
-  m_startEvent = Simulator::Schedule (tStop, &TapBridge::StopTapDevice, this);
+  Simulator::Cancel(m_stopEvent);
+  m_startEvent = Simulator::Schedule(tStop, &TapBridge::StopTapDevice, this);
 }
 
-void
-TapBridge::StartTapDevice (void)
+void TapBridge::StartTapDevice(void)
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
 
-  NS_ABORT_MSG_IF (m_sock != -1, "TapBridge::StartTapDevice(): Tap is already started");
+  NS_ABORT_MSG_IF(m_sock != -1, "TapBridge::StartTapDevice(): Tap is already started");
 
   //
   // A similar story exists for the node ID.  We can't just naively do a
@@ -220,12 +214,12 @@ TapBridge::StartTapDevice (void)
   // is reference counted.  We need to stash away the node ID for use in the
   // read thread.
   //
-  m_nodeId = GetNode ()->GetId ();
+  m_nodeId = GetNode()->GetId();
 
   //
   // Spin up the tap bridge and start receiving packets.
   //
-  NS_LOG_LOGIC ("Creating tap device");
+  NS_LOG_LOGIC("Creating tap device");
 
   //
   // Call out to a separate process running as suid root in order to get the
@@ -234,43 +228,41 @@ TapBridge::StartTapDevice (void)
   // waiting for us in m_sock that we can use to talk to the newly created
   // tap device.
   //
-  CreateTap ();
+  CreateTap();
 
   // Declare the link up
-  NotifyLinkUp ();
+  NotifyLinkUp();
 
   //
   // Now spin up a read thread to read packets from the tap device.
   //
-  NS_ABORT_MSG_IF (m_fdReader, "TapBridge::StartTapDevice(): Receive thread is already running");
-  NS_LOG_LOGIC ("Spinning up read thread");
+  NS_ABORT_MSG_IF(m_fdReader, "TapBridge::StartTapDevice(): Receive thread is already running");
+  NS_LOG_LOGIC("Spinning up read thread");
 
-  m_fdReader = Create<TapBridgeFdReader> ();
-  m_fdReader->Start (m_sock, MakeCallback (&TapBridge::ReadCallback, this));
+  m_fdReader = Create<TapBridgeFdReader>();
+  m_fdReader->Start(m_sock, MakeCallback(&TapBridge::ReadCallback, this));
 }
 
-void
-TapBridge::StopTapDevice (void)
+void TapBridge::StopTapDevice(void)
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
 
   if (m_fdReader)
-    {
-      m_fdReader->Stop ();
-      m_fdReader = 0;
-    }
+  {
+    m_fdReader->Stop();
+    m_fdReader = 0;
+  }
 
   if (m_sock != -1)
-    {
-      close (m_sock);
-      m_sock = -1;
-    }
+  {
+    close(m_sock);
+    m_sock = -1;
+  }
 }
 
-void
-TapBridge::CreateTap (void)
+void TapBridge::CreateTap(void)
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
 
   //
   // The TapBridge has three distinct operating modes.  At this point, the
@@ -322,23 +314,23 @@ TapBridge::CreateTap (void)
   // a socket to talk to it with.  So we create a local interprocess (Unix)
   // socket for that purpose.
   //
-  int sock = socket (PF_UNIX, SOCK_DGRAM, 0);
-  NS_ABORT_MSG_IF (
+  int sock = socket(PF_UNIX, SOCK_DGRAM, 0);
+  NS_ABORT_MSG_IF(
       sock == -1,
-      "TapBridge::CreateTap(): Unix socket creation error, errno = " << std::strerror (errno));
+      "TapBridge::CreateTap(): Unix socket creation error, errno = " << std::strerror(errno));
 
   //
   // Bind to that socket and let the kernel allocate an endpoint
   //
   struct sockaddr_un un;
-  memset (&un, 0, sizeof (un));
+  memset(&un, 0, sizeof(un));
   un.sun_family = AF_UNIX;
-  int status = bind (sock, (struct sockaddr*)&un, sizeof (sa_family_t));
-  NS_ABORT_MSG_IF (status == -1,
-                   "TapBridge::CreateTap(): Could not bind(): errno = " << std::strerror (errno));
-  NS_LOG_INFO ("Created Unix socket");
-  NS_LOG_INFO ("sun_family = " << un.sun_family);
-  NS_LOG_INFO ("sun_path = " << un.sun_path);
+  int status = bind(sock, (struct sockaddr*)&un, sizeof(sa_family_t));
+  NS_ABORT_MSG_IF(status == -1,
+                  "TapBridge::CreateTap(): Could not bind(): errno = " << std::strerror(errno));
+  NS_LOG_INFO("Created Unix socket");
+  NS_LOG_INFO("sun_family = " << un.sun_family);
+  NS_LOG_INFO("sun_path = " << un.sun_path);
 
   //
   // We have a socket here, but we want to get it there -- to the program we're
@@ -346,17 +338,17 @@ TapBridge::CreateTap (void)
   // resulting address information as a string, and then send the string to the
   // program as an argument.  So we need to get the sock name.
   //
-  socklen_t len = sizeof (un);
-  status = getsockname (sock, (struct sockaddr*)&un, &len);
-  NS_ABORT_MSG_IF (
+  socklen_t len = sizeof(un);
+  status = getsockname(sock, (struct sockaddr*)&un, &len);
+  NS_ABORT_MSG_IF(
       status == -1,
-      "TapBridge::CreateTap(): Could not getsockname(): errno = " << std::strerror (errno));
+      "TapBridge::CreateTap(): Could not getsockname(): errno = " << std::strerror(errno));
 
   //
   // Now encode that socket name (family and path) as a string of hex digits
   //
-  std::string path = TapBufferToString ((uint8_t*)&un, len);
-  NS_LOG_INFO ("Encoded Unix socket as \"" << path << "\"");
+  std::string path = TapBufferToString((uint8_t*)&un, len);
+  NS_LOG_INFO("Encoded Unix socket as \"" << path << "\"");
 
   //
   // Tom Goff reports the possibility of a deadlock when trying to acquire the
@@ -365,358 +357,353 @@ TapBridge::CreateTap (void)
   // Python state (including the GIL).  Originally these next three lines were
   // done after the fork, but were moved here to work around the deadlock.
   //
-  Ptr<NetDevice> nd = GetBridgedNetDevice ();
-  Ptr<Node> n = nd->GetNode ();
-  Ptr<Ipv4> ipv4 = n->GetObject<Ipv4> ();
+  Ptr<NetDevice> nd = GetBridgedNetDevice();
+  Ptr<Node> n = nd->GetNode();
+  Ptr<Ipv4> ipv4 = n->GetObject<Ipv4>();
 
   //
   // Fork and exec the process to create our socket.  If we're us (the parent)
   // we wait for the child (the creator) to complete and read the socket it
   // created and passed back using the ancillary data mechanism.
   //
-  pid_t pid = ::fork ();
+  pid_t pid = ::fork();
   if (pid == 0)
+  {
+    NS_LOG_DEBUG("Child process");
+
+    //
+    // build a command line argument from the encoded endpoint string that
+    // the socket creation process will use to figure out how to respond to
+    // the (now) parent process.  We're going to have to give this program
+    // quite a bit of information.
+    //
+    // -d<device-name> The name of the tap device we want to create;
+    // -g<gateway-address> The IP address to use as the default gateway;
+    // -i<IP-address> The IP address to assign to the new tap device;
+    // -m<MAC-address> The MAC-48 address to assign to the new tap device;
+    // -n<network-mask> The network mask to assign to the new tap device;
+    // -o<operating mode> The operating mode of the bridge (1=ConfigureLocal, 2=UseLocal,
+    // 3=UseBridge) -p<path> the path to the unix socket described above.
+    //
+    // Example tap-creator -dnewdev -g1.2.3.2 -i1.2.3.1 -m08:00:2e:00:01:23 -n255.255.255.0 -o1
+    // -pblah
+    //
+    // We want to get as much of this stuff automagically as possible.
+    //
+    // For CONFIGURE_LOCAL mode only:
+    // <IP-address> is the IP address we are going to set in the newly
+    // created Tap device on the Linux host.  At the point in the simulation
+    // where devices are coming up, we should have all of our IP addresses
+    // assigned.  That means that we can find the IP address to assign to
+    // the new Tap device from the IP address associated with the bridged
+    // net device.
+    //
+
+    bool wantIp = (m_mode == CONFIGURE_LOCAL);
+
+    if (wantIp && (!ipv4) && m_tapIp.IsBroadcast() && m_tapNetmask == Ipv4Mask::GetOnes())
     {
-      NS_LOG_DEBUG ("Child process");
-
-      //
-      // build a command line argument from the encoded endpoint string that
-      // the socket creation process will use to figure out how to respond to
-      // the (now) parent process.  We're going to have to give this program
-      // quite a bit of information.
-      //
-      // -d<device-name> The name of the tap device we want to create;
-      // -g<gateway-address> The IP address to use as the default gateway;
-      // -i<IP-address> The IP address to assign to the new tap device;
-      // -m<MAC-address> The MAC-48 address to assign to the new tap device;
-      // -n<network-mask> The network mask to assign to the new tap device;
-      // -o<operating mode> The operating mode of the bridge (1=ConfigureLocal, 2=UseLocal,
-      // 3=UseBridge) -p<path> the path to the unix socket described above.
-      //
-      // Example tap-creator -dnewdev -g1.2.3.2 -i1.2.3.1 -m08:00:2e:00:01:23 -n255.255.255.0 -o1
-      // -pblah
-      //
-      // We want to get as much of this stuff automagically as possible.
-      //
-      // For CONFIGURE_LOCAL mode only:
-      // <IP-address> is the IP address we are going to set in the newly
-      // created Tap device on the Linux host.  At the point in the simulation
-      // where devices are coming up, we should have all of our IP addresses
-      // assigned.  That means that we can find the IP address to assign to
-      // the new Tap device from the IP address associated with the bridged
-      // net device.
-      //
-
-      bool wantIp = (m_mode == CONFIGURE_LOCAL);
-
-      if (wantIp && (!ipv4) && m_tapIp.IsBroadcast () && m_tapNetmask == Ipv4Mask::GetOnes ())
-        {
-          NS_FATAL_ERROR ("TapBridge::CreateTap(): Tap device IP configuration requested but "
-                          "neither IP address nor IP netmask is provided");
-        }
-
-      // Some stub values to make tap-creator happy
-      Ipv4Address ipv4Address ("255.255.255.255");
-      Ipv4Mask ipv4Mask ("255.255.255.255");
-
-      if (ipv4)
-        {
-          uint32_t index = ipv4->GetInterfaceForDevice (nd);
-          if (ipv4->GetNAddresses (index) > 1)
-            {
-              NS_LOG_WARN (
-                  "Underlying bridged NetDevice has multiple IP addresses; using first one.");
-            }
-          ipv4Address = ipv4->GetAddress (index, 0).GetLocal ();
-
-          //
-          // The net mask is sitting right there next to the ipv4 address.
-          //
-          ipv4Mask = ipv4->GetAddress (index, 0).GetMask ();
-        }
-
-      //
-      // The MAC address should also already be assigned and waiting for us in
-      // the bridged net device.
-      //
-      Address address = nd->GetAddress ();
-      Mac48Address mac48Address = Mac48Address::ConvertFrom (address);
-
-      //
-      // The device-name is something we may want the system to make up in
-      // every case.  We also rely on it being configured via an Attribute
-      // through the helper.  By default, it is set to the empty string
-      // which tells the system to make up a device name such as "tap123".
-      //
-      std::ostringstream ossDeviceName;
-      ossDeviceName << "-d" << m_tapDeviceName;
-
-      //
-      // The gateway-address is something we can't derive, so we rely on it
-      // being configured via an Attribute through the helper.
-      //
-      std::ostringstream ossGateway;
-      ossGateway << "-g" << m_tapGateway;
-
-      //
-      // For flexibility, we do allow a client to override any of the values
-      // above via attributes, so only use our found values if the Attribute
-      // is not equal to its default value (empty string or broadcast address).
-      //
-      std::ostringstream ossIp;
-      if (m_tapIp.IsBroadcast ())
-        {
-          ossIp << "-i" << ipv4Address;
-        }
-      else
-        {
-          ossIp << "-i" << m_tapIp;
-        }
-
-      std::ostringstream ossMac;
-      if (m_tapMac.IsBroadcast ())
-        {
-          ossMac << "-m" << mac48Address;
-        }
-      else
-        {
-          ossMac << "-m" << m_tapMac;
-        }
-
-      std::ostringstream ossNetmask;
-      if (m_tapNetmask == Ipv4Mask::GetOnes ())
-        {
-          ossNetmask << "-n" << ipv4Mask;
-        }
-      else
-        {
-          ossNetmask << "-n" << m_tapNetmask;
-        }
-
-      std::ostringstream ossMode;
-      ossMode << "-o";
-      if (m_mode == CONFIGURE_LOCAL)
-        {
-          ossMode << "1";
-        }
-      else if (m_mode == USE_LOCAL)
-        {
-          ossMode << "2";
-        }
-      else
-        {
-          ossMode << "3";
-        }
-
-      std::ostringstream ossVerbose;
-      if (m_verbose)
-        {
-          ossVerbose << "-v";
-        }
-
-      std::ostringstream ossPath;
-      ossPath << "-p" << path;
-
-      NS_LOG_DEBUG ("Executing: " << TAP_CREATOR << " " << ossDeviceName.str () << " "
-                                  << ossGateway.str () << " " << ossIp.str () << " "
-                                  << ossMac.str () << " " << ossNetmask.str () << " "
-                                  << ossMode.str () << " " << ossPath.str () << " "
-                                  << ossVerbose.str ());
-
-      //
-      // Execute the socket creation process image.
-      //
-      status = ::execlp (TAP_CREATOR,
-                         TAP_CREATOR,                   // argv[0] (filename)
-                         ossDeviceName.str ().c_str (), // argv[1] (-d<device name>)
-                         ossGateway.str ().c_str (),    // argv[2] (-g<gateway>)
-                         ossIp.str ().c_str (),         // argv[3] (-i<IP address>)
-                         ossMac.str ().c_str (),        // argv[4] (-m<MAC address>)
-                         ossNetmask.str ().c_str (),    // argv[5] (-n<net mask>)
-                         ossMode.str ().c_str (),       // argv[6] (-o<operating mode>)
-                         ossPath.str ().c_str (),       // argv[7] (-p<path>)
-                         ossVerbose.str ().c_str (),    // argv[8] (-v)
-                         (char*)NULL);
-
-      //
-      // If the execlp successfully completes, it never returns.  If it returns it failed or the OS
-      // is broken.  In either case, we bail.
-      //
-      NS_FATAL_ERROR ("TapBridge::CreateTap(): Back from execlp(), status = "
-                      << status << " errno = " << ::strerror (errno));
+      NS_FATAL_ERROR("TapBridge::CreateTap(): Tap device IP configuration requested but "
+                     "neither IP address nor IP netmask is provided");
     }
+
+    // Some stub values to make tap-creator happy
+    Ipv4Address ipv4Address("255.255.255.255");
+    Ipv4Mask ipv4Mask("255.255.255.255");
+
+    if (ipv4)
+    {
+      uint32_t index = ipv4->GetInterfaceForDevice(nd);
+      if (ipv4->GetNAddresses(index) > 1)
+      {
+        NS_LOG_WARN("Underlying bridged NetDevice has multiple IP addresses; using first one.");
+      }
+      ipv4Address = ipv4->GetAddress(index, 0).GetLocal();
+
+      //
+      // The net mask is sitting right there next to the ipv4 address.
+      //
+      ipv4Mask = ipv4->GetAddress(index, 0).GetMask();
+    }
+
+    //
+    // The MAC address should also already be assigned and waiting for us in
+    // the bridged net device.
+    //
+    Address address = nd->GetAddress();
+    Mac48Address mac48Address = Mac48Address::ConvertFrom(address);
+
+    //
+    // The device-name is something we may want the system to make up in
+    // every case.  We also rely on it being configured via an Attribute
+    // through the helper.  By default, it is set to the empty string
+    // which tells the system to make up a device name such as "tap123".
+    //
+    std::ostringstream ossDeviceName;
+    ossDeviceName << "-d" << m_tapDeviceName;
+
+    //
+    // The gateway-address is something we can't derive, so we rely on it
+    // being configured via an Attribute through the helper.
+    //
+    std::ostringstream ossGateway;
+    ossGateway << "-g" << m_tapGateway;
+
+    //
+    // For flexibility, we do allow a client to override any of the values
+    // above via attributes, so only use our found values if the Attribute
+    // is not equal to its default value (empty string or broadcast address).
+    //
+    std::ostringstream ossIp;
+    if (m_tapIp.IsBroadcast())
+    {
+      ossIp << "-i" << ipv4Address;
+    }
+    else
+    {
+      ossIp << "-i" << m_tapIp;
+    }
+
+    std::ostringstream ossMac;
+    if (m_tapMac.IsBroadcast())
+    {
+      ossMac << "-m" << mac48Address;
+    }
+    else
+    {
+      ossMac << "-m" << m_tapMac;
+    }
+
+    std::ostringstream ossNetmask;
+    if (m_tapNetmask == Ipv4Mask::GetOnes())
+    {
+      ossNetmask << "-n" << ipv4Mask;
+    }
+    else
+    {
+      ossNetmask << "-n" << m_tapNetmask;
+    }
+
+    std::ostringstream ossMode;
+    ossMode << "-o";
+    if (m_mode == CONFIGURE_LOCAL)
+    {
+      ossMode << "1";
+    }
+    else if (m_mode == USE_LOCAL)
+    {
+      ossMode << "2";
+    }
+    else
+    {
+      ossMode << "3";
+    }
+
+    std::ostringstream ossVerbose;
+    if (m_verbose)
+    {
+      ossVerbose << "-v";
+    }
+
+    std::ostringstream ossPath;
+    ossPath << "-p" << path;
+
+    NS_LOG_DEBUG("Executing: " << TAP_CREATOR << " " << ossDeviceName.str() << " "
+                               << ossGateway.str() << " " << ossIp.str() << " " << ossMac.str()
+                               << " " << ossNetmask.str() << " " << ossMode.str() << " "
+                               << ossPath.str() << " " << ossVerbose.str());
+
+    //
+    // Execute the socket creation process image.
+    //
+    status = ::execlp(TAP_CREATOR,
+                      TAP_CREATOR,                 // argv[0] (filename)
+                      ossDeviceName.str().c_str(), // argv[1] (-d<device name>)
+                      ossGateway.str().c_str(),    // argv[2] (-g<gateway>)
+                      ossIp.str().c_str(),         // argv[3] (-i<IP address>)
+                      ossMac.str().c_str(),        // argv[4] (-m<MAC address>)
+                      ossNetmask.str().c_str(),    // argv[5] (-n<net mask>)
+                      ossMode.str().c_str(),       // argv[6] (-o<operating mode>)
+                      ossPath.str().c_str(),       // argv[7] (-p<path>)
+                      ossVerbose.str().c_str(),    // argv[8] (-v)
+                      (char*)NULL);
+
+    //
+    // If the execlp successfully completes, it never returns.  If it returns it failed or the OS
+    // is broken.  In either case, we bail.
+    //
+    NS_FATAL_ERROR("TapBridge::CreateTap(): Back from execlp(), status = " << status << " errno = "
+                                                                           << ::strerror(errno));
+  }
   else
+  {
+    NS_LOG_DEBUG("Parent process");
+    //
+    // We're the process running the emu net device.  We need to wait for the
+    // socket creator process to finish its job.
+    //
+    int st;
+    pid_t waited = waitpid(pid, &st, 0);
+    NS_ABORT_MSG_IF(waited == -1,
+                    "TapBridge::CreateTap(): waitpid() fails, errno = " << std::strerror(errno));
+    NS_ASSERT_MSG(pid == waited, "TapBridge::CreateTap(): pid mismatch");
+
+    //
+    // Check to see if the socket creator exited normally and then take a
+    // look at the exit code.  If it bailed, so should we.  If it didn't
+    // even exit normally, we bail too.
+    //
+    if (WIFEXITED(st))
     {
-      NS_LOG_DEBUG ("Parent process");
-      //
-      // We're the process running the emu net device.  We need to wait for the
-      // socket creator process to finish its job.
-      //
-      int st;
-      pid_t waited = waitpid (pid, &st, 0);
-      NS_ABORT_MSG_IF (
-          waited == -1,
-          "TapBridge::CreateTap(): waitpid() fails, errno = " << std::strerror (errno));
-      NS_ASSERT_MSG (pid == waited, "TapBridge::CreateTap(): pid mismatch");
-
-      //
-      // Check to see if the socket creator exited normally and then take a
-      // look at the exit code.  If it bailed, so should we.  If it didn't
-      // even exit normally, we bail too.
-      //
-      if (WIFEXITED (st))
-        {
-          int exitStatus = WEXITSTATUS (st);
-          NS_ABORT_MSG_IF (exitStatus != 0,
-                           "TapBridge::CreateTap(): socket creator exited normally with status "
-                               << exitStatus);
-        }
-      else if (WIFSIGNALED (st))
-        {
-          NS_FATAL_ERROR ("TapBridge::CreateTap(): socket creator exited with signal "
-                          << WTERMSIG (st));
-        }
-      else
-        {
-          NS_FATAL_ERROR ("TapBridge::CreateTap(): socket creator exited abnormally");
-        }
-
-      //
-      // At this point, the socket creator has run successfully and should
-      // have created our tap device, initialized it with the information we
-      // passed and sent it back to the socket address we provided.  A socket
-      // (fd) we can use to talk to this tap device should be waiting on the
-      // Unix socket we set up to receive information back from the creator
-      // program.  We've got to do a bunch of grunt work to get at it, though.
-      //
-      // The struct iovec below is part of a scatter-gather list.  It describes a
-      // buffer.  In this case, it describes a buffer (an integer) that will
-      // get the data that comes back from the socket creator process.  It will
-      // be a magic number that we use as a consistency/sanity check.
-      //
-      struct iovec iov;
-      uint32_t magic;
-      iov.iov_base = &magic;
-      iov.iov_len = sizeof (magic);
-
-      //
-      // The CMSG macros you'll see below are used to create and access control
-      // messages (which is another name for ancillary data).  The ancillary
-      // data is made up of pairs of struct cmsghdr structures and associated
-      // data arrays.
-      //
-      // First, we're going to allocate a buffer on the stack to receive our
-      // data array (that contains the socket).  Sometimes you'll see this called
-      // an "ancillary element" but the msghdr uses the control message termimology
-      // so we call it "control."
-      //
-      size_t msg_size = sizeof (int);
-      char control[CMSG_SPACE (msg_size)];
-
-      //
-      // There is a msghdr that is used to minimize the number of parameters
-      // passed to recvmsg (which we will use to receive our ancillary data).
-      // This structure uses terminology corresponding to control messages, so
-      // you'll see msg_control, which is the pointer to the ancillary data and
-      // controllen which is the size of the ancillary data array.
-      //
-      // So, initialize the message header that describes the ancillary/control
-      // data we expect to receive and point it to buffer.
-      //
-      struct msghdr msg;
-      msg.msg_name = 0;
-      msg.msg_namelen = 0;
-      msg.msg_iov = &iov;
-      msg.msg_iovlen = 1;
-      msg.msg_control = control;
-      msg.msg_controllen = sizeof (control);
-      msg.msg_flags = 0;
-
-      //
-      // Now we can actually receive the interesting bits from the tap
-      // creator process.  Lots of pain to get four bytes.
-      //
-      ssize_t bytesRead = recvmsg (sock, &msg, 0);
-      NS_ABORT_MSG_IF (bytesRead != sizeof (int),
-                       "TapBridge::CreateTap(): Wrong byte count from socket creator");
-
-      //
-      // There may be a number of message headers/ancillary data arrays coming in.
-      // Let's look for the one with a type SCM_RIGHTS which indicates it's the
-      // one we're interested in.
-      //
-      struct cmsghdr* cmsg;
-      for (cmsg = CMSG_FIRSTHDR (&msg); cmsg != NULL; cmsg = CMSG_NXTHDR (&msg, cmsg))
-        {
-          if (cmsg->cmsg_level == SOL_SOCKET && cmsg->cmsg_type == SCM_RIGHTS)
-            {
-              //
-              // This is the type of message we want.  Check to see if the magic
-              // number is correct and then pull out the socket we care about if
-              // it matches
-              //
-              if (magic == TAP_MAGIC)
-                {
-                  NS_LOG_INFO ("Got SCM_RIGHTS with correct magic " << magic);
-                  int* rawSocket = (int*)CMSG_DATA (cmsg);
-                  NS_LOG_INFO ("Got the socket from the socket creator = " << *rawSocket);
-                  m_sock = *rawSocket;
-                  break;
-                }
-              else
-                {
-                  NS_LOG_INFO ("Got SCM_RIGHTS, but with bad magic " << magic);
-                }
-            }
-        }
-      if (cmsg == NULL)
-        {
-          NS_FATAL_ERROR ("Did not get the raw socket from the socket creator");
-        }
-
-      if (m_mode == USE_BRIDGE)
-        {
-          //
-          // Set the ns-3 device's mac address to the overlying container's
-          // mac address
-          //
-          struct ifreq s;
-          memset (&s, 0, sizeof (struct ifreq));
-          strncpy (s.ifr_name, m_tapDeviceName.c_str (), IFNAMSIZ - 1);
-
-          NS_LOG_INFO ("Trying to get MacAddr of " << m_tapDeviceName);
-          int ioctlResult = ioctl (sock, SIOCGIFHWADDR, &s);
-          if (ioctlResult == 0)
-            {
-              Mac48Address learnedMac;
-              learnedMac.CopyFrom ((uint8_t*)s.ifr_hwaddr.sa_data);
-              NS_LOG_INFO ("Learned Tap device MacAddr is "
-                           << learnedMac << ": setting ns-3 device to use this address");
-              m_bridgedDevice->SetAddress (learnedMac);
-              m_ns3AddressRewritten = true;
-            }
-
-          if (!m_ns3AddressRewritten)
-            {
-              NS_LOG_INFO ("Cannot get MacAddr of Tap device: "
-                           << m_tapDeviceName
-                           << " while in USE_LOCAL/USE_BRIDGE mode: " << std::strerror (errno));
-              NS_LOG_INFO ("Underlying ns-3 device will continue to use default address, what can "
-                           "lead to connectivity errors");
-            }
-        }
+      int exitStatus = WEXITSTATUS(st);
+      NS_ABORT_MSG_IF(exitStatus != 0,
+                      "TapBridge::CreateTap(): socket creator exited normally with status "
+                          << exitStatus);
+    }
+    else if (WIFSIGNALED(st))
+    {
+      NS_FATAL_ERROR("TapBridge::CreateTap(): socket creator exited with signal " << WTERMSIG(st));
+    }
+    else
+    {
+      NS_FATAL_ERROR("TapBridge::CreateTap(): socket creator exited abnormally");
     }
 
-  close (sock);
+    //
+    // At this point, the socket creator has run successfully and should
+    // have created our tap device, initialized it with the information we
+    // passed and sent it back to the socket address we provided.  A socket
+    // (fd) we can use to talk to this tap device should be waiting on the
+    // Unix socket we set up to receive information back from the creator
+    // program.  We've got to do a bunch of grunt work to get at it, though.
+    //
+    // The struct iovec below is part of a scatter-gather list.  It describes a
+    // buffer.  In this case, it describes a buffer (an integer) that will
+    // get the data that comes back from the socket creator process.  It will
+    // be a magic number that we use as a consistency/sanity check.
+    //
+    struct iovec iov;
+    uint32_t magic;
+    iov.iov_base = &magic;
+    iov.iov_len = sizeof(magic);
+
+    //
+    // The CMSG macros you'll see below are used to create and access control
+    // messages (which is another name for ancillary data).  The ancillary
+    // data is made up of pairs of struct cmsghdr structures and associated
+    // data arrays.
+    //
+    // First, we're going to allocate a buffer on the stack to receive our
+    // data array (that contains the socket).  Sometimes you'll see this called
+    // an "ancillary element" but the msghdr uses the control message termimology
+    // so we call it "control."
+    //
+    size_t msg_size = sizeof(int);
+    char control[CMSG_SPACE(msg_size)];
+
+    //
+    // There is a msghdr that is used to minimize the number of parameters
+    // passed to recvmsg (which we will use to receive our ancillary data).
+    // This structure uses terminology corresponding to control messages, so
+    // you'll see msg_control, which is the pointer to the ancillary data and
+    // controllen which is the size of the ancillary data array.
+    //
+    // So, initialize the message header that describes the ancillary/control
+    // data we expect to receive and point it to buffer.
+    //
+    struct msghdr msg;
+    msg.msg_name = 0;
+    msg.msg_namelen = 0;
+    msg.msg_iov = &iov;
+    msg.msg_iovlen = 1;
+    msg.msg_control = control;
+    msg.msg_controllen = sizeof(control);
+    msg.msg_flags = 0;
+
+    //
+    // Now we can actually receive the interesting bits from the tap
+    // creator process.  Lots of pain to get four bytes.
+    //
+    ssize_t bytesRead = recvmsg(sock, &msg, 0);
+    NS_ABORT_MSG_IF(bytesRead != sizeof(int),
+                    "TapBridge::CreateTap(): Wrong byte count from socket creator");
+
+    //
+    // There may be a number of message headers/ancillary data arrays coming in.
+    // Let's look for the one with a type SCM_RIGHTS which indicates it's the
+    // one we're interested in.
+    //
+    struct cmsghdr* cmsg;
+    for (cmsg = CMSG_FIRSTHDR(&msg); cmsg != NULL; cmsg = CMSG_NXTHDR(&msg, cmsg))
+    {
+      if (cmsg->cmsg_level == SOL_SOCKET && cmsg->cmsg_type == SCM_RIGHTS)
+      {
+        //
+        // This is the type of message we want.  Check to see if the magic
+        // number is correct and then pull out the socket we care about if
+        // it matches
+        //
+        if (magic == TAP_MAGIC)
+        {
+          NS_LOG_INFO("Got SCM_RIGHTS with correct magic " << magic);
+          int* rawSocket = (int*)CMSG_DATA(cmsg);
+          NS_LOG_INFO("Got the socket from the socket creator = " << *rawSocket);
+          m_sock = *rawSocket;
+          break;
+        }
+        else
+        {
+          NS_LOG_INFO("Got SCM_RIGHTS, but with bad magic " << magic);
+        }
+      }
+    }
+    if (cmsg == NULL)
+    {
+      NS_FATAL_ERROR("Did not get the raw socket from the socket creator");
+    }
+
+    if (m_mode == USE_BRIDGE)
+    {
+      //
+      // Set the ns-3 device's mac address to the overlying container's
+      // mac address
+      //
+      struct ifreq s;
+      memset(&s, 0, sizeof(struct ifreq));
+      strncpy(s.ifr_name, m_tapDeviceName.c_str(), IFNAMSIZ - 1);
+
+      NS_LOG_INFO("Trying to get MacAddr of " << m_tapDeviceName);
+      int ioctlResult = ioctl(sock, SIOCGIFHWADDR, &s);
+      if (ioctlResult == 0)
+      {
+        Mac48Address learnedMac;
+        learnedMac.CopyFrom((uint8_t*)s.ifr_hwaddr.sa_data);
+        NS_LOG_INFO("Learned Tap device MacAddr is "
+                    << learnedMac << ": setting ns-3 device to use this address");
+        m_bridgedDevice->SetAddress(learnedMac);
+        m_ns3AddressRewritten = true;
+      }
+
+      if (!m_ns3AddressRewritten)
+      {
+        NS_LOG_INFO("Cannot get MacAddr of Tap device: " << m_tapDeviceName
+                                                         << " while in USE_LOCAL/USE_BRIDGE mode: "
+                                                         << std::strerror(errno));
+        NS_LOG_INFO("Underlying ns-3 device will continue to use default address, what can "
+                    "lead to connectivity errors");
+      }
+    }
+  }
+
+  close(sock);
 }
 
-void
-TapBridge::ReadCallback (uint8_t* buf, ssize_t len)
+void TapBridge::ReadCallback(uint8_t* buf, ssize_t len)
 {
-  NS_LOG_FUNCTION (this << buf << len);
+  NS_LOG_FUNCTION(this << buf << len);
 
-  NS_ASSERT_MSG (buf != 0, "invalid buf argument");
-  NS_ASSERT_MSG (len > 0, "invalid len argument");
+  NS_ASSERT_MSG(buf != 0, "invalid buf argument");
+  NS_ASSERT_MSG(len > 0, "invalid len argument");
 
   //
   // It's important to remember that we're in a completely different thread
@@ -730,17 +717,16 @@ TapBridge::ReadCallback (uint8_t* buf, ssize_t len)
   // into the ns-3 context thread where it will create the packet.
   //
 
-  NS_LOG_INFO ("TapBridge::ReadCallback(): Received packet on node " << m_nodeId);
-  NS_LOG_INFO ("TapBridge::ReadCallback(): Scheduling handler");
-  Simulator::ScheduleWithContext (m_nodeId,
-                                  Seconds (0.0),
-                                  MakeEvent (&TapBridge::ForwardToBridgedDevice, this, buf, len));
+  NS_LOG_INFO("TapBridge::ReadCallback(): Received packet on node " << m_nodeId);
+  NS_LOG_INFO("TapBridge::ReadCallback(): Scheduling handler");
+  Simulator::ScheduleWithContext(m_nodeId,
+                                 Seconds(0.0),
+                                 MakeEvent(&TapBridge::ForwardToBridgedDevice, this, buf, len));
 }
 
-void
-TapBridge::ForwardToBridgedDevice (uint8_t* buf, ssize_t len)
+void TapBridge::ForwardToBridgedDevice(uint8_t* buf, ssize_t len)
 {
-  NS_LOG_FUNCTION (this << buf << len);
+  NS_LOG_FUNCTION(this << buf << len);
 
   //
   // There are three operating modes for the TapBridge
@@ -769,8 +755,8 @@ TapBridge::ForwardToBridgedDevice (uint8_t* buf, ssize_t len)
   // First, create a packet out of the byte buffer we received and free that
   // buffer.
   //
-  Ptr<Packet> packet = Create<Packet> (reinterpret_cast<const uint8_t*> (buf), len);
-  std::free (buf);
+  Ptr<Packet> packet = Create<Packet>(reinterpret_cast<const uint8_t*>(buf), len);
+  std::free(buf);
   buf = 0;
 
   //
@@ -782,47 +768,47 @@ TapBridge::ForwardToBridgedDevice (uint8_t* buf, ssize_t len)
   Address src, dst;
   uint16_t type;
 
-  NS_LOG_LOGIC ("Received packet from tap device");
+  NS_LOG_LOGIC("Received packet from tap device");
 
-  Ptr<Packet> p = Filter (packet, &src, &dst, &type);
+  Ptr<Packet> p = Filter(packet, &src, &dst, &type);
   if (!p)
-    {
-      NS_LOG_LOGIC (
-          "TapBridge::ForwardToBridgedDevice:  Discarding packet as unfit for ns-3 consumption");
-      return;
-    }
+  {
+    NS_LOG_LOGIC(
+        "TapBridge::ForwardToBridgedDevice:  Discarding packet as unfit for ns-3 consumption");
+    return;
+  }
 
-  NS_LOG_LOGIC ("Pkt source is " << src);
-  NS_LOG_LOGIC ("Pkt destination is " << dst);
-  NS_LOG_LOGIC ("Pkt LengthType is " << type);
+  NS_LOG_LOGIC("Pkt source is " << src);
+  NS_LOG_LOGIC("Pkt destination is " << dst);
+  NS_LOG_LOGIC("Pkt LengthType is " << type);
   if (m_mode == USE_LOCAL)
+  {
+    //
+    // Packets we are going to forward should not be from a broadcast src
+    //
+    NS_ASSERT_MSG(Mac48Address::ConvertFrom(src) != Mac48Address("ff:ff:ff:ff:ff:ff"),
+                  "TapBridge::ForwardToBridgedDevice:  Source addr is broadcast");
+    if (m_ns3AddressRewritten == false)
     {
       //
-      // Packets we are going to forward should not be from a broadcast src
+      // Set the ns-3 device's mac address to the overlying container's
+      // mac address
       //
-      NS_ASSERT_MSG (Mac48Address::ConvertFrom (src) != Mac48Address ("ff:ff:ff:ff:ff:ff"),
-                     "TapBridge::ForwardToBridgedDevice:  Source addr is broadcast");
-      if (m_ns3AddressRewritten == false)
-        {
-          //
-          // Set the ns-3 device's mac address to the overlying container's
-          // mac address
-          //
-          Mac48Address learnedMac = Mac48Address::ConvertFrom (src);
-          NS_LOG_LOGIC ("Learned MacAddr is " << learnedMac
-                                              << ": setting ns-3 device to use this address");
-          m_bridgedDevice->SetAddress (Mac48Address::ConvertFrom (learnedMac));
-          m_ns3AddressRewritten = true;
-        }
-      //
-      // If we are operating in USE_LOCAL mode, we may be attached to an ns-3
-      // device that does not support bridging (SupportsSendFrom returns false).
-      // But, since the mac addresses are now aligned, we can call Send()
-      //
-      NS_LOG_LOGIC ("Forwarding packet to ns-3 device via Send()");
-      m_bridgedDevice->Send (packet, dst, type);
-      return;
+      Mac48Address learnedMac = Mac48Address::ConvertFrom(src);
+      NS_LOG_LOGIC("Learned MacAddr is " << learnedMac
+                                         << ": setting ns-3 device to use this address");
+      m_bridgedDevice->SetAddress(Mac48Address::ConvertFrom(learnedMac));
+      m_ns3AddressRewritten = true;
     }
+    //
+    // If we are operating in USE_LOCAL mode, we may be attached to an ns-3
+    // device that does not support bridging (SupportsSendFrom returns false).
+    // But, since the mac addresses are now aligned, we can call Send()
+    //
+    NS_LOG_LOGIC("Forwarding packet to ns-3 device via Send()");
+    m_bridgedDevice->Send(packet, dst, type);
+    return;
+  }
 
   //
   // If we are operating in USE_BRIDGE mode, we have the
@@ -853,24 +839,22 @@ TapBridge::ForwardToBridgedDevice (uint8_t* buf, ssize_t len)
   // the tap device and the ns-3 device have the same MAC address by definition so
   // we can call Send.
   //
-  NS_LOG_LOGIC ("Forwarding packet");
+  NS_LOG_LOGIC("Forwarding packet");
 
   if (m_mode == USE_BRIDGE)
-    {
-      m_bridgedDevice->SendFrom (packet, src, dst, type);
-    }
+  {
+    m_bridgedDevice->SendFrom(packet, src, dst, type);
+  }
   else
-    {
-      NS_ASSERT_MSG (m_mode == CONFIGURE_LOCAL,
-                     "TapBridge::ForwardToBridgedDevice(): Internal error");
-      m_bridgedDevice->Send (packet, dst, type);
-    }
+  {
+    NS_ASSERT_MSG(m_mode == CONFIGURE_LOCAL, "TapBridge::ForwardToBridgedDevice(): Internal error");
+    m_bridgedDevice->Send(packet, dst, type);
+  }
 }
 
-Ptr<Packet>
-TapBridge::Filter (Ptr<Packet> p, Address* src, Address* dst, uint16_t* type)
+Ptr<Packet> TapBridge::Filter(Ptr<Packet> p, Address* src, Address* dst, uint16_t* type)
 {
-  NS_LOG_FUNCTION (this << p);
+  NS_LOG_FUNCTION(this << p);
   uint32_t pktSize;
 
   //
@@ -879,19 +863,19 @@ TapBridge::Filter (Ptr<Packet> p, Address* src, Address* dst, uint16_t* type)
   // enough to hold an EthernetHeader.  If it can't, we signify the packet
   // should be filtered out by returning 0.
   //
-  pktSize = p->GetSize ();
-  EthernetHeader header (false);
-  if (pktSize < header.GetSerializedSize ())
-    {
-      return 0;
-    }
+  pktSize = p->GetSize();
+  EthernetHeader header(false);
+  if (pktSize < header.GetSerializedSize())
+  {
+    return 0;
+  }
 
-  uint32_t headerSize = p->PeekHeader (header);
-  p->RemoveAtStart (headerSize);
+  uint32_t headerSize = p->PeekHeader(header);
+  p->RemoveAtStart(headerSize);
 
-  NS_LOG_LOGIC ("Pkt source is " << header.GetSource ());
-  NS_LOG_LOGIC ("Pkt destination is " << header.GetDestination ());
-  NS_LOG_LOGIC ("Pkt LengthType is " << header.GetLengthType ());
+  NS_LOG_LOGIC("Pkt source is " << header.GetSource());
+  NS_LOG_LOGIC("Pkt destination is " << header.GetDestination());
+  NS_LOG_LOGIC("Pkt LengthType is " << header.GetLengthType());
 
   //
   // If the length/type is less than 1500, it corresponds to a length
@@ -899,27 +883,27 @@ TapBridge::Filter (Ptr<Packet> p, Address* src, Address* dst, uint16_t* type)
   // will also have an 802.2 LLC header.  If greater than 1500, we
   // find the protocol number (Ethernet type) directly.
   //
-  if (header.GetLengthType () <= 1500)
+  if (header.GetLengthType() <= 1500)
+  {
+    *src = header.GetSource();
+    *dst = header.GetDestination();
+
+    pktSize = p->GetSize();
+    LlcSnapHeader llc;
+    if (pktSize < llc.GetSerializedSize())
     {
-      *src = header.GetSource ();
-      *dst = header.GetDestination ();
-
-      pktSize = p->GetSize ();
-      LlcSnapHeader llc;
-      if (pktSize < llc.GetSerializedSize ())
-        {
-          return 0;
-        }
-
-      p->RemoveHeader (llc);
-      *type = llc.GetType ();
+      return 0;
     }
+
+    p->RemoveHeader(llc);
+    *type = llc.GetType();
+  }
   else
-    {
-      *src = header.GetSource ();
-      *dst = header.GetDestination ();
-      *type = header.GetLengthType ();
-    }
+  {
+    *src = header.GetSource();
+    *dst = header.GetDestination();
+    *type = header.GetLengthType();
+  }
 
   //
   // What we give back is a packet without the Ethernet header (nor the
@@ -929,33 +913,31 @@ TapBridge::Filter (Ptr<Packet> p, Address* src, Address* dst, uint16_t* type)
   return p;
 }
 
-Ptr<NetDevice>
-TapBridge::GetBridgedNetDevice (void)
+Ptr<NetDevice> TapBridge::GetBridgedNetDevice(void)
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
   return m_bridgedDevice;
 }
 
-void
-TapBridge::SetBridgedNetDevice (Ptr<NetDevice> bridgedDevice)
+void TapBridge::SetBridgedNetDevice(Ptr<NetDevice> bridgedDevice)
 {
-  NS_LOG_FUNCTION (this << bridgedDevice);
+  NS_LOG_FUNCTION(this << bridgedDevice);
 
-  NS_ASSERT_MSG (m_node, "TapBridge::SetBridgedDevice:  Bridge not installed in a node");
-  NS_ASSERT_MSG (bridgedDevice != this, "TapBridge::SetBridgedDevice:  Cannot bridge to self");
-  NS_ASSERT_MSG (!m_bridgedDevice, "TapBridge::SetBridgedDevice:  Already bridged");
+  NS_ASSERT_MSG(m_node, "TapBridge::SetBridgedDevice:  Bridge not installed in a node");
+  NS_ASSERT_MSG(bridgedDevice != this, "TapBridge::SetBridgedDevice:  Cannot bridge to self");
+  NS_ASSERT_MSG(!m_bridgedDevice, "TapBridge::SetBridgedDevice:  Already bridged");
 
-  if (!Mac48Address::IsMatchingType (bridgedDevice->GetAddress ()))
-    {
-      NS_FATAL_ERROR ("TapBridge::SetBridgedDevice: Device does not support eui 48 addresses: "
-                      "cannot be added to bridge.");
-    }
+  if (!Mac48Address::IsMatchingType(bridgedDevice->GetAddress()))
+  {
+    NS_FATAL_ERROR("TapBridge::SetBridgedDevice: Device does not support eui 48 addresses: "
+                   "cannot be added to bridge.");
+  }
 
-  if (m_mode == USE_BRIDGE && !bridgedDevice->SupportsSendFrom ())
-    {
-      NS_FATAL_ERROR ("TapBridge::SetBridgedDevice: Device does not support SendFrom: cannot be "
-                      "added to bridge.");
-    }
+  if (m_mode == USE_BRIDGE && !bridgedDevice->SupportsSendFrom())
+  {
+    NS_FATAL_ERROR("TapBridge::SetBridgedDevice: Device does not support SendFrom: cannot be "
+                   "added to bridge.");
+  }
 
   //
   // We need to disconnect the bridged device from the internet stack on our
@@ -966,35 +948,33 @@ TapBridge::SetBridgedNetDevice (Ptr<NetDevice> bridgedDevice)
   // N.B This can be undone if someone does a RegisterProtocolHandler later
   // on this node.
   //
-  bridgedDevice->SetReceiveCallback (MakeCallback (&TapBridge::DiscardFromBridgedDevice, this));
-  bridgedDevice->SetPromiscReceiveCallback (
-      MakeCallback (&TapBridge::ReceiveFromBridgedDevice, this));
+  bridgedDevice->SetReceiveCallback(MakeCallback(&TapBridge::DiscardFromBridgedDevice, this));
+  bridgedDevice->SetPromiscReceiveCallback(
+      MakeCallback(&TapBridge::ReceiveFromBridgedDevice, this));
   m_bridgedDevice = bridgedDevice;
 }
 
-bool
-TapBridge::DiscardFromBridgedDevice (Ptr<NetDevice> device,
-                                     Ptr<const Packet> packet,
-                                     uint16_t protocol,
-                                     const Address& src)
+bool TapBridge::DiscardFromBridgedDevice(Ptr<NetDevice> device,
+                                         Ptr<const Packet> packet,
+                                         uint16_t protocol,
+                                         const Address& src)
 {
-  NS_LOG_FUNCTION (this << device << packet << protocol << src);
-  NS_LOG_LOGIC ("Discarding packet stolen from bridged device " << device);
+  NS_LOG_FUNCTION(this << device << packet << protocol << src);
+  NS_LOG_LOGIC("Discarding packet stolen from bridged device " << device);
   return true;
 }
 
-bool
-TapBridge::ReceiveFromBridgedDevice (Ptr<NetDevice> device,
-                                     Ptr<const Packet> packet,
-                                     uint16_t protocol,
-                                     const Address& src,
-                                     const Address& dst,
-                                     PacketType packetType)
+bool TapBridge::ReceiveFromBridgedDevice(Ptr<NetDevice> device,
+                                         Ptr<const Packet> packet,
+                                         uint16_t protocol,
+                                         const Address& src,
+                                         const Address& dst,
+                                         PacketType packetType)
 {
-  NS_LOG_FUNCTION (this << device << packet << protocol << src << dst << packetType);
-  NS_ASSERT_MSG (device == m_bridgedDevice,
-                 "TapBridge::SetBridgedDevice:  Received packet from unexpected device");
-  NS_LOG_DEBUG ("Packet UID is " << packet->GetUid ());
+  NS_LOG_FUNCTION(this << device << packet << protocol << src << dst << packetType);
+  NS_ASSERT_MSG(device == m_bridgedDevice,
+                "TapBridge::SetBridgedDevice:  Received packet from unexpected device");
+  NS_LOG_DEBUG("Packet UID is " << packet->GetUid());
 
   //
   // There are three operating modes for the TapBridge
@@ -1013,179 +993,161 @@ TapBridge::ReceiveFromBridgedDevice (Ptr<NetDevice> device,
   //
 
   if (m_mode == CONFIGURE_LOCAL && packetType == PACKET_OTHERHOST)
-    {
-      //
-      // We hooked the promiscuous mode protocol handler so we could get the
-      // destination address of the actual packet.  This means we will be
-      // getting PACKET_OTHERHOST packets (not broadcast, not multicast, not
-      // unicast to the ns-3 net device, but to some other address).  In
-      // CONFIGURE_LOCAL mode we are not interested in these packets since they
-      // don't refer to the single MAC address shared by the ns-3 device and
-      // the TAP device.  If, however, we are in USE_LOCAL or USE_BRIDGE mode,
-      // we want to act like a bridge and forward these PACKET_OTHERHOST
-      // packets.
-      //
-      return true;
-    }
+  {
+    //
+    // We hooked the promiscuous mode protocol handler so we could get the
+    // destination address of the actual packet.  This means we will be
+    // getting PACKET_OTHERHOST packets (not broadcast, not multicast, not
+    // unicast to the ns-3 net device, but to some other address).  In
+    // CONFIGURE_LOCAL mode we are not interested in these packets since they
+    // don't refer to the single MAC address shared by the ns-3 device and
+    // the TAP device.  If, however, we are in USE_LOCAL or USE_BRIDGE mode,
+    // we want to act like a bridge and forward these PACKET_OTHERHOST
+    // packets.
+    //
+    return true;
+  }
 
-  Mac48Address from = Mac48Address::ConvertFrom (src);
-  Mac48Address to = Mac48Address::ConvertFrom (dst);
+  Mac48Address from = Mac48Address::ConvertFrom(src);
+  Mac48Address to = Mac48Address::ConvertFrom(dst);
 
-  Ptr<Packet> p = packet->Copy ();
-  EthernetHeader header = EthernetHeader (false);
-  header.SetSource (from);
-  header.SetDestination (to);
+  Ptr<Packet> p = packet->Copy();
+  EthernetHeader header = EthernetHeader(false);
+  header.SetSource(from);
+  header.SetDestination(to);
 
-  header.SetLengthType (protocol);
-  p->AddHeader (header);
+  header.SetLengthType(protocol);
+  p->AddHeader(header);
 
-  NS_LOG_LOGIC ("Writing packet to Linux host");
-  NS_LOG_LOGIC ("Pkt source is " << header.GetSource ());
-  NS_LOG_LOGIC ("Pkt destination is " << header.GetDestination ());
-  NS_LOG_LOGIC ("Pkt LengthType is " << header.GetLengthType ());
-  NS_LOG_LOGIC ("Pkt size is " << p->GetSize ());
+  NS_LOG_LOGIC("Writing packet to Linux host");
+  NS_LOG_LOGIC("Pkt source is " << header.GetSource());
+  NS_LOG_LOGIC("Pkt destination is " << header.GetDestination());
+  NS_LOG_LOGIC("Pkt LengthType is " << header.GetLengthType());
+  NS_LOG_LOGIC("Pkt size is " << p->GetSize());
 
-  NS_ASSERT_MSG (p->GetSize () <= 65536,
-                 "TapBridge::ReceiveFromBridgedDevice: Packet too big " << p->GetSize ());
-  p->CopyData (m_packetBuffer, p->GetSize ());
+  NS_ASSERT_MSG(p->GetSize() <= 65536,
+                "TapBridge::ReceiveFromBridgedDevice: Packet too big " << p->GetSize());
+  p->CopyData(m_packetBuffer, p->GetSize());
 
-  uint32_t bytesWritten = write (m_sock, m_packetBuffer, p->GetSize ());
-  NS_ABORT_MSG_IF (bytesWritten != p->GetSize (),
-                   "TapBridge::ReceiveFromBridgedDevice(): Write error.");
+  uint32_t bytesWritten = write(m_sock, m_packetBuffer, p->GetSize());
+  NS_ABORT_MSG_IF(bytesWritten != p->GetSize(),
+                  "TapBridge::ReceiveFromBridgedDevice(): Write error.");
 
-  NS_LOG_LOGIC ("End of receive packet handling on node " << m_node->GetId ());
+  NS_LOG_LOGIC("End of receive packet handling on node " << m_node->GetId());
   return true;
 }
 
-void
-TapBridge::SetIfIndex (const uint32_t index)
+void TapBridge::SetIfIndex(const uint32_t index)
 {
-  NS_LOG_FUNCTION (this << index);
+  NS_LOG_FUNCTION(this << index);
   m_ifIndex = index;
 }
 
-uint32_t
-TapBridge::GetIfIndex (void) const
+uint32_t TapBridge::GetIfIndex(void) const
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
   return m_ifIndex;
 }
 
-Ptr<Channel>
-TapBridge::GetChannel (void) const
+Ptr<Channel> TapBridge::GetChannel(void) const
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
   return 0;
 }
 
-void
-TapBridge::SetAddress (Address address)
+void TapBridge::SetAddress(Address address)
 {
-  NS_LOG_FUNCTION (this << address);
-  m_address = Mac48Address::ConvertFrom (address);
+  NS_LOG_FUNCTION(this << address);
+  m_address = Mac48Address::ConvertFrom(address);
 }
 
-Address
-TapBridge::GetAddress (void) const
+Address TapBridge::GetAddress(void) const
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
   return m_address;
 }
 
-void
-TapBridge::SetMode (enum Mode mode)
+void TapBridge::SetMode(enum Mode mode)
 {
-  NS_LOG_FUNCTION (this << mode);
+  NS_LOG_FUNCTION(this << mode);
   m_mode = mode;
 }
 
-TapBridge::Mode
-TapBridge::GetMode (void)
+TapBridge::Mode TapBridge::GetMode(void)
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
   return m_mode;
 }
 
-bool
-TapBridge::SetMtu (const uint16_t mtu)
+bool TapBridge::SetMtu(const uint16_t mtu)
 {
-  NS_LOG_FUNCTION (this << mtu);
+  NS_LOG_FUNCTION(this << mtu);
   m_mtu = mtu;
   return true;
 }
 
-uint16_t
-TapBridge::GetMtu (void) const
+uint16_t TapBridge::GetMtu(void) const
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
   return m_mtu;
 }
 
-void
-TapBridge::NotifyLinkUp (void)
+void TapBridge::NotifyLinkUp(void)
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
   if (!m_linkUp)
-    {
-      m_linkUp = true;
-      m_linkChangeCallbacks ();
-    }
+  {
+    m_linkUp = true;
+    m_linkChangeCallbacks();
+  }
 }
 
-bool
-TapBridge::IsLinkUp (void) const
+bool TapBridge::IsLinkUp(void) const
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
   return m_linkUp;
 }
 
-void
-TapBridge::AddLinkChangeCallback (Callback<void> callback)
+void TapBridge::AddLinkChangeCallback(Callback<void> callback)
 {
-  NS_LOG_FUNCTION (this);
-  m_linkChangeCallbacks.ConnectWithoutContext (callback);
+  NS_LOG_FUNCTION(this);
+  m_linkChangeCallbacks.ConnectWithoutContext(callback);
 }
 
-bool
-TapBridge::IsBroadcast (void) const
+bool TapBridge::IsBroadcast(void) const
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
   return true;
 }
 
-Address
-TapBridge::GetBroadcast (void) const
+Address TapBridge::GetBroadcast(void) const
 {
-  NS_LOG_FUNCTION (this);
-  return Mac48Address ("ff:ff:ff:ff:ff:ff");
+  NS_LOG_FUNCTION(this);
+  return Mac48Address("ff:ff:ff:ff:ff:ff");
 }
 
-bool
-TapBridge::IsMulticast (void) const
+bool TapBridge::IsMulticast(void) const
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
   return true;
 }
 
-Address
-TapBridge::GetMulticast (Ipv4Address multicastGroup) const
+Address TapBridge::GetMulticast(Ipv4Address multicastGroup) const
 {
-  NS_LOG_FUNCTION (this << multicastGroup);
-  Mac48Address multicast = Mac48Address::GetMulticast (multicastGroup);
+  NS_LOG_FUNCTION(this << multicastGroup);
+  Mac48Address multicast = Mac48Address::GetMulticast(multicastGroup);
   return multicast;
 }
 
-bool
-TapBridge::IsPointToPoint (void) const
+bool TapBridge::IsPointToPoint(void) const
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
   return false;
 }
 
-bool
-TapBridge::IsBridge (void) const
+bool TapBridge::IsBridge(void) const
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
   //
   // Returning false from IsBridge in a device called TapBridge may seem odd
   // at first glance, but this test is for a device that bridges ns-3 devices
@@ -1195,69 +1157,63 @@ TapBridge::IsBridge (void) const
   return false;
 }
 
-bool
-TapBridge::Send (Ptr<Packet> packet, const Address& dst, uint16_t protocol)
+bool TapBridge::Send(Ptr<Packet> packet, const Address& dst, uint16_t protocol)
 {
-  NS_LOG_FUNCTION (this << packet << dst << protocol);
-  NS_FATAL_ERROR ("TapBridge::Send: You may not call Send on a TapBridge directly");
+  NS_LOG_FUNCTION(this << packet << dst << protocol);
+  NS_FATAL_ERROR("TapBridge::Send: You may not call Send on a TapBridge directly");
   return false;
 }
 
-bool
-TapBridge::SendFrom (Ptr<Packet> packet, const Address& src, const Address& dst, uint16_t protocol)
+bool TapBridge::SendFrom(Ptr<Packet> packet,
+                         const Address& src,
+                         const Address& dst,
+                         uint16_t protocol)
 {
-  NS_LOG_FUNCTION (this << packet << src << dst << protocol);
-  NS_FATAL_ERROR ("TapBridge::Send: You may not call SendFrom on a TapBridge directly");
+  NS_LOG_FUNCTION(this << packet << src << dst << protocol);
+  NS_FATAL_ERROR("TapBridge::Send: You may not call SendFrom on a TapBridge directly");
   return false;
 }
 
-Ptr<Node>
-TapBridge::GetNode (void) const
+Ptr<Node> TapBridge::GetNode(void) const
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
   return m_node;
 }
 
-void
-TapBridge::SetNode (Ptr<Node> node)
+void TapBridge::SetNode(Ptr<Node> node)
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
   m_node = node;
 }
 
-bool
-TapBridge::NeedsArp (void) const
+bool TapBridge::NeedsArp(void) const
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
   return true;
 }
 
-void
-TapBridge::SetReceiveCallback (NetDevice::ReceiveCallback cb)
+void TapBridge::SetReceiveCallback(NetDevice::ReceiveCallback cb)
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
   m_rxCallback = cb;
 }
 
-void
-TapBridge::SetPromiscReceiveCallback (NetDevice::PromiscReceiveCallback cb)
+void TapBridge::SetPromiscReceiveCallback(NetDevice::PromiscReceiveCallback cb)
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
   m_promiscRxCallback = cb;
 }
 
-bool
-TapBridge::SupportsSendFrom () const
+bool TapBridge::SupportsSendFrom() const
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
   return true;
 }
 
-Address
-TapBridge::GetMulticast (Ipv6Address addr) const
+Address TapBridge::GetMulticast(Ipv6Address addr) const
 {
-  NS_LOG_FUNCTION (this << addr);
-  return Mac48Address::GetMulticast (addr);
+  NS_LOG_FUNCTION(this << addr);
+  return Mac48Address::GetMulticast(addr);
 }
 
 } // namespace ns3

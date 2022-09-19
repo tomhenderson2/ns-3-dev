@@ -44,25 +44,25 @@ class PcapFile
 {
 public:
   static const int32_t ZONE_DEFAULT = 0; /**< Time zone offset for current location */
-  static const uint32_t SNAPLEN_DEFAULT
-      = 65535; /**< Default value for maximum octets to save per packet */
+  static const uint32_t SNAPLEN_DEFAULT =
+      65535; /**< Default value for maximum octets to save per packet */
 
 public:
-  PcapFile ();
-  ~PcapFile ();
+  PcapFile();
+  ~PcapFile();
 
   /**
    * \return true if the 'fail' bit is set in the underlying iostream, false otherwise.
    */
-  bool Fail (void) const;
+  bool Fail(void) const;
   /**
    * \return true if the 'eof' bit is set in the underlying iostream, false otherwise.
    */
-  bool Eof (void) const;
+  bool Eof(void) const;
   /**
    * Clear all state bits of the underlying iostream.
    */
-  void Clear (void);
+  void Clear(void);
 
   /**
    * Create a new pcap file or open an existing pcap file.  Semantics are
@@ -80,12 +80,12 @@ public:
    *
    * \param mode the access mode for the file.
    */
-  void Open (const std::string& filename, std::ios::openmode mode);
+  void Open(const std::string& filename, std::ios::openmode mode);
 
   /**
    * Close the underlying file.
    */
-  void Close (void);
+  void Close(void);
 
   /**
    * Initialize the pcap file associated with this object.  This file must have
@@ -116,11 +116,11 @@ public:
    * \warning Calling this method on an existing file will result in the loss
    * any existing data.
    */
-  void Init (uint32_t dataLinkType,
-             uint32_t snapLen = SNAPLEN_DEFAULT,
-             int32_t timeZoneCorrection = ZONE_DEFAULT,
-             bool swapMode = false,
-             bool nanosecMode = false);
+  void Init(uint32_t dataLinkType,
+            uint32_t snapLen = SNAPLEN_DEFAULT,
+            int32_t timeZoneCorrection = ZONE_DEFAULT,
+            bool swapMode = false,
+            bool nanosecMode = false);
 
   /**
    * \brief Write next packet to file
@@ -131,7 +131,7 @@ public:
    * \param totalLen    Total packet length
    *
    */
-  void Write (uint32_t tsSec, uint32_t tsUsec, const uint8_t* const data, uint32_t totalLen);
+  void Write(uint32_t tsSec, uint32_t tsUsec, const uint8_t* const data, uint32_t totalLen);
 
   /**
    * \brief Write next packet to file
@@ -141,7 +141,7 @@ public:
    * \param p           Packet to write
    *
    */
-  void Write (uint32_t tsSec, uint32_t tsUsec, Ptr<const Packet> p);
+  void Write(uint32_t tsSec, uint32_t tsUsec, Ptr<const Packet> p);
   /**
    * \brief Write next packet to file
    *
@@ -151,7 +151,7 @@ public:
    * \param p           Packet to write
    *
    */
-  void Write (uint32_t tsSec, uint32_t tsUsec, const Header& header, Ptr<const Packet> p);
+  void Write(uint32_t tsSec, uint32_t tsUsec, const Header& header, Ptr<const Packet> p);
 
   /**
    * \brief Read next packet from file
@@ -165,13 +165,13 @@ public:
    * \param readLen     [out] Number of bytes read
    *
    */
-  void Read (uint8_t* const data,
-             uint32_t maxBytes,
-             uint32_t& tsSec,
-             uint32_t& tsUsec,
-             uint32_t& inclLen,
-             uint32_t& origLen,
-             uint32_t& readLen);
+  void Read(uint8_t* const data,
+            uint32_t maxBytes,
+            uint32_t& tsSec,
+            uint32_t& tsUsec,
+            uint32_t& inclLen,
+            uint32_t& origLen,
+            uint32_t& readLen);
 
   /**
    * \brief Get the swap mode of the file.
@@ -192,7 +192,7 @@ public:
    *
    * \returns swap mode of the file
    */
-  bool GetSwapMode (void);
+  bool GetSwapMode(void);
 
   /**
    * \brief Get the nanosecond mode of the file.
@@ -200,7 +200,7 @@ public:
    * \returns true if the packet timestamps in the PCAP
    * file have nanosecond resolution.
    */
-  bool IsNanoSecMode (void);
+  bool IsNanoSecMode(void);
 
   /**
    * \brief Returns the magic number of the pcap file as defined by the magic_number
@@ -210,7 +210,7 @@ public:
    *
    * \returns magic number
    */
-  uint32_t GetMagic (void);
+  uint32_t GetMagic(void);
 
   /**
    * \brief Returns the major version of the pcap file as defined by the version_major
@@ -220,7 +220,7 @@ public:
    *
    * \returns major version
    */
-  uint16_t GetVersionMajor (void);
+  uint16_t GetVersionMajor(void);
 
   /**
    * \brief Returns the minor version of the pcap file as defined by the version_minor
@@ -230,7 +230,7 @@ public:
    *
    * \returns minor version
    */
-  uint16_t GetVersionMinor (void);
+  uint16_t GetVersionMinor(void);
 
   /**
    * \brief Returns the time zone offset of the pcap file as defined by the thiszone
@@ -240,7 +240,7 @@ public:
    *
    * \returns time zone offset
    */
-  int32_t GetTimeZoneOffset (void);
+  int32_t GetTimeZoneOffset(void);
 
   /**
    * \brief Returns the accuracy of timestamps field of the pcap file as defined
@@ -250,7 +250,7 @@ public:
    *
    * \returns accuracy of timestamps
    */
-  uint32_t GetSigFigs (void);
+  uint32_t GetSigFigs(void);
 
   /**
    * \brief Returns the max length of saved packets field of the pcap file as
@@ -260,7 +260,7 @@ public:
    *
    * \returns max length of saved packets field
    */
-  uint32_t GetSnapLen (void);
+  uint32_t GetSnapLen(void);
 
   /**
    * \brief Returns the data link type field of the pcap file as defined by the
@@ -270,7 +270,7 @@ public:
    *
    * \returns data link type field
    */
-  uint32_t GetDataLinkType (void);
+  uint32_t GetDataLinkType(void);
 
   /**
    * \brief Compare two PCAP files packet-by-packet
@@ -285,12 +285,12 @@ public:
    * Total number of parsed packets if files doesn't differ. \param  snapLen    Snap length (if
    * used)
    */
-  static bool Diff (const std::string& f1,
-                    const std::string& f2,
-                    uint32_t& sec,
-                    uint32_t& usec,
-                    uint32_t& packets,
-                    uint32_t snapLen = SNAPLEN_DEFAULT);
+  static bool Diff(const std::string& f1,
+                   const std::string& f2,
+                   uint32_t& sec,
+                   uint32_t& usec,
+                   uint32_t& packets,
+                   uint32_t snapLen = SNAPLEN_DEFAULT);
 
 private:
   /**
@@ -323,36 +323,36 @@ private:
    * \param val the value
    * \returns the value with byte order swapped
    */
-  uint8_t Swap (uint8_t val);
+  uint8_t Swap(uint8_t val);
   /**
    * \brief Swap a value byte order
    * \param val the value
    * \returns the value with byte order swapped
    */
-  uint16_t Swap (uint16_t val);
+  uint16_t Swap(uint16_t val);
   /**
    * \brief Swap a value byte order
    * \param val the value
    * \returns the value with byte order swapped
    */
-  uint32_t Swap (uint32_t val);
+  uint32_t Swap(uint32_t val);
   /**
    * \brief Swap the byte order of a Pcap file header
    * \param from original file header
    * \param to swapped file header
    */
-  void Swap (PcapFileHeader* from, PcapFileHeader* to);
+  void Swap(PcapFileHeader* from, PcapFileHeader* to);
   /**
    * \brief Swap the byte order of a Pcap record header
    * \param from original record header
    * \param to swapped record header
    */
-  void Swap (PcapRecordHeader* from, PcapRecordHeader* to);
+  void Swap(PcapRecordHeader* from, PcapRecordHeader* to);
 
   /**
    * \brief Write a Pcap file header
    */
-  void WriteFileHeader (void);
+  void WriteFileHeader(void);
   /**
    * \brief Write a Pcap packet header
    *
@@ -364,12 +364,12 @@ private:
    * \param totalLen total packet length
    * \returns the length of the packet to write in the Pcap file
    */
-  uint32_t WritePacketHeader (uint32_t tsSec, uint32_t tsUsec, uint32_t totalLen);
+  uint32_t WritePacketHeader(uint32_t tsSec, uint32_t tsUsec, uint32_t totalLen);
 
   /**
    * \brief Read and verify a Pcap file header
    */
-  void ReadAndVerifyFileHeader (void);
+  void ReadAndVerifyFileHeader(void);
 
   std::string m_filename;      //!< file name
   std::fstream m_file;         //!< file stream

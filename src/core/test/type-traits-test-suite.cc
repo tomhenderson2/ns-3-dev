@@ -41,43 +41,42 @@ class TypeTraitsTestCase : public TestCase
 {
 public:
   /** Constructor. */
-  TypeTraitsTestCase ();
+  TypeTraitsTestCase();
 
   /** Destructor. */
-  virtual ~TypeTraitsTestCase ()
+  virtual ~TypeTraitsTestCase()
   {
   }
 
 private:
-  virtual void DoRun (void);
+  virtual void DoRun(void);
 };
 
-TypeTraitsTestCase::TypeTraitsTestCase (void)
-    : TestCase ("Check type traits")
+TypeTraitsTestCase::TypeTraitsTestCase(void)
+    : TestCase("Check type traits")
 {
 }
 
-void
-TypeTraitsTestCase::DoRun (void)
+void TypeTraitsTestCase::DoRun(void)
 {
-  NS_TEST_ASSERT_MSG_EQ (TypeTraits<void (TypeTraitsTestCase::*) (void)>::IsPointerToMember,
-                         1,
-                         "Check pointer to member function (void)");
-  NS_TEST_ASSERT_MSG_EQ (TypeTraits<void (TypeTraitsTestCase::*) (void) const>::IsPointerToMember,
-                         1,
-                         "Check pointer to member function (void) const");
-  NS_TEST_ASSERT_MSG_EQ (TypeTraits<void (TypeTraitsTestCase::*) (int)>::IsPointerToMember,
-                         1,
-                         "Check pointer to member function (int)");
-  NS_TEST_ASSERT_MSG_EQ (TypeTraits<void (TypeTraitsTestCase::*) (int) const>::IsPointerToMember,
-                         1,
-                         "Check pointer to member function (int) const");
-  NS_TEST_ASSERT_MSG_EQ (
-      TypeTraits<void (TypeTraitsTestCase::*) (void) const>::PointerToMemberTraits::nArgs,
+  NS_TEST_ASSERT_MSG_EQ(TypeTraits<void (TypeTraitsTestCase::*)(void)>::IsPointerToMember,
+                        1,
+                        "Check pointer to member function (void)");
+  NS_TEST_ASSERT_MSG_EQ(TypeTraits<void (TypeTraitsTestCase::*)(void) const>::IsPointerToMember,
+                        1,
+                        "Check pointer to member function (void) const");
+  NS_TEST_ASSERT_MSG_EQ(TypeTraits<void (TypeTraitsTestCase::*)(int)>::IsPointerToMember,
+                        1,
+                        "Check pointer to member function (int)");
+  NS_TEST_ASSERT_MSG_EQ(TypeTraits<void (TypeTraitsTestCase::*)(int) const>::IsPointerToMember,
+                        1,
+                        "Check pointer to member function (int) const");
+  NS_TEST_ASSERT_MSG_EQ(
+      TypeTraits<void (TypeTraitsTestCase::*)(void) const>::PointerToMemberTraits::nArgs,
       0,
       "Check number of arguments for pointer to member function (void) const");
-  NS_TEST_ASSERT_MSG_EQ (
-      TypeTraits<void (TypeTraitsTestCase::*) (int) const>::PointerToMemberTraits::nArgs,
+  NS_TEST_ASSERT_MSG_EQ(
+      TypeTraits<void (TypeTraitsTestCase::*)(int) const>::PointerToMemberTraits::nArgs,
       1,
       "Check number of arguments for pointer to member function (int) const");
 }
@@ -90,13 +89,13 @@ class TypeTraitsTestSuite : public TestSuite
 {
 public:
   /** Constructor. */
-  TypeTraitsTestSuite ();
+  TypeTraitsTestSuite();
 };
 
-TypeTraitsTestSuite::TypeTraitsTestSuite ()
-    : TestSuite ("type-traits")
+TypeTraitsTestSuite::TypeTraitsTestSuite()
+    : TestSuite("type-traits")
 {
-  AddTestCase (new TypeTraitsTestCase);
+  AddTestCase(new TypeTraitsTestCase);
 }
 
 /**

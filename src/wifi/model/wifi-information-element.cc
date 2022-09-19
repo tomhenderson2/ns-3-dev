@@ -23,125 +23,118 @@
 namespace ns3
 {
 
-WifiInformationElement::~WifiInformationElement ()
+WifiInformationElement::~WifiInformationElement()
 {
 }
 
-void
-WifiInformationElement::Print (std::ostream& os) const
+void WifiInformationElement::Print(std::ostream& os) const
 {
 }
 
-uint16_t
-WifiInformationElement::GetSerializedSize () const
+uint16_t WifiInformationElement::GetSerializedSize() const
 {
-  return (2 + GetInformationFieldSize ());
+  return (2 + GetInformationFieldSize());
 }
 
-WifiInformationElementId
-WifiInformationElement::ElementIdExt () const
+WifiInformationElementId WifiInformationElement::ElementIdExt() const
 {
   return 0;
 }
 
-Buffer::Iterator
-WifiInformationElement::Serialize (Buffer::Iterator i) const
+Buffer::Iterator WifiInformationElement::Serialize(Buffer::Iterator i) const
 {
-  i.WriteU8 (ElementId ());
-  i.WriteU8 (GetInformationFieldSize ());
-  if (ElementId () == IE_EXTENSION)
-    {
-      i.WriteU8 (ElementIdExt ());
-      SerializeInformationField (i);
-      i.Next (GetInformationFieldSize () - 1);
-    }
+  i.WriteU8(ElementId());
+  i.WriteU8(GetInformationFieldSize());
+  if (ElementId() == IE_EXTENSION)
+  {
+    i.WriteU8(ElementIdExt());
+    SerializeInformationField(i);
+    i.Next(GetInformationFieldSize() - 1);
+  }
   else
-    {
-      SerializeInformationField (i);
-      i.Next (GetInformationFieldSize ());
-    }
+  {
+    SerializeInformationField(i);
+    i.Next(GetInformationFieldSize());
+  }
   return i;
 }
 
-Buffer::Iterator
-WifiInformationElement::Deserialize (Buffer::Iterator i)
+Buffer::Iterator WifiInformationElement::Deserialize(Buffer::Iterator i)
 {
   Buffer::Iterator start = i;
-  i = DeserializeIfPresent (i);
+  i = DeserializeIfPresent(i);
   // This IE was not optional, so confirm that we did actually
   // deserialise something.
-  NS_ASSERT (i.GetDistanceFrom (start) != 0);
+  NS_ASSERT(i.GetDistanceFrom(start) != 0);
   return i;
 }
 
-Buffer::Iterator
-WifiInformationElement::DeserializeIfPresent (Buffer::Iterator i)
+Buffer::Iterator WifiInformationElement::DeserializeIfPresent(Buffer::Iterator i)
 {
-  if (i.IsEnd ())
-    {
-      return i;
-    }
+  if (i.IsEnd())
+  {
+    return i;
+  }
   Buffer::Iterator start = i;
-  uint8_t elementId = i.ReadU8 ();
+  uint8_t elementId = i.ReadU8();
 
   // If the element here isn't the one we're after then we immediately
   // return the iterator we were passed indicating that we haven't
   // taken anything from the buffer.
-  if (elementId != ElementId ())
+  if (elementId != ElementId())
+  {
+    return start;
+  }
+
+  uint8_t length = i.ReadU8();
+  if (ElementId() == IE_EXTENSION)
+  {
+    uint8_t elementIdExt = i.ReadU8();
+    // If the element here isn't the one we're after then we immediately
+    // return the iterator we were passed indicating that we haven't
+    // taken anything from the buffer.
+    if (elementIdExt != ElementIdExt())
     {
       return start;
     }
-
-  uint8_t length = i.ReadU8 ();
-  if (ElementId () == IE_EXTENSION)
-    {
-      uint8_t elementIdExt = i.ReadU8 ();
-      // If the element here isn't the one we're after then we immediately
-      // return the iterator we were passed indicating that we haven't
-      // taken anything from the buffer.
-      if (elementIdExt != ElementIdExt ())
-        {
-          return start;
-        }
-      DeserializeInformationField (i, length - 1);
-      i.Next (length - 1);
-    }
+    DeserializeInformationField(i, length - 1);
+    i.Next(length - 1);
+  }
   else
-    {
-      DeserializeInformationField (i, length);
-      i.Next (length);
-    }
+  {
+    DeserializeInformationField(i, length);
+    i.Next(length);
+  }
   return i;
 }
 
-bool
-WifiInformationElement::operator== (const WifiInformationElement& a) const
+bool WifiInformationElement::operator==(const WifiInformationElement& a) const
 {
-  if (ElementId () != a.ElementId ())
-    {
-      return false;
-    }
+  if (ElementId() != a.ElementId())
+  {
+    return false;
+  }
 
-  if (GetInformationFieldSize () != a.GetInformationFieldSize ())
-    {
-      return false;
-    }
+  if (GetInformationFieldSize() != a.GetInformationFieldSize())
+  {
+    return false;
+  }
 
-  if (ElementIdExt () != a.ElementIdExt ())
-    {
-      return false;
-    }
+  if (ElementIdExt() != a.ElementIdExt())
+  {
+    return false;
+  }
 
-  uint32_t ieSize = GetInformationFieldSize ();
+  uint32_t ieSize = GetInformationFieldSize();
 
   Buffer myIe, hisIe;
-  myIe.AddAtEnd (ieSize);
-  hisIe.AddAtEnd (ieSize);
+  myIe.AddAtEnd(ieSize);
+  hisIe.AddAtEnd(ieSize);
 
-  SerializeInformationField (myIe.Begin ());
-  a.SerializeInformationField (hisIe.Begin ());
+  SerializeInformationField(myIe.Begin());
+  a.SerializeInformationField(hisIe.Begin());
 
-  return (memcmp (myIe.PeekData (), hisIe.PeekData (), ieSize) == 0);
+  return (memcmp(myIe.PeekData(), hisIe.PeekData(), ieSize) == 0);
 }
 
 } // namespace ns3

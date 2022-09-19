@@ -47,22 +47,22 @@ public:
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
-  WifiProtectionManager ();
-  virtual ~WifiProtectionManager ();
+  static TypeId GetTypeId(void);
+  WifiProtectionManager();
+  virtual ~WifiProtectionManager();
 
   /**
    * Set the MAC which is using this Protection Manager
    *
    * \param mac a pointer to the MAC
    */
-  void SetWifiMac (Ptr<WifiMac> mac);
+  void SetWifiMac(Ptr<WifiMac> mac);
   /**
    * Set the ID of the link this Protection Manager is associated with.
    *
    * \param linkId the ID of the link this Protection Manager is associated with
    */
-  void SetLinkId (uint8_t linkId);
+  void SetLinkId(uint8_t linkId);
 
   /**
    * Determine the protection method to use if the given MPDU is added to the current
@@ -74,9 +74,8 @@ public:
    * \return a null pointer if the protection method is unchanged or the new
    *         protection method otherwise
    */
-  virtual std::unique_ptr<WifiProtection> TryAddMpdu (Ptr<const WifiMacQueueItem> mpdu,
-                                                      const WifiTxParameters& txParams)
-      = 0;
+  virtual std::unique_ptr<WifiProtection> TryAddMpdu(Ptr<const WifiMacQueueItem> mpdu,
+                                                     const WifiTxParameters& txParams) = 0;
 
   /**
    * Determine the protection method to use if the given MSDU is aggregated to the
@@ -88,12 +87,11 @@ public:
    * \return a null pointer if the protection method is unchanged or the new
    *         protection method otherwise
    */
-  virtual std::unique_ptr<WifiProtection> TryAggregateMsdu (Ptr<const WifiMacQueueItem> msdu,
-                                                            const WifiTxParameters& txParams)
-      = 0;
+  virtual std::unique_ptr<WifiProtection> TryAggregateMsdu(Ptr<const WifiMacQueueItem> msdu,
+                                                           const WifiTxParameters& txParams) = 0;
 
 protected:
-  virtual void DoDispose (void);
+  virtual void DoDispose(void);
 
   Ptr<WifiMac> m_mac; //!< MAC which is using this Protection Manager
   uint8_t m_linkId;   //!< ID of the link this Protection Manager is operating on

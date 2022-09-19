@@ -54,31 +54,31 @@ class NoOpComponentCarrierManager : public LteEnbComponentCarrierManager
   friend class MemberLteCcmMacSapUser<NoOpComponentCarrierManager>;
 
 public:
-  NoOpComponentCarrierManager ();
-  virtual ~NoOpComponentCarrierManager ();
+  NoOpComponentCarrierManager();
+  virtual ~NoOpComponentCarrierManager();
   /**
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId ();
+  static TypeId GetTypeId();
 
 protected:
   // Inherited methods
-  virtual void DoInitialize ();
-  virtual void DoDispose ();
-  virtual void DoReportUeMeas (uint16_t rnti, LteRrcSap::MeasResults measResults);
+  virtual void DoInitialize();
+  virtual void DoDispose();
+  virtual void DoReportUeMeas(uint16_t rnti, LteRrcSap::MeasResults measResults);
   /**
    * \brief Add UE.
    * \param rnti the RNTI
    * \param state the state
    */
-  virtual void DoAddUe (uint16_t rnti, uint8_t state);
+  virtual void DoAddUe(uint16_t rnti, uint8_t state);
   /**
    * \brief Add LC.
    * \param lcInfo the LC info
    * \param msu the MSU
    */
-  virtual void DoAddLc (LteEnbCmacSapProvider::LcInfo lcInfo, LteMacSapUser* msu);
+  virtual void DoAddLc(LteEnbCmacSapProvider::LcInfo lcInfo, LteMacSapUser* msu);
   /**
    * \brief Setup data radio bearer.
    * \param bearer the radio bearer
@@ -89,74 +89,74 @@ protected:
    * \param msu the MSU
    * \returns std::vector<LteCcmRrcSapProvider::LcsConfig>
    */
-  virtual std::vector<LteCcmRrcSapProvider::LcsConfig> DoSetupDataRadioBearer (EpsBearer bearer,
-                                                                               uint8_t bearerId,
-                                                                               uint16_t rnti,
-                                                                               uint8_t lcid,
-                                                                               uint8_t lcGroup,
-                                                                               LteMacSapUser* msu);
+  virtual std::vector<LteCcmRrcSapProvider::LcsConfig> DoSetupDataRadioBearer(EpsBearer bearer,
+                                                                              uint8_t bearerId,
+                                                                              uint16_t rnti,
+                                                                              uint8_t lcid,
+                                                                              uint8_t lcGroup,
+                                                                              LteMacSapUser* msu);
   /**
    * \brief Transmit PDU.
    * \param params the transmit PDU parameters
    */
-  virtual void DoTransmitPdu (LteMacSapProvider::TransmitPduParameters params);
+  virtual void DoTransmitPdu(LteMacSapProvider::TransmitPduParameters params);
   /**
    * \brief Report buffer status.
    * \param params the report buffer status parameters
    */
-  virtual void DoReportBufferStatus (LteMacSapProvider::ReportBufferStatusParameters params);
+  virtual void DoReportBufferStatus(LteMacSapProvider::ReportBufferStatusParameters params);
   /**
    * \brief Notify transmit opportunity.
    *
    * \param txOpParams the LteMacSapUser::TxOpportunityParameters
    */
-  virtual void DoNotifyTxOpportunity (LteMacSapUser::TxOpportunityParameters txOpParams);
+  virtual void DoNotifyTxOpportunity(LteMacSapUser::TxOpportunityParameters txOpParams);
   /**
    * \brief Receive PDU.
    *
    * \param rxPduParams the LteMacSapUser::ReceivePduParameters
    */
-  virtual void DoReceivePdu (LteMacSapUser::ReceivePduParameters rxPduParams);
+  virtual void DoReceivePdu(LteMacSapUser::ReceivePduParameters rxPduParams);
   /// Notify HARQ delivery failure
-  virtual void DoNotifyHarqDeliveryFailure ();
+  virtual void DoNotifyHarqDeliveryFailure();
   /**
    * \brief Remove UE.
    * \param rnti the RNTI
    */
-  virtual void DoRemoveUe (uint16_t rnti);
+  virtual void DoRemoveUe(uint16_t rnti);
   /**
    * \brief Release data radio bearer.
    * \param rnti the RNTI
    * \param lcid the LCID
    * \returns updated data radio bearer list
    */
-  virtual std::vector<uint8_t> DoReleaseDataRadioBearer (uint16_t rnti, uint8_t lcid);
+  virtual std::vector<uint8_t> DoReleaseDataRadioBearer(uint16_t rnti, uint8_t lcid);
   /**
    * \brief Configure the signal bearer.
    * \param lcinfo the LteEnbCmacSapProvider::LcInfo
    * \param msu the MSU
    * \returns updated data radio bearer list
    */
-  virtual LteMacSapUser* DoConfigureSignalBearer (LteEnbCmacSapProvider::LcInfo lcinfo,
-                                                  LteMacSapUser* msu);
+  virtual LteMacSapUser* DoConfigureSignalBearer(LteEnbCmacSapProvider::LcInfo lcinfo,
+                                                 LteMacSapUser* msu);
   /**
    * \brief Forwards uplink BSR to CCM, called by MAC through CCM SAP interface.
    * \param bsr the BSR
    * \param componentCarrierId the component carrier ID
    */
-  virtual void DoUlReceiveMacCe (MacCeListElement_s bsr, uint8_t componentCarrierId);
+  virtual void DoUlReceiveMacCe(MacCeListElement_s bsr, uint8_t componentCarrierId);
   /**
    * \brief Forward uplink SR to CCM, called by MAC through CCM SAP interface.
    * \param rnti RNTI of the UE that requested SR
    * \param componentCarrierId the component carrier ID that forwarded the SR
    */
-  virtual void DoUlReceiveSr (uint16_t rnti, uint8_t componentCarrierId);
+  virtual void DoUlReceiveSr(uint16_t rnti, uint8_t componentCarrierId);
   /**
    * \brief Function implements the function of the SAP interface of CCM instance which is used by
    * MAC to notify the PRB occupancy reported by scheduler. \param prbOccupancy the PRB occupancy
    * \param componentCarrierId the component carrier ID
    */
-  virtual void DoNotifyPrbOccupancy (double prbOccupancy, uint8_t componentCarrierId);
+  virtual void DoNotifyPrbOccupancy(double prbOccupancy, uint8_t componentCarrierId);
 
 protected:
   std::map<uint8_t, double>
@@ -170,24 +170,24 @@ protected:
 class RrComponentCarrierManager : public NoOpComponentCarrierManager
 {
 public:
-  RrComponentCarrierManager ();
-  virtual ~RrComponentCarrierManager () override;
+  RrComponentCarrierManager();
+  virtual ~RrComponentCarrierManager() override;
   /**
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId ();
+  static TypeId GetTypeId();
 
 protected:
   // Inherited methods
-  virtual void
-  DoReportBufferStatus (LteMacSapProvider::ReportBufferStatusParameters params) override;
-  virtual void DoUlReceiveMacCe (MacCeListElement_s bsr, uint8_t componentCarrierId) override;
-  virtual void DoUlReceiveSr (uint16_t rnti, uint8_t componentCarrierId) override;
+  virtual void DoReportBufferStatus(
+      LteMacSapProvider::ReportBufferStatusParameters params) override;
+  virtual void DoUlReceiveMacCe(MacCeListElement_s bsr, uint8_t componentCarrierId) override;
+  virtual void DoUlReceiveSr(uint16_t rnti, uint8_t componentCarrierId) override;
 
 private:
-  uint8_t m_lastCcIdForSr{ 0 }; //!< Last CCID to which a SR was routed
-};                              // end of class RrComponentCarrierManager
+  uint8_t m_lastCcIdForSr{0}; //!< Last CCID to which a SR was routed
+};                            // end of class RrComponentCarrierManager
 
 } // end of namespace ns3
 

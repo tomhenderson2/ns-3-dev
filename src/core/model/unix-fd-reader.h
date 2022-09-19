@@ -49,9 +49,9 @@ class FdReader : public SimpleRefCount<FdReader>
 {
 public:
   /** Constructor. */
-  FdReader ();
+  FdReader();
   /** Destructor. */
-  virtual ~FdReader ();
+  virtual ~FdReader();
 
   /**
    * Start a new read thread.
@@ -61,13 +61,13 @@ public:
    * \param [in] readCallback A callback to invoke when new data is
    * available.
    */
-  void Start (int fd, Callback<void, uint8_t*, ssize_t> readCallback);
+  void Start(int fd, Callback<void, uint8_t*, ssize_t> readCallback);
 
   /**
    * Stop the read thread and reset internal state.  This does not
    * close the file descriptor used for reading.
    */
-  void Stop (void);
+  void Stop(void);
 
 protected:
   /**
@@ -76,9 +76,9 @@ protected:
   struct Data
   {
     /** Default constructor, with null buffer and zero length. */
-    Data ()
-        : m_buf (0),
-          m_len (0)
+    Data()
+        : m_buf(0),
+          m_len(0)
     {
     }
 
@@ -88,9 +88,9 @@ protected:
      * \param [in] buf The buffer.
      * \param [in] len The size of the buffer, in bytes.
      */
-    Data (uint8_t* buf, ssize_t len)
-        : m_buf (buf),
-          m_len (len)
+    Data(uint8_t* buf, ssize_t len)
+        : m_buf(buf),
+          m_len(len)
     {
     }
 
@@ -113,7 +113,7 @@ protected:
    *
    * \return A structure representing what was read.
    */
-  virtual FdReader::Data DoRead (void) = 0;
+  virtual FdReader::Data DoRead(void) = 0;
 
   /**
    * \brief The file descriptor to read from.
@@ -122,9 +122,9 @@ protected:
 
 private:
   /** The asynchronous function which performs the read. */
-  void Run (void);
+  void Run(void);
   /** Event handler scheduled for destroy time to halt the thread. */
-  void DestroyEvent (void);
+  void DestroyEvent(void);
 
   /** The main thread callback function to invoke when we have data. */
   Callback<void, uint8_t*, ssize_t> m_readCallback;

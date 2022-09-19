@@ -50,13 +50,13 @@ class PtrTestBase
 {
 public:
   /** Constructor. */
-  PtrTestBase ();
+  PtrTestBase();
   /** Destructor. */
-  virtual ~PtrTestBase ();
+  virtual ~PtrTestBase();
   /** Increment the reference count. */
-  void Ref (void) const;
+  void Ref(void) const;
   /** Decrement the reference count, and delete if necessary. */
-  void Unref (void) const;
+  void Unref(void) const;
 
 private:
   mutable uint32_t m_count; //!< The reference count.
@@ -74,15 +74,15 @@ public:
    *
    * \param [in] test The object to track.
    */
-  NoCount (PtrTestCase* test);
+  NoCount(PtrTestCase* test);
   /**
    * Destructor.
    * The object being tracked will also be destroyed,
    * by calling DestroyNotify()
    */
-  ~NoCount ();
+  ~NoCount();
   /** Noop function. */
-  void Nothing (void) const;
+  void Nothing(void) const;
 
 private:
   PtrTestCase* m_test; //!< The object being tracked.
@@ -96,99 +96,92 @@ class PtrTestCase : public TestCase
 {
 public:
   /** Constructor. */
-  PtrTestCase ();
+  PtrTestCase();
   /** Count the destruction of an object. */
-  void DestroyNotify (void);
+  void DestroyNotify(void);
 
 private:
-  virtual void DoRun (void);
+  virtual void DoRun(void);
   /**
    * Test that \pname{p} is a valid object, by calling a member function.
    * \param [in] p The object pointer to test.
    * \returns The object pointer.
    */
-  Ptr<NoCount> CallTest (Ptr<NoCount> p);
+  Ptr<NoCount> CallTest(Ptr<NoCount> p);
   /** \copydoc CallTest(Ptr<NoCount>) */
-  const Ptr<NoCount> CallTestConst (const Ptr<NoCount> p);
+  const Ptr<NoCount> CallTestConst(const Ptr<NoCount> p);
   uint32_t m_nDestroyed; //!< Counter of number of objects destroyed.
 };
 
-PtrTestBase::PtrTestBase ()
-    : m_count (1)
+PtrTestBase::PtrTestBase()
+    : m_count(1)
 {
 }
 
-PtrTestBase::~PtrTestBase ()
+PtrTestBase::~PtrTestBase()
 {
 }
 
-void
-PtrTestBase::Ref (void) const
+void PtrTestBase::Ref(void) const
 {
   m_count++;
 }
 
-void
-PtrTestBase::Unref (void) const
+void PtrTestBase::Unref(void) const
 {
   m_count--;
   if (m_count == 0)
-    {
-      delete this;
-    }
+  {
+    delete this;
+  }
 }
 
-NoCount::NoCount (PtrTestCase* test)
-    : m_test (test)
+NoCount::NoCount(PtrTestCase* test)
+    : m_test(test)
 {
 }
 
-NoCount::~NoCount ()
+NoCount::~NoCount()
 {
-  m_test->DestroyNotify ();
+  m_test->DestroyNotify();
 }
 
-void
-NoCount::Nothing () const
-{
-}
-
-PtrTestCase::PtrTestCase (void)
-    : TestCase ("Sanity checking of Ptr<>")
+void NoCount::Nothing() const
 {
 }
 
-void
-PtrTestCase::DestroyNotify (void)
+PtrTestCase::PtrTestCase(void)
+    : TestCase("Sanity checking of Ptr<>")
+{
+}
+
+void PtrTestCase::DestroyNotify(void)
 {
   m_nDestroyed++;
 }
 
-Ptr<NoCount>
-PtrTestCase::CallTest (Ptr<NoCount> p)
+Ptr<NoCount> PtrTestCase::CallTest(Ptr<NoCount> p)
 {
   return p;
 }
 
-const Ptr<NoCount>
-PtrTestCase::CallTestConst (const Ptr<NoCount> p)
+const Ptr<NoCount> PtrTestCase::CallTestConst(const Ptr<NoCount> p)
 {
   return p;
 }
 
-void
-PtrTestCase::DoRun (void)
+void PtrTestCase::DoRun(void)
 {
   m_nDestroyed = false;
   {
-    Ptr<NoCount> p = Create<NoCount> (this);
+    Ptr<NoCount> p = Create<NoCount>(this);
   }
-  NS_TEST_EXPECT_MSG_EQ (m_nDestroyed, 1, "001");
+  NS_TEST_EXPECT_MSG_EQ(m_nDestroyed, 1, "001");
 
   m_nDestroyed = 0;
   {
     Ptr<NoCount> p;
-    p = Create<NoCount> (this);
+    p = Create<NoCount>(this);
 #if defined(__clang__)
 #if __has_warning("-Wself-assign-overloaded")
 #pragma clang diagnostic push
@@ -202,139 +195,139 @@ PtrTestCase::DoRun (void)
 #endif
 #endif
   }
-  NS_TEST_EXPECT_MSG_EQ (m_nDestroyed, 1, "002");
+  NS_TEST_EXPECT_MSG_EQ(m_nDestroyed, 1, "002");
 
   m_nDestroyed = 0;
   {
     Ptr<NoCount> p1;
-    p1 = Create<NoCount> (this);
+    p1 = Create<NoCount>(this);
     Ptr<NoCount> p2 = p1;
   }
-  NS_TEST_EXPECT_MSG_EQ (m_nDestroyed, 1, "003");
+  NS_TEST_EXPECT_MSG_EQ(m_nDestroyed, 1, "003");
 
   m_nDestroyed = 0;
   {
     Ptr<NoCount> p1;
-    p1 = Create<NoCount> (this);
+    p1 = Create<NoCount>(this);
     Ptr<NoCount> p2;
     p2 = p1;
   }
-  NS_TEST_EXPECT_MSG_EQ (m_nDestroyed, 1, "004");
+  NS_TEST_EXPECT_MSG_EQ(m_nDestroyed, 1, "004");
 
   m_nDestroyed = 0;
   {
     Ptr<NoCount> p1;
-    p1 = Create<NoCount> (this);
-    Ptr<NoCount> p2 = Create<NoCount> (this);
+    p1 = Create<NoCount>(this);
+    Ptr<NoCount> p2 = Create<NoCount>(this);
     p2 = p1;
   }
-  NS_TEST_EXPECT_MSG_EQ (m_nDestroyed, 2, "005");
+  NS_TEST_EXPECT_MSG_EQ(m_nDestroyed, 2, "005");
 
   m_nDestroyed = 0;
   {
     Ptr<NoCount> p1;
-    p1 = Create<NoCount> (this);
+    p1 = Create<NoCount>(this);
     Ptr<NoCount> p2;
-    p2 = Create<NoCount> (this);
+    p2 = Create<NoCount>(this);
     p2 = p1;
   }
-  NS_TEST_EXPECT_MSG_EQ (m_nDestroyed, 2, "006");
+  NS_TEST_EXPECT_MSG_EQ(m_nDestroyed, 2, "006");
 
   m_nDestroyed = 0;
   {
     Ptr<NoCount> p1;
-    p1 = Create<NoCount> (this);
-    p1 = Create<NoCount> (this);
+    p1 = Create<NoCount>(this);
+    p1 = Create<NoCount>(this);
   }
-  NS_TEST_EXPECT_MSG_EQ (m_nDestroyed, 2, "007");
+  NS_TEST_EXPECT_MSG_EQ(m_nDestroyed, 2, "007");
 
   m_nDestroyed = 0;
   {
     Ptr<NoCount> p1;
     {
       Ptr<NoCount> p2;
-      p1 = Create<NoCount> (this);
-      p2 = Create<NoCount> (this);
+      p1 = Create<NoCount>(this);
+      p2 = Create<NoCount>(this);
       p2 = p1;
     }
-    NS_TEST_EXPECT_MSG_EQ (m_nDestroyed, 1, "008");
+    NS_TEST_EXPECT_MSG_EQ(m_nDestroyed, 1, "008");
   }
-  NS_TEST_EXPECT_MSG_EQ (m_nDestroyed, 2, "009");
+  NS_TEST_EXPECT_MSG_EQ(m_nDestroyed, 2, "009");
 
   m_nDestroyed = 0;
   {
     Ptr<NoCount> p1;
     {
       Ptr<NoCount> p2;
-      p1 = Create<NoCount> (this);
-      p2 = Create<NoCount> (this);
-      p2 = CallTest (p1);
+      p1 = Create<NoCount>(this);
+      p2 = Create<NoCount>(this);
+      p2 = CallTest(p1);
     }
-    NS_TEST_EXPECT_MSG_EQ (m_nDestroyed, 1, "010");
+    NS_TEST_EXPECT_MSG_EQ(m_nDestroyed, 1, "010");
   }
-  NS_TEST_EXPECT_MSG_EQ (m_nDestroyed, 2, "011");
+  NS_TEST_EXPECT_MSG_EQ(m_nDestroyed, 2, "011");
 
   {
     Ptr<NoCount> p1;
-    const Ptr<NoCount> p2 = CallTest (p1);
-    const Ptr<NoCount> p3 = CallTestConst (p1);
-    Ptr<NoCount> p4 = CallTestConst (p1);
+    const Ptr<NoCount> p2 = CallTest(p1);
+    const Ptr<NoCount> p3 = CallTestConst(p1);
+    Ptr<NoCount> p4 = CallTestConst(p1);
     Ptr<const NoCount> p5 = p4;
     // p4 = p5; You cannot make a const pointer be a non-const pointer.
     //  but if you use ConstCast, you can.
-    p4 = ConstCast<NoCount> (p5);
+    p4 = ConstCast<NoCount>(p5);
     p5 = p1;
     Ptr<NoCount> p;
     if (!p)
-      {
-      }
+    {
+    }
     if (p)
-      {
-      }
+    {
+    }
     if (!p)
-      {
-      }
+    {
+    }
     if (p)
-      {
-      }
+    {
+    }
     if (p)
-      {
-      }
+    {
+    }
     if (!p)
-      {
-      }
+    {
+    }
   }
 
   m_nDestroyed = 0;
   {
     NoCount* raw;
     {
-      Ptr<NoCount> p = Create<NoCount> (this);
+      Ptr<NoCount> p = Create<NoCount>(this);
       {
         Ptr<const NoCount> p1 = p;
       }
-      raw = GetPointer (p);
+      raw = GetPointer(p);
       p = 0;
     }
-    NS_TEST_EXPECT_MSG_EQ (m_nDestroyed, 0, "012");
+    NS_TEST_EXPECT_MSG_EQ(m_nDestroyed, 0, "012");
     delete raw;
   }
 
   m_nDestroyed = 0;
   {
-    Ptr<NoCount> p = Create<NoCount> (this);
-    const NoCount* v1 = PeekPointer (p);
-    NoCount* v2 = PeekPointer (p);
-    v1->Nothing ();
-    v2->Nothing ();
+    Ptr<NoCount> p = Create<NoCount>(this);
+    const NoCount* v1 = PeekPointer(p);
+    NoCount* v2 = PeekPointer(p);
+    v1->Nothing();
+    v2->Nothing();
   }
-  NS_TEST_EXPECT_MSG_EQ (m_nDestroyed, 1, "013");
+  NS_TEST_EXPECT_MSG_EQ(m_nDestroyed, 1, "013");
 
   {
-    Ptr<PtrTestBase> p0 = Create<NoCount> (this);
-    Ptr<NoCount> p1 = Create<NoCount> (this);
-    NS_TEST_EXPECT_MSG_EQ ((p0 == p1), false, "operator == failed");
-    NS_TEST_EXPECT_MSG_EQ ((p0 != p1), true, "operator != failed");
+    Ptr<PtrTestBase> p0 = Create<NoCount>(this);
+    Ptr<NoCount> p1 = Create<NoCount>(this);
+    NS_TEST_EXPECT_MSG_EQ((p0 == p1), false, "operator == failed");
+    NS_TEST_EXPECT_MSG_EQ((p0 != p1), true, "operator != failed");
   }
 }
 
@@ -346,10 +339,10 @@ class PtrTestSuite : public TestSuite
 {
 public:
   /** Constructor. */
-  PtrTestSuite ()
-      : TestSuite ("ptr")
+  PtrTestSuite()
+      : TestSuite("ptr")
   {
-    AddTestCase (new PtrTestCase ());
+    AddTestCase(new PtrTestCase());
   }
 };
 

@@ -47,12 +47,12 @@ public:
   /// \param monitor the FlowMonitor this probe is associated with
   /// \param classifier the Ipv4FlowClassifier this probe is associated with
   /// \param node the Node this probe is associated with
-  Ipv6FlowProbe (Ptr<FlowMonitor> monitor, Ptr<Ipv6FlowClassifier> classifier, Ptr<Node> node);
-  virtual ~Ipv6FlowProbe ();
+  Ipv6FlowProbe(Ptr<FlowMonitor> monitor, Ptr<Ipv6FlowClassifier> classifier, Ptr<Node> node);
+  virtual ~Ipv6FlowProbe();
 
   /// Register this type.
   /// \return The TypeId.
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
   /// \brief enumeration of possible reasons why a packet may be dropped
   enum DropReason
@@ -88,43 +88,43 @@ public:
   };
 
 protected:
-  virtual void DoDispose (void);
+  virtual void DoDispose(void);
 
 private:
   /// Log a packet being sent
   /// \param ipHeader IP header
   /// \param ipPayload IP payload
   /// \param interface outgoing interface
-  void
-  SendOutgoingLogger (const Ipv6Header& ipHeader, Ptr<const Packet> ipPayload, uint32_t interface);
+  void SendOutgoingLogger(const Ipv6Header& ipHeader,
+                          Ptr<const Packet> ipPayload,
+                          uint32_t interface);
   /// Log a packet being forwarded
   /// \param ipHeader IP header
   /// \param ipPayload IP payload
   /// \param interface incoming interface
-  void ForwardLogger (const Ipv6Header& ipHeader, Ptr<const Packet> ipPayload, uint32_t interface);
+  void ForwardLogger(const Ipv6Header& ipHeader, Ptr<const Packet> ipPayload, uint32_t interface);
   /// Log a packet being received by the destination
   /// \param ipHeader IP header
   /// \param ipPayload IP payload
   /// \param interface incoming interface
-  void
-  ForwardUpLogger (const Ipv6Header& ipHeader, Ptr<const Packet> ipPayload, uint32_t interface);
+  void ForwardUpLogger(const Ipv6Header& ipHeader, Ptr<const Packet> ipPayload, uint32_t interface);
   /// Log a packet being dropped
   /// \param ipHeader IP header
   /// \param ipPayload IP payload
   /// \param reason drop reason
   /// \param ipv6 pointer to the IP object dropping the packet
   /// \param ifIndex interface index
-  void DropLogger (const Ipv6Header& ipHeader,
-                   Ptr<const Packet> ipPayload,
-                   Ipv6L3Protocol::DropReason reason,
-                   Ptr<Ipv6> ipv6,
-                   uint32_t ifIndex);
+  void DropLogger(const Ipv6Header& ipHeader,
+                  Ptr<const Packet> ipPayload,
+                  Ipv6L3Protocol::DropReason reason,
+                  Ptr<Ipv6> ipv6,
+                  uint32_t ifIndex);
   /// Log a packet being dropped by a queue
   /// \param ipPayload IP payload
-  void QueueDropLogger (Ptr<const Packet> ipPayload);
+  void QueueDropLogger(Ptr<const Packet> ipPayload);
   /// Log a packet being dropped by a queue disc
   /// \param item queue disc item
-  void QueueDiscDropLogger (Ptr<const QueueDiscItem> item);
+  void QueueDiscDropLogger(Ptr<const QueueDiscItem> item);
 
   Ptr<Ipv6FlowClassifier> m_classifier; //!< the Ipv6FlowClassifier this probe is associated with
 };

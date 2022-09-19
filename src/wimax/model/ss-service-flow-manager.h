@@ -60,74 +60,74 @@ public:
    *
    * \param device the device to which the service flow manager will be attached
    */
-  SsServiceFlowManager (Ptr<SubscriberStationNetDevice> device);
-  ~SsServiceFlowManager (void);
-  void DoDispose (void);
+  SsServiceFlowManager(Ptr<SubscriberStationNetDevice> device);
+  ~SsServiceFlowManager(void);
+  void DoDispose(void);
 
   /**
    * Register this type.
    * \return The TypeId.
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
   /**
    * \brief add a service flow to the list
    * \param serviceFlow the service flow to add
    */
-  void AddServiceFlow (ServiceFlow* serviceFlow);
+  void AddServiceFlow(ServiceFlow* serviceFlow);
   /**
    * \brief add a service flow to the list
    * \param serviceFlow the service flow to add
    */
-  void AddServiceFlow (ServiceFlow serviceFlow);
+  void AddServiceFlow(ServiceFlow serviceFlow);
   /**
    * \brief sets the maximum retries on DSA request message
    * \param maxDsaReqRetries the maximum retries on DSA request message
    */
-  void SetMaxDsaReqRetries (uint8_t maxDsaReqRetries);
+  void SetMaxDsaReqRetries(uint8_t maxDsaReqRetries);
   /**
    * \return the maximum retries on DSA request message
    */
-  uint8_t GetMaxDsaReqRetries (void) const;
+  uint8_t GetMaxDsaReqRetries(void) const;
 
   /**
    * Get DSA response timeout event
    * \returns the DSA response timeout event
    */
-  EventId GetDsaRspTimeoutEvent (void) const;
+  EventId GetDsaRspTimeoutEvent(void) const;
   /**
    * Get DSA ack timeout event
    * \returns the DSA ack timeput event
    */
-  EventId GetDsaAckTimeoutEvent (void) const;
+  EventId GetDsaAckTimeoutEvent(void) const;
 
   /// Initiate service flows
-  void InitiateServiceFlows (void);
+  void InitiateServiceFlows(void);
 
   /**
    * Create DSA request
    * \param serviceFlow the service flow
    * \returns the DSA request
    */
-  DsaReq CreateDsaReq (const ServiceFlow* serviceFlow);
+  DsaReq CreateDsaReq(const ServiceFlow* serviceFlow);
 
   /**
    * Create DSA ack
    * \returns the packet
    */
-  Ptr<Packet> CreateDsaAck (void);
+  Ptr<Packet> CreateDsaAck(void);
 
   /**
    * Schedule DSA response
    * \param serviceFlow the service flow
    */
-  void ScheduleDsaReq (const ServiceFlow* serviceFlow);
+  void ScheduleDsaReq(const ServiceFlow* serviceFlow);
 
   /**
    * Process DSA response
    * \param dsaRsp the DSA response
    */
-  void ProcessDsaRsp (const DsaRsp& dsaRsp);
+  void ProcessDsaRsp(const DsaRsp& dsaRsp);
 
 private:
   Ptr<SubscriberStationNetDevice> m_device; ///< the device

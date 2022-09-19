@@ -86,14 +86,14 @@ public:
    * \param servingCellId the cell ID of the eNodeB instance whom this ANR
    *                      instance is to be associated with
    */
-  LteAnr (uint16_t servingCellId);
-  virtual ~LteAnr ();
+  LteAnr(uint16_t servingCellId);
+  virtual ~LteAnr();
 
   /**
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId ();
+  static TypeId GetTypeId();
 
   /**
    * \brief Provide an advance information about a related neighbouring cell
@@ -109,7 +109,7 @@ public:
    * of a handover, unless a measurement report of the cell is received, which
    * will update the NoHo flag to FALSE.
    */
-  void AddNeighbourRelation (uint16_t cellId);
+  void AddNeighbourRelation(uint16_t cellId);
 
   /**
    * \brief Remove an existing Neighbour Relation entry.
@@ -119,7 +119,7 @@ public:
    * network operations and maintenance, as depicted in Section 22.3.2a of
    * 3GPP TS 36.300.
    */
-  void RemoveNeighbourRelation (uint16_t cellId);
+  void RemoveNeighbourRelation(uint16_t cellId);
 
   /**
    * \brief Set the "user" part of the ANR SAP interface that this ANR instance
@@ -127,22 +127,22 @@ public:
    * \param s a reference to the "user" part of the interface, typically a
    *          member of an LteEnbRrc instance
    */
-  virtual void SetLteAnrSapUser (LteAnrSapUser* s);
+  virtual void SetLteAnrSapUser(LteAnrSapUser* s);
 
   /**
    * \brief Export the "provider" part of the ANR SAP interface.
    * \return the reference to the "provider" part of the interface, typically to
    *         be kept by an LteEnbRrc instance
    */
-  virtual LteAnrSapProvider* GetLteAnrSapProvider ();
+  virtual LteAnrSapProvider* GetLteAnrSapProvider();
 
   /// let the forwarder class access the protected and private members
   friend class MemberLteAnrSapProvider<LteAnr>;
 
 protected:
   // inherited from Object
-  virtual void DoInitialize ();
-  virtual void DoDispose ();
+  virtual void DoInitialize();
+  virtual void DoDispose();
 
 private:
   // ANR SAP PROVIDER IMPLEMENTATION
@@ -151,20 +151,20 @@ private:
    * \brief Implementation of LteAnrSapProvider::ReportUeMeas.
    * \param measResults a single report of one measurement identity
    */
-  void DoReportUeMeas (LteRrcSap::MeasResults measResults);
+  void DoReportUeMeas(LteRrcSap::MeasResults measResults);
 
   /**
    * \brief Implementation of LteAnrSapProvider::AddNeighbourRelation.
    * \param cellId the Physical Cell ID of the new neighbouring cell
    */
-  void DoAddNeighbourRelation (uint16_t cellId);
+  void DoAddNeighbourRelation(uint16_t cellId);
 
   /**
    * \brief Implementation of LteAnrSapProvider::GetNoRemove.
    * \param cellId the Physical Cell ID of the neighbouring cell of interest
    * \return if true, the Neighbour Relation shall *not* be removed from the NRT
    */
-  bool DoGetNoRemove (uint16_t cellId) const;
+  bool DoGetNoRemove(uint16_t cellId) const;
 
   /**
    * \brief Implementation of LteAnrSapProvider::GetNoHo.
@@ -172,7 +172,7 @@ private:
    * \return if true, the Neighbour Relation shall *not* be used by the eNodeB
    *         for handover reasons
    */
-  bool DoGetNoHo (uint16_t cellId) const;
+  bool DoGetNoHo(uint16_t cellId) const;
 
   /**
    * \brief Implementation of LteAnrSapProvider::GetNoX2.
@@ -181,7 +181,7 @@ private:
    *         order to initiate procedures towards the eNodeB parenting the
    *         target cell
    */
-  bool DoGetNoX2 (uint16_t cellId) const;
+  bool DoGetNoX2(uint16_t cellId) const;
 
   // ANR SAP
 
@@ -225,7 +225,7 @@ private:
    * \param cellId
    * \returns the neighbor relation
    */
-  const NeighbourRelation_t* Find (uint16_t cellId) const;
+  const NeighbourRelation_t* Find(uint16_t cellId) const;
 
   /// The expected measurement identity
   uint8_t m_measId;

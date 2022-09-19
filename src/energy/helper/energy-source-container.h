@@ -54,12 +54,12 @@ public:
    * \brief Get the type ID.
    * \return The object TypeId.
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
   /**
    * Creates an empty EnergySourceContainer.
    */
-  EnergySourceContainer ();
-  ~EnergySourceContainer ();
+  EnergySourceContainer();
+  ~EnergySourceContainer();
 
   /**
    * \param source Pointer to an EnergySource.
@@ -67,7 +67,7 @@ public:
    * Creates an EnergySourceContianer with exactly one EnergySource previously
    * instantiated.
    */
-  EnergySourceContainer (Ptr<EnergySource> source);
+  EnergySourceContainer(Ptr<EnergySource> source);
 
   /**
    * \param sourceName Name of EnergySource.
@@ -76,7 +76,7 @@ public:
    * instantiated and assigned a name using the Object name service. This
    * EnergySource is specified by its assigned name.
    */
-  EnergySourceContainer (std::string sourceName);
+  EnergySourceContainer(std::string sourceName);
 
   /**
    * \param a A EnergySourceContainer.
@@ -88,7 +88,7 @@ public:
    * \note Can be used to concatenate 2 Ptr<EnergySource> directly. C++ will be
    * calling EnergySourceContainer constructor with Ptr<EnergySource> first.
    */
-  EnergySourceContainer (const EnergySourceContainer& a, const EnergySourceContainer& b);
+  EnergySourceContainer(const EnergySourceContainer& a, const EnergySourceContainer& b);
 
   /**
    * \brief Get an iterator which refers to the first EnergySource pointer in
@@ -109,7 +109,7 @@ public:
    *     }
    * \endcode
    */
-  Iterator Begin (void) const;
+  Iterator Begin(void) const;
 
   /**
    * \brief Get an iterator which refers to the last EnergySource pointer in
@@ -130,14 +130,14 @@ public:
    *     }
    * \endcode
    */
-  Iterator End (void) const;
+  Iterator End(void) const;
 
   /**
    * \brief Get the number of Ptr<EnergySource> stored in this container.
    *
    * \returns The number of Ptr<EnergySource> stored in this container.
    */
-  uint32_t GetN (void) const;
+  uint32_t GetN(void) const;
 
   /**
    * \brief Get the i-th Ptr<EnergySource> stored in this container.
@@ -145,7 +145,7 @@ public:
    * \param i Index of the requested Ptr<EnergySource>.
    * \returns The requested Ptr<EnergySource>.
    */
-  Ptr<EnergySource> Get (uint32_t i) const;
+  Ptr<EnergySource> Get(uint32_t i) const;
 
   /**
    * \param container Another EnergySourceContainer to append.
@@ -153,14 +153,14 @@ public:
    * Appends the contents of another EnergySourceContainer to the end of this
    * EnergySourceContainer.
    */
-  void Add (EnergySourceContainer container);
+  void Add(EnergySourceContainer container);
 
   /**
    * \brief Append a single Ptr<EnergySource> to the end of this container.
    *
    * \param source Pointer to an EnergySource.
    */
-  void Add (Ptr<EnergySource> source);
+  void Add(Ptr<EnergySource> source);
 
   /**
    * \brief Append a single Ptr<EnergySource> referred to by its object name to
@@ -168,15 +168,15 @@ public:
    *
    * \param sourceName Name of EnergySource object.
    */
-  void Add (std::string sourceName);
+  void Add(std::string sourceName);
 
 private:
-  virtual void DoDispose (void);
+  virtual void DoDispose(void);
 
   /**
    * \brief Calls Object::Start () for all EnergySource objects.
    */
-  virtual void DoInitialize (void);
+  virtual void DoInitialize(void);
 
 private:
   std::vector<Ptr<EnergySource>> m_sources; //!< Energy source container

@@ -45,17 +45,17 @@ public:
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
   /**
    * Constructor for the BuildingsChannelConditionModel class
    */
-  BuildingsChannelConditionModel ();
+  BuildingsChannelConditionModel();
 
   /**
    * Destructor for the BuildingsChannelConditionModel class
    */
-  virtual ~BuildingsChannelConditionModel () override;
+  virtual ~BuildingsChannelConditionModel() override;
 
   /**
    * Computes the condition of the channel between a and b.
@@ -64,8 +64,8 @@ public:
    * \param b mobility model
    * \return the condition of the channel between a and b
    */
-  virtual Ptr<ChannelCondition> GetChannelCondition (Ptr<const MobilityModel> a,
-                                                     Ptr<const MobilityModel> b) const override;
+  virtual Ptr<ChannelCondition> GetChannelCondition(Ptr<const MobilityModel> a,
+                                                    Ptr<const MobilityModel> b) const override;
 
   /**
    * If this model uses objects of type RandomVariableStream,
@@ -76,7 +76,7 @@ public:
    * \param stream
    * \return the number of stream indices assigned by this model
    */
-  virtual int64_t AssignStreams (int64_t stream) override;
+  virtual int64_t AssignStreams(int64_t stream) override;
 
 private:
   /**
@@ -87,7 +87,7 @@ private:
    * \param l2 position
    * \return true if the line of sight is blocked, false otherwise
    */
-  bool IsLineOfSightBlocked (const Vector& l1, const Vector& l2) const;
+  bool IsLineOfSightBlocked(const Vector& l1, const Vector& l2) const;
 };
 
 } // namespace ns3

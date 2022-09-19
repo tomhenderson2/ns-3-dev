@@ -129,21 +129,20 @@ public:
    * \param [in] o Time to assign.
    * \return The Time.
    */
-  inline Time&
-  operator= (const Time& o)
+  inline Time& operator=(const Time& o)
   {
     m_data = o.m_data;
     return *this;
   }
 
   /** Default constructor, with value 0. */
-  inline Time ()
-      : m_data ()
+  inline Time()
+      : m_data()
   {
     if (g_markingTimes)
-      {
-        Mark (this);
-      }
+    {
+      Mark(this);
+    }
   }
 
   /**
@@ -151,13 +150,13 @@ public:
    *
    * \param [in] o Time to copy
    */
-  inline Time (const Time& o)
-      : m_data (o.m_data)
+  inline Time(const Time& o)
+      : m_data(o.m_data)
   {
     if (g_markingTimes)
-      {
-        Mark (this);
-      }
+    {
+      Mark(this);
+    }
   }
 
   /**
@@ -165,13 +164,13 @@ public:
    *
    * \param [in] o Time from which take the data
    */
-  Time (Time&& o)
-      : m_data (o.m_data)
+  Time(Time&& o)
+      : m_data(o.m_data)
   {
     if (g_markingTimes)
-      {
-        Mark (this);
-      }
+    {
+      Mark(this);
+    }
   }
 
   /**
@@ -184,76 +183,76 @@ public:
    *  The current time resolution will be assumed as the unit.
    *  \param [in] v The value.
    */
-  explicit inline Time (double v)
-      : m_data (lround (v))
+  explicit inline Time(double v)
+      : m_data(lround(v))
   {
     if (g_markingTimes)
-      {
-        Mark (this);
-      }
+    {
+      Mark(this);
+    }
   }
 
-  explicit inline Time (int v)
-      : m_data (v)
+  explicit inline Time(int v)
+      : m_data(v)
   {
     if (g_markingTimes)
-      {
-        Mark (this);
-      }
+    {
+      Mark(this);
+    }
   }
 
-  explicit inline Time (long int v)
-      : m_data (v)
+  explicit inline Time(long int v)
+      : m_data(v)
   {
     if (g_markingTimes)
-      {
-        Mark (this);
-      }
+    {
+      Mark(this);
+    }
   }
 
-  explicit inline Time (long long int v)
-      : m_data (v)
+  explicit inline Time(long long int v)
+      : m_data(v)
   {
     if (g_markingTimes)
-      {
-        Mark (this);
-      }
+    {
+      Mark(this);
+    }
   }
 
-  explicit inline Time (unsigned int v)
-      : m_data (v)
+  explicit inline Time(unsigned int v)
+      : m_data(v)
   {
     if (g_markingTimes)
-      {
-        Mark (this);
-      }
+    {
+      Mark(this);
+    }
   }
 
-  explicit inline Time (unsigned long int v)
-      : m_data (v)
+  explicit inline Time(unsigned long int v)
+      : m_data(v)
   {
     if (g_markingTimes)
-      {
-        Mark (this);
-      }
+    {
+      Mark(this);
+    }
   }
 
-  explicit inline Time (unsigned long long int v)
-      : m_data (v)
+  explicit inline Time(unsigned long long int v)
+      : m_data(v)
   {
     if (g_markingTimes)
-      {
-        Mark (this);
-      }
+    {
+      Mark(this);
+    }
   }
 
-  explicit inline Time (const int64x64_t& v)
-      : m_data (v.Round ())
+  explicit inline Time(const int64x64_t& v)
+      : m_data(v.Round())
   {
     if (g_markingTimes)
-      {
-        Mark (this);
-      }
+    {
+      Mark(this);
+    }
   }
 
   /**@}*/ // Numeric constructors
@@ -278,17 +277,16 @@ public:
    * occur.
    * \param [in] s The string to parse into a Time
    */
-  explicit Time (const std::string& s);
+  explicit Time(const std::string& s);
 
   /**
    * Minimum representable Time
    * Not to be confused with Min(Time,Time).
    * \returns the minimum representable Time.
    */
-  static Time
-  Min ()
+  static Time Min()
   {
-    return Time (std::numeric_limits<int64_t>::min ());
+    return Time(std::numeric_limits<int64_t>::min());
   }
 
   /**
@@ -296,27 +294,25 @@ public:
    * Not to be confused with Max(Time,Time).
    * \returns the maximum representable Time.
    */
-  static Time
-  Max ()
+  static Time Max()
   {
-    return Time (std::numeric_limits<int64_t>::max ());
+    return Time(std::numeric_limits<int64_t>::max());
   }
 
   /** Destructor */
-  ~Time ()
+  ~Time()
   {
     if (g_markingTimes)
-      {
-        Clear (this);
-      }
+    {
+      Clear(this);
+    }
   }
 
   /**
    * Exactly equivalent to `t == 0`.
    * \return \c true if the time is zero, \c false otherwise.
    */
-  inline bool
-  IsZero (void) const
+  inline bool IsZero(void) const
   {
     return m_data == 0;
   }
@@ -325,8 +321,7 @@ public:
    * Exactly equivalent to `t <= 0`.
    * \return \c true if the time is negative or zero, \c false otherwise.
    */
-  inline bool
-  IsNegative (void) const
+  inline bool IsNegative(void) const
   {
     return m_data <= 0;
   }
@@ -335,8 +330,7 @@ public:
    * Exactly equivalent to `t >= 0`.
    * \return \c true if the time is positive or zero, \c false otherwise.
    */
-  inline bool
-  IsPositive (void) const
+  inline bool IsPositive(void) const
   {
     return m_data >= 0;
   }
@@ -345,8 +339,7 @@ public:
    * Exactly equivalent to `t < 0`.
    * \return \c true if the time is strictly negative, \c false otherwise.
    */
-  inline bool
-  IsStrictlyNegative (void) const
+  inline bool IsStrictlyNegative(void) const
   {
     return m_data < 0;
   }
@@ -355,8 +348,7 @@ public:
    * Exactly equivalent to `t > 0`.
    * \return \c true if the time is strictly positive, \c false otherwise.
    */
-  inline bool
-  IsStrictlyPositive (void) const
+  inline bool IsStrictlyPositive(void) const
   {
     return m_data > 0;
   }
@@ -367,8 +359,7 @@ public:
    * \param [in] o The other Time
    * \return -1,0,+1 if `this < o`, `this == o`, or `this > o`
    */
-  inline int
-  Compare (const Time& o) const
+  inline int Compare(const Time& o) const
   {
     return (m_data < o.m_data) ? -1 : (m_data == o.m_data) ? 0 : 1;
   }
@@ -389,64 +380,54 @@ public:
    *
    * \return An approximate value in the indicated unit.
    */
-  inline double
-  GetYears (void) const
+  inline double GetYears(void) const
   {
-    return ToDouble (Time::Y);
+    return ToDouble(Time::Y);
   }
 
-  inline double
-  GetDays (void) const
+  inline double GetDays(void) const
   {
-    return ToDouble (Time::D);
+    return ToDouble(Time::D);
   }
 
-  inline double
-  GetHours (void) const
+  inline double GetHours(void) const
   {
-    return ToDouble (Time::H);
+    return ToDouble(Time::H);
   }
 
-  inline double
-  GetMinutes (void) const
+  inline double GetMinutes(void) const
   {
-    return ToDouble (Time::MIN);
+    return ToDouble(Time::MIN);
   }
 
-  inline double
-  GetSeconds (void) const
+  inline double GetSeconds(void) const
   {
-    return ToDouble (Time::S);
+    return ToDouble(Time::S);
   }
 
-  inline int64_t
-  GetMilliSeconds (void) const
+  inline int64_t GetMilliSeconds(void) const
   {
-    return ToInteger (Time::MS);
+    return ToInteger(Time::MS);
   }
 
-  inline int64_t
-  GetMicroSeconds (void) const
+  inline int64_t GetMicroSeconds(void) const
   {
-    return ToInteger (Time::US);
+    return ToInteger(Time::US);
   }
 
-  inline int64_t
-  GetNanoSeconds (void) const
+  inline int64_t GetNanoSeconds(void) const
   {
-    return ToInteger (Time::NS);
+    return ToInteger(Time::NS);
   }
 
-  inline int64_t
-  GetPicoSeconds (void) const
+  inline int64_t GetPicoSeconds(void) const
   {
-    return ToInteger (Time::PS);
+    return ToInteger(Time::PS);
   }
 
-  inline int64_t
-  GetFemtoSeconds (void) const
+  inline int64_t GetFemtoSeconds(void) const
   {
-    return ToInteger (Time::FS);
+    return ToInteger(Time::FS);
   }
 
   /**@}*/ // Convert to Number in a Unit.
@@ -461,22 +442,19 @@ public:
    * Get the raw time value, in the current resolution unit.
    * \returns The raw time value
    */
-  inline int64_t
-  GetTimeStep (void) const
+  inline int64_t GetTimeStep(void) const
   {
     return m_data;
   }
 
-  inline double
-  GetDouble (void) const
+  inline double GetDouble(void) const
   {
-    return static_cast<double> (m_data);
+    return static_cast<double>(m_data);
   }
 
-  inline int64_t
-  GetInteger (void) const
+  inline int64_t GetInteger(void) const
   {
-    return GetTimeStep ();
+    return GetTimeStep();
   }
 
   /**@}*/ // Convert to Raw Value
@@ -488,11 +466,11 @@ public:
    * user-provided time values in Time objects and Time objects
    * in user-expected time units.
    */
-  static void SetResolution (enum Unit resolution);
+  static void SetResolution(enum Unit resolution);
   /**
    * \returns The current global resolution.
    */
-  static enum Unit GetResolution (void);
+  static enum Unit GetResolution(void);
 
   /**
    *  Create a Time in the current unit.
@@ -500,10 +478,9 @@ public:
    *  \param [in] value The value of the new Time.
    *  \return A Time with \pname{value} in the current time unit.
    */
-  inline static Time
-  From (const int64x64_t& value)
+  inline static Time From(const int64x64_t& value)
   {
-    return Time (value);
+    return Time(value);
   }
 
   /**
@@ -519,43 +496,40 @@ public:
    *  \param [in] unit The unit of \pname{value}
    *  \return The Time representing \pname{value} in \c unit
    */
-  inline static Time
-  FromInteger (uint64_t value, enum Unit unit)
+  inline static Time FromInteger(uint64_t value, enum Unit unit)
   {
-    struct Information* info = PeekInformation (unit);
+    struct Information* info = PeekInformation(unit);
     if (info->fromMul)
-      {
-        value *= info->factor;
-      }
+    {
+      value *= info->factor;
+    }
     else
-      {
-        value /= info->factor;
-      }
-    return Time (value);
+    {
+      value /= info->factor;
+    }
+    return Time(value);
   }
 
-  inline static Time
-  FromDouble (double value, enum Unit unit)
+  inline static Time FromDouble(double value, enum Unit unit)
   {
-    return From (int64x64_t (value), unit);
+    return From(int64x64_t(value), unit);
   }
 
-  inline static Time
-  From (const int64x64_t& value, enum Unit unit)
+  inline static Time From(const int64x64_t& value, enum Unit unit)
   {
-    struct Information* info = PeekInformation (unit);
+    struct Information* info = PeekInformation(unit);
     // DO NOT REMOVE this temporary variable. It's here
     // to work around a compiler bug in gcc 3.4
     int64x64_t retval = value;
     if (info->fromMul)
-      {
-        retval *= info->timeFrom;
-      }
+    {
+      retval *= info->timeFrom;
+    }
     else
-      {
-        retval.MulByInvert (info->timeFrom);
-      }
-    return Time (retval);
+    {
+      retval.MulByInvert(info->timeFrom);
+    }
+    return Time(retval);
   }
 
   /**@}*/ // Create Times from Values and Units
@@ -572,41 +546,38 @@ public:
    *  \param [in] unit The desired unit
    *  \return The Time expressed in \pname{unit}
    */
-  inline int64_t
-  ToInteger (enum Unit unit) const
+  inline int64_t ToInteger(enum Unit unit) const
   {
-    struct Information* info = PeekInformation (unit);
+    struct Information* info = PeekInformation(unit);
     int64_t v = m_data;
     if (info->toMul)
-      {
-        v *= info->factor;
-      }
+    {
+      v *= info->factor;
+    }
     else
-      {
-        v /= info->factor;
-      }
+    {
+      v /= info->factor;
+    }
     return v;
   }
 
-  inline double
-  ToDouble (enum Unit unit) const
+  inline double ToDouble(enum Unit unit) const
   {
-    return To (unit).GetDouble ();
+    return To(unit).GetDouble();
   }
 
-  inline int64x64_t
-  To (enum Unit unit) const
+  inline int64x64_t To(enum Unit unit) const
   {
-    struct Information* info = PeekInformation (unit);
-    int64x64_t retval = int64x64_t (m_data);
+    struct Information* info = PeekInformation(unit);
+    int64x64_t retval = int64x64_t(m_data);
     if (info->toMul)
-      {
-        retval *= info->timeTo;
-      }
+    {
+      retval *= info->timeTo;
+    }
     else
-      {
-        retval.MulByInvert (info->timeTo);
-      }
+    {
+      retval.MulByInvert(info->timeTo);
+    }
     return retval;
   }
 
@@ -618,10 +589,9 @@ public:
    * \param [in] unit The unit to round to.
    * \return The Time rounded to the specific unit.
    */
-  Time
-  RoundTo (enum Unit unit) const
+  Time RoundTo(enum Unit unit) const
   {
-    return From (this->To (unit).Round (), unit);
+    return From(this->To(unit).Round(), unit);
   }
 
   /**
@@ -637,14 +607,14 @@ public:
    * \param [in] unit The unit to use.
    * \return The Time with embedded unit.
    */
-  TimeWithUnit As (const enum Unit unit = Time::AUTO) const;
+  TimeWithUnit As(const enum Unit unit = Time::AUTO) const;
 
   /**
    * TracedCallback signature for Time
    *
    * \param [in] value Current value of Time
    */
-  typedef void (*TracedCallback) (Time value);
+  typedef void (*TracedCallback)(Time value);
 
 private:
   /** How to convert between other units and the current unit. */
@@ -669,10 +639,9 @@ private:
    *
    * \return A pointer to the current Resolution
    */
-  static inline struct Resolution*
-  PeekResolution (void)
+  static inline struct Resolution* PeekResolution(void)
   {
-    static struct Time::Resolution resolution = SetDefaultNsResolution ();
+    static struct Time::Resolution resolution = SetDefaultNsResolution();
     return &resolution;
   }
 
@@ -682,10 +651,9 @@ private:
    *  \param [in] timeUnit The Unit to get Information for
    *  \return The Information for \pname{timeUnit}
    */
-  static inline struct Information*
-  PeekInformation (enum Unit timeUnit)
+  static inline struct Information* PeekInformation(enum Unit timeUnit)
   {
-    return &(PeekResolution ()->info[timeUnit]);
+    return &(PeekResolution()->info[timeUnit]);
   }
 
   /**
@@ -693,7 +661,7 @@ private:
    *
    * \return The Resolution object for the default resolution.
    */
-  static struct Resolution SetDefaultNsResolution (void);
+  static struct Resolution SetDefaultNsResolution(void);
   /**
    *  Set the current Resolution.
    *
@@ -701,8 +669,9 @@ private:
    *  \param [in,out] resolution The Resolution record to update.
    *  \param [in] convert Whether to convert existing Time objects to the new resolution.
    */
-  static void
-  SetResolution (enum Unit unit, struct Resolution* resolution, const bool convert = true);
+  static void SetResolution(enum Unit unit,
+                            struct Resolution* resolution,
+                            const bool convert = true);
 
   /**
    *  Record all instances of Time, so we can rescale them when
@@ -747,7 +716,7 @@ public:
    *
    * \return \c true on the first call
    */
-  static bool StaticInit ();
+  static bool StaticInit();
 
 private:
   /**
@@ -766,22 +735,22 @@ private:
    *  \internal
    *  Has to be visible to the Simulator class, hence the friending.
    */
-  static void ClearMarkedTimes ();
+  static void ClearMarkedTimes();
   /**
    *  Record a Time instance with the MarkedTimes.
    *  \param [in] time The Time instance to record.
    */
-  static void Mark (Time* const time);
+  static void Mark(Time* const time);
   /**
    *  Remove a Time instance from the MarkedTimes, called by ~Time().
    *  \param [in] time The Time instance to remove.
    */
-  static void Clear (Time* const time);
+  static void Clear(Time* const time);
   /**
    *  Convert existing Times to the new unit.
    *  \param [in] unit The Unit to convert existing Times to.
    */
-  static void ConvertTimes (const enum Unit unit);
+  static void ConvertTimes(const enum Unit unit);
 
   // Operator and related functions which need access
 
@@ -789,12 +758,12 @@ private:
    * \name Comparison operators
    * @{
    */
-  friend bool operator== (const Time& lhs, const Time& rhs);
-  friend bool operator!= (const Time& lhs, const Time& rhs);
-  friend bool operator<= (const Time& lhs, const Time& rhs);
-  friend bool operator>= (const Time& lhs, const Time& rhs);
+  friend bool operator==(const Time& lhs, const Time& rhs);
+  friend bool operator!=(const Time& lhs, const Time& rhs);
+  friend bool operator<=(const Time& lhs, const Time& rhs);
+  friend bool operator>=(const Time& lhs, const Time& rhs);
   friend bool operator<(const Time& lhs, const Time& rhs);
-  friend bool operator> (const Time& lhs, const Time& rhs);
+  friend bool operator>(const Time& lhs, const Time& rhs);
   friend bool operator<(const Time& time, const EventId& event);
   /**@}*/ // Comparison operators
 
@@ -802,50 +771,53 @@ private:
    * \name Arithmetic operators
    * @{
    */
-  friend Time operator+ (const Time& lhs, const Time& rhs);
-  friend Time operator- (const Time& lhs, const Time& rhs);
-  friend Time operator* (const Time& lhs, const int64x64_t& rhs);
-  friend Time operator* (const int64x64_t& lhs, const Time& rhs);
-  friend int64x64_t operator/ (const Time& lhs, const Time& rhs);
-  friend Time operator/ (const Time& lhs, const int64x64_t& rhs);
-  friend Time operator% (const Time& lhs, const Time& rhs);
-  friend int64_t Div (const Time& lhs, const Time& rhs);
-  friend Time Rem (const Time& lhs, const Time& rhs);
+  friend Time operator+(const Time& lhs, const Time& rhs);
+  friend Time operator-(const Time& lhs, const Time& rhs);
+  friend Time operator*(const Time& lhs, const int64x64_t& rhs);
+  friend Time operator*(const int64x64_t& lhs, const Time& rhs);
+  friend int64x64_t operator/(const Time& lhs, const Time& rhs);
+  friend Time operator/(const Time& lhs, const int64x64_t& rhs);
+  friend Time operator%(const Time& lhs, const Time& rhs);
+  friend int64_t Div(const Time& lhs, const Time& rhs);
+  friend Time Rem(const Time& lhs, const Time& rhs);
 
   template <class T>
-  friend typename std::enable_if<std::is_integral<T>::value, Time>::type operator* (const Time& lhs,
-                                                                                    T rhs);
+  friend typename std::enable_if<std::is_integral<T>::value, Time>::type operator*(const Time& lhs,
+                                                                                   T rhs);
 
   // Reversed arg version (forwards to `rhs * lhs`)
   // Accepts both integers and decimal types
   template <class T>
-  friend typename std::enable_if<std::is_arithmetic<T>::value, Time>::type
-  operator* (T lhs, const Time& rhs);
+  friend typename std::enable_if<std::is_arithmetic<T>::value, Time>::type operator*(
+      T lhs,
+      const Time& rhs);
 
   template <class T>
-  friend typename std::enable_if<std::is_integral<T>::value, Time>::type operator/ (const Time& lhs,
-                                                                                    T rhs);
+  friend typename std::enable_if<std::is_integral<T>::value, Time>::type operator/(const Time& lhs,
+                                                                                   T rhs);
 
-  friend Time Abs (const Time& time);
-  friend Time Max (const Time& timeA, const Time& timeB);
-  friend Time Min (const Time& timeA, const Time& timeB);
+  friend Time Abs(const Time& time);
+  friend Time Max(const Time& timeA, const Time& timeB);
+  friend Time Min(const Time& timeA, const Time& timeB);
 
   /**@}*/ // Arithmetic operators
 
   // Leave undocumented
   template <class T>
-  friend typename std::enable_if<std::is_floating_point<T>::value, Time>::type
-  operator* (const Time& lhs, T rhs);
+  friend typename std::enable_if<std::is_floating_point<T>::value, Time>::type operator*(
+      const Time& lhs,
+      T rhs);
   template <class T>
-  friend typename std::enable_if<std::is_floating_point<T>::value, Time>::type
-  operator/ (const Time& lhs, T rhs);
+  friend typename std::enable_if<std::is_floating_point<T>::value, Time>::type operator/(
+      const Time& lhs,
+      T rhs);
 
   /**
    * \name Compound assignment operators
    * @{
    */
-  friend Time& operator+= (Time& lhs, const Time& rhs);
-  friend Time& operator-= (Time& lhs, const Time& rhs);
+  friend Time& operator+=(Time& lhs, const Time& rhs);
+  friend Time& operator-=(Time& lhs, const Time& rhs);
   /**@}*/ // Compound assignment
 
   int64_t m_data; //!< Virtual time value, in the current unit.
@@ -861,7 +833,7 @@ namespace TracedValueCallback
  * \param [in] oldValue Original value of the traced variable
  * \param [in] newValue New value of the traced variable
  */
-typedef void (*Time) (Time oldValue, Time newValue);
+typedef void (*Time)(Time oldValue, Time newValue);
 
 } // namespace TracedValueCallback
 
@@ -870,7 +842,7 @@ typedef void (*Time) (Time oldValue, Time newValue);
  * This is internal to the Time implementation.
  * \relates Time
  */
-[[maybe_unused]] static bool g_TimeStaticInit = Time::StaticInit ();
+[[maybe_unused]] static bool g_TimeStaticInit = Time::StaticInit();
 
 /**
  * Equality operator for Time.
@@ -878,8 +850,7 @@ typedef void (*Time) (Time oldValue, Time newValue);
  * \param [in] rhs The second value
  * \returns \c true if the two input values are equal.
  */
-inline bool
-operator== (const Time& lhs, const Time& rhs)
+inline bool operator==(const Time& lhs, const Time& rhs)
 {
   return lhs.m_data == rhs.m_data;
 }
@@ -890,8 +861,7 @@ operator== (const Time& lhs, const Time& rhs)
  * \param [in] rhs The second value
  * \returns \c true if the two input values not are equal.
  */
-inline bool
-operator!= (const Time& lhs, const Time& rhs)
+inline bool operator!=(const Time& lhs, const Time& rhs)
 {
   return lhs.m_data != rhs.m_data;
 }
@@ -902,8 +872,7 @@ operator!= (const Time& lhs, const Time& rhs)
  * \param [in] rhs The second value
  * \returns \c true if the first input value is less than or equal to the second input value.
  */
-inline bool
-operator<= (const Time& lhs, const Time& rhs)
+inline bool operator<=(const Time& lhs, const Time& rhs)
 {
   return lhs.m_data <= rhs.m_data;
 }
@@ -914,8 +883,7 @@ operator<= (const Time& lhs, const Time& rhs)
  * \param [in] rhs The second value
  * \returns \c true if the first input value is greater than or equal to the second input value.
  */
-inline bool
-operator>= (const Time& lhs, const Time& rhs)
+inline bool operator>=(const Time& lhs, const Time& rhs)
 {
   return lhs.m_data >= rhs.m_data;
 }
@@ -926,8 +894,7 @@ operator>= (const Time& lhs, const Time& rhs)
  * \param [in] rhs The second value
  * \returns \c true if the first input value is less than the second input value.
  */
-inline bool
-operator<(const Time& lhs, const Time& rhs)
+inline bool operator<(const Time& lhs, const Time& rhs)
 {
   return lhs.m_data < rhs.m_data;
 }
@@ -938,8 +905,7 @@ operator<(const Time& lhs, const Time& rhs)
  * \param [in] rhs The second value
  * \returns \c true if the first input value is greater than the second input value.
  */
-inline bool
-operator> (const Time& lhs, const Time& rhs)
+inline bool operator>(const Time& lhs, const Time& rhs)
 {
   return lhs.m_data > rhs.m_data;
 }
@@ -961,16 +927,15 @@ operator> (const Time& lhs, const Time& rhs)
  * \returns \c true if \p time is before (less than) the
  *          time stamp of the EventId.
  */
-inline bool
-operator<(const Time& time, const EventId& event)
+inline bool operator<(const Time& time, const EventId& event)
 {
   // Negative Time is less than any possible EventId, which are all >= 0.
   if (time.m_data < 0)
-    {
-      return true;
-    }
+  {
+    return true;
+  }
   // Time must be >= 0 so casting to unsigned is safe.
-  return static_cast<uint64_t> (time.m_data) < event.GetTs ();
+  return static_cast<uint64_t>(time.m_data) < event.GetTs();
 }
 
 /**
@@ -979,10 +944,9 @@ operator<(const Time& time, const EventId& event)
  * \param [in] rhs The second value
  * \returns The sum of the two input values.
  */
-inline Time
-operator+ (const Time& lhs, const Time& rhs)
+inline Time operator+(const Time& lhs, const Time& rhs)
 {
-  return Time (lhs.m_data + rhs.m_data);
+  return Time(lhs.m_data + rhs.m_data);
 }
 
 /**
@@ -991,10 +955,9 @@ operator+ (const Time& lhs, const Time& rhs)
  * \param [in] rhs The second value
  * \returns The difference of the two input values.
  */
-inline Time
-operator- (const Time& lhs, const Time& rhs)
+inline Time operator-(const Time& lhs, const Time& rhs)
 {
-  return Time (lhs.m_data - rhs.m_data);
+  return Time(lhs.m_data - rhs.m_data);
 }
 
 /**
@@ -1003,12 +966,11 @@ operator- (const Time& lhs, const Time& rhs)
  * \param [in] rhs The second value
  * \returns The Time scaled by the other operand.
  */
-inline Time
-operator* (const Time& lhs, const int64x64_t& rhs)
+inline Time operator*(const Time& lhs, const int64x64_t& rhs)
 {
   int64x64_t res = lhs.m_data;
   res *= rhs;
-  return Time (res);
+  return Time(res);
 }
 
 /**
@@ -1017,8 +979,7 @@ operator* (const Time& lhs, const int64x64_t& rhs)
  * \param [in] rhs The second value
  * \returns The Time scaled by the other operand.
  */
-inline Time
-operator* (const int64x64_t& lhs, const Time& rhs)
+inline Time operator*(const int64x64_t& lhs, const Time& rhs)
 {
   return rhs * lhs;
 }
@@ -1033,20 +994,19 @@ operator* (const int64x64_t& lhs, const Time& rhs)
  * \returns A new Time instance containing the scaled value
  */
 template <class T>
-typename std::enable_if<std::is_integral<T>::value, Time>::type
-operator* (const Time& lhs, T rhs)
+typename std::enable_if<std::is_integral<T>::value, Time>::type operator*(const Time& lhs, T rhs)
 {
-  static_assert (!std::is_same<T, bool>::value, "Multiplying a Time by a boolean is not supported");
+  static_assert(!std::is_same<T, bool>::value, "Multiplying a Time by a boolean is not supported");
 
-  return Time (lhs.m_data * rhs);
+  return Time(lhs.m_data * rhs);
 }
 
 // Leave undocumented
 template <class T>
-typename std::enable_if<std::is_floating_point<T>::value, Time>::type
-operator* (const Time& lhs, T rhs)
+typename std::enable_if<std::is_floating_point<T>::value, Time>::type operator*(const Time& lhs,
+                                                                                T rhs)
 {
-  return lhs * int64x64_t (rhs);
+  return lhs * int64x64_t(rhs);
 }
 
 /**
@@ -1063,8 +1023,7 @@ operator* (const Time& lhs, T rhs)
  * \returns A new Time instance containing the scaled value
  */
 template <class T>
-typename std::enable_if<std::is_arithmetic<T>::value, Time>::type
-operator* (T lhs, const Time& rhs)
+typename std::enable_if<std::is_arithmetic<T>::value, Time>::type operator*(T lhs, const Time& rhs)
 {
   return rhs * lhs;
 }
@@ -1087,8 +1046,7 @@ operator* (T lhs, const Time& rhs)
  * \param [in] rhs The second value
  * \returns The exact ratio of the two operands.
  */
-inline int64x64_t
-operator/ (const Time& lhs, const Time& rhs)
+inline int64x64_t operator/(const Time& lhs, const Time& rhs)
 {
   int64x64_t num = lhs.m_data;
   int64x64_t den = rhs.m_data;
@@ -1101,12 +1059,11 @@ operator/ (const Time& lhs, const Time& rhs)
  * \param [in] rhs The second value
  * \returns The Time divided by the scalar operand.
  */
-inline Time
-operator/ (const Time& lhs, const int64x64_t& rhs)
+inline Time operator/(const Time& lhs, const int64x64_t& rhs)
 {
   int64x64_t res = lhs.m_data;
   res /= rhs;
-  return Time (res);
+  return Time(res);
 }
 
 /**
@@ -1119,20 +1076,19 @@ operator/ (const Time& lhs, const int64x64_t& rhs)
  * \returns A new Time instance containing the scaled value
  */
 template <class T>
-typename std::enable_if<std::is_integral<T>::value, Time>::type
-operator/ (const Time& lhs, T rhs)
+typename std::enable_if<std::is_integral<T>::value, Time>::type operator/(const Time& lhs, T rhs)
 {
-  static_assert (!std::is_same<T, bool>::value, "Dividing a Time by a boolean is not supported");
+  static_assert(!std::is_same<T, bool>::value, "Dividing a Time by a boolean is not supported");
 
-  return Time (lhs.m_data / rhs);
+  return Time(lhs.m_data / rhs);
 }
 
 // Leave undocumented
 template <class T>
-typename std::enable_if<std::is_floating_point<T>::value, Time>::type
-operator/ (const Time& lhs, T rhs)
+typename std::enable_if<std::is_floating_point<T>::value, Time>::type operator/(const Time& lhs,
+                                                                                T rhs)
 {
-  return lhs / int64x64_t (rhs);
+  return lhs / int64x64_t(rhs);
 }
 
 /**
@@ -1148,16 +1104,14 @@ operator/ (const Time& lhs, T rhs)
  * \returns The remainder of `lhs / rhs`.
  * @{
  */
-inline Time
-operator% (const Time& lhs, const Time& rhs)
+inline Time operator%(const Time& lhs, const Time& rhs)
 {
-  return Time (lhs.m_data % rhs.m_data);
+  return Time(lhs.m_data % rhs.m_data);
 }
 
-inline Time
-Rem (const Time& lhs, const Time& rhs)
+inline Time Rem(const Time& lhs, const Time& rhs)
 {
-  return Time (lhs.m_data % rhs.m_data);
+  return Time(lhs.m_data % rhs.m_data);
 }
 
 /** @} */
@@ -1182,8 +1136,7 @@ Rem (const Time& lhs, const Time& rhs)
  *
  * \see Rem()
  */
-inline int64_t
-Div (const Time& lhs, const Time& rhs)
+inline int64_t Div(const Time& lhs, const Time& rhs)
 {
   return lhs.m_data / rhs.m_data;
 }
@@ -1194,8 +1147,7 @@ Div (const Time& lhs, const Time& rhs)
  * \param [in] rhs The second value
  * \returns The sum of the two inputs.
  */
-inline Time&
-operator+= (Time& lhs, const Time& rhs)
+inline Time& operator+=(Time& lhs, const Time& rhs)
 {
   lhs.m_data += rhs.m_data;
   return lhs;
@@ -1207,8 +1159,7 @@ operator+= (Time& lhs, const Time& rhs)
  * \param [in] rhs The second value
  * \returns The difference of the two operands.
  */
-inline Time&
-operator-= (Time& lhs, const Time& rhs)
+inline Time& operator-=(Time& lhs, const Time& rhs)
 {
   lhs.m_data -= rhs.m_data;
   return lhs;
@@ -1219,10 +1170,9 @@ operator-= (Time& lhs, const Time& rhs)
  * \param [in] time The Time value
  * \returns The absolute value of the input.
  */
-inline Time
-Abs (const Time& time)
+inline Time Abs(const Time& time)
 {
-  return Time ((time.m_data < 0) ? -time.m_data : time.m_data);
+  return Time((time.m_data < 0) ? -time.m_data : time.m_data);
 }
 
 /**
@@ -1231,10 +1181,9 @@ Abs (const Time& time)
  * \param [in] timeB The second value
  * \returns The larger of the two operands.
  */
-inline Time
-Max (const Time& timeA, const Time& timeB)
+inline Time Max(const Time& timeA, const Time& timeB)
 {
-  return Time ((timeA.m_data < timeB.m_data) ? timeB : timeA);
+  return Time((timeA.m_data < timeB.m_data) ? timeB : timeA);
 }
 
 /**
@@ -1243,10 +1192,9 @@ Max (const Time& timeA, const Time& timeB)
  * \param [in] timeB The second value
  * \returns The smaller of the two operands.
  */
-inline Time
-Min (const Time& timeA, const Time& timeB)
+inline Time Min(const Time& timeA, const Time& timeB)
 {
-  return Time ((timeA.m_data > timeB.m_data) ? timeB : timeA);
+  return Time((timeA.m_data > timeB.m_data) ? timeB : timeA);
 }
 
 /**
@@ -1269,7 +1217,7 @@ Min (const Time& timeA, const Time& timeB)
  * \param [in] time The Time to put on the stream.
  * \return The stream.
  */
-std::ostream& operator<< (std::ostream& os, const Time& time);
+std::ostream& operator<<(std::ostream& os, const Time& time);
 /**
  * Time input streamer
  *
@@ -1279,7 +1227,7 @@ std::ostream& operator<< (std::ostream& os, const Time& time);
  * \param [out] time The Time variable to set from the stream data.
  * \return The stream.
  */
-std::istream& operator>> (std::istream& is, Time& time);
+std::istream& operator>>(std::istream& is, Time& time);
 
 /**
  * \ingroup time
@@ -1299,124 +1247,104 @@ std::istream& operator>> (std::istream& is, Time& time);
  * \return The Time
  * @{
  */
-inline Time
-Years (double value)
+inline Time Years(double value)
 {
-  return Time::FromDouble (value, Time::Y);
+  return Time::FromDouble(value, Time::Y);
 }
 
-inline Time
-Years (int64x64_t value)
+inline Time Years(int64x64_t value)
 {
-  return Time::From (value, Time::Y);
+  return Time::From(value, Time::Y);
 }
 
-inline Time
-Days (double value)
+inline Time Days(double value)
 {
-  return Time::FromDouble (value, Time::D);
+  return Time::FromDouble(value, Time::D);
 }
 
-inline Time
-Days (int64x64_t value)
+inline Time Days(int64x64_t value)
 {
-  return Time::From (value, Time::D);
+  return Time::From(value, Time::D);
 }
 
-inline Time
-Hours (double value)
+inline Time Hours(double value)
 {
-  return Time::FromDouble (value, Time::H);
+  return Time::FromDouble(value, Time::H);
 }
 
-inline Time
-Hours (int64x64_t value)
+inline Time Hours(int64x64_t value)
 {
-  return Time::From (value, Time::H);
+  return Time::From(value, Time::H);
 }
 
-inline Time
-Minutes (double value)
+inline Time Minutes(double value)
 {
-  return Time::FromDouble (value, Time::MIN);
+  return Time::FromDouble(value, Time::MIN);
 }
 
-inline Time
-Minutes (int64x64_t value)
+inline Time Minutes(int64x64_t value)
 {
-  return Time::From (value, Time::MIN);
+  return Time::From(value, Time::MIN);
 }
 
-inline Time
-Seconds (double value)
+inline Time Seconds(double value)
 {
-  return Time::FromDouble (value, Time::S);
+  return Time::FromDouble(value, Time::S);
 }
 
-inline Time
-Seconds (int64x64_t value)
+inline Time Seconds(int64x64_t value)
 {
-  return Time::From (value, Time::S);
+  return Time::From(value, Time::S);
 }
 
-inline Time
-MilliSeconds (uint64_t value)
+inline Time MilliSeconds(uint64_t value)
 {
-  return Time::FromInteger (value, Time::MS);
+  return Time::FromInteger(value, Time::MS);
 }
 
-inline Time
-MilliSeconds (int64x64_t value)
+inline Time MilliSeconds(int64x64_t value)
 {
-  return Time::From (value, Time::MS);
+  return Time::From(value, Time::MS);
 }
 
-inline Time
-MicroSeconds (uint64_t value)
+inline Time MicroSeconds(uint64_t value)
 {
-  return Time::FromInteger (value, Time::US);
+  return Time::FromInteger(value, Time::US);
 }
 
-inline Time
-MicroSeconds (int64x64_t value)
+inline Time MicroSeconds(int64x64_t value)
 {
-  return Time::From (value, Time::US);
+  return Time::From(value, Time::US);
 }
 
-inline Time
-NanoSeconds (uint64_t value)
+inline Time NanoSeconds(uint64_t value)
 {
-  return Time::FromInteger (value, Time::NS);
+  return Time::FromInteger(value, Time::NS);
 }
 
-inline Time
-NanoSeconds (int64x64_t value)
+inline Time NanoSeconds(int64x64_t value)
 {
-  return Time::From (value, Time::NS);
+  return Time::From(value, Time::NS);
 }
 
-inline Time
-PicoSeconds (uint64_t value)
+inline Time PicoSeconds(uint64_t value)
 {
-  return Time::FromInteger (value, Time::PS);
+  return Time::FromInteger(value, Time::PS);
 }
 
-inline Time
-PicoSeconds (int64x64_t value)
+inline Time PicoSeconds(int64x64_t value)
 {
-  return Time::From (value, Time::PS);
+  return Time::From(value, Time::PS);
 }
 
-inline Time
-FemtoSeconds (uint64_t value)
+inline Time FemtoSeconds(uint64_t value)
 {
-  return Time::FromInteger (value, Time::FS);
+  return Time::FromInteger(value, Time::FS);
 }
 
-inline Time
-FemtoSeconds (int64x64_t value)
+inline Time FemtoSeconds(int64x64_t value)
 {
-  return Time::From (value, Time::FS);
+  return Time::From(value, Time::FS);
 }
 
 /**@}*/ // Construct a Time in the indicated unit.
@@ -1429,14 +1357,13 @@ FemtoSeconds (int64x64_t value)
  * \return A Time.
  * \relates Time
  */
-inline Time
-TimeStep (uint64_t ts)
+inline Time TimeStep(uint64_t ts)
 {
-  return Time (ts);
+  return Time(ts);
 }
 
-ATTRIBUTE_VALUE_DEFINE (Time);
-ATTRIBUTE_ACCESSOR_DEFINE (Time);
+ATTRIBUTE_VALUE_DEFINE(Time);
+ATTRIBUTE_ACCESSOR_DEFINE(Time);
 
 /**
  *  \ingroup attribute_time
@@ -1447,7 +1374,7 @@ ATTRIBUTE_ACCESSOR_DEFINE (Time);
  * \param [in] max Maximum allowed value.
  * \return The AttributeChecker
  */
-Ptr<const AttributeChecker> MakeTimeChecker (const Time min, const Time max);
+Ptr<const AttributeChecker> MakeTimeChecker(const Time min, const Time max);
 
 /**
  * \ingroup attribute_time
@@ -1455,10 +1382,9 @@ Ptr<const AttributeChecker> MakeTimeChecker (const Time min, const Time max);
  *
  * \return The AttributeChecker
  */
-inline Ptr<const AttributeChecker>
-MakeTimeChecker (void)
+inline Ptr<const AttributeChecker> MakeTimeChecker(void)
 {
-  return MakeTimeChecker (Time::Min (), Time::Max ());
+  return MakeTimeChecker(Time::Min(), Time::Max());
 }
 
 /**
@@ -1468,10 +1394,9 @@ MakeTimeChecker (void)
  *  \param [in] min Minimum allowed value.
  * \return The AttributeChecker
  */
-inline Ptr<const AttributeChecker>
-MakeTimeChecker (const Time min)
+inline Ptr<const AttributeChecker> MakeTimeChecker(const Time min)
 {
-  return MakeTimeChecker (min, Time::Max ());
+  return MakeTimeChecker(min, Time::Max());
 }
 
 /**
@@ -1487,9 +1412,9 @@ public:
    * \param [in] time The time.
    * \param [in] unit The unit to use for output
    */
-  TimeWithUnit (const Time time, const Time::Unit unit)
-      : m_time (time),
-        m_unit (unit)
+  TimeWithUnit(const Time time, const Time::Unit unit)
+      : m_time(time),
+        m_unit(unit)
   {
   }
 
@@ -1503,7 +1428,7 @@ private:
    *  \param [in] timeU The Time with desired unit
    *  \returns The stream.
    */
-  friend std::ostream& operator<< (std::ostream& os, const TimeWithUnit& timeU);
+  friend std::ostream& operator<<(std::ostream& os, const TimeWithUnit& timeU);
 
 }; // class TimeWithUnit
 
@@ -1513,7 +1438,7 @@ private:
  * ns3::TypeNameGet<Time>() specialization.
  * \returns The type name as a string.
  */
-TYPENAMEGET_DEFINE (Time);
+TYPENAMEGET_DEFINE(Time);
 
 } // namespace ns3
 

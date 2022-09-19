@@ -34,26 +34,26 @@ namespace ns3
 class HeCapabilities : public WifiInformationElement
 {
 public:
-  HeCapabilities ();
+  HeCapabilities();
 
   // Implementations of pure virtual methods of WifiInformationElement
-  WifiInformationElementId ElementId () const override;
-  WifiInformationElementId ElementIdExt () const override;
-  uint8_t GetInformationFieldSize () const override;
-  void SerializeInformationField (Buffer::Iterator start) const override;
-  uint8_t DeserializeInformationField (Buffer::Iterator start, uint8_t length) override;
+  WifiInformationElementId ElementId() const override;
+  WifiInformationElementId ElementIdExt() const override;
+  uint8_t GetInformationFieldSize() const override;
+  void SerializeInformationField(Buffer::Iterator start) const override;
+  uint8_t DeserializeInformationField(Buffer::Iterator start, uint8_t length) override;
   /* This information element is a bit special in that it is only
      included if the STA is an HE STA. To support this we
      override the Serialize and GetSerializedSize methods of
      WifiInformationElement. */
-  Buffer::Iterator Serialize (Buffer::Iterator start) const override;
-  uint16_t GetSerializedSize () const override;
+  Buffer::Iterator Serialize(Buffer::Iterator start) const override;
+  uint16_t GetSerializedSize() const override;
 
   /**
    * Set HE supported
    * \param heSupported the HE supported indicator
    */
-  void SetHeSupported (uint8_t heSupported);
+  void SetHeSupported(uint8_t heSupported);
 
   /**
    * Set the HE MAC Capabilities Info field in the HE Capabilities information element.
@@ -61,7 +61,7 @@ public:
    * \param ctrl1 the HE MAC Capabilities Info field 1 in the HE Capabilities information element
    * \param ctrl2 the HE MAC Capabilities Info field 2 in the HE Capabilities information element
    */
-  void SetHeMacCapabilitiesInfo (uint32_t ctrl1, uint16_t ctrl2);
+  void SetHeMacCapabilitiesInfo(uint32_t ctrl1, uint16_t ctrl2);
   /**
    * Set the HE PHY Capabilities Info field in the HE Capabilities information element.
    *
@@ -69,13 +69,13 @@ public:
    * \param ctrl2 the HE PHY Capabilities Info field 2 in the HE Capabilities information element
    * \param ctrl3 the HE PHY Capabilities Info field 3 in the HE Capabilities information element
    */
-  void SetHePhyCapabilitiesInfo (uint64_t ctrl1, uint16_t ctrl2, uint8_t ctrl3);
+  void SetHePhyCapabilitiesInfo(uint64_t ctrl1, uint16_t ctrl2, uint8_t ctrl3);
   /**
    * Set the MCS and NSS field in the HE Capabilities information element.
    *
    * \param ctrl the MCS and NSS field in the HE Capabilities information element
    */
-  void SetSupportedMcsAndNss (uint16_t ctrl);
+  void SetSupportedMcsAndNss(uint16_t ctrl);
 
   /**
    * Return the 4 first octets of the HE MAC Capabilities Info field in the HE Capabilities
@@ -84,7 +84,7 @@ public:
    * \return the 4 first octets of the HE MAC Capabilities Info field in the HE Capabilities
    * information element
    */
-  uint32_t GetHeMacCapabilitiesInfo1 () const;
+  uint32_t GetHeMacCapabilitiesInfo1() const;
   /**
    * Return the last 2 octets of the HE MAC Capabilities Info field in the HE Capabilities
    * information element.
@@ -92,7 +92,7 @@ public:
    * \return the last 2 octets of the HE MAC Capabilities Info field in the HE Capabilities
    * information element
    */
-  uint16_t GetHeMacCapabilitiesInfo2 () const;
+  uint16_t GetHeMacCapabilitiesInfo2() const;
   /**
    * Return the 8 first octets of the HE PHY Capabilities Info field in the HE Capabilities
    * information element.
@@ -100,7 +100,7 @@ public:
    * \return the 8 first octets of the HE PHY Capabilities Info field in the HE Capabilities
    * information element
    */
-  uint64_t GetHePhyCapabilitiesInfo1 () const;
+  uint64_t GetHePhyCapabilitiesInfo1() const;
   /**
    * Return the octets 9-10 of the HE PHY Capabilities Info field in the HE Capabilities information
    * element.
@@ -108,7 +108,7 @@ public:
    * \return the octets 9-10 of the HE PHY Capabilities Info field in the HE Capabilities
    * information element
    */
-  uint16_t GetHePhyCapabilitiesInfo2 () const;
+  uint16_t GetHePhyCapabilitiesInfo2() const;
   /**
    * Return the last octet of the HE PHY Capabilities Info field in the HE Capabilities information
    * element.
@@ -116,13 +116,13 @@ public:
    * \return the last octet of the HE PHY Capabilities Info field in the HE Capabilities information
    * element
    */
-  uint8_t GetHePhyCapabilitiesInfo3 () const;
+  uint8_t GetHePhyCapabilitiesInfo3() const;
   /**
    * Return the MCS and NSS field in the HE Capabilities information element.
    *
    * \return the MCS and NSS field in the HE Capabilities information element
    */
-  uint16_t GetSupportedMcsAndNss () const;
+  uint16_t GetSupportedMcsAndNss() const;
 
   // PHY Capabilities Info fields
   /**
@@ -130,64 +130,64 @@ public:
    *
    * \param channelWidthSet the channel width set
    */
-  void SetChannelWidthSet (uint8_t channelWidthSet);
+  void SetChannelWidthSet(uint8_t channelWidthSet);
   /**
    * Set indication whether the transmission and reception of LDPC encoded packets is supported.
    *
    * \param ldpcCodingInPayload indication whether the transmission and reception of LDPC encoded
    * packets is supported
    */
-  void SetLdpcCodingInPayload (uint8_t ldpcCodingInPayload);
+  void SetLdpcCodingInPayload(uint8_t ldpcCodingInPayload);
   /**
    * Set 1xHE-LTF and 800ns GI in HE SU PPDU reception support
    *
    * \param heSuPpdu1xHeLtf800nsGi 1xHE-LTF and 800ns GI in HE SU PPDU reception support
    */
-  void SetHeSuPpdu1xHeLtf800nsGi (bool heSuPpdu1xHeLtf800nsGi);
+  void SetHeSuPpdu1xHeLtf800nsGi(bool heSuPpdu1xHeLtf800nsGi);
   /**
    * Set 4xHE-LTF and 800ns GI in HE SU PPDU and HE MU PPDU reception support
    *
    * \param heSuPpdu4xHeLtf800nsGi 4xHE-LTF and 800ns GI in HE SU PPDU and HE MU PPDU reception
    * support
    */
-  void SetHePpdu4xHeLtf800nsGi (bool heSuPpdu4xHeLtf800nsGi);
+  void SetHePpdu4xHeLtf800nsGi(bool heSuPpdu4xHeLtf800nsGi);
   /**
    * Get channel width set.
    *
    * \returns the channel width set
    */
-  uint8_t GetChannelWidthSet (void) const;
+  uint8_t GetChannelWidthSet(void) const;
   /**
    * Indicates support for the transmission and reception of LDPC encoded packets.
    *
    * \returns indication whether the transmission and reception of LDPC encoded packets is supported
    */
-  uint8_t GetLdpcCodingInPayload (void) const;
+  uint8_t GetLdpcCodingInPayload(void) const;
   /**
    * Get 1xHE-LTF and 800ns GI in HE SU PPDU reception support
    *
    * \returns true if 1xHE-LTF and 800ns GI in HE SU PPDU reception is supported, false otherwise
    */
-  bool GetHeSuPpdu1xHeLtf800nsGi (void) const;
+  bool GetHeSuPpdu1xHeLtf800nsGi(void) const;
   /**
    * Get 4xHE-LTF and 800ns GI in HE SU PPDU and HE MU PPDU reception support
    *
    * \returns true if 4xHE-LTF and 800ns GI in HE SU PPDU and HE MU PPDU reception is supported,
    *          false otherwise
    */
-  bool GetHePpdu4xHeLtf800nsGi (void) const;
+  bool GetHePpdu4xHeLtf800nsGi(void) const;
   /**
    * Get highest MCS supported.
    *
    * \returns the highest MCS is supported
    */
-  uint8_t GetHighestMcsSupported (void) const;
+  uint8_t GetHighestMcsSupported(void) const;
   /**
    * Get highest NSS supported.
    *
    * \returns the highest supported NSS
    */
-  uint8_t GetHighestNssSupported (void) const;
+  uint8_t GetHighestNssSupported(void) const;
 
   // MAC Capabilities Info fields
   /**
@@ -195,7 +195,7 @@ public:
    *
    * \param maxAmpduLength 2^(20 + x) - 1, x in the range 0 to 3
    */
-  void SetMaxAmpduLength (uint32_t maxAmpduLength);
+  void SetMaxAmpduLength(uint32_t maxAmpduLength);
 
   // MCS and NSS field information
   /**
@@ -203,13 +203,13 @@ public:
    *
    * \param mcs the MCS
    */
-  void SetHighestMcsSupported (uint8_t mcs);
+  void SetHighestMcsSupported(uint8_t mcs);
   /**
    * Set highest NSS supported.
    *
    * \param nss the NSS
    */
-  void SetHighestNssSupported (uint8_t nss);
+  void SetHighestNssSupported(uint8_t nss);
 
   /**
    * Is RX MCS supported.
@@ -217,21 +217,21 @@ public:
    * \param mcs the MCS
    * \returns true if MCS transmit supported
    */
-  bool IsSupportedTxMcs (uint8_t mcs) const;
+  bool IsSupportedTxMcs(uint8_t mcs) const;
   /**
    * Is RX MCS supported.
    *
    * \param mcs the MCS
    * \returns true if MCS receive supported
    */
-  bool IsSupportedRxMcs (uint8_t mcs) const;
+  bool IsSupportedRxMcs(uint8_t mcs) const;
 
   /**
    * Return the maximum A-MPDU length.
    *
    * \return the maximum A-MPDU length
    */
-  uint32_t GetMaxAmpduLength (void) const;
+  uint32_t GetMaxAmpduLength(void) const;
 
 private:
   // MAC Capabilities Info fields
@@ -351,7 +351,7 @@ private:
  * \param HeCapabilities the HE capabilities
  * \returns the output stream
  */
-std::ostream& operator<< (std::ostream& os, const HeCapabilities& HeCapabilities);
+std::ostream& operator<<(std::ostream& os, const HeCapabilities& HeCapabilities);
 
 } // namespace ns3
 

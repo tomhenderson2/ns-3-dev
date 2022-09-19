@@ -56,21 +56,21 @@ public:
    *  Register this type.
    *  \return The object TypeId.
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
-  NullMessageMpiInterface ();
-  ~NullMessageMpiInterface ();
+  NullMessageMpiInterface();
+  ~NullMessageMpiInterface();
 
   // Inherited
-  virtual void Destroy ();
-  virtual uint32_t GetSystemId ();
-  virtual uint32_t GetSize ();
-  virtual bool IsEnabled ();
-  virtual void Enable (int* pargc, char*** pargv);
-  virtual void Enable (MPI_Comm communicator);
-  virtual void Disable ();
-  virtual void SendPacket (Ptr<Packet> p, const Time& rxTime, uint32_t node, uint32_t dev);
-  virtual MPI_Comm GetCommunicator ();
+  virtual void Destroy();
+  virtual uint32_t GetSystemId();
+  virtual uint32_t GetSize();
+  virtual bool IsEnabled();
+  virtual void Enable(int* pargc, char*** pargv);
+  virtual void Enable(MPI_Comm communicator);
+  virtual void Disable();
+  virtual void SendPacket(Ptr<Packet> p, const Time& rxTime, uint32_t node, uint32_t dev);
+  virtual MPI_Comm GetCommunicator();
 
 private:
   /**
@@ -100,21 +100,21 @@ private:
    * destination node, and destination device set to zero.  Using the
    * same packet metadata simplifies receive logic.
    */
-  static void SendNullMessage (const Time& guaranteeUpdate, Ptr<RemoteChannelBundle> bundle);
+  static void SendNullMessage(const Time& guaranteeUpdate, Ptr<RemoteChannelBundle> bundle);
   /**
    * Non-blocking check for received messages complete.  Will
    * receive all messages that are queued up locally.
    */
-  static void ReceiveMessagesNonBlocking ();
+  static void ReceiveMessagesNonBlocking();
   /**
    * Blocking message receive.  Will block until at least one message
    * has been received.
    */
-  static void ReceiveMessagesBlocking ();
+  static void ReceiveMessagesBlocking();
   /**
    * Check for completed sends
    */
-  static void TestSendComplete ();
+  static void TestSendComplete();
 
   /**
    * \brief Initialize send and receive buffers.
@@ -122,7 +122,7 @@ private:
    * This method should be called after all links have been added to the RemoteChannelBundle
    * manager to setup any required send and receive buffers.
    */
-  static void InitializeSendReceiveBuffers (void);
+  static void InitializeSendReceiveBuffers(void);
 
   /**
    * Check for received messages complete.  Will block until message
@@ -133,7 +133,7 @@ private:
    *
    * \param [in] blocking Whether this call should block.
    */
-  static void ReceiveMessages (bool blocking = false);
+  static void ReceiveMessages(bool blocking = false);
 
   /** System ID (rank) for this task. */
   static uint32_t g_sid;

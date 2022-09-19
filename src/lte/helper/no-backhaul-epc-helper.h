@@ -50,39 +50,42 @@ public:
   /**
    * Constructor
    */
-  NoBackhaulEpcHelper ();
+  NoBackhaulEpcHelper();
 
   /**
    * Destructor
    */
-  virtual ~NoBackhaulEpcHelper ();
+  virtual ~NoBackhaulEpcHelper();
 
   // inherited from Object
   /**
    *  Register this type.
    *  \return The object TypeId.
    */
-  static TypeId GetTypeId (void);
-  TypeId GetInstanceTypeId () const;
-  virtual void DoDispose ();
+  static TypeId GetTypeId(void);
+  TypeId GetInstanceTypeId() const;
+  virtual void DoDispose();
 
   // inherited from EpcHelper
-  virtual void
-  AddEnb (Ptr<Node> enbNode, Ptr<NetDevice> lteEnbNetDevice, std::vector<uint16_t> cellIds);
-  virtual void AddUe (Ptr<NetDevice> ueLteDevice, uint64_t imsi);
-  virtual void AddX2Interface (Ptr<Node> enbNode1, Ptr<Node> enbNode2);
-  virtual void AddS1Interface (Ptr<Node> enb,
-                               Ipv4Address enbAddress,
-                               Ipv4Address sgwAddress,
-                               std::vector<uint16_t> cellIds);
-  virtual uint8_t
-  ActivateEpsBearer (Ptr<NetDevice> ueLteDevice, uint64_t imsi, Ptr<EpcTft> tft, EpsBearer bearer);
-  virtual Ptr<Node> GetSgwNode () const;
-  virtual Ptr<Node> GetPgwNode () const;
-  virtual Ipv4InterfaceContainer AssignUeIpv4Address (NetDeviceContainer ueDevices);
-  virtual Ipv6InterfaceContainer AssignUeIpv6Address (NetDeviceContainer ueDevices);
-  virtual Ipv4Address GetUeDefaultGatewayAddress ();
-  virtual Ipv6Address GetUeDefaultGatewayAddress6 ();
+  virtual void AddEnb(Ptr<Node> enbNode,
+                      Ptr<NetDevice> lteEnbNetDevice,
+                      std::vector<uint16_t> cellIds);
+  virtual void AddUe(Ptr<NetDevice> ueLteDevice, uint64_t imsi);
+  virtual void AddX2Interface(Ptr<Node> enbNode1, Ptr<Node> enbNode2);
+  virtual void AddS1Interface(Ptr<Node> enb,
+                              Ipv4Address enbAddress,
+                              Ipv4Address sgwAddress,
+                              std::vector<uint16_t> cellIds);
+  virtual uint8_t ActivateEpsBearer(Ptr<NetDevice> ueLteDevice,
+                                    uint64_t imsi,
+                                    Ptr<EpcTft> tft,
+                                    EpsBearer bearer);
+  virtual Ptr<Node> GetSgwNode() const;
+  virtual Ptr<Node> GetPgwNode() const;
+  virtual Ipv4InterfaceContainer AssignUeIpv4Address(NetDeviceContainer ueDevices);
+  virtual Ipv6InterfaceContainer AssignUeIpv6Address(NetDeviceContainer ueDevices);
+  virtual Ipv4Address GetUeDefaultGatewayAddress();
+  virtual Ipv6Address GetUeDefaultGatewayAddress6();
 
 protected:
   /**
@@ -95,12 +98,12 @@ protected:
    * \param enb2LteDev LTE device of ENB2
    * \param enb2X2Address Address for ENB2
    */
-  virtual void DoAddX2Interface (const Ptr<EpcX2>& enb1X2,
-                                 const Ptr<NetDevice>& enb1LteDev,
-                                 const Ipv4Address& enb1X2Address,
-                                 const Ptr<EpcX2>& enb2X2,
-                                 const Ptr<NetDevice>& enb2LteDev,
-                                 const Ipv4Address& enb2X2Address) const;
+  virtual void DoAddX2Interface(const Ptr<EpcX2>& enb1X2,
+                                const Ptr<NetDevice>& enb1LteDev,
+                                const Ipv4Address& enb1X2Address,
+                                const Ptr<EpcX2>& enb2X2,
+                                const Ptr<NetDevice>& enb2LteDev,
+                                const Ipv4Address& enb2X2Address) const;
 
   /**
    * \brief DoActivateEpsBearerForUe: Schedule ActivateEpsBearer on the UE
@@ -108,9 +111,9 @@ protected:
    * \param tft TFT
    * \param bearer Bearer
    */
-  virtual void DoActivateEpsBearerForUe (const Ptr<NetDevice>& ueDevice,
-                                         const Ptr<EpcTft>& tft,
-                                         const EpsBearer& bearer) const;
+  virtual void DoActivateEpsBearerForUe(const Ptr<NetDevice>& ueDevice,
+                                        const Ptr<EpcTft>& tft,
+                                        const EpsBearer& bearer) const;
 
 private:
   /**

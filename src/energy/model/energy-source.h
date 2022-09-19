@@ -91,9 +91,9 @@ public:
    * \brief Get the type ID.
    * \return The object TypeId.
    */
-  static TypeId GetTypeId (void);
-  EnergySource ();
-  virtual ~EnergySource ();
+  static TypeId GetTypeId(void);
+  EnergySource();
+  virtual ~EnergySource();
 
   /**
    * \returns Supply voltage of the energy source.
@@ -101,7 +101,7 @@ public:
    * Set method is to be defined in child class only if necessary. For sources
    * with a fixed supply voltage, set method is not needed.
    */
-  virtual double GetSupplyVoltage (void) const = 0;
+  virtual double GetSupplyVoltage(void) const = 0;
 
   /**
    * \returns Initial energy (capacity) of the energy source.
@@ -109,33 +109,33 @@ public:
    * Set method is to be defined in child class only if necessary. For sources
    * with a fixed initial energy (energy capacity), set method is not needed.
    */
-  virtual double GetInitialEnergy (void) const = 0;
+  virtual double GetInitialEnergy(void) const = 0;
 
   /**
    * \returns Remaining energy at the energy source.
    */
-  virtual double GetRemainingEnergy (void) = 0;
+  virtual double GetRemainingEnergy(void) = 0;
 
   /**
    * \return Energy fraction = remaining energy / initial energy [0, 1]
    *
    * This function returns the percentage of energy left in the energy source.
    */
-  virtual double GetEnergyFraction (void) = 0;
+  virtual double GetEnergyFraction(void) = 0;
 
   /**
    * This function goes through the list of DeviceEnergyModels to obtain total
    * current draw at the energy source and updates remaining energy. Called by
    * DeviceEnergyModels to inform EnergySource of a state change.
    */
-  virtual void UpdateEnergySource (void) = 0;
+  virtual void UpdateEnergySource(void) = 0;
 
   /**
    * \brief Sets pointer to node containing this EnergySource.
    *
    * \param node Pointer to node containing this EnergySource.
    */
-  void SetNode (Ptr<Node> node);
+  void SetNode(Ptr<Node> node);
 
   /**
    * \returns Pointer to node containing this EnergySource.
@@ -143,7 +143,7 @@ public:
    * When a subclass needs to get access to the underlying node base class to
    * print the nodeId for example, it can invoke this method.
    */
-  Ptr<Node> GetNode (void) const;
+  Ptr<Node> GetNode(void) const;
 
   /**
    * \param deviceEnergyModelPtr Pointer to device energy model.
@@ -151,33 +151,33 @@ public:
    * This function appends a device energy model to the end of a list of
    * DeviceEnergyModelInfo structs.
    */
-  void AppendDeviceEnergyModel (Ptr<DeviceEnergyModel> deviceEnergyModelPtr);
+  void AppendDeviceEnergyModel(Ptr<DeviceEnergyModel> deviceEnergyModelPtr);
 
   /**
    * \param tid TypeId of the DeviceEnergyModel we are searching for.
    * \returns List of pointers to DeviceEnergyModel objects installed on node.
    */
-  DeviceEnergyModelContainer FindDeviceEnergyModels (TypeId tid);
+  DeviceEnergyModelContainer FindDeviceEnergyModels(TypeId tid);
 
   /**
    * \param name name of the DeviceEnergyModel we are searching for.
    * \returns List of pointers to DeviceEnergyModel objects installed on node.
    */
-  DeviceEnergyModelContainer FindDeviceEnergyModels (std::string name);
+  DeviceEnergyModelContainer FindDeviceEnergyModels(std::string name);
 
   /**
    * Calls Start () method of the device energy models. Device energy models are
    * not aggregated to the node, therefore we need to manually start them here.
    * Called by EnergySourceContainer, which is aggregated to the node.
    */
-  void InitializeDeviceModels (void);
+  void InitializeDeviceModels(void);
 
   /**
    * Calls Dispose () method of the device energy models. Device energy models
    * are not aggregated to the node, therefore we need to manually start them
    * here. Called by EnergySourceContainer, which is aggregated to the node.
    */
-  void DisposeDeviceModels (void);
+  void DisposeDeviceModels(void);
 
   /**
    * \param energyHarvesterPtr Pointer to energy harvester.
@@ -188,7 +188,7 @@ public:
    * Note that the order in which different energy harvester are added to the
    * energy source does not impact the simulation results.
    */
-  void ConnectEnergyHarvester (Ptr<EnergyHarvester> energyHarvesterPtr);
+  void ConnectEnergyHarvester(Ptr<EnergyHarvester> energyHarvesterPtr);
 
 private:
   /**
@@ -197,7 +197,7 @@ private:
    *
    * Defined in ns3::Object
    */
-  virtual void DoDispose (void);
+  virtual void DoDispose(void);
 
 private:
   /**
@@ -222,25 +222,25 @@ protected:
   /**
    * \returns Total current draw from all DeviceEnergyModels.
    */
-  double CalculateTotalCurrent (void);
+  double CalculateTotalCurrent(void);
 
   /**
    * This function notifies all DeviceEnergyModel of energy depletion event. It
    * is called by the child EnergySource class when energy depletion happens.
    */
-  void NotifyEnergyDrained (void);
+  void NotifyEnergyDrained(void);
 
   /**
    * This function notifies all DeviceEnergyModel of energy recharged event. It
    * is called by the child EnergySource class when energy source is recharged.
    */
-  void NotifyEnergyRecharged (void);
+  void NotifyEnergyRecharged(void);
 
   /**
    * This function notifies all DeviceEnergyModel of energy changed event. It
    * is called by the child EnergySource class when energy source is changed.
    */
-  void NotifyEnergyChanged (void);
+  void NotifyEnergyChanged(void);
 
   /**
    * This function is called to break reference cycle between EnergySource and
@@ -251,7 +251,7 @@ protected:
    * Normally this work will be completed by the DoDispose function. However it
    * will be overridden in the child class. Hence we introduced this function.
    */
-  void BreakDeviceEnergyModelRefCycle (void);
+  void BreakDeviceEnergyModelRefCycle(void);
 };
 
 } // namespace ns3

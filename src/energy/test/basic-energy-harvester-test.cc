@@ -31,7 +31,7 @@
 
 using namespace ns3;
 
-NS_LOG_COMPONENT_DEFINE ("BasicEnergyHarvesterTestSuite");
+NS_LOG_COMPONENT_DEFINE("BasicEnergyHarvesterTestSuite");
 
 /**
  * \ingroup energy-tests
@@ -41,10 +41,10 @@ NS_LOG_COMPONENT_DEFINE ("BasicEnergyHarvesterTestSuite");
 class BasicEnergyHarvesterTestCase : public TestCase
 {
 public:
-  BasicEnergyHarvesterTestCase ();
-  ~BasicEnergyHarvesterTestCase ();
+  BasicEnergyHarvesterTestCase();
+  ~BasicEnergyHarvesterTestCase();
 
-  void DoRun (void);
+  void DoRun(void);
 
   double m_timeS;     //!< Time, in seconds
   double m_tolerance; //!< Tolerance for energy estimation
@@ -53,73 +53,72 @@ public:
   ObjectFactory m_energyHarvester; //!< Energy harvester factory
 };
 
-BasicEnergyHarvesterTestCase::BasicEnergyHarvesterTestCase ()
-    : TestCase ("Basic Energy Harvester test case")
+BasicEnergyHarvesterTestCase::BasicEnergyHarvesterTestCase()
+    : TestCase("Basic Energy Harvester test case")
 {
   m_timeS = 15;          // harvest energy for 15 seconds
   m_tolerance = 1.0e-13; //
 }
 
-BasicEnergyHarvesterTestCase::~BasicEnergyHarvesterTestCase ()
+BasicEnergyHarvesterTestCase::~BasicEnergyHarvesterTestCase()
 {
 }
 
-void
-BasicEnergyHarvesterTestCase::DoRun ()
+void BasicEnergyHarvesterTestCase::DoRun()
 {
   // set types
-  m_energySource.SetTypeId ("ns3::BasicEnergySource");
-  m_energyHarvester.SetTypeId ("ns3::BasicEnergyHarvester");
+  m_energySource.SetTypeId("ns3::BasicEnergySource");
+  m_energyHarvester.SetTypeId("ns3::BasicEnergyHarvester");
   // create node
-  Ptr<Node> node = CreateObject<Node> ();
+  Ptr<Node> node = CreateObject<Node>();
 
   // create Energy Source
-  Ptr<BasicEnergySource> source = m_energySource.Create<BasicEnergySource> ();
+  Ptr<BasicEnergySource> source = m_energySource.Create<BasicEnergySource>();
   // aggregate Energy Source to the node
-  node->AggregateObject (source);
+  node->AggregateObject(source);
 
   // create energy harvester
-  Ptr<BasicEnergyHarvester> harvester = m_energyHarvester.Create<BasicEnergyHarvester> ();
+  Ptr<BasicEnergyHarvester> harvester = m_energyHarvester.Create<BasicEnergyHarvester>();
   // Set the Energy Harvesting update interval to a value grater than the
   // simulation duration, so that the power provided by the harvester is constant
-  harvester->SetHarvestedPowerUpdateInterval (Seconds (m_timeS + 1.0));
+  harvester->SetHarvestedPowerUpdateInterval(Seconds(m_timeS + 1.0));
   // Connect the Basic Energy Harvester to the Energy Source
-  source->ConnectEnergyHarvester (harvester);
-  harvester->SetNode (node);
-  harvester->SetEnergySource (source);
+  source->ConnectEnergyHarvester(harvester);
+  harvester->SetNode(node);
+  harvester->SetEnergySource(source);
 
-  Time now = Simulator::Now ();
+  Time now = Simulator::Now();
 
   /*
    * The energy harvester will recharge the energy source for m_timeS seconds.
    */
 
   // Calculate remaining energy at simulation stop time
-  Simulator::Schedule (Seconds (m_timeS), &BasicEnergySource::UpdateEnergySource, source);
+  Simulator::Schedule(Seconds(m_timeS), &BasicEnergySource::UpdateEnergySource, source);
 
   double timeDelta = 0.000000001; // 1 nanosecond
   // run simulation; stop just after last scheduled event
-  Simulator::Stop (Seconds (m_timeS + timeDelta));
-  Simulator::Run ();
+  Simulator::Stop(Seconds(m_timeS + timeDelta));
+  Simulator::Run();
 
   // calculate energy harvested
-  double estRemainingEnergy = source->GetInitialEnergy ();
+  double estRemainingEnergy = source->GetInitialEnergy();
   // energy = power * time
-  estRemainingEnergy += harvester->GetPower () * m_timeS;
+  estRemainingEnergy += harvester->GetPower() * m_timeS;
 
   // obtain remaining energy from source
-  double remainingEnergy = source->GetRemainingEnergy ();
-  NS_LOG_DEBUG ("Remaining energy is " << remainingEnergy);
-  NS_LOG_DEBUG ("Estimated remaining energy is " << estRemainingEnergy);
-  NS_LOG_DEBUG ("Difference is " << estRemainingEnergy - remainingEnergy);
+  double remainingEnergy = source->GetRemainingEnergy();
+  NS_LOG_DEBUG("Remaining energy is " << remainingEnergy);
+  NS_LOG_DEBUG("Estimated remaining energy is " << estRemainingEnergy);
+  NS_LOG_DEBUG("Difference is " << estRemainingEnergy - remainingEnergy);
 
-  Simulator::Destroy ();
+  Simulator::Destroy();
 
   // check remaining energy
-  NS_TEST_ASSERT_MSG_EQ_TOL (remainingEnergy,
-                             estRemainingEnergy,
-                             m_tolerance,
-                             "Incorrect Remaining energy!");
+  NS_TEST_ASSERT_MSG_EQ_TOL(remainingEnergy,
+                            estRemainingEnergy,
+                            m_tolerance,
+                            "Incorrect Remaining energy!");
 }
 
 /**
@@ -130,13 +129,13 @@ BasicEnergyHarvesterTestCase::DoRun ()
 class BasicEnergyHarvesterTestSuite : public TestSuite
 {
 public:
-  BasicEnergyHarvesterTestSuite ();
+  BasicEnergyHarvesterTestSuite();
 };
 
-BasicEnergyHarvesterTestSuite::BasicEnergyHarvesterTestSuite ()
-    : TestSuite ("basic-energy-harvester", UNIT)
+BasicEnergyHarvesterTestSuite::BasicEnergyHarvesterTestSuite()
+    : TestSuite("basic-energy-harvester", UNIT)
 {
-  AddTestCase (new BasicEnergyHarvesterTestCase, TestCase::QUICK);
+  AddTestCase(new BasicEnergyHarvesterTestCase, TestCase::QUICK);
 }
 
 /// create an instance of the test suite

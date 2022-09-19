@@ -46,7 +46,7 @@ public:
    * \param address the address of the sink,
    *
    */
-  PacketSinkHelper (std::string protocol, Address address);
+  PacketSinkHelper(std::string protocol, Address address);
 
   /**
    * Helper function used to set the underlying application attributes.
@@ -54,7 +54,7 @@ public:
    * \param name the name of the application attribute to set
    * \param value the value of the application attribute to set
    */
-  void SetAttribute (std::string name, const AttributeValue& value);
+  void SetAttribute(std::string name, const AttributeValue& value);
 
   /**
    * Install an ns3::PacketSinkApplication on each node of the input container
@@ -64,7 +64,7 @@ public:
    * will be installed.
    * \returns Container of Ptr to the applications installed.
    */
-  ApplicationContainer Install (NodeContainer c) const;
+  ApplicationContainer Install(NodeContainer c) const;
 
   /**
    * Install an ns3::PacketSinkApplication on each node of the input container
@@ -73,7 +73,7 @@ public:
    * \param node The node on which a PacketSinkApplication will be installed.
    * \returns Container of Ptr to the applications installed.
    */
-  ApplicationContainer Install (Ptr<Node> node) const;
+  ApplicationContainer Install(Ptr<Node> node) const;
 
   /**
    * Install an ns3::PacketSinkApplication on each node of the input container
@@ -82,7 +82,7 @@ public:
    * \param nodeName The name of the node on which a PacketSinkApplication will be installed.
    * \returns Container of Ptr to the applications installed.
    */
-  ApplicationContainer Install (std::string nodeName) const;
+  ApplicationContainer Install(std::string nodeName) const;
 
 private:
   /**
@@ -92,7 +92,7 @@ private:
    * \param node The node on which an PacketSink will be installed.
    * \returns Ptr to the application installed.
    */
-  Ptr<Application> InstallPriv (Ptr<Node> node) const;
+  Ptr<Application> InstallPriv(Ptr<Node> node) const;
   ObjectFactory m_factory; //!< Object factory.
 };
 

@@ -31,69 +31,67 @@
 
 using namespace ns3;
 
-static void
-dataSentMacConfirm (McpsDataConfirmParams params)
+static void dataSentMacConfirm(McpsDataConfirmParams params)
 {
   // In the case of transmissions with the Ack flag activated, the transaction is only
   // successful if the Ack was received.
   if (params.m_status == LrWpanMcpsDataConfirmStatus::IEEE_802_15_4_SUCCESS)
-    {
-      NS_LOG_UNCOND ("**********" << Simulator::Now ().As (Time::S)
-                                  << " | Transmission successfully sent");
-    }
+  {
+    NS_LOG_UNCOND("**********" << Simulator::Now().As(Time::S)
+                               << " | Transmission successfully sent");
+  }
 }
 
-int
-main (int argc, char** argv)
+int main(int argc, char** argv)
 {
   bool verbose = false;
 
-  CommandLine cmd (__FILE__);
-  cmd.AddValue ("verbose", "turn on log components", verbose);
-  cmd.Parse (argc, argv);
+  CommandLine cmd(__FILE__);
+  cmd.AddValue("verbose", "turn on log components", verbose);
+  cmd.Parse(argc, argv);
 
   if (verbose)
-    {
-      LogComponentEnableAll (LOG_PREFIX_TIME);
-      LogComponentEnableAll (LOG_PREFIX_FUNC);
-      LogComponentEnable ("LrWpanMac", LOG_LEVEL_INFO);
-      LogComponentEnable ("LrWpanCsmaCa", LOG_LEVEL_INFO);
-      LogComponentEnable ("LrWpanHelper", LOG_LEVEL_ALL);
-      LogComponentEnable ("Ping6Application", LOG_LEVEL_INFO);
-    }
+  {
+    LogComponentEnableAll(LOG_PREFIX_TIME);
+    LogComponentEnableAll(LOG_PREFIX_FUNC);
+    LogComponentEnable("LrWpanMac", LOG_LEVEL_INFO);
+    LogComponentEnable("LrWpanCsmaCa", LOG_LEVEL_INFO);
+    LogComponentEnable("LrWpanHelper", LOG_LEVEL_ALL);
+    LogComponentEnable("Ping6Application", LOG_LEVEL_INFO);
+  }
 
   NodeContainer nodes;
-  nodes.Create (2);
+  nodes.Create(2);
 
   MobilityHelper mobility;
-  mobility.SetMobilityModel ("ns3::ConstantPositionMobilityModel");
-  mobility.SetPositionAllocator ("ns3::GridPositionAllocator",
-                                 "MinX",
-                                 DoubleValue (0.0),
-                                 "MinY",
-                                 DoubleValue (0.0),
-                                 "DeltaX",
-                                 DoubleValue (20),
-                                 "DeltaY",
-                                 DoubleValue (20),
-                                 "GridWidth",
-                                 UintegerValue (3),
-                                 "LayoutType",
-                                 StringValue ("RowFirst"));
-  mobility.SetMobilityModel ("ns3::ConstantPositionMobilityModel");
-  mobility.Install (nodes);
+  mobility.SetMobilityModel("ns3::ConstantPositionMobilityModel");
+  mobility.SetPositionAllocator("ns3::GridPositionAllocator",
+                                "MinX",
+                                DoubleValue(0.0),
+                                "MinY",
+                                DoubleValue(0.0),
+                                "DeltaX",
+                                DoubleValue(20),
+                                "DeltaY",
+                                DoubleValue(20),
+                                "GridWidth",
+                                UintegerValue(3),
+                                "LayoutType",
+                                StringValue("RowFirst"));
+  mobility.SetMobilityModel("ns3::ConstantPositionMobilityModel");
+  mobility.Install(nodes);
 
   LrWpanHelper lrWpanHelper;
   // Add and install the LrWpanNetDevice for each node
-  NetDeviceContainer lrwpanDevices = lrWpanHelper.Install (nodes);
+  NetDeviceContainer lrwpanDevices = lrWpanHelper.Install(nodes);
 
-  Ptr<LrWpanNetDevice> dev1 = lrwpanDevices.Get (0)->GetObject<LrWpanNetDevice> ();
-  Ptr<LrWpanNetDevice> dev2 = lrwpanDevices.Get (1)->GetObject<LrWpanNetDevice> ();
+  Ptr<LrWpanNetDevice> dev1 = lrwpanDevices.Get(0)->GetObject<LrWpanNetDevice>();
+  Ptr<LrWpanNetDevice> dev2 = lrwpanDevices.Get(1)->GetObject<LrWpanNetDevice>();
 
   McpsDataConfirmCallback cb1;
-  cb1 = MakeCallback (&dataSentMacConfirm);
-  dev1->GetMac ()->SetMcpsDataConfirmCallback (cb1);
-  dev2->GetMac ()->SetMcpsDataConfirmCallback (cb1);
+  cb1 = MakeCallback(&dataSentMacConfirm);
+  dev1->GetMac()->SetMcpsDataConfirmCallback(cb1);
+  dev2->GetMac()->SetMcpsDataConfirmCallback(cb1);
 
   // Fake PAN association, coordinator assignment, short address assignment and initialization
   // of beacon-enabled mode in 802.15.4-2011.
@@ -114,46 +112,46 @@ main (int argc, char** argv)
   //                            Beacon Interval = 251.65 secs
   //   |-----------------------------------------------------------------------------------------|
 
-  lrWpanHelper.AssociateToBeaconPan (lrwpanDevices, 0, Mac16Address ("00:01"), 14, 13);
+  lrWpanHelper.AssociateToBeaconPan(lrwpanDevices, 0, Mac16Address("00:01"), 14, 13);
 
   InternetStackHelper internetv6;
-  internetv6.Install (nodes);
+  internetv6.Install(nodes);
 
   SixLowPanHelper sixlowpan;
-  NetDeviceContainer devices = sixlowpan.Install (lrwpanDevices);
+  NetDeviceContainer devices = sixlowpan.Install(lrwpanDevices);
 
   Ipv6AddressHelper ipv6;
-  ipv6.SetBase (Ipv6Address ("2001:2::"), Ipv6Prefix (64));
+  ipv6.SetBase(Ipv6Address("2001:2::"), Ipv6Prefix(64));
   Ipv6InterfaceContainer deviceInterfaces;
-  deviceInterfaces = ipv6.Assign (devices);
+  deviceInterfaces = ipv6.Assign(devices);
 
   // Send ping packets after the 2nd second of the simulation during the
   // first 8 seconds of the CAP in the incoming superframe
 
   uint32_t packetSize = 10;
   uint32_t maxPacketCount = 5;
-  Time interPacketInterval = Seconds (1);
+  Time interPacketInterval = Seconds(1);
   Ping6Helper ping6;
 
-  ping6.SetLocal (deviceInterfaces.GetAddress (0, 1));
-  ping6.SetRemote (deviceInterfaces.GetAddress (1, 1));
+  ping6.SetLocal(deviceInterfaces.GetAddress(0, 1));
+  ping6.SetRemote(deviceInterfaces.GetAddress(1, 1));
 
-  ping6.SetAttribute ("MaxPackets", UintegerValue (maxPacketCount));
-  ping6.SetAttribute ("Interval", TimeValue (interPacketInterval));
-  ping6.SetAttribute ("PacketSize", UintegerValue (packetSize));
-  ApplicationContainer apps = ping6.Install (nodes.Get (0));
+  ping6.SetAttribute("MaxPackets", UintegerValue(maxPacketCount));
+  ping6.SetAttribute("Interval", TimeValue(interPacketInterval));
+  ping6.SetAttribute("PacketSize", UintegerValue(packetSize));
+  ApplicationContainer apps = ping6.Install(nodes.Get(0));
 
-  apps.Start (Seconds (2.0));
-  apps.Stop (Seconds (10.0));
+  apps.Start(Seconds(2.0));
+  apps.Stop(Seconds(10.0));
 
   AsciiTraceHelper ascii;
-  lrWpanHelper.EnableAsciiAll (ascii.CreateFileStream ("Ping-6LoW-lr-wpan-beacon.tr"));
-  lrWpanHelper.EnablePcapAll (std::string ("Ping-6LoW-lr-wpan-beacon"), true);
+  lrWpanHelper.EnableAsciiAll(ascii.CreateFileStream("Ping-6LoW-lr-wpan-beacon.tr"));
+  lrWpanHelper.EnablePcapAll(std::string("Ping-6LoW-lr-wpan-beacon"), true);
 
-  Simulator::Stop (Seconds (600));
+  Simulator::Stop(Seconds(600));
 
-  Simulator::Run ();
-  Simulator::Destroy ();
+  Simulator::Run();
+  Simulator::Destroy();
 }
 
 // BO/SO values to time equivalence

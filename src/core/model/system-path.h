@@ -55,7 +55,7 @@ namespace SystemPath
  *
  * \return The directory in which the currently-executing binary is located
  */
-std::string FindSelfDirectory (void);
+std::string FindSelfDirectory(void);
 
 /**
  * \ingroup systempath
@@ -65,7 +65,7 @@ std::string FindSelfDirectory (void);
  * \param [in] right A path element
  * \return A concatenation of the two input paths
  */
-std::string Append (std::string left, std::string right);
+std::string Append(std::string left, std::string right);
 
 /**
  * \ingroup systempath
@@ -79,7 +79,7 @@ std::string Append (std::string left, std::string right);
  *         the Join function.
  * \sa ns3::SystemPath::Join
  */
-std::list<std::string> Split (std::string path);
+std::list<std::string> Split(std::string path);
 
 /**
  * Join a list of file system path directories into a single
@@ -92,8 +92,8 @@ std::list<std::string> Split (std::string path);
  * \param [in] end Iterator to one past the last element to join
  * \return A path that is a concatenation of all the input elements.
  */
-std::string Join (std::list<std::string>::const_iterator begin,
-                  std::list<std::string>::const_iterator end);
+std::string Join(std::list<std::string>::const_iterator begin,
+                 std::list<std::string>::const_iterator end);
 
 /**
  * \ingroup systempath
@@ -102,7 +102,7 @@ std::string Join (std::list<std::string>::const_iterator begin,
  * \param [in] path A path which identifies a directory
  * \return A list of the filenames which are located in the input directory
  */
-std::list<std::string> ReadFiles (std::string path);
+std::list<std::string> ReadFiles(std::string path);
 
 /**
  * \ingroup systempath
@@ -130,7 +130,7 @@ std::list<std::string> ReadFiles (std::string path);
  *
  * \return A path which identifies a temporary directory.
  */
-std::string MakeTemporaryDirectoryName (void);
+std::string MakeTemporaryDirectoryName(void);
 
 /**
  * \ingroup systempath
@@ -138,7 +138,7 @@ std::string MakeTemporaryDirectoryName (void);
  *
  * \param [in] path A path to a directory
  */
-void MakeDirectories (std::string path);
+void MakeDirectories(std::string path);
 
 /**
  * \ingroup systempath
@@ -147,7 +147,7 @@ void MakeDirectories (std::string path);
  * \param [in] path The path to check.
  * \returns \c true if the \pname{path} exists.
  */
-bool Exists (const std::string path);
+bool Exists(const std::string path);
 
 } // namespace SystemPath
 

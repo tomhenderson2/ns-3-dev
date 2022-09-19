@@ -55,42 +55,42 @@ public:
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
-  V4TraceRoute ();
-  virtual ~V4TraceRoute ();
+  static TypeId GetTypeId(void);
+  V4TraceRoute();
+  virtual ~V4TraceRoute();
   /**
    * \brief Prints the application traced routes into a given OutputStream.
    * \param stream the output stream
    */
-  void Print (Ptr<OutputStreamWrapper> stream);
+  void Print(Ptr<OutputStreamWrapper> stream);
 
 private:
-  virtual void StartApplication (void);
-  virtual void StopApplication (void);
-  virtual void DoDispose (void);
+  virtual void StartApplication(void);
+  virtual void StopApplication(void);
+  virtual void DoDispose(void);
   /**
    * \brief Return the application ID in the node.
    * \returns the application id
    */
-  uint32_t GetApplicationId (void) const;
+  uint32_t GetApplicationId(void) const;
   /**
    * \brief Receive an ICMP Echo
    * \param socket the receiving socket
    *
    * This function is called by lower layers through a callback.
    */
-  void Receive (Ptr<Socket> socket);
+  void Receive(Ptr<Socket> socket);
 
   /** \brief Send one (ICMP ECHO) to the destination.*/
-  void Send ();
+  void Send();
 
   /** \brief Starts a timer after sending an ICMP ECHO.*/
-  void StartWaitReplyTimer ();
+  void StartWaitReplyTimer();
 
   /** \brief Triggers an action if an ICMP TIME EXCEED have not being received
    *         in the time defined by StartWaitReplyTimer.
    */
-  void HandleWaitReplyTimeout ();
+  void HandleWaitReplyTimeout();
 
   /// Remote address
   Ipv4Address m_remote;

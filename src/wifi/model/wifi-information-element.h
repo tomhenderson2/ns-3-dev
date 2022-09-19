@@ -237,7 +237,7 @@ typedef uint8_t WifiInformationElementId;
 class WifiInformationElement : public SimpleRefCount<WifiInformationElement>
 {
 public:
-  virtual ~WifiInformationElement ();
+  virtual ~WifiInformationElement();
   /**
    * Serialize entire IE including Element ID and length fields
    *
@@ -245,7 +245,7 @@ public:
    *
    * \return an iterator
    */
-  virtual Buffer::Iterator Serialize (Buffer::Iterator i) const;
+  virtual Buffer::Iterator Serialize(Buffer::Iterator i) const;
   /**
    * Deserialize entire IE, which must be present. The iterator
    * passed in must be pointing at the Element ID (i.e., the very
@@ -256,7 +256,7 @@ public:
    *
    * \return an iterator
    */
-  Buffer::Iterator Deserialize (Buffer::Iterator i);
+  Buffer::Iterator Deserialize(Buffer::Iterator i);
   /**
    * Deserialize entire IE if it is present. The iterator passed in
    * must be pointing at the Element ID of an information element. If
@@ -267,21 +267,21 @@ public:
    *
    * \return an iterator
    */
-  Buffer::Iterator DeserializeIfPresent (Buffer::Iterator i);
+  Buffer::Iterator DeserializeIfPresent(Buffer::Iterator i);
   /**
    * Get the size of the serialized IE including Element ID and
    * length fields.
    *
    * \return the size of the serialized IE in bytes
    */
-  virtual uint16_t GetSerializedSize () const;
+  virtual uint16_t GetSerializedSize() const;
 
   // Each subclass must implement these pure virtual functions:
   /**
    * Get the wifi information element ID
    * \returns the wifi information element ID
    */
-  virtual WifiInformationElementId ElementId () const = 0;
+  virtual WifiInformationElementId ElementId() const = 0;
   /**
    * Length of serialized information (i.e., the length of the body
    * of the IE, not including the Element ID and length octets. This
@@ -290,7 +290,7 @@ public:
    *
    * \return the length of serialized information
    */
-  virtual uint8_t GetInformationFieldSize () const = 0;
+  virtual uint8_t GetInformationFieldSize() const = 0;
   /**
    * Serialize information (i.e., the body of the IE, not including
    * the Element ID and length octets)
@@ -298,7 +298,7 @@ public:
    * \param start an iterator which points to where the information should
    *        be written.
    */
-  virtual void SerializeInformationField (Buffer::Iterator start) const = 0;
+  virtual void SerializeInformationField(Buffer::Iterator start) const = 0;
   /**
    * Deserialize information (i.e., the body of the IE, not including
    * the Element ID and length octets)
@@ -308,13 +308,13 @@ public:
    *
    * \return the number of bytes read
    */
-  virtual uint8_t DeserializeInformationField (Buffer::Iterator start, uint8_t length) = 0;
+  virtual uint8_t DeserializeInformationField(Buffer::Iterator start, uint8_t length) = 0;
 
   /**
    * Get the wifi information element ID extension
    * \returns the wifi information element ID extension
    */
-  virtual WifiInformationElementId ElementIdExt () const;
+  virtual WifiInformationElementId ElementIdExt() const;
 
   // In addition, a subclass may optionally override the following...
   /**
@@ -322,7 +322,7 @@ public:
    *
    * \param os output stream
    */
-  virtual void Print (std::ostream& os) const;
+  virtual void Print(std::ostream& os) const;
   /**
    * Compare two IEs for equality by ID & Length, and then through
    * memcmp of serialised version
@@ -332,7 +332,7 @@ public:
    * \return true if the two IEs are equal,
    *         false otherwise
    */
-  virtual bool operator== (const WifiInformationElement& a) const;
+  virtual bool operator==(const WifiInformationElement& a) const;
 };
 
 } // namespace ns3

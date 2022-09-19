@@ -70,19 +70,19 @@ public:
    *  Register this type.
    *  \return The object TypeId.
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
   /** Constructor. */
-  ListScheduler ();
+  ListScheduler();
   /** Destructor. */
-  virtual ~ListScheduler ();
+  virtual ~ListScheduler();
 
   // Inherited
-  virtual void Insert (const Scheduler::Event& ev);
-  virtual bool IsEmpty (void) const;
-  virtual Scheduler::Event PeekNext (void) const;
-  virtual Scheduler::Event RemoveNext (void);
-  virtual void Remove (const Scheduler::Event& ev);
+  virtual void Insert(const Scheduler::Event& ev);
+  virtual bool IsEmpty(void) const;
+  virtual Scheduler::Event PeekNext(void) const;
+  virtual Scheduler::Event RemoveNext(void);
+  virtual void Remove(const Scheduler::Event& ev);
 
 private:
   /** Event list type: a simple list of Events. */

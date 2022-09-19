@@ -73,10 +73,10 @@ struct TxInfo
 
   // Time expiryTime;   // unsupported
   /// Initializer
-  TxInfo ()
-      : channelNumber (CCH),
-        priority (7),
-        txPowerLevel (8)
+  TxInfo()
+      : channelNumber(CCH),
+        priority(7),
+        txPowerLevel(8)
   {
   }
 
@@ -88,16 +88,16 @@ struct TxInfo
    * \param preamble the preamble
    * \param powerLevel the power level
    */
-  TxInfo (uint32_t channel,
-          uint32_t prio = 7,
-          WifiMode rate = WifiMode (),
-          WifiPreamble preamble = WIFI_PREAMBLE_LONG,
-          uint32_t powerLevel = 8)
-      : channelNumber (channel),
-        priority (prio),
-        dataRate (rate),
-        preamble (preamble),
-        txPowerLevel (powerLevel)
+  TxInfo(uint32_t channel,
+         uint32_t prio = 7,
+         WifiMode rate = WifiMode(),
+         WifiPreamble preamble = WIFI_PREAMBLE_LONG,
+         uint32_t powerLevel = 8)
+      : channelNumber(channel),
+        priority(prio),
+        dataRate(rate),
+        preamble(preamble),
+        txPowerLevel(powerLevel)
   {
   }
 };
@@ -125,13 +125,13 @@ struct TxProfile
   WifiPreamble preamble;  ///< preamble
 
   /// Initializer
-  TxProfile (void)
-      : channelNumber (SCH1),
-        adaptable (false),
-        txPowerLevel (4),
-        preamble (WIFI_PREAMBLE_LONG)
+  TxProfile(void)
+      : channelNumber(SCH1),
+        adaptable(false),
+        txPowerLevel(4),
+        preamble(WIFI_PREAMBLE_LONG)
   {
-    dataRate = WifiMode ("OfdmRate6MbpsBW10MHz");
+    dataRate = WifiMode("OfdmRate6MbpsBW10MHz");
   }
 
   /**
@@ -140,12 +140,12 @@ struct TxProfile
    * \param adapt true to adapt
    * \param powerLevel the power level
    */
-  TxProfile (uint32_t channel, bool adapt = true, uint32_t powerLevel = 4)
-      : channelNumber (channel),
-        adaptable (adapt),
-        txPowerLevel (powerLevel)
+  TxProfile(uint32_t channel, bool adapt = true, uint32_t powerLevel = 4)
+      : channelNumber(channel),
+        adaptable(adapt),
+        txPowerLevel(powerLevel)
   {
-    dataRate = WifiMode ("OfdmRate6MbpsBW10MHz");
+    dataRate = WifiMode("OfdmRate6MbpsBW10MHz");
     preamble = WIFI_PREAMBLE_LONG;
   }
 };
@@ -173,92 +173,92 @@ public:
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
-  WaveNetDevice (void);
-  virtual ~WaveNetDevice (void);
+  static TypeId GetTypeId(void);
+  WaveNetDevice(void);
+  virtual ~WaveNetDevice(void);
 
   /**
    * \param channelNumber the specific channel
    * \param mac add a new available MAC entity for specific channel
    */
-  void AddMac (uint32_t channelNumber, Ptr<OcbWifiMac> mac);
+  void AddMac(uint32_t channelNumber, Ptr<OcbWifiMac> mac);
   /**
    * \param channelNumber the specific channel number
    * \return corresponding MAC entity
    */
-  Ptr<OcbWifiMac> GetMac (uint32_t channelNumber) const;
+  Ptr<OcbWifiMac> GetMac(uint32_t channelNumber) const;
   /**
    * \return all inserted MAC entities.
    */
-  std::map<uint32_t, Ptr<OcbWifiMac>> GetMacs (void) const;
+  std::map<uint32_t, Ptr<OcbWifiMac>> GetMacs(void) const;
   /**
    * \param phy add a new available PHY entity
    */
-  void AddPhy (Ptr<WifiPhy> phy);
+  void AddPhy(Ptr<WifiPhy> phy);
   /**
    * \param index the index of PHY entity
    * \return corresponding PHY entity
    */
-  Ptr<WifiPhy> GetPhy (uint8_t index) const;
+  Ptr<WifiPhy> GetPhy(uint8_t index) const;
   /**
    * \return all inserted PHY entities.
    */
-  const std::vector<Ptr<WifiPhy>>& GetPhys (void) const;
+  const std::vector<Ptr<WifiPhy>>& GetPhys(void) const;
 
   /**
    * \param channelScheduler the channel scheduler for multiple channel operation
    */
-  void SetChannelScheduler (Ptr<ChannelScheduler> channelScheduler);
+  void SetChannelScheduler(Ptr<ChannelScheduler> channelScheduler);
   /**
    * \return current channel scheduler for multiple channel operation
    */
-  Ptr<ChannelScheduler> GetChannelScheduler (void) const;
+  Ptr<ChannelScheduler> GetChannelScheduler(void) const;
   /**
    * \param channelManager the channel manager for multiple channel operation
    */
-  void SetChannelManager (Ptr<ChannelManager> channelManager);
+  void SetChannelManager(Ptr<ChannelManager> channelManager);
   /**
    * \return currentc channel manager for multiple channel operation
    */
-  Ptr<ChannelManager> GetChannelManager (void) const;
+  Ptr<ChannelManager> GetChannelManager(void) const;
   /**
    * \param channelCoordinator  the channel coordinator for multiple channel operation
    */
-  void SetChannelCoordinator (Ptr<ChannelCoordinator> channelCoordinator);
+  void SetChannelCoordinator(Ptr<ChannelCoordinator> channelCoordinator);
   /**
    * \return current channel coordinator for multiple channel operation
    */
-  Ptr<ChannelCoordinator> GetChannelCoordinator (void) const;
+  Ptr<ChannelCoordinator> GetChannelCoordinator(void) const;
   /**
    * \param vsaManager the VSA manager for multiple channel operation
    */
-  void SetVsaManager (Ptr<VsaManager> vsaManager);
+  void SetVsaManager(Ptr<VsaManager> vsaManager);
   /**
    * \return current VSA manager for multiple channel operation
    */
-  Ptr<VsaManager> GetVsaManager (void) const;
+  Ptr<VsaManager> GetVsaManager(void) const;
 
   /**
    * \param schInfo the parameters about how to start SCH service
    * \return whether channel access is assigned successfully
    */
-  bool StartSch (const SchInfo& schInfo);
+  bool StartSch(const SchInfo& schInfo);
   /**
    *  \param channelNumber the channel which access resource will be released.
    *  \return whether channel access is released successfully
    */
-  bool StopSch (uint32_t channelNumber);
+  bool StopSch(uint32_t channelNumber);
 
   /**
    * \param vsaInfo the parameters about how to send VSA frame
    * \return whether the request for VSA transmission is completed
    */
-  bool StartVsa (const VsaInfo& vsaInfo);
+  bool StartVsa(const VsaInfo& vsaInfo);
   /**
    * \param channelNumber the channel on which VSA transmit event will be canceled.
    * \return whether the request for stopping VSA transmission is completed
    */
-  bool StopVsa (uint32_t channelNumber);
+  bool StopVsa(uint32_t channelNumber);
   /**
    * \param packet the packet is Vendor Specific Action frame.
    * \param address the address of the MAC from which the management frame
@@ -273,7 +273,7 @@ public:
   /**
    * \param vsaCallback the VSA receive callback for 1609 management information
    */
-  void SetWaveVsaCallback (WaveVsaCallback vsaCallback);
+  void SetWaveVsaCallback(WaveVsaCallback vsaCallback);
 
   /**
    * \param txprofile transmit profile for IP-based data
@@ -283,14 +283,14 @@ public:
    *
    * note: This method should be called before WaveNetDevice::Send method
    */
-  bool RegisterTxProfile (const TxProfile& txprofile);
+  bool RegisterTxProfile(const TxProfile& txprofile);
   /**
    * \param channelNumber the specific channel number
    * delete a registered transmitter profile in the MLME
    * after the associated IP-based data transfer is complete
    * \return whether the tx profile is unregistered successfully
    */
-  bool DeleteTxProfile (uint32_t channelNumber);
+  bool DeleteTxProfile(uint32_t channelNumber);
 
   /**
    * \param packet packet sent from above down to Network Device
@@ -304,7 +304,7 @@ public:
    * send WSMP packets, however high layers can also send packets
    * in other types except IP-based packets in CCH.
    */
-  bool SendX (Ptr<Packet> packet, const Address& dest, uint32_t protocol, const TxInfo& txInfo);
+  bool SendX(Ptr<Packet> packet, const Address& dest, uint32_t protocol, const TxInfo& txInfo);
   /**
    * \param newAddress  an immediate MAC-layer address change is required
    *
@@ -313,14 +313,14 @@ public:
    * is preferred for changing address and a addressChange TracedCallback
    * will be called.
    */
-  void ChangeAddress (Address newAddress);
+  void ChangeAddress(Address newAddress);
   /**
    * \param channelNumber the specific channel number
    * \param ac the specific access category
    *
    * Cancel all transmissions with the particular category and channel number.
    */
-  void CancelTx (uint32_t channelNumber, enum AcIndex ac);
+  void CancelTx(uint32_t channelNumber, enum AcIndex ac);
 
   /**
    * \param packet packet sent from above down to Network Device
@@ -334,33 +334,33 @@ public:
    * send IP-based packets, however high layers can also send packets
    * in other types except IP-based packets in CCH.
    */
-  virtual bool Send (Ptr<Packet> packet, const Address& dest, uint16_t protocolNumber);
+  virtual bool Send(Ptr<Packet> packet, const Address& dest, uint16_t protocolNumber);
 
   // inherited from NetDevice base class.
-  virtual void SetIfIndex (const uint32_t index);
-  virtual uint32_t GetIfIndex (void) const;
-  virtual Ptr<Channel> GetChannel (void) const;
-  virtual void SetAddress (Address address);
-  virtual Address GetAddress (void) const;
-  virtual bool SetMtu (const uint16_t mtu);
-  virtual uint16_t GetMtu (void) const;
-  virtual bool IsLinkUp (void) const;
-  virtual void AddLinkChangeCallback (Callback<void> callback);
-  virtual bool IsBroadcast (void) const;
-  virtual Address GetBroadcast (void) const;
-  virtual bool IsMulticast (void) const;
-  virtual Address GetMulticast (Ipv4Address multicastGroup) const;
-  virtual bool IsPointToPoint (void) const;
-  virtual bool IsBridge (void) const;
-  virtual bool NeedsArp (void) const;
-  virtual void SetReceiveCallback (NetDevice::ReceiveCallback cb);
-  virtual Address GetMulticast (Ipv6Address addr) const;
-  virtual bool SendFrom (Ptr<Packet> packet,
-                         const Address& source,
-                         const Address& dest,
-                         uint16_t protocolNumber);
-  virtual void SetPromiscReceiveCallback (PromiscReceiveCallback cb);
-  virtual bool SupportsSendFrom (void) const;
+  virtual void SetIfIndex(const uint32_t index);
+  virtual uint32_t GetIfIndex(void) const;
+  virtual Ptr<Channel> GetChannel(void) const;
+  virtual void SetAddress(Address address);
+  virtual Address GetAddress(void) const;
+  virtual bool SetMtu(const uint16_t mtu);
+  virtual uint16_t GetMtu(void) const;
+  virtual bool IsLinkUp(void) const;
+  virtual void AddLinkChangeCallback(Callback<void> callback);
+  virtual bool IsBroadcast(void) const;
+  virtual Address GetBroadcast(void) const;
+  virtual bool IsMulticast(void) const;
+  virtual Address GetMulticast(Ipv4Address multicastGroup) const;
+  virtual bool IsPointToPoint(void) const;
+  virtual bool IsBridge(void) const;
+  virtual bool NeedsArp(void) const;
+  virtual void SetReceiveCallback(NetDevice::ReceiveCallback cb);
+  virtual Address GetMulticast(Ipv6Address addr) const;
+  virtual bool SendFrom(Ptr<Packet> packet,
+                        const Address& source,
+                        const Address& dest,
+                        uint16_t protocolNumber);
+  virtual void SetPromiscReceiveCallback(PromiscReceiveCallback cb);
+  virtual bool SupportsSendFrom(void) const;
 
 private:
   /// This value conforms to the 802.11 specification
@@ -371,13 +371,13 @@ private:
   /// IP v6 Protocol number
   static const uint16_t IPv6_PROT_NUMBER = 0x86DD;
 
-  virtual void DoDispose (void);
-  virtual void DoInitialize (void);
+  virtual void DoDispose(void);
+  virtual void DoInitialize(void);
   /**
    * \param channelNumber the specific channel
    * \return whether this channel is valid and available for use
    */
-  bool IsAvailableChannel (uint32_t channelNumber) const;
+  bool IsAvailableChannel(uint32_t channelNumber) const;
   /**
    * Receive a packet from the lower layer and pass the
    * packet up the stack.
@@ -386,7 +386,7 @@ private:
    * \param from
    * \param to
    */
-  void ForwardUp (Ptr<const Packet> packet, Mac48Address from, Mac48Address to);
+  void ForwardUp(Ptr<const Packet> packet, Mac48Address from, Mac48Address to);
 
   /// MacEntities typedef
   typedef std::map<uint32_t, Ptr<OcbWifiMac>> MacEntities;

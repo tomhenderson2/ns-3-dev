@@ -44,9 +44,9 @@ public:
   /**
    * Construct a EmuFdNetDeviceHelper.
    */
-  EmuFdNetDeviceHelper ();
+  EmuFdNetDeviceHelper();
 
-  virtual ~EmuFdNetDeviceHelper ()
+  virtual ~EmuFdNetDeviceHelper()
   {
   }
 
@@ -55,20 +55,20 @@ public:
    *
    * \returns The device name of this device.
    */
-  std::string GetDeviceName (void);
+  std::string GetDeviceName(void);
 
   /**
    * Set the device name of this device.
    *
    * \param deviceName The device name of this device.
    */
-  void SetDeviceName (std::string deviceName);
+  void SetDeviceName(std::string deviceName);
 
   /**
    * \brief Request host qdisc bypass
    * \param hostQdiscBypass to enable host qdisc bypass
    */
-  void HostQdiscBypass (bool hostQdiscBypass);
+  void HostQdiscBypass(bool hostQdiscBypass);
 
 protected:
   /**
@@ -78,20 +78,20 @@ protected:
    * \param node The node to install the device in
    * \returns A container holding the added net device.
    */
-  Ptr<NetDevice> InstallPriv (Ptr<Node> node) const;
+  Ptr<NetDevice> InstallPriv(Ptr<Node> node) const;
 
   /**
    * Sets a file descriptor on the FileDescriptorNetDevice.
    * \param device the device to install the file descriptor in
    */
-  virtual void SetFileDescriptor (Ptr<FdNetDevice> device) const;
+  virtual void SetFileDescriptor(Ptr<FdNetDevice> device) const;
 
   /**
    * Call out to a separate process running as suid root in order to get a raw
    * socket.  We do this to avoid having the entire simulation running as root.
    * \return the rawSocket number
    */
-  virtual int CreateFileDescriptor (void) const;
+  virtual int CreateFileDescriptor(void) const;
 
   /**
    * The Unix/Linux name of the underlying device (e.g., eth0)

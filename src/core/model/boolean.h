@@ -37,37 +37,36 @@ namespace ns3
 class BooleanValue : public AttributeValue
 {
 public:
-  BooleanValue ();
+  BooleanValue();
   /**
    * Construct from an explicit value.
    *
    * \param [in] value The boolean value to begin with.
    */
-  BooleanValue (bool value);
-  void Set (bool value);
-  bool Get (void) const;
+  BooleanValue(bool value);
+  void Set(bool value);
+  bool Get(void) const;
   template <typename T>
-  bool GetAccessor (T& v) const;
+  bool GetAccessor(T& v) const;
 
   /**
    * Functor returning the value.
    * \returns The value.
    */
-  operator bool () const;
+  operator bool() const;
 
-  virtual Ptr<AttributeValue> Copy (void) const;
-  virtual std::string SerializeToString (Ptr<const AttributeChecker> checker) const;
-  virtual bool DeserializeFromString (std::string value, Ptr<const AttributeChecker> checker);
+  virtual Ptr<AttributeValue> Copy(void) const;
+  virtual std::string SerializeToString(Ptr<const AttributeChecker> checker) const;
+  virtual bool DeserializeFromString(std::string value, Ptr<const AttributeChecker> checker);
 
 private:
   bool m_value;
 };
 
 template <typename T>
-bool
-BooleanValue::GetAccessor (T& v) const
+bool BooleanValue::GetAccessor(T& v) const
 {
-  v = T (m_value);
+  v = T(m_value);
   return true;
 }
 
@@ -81,10 +80,10 @@ BooleanValue::GetAccessor (T& v) const
  * \param [in] value The BooleanValue to print.
  * \returns The stream.
  */
-std::ostream& operator<< (std::ostream& os, const BooleanValue& value);
+std::ostream& operator<<(std::ostream& os, const BooleanValue& value);
 
-ATTRIBUTE_CHECKER_DEFINE (Boolean);
-ATTRIBUTE_ACCESSOR_DEFINE (Boolean);
+ATTRIBUTE_CHECKER_DEFINE(Boolean);
+ATTRIBUTE_ACCESSOR_DEFINE(Boolean);
 
 } // namespace ns3
 

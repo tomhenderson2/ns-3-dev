@@ -58,17 +58,17 @@ public:
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
   /**
    * \brief PieQueueDisc Constructor
    */
-  PieQueueDisc ();
+  PieQueueDisc();
 
   /**
    * \brief PieQueueDisc Destructor
    */
-  virtual ~PieQueueDisc ();
+  virtual ~PieQueueDisc();
 
   /**
    * \brief Burst types
@@ -85,7 +85,7 @@ public:
    *
    * \returns The current queue delay.
    */
-  Time GetQueueDelay (void);
+  Time GetQueueDelay(void);
   /**
    * Assign a fixed random variable stream number to the random variables
    * used by this model.  Return the number of streams (possibly zero) that
@@ -94,33 +94,33 @@ public:
    * \param stream first stream index to use
    * \return the number of stream indices assigned by this model
    */
-  int64_t AssignStreams (int64_t stream);
+  int64_t AssignStreams(int64_t stream);
 
   // Reasons for dropping packets
-  static constexpr const char* UNFORCED_DROP
-      = "Unforced drop";                                    //!< Early probability drops: proactive
+  static constexpr const char* UNFORCED_DROP =
+      "Unforced drop";                                      //!< Early probability drops: proactive
   static constexpr const char* FORCED_DROP = "Forced drop"; //!< Drops due to queue limit: reactive
-  static constexpr const char* UNFORCED_MARK
-      = "Unforced mark"; //!< Early probability marks: proactive
-  static constexpr const char* CE_THRESHOLD_EXCEEDED_MARK
-      = "CE threshold exceeded mark"; //!< Early probability marks: proactive
+  static constexpr const char* UNFORCED_MARK =
+      "Unforced mark"; //!< Early probability marks: proactive
+  static constexpr const char* CE_THRESHOLD_EXCEEDED_MARK =
+      "CE threshold exceeded mark"; //!< Early probability marks: proactive
 
 protected:
   /**
    * \brief Dispose of the object
    */
-  virtual void DoDispose (void);
+  virtual void DoDispose(void);
 
 private:
   friend class ::PieQueueDiscTestCase; // Test code
-  virtual bool DoEnqueue (Ptr<QueueDiscItem> item);
-  virtual Ptr<QueueDiscItem> DoDequeue (void);
-  virtual bool CheckConfig (void);
+  virtual bool DoEnqueue(Ptr<QueueDiscItem> item);
+  virtual Ptr<QueueDiscItem> DoDequeue(void);
+  virtual bool CheckConfig(void);
 
   /**
    * \brief Initialize the queue parameters.
    */
-  virtual void InitializeParams (void);
+  virtual void InitializeParams(void);
 
   /**
    * \brief Check if a packet needs to be dropped due to probability drop
@@ -128,17 +128,17 @@ private:
    * \param qSize queue size
    * \returns 0 for no drop, 1 for drop
    */
-  bool DropEarly (Ptr<QueueDiscItem> item, uint32_t qSize);
+  bool DropEarly(Ptr<QueueDiscItem> item, uint32_t qSize);
 
   /**
    * Periodically update the drop probability based on the delay samples:
    * not only the current delay sample but also the trend where the delay
    * is going, up or down
    */
-  void CalculateP ();
+  void CalculateP();
 
-  static const uint64_t DQCOUNT_INVALID
-      = std::numeric_limits<uint64_t>::max (); //!< Invalid dqCount value
+  static const uint64_t DQCOUNT_INVALID =
+      std::numeric_limits<uint64_t>::max(); //!< Invalid dqCount value
 
   // ** Variables supplied by user
   Time m_sUpdate;             //!< Start time of the update timer

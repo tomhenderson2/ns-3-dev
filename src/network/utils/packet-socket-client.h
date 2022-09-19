@@ -57,41 +57,41 @@ public:
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
-  PacketSocketClient ();
+  PacketSocketClient();
 
-  virtual ~PacketSocketClient ();
+  virtual ~PacketSocketClient();
 
   /**
    * \brief set the remote address and protocol to be used
    * \param addr remote address
    */
-  void SetRemote (PacketSocketAddress addr);
+  void SetRemote(PacketSocketAddress addr);
 
   /**
    * \brief Query the priority value of this socket
    * \return The priority value
    */
-  uint8_t GetPriority (void) const;
+  uint8_t GetPriority(void) const;
 
 protected:
-  virtual void DoDispose (void);
+  virtual void DoDispose(void);
 
 private:
-  virtual void StartApplication (void);
-  virtual void StopApplication (void);
+  virtual void StartApplication(void);
+  virtual void StopApplication(void);
 
   /**
    * \brief Manually set the socket priority
    * \param priority The socket priority (in the range 0..6)
    */
-  void SetPriority (uint8_t priority);
+  void SetPriority(uint8_t priority);
 
   /**
    * \brief Send a packet
    */
-  void Send (void);
+  void Send(void);
 
   uint32_t m_maxPackets; //!< Maximum number of packets the application will send
   Time m_interval;       //!< Packet inter-send time

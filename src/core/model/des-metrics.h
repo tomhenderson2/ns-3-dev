@@ -119,7 +119,7 @@ public:
    * \param args [in] Command line arguments.
    * \param outDir [in] Directory where the trace file should be written.
    */
-  void Initialize (std::vector<std::string> args, std::string outDir = "");
+  void Initialize(std::vector<std::string> args, std::string outDir = "");
 
   /**
    * Trace an event to self at the time it is scheduled.
@@ -127,7 +127,7 @@ public:
    * \param now [in] The local simulation time.
    * \param delay [in] The delay to the event.
    */
-  void Trace (const Time& now, const Time& delay);
+  void Trace(const Time& now, const Time& delay);
 
   /**
    * Trace an event (with context) at the time it is scheduled.
@@ -136,16 +136,16 @@ public:
    * \param now [in] The local simulation time.
    * \param delay [in] The delay to the event.
    */
-  void TraceWithContext (uint32_t context, const Time& now, const Time& delay);
+  void TraceWithContext(uint32_t context, const Time& now, const Time& delay);
 
   /**
    * Destructor, closes the trace file.
    */
-  ~DesMetrics (void);
+  ~DesMetrics(void);
 
 private:
   /** Close the output file. */
-  void Close (void);
+  void Close(void);
 
   /**
    * Cache the last-used output directory.

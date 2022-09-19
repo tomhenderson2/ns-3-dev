@@ -67,8 +67,8 @@ public:
    *
    * \param a receiver MAC address
    */
-  FlameTag (Mac48Address a = Mac48Address ())
-      : receiver (a)
+  FlameTag(Mac48Address a = Mac48Address())
+      : receiver(a)
   {
   }
 
@@ -76,13 +76,13 @@ public:
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId ();
+  static TypeId GetTypeId();
   // Inherited from Tag
-  TypeId GetInstanceTypeId () const;
-  uint32_t GetSerializedSize () const;
-  void Serialize (TagBuffer i) const;
-  void Deserialize (TagBuffer i);
-  void Print (std::ostream& os) const;
+  TypeId GetInstanceTypeId() const;
+  uint32_t GetSerializedSize() const;
+  void Serialize(TagBuffer i) const;
+  void Deserialize(TagBuffer i);
+  void Print(std::ostream& os) const;
 };
 
 /**
@@ -96,16 +96,16 @@ public:
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId ();
+  static TypeId GetTypeId();
 
-  FlameProtocol ();
-  ~FlameProtocol ();
+  FlameProtocol();
+  ~FlameProtocol();
 
   // Delete copy constructor and assignment operator to avoid misuse
-  FlameProtocol (const FlameProtocol&) = delete;
-  FlameProtocol& operator= (const FlameProtocol&) = delete;
+  FlameProtocol(const FlameProtocol&) = delete;
+  FlameProtocol& operator=(const FlameProtocol&) = delete;
 
-  void DoDispose ();
+  void DoDispose();
 
   /**
    * Route request, inherited from MeshL2RoutingProtocol
@@ -118,12 +118,12 @@ public:
    * \param routeReply the route reply
    * \returns if route exists
    */
-  bool RequestRoute (uint32_t sourceIface,
-                     const Mac48Address source,
-                     const Mac48Address destination,
-                     Ptr<const Packet> packet,
-                     uint16_t protocolType,
-                     RouteReplyCallback routeReply);
+  bool RequestRoute(uint32_t sourceIface,
+                    const Mac48Address source,
+                    const Mac48Address destination,
+                    Ptr<const Packet> packet,
+                    uint16_t protocolType,
+                    RouteReplyCallback routeReply);
   /**
    * Cleanup flame headers!
    *
@@ -134,11 +134,11 @@ public:
    * \param protocolType the protocol type
    * \returns if the route removed
    */
-  bool RemoveRoutingStuff (uint32_t fromIface,
-                           const Mac48Address source,
-                           const Mac48Address destination,
-                           Ptr<Packet> packet,
-                           uint16_t& protocolType);
+  bool RemoveRoutingStuff(uint32_t fromIface,
+                          const Mac48Address source,
+                          const Mac48Address destination,
+                          Ptr<Packet> packet,
+                          uint16_t& protocolType);
   /**
    * \brief Install FLAME on given mesh point.
    * \param mp the MeshPointDevice
@@ -149,19 +149,19 @@ public:
    * Also MP aggregates all installed protocols, FLAME protocol can be accessed
    * via MeshPointDevice::GetObject<flame::FlameProtocol>();
    */
-  bool Install (Ptr<MeshPointDevice> mp);
+  bool Install(Ptr<MeshPointDevice> mp);
   /**
    * Get address of this instance
    * \returns the MAC address
    */
-  Mac48Address GetAddress ();
+  Mac48Address GetAddress();
   /**
    * Statistics
    * \param os the output stream
    */
-  void Report (std::ostream& os) const;
+  void Report(std::ostream& os) const;
   /// Reset statistics function
-  void ResetStats ();
+  void ResetStats();
 
 private:
   /// LLC protocol number reserved by flame
@@ -176,11 +176,11 @@ private:
    * \param fromIface
    * \return true if packet shall be dropped
    */
-  bool HandleDataFrame (uint16_t seqno,
-                        Mac48Address source,
-                        const FlameHeader flameHdr,
-                        Mac48Address receiver,
-                        uint32_t fromIface);
+  bool HandleDataFrame(uint16_t seqno,
+                       Mac48Address source,
+                       const FlameHeader flameHdr,
+                       Mac48Address receiver,
+                       uint32_t fromIface);
   /**
    * \name Information about MeshPointDeviceaddress, plugins
    * \{
@@ -215,9 +215,9 @@ private:
      * Print function
      * \param os the output stream to print to
      */
-    void Print (std::ostream& os) const;
+    void Print(std::ostream& os) const;
     /// constructor
-    Statistics ();
+    Statistics();
   };
 
   Statistics m_stats; ///< statistics

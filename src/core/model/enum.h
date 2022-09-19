@@ -56,73 +56,72 @@ namespace ns3
 class EnumValue : public AttributeValue
 {
 public:
-  EnumValue ();
+  EnumValue();
   /**
    * Construct from an explicit value.
    *
    * \param [in] value The value to begin with.
    */
-  EnumValue (int value);
-  void Set (int value);
-  int Get (void) const;
+  EnumValue(int value);
+  void Set(int value);
+  int Get(void) const;
   template <typename T>
-  bool GetAccessor (T& value) const;
+  bool GetAccessor(T& value) const;
 
-  virtual Ptr<AttributeValue> Copy (void) const;
-  virtual std::string SerializeToString (Ptr<const AttributeChecker> checker) const;
-  virtual bool DeserializeFromString (std::string value, Ptr<const AttributeChecker> checker);
+  virtual Ptr<AttributeValue> Copy(void) const;
+  virtual std::string SerializeToString(Ptr<const AttributeChecker> checker) const;
+  virtual bool DeserializeFromString(std::string value, Ptr<const AttributeChecker> checker);
 
 private:
   int m_value; //!< The stored integer value.
 };
 
 template <typename T>
-bool
-EnumValue::GetAccessor (T& value) const
+bool EnumValue::GetAccessor(T& value) const
 {
-  value = T (m_value);
+  value = T(m_value);
   return true;
 }
 
 class EnumChecker : public AttributeChecker
 {
 public:
-  EnumChecker ();
+  EnumChecker();
 
   /**
    * Add a default value.
    * \param [in] value The value.
    * \param [in] name Then enum symbol name.
    */
-  void AddDefault (int value, std::string name);
+  void AddDefault(int value, std::string name);
   /**
    * Add a new value.
    * \param [in] value The value.
    * \param [in] name The enum symbol name.
    */
-  void Add (int value, std::string name);
+  void Add(int value, std::string name);
 
   /**
    * Get the enum symbol name by value.
    * \param [in] value The value.
    * \return The enum symbol name.
    */
-  std::string GetName (int value) const;
+  std::string GetName(int value) const;
 
   /**
    * Get the enum value by name.
    * \param [in] name Then enum symbol name.
    * \returns The enum value.
    */
-  int GetValue (const std::string name) const;
+  int GetValue(const std::string name) const;
 
   // Inherited
-  virtual bool Check (const AttributeValue& value) const;
-  virtual std::string GetValueTypeName (void) const;
-  virtual bool HasUnderlyingTypeInformation (void) const;
-  virtual std::string GetUnderlyingTypeInformation (void) const;
-  virtual Ptr<AttributeValue> Create (void) const;
-  virtual bool Copy (const AttributeValue& src, AttributeValue& dst) const;
+  virtual bool Check(const AttributeValue& value) const;
+  virtual std::string GetValueTypeName(void) const;
+  virtual bool HasUnderlyingTypeInformation(void) const;
+  virtual std::string GetUnderlyingTypeInformation(void) const;
+  virtual Ptr<AttributeValue> Create(void) const;
+  virtual bool Copy(const AttributeValue& src, AttributeValue& dst) const;
 
 private:
   /** Type for the pair value, name */
@@ -134,10 +133,10 @@ private:
 };
 
 template <typename T1>
-Ptr<const AttributeAccessor> MakeEnumAccessor (T1 a1);
+Ptr<const AttributeAccessor> MakeEnumAccessor(T1 a1);
 
 template <typename T1, typename T2>
-Ptr<const AttributeAccessor> MakeEnumAccessor (T1 a1, T2 a2);
+Ptr<const AttributeAccessor> MakeEnumAccessor(T1 a1, T2 a2);
 
 /**
  * Make an EnumChecker pre-configured with a set of allowed
@@ -160,12 +159,11 @@ Ptr<const AttributeAccessor> MakeEnumAccessor (T1 a1, T2 a2);
  * \param [in] args Any additional arguments.
  */
 template <typename... Ts>
-Ptr<const AttributeChecker>
-MakeEnumChecker (int v, std::string n, Ts... args)
+Ptr<const AttributeChecker> MakeEnumChecker(int v, std::string n, Ts... args)
 {
-  Ptr<EnumChecker> checker = Create<EnumChecker> ();
-  checker->AddDefault (v, n);
-  return MakeEnumChecker (checker, args...);
+  Ptr<EnumChecker> checker = Create<EnumChecker>();
+  checker->AddDefault(v, n);
+  return MakeEnumChecker(checker, args...);
 }
 
 /**
@@ -181,11 +179,13 @@ MakeEnumChecker (int v, std::string n, Ts... args)
  */
 
 template <typename... Ts>
-Ptr<const AttributeChecker>
-MakeEnumChecker (Ptr<EnumChecker> checker, int v, std::string n, Ts... args)
+Ptr<const AttributeChecker> MakeEnumChecker(Ptr<EnumChecker> checker,
+                                            int v,
+                                            std::string n,
+                                            Ts... args)
 {
-  checker->Add (v, n);
-  return MakeEnumChecker (checker, args...);
+  checker->Add(v, n);
+  return MakeEnumChecker(checker, args...);
 }
 
 /**
@@ -195,24 +195,21 @@ MakeEnumChecker (Ptr<EnumChecker> checker, int v, std::string n, Ts... args)
  * \param [in] checker The AttributeChecker.
  */
 // inline to allow tail call optimization
-inline Ptr<const AttributeChecker>
-MakeEnumChecker (Ptr<EnumChecker> checker)
+inline Ptr<const AttributeChecker> MakeEnumChecker(Ptr<EnumChecker> checker)
 {
   return checker;
 }
 
 template <typename T1>
-Ptr<const AttributeAccessor>
-MakeEnumAccessor (T1 a1)
+Ptr<const AttributeAccessor> MakeEnumAccessor(T1 a1)
 {
-  return MakeAccessorHelper<EnumValue> (a1);
+  return MakeAccessorHelper<EnumValue>(a1);
 }
 
 template <typename T1, typename T2>
-Ptr<const AttributeAccessor>
-MakeEnumAccessor (T1 a1, T2 a2)
+Ptr<const AttributeAccessor> MakeEnumAccessor(T1 a1, T2 a2)
 {
-  return MakeAccessorHelper<EnumValue> (a1, a2);
+  return MakeAccessorHelper<EnumValue>(a1, a2);
 }
 
 } // namespace ns3

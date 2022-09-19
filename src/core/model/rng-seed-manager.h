@@ -57,7 +57,7 @@ public:
    * it is sufficient to set these all to the same integer, so we provide
    * a simpler interface here that just takes one integer.
    */
-  static void SetSeed (uint32_t seed);
+  static void SetSeed(uint32_t seed);
 
   /**
    * \brief Get the current seed value which will be used by all
@@ -67,7 +67,7 @@ public:
    *
    * This returns the current seed value.
    */
-  static uint32_t GetSeed (void);
+  static uint32_t GetSeed(void);
 
   /**
    * \brief Set the run number of simulation.
@@ -92,19 +92,19 @@ public:
    *
    * \param [in] run The run number.
    */
-  static void SetRun (uint64_t run);
+  static void SetRun(uint64_t run);
   /**
    * \brief Get the current run number.
    * \returns The current run number
    * \see SetRun
    */
-  static uint64_t GetRun (void);
+  static uint64_t GetRun(void);
 
   /**
    * Get the next automatically assigned stream index.
    * \returns The next stream index.
    */
-  static uint64_t GetNextStreamIndex (void);
+  static uint64_t GetNextStreamIndex(void);
 };
 
 /** Alias for compatibility. */

@@ -29,66 +29,58 @@
 namespace ns3
 {
 
-NS_OBJECT_ENSURE_REGISTERED (SnrTag);
+NS_OBJECT_ENSURE_REGISTERED(SnrTag);
 
-TypeId
-SnrTag::GetTypeId (void)
+TypeId SnrTag::GetTypeId(void)
 {
-  static TypeId tid = TypeId ("ns3::SnrTag")
-                          .SetParent<Tag> ()
-                          .SetGroupName ("Wifi")
-                          .AddConstructor<SnrTag> ()
-                          .AddAttribute ("Snr",
-                                         "The SNR of the last packet received",
-                                         DoubleValue (0.0),
-                                         MakeDoubleAccessor (&SnrTag::Get),
-                                         MakeDoubleChecker<double> ());
+  static TypeId tid = TypeId("ns3::SnrTag")
+                          .SetParent<Tag>()
+                          .SetGroupName("Wifi")
+                          .AddConstructor<SnrTag>()
+                          .AddAttribute("Snr",
+                                        "The SNR of the last packet received",
+                                        DoubleValue(0.0),
+                                        MakeDoubleAccessor(&SnrTag::Get),
+                                        MakeDoubleChecker<double>());
   return tid;
 }
 
-TypeId
-SnrTag::GetInstanceTypeId (void) const
+TypeId SnrTag::GetInstanceTypeId(void) const
 {
-  return GetTypeId ();
+  return GetTypeId();
 }
 
-SnrTag::SnrTag ()
-    : m_snr (0)
+SnrTag::SnrTag()
+    : m_snr(0)
 {
 }
 
-uint32_t
-SnrTag::GetSerializedSize (void) const
+uint32_t SnrTag::GetSerializedSize(void) const
 {
-  return sizeof (double);
+  return sizeof(double);
 }
 
-void
-SnrTag::Serialize (TagBuffer i) const
+void SnrTag::Serialize(TagBuffer i) const
 {
-  i.WriteDouble (m_snr);
+  i.WriteDouble(m_snr);
 }
 
-void
-SnrTag::Deserialize (TagBuffer i)
+void SnrTag::Deserialize(TagBuffer i)
 {
-  m_snr = i.ReadDouble ();
+  m_snr = i.ReadDouble();
 }
 
-void
-SnrTag::Print (std::ostream& os) const
+void SnrTag::Print(std::ostream& os) const
 {
   os << "Snr=" << m_snr;
 }
 
-void
-SnrTag::Set (double snr)
+void SnrTag::Set(double snr)
 {
   m_snr = snr;
 }
 
-double
-SnrTag::Get (void) const
+double SnrTag::Get(void) const
 {
   return m_snr;
 }

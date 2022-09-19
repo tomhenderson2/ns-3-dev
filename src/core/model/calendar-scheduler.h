@@ -98,37 +98,37 @@ public:
    *  Register this type.
    *  \return The object TypeId.
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
   /** Constructor. */
-  CalendarScheduler ();
+  CalendarScheduler();
   /** Destructor. */
-  virtual ~CalendarScheduler ();
+  virtual ~CalendarScheduler();
 
   // Inherited
-  virtual void Insert (const Scheduler::Event& ev);
-  virtual bool IsEmpty (void) const;
-  virtual Scheduler::Event PeekNext (void) const;
-  virtual Scheduler::Event RemoveNext (void);
-  virtual void Remove (const Scheduler::Event& ev);
+  virtual void Insert(const Scheduler::Event& ev);
+  virtual bool IsEmpty(void) const;
+  virtual Scheduler::Event PeekNext(void) const;
+  virtual Scheduler::Event RemoveNext(void);
+  virtual void Remove(const Scheduler::Event& ev);
 
 private:
   /** Double the number of buckets if necessary. */
-  void ResizeUp (void);
+  void ResizeUp(void);
   /** Halve the number of buckets if necessary. */
-  void ResizeDown (void);
+  void ResizeDown(void);
   /**
    * Resize to a new number of buckets, with automatically computed width.
    *
    * \param [in] newSize The new number of buckets.
    */
-  void Resize (uint32_t newSize);
+  void Resize(uint32_t newSize);
   /**
    * Compute the new bucket size, based on up to the first 25 entries.
    *
    * \returns The new width.
    */
-  uint64_t CalculateNewWidth (void);
+  uint64_t CalculateNewWidth(void);
   /**
    * Initialize the calendar queue.
    *
@@ -136,35 +136,35 @@ private:
    * \param [in] width The bucket size, in dimensionless time units.
    * \param [in] startPrio The starting time.
    */
-  void Init (uint32_t nBuckets, uint64_t width, uint64_t startPrio);
+  void Init(uint32_t nBuckets, uint64_t width, uint64_t startPrio);
   /**
    * Hash the dimensionless time to a bucket.
    *
    * \param [in] key The dimensionless time.
    * \returns The bucket index.
    */
-  inline uint32_t Hash (uint64_t key) const;
+  inline uint32_t Hash(uint64_t key) const;
   /** Print the configuration and bucket size distribution. */
-  void PrintInfo (void);
+  void PrintInfo(void);
   /**
    * Resize the number of buckets and width.
    *
    * \param [in] newSize The number of buckets.
    * \param [in] newWidth The size of the new buckets.
    */
-  void DoResize (uint32_t newSize, uint64_t newWidth);
+  void DoResize(uint32_t newSize, uint64_t newWidth);
   /**
    * Remove the earliest event.
    *
    * \returns The earliest event.
    */
-  Scheduler::Event DoRemoveNext (void);
+  Scheduler::Event DoRemoveNext(void);
   /**
    * Insert a new event in to the correct bucket.
    *
    * \param [in] ev The new Event.
    */
-  void DoInsert (const Scheduler::Event& ev);
+  void DoInsert(const Scheduler::Event& ev);
 
   /** Calendar bucket type: a list of Events. */
   typedef std::list<Scheduler::Event> Bucket;
@@ -193,25 +193,25 @@ private:
    * \param [in] reverse If \c true, store events in *decreasing*
    * time stamp order.
    */
-  void SetReverse (bool reverse);
+  void SetReverse(bool reverse);
   /**
    * Get the next event from the bucket, according to \c m_reverse.
    * \param [in] bucket The bucket to draw from.
    * \return The next event from the \c bucket.
    */
-  Scheduler::Event& (*NextEvent) (Bucket& bucket);
+  Scheduler::Event& (*NextEvent)(Bucket& bucket);
   /**
    * Ordering function to identify the insertion point, according to \c m_reverse.
    * \param [in] newEvent The new event being inserted.
    * \param [in] it The current position in the bucket being examined.
    * \return \c true if the \c newEvent belongs before \c it.
    */
-  bool (*Order) (const EventKey& newEvent, const EventKey& it);
+  bool (*Order)(const EventKey& newEvent, const EventKey& it);
   /**
    * Pop the next event from the bucket, according to \c m_reverse.
    * \param [in] bucket The bucket to pop from.
    */
-  void (*Pop) (Bucket&);
+  void (*Pop)(Bucket&);
   /**
    * Bucket ordering.
    * If \c false (default), store events in increasing time stamp order.

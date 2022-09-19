@@ -53,94 +53,94 @@ public:
   /**
    * @warning the default constructor should not be used
    */
-  LteEnbPhy ();
+  LteEnbPhy();
 
   /**
    *
    * \param dlPhy the downlink LteSpectrumPhy instance
    * \param ulPhy the uplink LteSpectrumPhy instance
    */
-  LteEnbPhy (Ptr<LteSpectrumPhy> dlPhy, Ptr<LteSpectrumPhy> ulPhy);
+  LteEnbPhy(Ptr<LteSpectrumPhy> dlPhy, Ptr<LteSpectrumPhy> ulPhy);
 
-  virtual ~LteEnbPhy ();
+  virtual ~LteEnbPhy();
 
   /**
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
   // inherited from Object
-  virtual void DoInitialize (void);
-  virtual void DoDispose (void);
+  virtual void DoInitialize(void);
+  virtual void DoDispose(void);
 
   /**
    * \brief Get the PHY SAP provider
    * \return a pointer to the SAP Provider of the PHY
    */
-  LteEnbPhySapProvider* GetLteEnbPhySapProvider ();
+  LteEnbPhySapProvider* GetLteEnbPhySapProvider();
 
   /**
    * \brief Set the PHY SAP User
    * \param s a pointer to the PHY SAP user
    */
-  void SetLteEnbPhySapUser (LteEnbPhySapUser* s);
+  void SetLteEnbPhySapUser(LteEnbPhySapUser* s);
 
   /**
    * \brief Get the CPHY SAP provider
    * \return a pointer to the SAP Provider
    */
-  LteEnbCphySapProvider* GetLteEnbCphySapProvider ();
+  LteEnbCphySapProvider* GetLteEnbCphySapProvider();
 
   /**
    * \brief Set the CPHY SAP User
    * \param s a pointer to the SAP user
    */
-  void SetLteEnbCphySapUser (LteEnbCphySapUser* s);
+  void SetLteEnbCphySapUser(LteEnbCphySapUser* s);
 
   /**
    * \param pow the transmission power in dBm
    */
-  void SetTxPower (double pow);
+  void SetTxPower(double pow);
 
   /**
    * \return the transmission power in dBm
    */
-  double GetTxPower () const;
+  double GetTxPower() const;
 
   /**
    * \return the transmission power in dBm
    */
-  int8_t DoGetReferenceSignalPower () const;
+  int8_t DoGetReferenceSignalPower() const;
 
   /**
    * \param pow the noise figure in dB
    */
-  void SetNoiseFigure (double pow);
+  void SetNoiseFigure(double pow);
 
   /**
    * \return the noise figure in dB
    */
-  double GetNoiseFigure () const;
+  double GetNoiseFigure() const;
 
   /**
    * \param delay the TTI delay between MAC and channel
    */
-  void SetMacChDelay (uint8_t delay);
+  void SetMacChDelay(uint8_t delay);
 
   /**
    * \returns the TTI delay between MAC and channel
    */
-  uint8_t GetMacChDelay (void) const;
+  uint8_t GetMacChDelay(void) const;
 
   /**
    * \return a pointer to the LteSpectrumPhy instance relative to the downlink
    */
-  Ptr<LteSpectrumPhy> GetDlSpectrumPhy () const;
+  Ptr<LteSpectrumPhy> GetDlSpectrumPhy() const;
 
   /**
    * \return a pointer to the LteSpectrumPhy instance relative to the uplink
    */
-  Ptr<LteSpectrumPhy> GetUlSpectrumPhy () const;
+  Ptr<LteSpectrumPhy> GetUlSpectrumPhy() const;
 
   /**
    * \brief set the resource blocks (a.k.a. sub channels) to be used in the downlink for
@@ -151,7 +151,7 @@ public:
    * downlink. If there is no i such that the value of the i-th
    * element is j, it means that RB j is not used.
    */
-  void SetDownlinkSubChannels (std::vector<int> mask);
+  void SetDownlinkSubChannels(std::vector<int> mask);
 
   /**
    * \brief set the resource blocks (a.k.a. sub channels) and its power
@@ -162,7 +162,7 @@ public:
    * downlink. If there is no i such that the value of the i-th
    * element is j, it means that RB j is not used.
    */
-  void SetDownlinkSubChannelsWithPowerAllocation (std::vector<int> mask);
+  void SetDownlinkSubChannelsWithPowerAllocation(std::vector<int> mask);
   /**
    *
    * \return  a vector of integers, if the i-th value is j it means
@@ -170,7 +170,7 @@ public:
    * downlink. If there is no i such that the value of the i-th
    * element is j, it means that RB j is not used.
    */
-  std::vector<int> GetDownlinkSubChannels (void);
+  std::vector<int> GetDownlinkSubChannels(void);
 
   /**
    * \brief Generate power allocation map (i.e. tx power level for each RB)
@@ -179,32 +179,32 @@ public:
    * \param rbId indicates which RB UE is using,
    * power level for this RB is power level of UE
    */
-  void GeneratePowerAllocationMap (uint16_t rnti, int rbId);
+  void GeneratePowerAllocationMap(uint16_t rnti, int rbId);
 
   /**
    * \brief Create the PSD for TX
    * \returns the PSD
    */
-  virtual Ptr<SpectrumValue> CreateTxPowerSpectralDensity ();
+  virtual Ptr<SpectrumValue> CreateTxPowerSpectralDensity();
 
   /**
    * \brief Create the PSD for TX with power allocation for each RB
    * \return the PSD
    */
-  virtual Ptr<SpectrumValue> CreateTxPowerSpectralDensityWithPowerAllocation ();
+  virtual Ptr<SpectrumValue> CreateTxPowerSpectralDensityWithPowerAllocation();
 
   /**
    * \brief Calculate the channel quality for a given UE
    * \param sinr a list of computed SINR
    * \param ue the UE
    */
-  void CalcChannelQualityForUe (std::vector<double> sinr, Ptr<LteSpectrumPhy> ue);
+  void CalcChannelQualityForUe(std::vector<double> sinr, Ptr<LteSpectrumPhy> ue);
 
   /**
    * \brief Receive the control message
    * \param msg the received message
    */
-  virtual void ReceiveLteControlMessage (Ptr<LteControlMessage> msg);
+  virtual void ReceiveLteControlMessage(Ptr<LteControlMessage> msg);
 
   /**
    * \brief Create the UL CQI feedback from SINR values perceived at
@@ -212,8 +212,8 @@ public:
    * \param sinr SINR values vector
    * \return UL CQI feedback in the format usable by an FF MAC scheduler
    */
-  FfMacSchedSapProvider::SchedUlCqiInfoReqParameters
-  CreatePuschCqiReport (const SpectrumValue& sinr);
+  FfMacSchedSapProvider::SchedUlCqiInfoReqParameters CreatePuschCqiReport(
+      const SpectrumValue& sinr);
 
   /**
    * \brief Create the UL CQI feedback from SINR values perceived at
@@ -221,78 +221,78 @@ public:
    * \param sinr SINR values vector
    * \return UL CQI feedback in the format usable by an FF MAC scheduler
    */
-  FfMacSchedSapProvider::SchedUlCqiInfoReqParameters CreateSrsCqiReport (const SpectrumValue& sinr);
+  FfMacSchedSapProvider::SchedUlCqiInfoReqParameters CreateSrsCqiReport(const SpectrumValue& sinr);
 
   /**
    * \brief Send the PDCCH and PCFICH in the first 3 symbols
    * \param ctrlMsgList the list of control messages of PDCCH
    */
-  void SendControlChannels (std::list<Ptr<LteControlMessage>> ctrlMsgList);
+  void SendControlChannels(std::list<Ptr<LteControlMessage>> ctrlMsgList);
 
   /**
    * \brief Send the PDSCH
    * \param pb the PacketBurst to be sent
    */
-  void SendDataChannels (Ptr<PacketBurst> pb);
+  void SendDataChannels(Ptr<PacketBurst> pb);
 
   /**
    * \param m the UL-CQI to be queued
    */
-  void QueueUlDci (UlDciLteControlMessage m);
+  void QueueUlDci(UlDciLteControlMessage m);
 
   /**
    * \returns the list of UL-CQI to be processed
    */
-  std::list<UlDciLteControlMessage> DequeueUlDci (void);
+  std::list<UlDciLteControlMessage> DequeueUlDci(void);
 
   /**
    * \brief Start a LTE frame
    */
-  void StartFrame (void);
+  void StartFrame(void);
   /**
    * \brief Start a LTE sub frame
    */
-  void StartSubFrame (void);
+  void StartSubFrame(void);
   /**
    * \brief End a LTE sub frame
    */
-  void EndSubFrame (void);
+  void EndSubFrame(void);
   /**
    * \brief End a LTE frame
    */
-  void EndFrame (void);
+  void EndFrame(void);
 
   /**
    * \brief PhySpectrum received a new PHY-PDU
    * \param p the packet received
    */
-  void PhyPduReceived (Ptr<Packet> p);
+  void PhyPduReceived(Ptr<Packet> p);
 
   /**
    * \brief PhySpectrum received a new list of LteControlMessage
    * \param msgList List of control messages
    */
-  virtual void ReceiveLteControlMessageList (std::list<Ptr<LteControlMessage>> msgList);
+  virtual void ReceiveLteControlMessageList(std::list<Ptr<LteControlMessage>> msgList);
 
   // inherited from LtePhy
-  virtual void GenerateCtrlCqiReport (const SpectrumValue& sinr);
-  virtual void GenerateDataCqiReport (const SpectrumValue& sinr);
-  virtual void ReportInterference (const SpectrumValue& interf);
-  virtual void ReportRsReceivedPower (const SpectrumValue& power);
+  virtual void GenerateCtrlCqiReport(const SpectrumValue& sinr);
+  virtual void GenerateDataCqiReport(const SpectrumValue& sinr);
+  virtual void ReportInterference(const SpectrumValue& interf);
+  virtual void ReportRsReceivedPower(const SpectrumValue& power);
 
   /**
    * \brief Report the uplink HARQ feedback generated by LteSpectrumPhy to MAC
    *
    * \param mes UlInfoListElement_s
    */
-  virtual void ReportUlHarqFeedback (UlInfoListElement_s mes);
+  virtual void ReportUlHarqFeedback(UlInfoListElement_s mes);
 
   /**
    * \brief Set the HARQ Phy module
    *
    * \param harq the HARQ Phy
    */
-  void SetHarqPhyModule (Ptr<LteHarqPhy> harq);
+  void SetHarqPhyModule(Ptr<LteHarqPhy> harq);
 
   /**
    * TracedCallback signature for the linear average of SRS SINRs.
@@ -301,10 +301,10 @@ public:
    * \param [in] rnti
    * \param [in] sinrLinear
    */
-  typedef void (*ReportUeSinrTracedCallback) (uint16_t cellId,
-                                              uint16_t rnti,
-                                              double sinrLinear,
-                                              uint8_t componentCarrierId);
+  typedef void (*ReportUeSinrTracedCallback)(uint16_t cellId,
+                                             uint16_t rnti,
+                                             double sinrLinear,
+                                             uint8_t componentCarrierId);
 
   /**
    * TracedCallback signature for the linear average of SRS SINRs.
@@ -314,8 +314,8 @@ public:
    * \deprecated The non-const \c Ptr<SpectrumValue> argument is deprecated
    * and will be changed to \c Ptr<const SpectrumValue> in a future release.
    */
-  typedef void (*ReportInterferenceTracedCallback) (uint16_t cellId,
-                                                    Ptr<SpectrumValue> spectrumValue);
+  typedef void (*ReportInterferenceTracedCallback)(uint16_t cellId,
+                                                   Ptr<SpectrumValue> spectrumValue);
 
 private:
   // LteEnbCphySapProvider forwarded methods
@@ -325,87 +325,87 @@ private:
    * \param ulBandwidth UL bandwidth
    * \param dlBandwidth DL bandwidth
    */
-  void DoSetBandwidth (uint16_t ulBandwidth, uint16_t dlBandwidth);
+  void DoSetBandwidth(uint16_t ulBandwidth, uint16_t dlBandwidth);
   /**
    * Set EARFCN
    *
    * \param dlEarfcn DL EARFCN
    * \param ulEarfcn UL EARFCN
    */
-  void DoSetEarfcn (uint32_t dlEarfcn, uint32_t ulEarfcn);
+  void DoSetEarfcn(uint32_t dlEarfcn, uint32_t ulEarfcn);
   /**
    * Add UE
    *
    * \param rnti RNTI
    */
-  void DoAddUe (uint16_t rnti);
+  void DoAddUe(uint16_t rnti);
   /**
    * Remove UE
    *
    * \param rnti RNTI
    */
-  void DoRemoveUe (uint16_t rnti);
+  void DoRemoveUe(uint16_t rnti);
   /**
    * Set PA
    *
    * \param rnti RNTI
    * \param pa PA
    */
-  void DoSetPa (uint16_t rnti, double pa);
+  void DoSetPa(uint16_t rnti, double pa);
   /**
    * Set transmission mode
    *
    * \param rnti RNTI
    * \param txMode transmit mode
    */
-  void DoSetTransmissionMode (uint16_t rnti, uint8_t txMode);
+  void DoSetTransmissionMode(uint16_t rnti, uint8_t txMode);
   /**
    * Set source configuration index
    *
    * \param rnti RNTI
    * \param srcCi source configuration index
    */
-  void DoSetSrsConfigurationIndex (uint16_t rnti, uint16_t srcCi);
+  void DoSetSrsConfigurationIndex(uint16_t rnti, uint16_t srcCi);
   /**
    * Set master information block
    *
    * \param mib LteRrcSap::MasterInformationBlock
    */
-  void DoSetMasterInformationBlock (LteRrcSap::MasterInformationBlock mib);
+  void DoSetMasterInformationBlock(LteRrcSap::MasterInformationBlock mib);
   /**
    * Set system information block
    *
    * \param sib1 LteRrcSap::SystemInformationBlockType1
    */
-  void DoSetSystemInformationBlockType1 (LteRrcSap::SystemInformationBlockType1 sib1);
+  void DoSetSystemInformationBlockType1(LteRrcSap::SystemInformationBlockType1 sib1);
 
   // LteEnbPhySapProvider forwarded methods
-  void DoSendMacPdu (Ptr<Packet> p);
+  void DoSendMacPdu(Ptr<Packet> p);
   /**
    * Send LTE Control Message function
    *
    * \param msg LTE control message
    */
-  void DoSendLteControlMessage (Ptr<LteControlMessage> msg);
+  void DoSendLteControlMessage(Ptr<LteControlMessage> msg);
   /**
    * Get MAC ch TTI delay function
    *
    * \returns delay value
    */
-  uint8_t DoGetMacChTtiDelay ();
+  uint8_t DoGetMacChTtiDelay();
 
   /**
    * Add the given RNTI to the list of attached UE #m_ueAttached.
    * \param rnti RNTI of a UE
    * \return true if the RNTI has _not_ existed before, or false otherwise.
    */
-  bool AddUePhy (uint16_t rnti);
+  bool AddUePhy(uint16_t rnti);
   /**
    * Remove the given RNTI from the list of attached UE #m_ueAttached.
    * \param rnti RNTI of a UE
    * \return true if the RNTI has existed before, or false otherwise.
    */
-  bool DeleteUePhy (uint16_t rnti);
+  bool DeleteUePhy(uint16_t rnti);
 
   /**
    * Create SRS report function
@@ -413,7 +413,7 @@ private:
    * \param rnti the RNTI
    * \param srs the SRS
    */
-  void CreateSrsReport (uint16_t rnti, double srs);
+  void CreateSrsReport(uint16_t rnti, double srs);
 
   /**
    * List of RNTI of attached UEs. Used for quickly determining whether a UE is

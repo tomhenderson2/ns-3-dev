@@ -57,59 +57,59 @@ public:
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
-  ServiceFlowManager ();
-  ~ServiceFlowManager (void);
-  void DoDispose (void);
+  ServiceFlowManager();
+  ~ServiceFlowManager(void);
+  void DoDispose(void);
 
   /**
    * Add service flow function
    * \param serviceFlow the service flow
    */
-  void AddServiceFlow (ServiceFlow* serviceFlow);
+  void AddServiceFlow(ServiceFlow* serviceFlow);
   /**
    * Get service flow by flow id
    * \param sfid the service flow id
    * \returns pointer to the service flow object corresponding to the flow id
    */
-  ServiceFlow* GetServiceFlow (uint32_t sfid) const;
+  ServiceFlow* GetServiceFlow(uint32_t sfid) const;
   /**
    * Get service flow by CID
    * \param cid the CID
    * \returns pointer to the service flow object corresponding to the CID
    */
-  ServiceFlow* GetServiceFlow (Cid cid) const;
+  ServiceFlow* GetServiceFlow(Cid cid) const;
   /**
    * Get service flows function
    * \param schedulingType the scheduling type
    * \returns vector of pointers to service flows corresponding to the schedulin type
    */
-  std::vector<ServiceFlow*> GetServiceFlows (enum ServiceFlow::SchedulingType schedulingType) const;
+  std::vector<ServiceFlow*> GetServiceFlows(enum ServiceFlow::SchedulingType schedulingType) const;
 
   /**
    * \return true if all service flows are allocated, false otherwise
    */
-  bool AreServiceFlowsAllocated ();
+  bool AreServiceFlowsAllocated();
   /**
    * \param  serviceFlows vector of pointers to service flows to be checked
    * \return true if all service flows are allocated, false otherwise
    */
-  bool AreServiceFlowsAllocated (std::vector<ServiceFlow*>* serviceFlows);
+  bool AreServiceFlowsAllocated(std::vector<ServiceFlow*>* serviceFlows);
   /**
    * \param  serviceFlows vector of pointers to service flows to be checked
    * \return true if all service flows are allocated, false otherwise
    */
-  bool AreServiceFlowsAllocated (std::vector<ServiceFlow*> serviceFlows);
+  bool AreServiceFlowsAllocated(std::vector<ServiceFlow*> serviceFlows);
   /**
    * \return pointer to the next service flow to be allocated
    */
-  ServiceFlow* GetNextServiceFlowToAllocate ();
+  ServiceFlow* GetNextServiceFlowToAllocate();
 
   /**
    * \return the number of all service flows
    */
-  uint32_t GetNrServiceFlows (void) const;
+  uint32_t GetNrServiceFlows(void) const;
 
   /**
    *\param SrcAddress the source ip address
@@ -120,12 +120,12 @@ public:
    *\param dir the direction of the service flow
    *\return the service flow to which this ip flow is associated
    */
-  ServiceFlow* DoClassify (Ipv4Address SrcAddress,
-                           Ipv4Address DstAddress,
-                           uint16_t SrcPort,
-                           uint16_t DstPort,
-                           uint8_t Proto,
-                           ServiceFlow::Direction dir) const;
+  ServiceFlow* DoClassify(Ipv4Address SrcAddress,
+                          Ipv4Address DstAddress,
+                          uint16_t SrcPort,
+                          uint16_t DstPort,
+                          uint8_t Proto,
+                          ServiceFlow::Direction dir) const;
 
 private:
   std::vector<ServiceFlow*>* m_serviceFlows; ///< the service flows

@@ -45,33 +45,33 @@ class MobilityModel;
 class RadioEnvironmentMapHelper : public Object
 {
 public:
-  RadioEnvironmentMapHelper ();
-  virtual ~RadioEnvironmentMapHelper ();
+  RadioEnvironmentMapHelper();
+  virtual ~RadioEnvironmentMapHelper();
 
   // inherited from Object
-  virtual void DoDispose (void);
+  virtual void DoDispose(void);
   /**
    *  Register this type.
    *  \return The object TypeId.
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
   /**
    * \return the bandwidth (in num of RBs) over which SINR is calculated
    */
-  uint16_t GetBandwidth () const;
+  uint16_t GetBandwidth() const;
 
   /**
    *
    * \param bw  the bandwidth (in num of RBs) over which SINR is calculated
    */
-  void SetBandwidth (uint16_t bw);
+  void SetBandwidth(uint16_t bw);
 
   /**
    * Deploy the RemSpectrumPhy objects that generate the map according to the specified settings.
    *
    */
-  void Install ();
+  void Install();
 
 private:
   /**
@@ -86,7 +86,7 @@ private:
    * certain number of SINR listening points), and then call RunOneIteration()
    * on each part, one by one.
    */
-  void DelayedInstall ();
+  void DelayedInstall();
 
   /**
    * Mobilize all the listeners to a specified area. Afterwards, schedule a
@@ -97,13 +97,13 @@ private:
    * \param yMin Y coordinate of the first SINR listening point to deploy.
    * \param yMax Y coordinate of the last SINR listening point to deploy.
    */
-  void RunOneIteration (double xMin, double xMax, double yMin, double yMax);
+  void RunOneIteration(double xMin, double xMax, double yMin, double yMax);
 
   /// Go through every listener, write the computed SINR, and then reset it.
-  void PrintAndReset ();
+  void PrintAndReset();
 
   /// Called when the map generation procedure has been completed.
-  void Finalize ();
+  void Finalize();
 
   /// A complete Radio Environment Map is composed of many of this structure.
   struct RemPoint

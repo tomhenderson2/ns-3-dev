@@ -25,71 +25,63 @@
 namespace ns3
 {
 
-NS_OBJECT_ENSURE_REGISTERED (LrWpanLqiTag);
+NS_OBJECT_ENSURE_REGISTERED(LrWpanLqiTag);
 
-TypeId
-LrWpanLqiTag::GetTypeId (void)
+TypeId LrWpanLqiTag::GetTypeId(void)
 {
-  static TypeId tid = TypeId ("ns3::LrWpanLqiTag")
-                          .SetParent<Tag> ()
-                          .SetGroupName ("LrWpan")
-                          .AddConstructor<LrWpanLqiTag> ()
-                          .AddAttribute ("Lqi",
-                                         "The lqi of the last packet received",
-                                         IntegerValue (0),
-                                         MakeIntegerAccessor (&LrWpanLqiTag::Get),
-                                         MakeIntegerChecker<uint8_t> ());
+  static TypeId tid = TypeId("ns3::LrWpanLqiTag")
+                          .SetParent<Tag>()
+                          .SetGroupName("LrWpan")
+                          .AddConstructor<LrWpanLqiTag>()
+                          .AddAttribute("Lqi",
+                                        "The lqi of the last packet received",
+                                        IntegerValue(0),
+                                        MakeIntegerAccessor(&LrWpanLqiTag::Get),
+                                        MakeIntegerChecker<uint8_t>());
   return tid;
 }
 
-TypeId
-LrWpanLqiTag::GetInstanceTypeId (void) const
+TypeId LrWpanLqiTag::GetInstanceTypeId(void) const
 {
-  return GetTypeId ();
+  return GetTypeId();
 }
 
-LrWpanLqiTag::LrWpanLqiTag (void)
-    : m_lqi (0)
-{
-}
-
-LrWpanLqiTag::LrWpanLqiTag (uint8_t lqi)
-    : m_lqi (lqi)
+LrWpanLqiTag::LrWpanLqiTag(void)
+    : m_lqi(0)
 {
 }
 
-uint32_t
-LrWpanLqiTag::GetSerializedSize (void) const
+LrWpanLqiTag::LrWpanLqiTag(uint8_t lqi)
+    : m_lqi(lqi)
 {
-  return sizeof (uint8_t);
 }
 
-void
-LrWpanLqiTag::Serialize (TagBuffer i) const
+uint32_t LrWpanLqiTag::GetSerializedSize(void) const
 {
-  i.WriteU8 (m_lqi);
+  return sizeof(uint8_t);
 }
 
-void
-LrWpanLqiTag::Deserialize (TagBuffer i)
+void LrWpanLqiTag::Serialize(TagBuffer i) const
 {
-  m_lqi = i.ReadU8 ();
+  i.WriteU8(m_lqi);
 }
 
-void
-LrWpanLqiTag::Print (std::ostream& os) const
+void LrWpanLqiTag::Deserialize(TagBuffer i)
+{
+  m_lqi = i.ReadU8();
+}
+
+void LrWpanLqiTag::Print(std::ostream& os) const
 {
   os << "Lqi = " << m_lqi;
 }
 
-void
-LrWpanLqiTag::Set (uint8_t lqi)
+void LrWpanLqiTag::Set(uint8_t lqi)
 {
   m_lqi = lqi;
 }
 
-uint8_t
-LrWpanLqiTag::Get (void) const
+uint8_t LrWpanLqiTag::Get(void) const
 {
   return m_lqi;
 }

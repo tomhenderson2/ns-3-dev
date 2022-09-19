@@ -53,16 +53,16 @@ struct TbId_t
   uint8_t m_layer; ///< layer
 
 public:
-  TbId_t ();
+  TbId_t();
   /**
    * Constructor
    *
    * \param a RNTI
    * \param b Layer
    */
-  TbId_t (const uint16_t a, const uint8_t b);
+  TbId_t(const uint16_t a, const uint8_t b);
 
-  friend bool operator== (const TbId_t& a, const TbId_t& b);
+  friend bool operator==(const TbId_t& a, const TbId_t& b);
   friend bool operator<(const TbId_t& a, const TbId_t& b);
 };
 
@@ -149,8 +149,8 @@ typedef Callback<void, UlInfoListElement_s> LtePhyUlHarqFeedbackCallback;
 class LteSpectrumPhy : public SpectrumPhy
 {
 public:
-  LteSpectrumPhy ();
-  virtual ~LteSpectrumPhy ();
+  LteSpectrumPhy();
+  virtual ~LteSpectrumPhy();
 
   /**
    *  PHY states
@@ -170,66 +170,66 @@ public:
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
   // inherited from Object
-  virtual void DoDispose ();
+  virtual void DoDispose();
 
   // inherited from SpectrumPhy
-  void SetChannel (Ptr<SpectrumChannel> c);
-  void SetMobility (Ptr<MobilityModel> m);
-  void SetDevice (Ptr<NetDevice> d);
-  Ptr<MobilityModel> GetMobility () const;
-  Ptr<NetDevice> GetDevice () const;
-  Ptr<const SpectrumModel> GetRxSpectrumModel () const;
-  Ptr<Object> GetAntenna () const;
-  void StartRx (Ptr<SpectrumSignalParameters> params);
+  void SetChannel(Ptr<SpectrumChannel> c);
+  void SetMobility(Ptr<MobilityModel> m);
+  void SetDevice(Ptr<NetDevice> d);
+  Ptr<MobilityModel> GetMobility() const;
+  Ptr<NetDevice> GetDevice() const;
+  Ptr<const SpectrumModel> GetRxSpectrumModel() const;
+  Ptr<Object> GetAntenna() const;
+  void StartRx(Ptr<SpectrumSignalParameters> params);
   /**
    * \brief Start receive data function
    * \param params Ptr<LteSpectrumSignalParametersDataFrame>
    */
-  void StartRxData (Ptr<LteSpectrumSignalParametersDataFrame> params);
+  void StartRxData(Ptr<LteSpectrumSignalParametersDataFrame> params);
   /**
    * \brief Start receive DL control function
    * \param lteDlCtrlRxParams Ptr<LteSpectrumSignalParametersDlCtrlFrame>
    */
-  void StartRxDlCtrl (Ptr<LteSpectrumSignalParametersDlCtrlFrame> lteDlCtrlRxParams);
+  void StartRxDlCtrl(Ptr<LteSpectrumSignalParametersDlCtrlFrame> lteDlCtrlRxParams);
   /**
    * \brief Start receive UL SRS function
    * \param lteUlSrsRxParams Ptr<LteSpectrumSignalParametersUlSrsFrame>
    */
-  void StartRxUlSrs (Ptr<LteSpectrumSignalParametersUlSrsFrame> lteUlSrsRxParams);
+  void StartRxUlSrs(Ptr<LteSpectrumSignalParametersUlSrsFrame> lteUlSrsRxParams);
   /**
    * \brief Set HARQ phy function
    * \param harq the HARQ phy module
    */
-  void SetHarqPhyModule (Ptr<LteHarqPhy> harq);
+  void SetHarqPhyModule(Ptr<LteHarqPhy> harq);
 
   /**
    * set the Power Spectral Density of outgoing signals in W/Hz.
    *
    * @param txPsd
    */
-  void SetTxPowerSpectralDensity (Ptr<SpectrumValue> txPsd);
+  void SetTxPowerSpectralDensity(Ptr<SpectrumValue> txPsd);
 
   /**
    * \brief set the noise power spectral density
    * @param noisePsd the Noise Power Spectral Density in power units
    * (Watt, Pascal...) per Hz.
    */
-  void SetNoisePowerSpectralDensity (Ptr<const SpectrumValue> noisePsd);
+  void SetNoisePowerSpectralDensity(Ptr<const SpectrumValue> noisePsd);
 
   /**
    * reset the internal state
    *
    */
-  void Reset ();
+  void Reset();
 
   /**
    * set the AntennaModel to be used
    *
    * \param a the Antenna Model
    */
-  void SetAntenna (Ptr<AntennaModel> a);
+  void SetAntenna(Ptr<AntennaModel> a);
 
   /**
    * Start a transmission of data frame in DL and UL
@@ -242,9 +242,9 @@ public:
    * @return true if an error occurred and the transmission was not
    * started, false otherwise.
    */
-  bool StartTxDataFrame (Ptr<PacketBurst> pb,
-                         std::list<Ptr<LteControlMessage>> ctrlMsgList,
-                         Time duration);
+  bool StartTxDataFrame(Ptr<PacketBurst> pb,
+                        std::list<Ptr<LteControlMessage>> ctrlMsgList,
+                        Time duration);
 
   /**
    * Start a transmission of control frame in DL
@@ -256,7 +256,7 @@ public:
    * @return true if an error occurred and the transmission was not
    * started, false otherwise.
    */
-  bool StartTxDlCtrlFrame (std::list<Ptr<LteControlMessage>> ctrlMsgList, bool pss);
+  bool StartTxDlCtrlFrame(std::list<Ptr<LteControlMessage>> ctrlMsgList, bool pss);
 
   /**
    * Start a transmission of control frame in UL
@@ -264,7 +264,7 @@ public:
    * @return true if an error occurred and the transmission was not
    * started, false otherwise.
    */
-  bool StartTxUlSrsFrame ();
+  bool StartTxUlSrsFrame();
 
   /**
    * set the callback for the end of a RX in error, as part of the
@@ -272,7 +272,7 @@ public:
    *
    * @param c the callback
    */
-  void SetLtePhyRxDataEndErrorCallback (LtePhyRxDataEndErrorCallback c);
+  void SetLtePhyRxDataEndErrorCallback(LtePhyRxDataEndErrorCallback c);
 
   /**
    * set the callback for the successful end of a RX, as part of the
@@ -280,7 +280,7 @@ public:
    *
    * @param c the callback
    */
-  void SetLtePhyRxDataEndOkCallback (LtePhyRxDataEndOkCallback c);
+  void SetLtePhyRxDataEndOkCallback(LtePhyRxDataEndOkCallback c);
 
   /**
    * set the callback for the successful end of a RX ctrl frame, as part
@@ -288,7 +288,7 @@ public:
    *
    * @param c the callback
    */
-  void SetLtePhyRxCtrlEndOkCallback (LtePhyRxCtrlEndOkCallback c);
+  void SetLtePhyRxCtrlEndOkCallback(LtePhyRxCtrlEndOkCallback c);
 
   /**
    * set the callback for the erroneous end of a RX ctrl frame, as part
@@ -296,7 +296,7 @@ public:
    *
    * @param c the callback
    */
-  void SetLtePhyRxCtrlEndErrorCallback (LtePhyRxCtrlEndErrorCallback c);
+  void SetLtePhyRxCtrlEndErrorCallback(LtePhyRxCtrlEndErrorCallback c);
 
   /**
    * set the callback for the reception of the PSS as part
@@ -304,7 +304,7 @@ public:
    *
    * @param c the callback
    */
-  void SetLtePhyRxPssCallback (LtePhyRxPssCallback c);
+  void SetLtePhyRxPssCallback(LtePhyRxPssCallback c);
 
   /**
    * set the callback for the DL HARQ feedback as part of the
@@ -312,7 +312,7 @@ public:
    *
    * @param c the callback
    */
-  void SetLtePhyDlHarqFeedbackCallback (LtePhyDlHarqFeedbackCallback c);
+  void SetLtePhyDlHarqFeedbackCallback(LtePhyDlHarqFeedbackCallback c);
 
   /**
    * set the callback for the UL HARQ feedback as part of the
@@ -320,26 +320,26 @@ public:
    *
    * @param c the callback
    */
-  void SetLtePhyUlHarqFeedbackCallback (LtePhyUlHarqFeedbackCallback c);
+  void SetLtePhyUlHarqFeedbackCallback(LtePhyUlHarqFeedbackCallback c);
 
   /**
    * \brief Set the state of the phy layer
    * \param newState the state
    */
-  void SetState (State newState);
+  void SetState(State newState);
 
   /**
    *
    *
    * \param cellId the Cell Identifier
    */
-  void SetCellId (uint16_t cellId);
+  void SetCellId(uint16_t cellId);
 
   /**
    *
    * \param componentCarrierId the component carrier id
    */
-  void SetComponentCarrierId (uint8_t componentCarrierId);
+  void SetComponentCarrierId(uint8_t componentCarrierId);
 
   /**
    *
@@ -347,7 +347,7 @@ public:
    * \param p the new LteChunkProcessor to be added to the RS power
    *          processing chain
    */
-  void AddRsPowerChunkProcessor (Ptr<LteChunkProcessor> p);
+  void AddRsPowerChunkProcessor(Ptr<LteChunkProcessor> p);
 
   /**
    *
@@ -355,14 +355,14 @@ public:
    * \param p the new LteChunkProcessor to be added to the Data Channel power
    *          processing chain
    */
-  void AddDataPowerChunkProcessor (Ptr<LteChunkProcessor> p);
+  void AddDataPowerChunkProcessor(Ptr<LteChunkProcessor> p);
 
   /**
    *
    *
    * \param p the new LteChunkProcessor to be added to the data processing chain
    */
-  void AddDataSinrChunkProcessor (Ptr<LteChunkProcessor> p);
+  void AddDataSinrChunkProcessor(Ptr<LteChunkProcessor> p);
 
   /**
    *  LteChunkProcessor devoted to evaluate interference + noise power
@@ -370,7 +370,7 @@ public:
    *
    * \param p the new LteChunkProcessor to be added to the data processing chain
    */
-  void AddInterferenceCtrlChunkProcessor (Ptr<LteChunkProcessor> p);
+  void AddInterferenceCtrlChunkProcessor(Ptr<LteChunkProcessor> p);
 
   /**
    *  LteChunkProcessor devoted to evaluate interference + noise power
@@ -378,14 +378,14 @@ public:
    *
    * \param p the new LteChunkProcessor to be added to the data processing chain
    */
-  void AddInterferenceDataChunkProcessor (Ptr<LteChunkProcessor> p);
+  void AddInterferenceDataChunkProcessor(Ptr<LteChunkProcessor> p);
 
   /**
    *
    *
    * \param p the new LteChunkProcessor to be added to the ctrl processing chain
    */
-  void AddCtrlSinrChunkProcessor (Ptr<LteChunkProcessor> p);
+  void AddCtrlSinrChunkProcessor(Ptr<LteChunkProcessor> p);
 
   /**
    *
@@ -400,15 +400,15 @@ public:
    * \param rv the redundancy version
    * \param downlink true when the TB is for DL
    */
-  void AddExpectedTb (uint16_t rnti,
-                      uint8_t ndi,
-                      uint16_t size,
-                      uint8_t mcs,
-                      std::vector<int> map,
-                      uint8_t layer,
-                      uint8_t harqId,
-                      uint8_t rv,
-                      bool downlink);
+  void AddExpectedTb(uint16_t rnti,
+                     uint8_t ndi,
+                     uint16_t size,
+                     uint8_t mcs,
+                     std::vector<int> map,
+                     uint8_t layer,
+                     uint8_t harqId,
+                     uint8_t rv,
+                     bool downlink);
   /**
    * \brief Remove expected transport block.
    *
@@ -420,27 +420,27 @@ public:
    *
    * \param rnti The RNTI of the UE
    */
-  void RemoveExpectedTb (uint16_t rnti);
+  void RemoveExpectedTb(uint16_t rnti);
 
   /**
    *
    *
    * \param sinr vector of sinr perceived per each RB
    */
-  void UpdateSinrPerceived (const SpectrumValue& sinr);
+  void UpdateSinrPerceived(const SpectrumValue& sinr);
 
   /**
    *
    *
    * \param txMode UE transmission mode (SISO, MIMO tx diversity, ...)
    */
-  void SetTransmissionMode (uint8_t txMode);
+  void SetTransmissionMode(uint8_t txMode);
 
   /**
    *
    * \return the previously set channel
    */
-  Ptr<SpectrumChannel> GetChannel ();
+  Ptr<SpectrumChannel> GetChannel();
 
   /// allow LteUePhy class friend access
   friend class LteUePhy;
@@ -453,7 +453,7 @@ public:
    * \param stream first stream index to use
    * \return the number of stream indices assigned by this model
    */
-  int64_t AssignStreams (int64_t stream);
+  int64_t AssignStreams(int64_t stream);
 
 private:
   /**
@@ -461,19 +461,19 @@ private:
    *
    * \param newState the new state to set
    */
-  void ChangeState (State newState);
+  void ChangeState(State newState);
   /// End transmit data function
-  void EndTxData ();
+  void EndTxData();
   /// End transmit DL control function
-  void EndTxDlCtrl ();
+  void EndTxDlCtrl();
   /// End transmit UL SRS function
-  void EndTxUlSrs ();
+  void EndTxUlSrs();
   /// End receive data function
-  void EndRxData ();
+  void EndRxData();
   /// End receive DL control function
-  void EndRxDlCtrl ();
+  void EndRxDlCtrl();
   /// End receive UL SRS function
-  void EndRxUlSrs ();
+  void EndRxUlSrs();
 
   /**
    * \brief Set transmit mode gain function
@@ -481,7 +481,7 @@ private:
    * \param txMode the transmit mode
    * \param gain the gain to set
    */
-  void SetTxModeGain (uint8_t txMode, double gain);
+  void SetTxModeGain(uint8_t txMode, double gain);
 
   Ptr<MobilityModel> m_mobility; ///< the modility model
   Ptr<AntennaModel> m_antenna;   ///< the antenna model

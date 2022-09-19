@@ -25,26 +25,24 @@
 namespace ns3
 {
 
-NS_LOG_COMPONENT_DEFINE ("Header");
+NS_LOG_COMPONENT_DEFINE("Header");
 
-NS_OBJECT_ENSURE_REGISTERED (Header);
+NS_OBJECT_ENSURE_REGISTERED(Header);
 
-Header::~Header ()
+Header::~Header()
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
 }
 
-TypeId
-Header::GetTypeId (void)
+TypeId Header::GetTypeId(void)
 {
-  static TypeId tid = TypeId ("ns3::Header").SetParent<Chunk> ().SetGroupName ("Network");
+  static TypeId tid = TypeId("ns3::Header").SetParent<Chunk>().SetGroupName("Network");
   return tid;
 }
 
-std::ostream&
-operator<< (std::ostream& os, const Header& header)
+std::ostream& operator<<(std::ostream& os, const Header& header)
 {
-  header.Print (os);
+  header.Print(os);
   return os;
 }
 

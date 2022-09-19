@@ -38,7 +38,7 @@ struct GbrQosInformation
   /**
    * Default constructor, initializes member variables to zero or equivalent
    */
-  GbrQosInformation ();
+  GbrQosInformation();
 
   uint64_t gbrDl; /**< Guaranteed Bit Rate (bit/s) in downlink */
   uint64_t gbrUl; /**< Guaranteed Bit Rate (bit/s) in uplink */
@@ -55,7 +55,7 @@ struct AllocationRetentionPriority
   /**
    * Default constructor, initializes member variables to zero or equivalent
    */
-  AllocationRetentionPriority ();
+  AllocationRetentionPriority();
   uint8_t priorityLevel;        ///< 1-15; 1 = highest
   bool preemptionCapability;    ///< true if bearer can preempt others
   bool preemptionVulnerability; ///< true if bearer can be preempted by others
@@ -95,9 +95,9 @@ public:
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
-  virtual TypeId GetInstanceTypeId (void) const override;
+  virtual TypeId GetInstanceTypeId(void) const override;
 
   /**
    * QoS Class Indicator. See 3GPP 23.203 Section 6.1.7.2 for standard values.
@@ -114,22 +114,22 @@ public:
     GBR_MC_VIDEO = 67,         ///< GBR Mission Critical Video User Plane
     GBR_V2X = 75,              ///< GBR V2X Messages
     NGBR_IMS = 5,              ///< Non-GBR IMS Signalling
-    NGBR_VIDEO_TCP_OPERATOR
-    = 6, ///< Non-GBR TCP-based Video (Buffered Streaming, e.g., www, e-mail...)
+    NGBR_VIDEO_TCP_OPERATOR =
+        6, ///< Non-GBR TCP-based Video (Buffered Streaming, e.g., www, e-mail...)
     NGBR_VOICE_VIDEO_GAMING = 7, ///< Non-GBR Voice, Video, Interactive Streaming
-    NGBR_VIDEO_TCP_PREMIUM
-    = 8, ///< Non-GBR TCP-based Video (Buffered Streaming, e.g., www, e-mail...)
-    NGBR_VIDEO_TCP_DEFAULT
-    = 9, ///< Non-GBR TCP-based Video (Buffered Streaming, e.g., www, e-mail...)
-    NGBR_MC_DELAY_SIGNAL
-    = 69,                   ///< Non-GBR Mission Critical Delay Sensitive Signalling (e.g., MC-PTT)
+    NGBR_VIDEO_TCP_PREMIUM =
+        8, ///< Non-GBR TCP-based Video (Buffered Streaming, e.g., www, e-mail...)
+    NGBR_VIDEO_TCP_DEFAULT =
+        9, ///< Non-GBR TCP-based Video (Buffered Streaming, e.g., www, e-mail...)
+    NGBR_MC_DELAY_SIGNAL =
+        69,                 ///< Non-GBR Mission Critical Delay Sensitive Signalling (e.g., MC-PTT)
     NGBR_MC_DATA = 70,      ///< Non-GBR Mission Critical Data
     NGBR_V2X = 79,          ///< Non-GBR V2X Messages
     NGBR_LOW_LAT_EMBB = 80, ///< Non-GBR Low Latency eMBB applications
-    DGBR_DISCRETE_AUT_SMALL
-    = 82, ///< Delay-Critical GBR Discrete Automation Small Packets (TS 22.261)
-    DGBR_DISCRETE_AUT_LARGE
-    = 83,                  ///< Delay-Critical GBR Discrete Automation Large Packets (TS 22.261)
+    DGBR_DISCRETE_AUT_SMALL =
+        82, ///< Delay-Critical GBR Discrete Automation Small Packets (TS 22.261)
+    DGBR_DISCRETE_AUT_LARGE =
+        83,                ///< Delay-Critical GBR Discrete Automation Large Packets (TS 22.261)
     DGBR_ITS = 84,         ///< Delay-Critical GBR Intelligent Transport Systems (TS 22.261)
     DGBR_ELECTRICITY = 85, ///< Delay-Critical GBR Electricity Distribution High Voltage (TS 22.261)
   } qci;                   ///< Qos class indicator
@@ -141,14 +141,14 @@ public:
    * Default constructor. QCI will be initialized to NGBR_VIDEO_TCP_DEFAULT
    *
    */
-  EpsBearer ();
+  EpsBearer();
 
   /**
    *
    * @param x the QoS Class Indicator
    *
    */
-  EpsBearer (Qci x);
+  EpsBearer(Qci x);
 
   /**
    *
@@ -156,18 +156,18 @@ public:
    * @param y the GbrQosInformation
    *
    */
-  EpsBearer (Qci x, GbrQosInformation y);
+  EpsBearer(Qci x, GbrQosInformation y);
 
   /**
    * \brief EpsBearer copy constructor
    * \param o other instance
    */
-  EpsBearer (const EpsBearer& o);
+  EpsBearer(const EpsBearer& o);
 
   /**
    * \brief Deconstructor
    */
-  virtual ~EpsBearer ()
+  virtual ~EpsBearer()
   {
   }
 
@@ -183,14 +183,13 @@ public:
    * For instance, if the user select release 10 (the default) the priority
    * of CONV_VIDEO will be 2. With release 15, such priority will be 20.
    */
-  void SetRelease (uint8_t release);
+  void SetRelease(uint8_t release);
 
   /**
    * \brief GetRelease
    * \return The release currently set for this bearer type
    */
-  uint8_t
-  GetRelease () const
+  uint8_t GetRelease() const
   {
     return m_release;
   }
@@ -199,13 +198,13 @@ public:
    *
    * @return true if the EPS Bearer is a Guaranteed Bit Rate bearer, false otherwise
    */
-  bool IsGbr () const;
+  bool IsGbr() const;
 
   /**
    *
    * @return the priority associated with the QCI of this bearer as per 3GPP 23.203 Section 6.1.7.2
    */
-  uint8_t GetPriority () const;
+  uint8_t GetPriority() const;
 
   /**
    *
@@ -214,7 +213,7 @@ public:
    * @return the packet delay budget associated with the QCI of this bearer as per 3GPP 23.203
    * Section 6.1.7.2
    */
-  uint16_t GetPacketDelayBudgetMs () const;
+  uint16_t GetPacketDelayBudgetMs() const;
 
   /**
    *
@@ -223,7 +222,7 @@ public:
    * @return the packet error loss rate associated with the QCI of this bearer as per 3GPP 23.203
    * Section 6.1.7.2
    */
-  double GetPacketErrorLossRate () const;
+  double GetPacketErrorLossRate() const;
 
 private:
   /**
@@ -239,8 +238,7 @@ private:
      * \param s Qci to hash
      * \return Hash of Qci
      */
-    std::size_t
-    operator() (const Qci& s) const noexcept
+    std::size_t operator()(const Qci& s) const noexcept
     {
       return std::hash<uint8_t>{}(s);
     }
@@ -262,10 +260,9 @@ private:
    * \param qci QCI to look for
    * \return GBR flag for the selected CQI
    */
-  static uint32_t
-  IsGbr (const BearerRequirementsMap& map, Qci qci)
+  static uint32_t IsGbr(const BearerRequirementsMap& map, Qci qci)
   {
-    return std::get<0> (map.at (qci));
+    return std::get<0>(map.at(qci));
   }
 
   /**
@@ -274,10 +271,9 @@ private:
    * \param qci QCI to look for
    * \return priority for the selected QCI
    */
-  static uint8_t
-  GetPriority (const BearerRequirementsMap& map, Qci qci)
+  static uint8_t GetPriority(const BearerRequirementsMap& map, Qci qci)
   {
-    return std::get<1> (map.at (qci));
+    return std::get<1>(map.at(qci));
   }
 
   /**
@@ -286,10 +282,9 @@ private:
    * \param qci QCI to look for
    * \return packet delay in ms for the selected QCI
    */
-  static uint16_t
-  GetPacketDelayBudgetMs (const BearerRequirementsMap& map, Qci qci)
+  static uint16_t GetPacketDelayBudgetMs(const BearerRequirementsMap& map, Qci qci)
   {
-    return std::get<2> (map.at (qci));
+    return std::get<2>(map.at(qci));
   }
 
   /**
@@ -298,10 +293,9 @@ private:
    * \param qci QCI to look for
    * \return packet error rate for the selected QCI
    */
-  static double
-  GetPacketErrorLossRate (const BearerRequirementsMap& map, Qci qci)
+  static double GetPacketErrorLossRate(const BearerRequirementsMap& map, Qci qci)
   {
-    return std::get<3> (map.at (qci));
+    return std::get<3>(map.at(qci));
   }
 
   /**
@@ -310,10 +304,9 @@ private:
    * \param qci QCI to look for
    * \return maximum data burst for the selected QCI
    */
-  static uint32_t
-  GetMaxDataBurst (const BearerRequirementsMap& map, Qci qci)
+  static uint32_t GetMaxDataBurst(const BearerRequirementsMap& map, Qci qci)
   {
-    return std::get<4> (map.at (qci));
+    return std::get<4>(map.at(qci));
   }
 
   /**
@@ -322,10 +315,9 @@ private:
    * \param qci QCI to look for
    * \return default averaging window for the selected QCI
    */
-  static uint32_t
-  GetAvgWindow (const BearerRequirementsMap& map, Qci qci)
+  static uint32_t GetAvgWindow(const BearerRequirementsMap& map, Qci qci)
   {
-    return std::get<5> (map.at (qci));
+    return std::get<5>(map.at(qci));
   }
 
   /**
@@ -339,7 +331,7 @@ private:
    *
    * To be revisited when GCC 4.9 will not be supported anymore.
    */
-  static BearerRequirementsMap* GetRequirementsRel11 ();
+  static BearerRequirementsMap* GetRequirementsRel11();
 
   /**
    * \brief Retrieve requirements for Rel. 15
@@ -352,7 +344,7 @@ private:
    *
    * To be revisited when GCC 4.9 will not be supported anymore.
    */
-  static BearerRequirementsMap* GetRequirementsRel15 ();
+  static BearerRequirementsMap* GetRequirementsRel15();
 
   /**
    * \brief Requirements pointer per bearer
@@ -361,7 +353,7 @@ private:
    */
   BearerRequirementsMap* m_requirements;
 
-  uint8_t m_release{ 30 }; //!< Release (10 or 15)
+  uint8_t m_release{30}; //!< Release (10 or 15)
 };
 
 } // namespace ns3

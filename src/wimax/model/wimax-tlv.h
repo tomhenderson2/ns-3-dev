@@ -45,7 +45,7 @@ namespace ns3
 class TlvValue
 {
 public:
-  virtual ~TlvValue ()
+  virtual ~TlvValue()
   {
   }
 
@@ -53,24 +53,24 @@ public:
    * Get serialized size in bytes
    * \returns the serialized size
    */
-  virtual uint32_t GetSerializedSize (void) const = 0;
+  virtual uint32_t GetSerializedSize(void) const = 0;
   /**
    * Serialize to a buffer
    * \param start the iterator
    */
-  virtual void Serialize (Buffer::Iterator start) const = 0;
+  virtual void Serialize(Buffer::Iterator start) const = 0;
   /**
    * Deserialize from a buffer
    * \param start the iterator
    * \param valueLen the maximum length of the value
    * \returns the
    */
-  virtual uint32_t Deserialize (Buffer::Iterator start, uint64_t valueLen) = 0;
+  virtual uint32_t Deserialize(Buffer::Iterator start, uint64_t valueLen) = 0;
   /**
    * Copy function
    * \returns the TLV value
    */
-  virtual TlvValue* Copy (void) const = 0;
+  virtual TlvValue* Copy(void) const = 0;
 
 private:
 };
@@ -106,60 +106,60 @@ public:
    * \param length the length
    * \param value TLV value
    */
-  Tlv (uint8_t type, uint64_t length, const TlvValue& value);
-  Tlv (void);
-  ~Tlv (void);
+  Tlv(uint8_t type, uint64_t length, const TlvValue& value);
+  Tlv(void);
+  ~Tlv(void);
   /**
    * Register this type.
    * \return the TypeId.
    */
-  static TypeId GetTypeId (void);
-  virtual TypeId GetInstanceTypeId (void) const;
-  virtual void Print (std::ostream& os) const;
-  virtual uint32_t GetSerializedSize (void) const;
-  virtual void Serialize (Buffer::Iterator start) const;
-  virtual uint32_t Deserialize (Buffer::Iterator start);
+  static TypeId GetTypeId(void);
+  virtual TypeId GetInstanceTypeId(void) const;
+  virtual void Print(std::ostream& os) const;
+  virtual uint32_t GetSerializedSize(void) const;
+  virtual void Serialize(Buffer::Iterator start) const;
+  virtual uint32_t Deserialize(Buffer::Iterator start);
   /**
    * Get size of length field
    * \returns the size of length field
    */
-  uint8_t GetSizeOfLen (void) const;
+  uint8_t GetSizeOfLen(void) const;
   /**
    * Get type value
    * \returns the type
    */
-  uint8_t GetType (void) const;
+  uint8_t GetType(void) const;
   /**
    * Get length value
    * \returns the length
    */
-  uint64_t GetLength (void) const;
+  uint64_t GetLength(void) const;
   /**
    * Peek value
    * \returns the TLV value
    */
-  TlvValue* PeekValue (void);
+  TlvValue* PeekValue(void);
   /**
    * Copy TLV
    * \returns a pointer to a TLV copy
    */
-  Tlv* Copy (void) const;
+  Tlv* Copy(void) const;
   /**
    * Copy TlvValue
    * \returns the TLV value
    */
-  TlvValue* CopyValue (void) const;
+  TlvValue* CopyValue(void) const;
   /**
    * assignment operator
    * \param o the TLV to assign
    * \returns the TLV
    */
-  Tlv& operator= (const Tlv& o);
+  Tlv& operator=(const Tlv& o);
   /**
    * type conversion operator
    * \param tlv the TLV
    */
-  Tlv (const Tlv& tlv);
+  Tlv(const Tlv& tlv);
 
 private:
   uint8_t m_type;    ///< type
@@ -180,28 +180,28 @@ public:
    *
    * \param value value to encode
    */
-  U8TlvValue (uint8_t value);
-  U8TlvValue ();
-  ~U8TlvValue (void);
-  virtual uint32_t GetSerializedSize (void) const;
-  virtual void Serialize (Buffer::Iterator start) const;
-  virtual uint32_t Deserialize (Buffer::Iterator start, uint64_t valueLen);
+  U8TlvValue(uint8_t value);
+  U8TlvValue();
+  ~U8TlvValue(void);
+  virtual uint32_t GetSerializedSize(void) const;
+  virtual void Serialize(Buffer::Iterator start) const;
+  virtual uint32_t Deserialize(Buffer::Iterator start, uint64_t valueLen);
   /**
    * Deserialize from a buffer
    * \param start the iterator
    * \returns the size of the item
    */
-  uint32_t Deserialize (Buffer::Iterator start);
+  uint32_t Deserialize(Buffer::Iterator start);
   /**
    * Get value
    * \returns the value
    */
-  uint8_t GetValue (void) const;
+  uint8_t GetValue(void) const;
   /**
    * Copy
    * \returns a U8 TLV value
    */
-  U8TlvValue* Copy (void) const;
+  U8TlvValue* Copy(void) const;
 
 private:
   uint8_t m_value; ///< value
@@ -220,28 +220,28 @@ public:
    *
    * \param value value to encode
    */
-  U16TlvValue (uint16_t value);
-  U16TlvValue ();
-  ~U16TlvValue (void);
-  virtual uint32_t GetSerializedSize (void) const;
-  virtual void Serialize (Buffer::Iterator start) const;
-  virtual uint32_t Deserialize (Buffer::Iterator start, uint64_t valueLen);
+  U16TlvValue(uint16_t value);
+  U16TlvValue();
+  ~U16TlvValue(void);
+  virtual uint32_t GetSerializedSize(void) const;
+  virtual void Serialize(Buffer::Iterator start) const;
+  virtual uint32_t Deserialize(Buffer::Iterator start, uint64_t valueLen);
   /**
    * Deserialize from a buffer
    * \param start the iterator
    * \returns the size
    */
-  uint32_t Deserialize (Buffer::Iterator start);
+  uint32_t Deserialize(Buffer::Iterator start);
   /**
    * Get value
    * \returns the value
    */
-  uint16_t GetValue (void) const;
+  uint16_t GetValue(void) const;
   /**
    * Copy
    * \returns the U16 TLV value
    */
-  virtual U16TlvValue* Copy (void) const;
+  virtual U16TlvValue* Copy(void) const;
 
 private:
   uint16_t m_value; ///< value
@@ -260,29 +260,29 @@ public:
    *
    * \param value to encode
    */
-  U32TlvValue (uint32_t value);
-  U32TlvValue ();
-  ~U32TlvValue (void);
+  U32TlvValue(uint32_t value);
+  U32TlvValue();
+  ~U32TlvValue(void);
 
-  virtual uint32_t GetSerializedSize (void) const;
-  virtual void Serialize (Buffer::Iterator start) const;
-  virtual uint32_t Deserialize (Buffer::Iterator start, uint64_t valueLen);
+  virtual uint32_t GetSerializedSize(void) const;
+  virtual void Serialize(Buffer::Iterator start) const;
+  virtual uint32_t Deserialize(Buffer::Iterator start, uint64_t valueLen);
   /**
    * Deserialize from a buffer
    * \param start the iterator
    * \returns the size
    */
-  uint32_t Deserialize (Buffer::Iterator start);
+  uint32_t Deserialize(Buffer::Iterator start);
   /**
    * Get value
    * \returns the value
    */
-  uint32_t GetValue (void) const;
+  uint32_t GetValue(void) const;
   /**
    * Copy
    * \returns the U32 TLV Value
    */
-  virtual U32TlvValue* Copy (void) const;
+  virtual U32TlvValue* Copy(void) const;
 
 private:
   uint32_t m_value; ///< value
@@ -299,31 +299,31 @@ class VectorTlvValue : public TlvValue
 public:
   /// TLV vector iterator typedef
   typedef std::vector<Tlv*>::const_iterator Iterator;
-  VectorTlvValue (void);
-  ~VectorTlvValue (void);
-  virtual uint32_t GetSerializedSize (void) const;
-  virtual void Serialize (Buffer::Iterator start) const;
-  virtual uint32_t Deserialize (Buffer::Iterator start, uint64_t valueLength) = 0;
+  VectorTlvValue(void);
+  ~VectorTlvValue(void);
+  virtual uint32_t GetSerializedSize(void) const;
+  virtual void Serialize(Buffer::Iterator start) const;
+  virtual uint32_t Deserialize(Buffer::Iterator start, uint64_t valueLength) = 0;
   /**
    * Begin iterator
    * \returns the beginning element
    */
-  Iterator Begin () const;
+  Iterator Begin() const;
   /**
    * End iterator
    * \returns the ending element
    */
-  Iterator End () const;
+  Iterator End() const;
   /**
    * Add a TLV
    * \param val the TLV value
    */
-  void Add (const Tlv& val);
+  void Add(const Tlv& val);
   /**
    * Copy
    * \returns the vector TLV value
    */
-  virtual VectorTlvValue* Copy (void) const = 0;
+  virtual VectorTlvValue* Copy(void) const = 0;
 
 private:
   std::vector<Tlv*>* m_tlvList; ///< tlv list
@@ -371,9 +371,9 @@ public:
     IPV4_CS_Parameters = 100
   };
 
-  SfVectorTlvValue ();
-  virtual uint32_t Deserialize (Buffer::Iterator start, uint64_t valueLength);
-  virtual SfVectorTlvValue* Copy (void) const;
+  SfVectorTlvValue();
+  virtual uint32_t Deserialize(Buffer::Iterator start, uint64_t valueLength);
+  virtual SfVectorTlvValue* Copy(void) const;
 };
 
 // ==============================================================================
@@ -392,9 +392,9 @@ public:
     Packet_Classification_Rule = 3,
   };
 
-  CsParamVectorTlvValue ();
-  virtual uint32_t Deserialize (Buffer::Iterator start, uint64_t valueLength);
-  virtual CsParamVectorTlvValue* Copy (void) const;
+  CsParamVectorTlvValue();
+  virtual uint32_t Deserialize(Buffer::Iterator start, uint64_t valueLength);
+  virtual CsParamVectorTlvValue* Copy(void) const;
 
 private:
 };
@@ -421,9 +421,9 @@ public:
     Index = 14,
   };
 
-  ClassificationRuleVectorTlvValue ();
-  virtual uint32_t Deserialize (Buffer::Iterator start, uint64_t valueLength);
-  virtual ClassificationRuleVectorTlvValue* Copy (void) const;
+  ClassificationRuleVectorTlvValue();
+  virtual uint32_t Deserialize(Buffer::Iterator start, uint64_t valueLength);
+  virtual ClassificationRuleVectorTlvValue* Copy(void) const;
 
 private:
 };
@@ -436,7 +436,7 @@ private:
 class TosTlvValue : public TlvValue
 {
 public:
-  TosTlvValue ();
+  TosTlvValue();
   /**
    * Constructor
    *
@@ -444,31 +444,31 @@ public:
    * \param high high value
    * \param mask the mask
    */
-  TosTlvValue (uint8_t low, uint8_t high, uint8_t mask);
-  ~TosTlvValue ();
-  virtual uint32_t GetSerializedSize (void) const;
-  virtual void Serialize (Buffer::Iterator start) const;
-  virtual uint32_t Deserialize (Buffer::Iterator start, uint64_t valueLength);
+  TosTlvValue(uint8_t low, uint8_t high, uint8_t mask);
+  ~TosTlvValue();
+  virtual uint32_t GetSerializedSize(void) const;
+  virtual void Serialize(Buffer::Iterator start) const;
+  virtual uint32_t Deserialize(Buffer::Iterator start, uint64_t valueLength);
   /**
    * Get low part
    * \returns the low part
    */
-  uint8_t GetLow (void) const;
+  uint8_t GetLow(void) const;
   /**
    * Get high part
    * \returns the high part
    */
-  uint8_t GetHigh (void) const;
+  uint8_t GetHigh(void) const;
   /**
    * Get the mask
    * \returns the mask
    */
-  uint8_t GetMask (void) const;
+  uint8_t GetMask(void) const;
   /**
    * Copy
    * \returns the TOS TLV value
    */
-  virtual TosTlvValue* Copy () const;
+  virtual TosTlvValue* Copy() const;
 
 private:
   uint8_t m_low;  ///< low
@@ -492,32 +492,32 @@ public:
   };
   /// PortRange vector iterator typedef
   typedef std::vector<struct PortRange>::const_iterator Iterator;
-  PortRangeTlvValue ();
-  ~PortRangeTlvValue ();
-  virtual uint32_t GetSerializedSize (void) const;
-  virtual void Serialize (Buffer::Iterator start) const;
-  virtual uint32_t Deserialize (Buffer::Iterator start, uint64_t valueLength);
+  PortRangeTlvValue();
+  ~PortRangeTlvValue();
+  virtual uint32_t GetSerializedSize(void) const;
+  virtual void Serialize(Buffer::Iterator start) const;
+  virtual uint32_t Deserialize(Buffer::Iterator start, uint64_t valueLength);
   /**
    * Add a range
    * \param portLow the low port of the range
    * \param portHigh the high port of the range
    */
-  void Add (uint16_t portLow, uint16_t portHigh);
+  void Add(uint16_t portLow, uint16_t portHigh);
   /**
    * Begin iterator
    * \returns the beginning element
    */
-  Iterator Begin () const;
+  Iterator Begin() const;
   /**
    * End iterator
    * \returns the ending element
    */
-  Iterator End () const;
+  Iterator End() const;
   /**
    * Copy
    * \returns the port range tlv value
    */
-  virtual PortRangeTlvValue* Copy (void) const;
+  virtual PortRangeTlvValue* Copy(void) const;
 
 private:
   std::vector<struct PortRange>* m_portRange; ///< port range
@@ -531,33 +531,33 @@ private:
 class ProtocolTlvValue : public TlvValue
 {
 public:
-  ProtocolTlvValue ();
-  ~ProtocolTlvValue ();
+  ProtocolTlvValue();
+  ~ProtocolTlvValue();
   /// Iterator typedef
   typedef std::vector<uint8_t>::const_iterator Iterator;
-  virtual uint32_t GetSerializedSize (void) const;
-  virtual void Serialize (Buffer::Iterator start) const;
-  virtual uint32_t Deserialize (Buffer::Iterator start, uint64_t valueLength);
+  virtual uint32_t GetSerializedSize(void) const;
+  virtual void Serialize(Buffer::Iterator start) const;
+  virtual uint32_t Deserialize(Buffer::Iterator start, uint64_t valueLength);
   /**
    * Add protocol number
    * \param protocol the protocol number
    */
-  void Add (uint8_t protocol);
+  void Add(uint8_t protocol);
   /**
    * Begin iterator
    * \returns the beginning element
    */
-  Iterator Begin () const;
+  Iterator Begin() const;
   /**
    * End iterator
    * \return the ending element
    */
-  Iterator End () const;
+  Iterator End() const;
   /**
    * Copy
    * \returns the protocol tlv value
    */
-  virtual ProtocolTlvValue* Copy (void) const;
+  virtual ProtocolTlvValue* Copy(void) const;
 
 private:
   std::vector<uint8_t>* m_protocol; ///< protocol
@@ -580,28 +580,28 @@ public:
   };
   /// IPv4 address vector iterator typedef
   typedef std::vector<struct ipv4Addr>::const_iterator Iterator;
-  Ipv4AddressTlvValue ();
-  ~Ipv4AddressTlvValue ();
-  virtual uint32_t GetSerializedSize (void) const;
-  virtual void Serialize (Buffer::Iterator start) const;
-  virtual uint32_t Deserialize (Buffer::Iterator start, uint64_t valueLength);
+  Ipv4AddressTlvValue();
+  ~Ipv4AddressTlvValue();
+  virtual uint32_t GetSerializedSize(void) const;
+  virtual void Serialize(Buffer::Iterator start) const;
+  virtual uint32_t Deserialize(Buffer::Iterator start, uint64_t valueLength);
   /**
    * Add IPv4 address and mask
    * \param address the IPv4 address
    * \param Mask the IPv4 mask
    */
-  void Add (Ipv4Address address, Ipv4Mask Mask);
+  void Add(Ipv4Address address, Ipv4Mask Mask);
   /**
    * Begin iterator
    * \returns the beginning element
    */
-  Iterator Begin () const;
+  Iterator Begin() const;
   /**
    * End iterator
    * \returns the ending element
    */
-  Iterator End () const;
-  virtual Ipv4AddressTlvValue* Copy () const;
+  Iterator End() const;
+  virtual Ipv4AddressTlvValue* Copy() const;
 
 private:
   std::vector<struct ipv4Addr>* m_ipv4Addr; ///< ipv4 addr

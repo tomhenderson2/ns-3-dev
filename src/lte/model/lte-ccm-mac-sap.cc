@@ -24,11 +24,11 @@
 namespace ns3
 {
 
-LteCcmMacSapProvider::~LteCcmMacSapProvider ()
+LteCcmMacSapProvider::~LteCcmMacSapProvider()
 {
 }
 
-LteCcmMacSapUser::~LteCcmMacSapUser ()
+LteCcmMacSapUser::~LteCcmMacSapUser()
 {
 }
 

@@ -23,75 +23,66 @@
 namespace ns3
 {
 
-EhtCapabilities::EhtCapabilities ()
-    : m_ehtSupported (0)
+EhtCapabilities::EhtCapabilities()
+    : m_ehtSupported(0)
 {
 }
 
-WifiInformationElementId
-EhtCapabilities::ElementId () const
+WifiInformationElementId EhtCapabilities::ElementId() const
 {
   return IE_EXTENSION;
 }
 
-WifiInformationElementId
-EhtCapabilities::ElementIdExt () const
+WifiInformationElementId EhtCapabilities::ElementIdExt() const
 {
   return IE_EXT_EHT_CAPABILITIES;
 }
 
-void
-EhtCapabilities::SetEhtSupported (uint8_t ehtSupported)
+void EhtCapabilities::SetEhtSupported(uint8_t ehtSupported)
 {
   m_ehtSupported = ehtSupported;
 }
 
-uint8_t
-EhtCapabilities::GetInformationFieldSize () const
+uint8_t EhtCapabilities::GetInformationFieldSize() const
 {
   // we should not be here if EHT is not supported
-  NS_ASSERT (m_ehtSupported > 0);
+  NS_ASSERT(m_ehtSupported > 0);
   return 0; // FIXME
 }
 
-Buffer::Iterator
-EhtCapabilities::Serialize (Buffer::Iterator i) const
+Buffer::Iterator EhtCapabilities::Serialize(Buffer::Iterator i) const
 {
   if (m_ehtSupported < 1)
-    {
-      return i;
-    }
-  return WifiInformationElement::Serialize (i);
+  {
+    return i;
+  }
+  return WifiInformationElement::Serialize(i);
 }
 
-uint16_t
-EhtCapabilities::GetSerializedSize () const
+uint16_t EhtCapabilities::GetSerializedSize() const
 {
   if (m_ehtSupported < 1)
-    {
-      return 0;
-    }
-  return WifiInformationElement::GetSerializedSize ();
+  {
+    return 0;
+  }
+  return WifiInformationElement::GetSerializedSize();
 }
 
-void
-EhtCapabilities::SerializeInformationField (Buffer::Iterator start) const
+void EhtCapabilities::SerializeInformationField(Buffer::Iterator start) const
 {
   if (m_ehtSupported == 1)
-    {
-      // TODO
-    }
+  {
+    // TODO
+  }
 }
 
-uint8_t
-EhtCapabilities::DeserializeInformationField (Buffer::Iterator start, uint8_t length)
+uint8_t EhtCapabilities::DeserializeInformationField(Buffer::Iterator start, uint8_t length)
 {
   // TODO
   return length;
 }
 
-std::ostream&
-operator<< (std::ostream& os, const EhtCapabilities& ehtCapabilities)
+std::ostream& operator<<(std::ostream& os, const EhtCapabilities& ehtCapabilities)
 {
   // TODO
   return os;

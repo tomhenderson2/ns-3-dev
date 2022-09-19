@@ -39,15 +39,15 @@ public:
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
-  VhtFrameExchangeManager ();
-  virtual ~VhtFrameExchangeManager ();
+  static TypeId GetTypeId(void);
+  VhtFrameExchangeManager();
+  virtual ~VhtFrameExchangeManager();
 
 protected:
-  Ptr<WifiPsdu> GetWifiPsdu (Ptr<WifiMacQueueItem> mpdu,
-                             const WifiTxVector& txVector) const override;
-  uint32_t GetPsduSize (Ptr<const WifiMacQueueItem> mpdu,
-                        const WifiTxVector& txVector) const override;
+  Ptr<WifiPsdu> GetWifiPsdu(Ptr<WifiMacQueueItem> mpdu,
+                            const WifiTxVector& txVector) const override;
+  uint32_t GetPsduSize(Ptr<const WifiMacQueueItem> mpdu,
+                       const WifiTxVector& txVector) const override;
 };
 
 } // namespace ns3

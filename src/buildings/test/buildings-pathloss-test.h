@@ -38,7 +38,7 @@ using namespace ns3;
 class BuildingsPathlossTestSuite : public TestSuite
 {
 public:
-  BuildingsPathlossTestSuite ();
+  BuildingsPathlossTestSuite();
 };
 
 /**
@@ -61,23 +61,23 @@ public:
    * \param refValue Theoretical loss
    * \param name Test name
    */
-  BuildingsPathlossTestCase (double freq,
-                             uint16_t m1,
-                             uint16_t m2,
-                             EnvironmentType env,
-                             CitySize city,
-                             double refValue,
-                             std::string name);
-  virtual ~BuildingsPathlossTestCase ();
+  BuildingsPathlossTestCase(double freq,
+                            uint16_t m1,
+                            uint16_t m2,
+                            EnvironmentType env,
+                            CitySize city,
+                            double refValue,
+                            std::string name);
+  virtual ~BuildingsPathlossTestCase();
 
 private:
-  virtual void DoRun (void);
+  virtual void DoRun(void);
   /**
    * Create a mobility model based on its index
    * \param index MobilityModel index
    * \return The MobilityModel
    */
-  Ptr<MobilityModel> CreateMobilityModel (uint16_t index);
+  Ptr<MobilityModel> CreateMobilityModel(uint16_t index);
 
   double m_freq;                  //!< Communication frequency
   uint16_t m_mobilityModelIndex1; //!< First MobilityModel Index

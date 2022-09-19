@@ -28,33 +28,32 @@
 namespace ns3
 {
 
-NS_LOG_COMPONENT_DEFINE ("WifiSpectrumSignalParameters");
+NS_LOG_COMPONENT_DEFINE("WifiSpectrumSignalParameters");
 
-WifiSpectrumSignalParameters::WifiSpectrumSignalParameters ()
-    : txCenterFreq (0)
+WifiSpectrumSignalParameters::WifiSpectrumSignalParameters()
+    : txCenterFreq(0)
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
 }
 
-WifiSpectrumSignalParameters::WifiSpectrumSignalParameters (const WifiSpectrumSignalParameters& p)
-    : SpectrumSignalParameters (p)
+WifiSpectrumSignalParameters::WifiSpectrumSignalParameters(const WifiSpectrumSignalParameters& p)
+    : SpectrumSignalParameters(p)
 {
-  NS_LOG_FUNCTION (this << &p);
+  NS_LOG_FUNCTION(this << &p);
   ppdu = p.ppdu;
   txCenterFreq = p.txCenterFreq;
 }
 
-Ptr<SpectrumSignalParameters>
-WifiSpectrumSignalParameters::Copy () const
+Ptr<SpectrumSignalParameters> WifiSpectrumSignalParameters::Copy() const
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
   // Ideally we would use:
   //   return Copy<WifiSpectrumSignalParameters> (*this);
   // but for some reason it doesn't work. Another alternative is
   //   return Copy<WifiSpectrumSignalParameters> (this);
   // but it causes a double creation of the object, hence it is less efficient.
   // The solution below is copied from the implementation of Copy<> (Ptr<>) in ptr.h
-  Ptr<WifiSpectrumSignalParameters> wssp (new WifiSpectrumSignalParameters (*this), false);
+  Ptr<WifiSpectrumSignalParameters> wssp(new WifiSpectrumSignalParameters(*this), false);
   return wssp;
 }
 

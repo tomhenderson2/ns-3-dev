@@ -39,15 +39,15 @@ Ptr<SpectrumModel> SpectrumModelIsm2400MhzRes1Mhz;
 class static_SpectrumModelIsm2400MhzRes1Mhz_initializer
 {
 public:
-  static_SpectrumModelIsm2400MhzRes1Mhz_initializer ()
+  static_SpectrumModelIsm2400MhzRes1Mhz_initializer()
   {
     std::vector<double> freqs;
     for (int i = 0; i < 100; ++i)
-      {
-        freqs.push_back ((i + 2400) * 1e6);
-      }
+    {
+      freqs.push_back((i + 2400) * 1e6);
+    }
 
-    SpectrumModelIsm2400MhzRes1Mhz = Create<SpectrumModel> (freqs);
+    SpectrumModelIsm2400MhzRes1Mhz = Create<SpectrumModel>(freqs);
   }
 };
 

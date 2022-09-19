@@ -30,124 +30,113 @@
 namespace ns3
 {
 
-NS_LOG_COMPONENT_DEFINE ("ObjectPtrContainer");
+NS_LOG_COMPONENT_DEFINE("ObjectPtrContainer");
 
-ObjectPtrContainerValue::ObjectPtrContainerValue ()
+ObjectPtrContainerValue::ObjectPtrContainerValue()
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
 }
 
-ObjectPtrContainerValue::Iterator
-ObjectPtrContainerValue::Begin (void) const
+ObjectPtrContainerValue::Iterator ObjectPtrContainerValue::Begin(void) const
 {
-  NS_LOG_FUNCTION (this);
-  return m_objects.begin ();
+  NS_LOG_FUNCTION(this);
+  return m_objects.begin();
 }
 
-ObjectPtrContainerValue::Iterator
-ObjectPtrContainerValue::End (void) const
+ObjectPtrContainerValue::Iterator ObjectPtrContainerValue::End(void) const
 {
-  NS_LOG_FUNCTION (this);
-  return m_objects.end ();
+  NS_LOG_FUNCTION(this);
+  return m_objects.end();
 }
 
-std::size_t
-ObjectPtrContainerValue::GetN (void) const
+std::size_t ObjectPtrContainerValue::GetN(void) const
 {
-  NS_LOG_FUNCTION (this);
-  return m_objects.size ();
+  NS_LOG_FUNCTION(this);
+  return m_objects.size();
 }
 
-Ptr<Object>
-ObjectPtrContainerValue::Get (std::size_t i) const
+Ptr<Object> ObjectPtrContainerValue::Get(std::size_t i) const
 {
-  NS_LOG_FUNCTION (this << i);
-  Iterator it = m_objects.find (i);
+  NS_LOG_FUNCTION(this << i);
+  Iterator it = m_objects.find(i);
   Ptr<Object> value = 0;
-  if (it != m_objects.end ())
-    {
-      value = m_objects.find (i)->second;
-    }
+  if (it != m_objects.end())
+  {
+    value = m_objects.find(i)->second;
+  }
   return value;
 }
 
-Ptr<AttributeValue>
-ObjectPtrContainerValue::Copy (void) const
+Ptr<AttributeValue> ObjectPtrContainerValue::Copy(void) const
 {
-  NS_LOG_FUNCTION (this);
-  return ns3::Create<ObjectPtrContainerValue> (*this);
+  NS_LOG_FUNCTION(this);
+  return ns3::Create<ObjectPtrContainerValue>(*this);
 }
 
-std::string
-ObjectPtrContainerValue::SerializeToString (Ptr<const AttributeChecker> checker) const
+std::string ObjectPtrContainerValue::SerializeToString(Ptr<const AttributeChecker> checker) const
 {
-  NS_LOG_FUNCTION (this << checker);
+  NS_LOG_FUNCTION(this << checker);
   std::ostringstream oss;
   Iterator it;
-  for (it = Begin (); it != End (); ++it)
+  for (it = Begin(); it != End(); ++it)
+  {
+    oss << (*it).second;
+    if (it != End())
     {
-      oss << (*it).second;
-      if (it != End ())
-        {
-          oss << " ";
-        }
+      oss << " ";
     }
-  return oss.str ();
+  }
+  return oss.str();
 }
 
-bool
-ObjectPtrContainerValue::DeserializeFromString (std::string value,
-                                                Ptr<const AttributeChecker> checker)
+bool ObjectPtrContainerValue::DeserializeFromString(std::string value,
+                                                    Ptr<const AttributeChecker> checker)
 {
-  NS_LOG_FUNCTION (this << value << checker);
-  NS_FATAL_ERROR ("cannot deserialize a set of object pointers.");
+  NS_LOG_FUNCTION(this << value << checker);
+  NS_FATAL_ERROR("cannot deserialize a set of object pointers.");
   return true;
 }
 
-bool
-ObjectPtrContainerAccessor::Set (ObjectBase* object, const AttributeValue& value) const
+bool ObjectPtrContainerAccessor::Set(ObjectBase* object, const AttributeValue& value) const
 {
   // not allowed.
-  NS_LOG_FUNCTION (this << object << &value);
+  NS_LOG_FUNCTION(this << object << &value);
   return false;
 }
 
-bool
-ObjectPtrContainerAccessor::Get (const ObjectBase* object, AttributeValue& value) const
+bool ObjectPtrContainerAccessor::Get(const ObjectBase* object, AttributeValue& value) const
 {
-  NS_LOG_FUNCTION (this << object << &value);
-  ObjectPtrContainerValue* v = dynamic_cast<ObjectPtrContainerValue*> (&value);
+  NS_LOG_FUNCTION(this << object << &value);
+  ObjectPtrContainerValue* v = dynamic_cast<ObjectPtrContainerValue*>(&value);
   if (v == 0)
-    {
-      return false;
-    }
-  v->m_objects.clear ();
+  {
+    return false;
+  }
+  v->m_objects.clear();
   std::size_t n;
-  bool ok = DoGetN (object, &n);
+  bool ok = DoGetN(object, &n);
   if (!ok)
-    {
-      return false;
-    }
+  {
+    return false;
+  }
   for (std::size_t i = 0; i < n; i++)
-    {
-      std::size_t index;
-      Ptr<Object> o = DoGet (object, i, &index);
-      v->m_objects[index] = o;
-    }
+  {
+    std::size_t index;
+    Ptr<Object> o = DoGet(object, i, &index);
+    v->m_objects[index] = o;
+  }
   return true;
 }
 
-bool
-ObjectPtrContainerAccessor::HasGetter (void) const
+bool ObjectPtrContainerAccessor::HasGetter(void) const
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
   return true;
 }
 
-bool
-ObjectPtrContainerAccessor::HasSetter (void) const
+bool ObjectPtrContainerAccessor::HasSetter(void) const
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
   return false;
 }
 

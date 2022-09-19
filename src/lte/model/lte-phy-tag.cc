@@ -27,63 +27,54 @@
 namespace ns3
 {
 
-NS_OBJECT_ENSURE_REGISTERED (LtePhyTag);
+NS_OBJECT_ENSURE_REGISTERED(LtePhyTag);
 
-TypeId
-LtePhyTag::GetTypeId (void)
+TypeId LtePhyTag::GetTypeId(void)
 {
-  static TypeId tid = TypeId ("ns3::LtePhyTag")
-                          .SetParent<Tag> ()
-                          .SetGroupName ("Lte")
-                          .AddConstructor<LtePhyTag> ();
+  static TypeId tid =
+      TypeId("ns3::LtePhyTag").SetParent<Tag>().SetGroupName("Lte").AddConstructor<LtePhyTag>();
   return tid;
 }
 
-TypeId
-LtePhyTag::GetInstanceTypeId (void) const
+TypeId LtePhyTag::GetInstanceTypeId(void) const
 {
-  return GetTypeId ();
+  return GetTypeId();
 }
 
-LtePhyTag::LtePhyTag ()
-{
-}
-
-LtePhyTag::LtePhyTag (uint16_t cellId)
-    : m_cellId (cellId)
+LtePhyTag::LtePhyTag()
 {
 }
 
-LtePhyTag::~LtePhyTag ()
+LtePhyTag::LtePhyTag(uint16_t cellId)
+    : m_cellId(cellId)
 {
 }
 
-uint32_t
-LtePhyTag::GetSerializedSize (void) const
+LtePhyTag::~LtePhyTag()
+{
+}
+
+uint32_t LtePhyTag::GetSerializedSize(void) const
 {
   return 2;
 }
 
-void
-LtePhyTag::Serialize (TagBuffer i) const
+void LtePhyTag::Serialize(TagBuffer i) const
 {
-  i.WriteU16 (m_cellId);
+  i.WriteU16(m_cellId);
 }
 
-void
-LtePhyTag::Deserialize (TagBuffer i)
+void LtePhyTag::Deserialize(TagBuffer i)
 {
-  m_cellId = i.ReadU16 ();
+  m_cellId = i.ReadU16();
 }
 
-void
-LtePhyTag::Print (std::ostream& os) const
+void LtePhyTag::Print(std::ostream& os) const
 {
   os << m_cellId;
 }
 
-uint16_t
-LtePhyTag::GetCellId () const
+uint16_t LtePhyTag::GetCellId() const
 {
   return m_cellId;
 }

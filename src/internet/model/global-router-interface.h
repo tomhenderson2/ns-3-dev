@@ -78,7 +78,7 @@ public:
    * The Link Type is set to Unknown;
    * The metric is set to 0.
    */
-  GlobalRoutingLinkRecord ();
+  GlobalRoutingLinkRecord();
 
   /**
    * Construct an initialized Global Routing Link Record.
@@ -91,17 +91,17 @@ public:
    * @see SetLinkId
    * @see SetLinkData
    */
-  GlobalRoutingLinkRecord (LinkType linkType,
-                           Ipv4Address linkId,
-                           Ipv4Address linkData,
-                           uint16_t metric);
+  GlobalRoutingLinkRecord(LinkType linkType,
+                          Ipv4Address linkId,
+                          Ipv4Address linkData,
+                          uint16_t metric);
 
   /**
    * @brief Destroy a Global Routing Link Record.
    *
    * Currently does nothing.  Here as a placeholder only.
    */
-  ~GlobalRoutingLinkRecord ();
+  ~GlobalRoutingLinkRecord();
 
   /**
    * Get the Link ID field of the Global Routing Link Record.
@@ -114,7 +114,7 @@ public:
    *
    * @returns The Ipv4Address corresponding to the Link ID field of the record.
    */
-  Ipv4Address GetLinkId (void) const;
+  Ipv4Address GetLinkId(void) const;
 
   /**
    * @brief Set the Link ID field of the Global Routing Link Record.
@@ -127,7 +127,7 @@ public:
    *
    * @param addr An Ipv4Address to store in the Link ID field of the record.
    */
-  void SetLinkId (Ipv4Address addr);
+  void SetLinkId(Ipv4Address addr);
 
   /**
    * @brief Get the Link Data field of the Global Routing Link Record.
@@ -140,7 +140,7 @@ public:
    *
    * @returns The Ipv4Address corresponding to the Link Data field of the record.
    */
-  Ipv4Address GetLinkData (void) const;
+  Ipv4Address GetLinkData(void) const;
 
   /**
    * @brief Set the Link Data field of the Global Routing Link Record.
@@ -153,7 +153,7 @@ public:
    *
    * @param addr An Ipv4Address to store in the Link Data field of the record.
    */
-  void SetLinkData (Ipv4Address addr);
+  void SetLinkData(Ipv4Address addr);
 
   /**
    * @brief Get the Link Type field of the Global Routing Link Record.
@@ -164,7 +164,7 @@ public:
    * @see LinkType
    * @returns The LinkType of the current Global Routing Link Record.
    */
-  LinkType GetLinkType (void) const;
+  LinkType GetLinkType(void) const;
 
   /**
    * @brief Set the Link Type field of the Global Routing Link Record.
@@ -175,7 +175,7 @@ public:
    * @see LinkType
    * @param linkType The new LinkType for the current Global Routing Link Record.
    */
-  void SetLinkType (LinkType linkType);
+  void SetLinkType(LinkType linkType);
 
   /**
    * @brief Get the Metric Data field of the Global Routing Link Record.
@@ -188,7 +188,7 @@ public:
    *
    * @returns The metric field of the Global Routing Link Record.
    */
-  uint16_t GetMetric (void) const;
+  uint16_t GetMetric(void) const;
 
   /**
    * @brief Set the Metric Data field of the Global Routing Link Record.
@@ -201,7 +201,7 @@ public:
    *
    * @param metric The new metric for the current Global Routing Link Record.
    */
-  void SetMetric (uint16_t metric);
+  void SetMetric(uint16_t metric);
 
 private:
   /**
@@ -288,7 +288,7 @@ public:
    * On completion Ipv4Address variables initialized to 0.0.0.0 and the
    * list of Link State Records is empty.
    */
-  GlobalRoutingLSA ();
+  GlobalRoutingLSA();
 
   /**
    * @brief Create an initialized Global Routing Link State Advertisement.
@@ -299,7 +299,7 @@ public:
    * @param linkStateId The Ipv4Address for the link state ID field.
    * @param advertisingRtr The Ipv4Address for the advertising router field.
    */
-  GlobalRoutingLSA (SPFStatus status, Ipv4Address linkStateId, Ipv4Address advertisingRtr);
+  GlobalRoutingLSA(SPFStatus status, Ipv4Address linkStateId, Ipv4Address advertisingRtr);
 
   /**
    * @brief Copy constructor for a Global Routing Link State Advertisement.
@@ -309,14 +309,14 @@ public:
    *
    * @param lsa The existing LSA to be used as the source.
    */
-  GlobalRoutingLSA (GlobalRoutingLSA& lsa);
+  GlobalRoutingLSA(GlobalRoutingLSA& lsa);
 
   /**
    * @brief Destroy an existing Global Routing Link State Advertisement.
    *
    * Any Global Routing Link Records present in the list are freed.
    */
-  ~GlobalRoutingLSA ();
+  ~GlobalRoutingLSA();
 
   /**
    * @brief Assignment operator for a Global Routing Link State Advertisement.
@@ -330,7 +330,7 @@ public:
    * @param lsa The existing LSA to be used as the source.
    * @returns Reference to the overwritten LSA.
    */
-  GlobalRoutingLSA& operator= (const GlobalRoutingLSA& lsa);
+  GlobalRoutingLSA& operator=(const GlobalRoutingLSA& lsa);
 
   /**
    * @brief Copy any Global Routing Link Records in a given Global Routing Link
@@ -342,7 +342,7 @@ public:
    * @see ClearLinkRecords ()
    * @param lsa The LSA to copy the Link Records from.
    */
-  void CopyLinkRecords (const GlobalRoutingLSA& lsa);
+  void CopyLinkRecords(const GlobalRoutingLSA& lsa);
 
   /**
    * @brief Add a given Global Routing Link Record to the LSA.
@@ -350,14 +350,14 @@ public:
    * @param lr The Global Routing Link Record to be added.
    * @returns The number of link records in the list.
    */
-  uint32_t AddLinkRecord (GlobalRoutingLinkRecord* lr);
+  uint32_t AddLinkRecord(GlobalRoutingLinkRecord* lr);
 
   /**
    * @brief Return the number of Global Routing Link Records in the LSA.
    *
    * @returns The number of link records in the list.
    */
-  uint32_t GetNLinkRecords (void) const;
+  uint32_t GetNLinkRecords(void) const;
 
   /**
    * @brief Return a pointer to the specified Global Routing Link Record.
@@ -365,13 +365,13 @@ public:
    * @param n The LSA number desired.
    * @returns The number of link records in the list.
    */
-  GlobalRoutingLinkRecord* GetLinkRecord (uint32_t n) const;
+  GlobalRoutingLinkRecord* GetLinkRecord(uint32_t n) const;
 
   /**
    * @brief Release all of the Global Routing Link Records present in the Global
    * Routing Link State Advertisement and make the list of link records empty.
    */
-  void ClearLinkRecords (void);
+  void ClearLinkRecords(void);
 
   /**
    * @brief Check to see if the list of Global Routing Link Records present in the
@@ -379,25 +379,25 @@ public:
    *
    * @returns True if the list is empty, false otherwise.
    */
-  bool IsEmpty (void) const;
+  bool IsEmpty(void) const;
 
   /**
    * @brief Print the contents of the Global Routing Link State Advertisement and
    * any Global Routing Link Records present in the list.  Quite verbose.
    * @param os the output stream
    */
-  void Print (std::ostream& os) const;
+  void Print(std::ostream& os) const;
 
   /**
    * @brief Return the LSType field of the LSA
    * @returns The LS Type.
    */
-  LSType GetLSType (void) const;
+  LSType GetLSType(void) const;
   /**
    * @brief Set the LS type field of the LSA
    * @param typ the LS Type.
    */
-  void SetLSType (LSType typ);
+  void SetLSType(LSType typ);
 
   /**
    * @brief Get the Link State ID as defined by the OSPF spec.  We always set it
@@ -407,7 +407,7 @@ public:
    * @see GlobalRouting::GetRouterId ()
    * @returns The Ipv4Address stored as the link state ID.
    */
-  Ipv4Address GetLinkStateId (void) const;
+  Ipv4Address GetLinkStateId(void) const;
 
   /**
    * @brief Set the Link State ID is defined by the OSPF spec.  We always set it
@@ -416,7 +416,7 @@ public:
    * @see RoutingEnvironment::AllocateRouterId ()
    * @see GlobalRouting::GetRouterId ()
    */
-  void SetLinkStateId (Ipv4Address addr);
+  void SetLinkStateId(Ipv4Address addr);
 
   /**
    * @brief Get the Advertising Router as defined by the OSPF spec.  We always
@@ -426,7 +426,7 @@ public:
    * @see GlobalRouting::GetRouterId ()
    * @returns The Ipv4Address stored as the advertising router.
    */
-  Ipv4Address GetAdvertisingRouter (void) const;
+  Ipv4Address GetAdvertisingRouter(void) const;
 
   /**
    * @brief Set the Advertising Router as defined by the OSPF spec.  We always
@@ -436,14 +436,14 @@ public:
    * @see RoutingEnvironment::AllocateRouterId ()
    * @see GlobalRouting::GetRouterId ()
    */
-  void SetAdvertisingRouter (Ipv4Address rtr);
+  void SetAdvertisingRouter(Ipv4Address rtr);
 
   /**
    * @brief For a Network LSA, set the Network Mask field that precedes
    * the list of attached routers.
    * @param mask the Network Mask field.
    */
-  void SetNetworkLSANetworkMask (Ipv4Mask mask);
+  void SetNetworkLSANetworkMask(Ipv4Mask mask);
 
   /**
    * @brief For a Network LSA, get the Network Mask field that precedes
@@ -451,7 +451,7 @@ public:
    *
    * @returns the NetworkLSANetworkMask
    */
-  Ipv4Mask GetNetworkLSANetworkMask (void) const;
+  Ipv4Mask GetNetworkLSANetworkMask(void) const;
 
   /**
    * @brief Add an attached router to the list in the NetworkLSA
@@ -459,14 +459,14 @@ public:
    * @param addr The Ipv4Address of the interface on the network link
    * @returns The number of addresses in the list.
    */
-  uint32_t AddAttachedRouter (Ipv4Address addr);
+  uint32_t AddAttachedRouter(Ipv4Address addr);
 
   /**
    * @brief Return the number of attached routers listed in the NetworkLSA
    *
    * @returns The number of attached routers.
    */
-  uint32_t GetNAttachedRouters (void) const;
+  uint32_t GetNAttachedRouters(void) const;
 
   /**
    * @brief Return an Ipv4Address corresponding to the specified attached router
@@ -474,7 +474,7 @@ public:
    * @param n The attached router number desired (number in the list).
    * @returns The Ipv4Address of the requested router
    */
-  Ipv4Address GetAttachedRouter (uint32_t n) const;
+  Ipv4Address GetAttachedRouter(uint32_t n) const;
 
   /**
    * @brief Get the SPF status of the advertisement.
@@ -482,26 +482,26 @@ public:
    * @see SPFStatus
    * @returns The SPFStatus of the LSA.
    */
-  SPFStatus GetStatus (void) const;
+  SPFStatus GetStatus(void) const;
 
   /**
    * @brief Set the SPF status of the advertisement
    * @param status SPF status to set
    * @see SPFStatus
    */
-  void SetStatus (SPFStatus status);
+  void SetStatus(SPFStatus status);
 
   /**
    * @brief Get the Node pointer of the node that originated this LSA
    * @returns Node pointer
    */
-  Ptr<Node> GetNode (void) const;
+  Ptr<Node> GetNode(void) const;
 
   /**
    * @brief Set the Node pointer of the node that originated this LSA
    * @param node Node pointer
    */
-  void SetNode (Ptr<Node> node);
+  void SetNode(Ptr<Node> node);
 
 private:
   /**
@@ -581,7 +581,7 @@ private:
  * \param lsa the LSA
  * \returns the reference to the output stream
  */
-std::ostream& operator<< (std::ostream& os, GlobalRoutingLSA& lsa);
+std::ostream& operator<<(std::ostream& os, GlobalRoutingLSA& lsa);
 
 /**
  * @brief An interface aggregated to a node to provide global routing info
@@ -599,28 +599,28 @@ public:
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
   /**
    * @brief Create a Global Router class
    */
-  GlobalRouter ();
+  GlobalRouter();
 
   // Delete copy constructor and assignment operator to avoid misuse
-  GlobalRouter (const GlobalRouter&) = delete;
-  GlobalRouter& operator= (const GlobalRouter&) = delete;
+  GlobalRouter(const GlobalRouter&) = delete;
+  GlobalRouter& operator=(const GlobalRouter&) = delete;
 
   /**
    * \brief Set the specific Global Routing Protocol to be used
    * \param routing the routing protocol
    */
-  void SetRoutingProtocol (Ptr<Ipv4GlobalRouting> routing);
+  void SetRoutingProtocol(Ptr<Ipv4GlobalRouting> routing);
 
   /**
    * \brief Get the specific Global Routing Protocol used
    * \returns the routing protocol
    */
-  Ptr<Ipv4GlobalRouting> GetRoutingProtocol (void);
+  Ptr<Ipv4GlobalRouting> GetRoutingProtocol(void);
 
   /**
    * @brief Get the Router ID associated with this Global Router.
@@ -631,7 +631,7 @@ public:
    * @see RoutingEnvironment::AllocateRouterId ()
    * @returns The Router ID associated with the Global Router.
    */
-  Ipv4Address GetRouterId (void) const;
+  Ipv4Address GetRouterId(void) const;
 
   /**
    * @brief Walk the connected channels, discover the adjacent routers and build
@@ -650,7 +650,7 @@ public:
    * @see GlobalRouter::GetLSA ()
    * @returns The number of Global Routing Link State Advertisements.
    */
-  uint32_t DiscoverLSAs (void);
+  uint32_t DiscoverLSAs(void);
 
   /**
    * @brief Get the Number of Global Routing Link State Advertisements that this
@@ -665,7 +665,7 @@ public:
    * @see GlobalRouting::GetLSA ()
    * @returns The number of Global Routing Link State Advertisements.
    */
-  uint32_t GetNumLSAs (void) const;
+  uint32_t GetNumLSAs(void) const;
 
   /**
    * @brief Get a Global Routing Link State Advertisements that this router has
@@ -687,7 +687,7 @@ public:
    * @param lsa The GlobalRoutingLSA class to receive the LSA information.
    * @returns The number of Global Router Link State Advertisements.
    */
-  bool GetLSA (uint32_t n, GlobalRoutingLSA& lsa) const;
+  bool GetLSA(uint32_t n, GlobalRoutingLSA& lsa) const;
 
   /**
    * @brief Inject a route to be circulated to other routers as an external
@@ -696,14 +696,14 @@ public:
    * @param network The Network to inject
    * @param networkMask The Network Mask to inject
    */
-  void InjectRoute (Ipv4Address network, Ipv4Mask networkMask);
+  void InjectRoute(Ipv4Address network, Ipv4Mask networkMask);
 
   /**
    * @brief Get the number of injected routes that have been added
    * to the routing table.
    * @return number of injected routes
    */
-  uint32_t GetNInjectedRoutes (void);
+  uint32_t GetNInjectedRoutes(void);
 
   /**
    * @brief Return the injected route indexed by i
@@ -711,7 +711,7 @@ public:
    * @return a pointer to that Ipv4RoutingTableEntry is returned
    *
    */
-  Ipv4RoutingTableEntry* GetInjectedRoute (uint32_t i);
+  Ipv4RoutingTableEntry* GetInjectedRoute(uint32_t i);
 
   /**
    * @brief Withdraw a route from the global unicast routing table.
@@ -724,7 +724,7 @@ public:
    *
    * @see GlobalRouter::WithdrawRoute ()
    */
-  void RemoveInjectedRoute (uint32_t i);
+  void RemoveInjectedRoute(uint32_t i);
 
   /**
    * @brief Withdraw a route from the global unicast routing table.
@@ -735,15 +735,15 @@ public:
    *
    * @see GlobalRouter::RemoveInjectedRoute ()
    */
-  bool WithdrawRoute (Ipv4Address network, Ipv4Mask networkMask);
+  bool WithdrawRoute(Ipv4Address network, Ipv4Mask networkMask);
 
 private:
-  virtual ~GlobalRouter ();
+  virtual ~GlobalRouter();
 
   /**
    * \brief Clear list of LSAs
    */
-  void ClearLSAs (void);
+  void ClearLSAs(void);
 
   /**
    * \brief Link through the given channel and find the net device that's on the other end.
@@ -754,7 +754,7 @@ private:
    * \param ch channel
    * \returns the NetDevice on the other end
    */
-  Ptr<NetDevice> GetAdjacent (Ptr<NetDevice> nd, Ptr<Channel> ch) const;
+  Ptr<NetDevice> GetAdjacent(Ptr<NetDevice> nd, Ptr<Channel> ch) const;
 
   /**
    * \brief Given a node and a net device, find an IPV4 interface index that corresponds
@@ -770,7 +770,7 @@ private:
    * \param index the IPV4 interface index
    * \returns true on success
    */
-  bool FindInterfaceForDevice (Ptr<Node> node, Ptr<NetDevice> nd, uint32_t& index) const;
+  bool FindInterfaceForDevice(Ptr<Node> node, Ptr<NetDevice> nd, uint32_t& index) const;
 
   /**
    * \brief Finds a designated router
@@ -783,7 +783,7 @@ private:
    * \param ndLocal local NetDevice to scan
    * \returns the IP address of the designated router
    */
-  Ipv4Address FindDesignatedRouterForLink (Ptr<NetDevice> ndLocal) const;
+  Ipv4Address FindDesignatedRouterForLink(Ptr<NetDevice> ndLocal) const;
 
   /**
    * \brief Checks for the presence of another router on the NetDevice
@@ -795,7 +795,7 @@ private:
    * \param nd NetDevice to scan
    * \returns true if a router is found
    */
-  bool AnotherRouterOnLink (Ptr<NetDevice> nd) const;
+  bool AnotherRouterOnLink(Ptr<NetDevice> nd) const;
 
   /**
    * \brief Process a generic broadcast link
@@ -804,7 +804,7 @@ private:
    * \param pLSA the Global LSA
    * \param c the returned NetDevice container
    */
-  void ProcessBroadcastLink (Ptr<NetDevice> nd, GlobalRoutingLSA* pLSA, NetDeviceContainer& c);
+  void ProcessBroadcastLink(Ptr<NetDevice> nd, GlobalRoutingLSA* pLSA, NetDeviceContainer& c);
 
   /**
    * \brief Process a single broadcast link
@@ -813,8 +813,7 @@ private:
    * \param pLSA the Global LSA
    * \param c the returned NetDevice container
    */
-  void
-  ProcessSingleBroadcastLink (Ptr<NetDevice> nd, GlobalRoutingLSA* pLSA, NetDeviceContainer& c);
+  void ProcessSingleBroadcastLink(Ptr<NetDevice> nd, GlobalRoutingLSA* pLSA, NetDeviceContainer& c);
 
   /**
    * \brief Process a bridged broadcast link
@@ -823,8 +822,9 @@ private:
    * \param pLSA the Global LSA
    * \param c the returned NetDevice container
    */
-  void
-  ProcessBridgedBroadcastLink (Ptr<NetDevice> nd, GlobalRoutingLSA* pLSA, NetDeviceContainer& c);
+  void ProcessBridgedBroadcastLink(Ptr<NetDevice> nd,
+                                   GlobalRoutingLSA* pLSA,
+                                   NetDeviceContainer& c);
 
   /**
    * \brief Process a point to point link
@@ -832,7 +832,7 @@ private:
    * \param ndLocal the NetDevice
    * \param pLSA the Global LSA
    */
-  void ProcessPointToPointLink (Ptr<NetDevice> ndLocal, GlobalRoutingLSA* pLSA);
+  void ProcessPointToPointLink(Ptr<NetDevice> ndLocal, GlobalRoutingLSA* pLSA);
 
   /**
    * \brief Build one NetworkLSA for each net device talking to a network that we are the
@@ -840,7 +840,7 @@ private:
    *
    * \param c the devices.
    */
-  void BuildNetworkLSAs (NetDeviceContainer c);
+  void BuildNetworkLSAs(NetDeviceContainer c);
 
   /**
    * \brief Return a container of all non-bridged NetDevices on a link
@@ -856,7 +856,7 @@ private:
    * \param ch a channel from the link
    * \returns the NetDeviceContainer.
    */
-  NetDeviceContainer FindAllNonBridgedDevicesOnLink (Ptr<Channel> ch) const;
+  NetDeviceContainer FindAllNonBridgedDevicesOnLink(Ptr<Channel> ch) const;
 
   /**
    * \brief Decide whether or not a given net device is being bridged by a BridgeNetDevice.
@@ -864,7 +864,7 @@ private:
    * \param nd the NetDevice
    * \returns the BridgeNetDevice smart pointer or null if not found
    */
-  Ptr<BridgeNetDevice> NetDeviceIsBridged (Ptr<NetDevice> nd) const;
+  Ptr<BridgeNetDevice> NetDeviceIsBridged(Ptr<NetDevice> nd) const;
 
   typedef std::list<GlobalRoutingLSA*> ListOfLSAs_t; //!< container for the GlobalRoutingLSAs
   ListOfLSAs_t m_LSAs;                               //!< database of GlobalRoutingLSAs
@@ -888,7 +888,7 @@ private:
   /**
    * Clear the list of bridges visited on the link
    */
-  void ClearBridgesVisited (void) const;
+  void ClearBridgesVisited(void) const;
   /**
    * When recursively checking for devices on the link, check whether a
    * given device has already been visited.
@@ -896,17 +896,17 @@ private:
    * \param device the bridge device to check
    * \return true if bridge has already been visited
    */
-  bool BridgeHasAlreadyBeenVisited (Ptr<BridgeNetDevice> device) const;
+  bool BridgeHasAlreadyBeenVisited(Ptr<BridgeNetDevice> device) const;
   /**
    * When recursively checking for devices on the link, mark a given device
    * as having been visited.
    *
    * \param device the bridge device to mark
    */
-  void MarkBridgeAsVisited (Ptr<BridgeNetDevice> device) const;
+  void MarkBridgeAsVisited(Ptr<BridgeNetDevice> device) const;
 
   // inherited from Object
-  virtual void DoDispose (void);
+  virtual void DoDispose(void);
 };
 
 } // namespace ns3

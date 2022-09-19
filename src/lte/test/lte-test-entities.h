@@ -53,96 +53,96 @@ public:
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
-  LteTestRrc (void);
-  virtual ~LteTestRrc (void);
-  virtual void DoDispose (void);
+  LteTestRrc(void);
+  virtual ~LteTestRrc(void);
+  virtual void DoDispose(void);
 
   /**
    * \brief Set the PDCP SAP provider
    * \param s a pointer to the PDCP SAP provider
    */
-  void SetLtePdcpSapProvider (LtePdcpSapProvider* s);
+  void SetLtePdcpSapProvider(LtePdcpSapProvider* s);
   /**
    * \brief Get the PDCP SAP user
    * \return a pointer to the SAP user of the RLC
    */
-  LtePdcpSapUser* GetLtePdcpSapUser (void);
+  LtePdcpSapUser* GetLtePdcpSapUser(void);
 
   /// Start function
-  void Start ();
+  void Start();
   /// Stop function
-  void Stop ();
+  void Stop();
 
   /**
    * \brief Send data function
    * \param at the time to send
    * \param dataToSend the data to send
    */
-  void SendData (Time at, std::string dataToSend);
+  void SendData(Time at, std::string dataToSend);
   /**
    * \brief Get data received function
    * \returns the received data string
    */
-  std::string GetDataReceived (void);
+  std::string GetDataReceived(void);
 
   // Stats
   /**
    * \brief Get the transmit PDUs
    * \return the number of transmit PDUS
    */
-  uint32_t GetTxPdus (void);
+  uint32_t GetTxPdus(void);
   /**
    * \brief Get the transmit bytes
    * \return the number of bytes transmitted
    */
-  uint32_t GetTxBytes (void);
+  uint32_t GetTxBytes(void);
   /**
    * \brief Get the receive PDUs
    * \return the number of receive PDUS
    */
-  uint32_t GetRxPdus (void);
+  uint32_t GetRxPdus(void);
   /**
    * \brief Get the receive bytes
    * \return the number of bytes received
    */
-  uint32_t GetRxBytes (void);
+  uint32_t GetRxBytes(void);
 
   /**
    * \brief Get the last transmit time
    * \return the time of the last transmit
    */
-  Time GetTxLastTime (void);
+  Time GetTxLastTime(void);
   /**
    * \brief Get the last receive time
    * \return the time of the last receive
    */
-  Time GetRxLastTime (void);
+  Time GetRxLastTime(void);
 
   /**
    * \brief Set the arrival time
    * \param arrivalTime the arrival time
    */
-  void SetArrivalTime (Time arrivalTime);
+  void SetArrivalTime(Time arrivalTime);
   /**
    * \brief Set the PDU size
    * \param pduSize the PDU size
    */
-  void SetPduSize (uint32_t pduSize);
+  void SetPduSize(uint32_t pduSize);
 
   /**
    * \brief Set the device
    * \param device the device
    */
-  void SetDevice (Ptr<NetDevice> device);
+  void SetDevice(Ptr<NetDevice> device);
 
 private:
   /**
    * Interface forwarded by LtePdcpSapUser
    * \param params the LtePdcpSapUser::ReceivePdcpSduParameters
    */
-  virtual void DoReceivePdcpSdu (LtePdcpSapUser::ReceivePdcpSduParameters params);
+  virtual void DoReceivePdcpSdu(LtePdcpSapUser::ReceivePdcpSduParameters params);
 
   LtePdcpSapUser* m_pdcpSapUser;         ///< PDCP SAP user
   LtePdcpSapProvider* m_pdcpSapProvider; ///< PDCP SAP provider
@@ -181,44 +181,44 @@ public:
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
-  LteTestPdcp (void);
-  virtual ~LteTestPdcp (void);
-  virtual void DoDispose (void);
+  LteTestPdcp(void);
+  virtual ~LteTestPdcp(void);
+  virtual void DoDispose(void);
 
   /**
    * \brief Set the RLC SAP provider
    * \param s a pointer to the RLC SAP provider
    */
-  void SetLteRlcSapProvider (LteRlcSapProvider* s);
+  void SetLteRlcSapProvider(LteRlcSapProvider* s);
   /**
    * \brief Get the RLC SAP user
    * \return a pointer to the SAP user of the RLC
    */
-  LteRlcSapUser* GetLteRlcSapUser (void);
+  LteRlcSapUser* GetLteRlcSapUser(void);
 
   /// Start function
-  void Start ();
+  void Start();
 
   /**
    * \brief Send data function
    * \param time the time to send
    * \param dataToSend the data to send
    */
-  void SendData (Time time, std::string dataToSend);
+  void SendData(Time time, std::string dataToSend);
   /**
    * \brief Get data received function
    * \returns the received data string
    */
-  std::string GetDataReceived (void);
+  std::string GetDataReceived(void);
 
 private:
   /**
    * Interface forwarded by LteRlcSapUser
    * \param p the PDCP PDU packet received
    */
-  virtual void DoReceivePdcpPdu (Ptr<Packet> p);
+  virtual void DoReceivePdcpPdu(Ptr<Packet> p);
 
   LteRlcSapUser* m_rlcSapUser;         ///< RLC SAP user
   LteRlcSapProvider* m_rlcSapProvider; ///< RLC SAP provider
@@ -248,29 +248,29 @@ public:
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
-  LteTestMac (void);
-  virtual ~LteTestMac (void);
-  virtual void DoDispose (void);
+  LteTestMac(void);
+  virtual ~LteTestMac(void);
+  virtual void DoDispose(void);
 
   /**
    * \brief Set the device function
    * \param device the device
    */
-  void SetDevice (Ptr<NetDevice> device);
+  void SetDevice(Ptr<NetDevice> device);
 
   /**
    * \brief Send transmit opportunity function
    * \param time the time
    * \param bytes the number of bytes
    */
-  void SendTxOpportunity (Time time, uint32_t bytes);
+  void SendTxOpportunity(Time time, uint32_t bytes);
   /**
    * \brief Get data received function
    * \returns the received data string
    */
-  std::string GetDataReceived (void);
+  std::string GetDataReceived(void);
 
   /**
    * \brief the Receive function
@@ -280,36 +280,36 @@ public:
    * \param addr the address
    * \returns true if successful
    */
-  bool Receive (Ptr<NetDevice> nd, Ptr<const Packet> p, uint16_t protocol, const Address& addr);
+  bool Receive(Ptr<NetDevice> nd, Ptr<const Packet> p, uint16_t protocol, const Address& addr);
 
   /**
    * \brief Set the MAC SAP user
    * \param s a pointer to the MAC SAP user
    */
-  void SetLteMacSapUser (LteMacSapUser* s);
+  void SetLteMacSapUser(LteMacSapUser* s);
   /**
    * \brief Get the MAC SAP provider
    * \return a pointer to the SAP provider of the MAC
    */
-  LteMacSapProvider* GetLteMacSapProvider (void);
+  LteMacSapProvider* GetLteMacSapProvider(void);
 
   /**
    * \brief Set the other side of the MAC Loopback
    * \param s a pointer to the other side of the MAC loopback
    */
-  void SetLteMacLoopback (Ptr<LteTestMac> s);
+  void SetLteMacLoopback(Ptr<LteTestMac> s);
 
   /**
    * \brief Set PDCP header present function
    * \param present true iif PDCP header present
    */
-  void SetPdcpHeaderPresent (bool present);
+  void SetPdcpHeaderPresent(bool present);
 
   /**
    * \brief Set RLC header type
    * \param rlcHeaderType the RLC header type
    */
-  void SetRlcHeaderType (uint8_t rlcHeaderType);
+  void SetRlcHeaderType(uint8_t rlcHeaderType);
 
   /// RCL Header Type enumeration
   typedef enum
@@ -322,7 +322,7 @@ public:
    * Set transmit opportunity mode
    * \param mode the transmit opportunity mode
    */
-  void SetTxOpportunityMode (uint8_t mode);
+  void SetTxOpportunityMode(uint8_t mode);
 
   /// Transmit opportunity mode enumeration
   typedef enum
@@ -336,34 +336,34 @@ public:
    * Set transmit opportunity time
    * \param txOppTime the transmit opportunity time
    */
-  void SetTxOppTime (Time txOppTime);
+  void SetTxOppTime(Time txOppTime);
   /**
    * Set transmit opportunity time
    * \param txOppSize the transmit opportunity size
    */
-  void SetTxOppSize (uint32_t txOppSize);
+  void SetTxOppSize(uint32_t txOppSize);
 
   // Stats
   /**
    * \brief Get the transmit PDUs
    * \return the number of transmit PDUS
    */
-  uint32_t GetTxPdus (void);
+  uint32_t GetTxPdus(void);
   /**
    * \brief Get the transmit bytes
    * \return the number of bytes transmitted
    */
-  uint32_t GetTxBytes (void);
+  uint32_t GetTxBytes(void);
   /**
    * \brief Get the receive PDUs
    * \return the number of receive PDUS
    */
-  uint32_t GetRxPdus (void);
+  uint32_t GetRxPdus(void);
   /**
    * \brief Get the receive bytes
    * \return the number of bytes received
    */
-  uint32_t GetRxBytes (void);
+  uint32_t GetRxBytes(void);
 
 private:
   // forwarded from LteMacSapProvider
@@ -371,12 +371,12 @@ private:
    * Transmit PDU
    * \param params LteMacSapProvider::TransmitPduParameters
    */
-  void DoTransmitPdu (LteMacSapProvider::TransmitPduParameters params);
+  void DoTransmitPdu(LteMacSapProvider::TransmitPduParameters params);
   /**
    * Report buffer status function
    * \param params LteMacSapProvider::ReportBufferStatusParameters
    */
-  void DoReportBufferStatus (LteMacSapProvider::ReportBufferStatusParameters params);
+  void DoReportBufferStatus(LteMacSapProvider::ReportBufferStatusParameters params);
 
   LteMacSapProvider* m_macSapProvider; ///< MAC SAP provider
   LteMacSapUser* m_macSapUser;         ///< MAC SAP user
@@ -415,29 +415,29 @@ class EpcTestRrc : public Object
   friend class MemberEpcEnbS1SapUser<EpcTestRrc>;
 
 public:
-  EpcTestRrc ();
-  virtual ~EpcTestRrc ();
+  EpcTestRrc();
+  virtual ~EpcTestRrc();
 
   // inherited from Object
-  virtual void DoDispose (void);
+  virtual void DoDispose(void);
   /**
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
   /**
    * Set the S1 SAP Provider
    *
    * \param s the S1 SAP Provider
    */
-  void SetS1SapProvider (EpcEnbS1SapProvider* s);
+  void SetS1SapProvider(EpcEnbS1SapProvider* s);
 
   /**
    *
    * \return the S1 SAP user
    */
-  EpcEnbS1SapUser* GetS1SapUser ();
+  EpcEnbS1SapUser* GetS1SapUser();
 
 private:
   // S1 SAP methods
@@ -445,19 +445,18 @@ private:
    * Initial context setup request
    * \param params EpcEnbS1SapUser::InitialContextSetupRequestParameters
    */
-  void DoInitialContextSetupRequest (EpcEnbS1SapUser::InitialContextSetupRequestParameters params);
+  void DoInitialContextSetupRequest(EpcEnbS1SapUser::InitialContextSetupRequestParameters params);
   /**
    * Data radio bearer setup request
    * \param params EpcEnbS1SapUser::DataRadioBearerSetupRequestParameters
    */
-  void
-  DoDataRadioBearerSetupRequest (EpcEnbS1SapUser::DataRadioBearerSetupRequestParameters params);
+  void DoDataRadioBearerSetupRequest(EpcEnbS1SapUser::DataRadioBearerSetupRequestParameters params);
   /**
    * Path switch request acknowledge function
    * \param params EpcEnbS1SapUser::PathSwitchRequestAcknowledgeParameters
    */
-  void
-  DoPathSwitchRequestAcknowledge (EpcEnbS1SapUser::PathSwitchRequestAcknowledgeParameters params);
+  void DoPathSwitchRequestAcknowledge(
+      EpcEnbS1SapUser::PathSwitchRequestAcknowledgeParameters params);
 
   EpcEnbS1SapProvider* m_s1SapProvider; ///< S1 SAP provider
   EpcEnbS1SapUser* m_s1SapUser;         ///< S1 SAP user

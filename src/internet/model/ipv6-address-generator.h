@@ -72,8 +72,9 @@ public:
    * \param prefix The prefix of the base Ipv6Address
    * \param interfaceId The base interface ID used for initialization
    */
-  static void
-  Init (const Ipv6Address net, const Ipv6Prefix prefix, const Ipv6Address interfaceId = "::1");
+  static void Init(const Ipv6Address net,
+                   const Ipv6Prefix prefix,
+                   const Ipv6Address interfaceId = "::1");
 
   /**
    * \brief Get the next network according to the given Ipv6Prefix
@@ -87,7 +88,7 @@ public:
    * \param prefix The Ipv6Prefix used to set the next network
    * \returns the IPv6 address of the next network
    */
-  static Ipv6Address NextNetwork (const Ipv6Prefix prefix);
+  static Ipv6Address NextNetwork(const Ipv6Prefix prefix);
 
   /**
    * \brief Get the current network of the given Ipv6Prefix
@@ -98,7 +99,7 @@ public:
    * \param prefix The Ipv6Prefix for the current network
    * \returns the IPv6 address of the current network
    */
-  static Ipv6Address GetNetwork (const Ipv6Prefix prefix);
+  static Ipv6Address GetNetwork(const Ipv6Prefix prefix);
 
   /**
    * \brief Set the interfaceId for the given Ipv6Prefix
@@ -106,7 +107,7 @@ public:
    * \param interfaceId The interfaceId to set for the current Ipv6Prefix
    * \param prefix The Ipv6Prefix whose address is to be set
    */
-  static void InitAddress (const Ipv6Address interfaceId, const Ipv6Prefix prefix);
+  static void InitAddress(const Ipv6Address interfaceId, const Ipv6Prefix prefix);
 
   /**
    * \brief Allocate the next Ipv6Address for the configured network and prefix
@@ -117,7 +118,7 @@ public:
    * \param prefix The Ipv6Prefix for the current network
    * \returns the IPv6 address
    */
-  static Ipv6Address NextAddress (const Ipv6Prefix prefix);
+  static Ipv6Address NextAddress(const Ipv6Prefix prefix);
 
   /**
    * \brief Get the Ipv6Address that will be allocated upon NextAddress ()
@@ -128,12 +129,12 @@ public:
    * \param prefix The Ipv6Prefix for the current network
    * \returns the IPv6 address
    */
-  static Ipv6Address GetAddress (const Ipv6Prefix prefix);
+  static Ipv6Address GetAddress(const Ipv6Prefix prefix);
 
   /**
    * \brief Reset the networks and Ipv6Address to zero
    */
-  static void Reset (void);
+  static void Reset(void);
 
   /**
    * \brief Add the Ipv6Address to the list of IPv6 entries
@@ -145,7 +146,7 @@ public:
    * \param addr The Ipv6Address to be added to the list of Ipv6 entries
    * \returns true on success
    */
-  static bool AddAllocated (const Ipv6Address addr);
+  static bool AddAllocated(const Ipv6Address addr);
 
   /**
    * \brief Check the Ipv6Address allocation in the list of IPv6 entries
@@ -153,7 +154,7 @@ public:
    * \param addr The Ipv6Address to be checked in the list of Ipv4 entries
    * \returns true if the address is already allocated
    */
-  static bool IsAddressAllocated (const Ipv6Address addr);
+  static bool IsAddressAllocated(const Ipv6Address addr);
 
   /**
    * \brief Check if a network has already allocated addresses
@@ -162,12 +163,12 @@ public:
    * \param prefix The Ipv6 network prefix
    * \returns true if the network is already allocated
    */
-  static bool IsNetworkAllocated (const Ipv6Address addr, const Ipv6Prefix prefix);
+  static bool IsNetworkAllocated(const Ipv6Address addr, const Ipv6Prefix prefix);
 
   /**
    * \brief Used to turn off fatal errors and assertions, for testing
    */
-  static void TestMode (void);
+  static void TestMode(void);
 };
 
 } // namespace ns3

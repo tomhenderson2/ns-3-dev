@@ -57,11 +57,11 @@ public:
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId ();
+  static TypeId GetTypeId();
   /// C-tor create empty (without interfaces and protocols) mesh point
-  MeshPointDevice ();
+  MeshPointDevice();
   /// D-tor
-  virtual ~MeshPointDevice ();
+  virtual ~MeshPointDevice();
 
   /// \name Interfaces
   ///@{
@@ -71,20 +71,20 @@ public:
    *
    * \attention Only MeshPointDevice can have IP address, but not individual interfaces.
    */
-  void AddInterface (Ptr<NetDevice> port);
+  void AddInterface(Ptr<NetDevice> port);
   /**
    * \return number of interfaces
    */
-  uint32_t GetNInterfaces () const;
+  uint32_t GetNInterfaces() const;
   /**
    * \return interface device by its index (aka ID)
    * \param id is interface id, 0 <= id < GetNInterfaces
    */
-  Ptr<NetDevice> GetInterface (uint32_t id) const;
+  Ptr<NetDevice> GetInterface(uint32_t id) const;
   /**
    * \return vector of interfaces
    */
-  std::vector<Ptr<NetDevice>> GetInterfaces () const;
+  std::vector<Ptr<NetDevice>> GetInterfaces() const;
   ///@}
 
   /// \name Protocols
@@ -94,44 +94,44 @@ public:
    *
    * \param protocol the routing protocol
    */
-  void SetRoutingProtocol (Ptr<MeshL2RoutingProtocol> protocol);
+  void SetRoutingProtocol(Ptr<MeshL2RoutingProtocol> protocol);
   /**
    * Access current routing protocol
    *
    * \return the current routing protocol
    */
-  Ptr<MeshL2RoutingProtocol> GetRoutingProtocol () const;
+  Ptr<MeshL2RoutingProtocol> GetRoutingProtocol() const;
   ///@}
 
   // Inherited from NetDevice
-  virtual void SetIfIndex (const uint32_t index);
-  virtual uint32_t GetIfIndex () const;
-  virtual Ptr<Channel> GetChannel () const;
-  virtual Address GetAddress () const;
-  virtual void SetAddress (Address a);
-  virtual bool SetMtu (const uint16_t mtu);
-  virtual uint16_t GetMtu () const;
-  virtual bool IsLinkUp () const;
-  virtual void AddLinkChangeCallback (Callback<void> callback);
-  virtual bool IsBroadcast () const;
-  virtual Address GetBroadcast () const;
-  virtual bool IsMulticast () const;
-  virtual Address GetMulticast (Ipv4Address multicastGroup) const;
-  virtual bool IsPointToPoint () const;
-  virtual bool IsBridge () const;
-  virtual bool Send (Ptr<Packet> packet, const Address& dest, uint16_t protocolNumber);
-  virtual bool SendFrom (Ptr<Packet> packet,
-                         const Address& source,
-                         const Address& dest,
-                         uint16_t protocolNumber);
-  virtual Ptr<Node> GetNode () const;
-  virtual void SetNode (Ptr<Node> node);
-  virtual bool NeedsArp () const;
-  virtual void SetReceiveCallback (NetDevice::ReceiveCallback cb);
-  virtual void SetPromiscReceiveCallback (NetDevice::PromiscReceiveCallback cb);
-  virtual bool SupportsSendFrom () const;
-  virtual Address GetMulticast (Ipv6Address addr) const;
-  virtual void DoDispose ();
+  virtual void SetIfIndex(const uint32_t index);
+  virtual uint32_t GetIfIndex() const;
+  virtual Ptr<Channel> GetChannel() const;
+  virtual Address GetAddress() const;
+  virtual void SetAddress(Address a);
+  virtual bool SetMtu(const uint16_t mtu);
+  virtual uint16_t GetMtu() const;
+  virtual bool IsLinkUp() const;
+  virtual void AddLinkChangeCallback(Callback<void> callback);
+  virtual bool IsBroadcast() const;
+  virtual Address GetBroadcast() const;
+  virtual bool IsMulticast() const;
+  virtual Address GetMulticast(Ipv4Address multicastGroup) const;
+  virtual bool IsPointToPoint() const;
+  virtual bool IsBridge() const;
+  virtual bool Send(Ptr<Packet> packet, const Address& dest, uint16_t protocolNumber);
+  virtual bool SendFrom(Ptr<Packet> packet,
+                        const Address& source,
+                        const Address& dest,
+                        uint16_t protocolNumber);
+  virtual Ptr<Node> GetNode() const;
+  virtual void SetNode(Ptr<Node> node);
+  virtual bool NeedsArp() const;
+  virtual void SetReceiveCallback(NetDevice::ReceiveCallback cb);
+  virtual void SetPromiscReceiveCallback(NetDevice::PromiscReceiveCallback cb);
+  virtual bool SupportsSendFrom() const;
+  virtual Address GetMulticast(Ipv6Address addr) const;
+  virtual void DoDispose();
 
   /// \name Statistics
   ///@{
@@ -139,9 +139,9 @@ public:
    *  Print statistics counters
    *  \param os the output stream
    */
-  void Report (std::ostream& os) const;
+  void Report(std::ostream& os) const;
   /// Reset statistics counters
-  void ResetStats ();
+  void ResetStats();
   ///@}
 
   /**
@@ -152,7 +152,7 @@ public:
    * \param stream first stream index to use
    * \return the number of stream indices assigned by this model
    */
-  int64_t AssignStreams (int64_t stream);
+  int64_t AssignStreams(int64_t stream);
 
   /**
    * Return a (random) forwarding delay value from the random variable
@@ -160,7 +160,7 @@ public:
    *
    * \return A Time value from the ForwardingDelay random variable
    */
-  Time GetForwardingDelay () const;
+  Time GetForwardingDelay() const;
 
 private:
   /**
@@ -173,12 +173,12 @@ private:
    * \param destination the destination address
    * \param packetType the packet type
    */
-  void ReceiveFromDevice (Ptr<NetDevice> device,
-                          Ptr<const Packet> packet,
-                          uint16_t protocol,
-                          const Address& source,
-                          const Address& destination,
-                          PacketType packetType);
+  void ReceiveFromDevice(Ptr<NetDevice> device,
+                         Ptr<const Packet> packet,
+                         uint16_t protocol,
+                         const Address& source,
+                         const Address& destination,
+                         PacketType packetType);
   /**
    * Forward packet down to interfaces
    *
@@ -188,11 +188,11 @@ private:
    * \param src the source MAC address
    * \param dst the destination MAC address
    */
-  void Forward (Ptr<NetDevice> incomingPort,
-                Ptr<const Packet> packet,
-                uint16_t protocol,
-                const Mac48Address src,
-                const Mac48Address dst);
+  void Forward(Ptr<NetDevice> incomingPort,
+               Ptr<const Packet> packet,
+               uint16_t protocol,
+               const Mac48Address src,
+               const Mac48Address dst);
   /**
    * \brief Response callback for L2 routing protocol. This will be executed when routing
    * information is ready.
@@ -205,12 +205,12 @@ private:
    * \param iface       Interface to use (ID) for send (decided by routing protocol). All interfaces
    * will be used if outIface = 0xffffffff \todo diagnose routing errors
    */
-  void DoSend (bool success,
-               Ptr<Packet> packet,
-               Mac48Address src,
-               Mac48Address dst,
-               uint16_t protocol,
-               uint32_t iface);
+  void DoSend(bool success,
+              Ptr<Packet> packet,
+              Mac48Address src,
+              Mac48Address dst,
+              uint16_t protocol,
+              uint32_t iface);
 
 private:
   /// Receive action
@@ -243,7 +243,7 @@ private:
     uint32_t broadcastDataBytes; ///< broadcast data bytes
 
     /// constructor
-    Statistics ();
+    Statistics();
   };
 
   // Counters

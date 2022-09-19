@@ -66,20 +66,20 @@ public:
    * constructor
    *
    */
-  FfMacScheduler ();
+  FfMacScheduler();
   /**
    * destructor
    *
    */
-  virtual ~FfMacScheduler ();
+  virtual ~FfMacScheduler();
 
   // inherited from Object
-  virtual void DoDispose (void);
+  virtual void DoDispose(void);
   /**
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
   /**
    * set the user part of the FfMacCschedSap that this Scheduler will
@@ -87,7 +87,7 @@ public:
    *
    * \param s
    */
-  virtual void SetFfMacCschedSapUser (FfMacCschedSapUser* s) = 0;
+  virtual void SetFfMacCschedSapUser(FfMacCschedSapUser* s) = 0;
 
   /**
    *
@@ -96,19 +96,19 @@ public:
    *
    * \param s
    */
-  virtual void SetFfMacSchedSapUser (FfMacSchedSapUser* s) = 0;
+  virtual void SetFfMacSchedSapUser(FfMacSchedSapUser* s) = 0;
 
   /**
    *
    * \return the Provider part of the FfMacCschedSap provided by the Scheduler
    */
-  virtual FfMacCschedSapProvider* GetFfMacCschedSapProvider () = 0;
+  virtual FfMacCschedSapProvider* GetFfMacCschedSapProvider() = 0;
 
   /**
    *
    * \return the Provider part of the FfMacSchedSap provided by the Scheduler
    */
-  virtual FfMacSchedSapProvider* GetFfMacSchedSapProvider () = 0;
+  virtual FfMacSchedSapProvider* GetFfMacSchedSapProvider() = 0;
 
   // FFR SAPs
   /**
@@ -118,13 +118,13 @@ public:
    *
    * \param s
    */
-  virtual void SetLteFfrSapProvider (LteFfrSapProvider* s) = 0;
+  virtual void SetLteFfrSapProvider(LteFfrSapProvider* s) = 0;
 
   /**
    *
    * \return the User part of the LteFfrSap provided by the FfrAlgorithm
    */
-  virtual LteFfrSapUser* GetLteFfrSapUser () = 0;
+  virtual LteFfrSapUser* GetLteFfrSapUser() = 0;
 
 protected:
   UlCqiFilter_t m_ulCqiFilter; ///< UL CQI filter

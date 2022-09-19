@@ -36,25 +36,24 @@ const double TOLERANCE = 1e-13;
 class OneIntegerTestCase : public TestCase
 {
 public:
-  OneIntegerTestCase ();
-  virtual ~OneIntegerTestCase ();
+  OneIntegerTestCase();
+  virtual ~OneIntegerTestCase();
 
 private:
-  virtual void DoRun (void);
+  virtual void DoRun(void);
 };
 
-OneIntegerTestCase::OneIntegerTestCase ()
-    : TestCase ("Basic Statistical Functions using One Integer")
+OneIntegerTestCase::OneIntegerTestCase()
+    : TestCase("Basic Statistical Functions using One Integer")
 
 {
 }
 
-OneIntegerTestCase::~OneIntegerTestCase ()
+OneIntegerTestCase::~OneIntegerTestCase()
 {
 }
 
-void
-OneIntegerTestCase::DoRun (void)
+void OneIntegerTestCase::DoRun(void)
 {
   MinMaxAvgTotalCalculator<int> calculator;
 
@@ -72,34 +71,31 @@ OneIntegerTestCase::DoRun (void)
   int multiple = 5;
   int value;
   for (long i = 0; i < count; i++)
-    {
-      value = multiple * (i + 1);
+  {
+    value = multiple * (i + 1);
 
-      calculator.Update (value);
+    calculator.Update(value);
 
-      sum += value;
-      sqrSum += value * value;
-    }
+    sum += value;
+    sqrSum += value * value;
+  }
 
   // Calculate the expected values for the statistical functions.
   min = multiple;
   max = multiple * count;
   mean = sum / count;
   variance = 0;
-  stddev = std::sqrt (variance);
+  stddev = std::sqrt(variance);
 
   // Test the calculator.
-  NS_TEST_ASSERT_MSG_EQ_TOL (calculator.getCount (), count, TOLERANCE, "Count value wrong");
-  NS_TEST_ASSERT_MSG_EQ_TOL (calculator.getSum (), sum, TOLERANCE, "Sum value wrong");
-  NS_TEST_ASSERT_MSG_EQ_TOL (calculator.getMin (), min, TOLERANCE, "Min value wrong");
-  NS_TEST_ASSERT_MSG_EQ_TOL (calculator.getMax (), max, TOLERANCE, "Max value wrong");
-  NS_TEST_ASSERT_MSG_EQ_TOL (calculator.getMean (), mean, TOLERANCE, "Mean value wrong");
-  NS_TEST_ASSERT_MSG_EQ_TOL (calculator.getStddev (), stddev, TOLERANCE, "Stddev value wrong");
-  NS_TEST_ASSERT_MSG_EQ_TOL (calculator.getVariance (),
-                             variance,
-                             TOLERANCE,
-                             "Variance value wrong");
-  NS_TEST_ASSERT_MSG_EQ_TOL (calculator.getSqrSum (), sqrSum, TOLERANCE, "SqrSum value wrong");
+  NS_TEST_ASSERT_MSG_EQ_TOL(calculator.getCount(), count, TOLERANCE, "Count value wrong");
+  NS_TEST_ASSERT_MSG_EQ_TOL(calculator.getSum(), sum, TOLERANCE, "Sum value wrong");
+  NS_TEST_ASSERT_MSG_EQ_TOL(calculator.getMin(), min, TOLERANCE, "Min value wrong");
+  NS_TEST_ASSERT_MSG_EQ_TOL(calculator.getMax(), max, TOLERANCE, "Max value wrong");
+  NS_TEST_ASSERT_MSG_EQ_TOL(calculator.getMean(), mean, TOLERANCE, "Mean value wrong");
+  NS_TEST_ASSERT_MSG_EQ_TOL(calculator.getStddev(), stddev, TOLERANCE, "Stddev value wrong");
+  NS_TEST_ASSERT_MSG_EQ_TOL(calculator.getVariance(), variance, TOLERANCE, "Variance value wrong");
+  NS_TEST_ASSERT_MSG_EQ_TOL(calculator.getSqrSum(), sqrSum, TOLERANCE, "SqrSum value wrong");
 }
 
 /**
@@ -110,25 +106,24 @@ OneIntegerTestCase::DoRun (void)
 class FiveIntegersTestCase : public TestCase
 {
 public:
-  FiveIntegersTestCase ();
-  virtual ~FiveIntegersTestCase ();
+  FiveIntegersTestCase();
+  virtual ~FiveIntegersTestCase();
 
 private:
-  virtual void DoRun (void);
+  virtual void DoRun(void);
 };
 
-FiveIntegersTestCase::FiveIntegersTestCase ()
-    : TestCase ("Basic Statistical Functions using Five Integers")
+FiveIntegersTestCase::FiveIntegersTestCase()
+    : TestCase("Basic Statistical Functions using Five Integers")
 
 {
 }
 
-FiveIntegersTestCase::~FiveIntegersTestCase ()
+FiveIntegersTestCase::~FiveIntegersTestCase()
 {
 }
 
-void
-FiveIntegersTestCase::DoRun (void)
+void FiveIntegersTestCase::DoRun(void)
 {
   MinMaxAvgTotalCalculator<int> calculator;
 
@@ -146,34 +141,31 @@ FiveIntegersTestCase::DoRun (void)
   int multiple = 5;
   int value;
   for (long i = 0; i < count; i++)
-    {
-      value = multiple * (i + 1);
+  {
+    value = multiple * (i + 1);
 
-      calculator.Update (value);
+    calculator.Update(value);
 
-      sum += value;
-      sqrSum += value * value;
-    }
+    sum += value;
+    sqrSum += value * value;
+  }
 
   // Calculate the expected values for the statistical functions.
   min = multiple;
   max = multiple * count;
   mean = sum / count;
   variance = (count * sqrSum - sum * sum) / (count * (count - 1));
-  stddev = std::sqrt (variance);
+  stddev = std::sqrt(variance);
 
   // Test the calculator.
-  NS_TEST_ASSERT_MSG_EQ_TOL (calculator.getCount (), count, TOLERANCE, "Count value wrong");
-  NS_TEST_ASSERT_MSG_EQ_TOL (calculator.getSum (), sum, TOLERANCE, "Sum value wrong");
-  NS_TEST_ASSERT_MSG_EQ_TOL (calculator.getMin (), min, TOLERANCE, "Min value wrong");
-  NS_TEST_ASSERT_MSG_EQ_TOL (calculator.getMax (), max, TOLERANCE, "Max value wrong");
-  NS_TEST_ASSERT_MSG_EQ_TOL (calculator.getMean (), mean, TOLERANCE, "Mean value wrong");
-  NS_TEST_ASSERT_MSG_EQ_TOL (calculator.getStddev (), stddev, TOLERANCE, "Stddev value wrong");
-  NS_TEST_ASSERT_MSG_EQ_TOL (calculator.getVariance (),
-                             variance,
-                             TOLERANCE,
-                             "Variance value wrong");
-  NS_TEST_ASSERT_MSG_EQ_TOL (calculator.getSqrSum (), sqrSum, TOLERANCE, "SqrSum value wrong");
+  NS_TEST_ASSERT_MSG_EQ_TOL(calculator.getCount(), count, TOLERANCE, "Count value wrong");
+  NS_TEST_ASSERT_MSG_EQ_TOL(calculator.getSum(), sum, TOLERANCE, "Sum value wrong");
+  NS_TEST_ASSERT_MSG_EQ_TOL(calculator.getMin(), min, TOLERANCE, "Min value wrong");
+  NS_TEST_ASSERT_MSG_EQ_TOL(calculator.getMax(), max, TOLERANCE, "Max value wrong");
+  NS_TEST_ASSERT_MSG_EQ_TOL(calculator.getMean(), mean, TOLERANCE, "Mean value wrong");
+  NS_TEST_ASSERT_MSG_EQ_TOL(calculator.getStddev(), stddev, TOLERANCE, "Stddev value wrong");
+  NS_TEST_ASSERT_MSG_EQ_TOL(calculator.getVariance(), variance, TOLERANCE, "Variance value wrong");
+  NS_TEST_ASSERT_MSG_EQ_TOL(calculator.getSqrSum(), sqrSum, TOLERANCE, "SqrSum value wrong");
 }
 
 /**
@@ -184,25 +176,24 @@ FiveIntegersTestCase::DoRun (void)
 class FiveDoublesTestCase : public TestCase
 {
 public:
-  FiveDoublesTestCase ();
-  virtual ~FiveDoublesTestCase ();
+  FiveDoublesTestCase();
+  virtual ~FiveDoublesTestCase();
 
 private:
-  virtual void DoRun (void);
+  virtual void DoRun(void);
 };
 
-FiveDoublesTestCase::FiveDoublesTestCase ()
-    : TestCase ("Basic Statistical Functions using Five Double Values")
+FiveDoublesTestCase::FiveDoublesTestCase()
+    : TestCase("Basic Statistical Functions using Five Double Values")
 
 {
 }
 
-FiveDoublesTestCase::~FiveDoublesTestCase ()
+FiveDoublesTestCase::~FiveDoublesTestCase()
 {
 }
 
-void
-FiveDoublesTestCase::DoRun (void)
+void FiveDoublesTestCase::DoRun(void)
 {
   MinMaxAvgTotalCalculator<double> calculator;
 
@@ -220,34 +211,31 @@ FiveDoublesTestCase::DoRun (void)
   double multiple = 3.14;
   double value;
   for (long i = 0; i < count; i++)
-    {
-      value = multiple * (i + 1);
+  {
+    value = multiple * (i + 1);
 
-      calculator.Update (value);
+    calculator.Update(value);
 
-      sum += value;
-      sqrSum += value * value;
-    }
+    sum += value;
+    sqrSum += value * value;
+  }
 
   // Calculate the expected values for the statistical functions.
   min = multiple;
   max = multiple * count;
   mean = sum / count;
   variance = (count * sqrSum - sum * sum) / (count * (count - 1));
-  stddev = std::sqrt (variance);
+  stddev = std::sqrt(variance);
 
   // Test the calculator.
-  NS_TEST_ASSERT_MSG_EQ_TOL (calculator.getCount (), count, TOLERANCE, "Count value wrong");
-  NS_TEST_ASSERT_MSG_EQ_TOL (calculator.getSum (), sum, TOLERANCE, "Sum value wrong");
-  NS_TEST_ASSERT_MSG_EQ_TOL (calculator.getMin (), min, TOLERANCE, "Min value wrong");
-  NS_TEST_ASSERT_MSG_EQ_TOL (calculator.getMax (), max, TOLERANCE, "Max value wrong");
-  NS_TEST_ASSERT_MSG_EQ_TOL (calculator.getMean (), mean, TOLERANCE, "Mean value wrong");
-  NS_TEST_ASSERT_MSG_EQ_TOL (calculator.getStddev (), stddev, TOLERANCE, "Stddev value wrong");
-  NS_TEST_ASSERT_MSG_EQ_TOL (calculator.getVariance (),
-                             variance,
-                             TOLERANCE,
-                             "Variance value wrong");
-  NS_TEST_ASSERT_MSG_EQ_TOL (calculator.getSqrSum (), sqrSum, TOLERANCE, "SqrSum value wrong");
+  NS_TEST_ASSERT_MSG_EQ_TOL(calculator.getCount(), count, TOLERANCE, "Count value wrong");
+  NS_TEST_ASSERT_MSG_EQ_TOL(calculator.getSum(), sum, TOLERANCE, "Sum value wrong");
+  NS_TEST_ASSERT_MSG_EQ_TOL(calculator.getMin(), min, TOLERANCE, "Min value wrong");
+  NS_TEST_ASSERT_MSG_EQ_TOL(calculator.getMax(), max, TOLERANCE, "Max value wrong");
+  NS_TEST_ASSERT_MSG_EQ_TOL(calculator.getMean(), mean, TOLERANCE, "Mean value wrong");
+  NS_TEST_ASSERT_MSG_EQ_TOL(calculator.getStddev(), stddev, TOLERANCE, "Stddev value wrong");
+  NS_TEST_ASSERT_MSG_EQ_TOL(calculator.getVariance(), variance, TOLERANCE, "Variance value wrong");
+  NS_TEST_ASSERT_MSG_EQ_TOL(calculator.getSqrSum(), sqrSum, TOLERANCE, "SqrSum value wrong");
 }
 
 /**
@@ -258,15 +246,15 @@ FiveDoublesTestCase::DoRun (void)
 class BasicDataCalculatorsTestSuite : public TestSuite
 {
 public:
-  BasicDataCalculatorsTestSuite ();
+  BasicDataCalculatorsTestSuite();
 };
 
-BasicDataCalculatorsTestSuite::BasicDataCalculatorsTestSuite ()
-    : TestSuite ("basic-data-calculators", UNIT)
+BasicDataCalculatorsTestSuite::BasicDataCalculatorsTestSuite()
+    : TestSuite("basic-data-calculators", UNIT)
 {
-  AddTestCase (new OneIntegerTestCase, TestCase::QUICK);
-  AddTestCase (new FiveIntegersTestCase, TestCase::QUICK);
-  AddTestCase (new FiveDoublesTestCase, TestCase::QUICK);
+  AddTestCase(new OneIntegerTestCase, TestCase::QUICK);
+  AddTestCase(new FiveIntegersTestCase, TestCase::QUICK);
+  AddTestCase(new FiveDoublesTestCase, TestCase::QUICK);
 }
 
 /// Static variable for test initialization

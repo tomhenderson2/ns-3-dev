@@ -80,11 +80,11 @@ public:
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
-  BulkSendApplication ();
+  BulkSendApplication();
 
-  virtual ~BulkSendApplication ();
+  virtual ~BulkSendApplication();
 
   /**
    * \brief Set the upper bound for the total number of bytes to send.
@@ -99,40 +99,40 @@ public:
    *
    * \param maxBytes the upper bound of bytes to send
    */
-  void SetMaxBytes (uint64_t maxBytes);
+  void SetMaxBytes(uint64_t maxBytes);
 
   /**
    * \brief Get the socket this application is attached to.
    * \return pointer to associated socket
    */
-  Ptr<Socket> GetSocket (void) const;
+  Ptr<Socket> GetSocket(void) const;
 
 protected:
-  virtual void DoDispose (void);
+  virtual void DoDispose(void);
 
 private:
   // inherited from Application base class.
-  virtual void StartApplication (void); // Called at time specified by Start
-  virtual void StopApplication (void);  // Called at time specified by Stop
+  virtual void StartApplication(void); // Called at time specified by Start
+  virtual void StopApplication(void);  // Called at time specified by Stop
 
   /**
    * \brief Send data until the L4 transmission buffer is full.
    * \param from From address
    * \param to To address
    */
-  void SendData (const Address& from, const Address& to);
+  void SendData(const Address& from, const Address& to);
 
-  Ptr<Socket> m_socket;                  //!< Associated socket
-  Address m_peer;                        //!< Peer address
-  Address m_local;                       //!< Local address to bind to
-  bool m_connected;                      //!< True if connected
-  uint32_t m_sendSize;                   //!< Size of data to send each time
-  uint64_t m_maxBytes;                   //!< Limit total number of bytes sent
-  uint64_t m_totBytes;                   //!< Total bytes sent so far
-  TypeId m_tid;                          //!< The type of protocol to use.
-  uint32_t m_seq{ 0 };                   //!< Sequence
-  Ptr<Packet> m_unsentPacket;            //!< Variable to cache unsent packet
-  bool m_enableSeqTsSizeHeader{ false }; //!< Enable or disable the SeqTsSizeHeader
+  Ptr<Socket> m_socket;                //!< Associated socket
+  Address m_peer;                      //!< Peer address
+  Address m_local;                     //!< Local address to bind to
+  bool m_connected;                    //!< True if connected
+  uint32_t m_sendSize;                 //!< Size of data to send each time
+  uint64_t m_maxBytes;                 //!< Limit total number of bytes sent
+  uint64_t m_totBytes;                 //!< Total bytes sent so far
+  TypeId m_tid;                        //!< The type of protocol to use.
+  uint32_t m_seq{0};                   //!< Sequence
+  Ptr<Packet> m_unsentPacket;          //!< Variable to cache unsent packet
+  bool m_enableSeqTsSizeHeader{false}; //!< Enable or disable the SeqTsSizeHeader
 
   /// Traced Callback: sent packets
   TracedCallback<Ptr<const Packet>> m_txTrace;
@@ -147,12 +147,12 @@ private:
    * \brief Connection Succeeded (called by Socket through a callback)
    * \param socket the connected socket
    */
-  void ConnectionSucceeded (Ptr<Socket> socket);
+  void ConnectionSucceeded(Ptr<Socket> socket);
   /**
    * \brief Connection Failed (called by Socket through a callback)
    * \param socket the connected socket
    */
-  void ConnectionFailed (Ptr<Socket> socket);
+  void ConnectionFailed(Ptr<Socket> socket);
   /**
    * \brief Send more data as soon as some has been transmitted.
    *
@@ -161,7 +161,7 @@ private:
    * \param socket socket to use
    * \param unused actually unused
    */
-  void DataSend (Ptr<Socket> socket, uint32_t unused);
+  void DataSend(Ptr<Socket> socket, uint32_t unused);
 };
 
 } // namespace ns3

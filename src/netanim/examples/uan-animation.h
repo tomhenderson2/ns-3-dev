@@ -38,24 +38,24 @@ public:
    * Run function
    * \param uan the UAN helper
    */
-  void Run (UanHelper& uan);
+  void Run(UanHelper& uan);
   /**
    * Receive packet function
    * \param socket the socket to receive from
    */
-  void ReceivePacket (Ptr<Socket> socket);
+  void ReceivePacket(Ptr<Socket> socket);
   /**
    * Update positions function
    * \param nodes the collection of nodes
    */
-  void UpdatePositions (NodeContainer& nodes);
+  void UpdatePositions(NodeContainer& nodes);
   /// Reset data function
-  void ResetData ();
+  void ResetData();
   /**
    * Increment CW function
    * \param cw the CW
    */
-  void IncrementCw (uint32_t cw);
+  void IncrementCw(uint32_t cw);
   uint32_t m_numNodes;   ///< number of nodes
   uint32_t m_dataRate;   ///< data rate
   double m_depth;        ///< depth
@@ -73,7 +73,7 @@ public:
   std::vector<double> m_throughputs; ///< throughputs
 
   /// the experiment
-  NetAnimExperiment ();
+  NetAnimExperiment();
 };
 
 #endif /* UAN_CW_EXAMPLE_H */

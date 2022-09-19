@@ -58,7 +58,7 @@ public:
    * To change the channel type, loss model, or delay model, the Get/Set
    * Channel methods may be used.
    */
-  LrWpanHelper (void);
+  LrWpanHelper(void);
 
   /**
    * \brief Create a LrWpan helper in an empty state with either a
@@ -69,45 +69,45 @@ public:
    * A LogDistancePropagationLossModel and a
    * ConstantSpeedPropagationDelayModel are added to the channel.
    */
-  LrWpanHelper (bool useMultiModelSpectrumChannel);
+  LrWpanHelper(bool useMultiModelSpectrumChannel);
 
-  virtual ~LrWpanHelper (void);
+  virtual ~LrWpanHelper(void);
 
   // Delete copy constructor and assignment operator to avoid misuse
-  LrWpanHelper (const LrWpanHelper&) = delete;
-  LrWpanHelper& operator= (const LrWpanHelper&) = delete;
+  LrWpanHelper(const LrWpanHelper&) = delete;
+  LrWpanHelper& operator=(const LrWpanHelper&) = delete;
 
   /**
    * \brief Get the channel associated to this helper
    * \returns the channel
    */
-  Ptr<SpectrumChannel> GetChannel (void);
+  Ptr<SpectrumChannel> GetChannel(void);
 
   /**
    * \brief Set the channel associated to this helper
    * \param channel the channel
    */
-  void SetChannel (Ptr<SpectrumChannel> channel);
+  void SetChannel(Ptr<SpectrumChannel> channel);
 
   /**
    * \brief Set the channel associated to this helper
    * \param channelName the channel name
    */
-  void SetChannel (std::string channelName);
+  void SetChannel(std::string channelName);
 
   /**
    * \brief Add mobility model to a physical device
    * \param phy the physical device
    * \param m the mobility model
    */
-  void AddMobility (Ptr<LrWpanPhy> phy, Ptr<MobilityModel> m);
+  void AddMobility(Ptr<LrWpanPhy> phy, Ptr<MobilityModel> m);
 
   /**
    * \brief Install a LrWpanNetDevice and the associated structures (e.g., channel) in the nodes.
    * \param c a set of nodes
    * \returns A container holding the added net devices.
    */
-  NetDeviceContainer Install (NodeContainer c);
+  NetDeviceContainer Install(NodeContainer c);
 
   /**
    * \brief Associate the nodes to the same PAN
@@ -115,7 +115,7 @@ public:
    * \param c a set of nodes
    * \param panId the PAN Id
    */
-  void AssociateToPan (NetDeviceContainer c, uint16_t panId);
+  void AssociateToPan(NetDeviceContainer c, uint16_t panId);
 
   /**
    * \brief Associate the nodes to the same PAN and initiate beacon enabled mode.
@@ -128,30 +128,30 @@ public:
    * \param sfrmOrd indicates the length of the superframe.
    *                The value must be an int between 0 and 14 and less or equal to the bcnOrd
    */
-  void AssociateToBeaconPan (NetDeviceContainer c,
-                             uint16_t panId,
-                             Mac16Address coor,
-                             uint8_t bcnOrd,
-                             uint8_t sfrmOrd);
+  void AssociateToBeaconPan(NetDeviceContainer c,
+                            uint16_t panId,
+                            Mac16Address coor,
+                            uint8_t bcnOrd,
+                            uint8_t sfrmOrd);
 
   /**
    * Helper to enable all LrWpan log components with one statement
    */
-  void EnableLogComponents (void);
+  void EnableLogComponents(void);
 
   /**
    * \brief Transform the LrWpanPhyEnumeration enumeration into a printable string.
    * \param e the LrWpanPhyEnumeration
    * \return a string
    */
-  static std::string LrWpanPhyEnumerationPrinter (LrWpanPhyEnumeration e);
+  static std::string LrWpanPhyEnumerationPrinter(LrWpanPhyEnumeration e);
 
   /**
    * \brief Transform the LrWpanMacState enumeration into a printable string.
    * \param e the LrWpanMacState
    * \return a string
    */
-  static std::string LrWpanMacStatePrinter (LrWpanMacState e);
+  static std::string LrWpanMacStatePrinter(LrWpanMacState e);
 
   /**
    * Assign a fixed random variable stream number to the random variables
@@ -164,7 +164,7 @@ public:
    * \param stream first stream index to use
    * \return the number of stream indices assigned by this helper
    */
-  int64_t AssignStreams (NetDeviceContainer c, int64_t stream);
+  int64_t AssignStreams(NetDeviceContainer c, int64_t stream);
 
 private:
   /**
@@ -178,10 +178,10 @@ private:
    * \param promiscuous If true capture all possible packets available at the device.
    * \param explicitFilename Treat the prefix as an explicit filename if true
    */
-  virtual void EnablePcapInternal (std::string prefix,
-                                   Ptr<NetDevice> nd,
-                                   bool promiscuous,
-                                   bool explicitFilename);
+  virtual void EnablePcapInternal(std::string prefix,
+                                  Ptr<NetDevice> nd,
+                                  bool promiscuous,
+                                  bool explicitFilename);
 
   /**
    * \brief Enable ascii trace output on the indicated net device.
@@ -194,10 +194,10 @@ private:
    * \param nd Net device for which you want to enable tracing.
    * \param explicitFilename Treat the prefix as an explicit filename if true
    */
-  virtual void EnableAsciiInternal (Ptr<OutputStreamWrapper> stream,
-                                    std::string prefix,
-                                    Ptr<NetDevice> nd,
-                                    bool explicitFilename);
+  virtual void EnableAsciiInternal(Ptr<OutputStreamWrapper> stream,
+                                   std::string prefix,
+                                   Ptr<NetDevice> nd,
+                                   bool explicitFilename);
 
 private:
   Ptr<SpectrumChannel> m_channel; //!< channel to be used for the devices

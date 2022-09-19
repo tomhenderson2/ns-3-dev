@@ -46,7 +46,7 @@
 namespace ns3
 {
 
-NS_LOG_COMPONENT_DEFINE ("Hash-Fnv");
+NS_LOG_COMPONENT_DEFINE("Hash-Fnv");
 
 namespace Hash
 {
@@ -265,23 +265,23 @@ extern "C"
    * external functions  //PDB converted to forward declarations
    */
   /** \copydoc fnv_32a_buf() */
-  /* extern */ Fnv32_t fnv_32_buf (void* buf, size_t len, Fnv32_t hval);
+  /* extern */ Fnv32_t fnv_32_buf(void* buf, size_t len, Fnv32_t hval);
   /** \copydoc fnv_32a_str() */
-  /* extern */ Fnv32_t fnv_32_str (char* str, Fnv32_t hval);
+  /* extern */ Fnv32_t fnv_32_str(char* str, Fnv32_t hval);
 
   /* hash_32a.c */
-  /* extern */ Fnv32_t fnv_32a_buf (void* buf, size_t len, Fnv32_t hashval);
-  /* extern */ Fnv32_t fnv_32a_str (char* buf, Fnv32_t hashval);
+  /* extern */ Fnv32_t fnv_32a_buf(void* buf, size_t len, Fnv32_t hashval);
+  /* extern */ Fnv32_t fnv_32a_str(char* buf, Fnv32_t hashval);
 
   /* hash_64.c */
   /** \copydoc fnv_64a_buf() */
-  /* extern */ Fnv64_t fnv_64_buf (void* buf, size_t len, Fnv64_t hval);
+  /* extern */ Fnv64_t fnv_64_buf(void* buf, size_t len, Fnv64_t hval);
   /** \copydoc fnv_64a_str() */
-  /* extern */ Fnv64_t fnv_64_str (char* str, Fnv64_t hval);
+  /* extern */ Fnv64_t fnv_64_str(char* str, Fnv64_t hval);
 
   /* hash_64a.c */
-  /* extern */ Fnv64_t fnv_64a_buf (void* buf, size_t len, Fnv64_t hashval);
-  /* extern */ Fnv64_t fnv_64a_str (char* buf, Fnv64_t hashval);
+  /* extern */ Fnv64_t fnv_64a_buf(void* buf, size_t len, Fnv64_t hashval);
+  /* extern */ Fnv64_t fnv_64a_str(char* buf, Fnv64_t hashval);
 
   // PDB  test vector declarations deleted
 
@@ -368,8 +368,7 @@ extern "C"
    * \note To use the recommended 32 bit FNV-1a hash, use FNV1_32A_INIT as the
    * 	 hval arg on the first call to either fnv_32a_buf() or fnv_32a_str().
    */
-  Fnv32_t
-  fnv_32a_buf (void* buf, size_t len, Fnv32_t hval)
+  Fnv32_t fnv_32a_buf(void* buf, size_t len, Fnv32_t hval)
   {
     unsigned char* bp = (unsigned char*)buf; /* start of buffer */
     unsigned char* be = bp + len;            /* beyond end of buffer */
@@ -378,17 +377,17 @@ extern "C"
      * FNV-1a hash each octet in the buffer
      */
     while (bp < be)
-      {
-        /* xor the bottom with the current octet */
-        hval ^= (Fnv32_t)*bp++;
+    {
+      /* xor the bottom with the current octet */
+      hval ^= (Fnv32_t)*bp++;
 
-        /* multiply by the 32 bit FNV magic prime mod 2^32 */
+      /* multiply by the 32 bit FNV magic prime mod 2^32 */
 #if defined(NO_FNV_GCC_OPTIMIZATION)
-        hval *= FNV_32_PRIME;
+      hval *= FNV_32_PRIME;
 #else
-        hval += (hval << 1) + (hval << 4) + (hval << 7) + (hval << 8) + (hval << 24);
+      hval += (hval << 1) + (hval << 4) + (hval << 7) + (hval << 8) + (hval << 24);
 #endif
-      }
+    }
 
     /* return our new hash value */
     return hval;
@@ -406,8 +405,7 @@ extern "C"
    * \note To use the recommended 32 bit FNV-1a hash, use FNV1_32A_INIT as the
    *  	 hval arg on the first call to either fnv_32a_buf() or fnv_32a_str().
    */
-  Fnv32_t
-  fnv_32a_str (char* str, Fnv32_t hval)
+  Fnv32_t fnv_32a_str(char* str, Fnv32_t hval)
   {
     unsigned char* s = (unsigned char*)str; /* unsigned string */
 
@@ -415,17 +413,17 @@ extern "C"
      * FNV-1a hash each octet in the buffer
      */
     while (*s)
-      {
-        /* xor the bottom with the current octet */
-        hval ^= (Fnv32_t)*s++;
+    {
+      /* xor the bottom with the current octet */
+      hval ^= (Fnv32_t)*s++;
 
-        /* multiply by the 32 bit FNV magic prime mod 2^32 */
+      /* multiply by the 32 bit FNV magic prime mod 2^32 */
 #if defined(NO_FNV_GCC_OPTIMIZATION)
-        hval *= FNV_32_PRIME;
+      hval *= FNV_32_PRIME;
 #else
-        hval += (hval << 1) + (hval << 4) + (hval << 7) + (hval << 8) + (hval << 24);
+      hval += (hval << 1) + (hval << 4) + (hval << 7) + (hval << 8) + (hval << 24);
 #endif
-      }
+    }
 
     /* return our new hash value */
     return hval;
@@ -499,7 +497,7 @@ extern "C"
  * FNV-1a defines the initial basis to be non-zero
  */
 #if !defined(HAVE_64BIT_LONG_LONG)
-  const Fnv64_t fnv1a_64_init = { 0x84222325, 0xcbf29ce4 };
+  const Fnv64_t fnv1a_64_init = {0x84222325, 0xcbf29ce4};
 #endif /* ! HAVE_64BIT_LONG_LONG */
 
 /**
@@ -527,8 +525,7 @@ extern "C"
    * \note To use the recommended 64 bit FNV-1a hash, use FNV1A_64_INIT as the
    * 	 hval arg on the first call to either fnv_64a_buf() or fnv_64a_str().
    */
-  Fnv64_t
-  fnv_64a_buf (void* buf, size_t len, Fnv64_t hval)
+  Fnv64_t fnv_64a_buf(void* buf, size_t len, Fnv64_t hval)
   {
     unsigned char* bp = (unsigned char*)buf; /* start of buffer */
     unsigned char* be = bp + len;            /* beyond end of buffer */
@@ -538,17 +535,17 @@ extern "C"
      * FNV-1a hash each octet of the buffer
      */
     while (bp < be)
-      {
-        /* xor the bottom with the current octet */
-        hval ^= (Fnv64_t)*bp++;
+    {
+      /* xor the bottom with the current octet */
+      hval ^= (Fnv64_t)*bp++;
 
-        /* multiply by the 64 bit FNV magic prime mod 2^64 */
+      /* multiply by the 64 bit FNV magic prime mod 2^64 */
 #if defined(NO_FNV_GCC_OPTIMIZATION)
-        hval *= FNV_64_PRIME;
+      hval *= FNV_64_PRIME;
 #else  /* NO_FNV_GCC_OPTIMIZATION */
-        hval += (hval << 1) + (hval << 4) + (hval << 5) + (hval << 7) + (hval << 8) + (hval << 40);
+      hval += (hval << 1) + (hval << 4) + (hval << 5) + (hval << 7) + (hval << 8) + (hval << 40);
 #endif /* NO_FNV_GCC_OPTIMIZATION */
-      }
+    }
 
 #else /* HAVE_64BIT_LONG_LONG */
 
@@ -569,42 +566,42 @@ extern "C"
      * FNV-1a hash each octet of the buffer
      */
     while (bp < be)
-      {
-        /* xor the bottom with the current octet */
-        val[0] ^= (unsigned long)*bp++;
+    {
+      /* xor the bottom with the current octet */
+      val[0] ^= (unsigned long)*bp++;
 
-        /*
-         * multiply by the 64 bit FNV magic prime mod 2^64
-         *
-         * Using 0x100000001b3 we have the following digits base 2^16:
-         *
-         *	0x0	0x100	0x0	0x1b3
-         *
-         * which is the same as:
-         *
-         *	0x0	1<<FNV_64_PRIME_SHIFT	0x0	FNV_64_PRIME_LOW
-         */
-        /* multiply by the lowest order digit base 2^16 */
-        tmp[0] = val[0] * FNV_64_PRIME_LOW;
-        tmp[1] = val[1] * FNV_64_PRIME_LOW;
-        tmp[2] = val[2] * FNV_64_PRIME_LOW;
-        tmp[3] = val[3] * FNV_64_PRIME_LOW;
-        /* multiply by the other non-zero digit */
-        tmp[2] += val[0] << FNV_64_PRIME_SHIFT; /* tmp[2] += val[0] * 0x100 */
-        tmp[3] += val[1] << FNV_64_PRIME_SHIFT; /* tmp[3] += val[1] * 0x100 */
-        /* propagate carries */
-        tmp[1] += (tmp[0] >> 16);
-        val[0] = tmp[0] & 0xffff;
-        tmp[2] += (tmp[1] >> 16);
-        val[1] = tmp[1] & 0xffff;
-        val[3] = tmp[3] + (tmp[2] >> 16);
-        val[2] = tmp[2] & 0xffff;
-        /*
-         * Doing a val[3] &= 0xffff; is not really needed since it simply
-         * removes multiples of 2^64.  We can discard these excess bits
-         * outside of the loop when we convert to Fnv64_t.
-         */
-      }
+      /*
+       * multiply by the 64 bit FNV magic prime mod 2^64
+       *
+       * Using 0x100000001b3 we have the following digits base 2^16:
+       *
+       *	0x0	0x100	0x0	0x1b3
+       *
+       * which is the same as:
+       *
+       *	0x0	1<<FNV_64_PRIME_SHIFT	0x0	FNV_64_PRIME_LOW
+       */
+      /* multiply by the lowest order digit base 2^16 */
+      tmp[0] = val[0] * FNV_64_PRIME_LOW;
+      tmp[1] = val[1] * FNV_64_PRIME_LOW;
+      tmp[2] = val[2] * FNV_64_PRIME_LOW;
+      tmp[3] = val[3] * FNV_64_PRIME_LOW;
+      /* multiply by the other non-zero digit */
+      tmp[2] += val[0] << FNV_64_PRIME_SHIFT; /* tmp[2] += val[0] * 0x100 */
+      tmp[3] += val[1] << FNV_64_PRIME_SHIFT; /* tmp[3] += val[1] * 0x100 */
+      /* propagate carries */
+      tmp[1] += (tmp[0] >> 16);
+      val[0] = tmp[0] & 0xffff;
+      tmp[2] += (tmp[1] >> 16);
+      val[1] = tmp[1] & 0xffff;
+      val[3] = tmp[3] + (tmp[2] >> 16);
+      val[2] = tmp[2] & 0xffff;
+      /*
+       * Doing a val[3] &= 0xffff; is not really needed since it simply
+       * removes multiples of 2^64.  We can discard these excess bits
+       * outside of the loop when we convert to Fnv64_t.
+       */
+    }
 
     /*
      * Convert base 2^16 array back into an Fnv64_t
@@ -630,8 +627,7 @@ extern "C"
    * \note To use the recommended 64 bit FNV-1a hash, use FNV1A_64_INIT as the
    * 	 hval arg on the first call to either fnv_64a_buf() or fnv_64a_str().
    */
-  Fnv64_t
-  fnv_64a_str (char* str, Fnv64_t hval)
+  Fnv64_t fnv_64a_str(char* str, Fnv64_t hval)
   {
     unsigned char* s = (unsigned char*)str; /* unsigned string */
 
@@ -641,17 +637,17 @@ extern "C"
      * FNV-1a hash each octet of the string
      */
     while (*s)
-      {
-        /* xor the bottom with the current octet */
-        hval ^= (Fnv64_t)*s++;
+    {
+      /* xor the bottom with the current octet */
+      hval ^= (Fnv64_t)*s++;
 
-        /* multiply by the 64 bit FNV magic prime mod 2^64 */
+      /* multiply by the 64 bit FNV magic prime mod 2^64 */
 #if defined(NO_FNV_GCC_OPTIMIZATION)
-        hval *= FNV_64_PRIME;
+      hval *= FNV_64_PRIME;
 #else  /* NO_FNV_GCC_OPTIMIZATION */
-        hval += (hval << 1) + (hval << 4) + (hval << 5) + (hval << 7) + (hval << 8) + (hval << 40);
+      hval += (hval << 1) + (hval << 4) + (hval << 5) + (hval << 7) + (hval << 8) + (hval << 40);
 #endif /* NO_FNV_GCC_OPTIMIZATION */
-      }
+    }
 
 #else /* !HAVE_64BIT_LONG_LONG */
 
@@ -672,42 +668,42 @@ extern "C"
      * FNV-1a hash each octet of the string
      */
     while (*s)
-      {
-        /* xor the bottom with the current octet */
+    {
+      /* xor the bottom with the current octet */
 
-        /*
-         * multiply by the 64 bit FNV magic prime mod 2^64
-         *
-         * Using 1099511628211, we have the following digits base 2^16:
-         *
-         *	0x0	0x100	0x0	0x1b3
-         *
-         * which is the same as:
-         *
-         *	0x0	1<<FNV_64_PRIME_SHIFT	0x0	FNV_64_PRIME_LOW
-         */
-        /* multiply by the lowest order digit base 2^16 */
-        tmp[0] = val[0] * FNV_64_PRIME_LOW;
-        tmp[1] = val[1] * FNV_64_PRIME_LOW;
-        tmp[2] = val[2] * FNV_64_PRIME_LOW;
-        tmp[3] = val[3] * FNV_64_PRIME_LOW;
-        /* multiply by the other non-zero digit */
-        tmp[2] += val[0] << FNV_64_PRIME_SHIFT; /* tmp[2] += val[0] * 0x100 */
-        tmp[3] += val[1] << FNV_64_PRIME_SHIFT; /* tmp[3] += val[1] * 0x100 */
-        /* propagate carries */
-        tmp[1] += (tmp[0] >> 16);
-        val[0] = tmp[0] & 0xffff;
-        tmp[2] += (tmp[1] >> 16);
-        val[1] = tmp[1] & 0xffff;
-        val[3] = tmp[3] + (tmp[2] >> 16);
-        val[2] = tmp[2] & 0xffff;
-        /*
-         * Doing a val[3] &= 0xffff; is not really needed since it simply
-         * removes multiples of 2^64.  We can discard these excess bits
-         * outside of the loop when we convert to Fnv64_t.
-         */
-        val[0] ^= (unsigned long)(*s++);
-      }
+      /*
+       * multiply by the 64 bit FNV magic prime mod 2^64
+       *
+       * Using 1099511628211, we have the following digits base 2^16:
+       *
+       *	0x0	0x100	0x0	0x1b3
+       *
+       * which is the same as:
+       *
+       *	0x0	1<<FNV_64_PRIME_SHIFT	0x0	FNV_64_PRIME_LOW
+       */
+      /* multiply by the lowest order digit base 2^16 */
+      tmp[0] = val[0] * FNV_64_PRIME_LOW;
+      tmp[1] = val[1] * FNV_64_PRIME_LOW;
+      tmp[2] = val[2] * FNV_64_PRIME_LOW;
+      tmp[3] = val[3] * FNV_64_PRIME_LOW;
+      /* multiply by the other non-zero digit */
+      tmp[2] += val[0] << FNV_64_PRIME_SHIFT; /* tmp[2] += val[0] * 0x100 */
+      tmp[3] += val[1] << FNV_64_PRIME_SHIFT; /* tmp[3] += val[1] * 0x100 */
+      /* propagate carries */
+      tmp[1] += (tmp[0] >> 16);
+      val[0] = tmp[0] & 0xffff;
+      tmp[2] += (tmp[1] >> 16);
+      val[1] = tmp[1] & 0xffff;
+      val[3] = tmp[3] + (tmp[2] >> 16);
+      val[2] = tmp[2] & 0xffff;
+      /*
+       * Doing a val[3] &= 0xffff; is not really needed since it simply
+       * removes multiples of 2^64.  We can discard these excess bits
+       * outside of the loop when we convert to Fnv64_t.
+       */
+      val[0] ^= (unsigned long)(*s++);
+    }
 
     /*
      * Convert base 2^16 array back into an Fnv64_t
@@ -731,27 +727,24 @@ extern "C"
 
 } // namespace Fnv1aImplementation
 
-Fnv1a::Fnv1a ()
+Fnv1a::Fnv1a()
 {
-  clear ();
+  clear();
 }
 
-uint32_t
-Fnv1a::GetHash32 (const char* buffer, const std::size_t size)
+uint32_t Fnv1a::GetHash32(const char* buffer, const std::size_t size)
 {
-  m_hash32 = Fnv1aImplementation::fnv_32a_buf ((void*)buffer, size, m_hash32);
+  m_hash32 = Fnv1aImplementation::fnv_32a_buf((void*)buffer, size, m_hash32);
   return m_hash32;
 }
 
-uint64_t
-Fnv1a::GetHash64 (const char* buffer, const std::size_t size)
+uint64_t Fnv1a::GetHash64(const char* buffer, const std::size_t size)
 {
-  m_hash64 = Fnv1aImplementation::fnv_64a_buf ((void*)buffer, size, m_hash64);
+  m_hash64 = Fnv1aImplementation::fnv_64a_buf((void*)buffer, size, m_hash64);
   return m_hash64;
 }
 
-void
-Fnv1a::clear (void)
+void Fnv1a::clear(void)
 {
   m_hash32 = FNV1_32A_INIT;
   m_hash64 = FNV1A_64_INIT;

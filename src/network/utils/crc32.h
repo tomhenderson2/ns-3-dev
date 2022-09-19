@@ -32,7 +32,7 @@ namespace ns3
  * \returns the computed crc-32.
  *
  */
-uint32_t CRC32Calculate (const uint8_t* data, int length);
+uint32_t CRC32Calculate(const uint8_t* data, int length);
 
 } // namespace ns3
 

@@ -33,132 +33,119 @@
 namespace ns3
 {
 
-std::string
-Version::VersionTag (void)
+std::string Version::VersionTag(void)
 {
   return NS3_VERSION_TAG;
 }
 
-std::string
-Version::ClosestAncestorTag (void)
+std::string Version::ClosestAncestorTag(void)
 {
   return NS3_VERSION_CLOSEST_TAG;
 }
 
-uint32_t
-Version::Major (void)
+uint32_t Version::Major(void)
 {
   return NS3_VERSION_MAJOR;
 }
 
-uint32_t
-Version::Minor (void)
+uint32_t Version::Minor(void)
 {
   return NS3_VERSION_MINOR;
 }
 
-uint32_t
-Version::Patch (void)
+uint32_t Version::Patch(void)
 {
   return NS3_VERSION_PATCH;
 }
 
-std::string
-Version::ReleaseCandidate (void)
+std::string Version::ReleaseCandidate(void)
 {
-  return std::string{ NS3_VERSION_RELEASE_CANDIDATE };
+  return std::string{NS3_VERSION_RELEASE_CANDIDATE};
 }
 
-uint32_t
-Version::TagDistance (void)
+uint32_t Version::TagDistance(void)
 {
   return NS3_VERSION_TAG_DISTANCE;
 }
 
-bool
-Version::DirtyWorkingTree (void)
+bool Version::DirtyWorkingTree(void)
 {
-  return static_cast<bool> (NS3_VERSION_DIRTY_FLAG);
+  return static_cast<bool>(NS3_VERSION_DIRTY_FLAG);
 }
 
-std::string
-Version::CommitHash (void)
+std::string Version::CommitHash(void)
 {
-  return std::string{ NS3_VERSION_COMMIT_HASH };
+  return std::string{NS3_VERSION_COMMIT_HASH};
 }
 
-std::string
-Version::BuildProfile (void)
+std::string Version::BuildProfile(void)
 {
-  return std::string{ NS3_VERSION_BUILD_PROFILE };
+  return std::string{NS3_VERSION_BUILD_PROFILE};
 }
 
-std::string
-Version::ShortVersion (void)
+std::string Version::ShortVersion(void)
 {
   std::ostringstream ostream;
-  ostream << VersionTag ();
+  ostream << VersionTag();
 
-  auto ancestorTag = ClosestAncestorTag ();
-  if ((!ancestorTag.empty () && (ancestorTag != VersionTag ())) || TagDistance () > 0)
-    {
-      ostream << "+";
-    }
-  if (DirtyWorkingTree ())
-    {
-      ostream << "*";
-    }
+  auto ancestorTag = ClosestAncestorTag();
+  if ((!ancestorTag.empty() && (ancestorTag != VersionTag())) || TagDistance() > 0)
+  {
+    ostream << "+";
+  }
+  if (DirtyWorkingTree())
+  {
+    ostream << "*";
+  }
 
-  return ostream.str ();
+  return ostream.str();
 }
 
-std::string
-Version::BuildSummary (void)
+std::string Version::BuildSummary(void)
 {
   std::ostringstream ostream;
-  ostream << ClosestAncestorTag ();
+  ostream << ClosestAncestorTag();
 
-  if (TagDistance () > 0)
-    {
-      ostream << "+";
-    }
-  if (DirtyWorkingTree ())
-    {
-      ostream << "*";
-    }
+  if (TagDistance() > 0)
+  {
+    ostream << "+";
+  }
+  if (DirtyWorkingTree())
+  {
+    ostream << "*";
+  }
 
-  return ostream.str ();
+  return ostream.str();
 }
 
-std::string
-Version::LongVersion (void)
+std::string Version::LongVersion(void)
 {
   std::ostringstream ostream;
-  ostream << VersionTag ();
+  ostream << VersionTag();
 
-  auto ancestorTag = ClosestAncestorTag ();
-  if (!ancestorTag.empty () && (ancestorTag != VersionTag ()))
-    {
-      ostream << '+' << ancestorTag;
-    }
+  auto ancestorTag = ClosestAncestorTag();
+  if (!ancestorTag.empty() && (ancestorTag != VersionTag()))
+  {
+    ostream << '+' << ancestorTag;
+  }
 
-  auto tagDistance = TagDistance ();
+  auto tagDistance = TagDistance();
 
   if (tagDistance > 0)
-    {
-      ostream << '+' << tagDistance;
-    }
+  {
+    ostream << '+' << tagDistance;
+  }
 
-  ostream << '@' << CommitHash ();
+  ostream << '@' << CommitHash();
 
-  if (DirtyWorkingTree ())
-    {
-      ostream << "-dirty";
-    }
+  if (DirtyWorkingTree())
+  {
+    ostream << "-dirty";
+  }
 
-  ostream << '-' << BuildProfile ();
+  ostream << '-' << BuildProfile();
 
-  return ostream.str ();
+  return ostream.str();
 }
 
 } // namespace ns3

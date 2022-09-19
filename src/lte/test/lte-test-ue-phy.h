@@ -41,54 +41,54 @@ public:
   /**
    * @warning the default constructor should not be used
    */
-  LteTestUePhy ();
+  LteTestUePhy();
 
   /**
    * \param dlPhy the downlink LteSpectrumPhy instance
    * \param ulPhy the uplink LteSpectrumPhy instance
    */
-  LteTestUePhy (Ptr<LteSpectrumPhy> dlPhy, Ptr<LteSpectrumPhy> ulPhy);
+  LteTestUePhy(Ptr<LteSpectrumPhy> dlPhy, Ptr<LteSpectrumPhy> ulPhy);
 
-  virtual ~LteTestUePhy ();
+  virtual ~LteTestUePhy();
 
-  virtual void DoDispose ();
+  virtual void DoDispose();
   /**
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
   /**
    * \brief Queue the MAC PDU to be sent
    * \param p the MAC PDU to sent
    */
-  virtual void DoSendMacPdu (Ptr<Packet> p);
+  virtual void DoSendMacPdu(Ptr<Packet> p);
 
   /**
    * \brief Create the PSD for the TX
    * \return the pointer to the PSD
    */
-  virtual Ptr<SpectrumValue> CreateTxPowerSpectralDensity ();
+  virtual Ptr<SpectrumValue> CreateTxPowerSpectralDensity();
 
-  virtual void GenerateCtrlCqiReport (const SpectrumValue& sinr);
+  virtual void GenerateCtrlCqiReport(const SpectrumValue& sinr);
 
-  virtual void GenerateDataCqiReport (const SpectrumValue& sinr);
+  virtual void GenerateDataCqiReport(const SpectrumValue& sinr);
 
-  virtual void ReportInterference (const SpectrumValue& interf);
+  virtual void ReportInterference(const SpectrumValue& interf);
 
-  virtual void ReportRsReceivedPower (const SpectrumValue& power);
+  virtual void ReportRsReceivedPower(const SpectrumValue& power);
 
   /**
    * \brief Reeive LTE Control Message
    * \param msg the control message
    */
-  virtual void ReceiveLteControlMessage (Ptr<LteControlMessage> msg);
+  virtual void ReceiveLteControlMessage(Ptr<LteControlMessage> msg);
 
   /**
    * \brief Get the SINR
    * \return the SINR
    */
-  SpectrumValue GetSinr ();
+  SpectrumValue GetSinr();
 
 private:
   SpectrumValue m_sinr; ///< the SINR

@@ -23,41 +23,36 @@
 namespace ns3
 {
 
-FileConfig::~FileConfig ()
+FileConfig::~FileConfig()
 {
 }
 
-void
-FileConfig::SetSaveDeprecated (bool saveDeprecated)
+void FileConfig::SetSaveDeprecated(bool saveDeprecated)
 {
   m_saveDeprecated = saveDeprecated;
 }
 
-NoneFileConfig::NoneFileConfig ()
+NoneFileConfig::NoneFileConfig()
 {
 }
 
-NoneFileConfig::~NoneFileConfig ()
+NoneFileConfig::~NoneFileConfig()
 {
 }
 
-void
-NoneFileConfig::SetFilename (std::string filename)
+void NoneFileConfig::SetFilename(std::string filename)
 {
 }
 
-void
-NoneFileConfig::Default (void)
+void NoneFileConfig::Default(void)
 {
 }
 
-void
-NoneFileConfig::Global (void)
+void NoneFileConfig::Global(void)
 {
 }
 
-void
-NoneFileConfig::Attributes (void)
+void NoneFileConfig::Attributes(void)
 {
 }
 

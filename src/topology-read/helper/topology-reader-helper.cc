@@ -36,55 +36,52 @@
 namespace ns3
 {
 
-NS_LOG_COMPONENT_DEFINE ("TopologyReaderHelper");
+NS_LOG_COMPONENT_DEFINE("TopologyReaderHelper");
 
-TopologyReaderHelper::TopologyReaderHelper ()
+TopologyReaderHelper::TopologyReaderHelper()
 {
   m_inputModel = 0;
 }
 
-void
-TopologyReaderHelper::SetFileName (const std::string fileName)
+void TopologyReaderHelper::SetFileName(const std::string fileName)
 {
   m_fileName = fileName;
 }
 
-void
-TopologyReaderHelper::SetFileType (const std::string fileType)
+void TopologyReaderHelper::SetFileType(const std::string fileType)
 {
   m_fileType = fileType;
 }
 
-Ptr<TopologyReader>
-TopologyReaderHelper::GetTopologyReader ()
+Ptr<TopologyReader> TopologyReaderHelper::GetTopologyReader()
 {
   if (!m_inputModel)
+  {
+    NS_ASSERT_MSG(!m_fileType.empty(), "Missing File Type");
+    NS_ASSERT_MSG(!m_fileName.empty(), "Missing File Name");
+
+    if (m_fileType == "Orbis")
     {
-      NS_ASSERT_MSG (!m_fileType.empty (), "Missing File Type");
-      NS_ASSERT_MSG (!m_fileName.empty (), "Missing File Name");
-
-      if (m_fileType == "Orbis")
-        {
-          NS_LOG_INFO ("Creating Orbis formatted data input.");
-          m_inputModel = CreateObject<OrbisTopologyReader> ();
-        }
-      else if (m_fileType == "Inet")
-        {
-          NS_LOG_INFO ("Creating Inet formatted data input.");
-          m_inputModel = CreateObject<InetTopologyReader> ();
-        }
-      else if (m_fileType == "Rocketfuel")
-        {
-          NS_LOG_INFO ("Creating Rocketfuel formatted data input.");
-          m_inputModel = CreateObject<RocketfuelTopologyReader> ();
-        }
-      else
-        {
-          NS_ASSERT_MSG (false, "Wrong (unknown) File Type");
-        }
-
-      m_inputModel->SetFileName (m_fileName);
+      NS_LOG_INFO("Creating Orbis formatted data input.");
+      m_inputModel = CreateObject<OrbisTopologyReader>();
     }
+    else if (m_fileType == "Inet")
+    {
+      NS_LOG_INFO("Creating Inet formatted data input.");
+      m_inputModel = CreateObject<InetTopologyReader>();
+    }
+    else if (m_fileType == "Rocketfuel")
+    {
+      NS_LOG_INFO("Creating Rocketfuel formatted data input.");
+      m_inputModel = CreateObject<RocketfuelTopologyReader>();
+    }
+    else
+    {
+      NS_ASSERT_MSG(false, "Wrong (unknown) File Type");
+    }
+
+    m_inputModel->SetFileName(m_fileName);
+  }
   return m_inputModel;
 }
 

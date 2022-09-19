@@ -46,12 +46,12 @@ namespace dot11s
 class AirtimeLinkMetricCalculator : public Object
 {
 public:
-  AirtimeLinkMetricCalculator ();
+  AirtimeLinkMetricCalculator();
   /**
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId ();
+  static TypeId GetTypeId();
   /**
    * Airtime link metric is defined in Section 13.9 of IEEE 802.11-2012 as:
    *
@@ -68,19 +68,19 @@ public:
    * \param mac The MAC layer
    * \returns the calculated metric in units of 0.01 TU
    */
-  uint32_t CalculateMetric (Mac48Address peerAddress, Ptr<MeshWifiInterfaceMac> mac);
+  uint32_t CalculateMetric(Mac48Address peerAddress, Ptr<MeshWifiInterfaceMac> mac);
 
 private:
   /**
    * Set number of bytes in test frame (a constant 1024 in the standard)
    * \param testLength the test length in bits
    */
-  void SetTestLength (uint16_t testLength);
+  void SetTestLength(uint16_t testLength);
   /**
    * Set header TID from the Dot11MetricTid attribute
    * \param tid the header TID to use to calculate data rate
    */
-  void SetHeaderTid (uint8_t tid);
+  void SetHeaderTid(uint8_t tid);
 
   Ptr<Packet> m_testFrame;    ///< test frame
   WifiMacHeader m_testHeader; ///< test header

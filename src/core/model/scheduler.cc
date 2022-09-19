@@ -32,19 +32,18 @@
 namespace ns3
 {
 
-NS_LOG_COMPONENT_DEFINE ("Scheduler");
+NS_LOG_COMPONENT_DEFINE("Scheduler");
 
-NS_OBJECT_ENSURE_REGISTERED (Scheduler);
+NS_OBJECT_ENSURE_REGISTERED(Scheduler);
 
-Scheduler::~Scheduler ()
+Scheduler::~Scheduler()
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
 }
 
-TypeId
-Scheduler::GetTypeId (void)
+TypeId Scheduler::GetTypeId(void)
 {
-  static TypeId tid = TypeId ("ns3::Scheduler").SetParent<Object> ().SetGroupName ("Core");
+  static TypeId tid = TypeId("ns3::Scheduler").SetParent<Object>().SetGroupName("Core");
   return tid;
 }
 

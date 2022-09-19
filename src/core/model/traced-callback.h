@@ -55,13 +55,13 @@ class TracedCallback
 {
 public:
   /** Constructor. */
-  TracedCallback ();
+  TracedCallback();
   /**
    * Append a Callback to the chain (without a context).
    *
    * \param [in] callback Callback to add to chain.
    */
-  void ConnectWithoutContext (const CallbackBase& callback);
+  void ConnectWithoutContext(const CallbackBase& callback);
   /**
    * Append a Callback to the chain with a context.
    *
@@ -71,31 +71,31 @@ public:
    * \param [in] callback Callback to add to chain.
    * \param [in] path Context string to provide when invoking the Callback.
    */
-  void Connect (const CallbackBase& callback, std::string path);
+  void Connect(const CallbackBase& callback, std::string path);
   /**
    * Remove from the chain a Callback which was connected without a context.
    *
    * \param [in] callback Callback to remove from the chain.
    */
-  void DisconnectWithoutContext (const CallbackBase& callback);
+  void DisconnectWithoutContext(const CallbackBase& callback);
   /**
    * Remove from the chain a Callback which was connected with a context.
    *
    * \param [in] callback Callback to remove from the chain.
    * \param [in] path Context path which was used to connect the Callback.
    */
-  void Disconnect (const CallbackBase& callback, std::string path);
+  void Disconnect(const CallbackBase& callback, std::string path);
   /**
    * \brief Functor which invokes the chain of Callbacks.
    * \tparam Ts \deduced Types of the functor arguments.
    * \param [in] args The arguments to the functor
    */
-  void operator() (Ts... args) const;
+  void operator()(Ts... args) const;
   /**
    * \brief Checks if the Callbacks list is empty.
    * \return true if the Callbacks list is empty.
    */
-  bool IsEmpty () const;
+  bool IsEmpty() const;
 
   /**
    *  TracedCallback signature for POD.
@@ -105,7 +105,7 @@ public:
    */
   // Uint32Callback appears to be the only one used at the moment.
   // Feel free to add typedef's for any other POD you need.
-  typedef void (*Uint32Callback) (const uint32_t value);
+  typedef void (*Uint32Callback)(const uint32_t value);
   /**@}*/
 
 private:
@@ -129,84 +129,77 @@ namespace ns3
 {
 
 template <typename... Ts>
-TracedCallback<Ts...>::TracedCallback ()
-    : m_callbackList ()
+TracedCallback<Ts...>::TracedCallback()
+    : m_callbackList()
 {
 }
 
 template <typename... Ts>
-void
-TracedCallback<Ts...>::ConnectWithoutContext (const CallbackBase& callback)
+void TracedCallback<Ts...>::ConnectWithoutContext(const CallbackBase& callback)
 {
   Callback<void, Ts...> cb;
-  if (!cb.Assign (callback))
-    {
-      NS_FATAL_ERROR_NO_MSG ();
-    }
-  m_callbackList.push_back (cb);
+  if (!cb.Assign(callback))
+  {
+    NS_FATAL_ERROR_NO_MSG();
+  }
+  m_callbackList.push_back(cb);
 }
 
 template <typename... Ts>
-void
-TracedCallback<Ts...>::Connect (const CallbackBase& callback, std::string path)
+void TracedCallback<Ts...>::Connect(const CallbackBase& callback, std::string path)
 {
   Callback<void, std::string, Ts...> cb;
-  if (!cb.Assign (callback))
-    {
-      NS_FATAL_ERROR ("when connecting to " << path);
-    }
-  Callback<void, Ts...> realCb = cb.Bind (path);
-  m_callbackList.push_back (realCb);
+  if (!cb.Assign(callback))
+  {
+    NS_FATAL_ERROR("when connecting to " << path);
+  }
+  Callback<void, Ts...> realCb = cb.Bind(path);
+  m_callbackList.push_back(realCb);
 }
 
 template <typename... Ts>
-void
-TracedCallback<Ts...>::DisconnectWithoutContext (const CallbackBase& callback)
+void TracedCallback<Ts...>::DisconnectWithoutContext(const CallbackBase& callback)
 {
-  for (typename CallbackList::iterator i = m_callbackList.begin (); i != m_callbackList.end ();
+  for (typename CallbackList::iterator i = m_callbackList.begin(); i != m_callbackList.end();
        /* empty */)
+  {
+    if ((*i).IsEqual(callback))
     {
-      if ((*i).IsEqual (callback))
-        {
-          i = m_callbackList.erase (i);
-        }
-      else
-        {
-          i++;
-        }
+      i = m_callbackList.erase(i);
     }
+    else
+    {
+      i++;
+    }
+  }
 }
 
 template <typename... Ts>
-void
-TracedCallback<Ts...>::Disconnect (const CallbackBase& callback, std::string path)
+void TracedCallback<Ts...>::Disconnect(const CallbackBase& callback, std::string path)
 {
   Callback<void, std::string, Ts...> cb;
-  if (!cb.Assign (callback))
-    {
-      NS_FATAL_ERROR ("when disconnecting from " << path);
-    }
-  Callback<void, Ts...> realCb = cb.Bind (path);
-  DisconnectWithoutContext (realCb);
+  if (!cb.Assign(callback))
+  {
+    NS_FATAL_ERROR("when disconnecting from " << path);
+  }
+  Callback<void, Ts...> realCb = cb.Bind(path);
+  DisconnectWithoutContext(realCb);
 }
 
 template <typename... Ts>
-void
-TracedCallback<Ts...>::operator() (Ts... args) const
+void TracedCallback<Ts...>::operator()(Ts... args) const
 {
-  for (typename CallbackList::const_iterator i = m_callbackList.begin ();
-       i != m_callbackList.end ();
+  for (typename CallbackList::const_iterator i = m_callbackList.begin(); i != m_callbackList.end();
        i++)
-    {
-      (*i) (args...);
-    }
+  {
+    (*i)(args...);
+  }
 }
 
 template <typename... Ts>
-bool
-TracedCallback<Ts...>::IsEmpty () const
+bool TracedCallback<Ts...>::IsEmpty() const
 {
-  return m_callbackList.empty ();
+  return m_callbackList.empty();
 }
 
 } // namespace ns3

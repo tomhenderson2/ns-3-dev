@@ -49,7 +49,7 @@ class Node;
 class EpcX2Sap
 {
 public:
-  virtual ~EpcX2Sap ();
+  virtual ~EpcX2Sap();
 
   /**
    * E-RABs to be setup item as
@@ -64,7 +64,7 @@ public:
     Ipv4Address transportLayerAddress; ///< transport layer address
     uint32_t gtpTeid;                  ///< TEID
 
-    ErabToBeSetupItem ();
+    ErabToBeSetupItem();
   };
 
   /**
@@ -141,11 +141,11 @@ public:
    */
   struct RelativeNarrowbandTxBand
   {
-    std::vector<bool> rntpPerPrbList;               ///< RNTP per prb list
-    int16_t rntpThreshold{ INT16_MIN };             ///< RNTP threshold
-    uint16_t antennaPorts{ UINT16_MAX };            ///< antenna ports
-    uint16_t pB{ UINT16_MAX };                      ///< PB
-    uint16_t pdcchInterferenceImpact{ UINT16_MAX }; ///< PDC channel interference list
+    std::vector<bool> rntpPerPrbList;             ///< RNTP per prb list
+    int16_t rntpThreshold{INT16_MIN};             ///< RNTP threshold
+    uint16_t antennaPorts{UINT16_MAX};            ///< antenna ports
+    uint16_t pB{UINT16_MAX};                      ///< PB
+    uint16_t pdcchInterferenceImpact{UINT16_MAX}; ///< PDC channel interference list
   };
 
   /**
@@ -303,7 +303,7 @@ public:
    */
   struct LoadInformationParams
   {
-    uint16_t targetCellId{ UINT16_MAX };                  ///< target cell ID
+    uint16_t targetCellId{UINT16_MAX};                    ///< target cell ID
     std::vector<CellInformationItem> cellInformationList; ///< cell information list
   };
 
@@ -343,7 +343,7 @@ public:
 class EpcX2SapProvider : public EpcX2Sap
 {
 public:
-  virtual ~EpcX2SapProvider ();
+  virtual ~EpcX2SapProvider();
 
   //
   // Service primitives
@@ -353,49 +353,49 @@ public:
    * Send handover request function
    * \param params handover request parameters
    */
-  virtual void SendHandoverRequest (HandoverRequestParams params) = 0;
+  virtual void SendHandoverRequest(HandoverRequestParams params) = 0;
 
   /**
    * Send handover request ack function
    * \param params the handover request ack parameters
    */
-  virtual void SendHandoverRequestAck (HandoverRequestAckParams params) = 0;
+  virtual void SendHandoverRequestAck(HandoverRequestAckParams params) = 0;
 
   /**
    * Send handover preparation failure function
    * \param params the handover preparation failure
    */
-  virtual void SendHandoverPreparationFailure (HandoverPreparationFailureParams params) = 0;
+  virtual void SendHandoverPreparationFailure(HandoverPreparationFailureParams params) = 0;
 
   /**
    * Send SN status transfer function
    * \param params the SN status transfer parameters
    */
-  virtual void SendSnStatusTransfer (SnStatusTransferParams params) = 0;
+  virtual void SendSnStatusTransfer(SnStatusTransferParams params) = 0;
 
   /**
    * Send UE context release function
    * \param params the UE context release parameters
    */
-  virtual void SendUeContextRelease (UeContextReleaseParams params) = 0;
+  virtual void SendUeContextRelease(UeContextReleaseParams params) = 0;
 
   /**
    * Send load information function
    * \param params the load information parameters
    */
-  virtual void SendLoadInformation (LoadInformationParams params) = 0;
+  virtual void SendLoadInformation(LoadInformationParams params) = 0;
 
   /**
    * Send resource status update function
    * \param params the resource statue update paramweters
    */
-  virtual void SendResourceStatusUpdate (ResourceStatusUpdateParams params) = 0;
+  virtual void SendResourceStatusUpdate(ResourceStatusUpdateParams params) = 0;
 
   /**
    * Send UE data function
    * \param params the UE data parameters
    */
-  virtual void SendUeData (UeDataParams params) = 0;
+  virtual void SendUeData(UeDataParams params) = 0;
 };
 
 /**
@@ -405,7 +405,7 @@ public:
 class EpcX2SapUser : public EpcX2Sap
 {
 public:
-  virtual ~EpcX2SapUser ();
+  virtual ~EpcX2SapUser();
 
   /*
    * Service primitives
@@ -415,49 +415,49 @@ public:
    * Receive handover request function
    * \param params the handover request parameters
    */
-  virtual void RecvHandoverRequest (HandoverRequestParams params) = 0;
+  virtual void RecvHandoverRequest(HandoverRequestParams params) = 0;
 
   /**
    * Receive handover request ack function
    * \param params the handover request ack parameters
    */
-  virtual void RecvHandoverRequestAck (HandoverRequestAckParams params) = 0;
+  virtual void RecvHandoverRequestAck(HandoverRequestAckParams params) = 0;
 
   /**
    * Receive handover preparation failure function
    * \param params the handover preparation failure parameters
    */
-  virtual void RecvHandoverPreparationFailure (HandoverPreparationFailureParams params) = 0;
+  virtual void RecvHandoverPreparationFailure(HandoverPreparationFailureParams params) = 0;
 
   /**
    * Receive SN status transfer function
    * \param params the SN status transfer parameters
    */
-  virtual void RecvSnStatusTransfer (SnStatusTransferParams params) = 0;
+  virtual void RecvSnStatusTransfer(SnStatusTransferParams params) = 0;
 
   /**
    * Receive UE context release function
    * \param params the receive UE context release parameters
    */
-  virtual void RecvUeContextRelease (UeContextReleaseParams params) = 0;
+  virtual void RecvUeContextRelease(UeContextReleaseParams params) = 0;
 
   /**
    * Receive load information function
    * \param params the load information parameters
    */
-  virtual void RecvLoadInformation (LoadInformationParams params) = 0;
+  virtual void RecvLoadInformation(LoadInformationParams params) = 0;
 
   /**
    * Receive resource status update function
    * \param params the resource status update parameters
    */
-  virtual void RecvResourceStatusUpdate (ResourceStatusUpdateParams params) = 0;
+  virtual void RecvResourceStatusUpdate(ResourceStatusUpdateParams params) = 0;
 
   /**
    * Receive UE data function
    * \param params UE data parameters
    */
-  virtual void RecvUeData (UeDataParams params) = 0;
+  virtual void RecvUeData(UeDataParams params) = 0;
 };
 
 ///////////////////////////////////////
@@ -474,7 +474,7 @@ public:
    *
    * \param x2 the owner class
    */
-  EpcX2SpecificEpcX2SapProvider (C* x2);
+  EpcX2SpecificEpcX2SapProvider(C* x2);
 
   //
   // Interface implemented from EpcX2SapProvider
@@ -484,121 +484,113 @@ public:
    * Send handover request function
    * \param params the hadnover request parameters
    */
-  virtual void SendHandoverRequest (HandoverRequestParams params);
+  virtual void SendHandoverRequest(HandoverRequestParams params);
 
   /**
    * Send handover request ack function
    * \param params the handover request ack pararameters
    */
-  virtual void SendHandoverRequestAck (HandoverRequestAckParams params);
+  virtual void SendHandoverRequestAck(HandoverRequestAckParams params);
 
   /**
    * Send handover preparation failure function
    * \param params the handover preparation failure parameters
    */
-  virtual void SendHandoverPreparationFailure (HandoverPreparationFailureParams params);
+  virtual void SendHandoverPreparationFailure(HandoverPreparationFailureParams params);
 
   /**
    * Send SN status transfer function
    * \param params the SN status transfer parameters
    */
-  virtual void SendSnStatusTransfer (SnStatusTransferParams params);
+  virtual void SendSnStatusTransfer(SnStatusTransferParams params);
 
   /**
    * Send UE context release function
    * \param params the UE context release parameters
    */
-  virtual void SendUeContextRelease (UeContextReleaseParams params);
+  virtual void SendUeContextRelease(UeContextReleaseParams params);
 
   /**
    * Send load information function
    * \param params the load information parameters
    */
-  virtual void SendLoadInformation (LoadInformationParams params);
+  virtual void SendLoadInformation(LoadInformationParams params);
 
   /**
    * Send resource status update function
    * \param params the resource status update parameters
    */
-  virtual void SendResourceStatusUpdate (ResourceStatusUpdateParams params);
+  virtual void SendResourceStatusUpdate(ResourceStatusUpdateParams params);
 
   /**
    * Send UE data function
    * \param params the UE data parameters
    */
-  virtual void SendUeData (UeDataParams params);
+  virtual void SendUeData(UeDataParams params);
 
 private:
-  EpcX2SpecificEpcX2SapProvider ();
+  EpcX2SpecificEpcX2SapProvider();
   C* m_x2; ///< owner class
 };
 
 template <class C>
-EpcX2SpecificEpcX2SapProvider<C>::EpcX2SpecificEpcX2SapProvider (C* x2)
-    : m_x2 (x2)
+EpcX2SpecificEpcX2SapProvider<C>::EpcX2SpecificEpcX2SapProvider(C* x2)
+    : m_x2(x2)
 {
 }
 
 template <class C>
-EpcX2SpecificEpcX2SapProvider<C>::EpcX2SpecificEpcX2SapProvider ()
+EpcX2SpecificEpcX2SapProvider<C>::EpcX2SpecificEpcX2SapProvider()
 {
 }
 
 template <class C>
-void
-EpcX2SpecificEpcX2SapProvider<C>::SendHandoverRequest (HandoverRequestParams params)
+void EpcX2SpecificEpcX2SapProvider<C>::SendHandoverRequest(HandoverRequestParams params)
 {
-  m_x2->DoSendHandoverRequest (params);
+  m_x2->DoSendHandoverRequest(params);
 }
 
 template <class C>
-void
-EpcX2SpecificEpcX2SapProvider<C>::SendHandoverRequestAck (HandoverRequestAckParams params)
+void EpcX2SpecificEpcX2SapProvider<C>::SendHandoverRequestAck(HandoverRequestAckParams params)
 {
-  m_x2->DoSendHandoverRequestAck (params);
+  m_x2->DoSendHandoverRequestAck(params);
 }
 
 template <class C>
-void
-EpcX2SpecificEpcX2SapProvider<C>::SendHandoverPreparationFailure (
+void EpcX2SpecificEpcX2SapProvider<C>::SendHandoverPreparationFailure(
     HandoverPreparationFailureParams params)
 {
-  m_x2->DoSendHandoverPreparationFailure (params);
+  m_x2->DoSendHandoverPreparationFailure(params);
 }
 
 template <class C>
-void
-EpcX2SpecificEpcX2SapProvider<C>::SendSnStatusTransfer (SnStatusTransferParams params)
+void EpcX2SpecificEpcX2SapProvider<C>::SendSnStatusTransfer(SnStatusTransferParams params)
 {
-  m_x2->DoSendSnStatusTransfer (params);
+  m_x2->DoSendSnStatusTransfer(params);
 }
 
 template <class C>
-void
-EpcX2SpecificEpcX2SapProvider<C>::SendUeContextRelease (UeContextReleaseParams params)
+void EpcX2SpecificEpcX2SapProvider<C>::SendUeContextRelease(UeContextReleaseParams params)
 {
-  m_x2->DoSendUeContextRelease (params);
+  m_x2->DoSendUeContextRelease(params);
 }
 
 template <class C>
-void
-EpcX2SpecificEpcX2SapProvider<C>::SendLoadInformation (LoadInformationParams params)
+void EpcX2SpecificEpcX2SapProvider<C>::SendLoadInformation(LoadInformationParams params)
 {
-  m_x2->DoSendLoadInformation (params);
+  m_x2->DoSendLoadInformation(params);
 }
 
 template <class C>
-void
-EpcX2SpecificEpcX2SapProvider<C>::SendResourceStatusUpdate (ResourceStatusUpdateParams params)
+void EpcX2SpecificEpcX2SapProvider<C>::SendResourceStatusUpdate(ResourceStatusUpdateParams params)
 {
-  m_x2->DoSendResourceStatusUpdate (params);
+  m_x2->DoSendResourceStatusUpdate(params);
 }
 
 template <class C>
-void
-EpcX2SpecificEpcX2SapProvider<C>::SendUeData (UeDataParams params)
+void EpcX2SpecificEpcX2SapProvider<C>::SendUeData(UeDataParams params)
 {
-  m_x2->DoSendUeData (params);
+  m_x2->DoSendUeData(params);
 }
 
 /**
@@ -613,7 +605,7 @@ public:
    *
    * \param rrc RRC
    */
-  EpcX2SpecificEpcX2SapUser (C* rrc);
+  EpcX2SpecificEpcX2SapUser(C* rrc);
 
   //
   // Interface implemented from EpcX2SapUser
@@ -623,121 +615,113 @@ public:
    * Receive handover request function
    * \param params the receive handover request parameters
    */
-  virtual void RecvHandoverRequest (HandoverRequestParams params);
+  virtual void RecvHandoverRequest(HandoverRequestParams params);
 
   /**
    * Receive handover request ack function
    * \param params the receive handover request ack parameters
    */
-  virtual void RecvHandoverRequestAck (HandoverRequestAckParams params);
+  virtual void RecvHandoverRequestAck(HandoverRequestAckParams params);
 
   /**
    * Receive handover preparation failure function
    * \param params the receive handover preparation failure parameters
    */
-  virtual void RecvHandoverPreparationFailure (HandoverPreparationFailureParams params);
+  virtual void RecvHandoverPreparationFailure(HandoverPreparationFailureParams params);
 
   /**
    * Receive SN status transfer function
    * \param params the SN status transfer parameters
    */
-  virtual void RecvSnStatusTransfer (SnStatusTransferParams params);
+  virtual void RecvSnStatusTransfer(SnStatusTransferParams params);
 
   /**
    * Receive UE context release function
    * \param params the UE context release parameters
    */
-  virtual void RecvUeContextRelease (UeContextReleaseParams params);
+  virtual void RecvUeContextRelease(UeContextReleaseParams params);
 
   /**
    * Receive load information function
    * \param params the load information parameters
    */
-  virtual void RecvLoadInformation (LoadInformationParams params);
+  virtual void RecvLoadInformation(LoadInformationParams params);
 
   /**
    * Receive resource status update function
    * \param params the receive resource status update
    */
-  virtual void RecvResourceStatusUpdate (ResourceStatusUpdateParams params);
+  virtual void RecvResourceStatusUpdate(ResourceStatusUpdateParams params);
 
   /**
    * Receive UE data function
    * \param params the UE data parameters
    */
-  virtual void RecvUeData (UeDataParams params);
+  virtual void RecvUeData(UeDataParams params);
 
 private:
-  EpcX2SpecificEpcX2SapUser ();
+  EpcX2SpecificEpcX2SapUser();
   C* m_rrc; ///< owner class
 };
 
 template <class C>
-EpcX2SpecificEpcX2SapUser<C>::EpcX2SpecificEpcX2SapUser (C* rrc)
-    : m_rrc (rrc)
+EpcX2SpecificEpcX2SapUser<C>::EpcX2SpecificEpcX2SapUser(C* rrc)
+    : m_rrc(rrc)
 {
 }
 
 template <class C>
-EpcX2SpecificEpcX2SapUser<C>::EpcX2SpecificEpcX2SapUser ()
+EpcX2SpecificEpcX2SapUser<C>::EpcX2SpecificEpcX2SapUser()
 {
 }
 
 template <class C>
-void
-EpcX2SpecificEpcX2SapUser<C>::RecvHandoverRequest (HandoverRequestParams params)
+void EpcX2SpecificEpcX2SapUser<C>::RecvHandoverRequest(HandoverRequestParams params)
 {
-  m_rrc->DoRecvHandoverRequest (params);
+  m_rrc->DoRecvHandoverRequest(params);
 }
 
 template <class C>
-void
-EpcX2SpecificEpcX2SapUser<C>::RecvHandoverRequestAck (HandoverRequestAckParams params)
+void EpcX2SpecificEpcX2SapUser<C>::RecvHandoverRequestAck(HandoverRequestAckParams params)
 {
-  m_rrc->DoRecvHandoverRequestAck (params);
+  m_rrc->DoRecvHandoverRequestAck(params);
 }
 
 template <class C>
-void
-EpcX2SpecificEpcX2SapUser<C>::RecvHandoverPreparationFailure (
+void EpcX2SpecificEpcX2SapUser<C>::RecvHandoverPreparationFailure(
     HandoverPreparationFailureParams params)
 {
-  m_rrc->DoRecvHandoverPreparationFailure (params);
+  m_rrc->DoRecvHandoverPreparationFailure(params);
 }
 
 template <class C>
-void
-EpcX2SpecificEpcX2SapUser<C>::RecvSnStatusTransfer (SnStatusTransferParams params)
+void EpcX2SpecificEpcX2SapUser<C>::RecvSnStatusTransfer(SnStatusTransferParams params)
 {
-  m_rrc->DoRecvSnStatusTransfer (params);
+  m_rrc->DoRecvSnStatusTransfer(params);
 }
 
 template <class C>
-void
-EpcX2SpecificEpcX2SapUser<C>::RecvUeContextRelease (UeContextReleaseParams params)
+void EpcX2SpecificEpcX2SapUser<C>::RecvUeContextRelease(UeContextReleaseParams params)
 {
-  m_rrc->DoRecvUeContextRelease (params);
+  m_rrc->DoRecvUeContextRelease(params);
 }
 
 template <class C>
-void
-EpcX2SpecificEpcX2SapUser<C>::RecvLoadInformation (LoadInformationParams params)
+void EpcX2SpecificEpcX2SapUser<C>::RecvLoadInformation(LoadInformationParams params)
 {
-  m_rrc->DoRecvLoadInformation (params);
+  m_rrc->DoRecvLoadInformation(params);
 }
 
 template <class C>
-void
-EpcX2SpecificEpcX2SapUser<C>::RecvResourceStatusUpdate (ResourceStatusUpdateParams params)
+void EpcX2SpecificEpcX2SapUser<C>::RecvResourceStatusUpdate(ResourceStatusUpdateParams params)
 {
-  m_rrc->DoRecvResourceStatusUpdate (params);
+  m_rrc->DoRecvResourceStatusUpdate(params);
 }
 
 template <class C>
-void
-EpcX2SpecificEpcX2SapUser<C>::RecvUeData (UeDataParams params)
+void EpcX2SpecificEpcX2SapUser<C>::RecvUeData(UeDataParams params)
 {
-  m_rrc->DoRecvUeData (params);
+  m_rrc->DoRecvUeData(params);
 }
 
 } // namespace ns3

@@ -53,40 +53,39 @@ using namespace ns3;
 class RocketfuelTopologyReaderWeightsTest : public TestCase
 {
 public:
-  RocketfuelTopologyReaderWeightsTest ();
+  RocketfuelTopologyReaderWeightsTest();
 
 private:
-  virtual void DoRun (void);
+  virtual void DoRun(void);
 };
 
-RocketfuelTopologyReaderWeightsTest::RocketfuelTopologyReaderWeightsTest ()
-    : TestCase ("RocketfuelTopologyReaderWeightsTest")
+RocketfuelTopologyReaderWeightsTest::RocketfuelTopologyReaderWeightsTest()
+    : TestCase("RocketfuelTopologyReaderWeightsTest")
 {
 }
 
-void
-RocketfuelTopologyReaderWeightsTest::DoRun (void)
+void RocketfuelTopologyReaderWeightsTest::DoRun(void)
 {
   Ptr<RocketfuelTopologyReader> inFile;
   NodeContainer nodes;
 
-  std::string input ("./src/topology-read/examples/RocketFuel_toposample_1239_weights.txt");
+  std::string input("./src/topology-read/examples/RocketFuel_toposample_1239_weights.txt");
 
-  inFile = CreateObject<RocketfuelTopologyReader> ();
-  inFile->SetFileName (input);
+  inFile = CreateObject<RocketfuelTopologyReader>();
+  inFile->SetFileName(input);
 
   if (inFile)
-    {
-      nodes = inFile->Read ();
-    }
+  {
+    nodes = inFile->Read();
+  }
 
-  NS_TEST_ASSERT_MSG_NE (nodes.GetN (), 0, "Problems reading node information the topology file..");
+  NS_TEST_ASSERT_MSG_NE(nodes.GetN(), 0, "Problems reading node information the topology file..");
 
-  NS_TEST_ASSERT_MSG_NE (inFile->LinksSize (), 0, "Problems reading the topology file.");
+  NS_TEST_ASSERT_MSG_NE(inFile->LinksSize(), 0, "Problems reading the topology file.");
 
-  NS_TEST_EXPECT_MSG_EQ (nodes.GetN (), 315, "nodes");
-  NS_TEST_EXPECT_MSG_EQ (inFile->LinksSize (), 972, "links");
-  Simulator::Destroy ();
+  NS_TEST_EXPECT_MSG_EQ(nodes.GetN(), 315, "nodes");
+  NS_TEST_EXPECT_MSG_EQ(inFile->LinksSize(), 972, "links");
+  Simulator::Destroy();
 }
 
 /**
@@ -98,40 +97,39 @@ RocketfuelTopologyReaderWeightsTest::DoRun (void)
 class RocketfuelTopologyReaderMapsTest : public TestCase
 {
 public:
-  RocketfuelTopologyReaderMapsTest ();
+  RocketfuelTopologyReaderMapsTest();
 
 private:
-  virtual void DoRun (void);
+  virtual void DoRun(void);
 };
 
-RocketfuelTopologyReaderMapsTest::RocketfuelTopologyReaderMapsTest ()
-    : TestCase ("RocketfuelTopologyReaderMapsTest")
+RocketfuelTopologyReaderMapsTest::RocketfuelTopologyReaderMapsTest()
+    : TestCase("RocketfuelTopologyReaderMapsTest")
 {
 }
 
-void
-RocketfuelTopologyReaderMapsTest::DoRun (void)
+void RocketfuelTopologyReaderMapsTest::DoRun(void)
 {
   Ptr<RocketfuelTopologyReader> inFile;
   NodeContainer nodes;
 
-  std::string input ("./src/topology-read/examples/RocketFuel_sample_4755.r0.cch_maps.txt");
+  std::string input("./src/topology-read/examples/RocketFuel_sample_4755.r0.cch_maps.txt");
 
-  inFile = CreateObject<RocketfuelTopologyReader> ();
-  inFile->SetFileName (input);
+  inFile = CreateObject<RocketfuelTopologyReader>();
+  inFile->SetFileName(input);
 
   if (inFile)
-    {
-      nodes = inFile->Read ();
-    }
+  {
+    nodes = inFile->Read();
+  }
 
-  NS_TEST_ASSERT_MSG_NE (nodes.GetN (), 0, "Problems reading node information the topology file..");
+  NS_TEST_ASSERT_MSG_NE(nodes.GetN(), 0, "Problems reading node information the topology file..");
 
-  NS_TEST_ASSERT_MSG_NE (inFile->LinksSize (), 0, "Problems reading the topology file.");
+  NS_TEST_ASSERT_MSG_NE(inFile->LinksSize(), 0, "Problems reading the topology file.");
 
-  NS_TEST_EXPECT_MSG_EQ (nodes.GetN (), 12, "nodes");
-  NS_TEST_EXPECT_MSG_EQ (inFile->LinksSize (), 24, "links");
-  Simulator::Destroy ();
+  NS_TEST_EXPECT_MSG_EQ(nodes.GetN(), 12, "nodes");
+  NS_TEST_EXPECT_MSG_EQ(inFile->LinksSize(), 24, "links");
+  Simulator::Destroy();
 }
 
 /**
@@ -143,16 +141,16 @@ RocketfuelTopologyReaderMapsTest::DoRun (void)
 class RocketfuelTopologyReaderTestSuite : public TestSuite
 {
 public:
-  RocketfuelTopologyReaderTestSuite ();
+  RocketfuelTopologyReaderTestSuite();
 
 private:
 };
 
-RocketfuelTopologyReaderTestSuite::RocketfuelTopologyReaderTestSuite ()
-    : TestSuite ("rocketfuel-topology-reader", UNIT)
+RocketfuelTopologyReaderTestSuite::RocketfuelTopologyReaderTestSuite()
+    : TestSuite("rocketfuel-topology-reader", UNIT)
 {
-  AddTestCase (new RocketfuelTopologyReaderWeightsTest (), TestCase::QUICK);
-  AddTestCase (new RocketfuelTopologyReaderMapsTest (), TestCase::QUICK);
+  AddTestCase(new RocketfuelTopologyReaderWeightsTest(), TestCase::QUICK);
+  AddTestCase(new RocketfuelTopologyReaderMapsTest(), TestCase::QUICK);
 }
 
 static RocketfuelTopologyReaderTestSuite

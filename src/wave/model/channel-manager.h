@@ -68,43 +68,43 @@ public:
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
-  ChannelManager ();
-  virtual ~ChannelManager ();
+  static TypeId GetTypeId(void);
+  ChannelManager();
+  virtual ~ChannelManager();
 
   /**
    * \return the channel number of WAVE CCH.
    */
-  static uint32_t GetCch (void);
+  static uint32_t GetCch(void);
   /**
    * \return the channel number set of WAVE SCHs.
    */
-  static std::vector<uint32_t> GetSchs (void);
+  static std::vector<uint32_t> GetSchs(void);
   /**
    * \return the channel number set of WAVE channels.
    *
    * The sequence is CCH, SCH1, SCH2, SCH3, SCH4, SCH5 and SCH6.
    */
-  static std::vector<uint32_t> GetWaveChannels (void);
+  static std::vector<uint32_t> GetWaveChannels(void);
   /**
    * \return the number of WAVE channels.
    */
-  static uint32_t GetNumberOfWaveChannels (void);
+  static uint32_t GetNumberOfWaveChannels(void);
   /**
    * \param channelNumber the specific channel
    * \return whether channel is valid CCH channel
    */
-  static bool IsCch (uint32_t channelNumber);
+  static bool IsCch(uint32_t channelNumber);
   /**
    * \param channelNumber the specific channel
    * \return whether channel is valid SCH channel
    */
-  static bool IsSch (uint32_t channelNumber);
+  static bool IsSch(uint32_t channelNumber);
   /**
    * \param channelNumber the specific channel
    * \return whether channel is valid WAVE channel
    */
-  static bool IsWaveChannel (uint32_t channelNumber);
+  static bool IsWaveChannel(uint32_t channelNumber);
 
   /**
    * \param channelNumber the specific channel
@@ -112,30 +112,30 @@ public:
    *
    * the operating class is unused in the simulation
    */
-  uint32_t GetOperatingClass (uint32_t channelNumber);
+  uint32_t GetOperatingClass(uint32_t channelNumber);
   /**
    * \param channelNumber the specific channel
    * \return the adaptable mode for management frames
    */
-  bool GetManagementAdaptable (uint32_t channelNumber);
+  bool GetManagementAdaptable(uint32_t channelNumber);
   /**
    * \param channelNumber the specific channel
    * \return the data rate for management frames
    */
-  WifiMode GetManagementDataRate (uint32_t channelNumber);
+  WifiMode GetManagementDataRate(uint32_t channelNumber);
   /**
    * \param channelNumber the specific channel
    * \return the preamble for management frames
    */
-  WifiPreamble GetManagementPreamble (uint32_t channelNumber);
+  WifiPreamble GetManagementPreamble(uint32_t channelNumber);
   /**
    * \param channelNumber the specific channel
    * \return the tx power level for management frames
    */
-  uint32_t GetManagementPowerLevel (uint32_t channelNumber);
+  uint32_t GetManagementPowerLevel(uint32_t channelNumber);
 
 protected:
-  virtual void DoDispose (void);
+  virtual void DoDispose(void);
 
 private:
   /// 1609.4-2010 Annex H
@@ -155,13 +155,13 @@ private:
      * initializor
      * \param channel the channel number
      */
-    WaveChannel (uint32_t channel)
-        : channelNumber (channel),
-          operatingClass (DEFAULT_OPERATING_CLASS),
-          adaptable (true),
-          dataRate (WifiMode ("OfdmRate6MbpsBW10MHz")),
-          preamble (WIFI_PREAMBLE_LONG),
-          txPowerLevel (4)
+    WaveChannel(uint32_t channel)
+        : channelNumber(channel),
+          operatingClass(DEFAULT_OPERATING_CLASS),
+          adaptable(true),
+          dataRate(WifiMode("OfdmRate6MbpsBW10MHz")),
+          preamble(WIFI_PREAMBLE_LONG),
+          txPowerLevel(4)
     {
     }
   };

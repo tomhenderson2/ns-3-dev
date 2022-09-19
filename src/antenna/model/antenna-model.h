@@ -54,14 +54,14 @@ namespace ns3
 class AntennaModel : public Object
 {
 public:
-  AntennaModel ();
-  virtual ~AntennaModel ();
+  AntennaModel();
+  virtual ~AntennaModel();
 
   /**
    * \brief Get the type ID.
    * \return The object TypeId.
    */
-  static TypeId GetTypeId ();
+  static TypeId GetTypeId();
 
   /**
    * this method is expected to be re-implemented by each antenna model
@@ -74,7 +74,7 @@ public:
    * isotropic radiator. Since a power gain is used, the efficiency of
    * the antenna is expected to be included in the gain value.
    */
-  virtual double GetGainDb (Angles a) = 0;
+  virtual double GetGainDb(Angles a) = 0;
 };
 
 } // namespace ns3

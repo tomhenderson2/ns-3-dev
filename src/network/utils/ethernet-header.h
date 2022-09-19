@@ -61,63 +61,63 @@ public:
    * \param hasPreamble if true, insert and remove an ethernet preamble from the
    *       packet, if false, does not insert and remove it.
    */
-  EthernetHeader (bool hasPreamble);
+  EthernetHeader(bool hasPreamble);
   /**
    * \brief Construct a null ethernet header
    * By default, does not add or remove an ethernet preamble
    */
-  EthernetHeader ();
+  EthernetHeader();
   /**
    * \param size The size of the payload in bytes
    */
-  void SetLengthType (uint16_t size);
+  void SetLengthType(uint16_t size);
   /**
    * \param source The source address of this packet
    */
-  void SetSource (Mac48Address source);
+  void SetSource(Mac48Address source);
   /**
    * \param destination The destination address of this packet.
    */
-  void SetDestination (Mac48Address destination);
+  void SetDestination(Mac48Address destination);
   /**
    * \param preambleSfd The value that the preambleSfd field should take
    */
-  void SetPreambleSfd (uint64_t preambleSfd);
+  void SetPreambleSfd(uint64_t preambleSfd);
   /**
    * \return The size of the payload in bytes
    */
-  uint16_t GetLengthType (void) const;
+  uint16_t GetLengthType(void) const;
   /**
    * \return The type of packet (only basic Ethernet is currently supported)
    */
-  ethernet_header_t GetPacketType (void) const;
+  ethernet_header_t GetPacketType(void) const;
   /**
    * \return The source address of this packet
    */
-  Mac48Address GetSource (void) const;
+  Mac48Address GetSource(void) const;
   /**
    * \return The destination address of this packet
    */
-  Mac48Address GetDestination (void) const;
+  Mac48Address GetDestination(void) const;
   /**
    * \return The value of the PreambleSfd field
    */
-  uint64_t GetPreambleSfd () const;
+  uint64_t GetPreambleSfd() const;
   /**
    * \return The size of the header
    */
-  uint32_t GetHeaderSize () const;
+  uint32_t GetHeaderSize() const;
 
   /**
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
-  virtual TypeId GetInstanceTypeId (void) const;
-  virtual void Print (std::ostream& os) const;
-  virtual uint32_t GetSerializedSize (void) const;
-  virtual void Serialize (Buffer::Iterator start) const;
-  virtual uint32_t Deserialize (Buffer::Iterator start);
+  static TypeId GetTypeId(void);
+  virtual TypeId GetInstanceTypeId(void) const;
+  virtual void Print(std::ostream& os) const;
+  virtual uint32_t GetSerializedSize(void) const;
+  virtual void Serialize(Buffer::Iterator start) const;
+  virtual uint32_t Deserialize(Buffer::Iterator start);
 
 private:
   static const int PREAMBLE_SIZE = 8; //!< size of the preamble_sfd header field

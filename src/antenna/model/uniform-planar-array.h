@@ -39,18 +39,18 @@ public:
   /**
    * Constructor
    */
-  UniformPlanarArray (void);
+  UniformPlanarArray(void);
 
   /**
    * Destructor
    */
-  virtual ~UniformPlanarArray (void);
+  virtual ~UniformPlanarArray(void);
 
   /**
    * \brief Get the type ID.
    * \return The object TypeId.
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
   /**
    * Returns the horizontal and vertical components of the antenna element field
@@ -60,7 +60,7 @@ public:
    *         of the field pattern and the second element is the vertical
    *         component of the field pattern
    */
-  std::pair<double, double> GetElementFieldPattern (Angles a) const override;
+  std::pair<double, double> GetElementFieldPattern(Angles a) const override;
 
   /**
    * Returns the location of the antenna element with the specified
@@ -76,13 +76,13 @@ public:
    * \param index index of the antenna element
    * \return the 3D vector that represents the position of the element
    */
-  Vector GetElementLocation (uint64_t index) const override;
+  Vector GetElementLocation(uint64_t index) const override;
 
   /**
    * Returns the number of antenna elements
    * \return the number of antenna elements
    */
-  uint64_t GetNumberOfElements (void) const override;
+  uint64_t GetNumberOfElements(void) const override;
 
 private:
   /**
@@ -91,13 +91,13 @@ private:
    * of the correct size, but zero-filled
    * \param n the number of columns
    */
-  void SetNumColumns (uint32_t n);
+  void SetNumColumns(uint32_t n);
 
   /**
    * Get the number of columns of the phased array
    * \return the number of columns
    */
-  uint32_t GetNumColumns (void) const;
+  uint32_t GetNumColumns(void) const;
 
   /**
    * Set the number of rows of the phased array
@@ -105,13 +105,13 @@ private:
    * of the correct size, but zero-filled
    * \param n the number of rows
    */
-  void SetNumRows (uint32_t n);
+  void SetNumRows(uint32_t n);
 
   /**
    * Get the number of rows of the phased array
    * \return the number of rows
    */
-  uint32_t GetNumRows (void) const;
+  uint32_t GetNumRows(void) const;
 
   /**
    * \brief Set the bearing angle
@@ -119,7 +119,7 @@ private:
    * computes its cosine and sine
    * \param alpha the bearing angle in radians
    */
-  void SetAlpha (double alpha);
+  void SetAlpha(double alpha);
 
   /**
    * \brief Set the downtilt angle
@@ -127,7 +127,7 @@ private:
    * computes its cosine and sine
    * \param beta the downtilt angle in radians
    */
-  void SetBeta (double beta);
+  void SetBeta(double beta);
 
   /**
    * \brief Set the polarization slant angle
@@ -135,7 +135,7 @@ private:
    * computes its cosine and sine
    * \param polSlant the polarization slant angle in radians
    */
-  void SetPolSlant (double polSlant);
+  void SetPolSlant(double polSlant);
 
   /**
    * Set the horizontal spacing for the antenna elements of the phased array
@@ -143,13 +143,13 @@ private:
    * of the correct size, but zero-filled
    * \param s the horizontal spacing in multiples of wavelength
    */
-  void SetAntennaHorizontalSpacing (double s);
+  void SetAntennaHorizontalSpacing(double s);
 
   /**
    * Get the horizontal spacing for the antenna elements of the phased array
    * \return the horizontal spacing in multiples of wavelength
    */
-  double GetAntennaHorizontalSpacing (void) const;
+  double GetAntennaHorizontalSpacing(void) const;
 
   /**
    * Set the vertical spacing for the antenna elements of the phased array
@@ -157,27 +157,27 @@ private:
    * of the correct size, but zero-filled
    * \param s the vertical spacing in multiples of wavelength
    */
-  void SetAntennaVerticalSpacing (double s);
+  void SetAntennaVerticalSpacing(double s);
 
   /**
    * Get the vertical spacing for the antenna elements of the phased array
    * \return the vertical spacing in multiples of wavelength
    */
-  double GetAntennaVerticalSpacing (void) const;
+  double GetAntennaVerticalSpacing(void) const;
 
-  uint32_t m_numColumns{ 1 }; //!< number of columns
-  uint32_t m_numRows{ 1 };    //!< number of rows
-  double m_disV{ 0.5 }; //!< antenna spacing in the vertical direction in multiples of wave length
-  double m_disH{ 0.5 }; //!< antenna spacing in the horizontal direction in multiples of wave length
-  double m_alpha{ 0.0 };       //!< the bearing angle in radians
-  double m_cosAlpha{ 1.0 };    //!< the cosine of alpha
-  double m_sinAlpha{ 0.0 };    //!< the sine of alpha
-  double m_beta{ 0.0 };        //!< the downtilt angle in radians
-  double m_cosBeta{ 1.0 };     //!< the cosine of Beta
-  double m_sinBeta{ 0.0 };     //!< the sine of Beta
-  double m_polSlant{ 0.0 };    //!< the polarization slant angle in radians
-  double m_cosPolSlant{ 1.0 }; //!< the cosine of polarization slant angle
-  double m_sinPolSlant{ 0.0 }; //!< the sine polarization slant angle
+  uint32_t m_numColumns{1}; //!< number of columns
+  uint32_t m_numRows{1};    //!< number of rows
+  double m_disV{0.5};  //!< antenna spacing in the vertical direction in multiples of wave length
+  double m_disH{0.5};  //!< antenna spacing in the horizontal direction in multiples of wave length
+  double m_alpha{0.0}; //!< the bearing angle in radians
+  double m_cosAlpha{1.0};    //!< the cosine of alpha
+  double m_sinAlpha{0.0};    //!< the sine of alpha
+  double m_beta{0.0};        //!< the downtilt angle in radians
+  double m_cosBeta{1.0};     //!< the cosine of Beta
+  double m_sinBeta{0.0};     //!< the sine of Beta
+  double m_polSlant{0.0};    //!< the polarization slant angle in radians
+  double m_cosPolSlant{1.0}; //!< the cosine of polarization slant angle
+  double m_sinPolSlant{0.0}; //!< the sine polarization slant angle
 };
 
 } /* namespace ns3 */

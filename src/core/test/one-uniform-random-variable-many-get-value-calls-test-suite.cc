@@ -47,46 +47,45 @@ class OneUniformRandomVariableManyGetValueCallsTestCase : public TestCase
 {
 public:
   /** Constructor. */
-  OneUniformRandomVariableManyGetValueCallsTestCase ();
+  OneUniformRandomVariableManyGetValueCallsTestCase();
   /** Destructor. */
-  virtual ~OneUniformRandomVariableManyGetValueCallsTestCase ();
+  virtual ~OneUniformRandomVariableManyGetValueCallsTestCase();
 
 private:
-  virtual void DoRun (void);
+  virtual void DoRun(void);
 };
 
 OneUniformRandomVariableManyGetValueCallsTestCase::
-    OneUniformRandomVariableManyGetValueCallsTestCase ()
-    : TestCase ("One Uniform Random Variable with Many GetValue() Calls")
+    OneUniformRandomVariableManyGetValueCallsTestCase()
+    : TestCase("One Uniform Random Variable with Many GetValue() Calls")
 {
 }
 
 OneUniformRandomVariableManyGetValueCallsTestCase::
-    ~OneUniformRandomVariableManyGetValueCallsTestCase ()
+    ~OneUniformRandomVariableManyGetValueCallsTestCase()
 {
 }
 
-void
-OneUniformRandomVariableManyGetValueCallsTestCase::DoRun (void)
+void OneUniformRandomVariableManyGetValueCallsTestCase::DoRun(void)
 {
   const double min = 0.0;
   const double max = 10.0;
 
-  Config::SetDefault ("ns3::UniformRandomVariable::Min", DoubleValue (min));
-  Config::SetDefault ("ns3::UniformRandomVariable::Max", DoubleValue (max));
+  Config::SetDefault("ns3::UniformRandomVariable::Min", DoubleValue(min));
+  Config::SetDefault("ns3::UniformRandomVariable::Max", DoubleValue(max));
 
-  Ptr<UniformRandomVariable> uniform = CreateObject<UniformRandomVariable> ();
+  Ptr<UniformRandomVariable> uniform = CreateObject<UniformRandomVariable>();
 
   // Get many values from 1 random number generator.
   double value;
   const int count = 100000000;
   for (int i = 0; i < count; i++)
-    {
-      value = uniform->GetValue ();
+  {
+    value = uniform->GetValue();
 
-      NS_TEST_ASSERT_MSG_GT (value, min, "Value less than minimum.");
-      NS_TEST_ASSERT_MSG_LT (value, max, "Value greater than maximum.");
-    }
+    NS_TEST_ASSERT_MSG_GT(value, min, "Value less than minimum.");
+    NS_TEST_ASSERT_MSG_LT(value, max, "Value greater than maximum.");
+  }
 }
 
 /**
@@ -97,14 +96,14 @@ class OneUniformRandomVariableManyGetValueCallsTestSuite : public TestSuite
 {
 public:
   /** Constructor. */
-  OneUniformRandomVariableManyGetValueCallsTestSuite ();
+  OneUniformRandomVariableManyGetValueCallsTestSuite();
 };
 
 OneUniformRandomVariableManyGetValueCallsTestSuite::
-    OneUniformRandomVariableManyGetValueCallsTestSuite ()
-    : TestSuite ("one-uniform-random-variable-many-get-value-calls", PERFORMANCE)
+    OneUniformRandomVariableManyGetValueCallsTestSuite()
+    : TestSuite("one-uniform-random-variable-many-get-value-calls", PERFORMANCE)
 {
-  AddTestCase (new OneUniformRandomVariableManyGetValueCallsTestCase);
+  AddTestCase(new OneUniformRandomVariableManyGetValueCallsTestCase);
 }
 
 /**

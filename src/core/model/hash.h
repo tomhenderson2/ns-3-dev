@@ -90,13 +90,13 @@ public:
   /**
    * Constructor using the default implementation.
    */
-  Hasher ();
+  Hasher();
   /**
    * Constructor using the supplied implementation.
    *
    * \param [in] hp Ptr<Hash::Implementation> to the desired implementation.
    */
-  Hasher (Ptr<Hash::Implementation> hp);
+  Hasher(Ptr<Hash::Implementation> hp);
   /**
    * Compute 32-bit hash of a byte buffer.
    *
@@ -111,7 +111,7 @@ public:
    * \param [in] size Length of the buffer, in bytes.
    * \return 32-bit hash of the buffer..
    */
-  uint32_t GetHash32 (const char* buffer, const std::size_t size);
+  uint32_t GetHash32(const char* buffer, const std::size_t size);
   /**
    * Compute 64-bit hash of a byte buffer.
    *
@@ -126,7 +126,7 @@ public:
    * \param [in] size Length of the buffer, in bytes.
    * \return 64-bit hash of the buffer.
    */
-  uint64_t GetHash64 (const char* buffer, const std::size_t size);
+  uint64_t GetHash64(const char* buffer, const std::size_t size);
 
   /**
    * Compute 32-bit hash of a string.
@@ -141,7 +141,7 @@ public:
    * \param [in] s String to hash.
    * \return 32-bit hash of the string.
    */
-  uint32_t GetHash32 (const std::string s);
+  uint32_t GetHash32(const std::string s);
   /**
    * Compute 64-bit hash of a string.
    *
@@ -155,7 +155,7 @@ public:
    * \param [in] s String to hash.
    * \return 64-bit hash of the string.
    */
-  uint64_t GetHash64 (const std::string s);
+  uint64_t GetHash64(const std::string s);
   /**
    * Restore initial state.
    *
@@ -170,7 +170,7 @@ public:
    *
    * \return This hasher.
    */
-  Hasher& clear (void);
+  Hasher& clear(void);
 
 private:
   Ptr<Hash::Implementation> m_impl; /**< Hash implementation. */
@@ -189,7 +189,7 @@ private:
  * \param [in] size Length of the buffer, in bytes.
  * \return 32-bit hash of the buffer.
  */
-uint32_t Hash32 (const char* buffer, const std::size_t size);
+uint32_t Hash32(const char* buffer, const std::size_t size);
 /**
  * \ingroup hash
  *
@@ -199,7 +199,7 @@ uint32_t Hash32 (const char* buffer, const std::size_t size);
  * \param [in] size Length of the buffer, in bytes.
  * \return 64-bit hash of the buffer.
  */
-uint64_t Hash64 (const char* buffer, const std::size_t size);
+uint64_t Hash64(const char* buffer, const std::size_t size);
 
 /**
  * \ingroup hash
@@ -209,7 +209,7 @@ uint64_t Hash64 (const char* buffer, const std::size_t size);
  * \param [in] s String to hash.
  * \return 32-bit hash of the string.
  */
-uint32_t Hash32 (const std::string s);
+uint32_t Hash32(const std::string s);
 /**
  * \ingroup hash
  *
@@ -218,7 +218,7 @@ uint32_t Hash32 (const std::string s);
  * \param [in] s String to hash.
  * \return 64-bit hash of the string.
  */
-uint64_t Hash64 (const std::string s);
+uint64_t Hash64(const std::string s);
 
 } // namespace ns3
 
@@ -233,32 +233,28 @@ namespace ns3
  class Hasher implementation, inlined for rvo
 */
 
-inline uint32_t
-Hasher::GetHash32 (const char* buffer, const std::size_t size)
+inline uint32_t Hasher::GetHash32(const char* buffer, const std::size_t size)
 {
-  NS_ASSERT (m_impl);
-  return m_impl->GetHash32 (buffer, size);
+  NS_ASSERT(m_impl);
+  return m_impl->GetHash32(buffer, size);
 }
 
-inline uint64_t
-Hasher::GetHash64 (const char* buffer, const std::size_t size)
+inline uint64_t Hasher::GetHash64(const char* buffer, const std::size_t size)
 {
-  NS_ASSERT (m_impl);
-  return m_impl->GetHash64 (buffer, size);
+  NS_ASSERT(m_impl);
+  return m_impl->GetHash64(buffer, size);
 }
 
-inline uint32_t
-Hasher::GetHash32 (const std::string s)
+inline uint32_t Hasher::GetHash32(const std::string s)
 {
-  NS_ASSERT (m_impl);
-  return m_impl->GetHash32 (s.c_str (), s.size ());
+  NS_ASSERT(m_impl);
+  return m_impl->GetHash32(s.c_str(), s.size());
 }
 
-inline uint64_t
-Hasher::GetHash64 (const std::string s)
+inline uint64_t Hasher::GetHash64(const std::string s)
 {
-  NS_ASSERT (m_impl);
-  return m_impl->GetHash64 (s.c_str (), s.size ());
+  NS_ASSERT(m_impl);
+  return m_impl->GetHash64(s.c_str(), s.size());
 }
 
 /*************************************************
@@ -269,30 +265,26 @@ Hasher::GetHash64 (const std::string s)
  * \brief Get a reference to the static global hasher at g_hasher
  * \return Reference to the static Hasher instance.
  */
-Hasher& GetStaticHash (void);
+Hasher& GetStaticHash(void);
 
-inline uint32_t
-Hash32 (const char* buffer, const std::size_t size)
+inline uint32_t Hash32(const char* buffer, const std::size_t size)
 {
-  return GetStaticHash ().GetHash32 (buffer, size);
+  return GetStaticHash().GetHash32(buffer, size);
 }
 
-inline uint64_t
-Hash64 (const char* buffer, const std::size_t size)
+inline uint64_t Hash64(const char* buffer, const std::size_t size)
 {
-  return GetStaticHash ().GetHash64 (buffer, size);
+  return GetStaticHash().GetHash64(buffer, size);
 }
 
-inline uint32_t
-Hash32 (const std::string s)
+inline uint32_t Hash32(const std::string s)
 {
-  return GetStaticHash ().GetHash32 (s);
+  return GetStaticHash().GetHash32(s);
 }
 
-inline uint64_t
-Hash64 (const std::string s)
+inline uint64_t Hash64(const std::string s)
 {
-  return GetStaticHash ().GetHash64 (s);
+  return GetStaticHash().GetHash64(s);
 }
 
 } // namespace ns3

@@ -45,35 +45,35 @@ namespace ns3
 class DhcpHelper
 {
 public:
-  DhcpHelper ();
+  DhcpHelper();
 
   /**
    * \brief Set DHCP client attributes
    * \param name Name of the attribute
    * \param value Value to be set
    */
-  void SetClientAttribute (std::string name, const AttributeValue& value);
+  void SetClientAttribute(std::string name, const AttributeValue& value);
 
   /**
    * \brief Set DHCP server attributes
    * \param name Name of the attribute
    * \param value Value to be set
    */
-  void SetServerAttribute (std::string name, const AttributeValue& value);
+  void SetServerAttribute(std::string name, const AttributeValue& value);
 
   /**
    * \brief Install DHCP client of a nodes / NetDevice
    * \param netDevice The NetDevice that the DHCP client will use
    * \return The application container with DHCP client installed
    */
-  ApplicationContainer InstallDhcpClient (Ptr<NetDevice> netDevice) const;
+  ApplicationContainer InstallDhcpClient(Ptr<NetDevice> netDevice) const;
 
   /**
    * \brief Install DHCP client of a set of nodes / NetDevices
    * \param netDevices The NetDevices that the DHCP client will use
    * \return The application container with DHCP client installed
    */
-  ApplicationContainer InstallDhcpClient (NetDeviceContainer netDevices) const;
+  ApplicationContainer InstallDhcpClient(NetDeviceContainer netDevices) const;
 
   /**
    * \brief Install DHCP server of a node / NetDevice
@@ -90,13 +90,13 @@ public:
    * \param gateway The Ipv4Address of default gateway (optional)
    * \return The application container with DHCP server installed
    */
-  ApplicationContainer InstallDhcpServer (Ptr<NetDevice> netDevice,
-                                          Ipv4Address serverAddr,
-                                          Ipv4Address poolAddr,
-                                          Ipv4Mask poolMask,
-                                          Ipv4Address minAddr,
-                                          Ipv4Address maxAddr,
-                                          Ipv4Address gateway = Ipv4Address ());
+  ApplicationContainer InstallDhcpServer(Ptr<NetDevice> netDevice,
+                                         Ipv4Address serverAddr,
+                                         Ipv4Address poolAddr,
+                                         Ipv4Mask poolMask,
+                                         Ipv4Address minAddr,
+                                         Ipv4Address maxAddr,
+                                         Ipv4Address gateway = Ipv4Address());
   /**
    * \brief Assign a fixed IP addresses to a net device.
    * \param netDevice The NetDevice on which the address has to be installed
@@ -104,8 +104,9 @@ public:
    * \param mask The network mask
    * \return the Ipv4 interface container
    */
-  Ipv4InterfaceContainer
-  InstallFixedAddress (Ptr<NetDevice> netDevice, Ipv4Address addr, Ipv4Mask mask);
+  Ipv4InterfaceContainer InstallFixedAddress(Ptr<NetDevice> netDevice,
+                                             Ipv4Address addr,
+                                             Ipv4Mask mask);
 
 private:
   /**
@@ -113,7 +114,7 @@ private:
    * \param netDevice The NetDevice on which DHCP client application has to be installed
    * \return The pointer to the installed DHCP client
    */
-  Ptr<Application> InstallDhcpClientPriv (Ptr<NetDevice> netDevice) const;
+  Ptr<Application> InstallDhcpClientPriv(Ptr<NetDevice> netDevice) const;
   ObjectFactory m_clientFactory;           //!< DHCP client factory
   ObjectFactory m_serverFactory;           //!< DHCP server factory
   std::list<Ipv4Address> m_fixedAddresses; //!< list of fixed addresses already allocated.

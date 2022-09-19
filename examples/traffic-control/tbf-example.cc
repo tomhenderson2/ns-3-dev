@@ -49,104 +49,101 @@
 
 using namespace ns3;
 
-NS_LOG_COMPONENT_DEFINE ("TbfExample");
+NS_LOG_COMPONENT_DEFINE("TbfExample");
 
-void
-FirstBucketTokensTrace (uint32_t oldValue, uint32_t newValue)
+void FirstBucketTokensTrace(uint32_t oldValue, uint32_t newValue)
 {
   std::cout << "FirstBucketTokens " << oldValue << " to " << newValue << std::endl;
 }
 
-void
-SecondBucketTokensTrace (uint32_t oldValue, uint32_t newValue)
+void SecondBucketTokensTrace(uint32_t oldValue, uint32_t newValue)
 {
   std::cout << "SecondBucketTokens " << oldValue << " to " << newValue << std::endl;
 }
 
-int
-main (int argc, char* argv[])
+int main(int argc, char* argv[])
 {
   double simulationTime = 10; // seconds
   uint32_t burst = 10000;
   uint32_t mtu = 0;
-  DataRate rate = DataRate ("1Mbps");
-  DataRate peakRate = DataRate ("0bps");
+  DataRate rate = DataRate("1Mbps");
+  DataRate peakRate = DataRate("0bps");
 
-  CommandLine cmd (__FILE__);
-  cmd.AddValue ("burst", "Size of first bucket in bytes", burst);
-  cmd.AddValue ("mtu", "Size of second bucket in bytes", mtu);
-  cmd.AddValue ("rate", "Rate of tokens arriving in first bucket", rate);
-  cmd.AddValue ("peakRate", "Rate of tokens arriving in second bucket", peakRate);
+  CommandLine cmd(__FILE__);
+  cmd.AddValue("burst", "Size of first bucket in bytes", burst);
+  cmd.AddValue("mtu", "Size of second bucket in bytes", mtu);
+  cmd.AddValue("rate", "Rate of tokens arriving in first bucket", rate);
+  cmd.AddValue("peakRate", "Rate of tokens arriving in second bucket", peakRate);
 
-  cmd.Parse (argc, argv);
+  cmd.Parse(argc, argv);
 
   NodeContainer nodes;
-  nodes.Create (2);
+  nodes.Create(2);
 
   PointToPointHelper pointToPoint;
-  pointToPoint.SetDeviceAttribute ("DataRate", StringValue ("2Mb/s"));
-  pointToPoint.SetChannelAttribute ("Delay", StringValue ("0ms"));
+  pointToPoint.SetDeviceAttribute("DataRate", StringValue("2Mb/s"));
+  pointToPoint.SetChannelAttribute("Delay", StringValue("0ms"));
 
   NetDeviceContainer devices;
-  devices = pointToPoint.Install (nodes);
+  devices = pointToPoint.Install(nodes);
 
   InternetStackHelper stack;
-  stack.Install (nodes);
+  stack.Install(nodes);
 
   TrafficControlHelper tch;
-  tch.SetRootQueueDisc ("ns3::TbfQueueDisc",
-                        "Burst",
-                        UintegerValue (burst),
-                        "Mtu",
-                        UintegerValue (mtu),
-                        "Rate",
-                        DataRateValue (DataRate (rate)),
-                        "PeakRate",
-                        DataRateValue (DataRate (peakRate)));
-  QueueDiscContainer qdiscs = tch.Install (devices);
+  tch.SetRootQueueDisc("ns3::TbfQueueDisc",
+                       "Burst",
+                       UintegerValue(burst),
+                       "Mtu",
+                       UintegerValue(mtu),
+                       "Rate",
+                       DataRateValue(DataRate(rate)),
+                       "PeakRate",
+                       DataRateValue(DataRate(peakRate)));
+  QueueDiscContainer qdiscs = tch.Install(devices);
 
-  Ptr<QueueDisc> q = qdiscs.Get (1);
-  q->TraceConnectWithoutContext ("TokensInFirstBucket", MakeCallback (&FirstBucketTokensTrace));
-  q->TraceConnectWithoutContext ("TokensInSecondBucket", MakeCallback (&SecondBucketTokensTrace));
+  Ptr<QueueDisc> q = qdiscs.Get(1);
+  q->TraceConnectWithoutContext("TokensInFirstBucket", MakeCallback(&FirstBucketTokensTrace));
+  q->TraceConnectWithoutContext("TokensInSecondBucket", MakeCallback(&SecondBucketTokensTrace));
 
   Ipv4AddressHelper address;
-  address.SetBase ("10.1.1.0", "255.255.255.0");
+  address.SetBase("10.1.1.0", "255.255.255.0");
 
-  Ipv4InterfaceContainer interfaces = address.Assign (devices);
+  Ipv4InterfaceContainer interfaces = address.Assign(devices);
 
   // Flow
   uint16_t port = 7;
-  Address localAddress (InetSocketAddress (Ipv4Address::GetAny (), port));
-  PacketSinkHelper packetSinkHelper ("ns3::TcpSocketFactory", localAddress);
-  ApplicationContainer sinkApp = packetSinkHelper.Install (nodes.Get (0));
+  Address localAddress(InetSocketAddress(Ipv4Address::GetAny(), port));
+  PacketSinkHelper packetSinkHelper("ns3::TcpSocketFactory", localAddress);
+  ApplicationContainer sinkApp = packetSinkHelper.Install(nodes.Get(0));
 
-  sinkApp.Start (Seconds (0.0));
-  sinkApp.Stop (Seconds (simulationTime + 0.1));
+  sinkApp.Start(Seconds(0.0));
+  sinkApp.Stop(Seconds(simulationTime + 0.1));
 
   uint32_t payloadSize = 1448;
-  Config::SetDefault ("ns3::TcpSocket::SegmentSize", UintegerValue (payloadSize));
+  Config::SetDefault("ns3::TcpSocket::SegmentSize", UintegerValue(payloadSize));
 
-  OnOffHelper onoff ("ns3::TcpSocketFactory", Ipv4Address::GetAny ());
-  onoff.SetAttribute ("OnTime", StringValue ("ns3::ConstantRandomVariable[Constant=1]"));
-  onoff.SetAttribute ("OffTime", StringValue ("ns3::ConstantRandomVariable[Constant=0.2]"));
-  onoff.SetAttribute ("PacketSize", UintegerValue (payloadSize));
-  onoff.SetAttribute ("DataRate", StringValue ("1.1Mb/s")); // bit/s
+  OnOffHelper onoff("ns3::TcpSocketFactory", Ipv4Address::GetAny());
+  onoff.SetAttribute("OnTime", StringValue("ns3::ConstantRandomVariable[Constant=1]"));
+  onoff.SetAttribute("OffTime", StringValue("ns3::ConstantRandomVariable[Constant=0.2]"));
+  onoff.SetAttribute("PacketSize", UintegerValue(payloadSize));
+  onoff.SetAttribute("DataRate", StringValue("1.1Mb/s")); // bit/s
   ApplicationContainer apps;
 
-  InetSocketAddress rmt (interfaces.GetAddress (0), port);
-  rmt.SetTos (0xb8);
-  AddressValue remoteAddress (rmt);
-  onoff.SetAttribute ("Remote", remoteAddress);
-  apps.Add (onoff.Install (nodes.Get (1)));
-  apps.Start (Seconds (1.0));
-  apps.Stop (Seconds (simulationTime + 0.1));
+  InetSocketAddress rmt(interfaces.GetAddress(0), port);
+  rmt.SetTos(0xb8);
+  AddressValue remoteAddress(rmt);
+  onoff.SetAttribute("Remote", remoteAddress);
+  apps.Add(onoff.Install(nodes.Get(1)));
+  apps.Start(Seconds(1.0));
+  apps.Stop(Seconds(simulationTime + 0.1));
 
-  Simulator::Stop (Seconds (simulationTime + 5));
-  Simulator::Run ();
+  Simulator::Stop(Seconds(simulationTime + 5));
+  Simulator::Run();
 
-  Simulator::Destroy ();
+  Simulator::Destroy();
 
   std::cout << std::endl << "*** TC Layer statistics ***" << std::endl;
-  std::cout << q->GetStats () << std::endl;
+  std::cout << q->GetStats() << std::endl;
   return 0;
 }

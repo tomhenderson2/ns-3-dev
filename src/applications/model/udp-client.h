@@ -48,40 +48,40 @@ public:
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
-  UdpClient ();
+  UdpClient();
 
-  virtual ~UdpClient ();
+  virtual ~UdpClient();
 
   /**
    * \brief set the remote address and port
    * \param ip remote IP address
    * \param port remote port
    */
-  void SetRemote (Address ip, uint16_t port);
+  void SetRemote(Address ip, uint16_t port);
   /**
    * \brief set the remote address
    * \param addr remote address
    */
-  void SetRemote (Address addr);
+  void SetRemote(Address addr);
 
   /**
    * \return the total bytes sent by this app
    */
-  uint64_t GetTotalTx () const;
+  uint64_t GetTotalTx() const;
 
 protected:
-  virtual void DoDispose (void);
+  virtual void DoDispose(void);
 
 private:
-  virtual void StartApplication (void);
-  virtual void StopApplication (void);
+  virtual void StartApplication(void);
+  virtual void StopApplication(void);
 
   /**
    * \brief Send a packet
    */
-  void Send (void);
+  void Send(void);
 
   uint32_t m_count; //!< Maximum number of packets the application will send
   Time m_interval;  //!< Packet inter-send time

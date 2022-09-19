@@ -46,53 +46,53 @@ struct SpectrumSignalParameters;
 class SpectrumPhy : public Object
 {
 public:
-  SpectrumPhy ();
-  virtual ~SpectrumPhy ();
+  SpectrumPhy();
+  virtual ~SpectrumPhy();
 
   // Delete copy constructor and assignment operator to avoid misuse
-  SpectrumPhy (const SpectrumPhy&) = delete;
-  SpectrumPhy& operator= (const SpectrumPhy&) = delete;
+  SpectrumPhy(const SpectrumPhy&) = delete;
+  SpectrumPhy& operator=(const SpectrumPhy&) = delete;
 
   /**
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
   /**
    * Set the associated NetDevice instance
    *
    * @param d the NetDevice instance
    */
-  virtual void SetDevice (Ptr<NetDevice> d) = 0;
+  virtual void SetDevice(Ptr<NetDevice> d) = 0;
 
   /**
    * Get the associated NetDevice instance
    *
    * @return a Ptr to the associated NetDevice instance
    */
-  virtual Ptr<NetDevice> GetDevice () const = 0;
+  virtual Ptr<NetDevice> GetDevice() const = 0;
 
   /**
    * Set the mobility model associated with this device.
    *
    * @param m the mobility model
    */
-  virtual void SetMobility (Ptr<MobilityModel> m) = 0;
+  virtual void SetMobility(Ptr<MobilityModel> m) = 0;
 
   /**
    * Get the associated MobilityModel instance
    *
    * @return a Ptr to the associated MobilityModel instance
    */
-  virtual Ptr<MobilityModel> GetMobility () const = 0;
+  virtual Ptr<MobilityModel> GetMobility() const = 0;
 
   /**
    * Set the channel attached to this device.
    *
    * @param c the channel
    */
-  virtual void SetChannel (Ptr<SpectrumChannel> c) = 0;
+  virtual void SetChannel(Ptr<SpectrumChannel> c) = 0;
 
   /**
    *
@@ -100,7 +100,7 @@ public:
    * for all SpectrumValues that are passed to StartRx. If 0 is
    * returned, it means that any model will be accepted.
    */
-  virtual Ptr<const SpectrumModel> GetRxSpectrumModel () const = 0;
+  virtual Ptr<const SpectrumModel> GetRxSpectrumModel() const = 0;
 
   /**
    * \brief Get the AntennaModel used by this SpectrumPhy instance for
@@ -112,14 +112,14 @@ public:
    * @return a Ptr to the AntennaModel used by this SpectrumPhy instance for
    * transmission and/or reception
    */
-  virtual Ptr<Object> GetAntenna () const = 0;
+  virtual Ptr<Object> GetAntenna() const = 0;
 
   /**
    * Notify the SpectrumPhy instance of an incoming signal
    *
    * @param params the parameters of the signals being received
    */
-  virtual void StartRx (Ptr<SpectrumSignalParameters> params) = 0;
+  virtual void StartRx(Ptr<SpectrumSignalParameters> params) = 0;
 };
 } // namespace ns3
 

@@ -93,13 +93,13 @@ public:
    * Register this type with the TypeId system.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
   /**
    * Create a path with no waypoints at location (0,0,0).
    */
-  WaypointMobilityModel ();
-  virtual ~WaypointMobilityModel ();
+  WaypointMobilityModel();
+  virtual ~WaypointMobilityModel();
 
   /**
    * \param waypoint waypoint to append to the object path.
@@ -110,20 +110,20 @@ public:
    * current position with a velocity of zero.
    *
    */
-  void AddWaypoint (const Waypoint& waypoint);
+  void AddWaypoint(const Waypoint& waypoint);
 
   /**
    * Get the waypoint that this object is traveling towards.
    * \returns The waypoint
    */
-  Waypoint GetNextWaypoint (void) const;
+  Waypoint GetNextWaypoint(void) const;
 
   /**
    * Get the number of waypoints left for this object, excluding
    * the next one.
    * \returns The number of waypoints left
    */
-  uint32_t WaypointsLeft (void) const;
+  uint32_t WaypointsLeft(void) const;
 
   /**
    * Clear any existing waypoints and set the current waypoint
@@ -131,7 +131,7 @@ public:
    * not required. After calling this function, adding waypoints
    * behaves as it would for a new object.
    */
-  void EndMobility (void);
+  void EndMobility(void);
 
 private:
   friend class ::WaypointMobilityModelNotifyTest; // To allow Update() calls and access to m_current
@@ -139,28 +139,28 @@ private:
   /**
    * Update the underlying state corresponding to the stored waypoints
    */
-  virtual void Update (void) const;
+  virtual void Update(void) const;
   /**
    * \brief The dispose method.
    *
    * Subclasses must override this method.
    */
-  virtual void DoDispose (void);
+  virtual void DoDispose(void);
   /**
    * \brief Get current position.
    * \return A vector with the current position of the node.
    */
-  virtual Vector DoGetPosition (void) const;
+  virtual Vector DoGetPosition(void) const;
   /**
    * \brief Sets a new position for the node
    * \param position A vector to be added as the new position
    */
-  virtual void DoSetPosition (const Vector& position);
+  virtual void DoSetPosition(const Vector& position);
   /**
    * \brief Returns the current velocity of a node
    * \return The velocity vector of a node.
    */
-  virtual Vector DoGetVelocity (void) const;
+  virtual Vector DoGetVelocity(void) const;
 
 protected:
   /**

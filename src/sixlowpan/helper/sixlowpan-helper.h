@@ -44,7 +44,7 @@ public:
   /*
    * Construct a SixlowpanHelper
    */
-  SixLowPanHelper ();
+  SixLowPanHelper();
   /**
    * Set an attribute on each ns3::SixlowpanNetDevice created by
    * SixlowpanHelper::Install.
@@ -52,7 +52,7 @@ public:
    * \param n1 [in] The name of the attribute to set.
    * \param v1 [in] The value of the attribute to set.
    */
-  void SetDeviceAttribute (std::string n1, const AttributeValue& v1);
+  void SetDeviceAttribute(std::string n1, const AttributeValue& v1);
 
   /**
    * \brief Install the SixLoWPAN stack on top of an existing NetDevice.
@@ -79,7 +79,7 @@ public:
    * \param [in] c The NetDevice container.
    * \return A container with the newly created SixLowPanNetDevices.
    */
-  NetDeviceContainer Install (NetDeviceContainer c);
+  NetDeviceContainer Install(NetDeviceContainer c);
 
   /**
    * \brief Adds a compression Context to a set of NetDevices.
@@ -92,7 +92,7 @@ public:
    * \param [in] context The context prefix.
    * \param [in] validity the context validity time (relative to the actual time).
    */
-  void AddContext (NetDeviceContainer c, uint8_t contextId, Ipv6Prefix context, Time validity);
+  void AddContext(NetDeviceContainer c, uint8_t contextId, Ipv6Prefix context, Time validity);
 
   /**
    * \brief Renew a compression Context in a set of NetDevices.
@@ -103,7 +103,7 @@ public:
    * \param [in] contextId The context id (must be less than 16).
    * \param [in] validity the context validity time (relative to the actual time).
    */
-  void RenewContext (NetDeviceContainer c, uint8_t contextId, Time validity);
+  void RenewContext(NetDeviceContainer c, uint8_t contextId, Time validity);
 
   /**
    * \brief Invalidates a compression Context in a set of NetDevices.
@@ -117,7 +117,7 @@ public:
    * \param [in] c The NetDevice container.
    * \param [in] contextId The context id (must be less than 16).
    */
-  void InvalidateContext (NetDeviceContainer c, uint8_t contextId);
+  void InvalidateContext(NetDeviceContainer c, uint8_t contextId);
 
   /**
    * \brief Remove a compression Context in a set of NetDevices.
@@ -127,7 +127,7 @@ public:
    * \param [in] c The NetDevice container.
    * \param [in] contextId The context id (must be less than 16).
    */
-  void RemoveContext (NetDeviceContainer c, uint8_t contextId);
+  void RemoveContext(NetDeviceContainer c, uint8_t contextId);
 
   /**
    * Assign a fixed random variable stream number to the random variables
@@ -140,7 +140,7 @@ public:
    * \param [in] stream First stream index to use.
    * \return The number of stream indices assigned by this helper.
    */
-  int64_t AssignStreams (NetDeviceContainer c, int64_t stream);
+  int64_t AssignStreams(NetDeviceContainer c, int64_t stream);
 
 private:
   ObjectFactory m_deviceFactory; //!< Object factory.

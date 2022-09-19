@@ -43,13 +43,13 @@ public:
    * Register this type with the TypeId system.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
   /**
    * Create position located at coordinates (0,0,0) with
    * speed (0,0,0).
    */
-  ConstantVelocityMobilityModel ();
-  virtual ~ConstantVelocityMobilityModel ();
+  ConstantVelocityMobilityModel();
+  virtual ~ConstantVelocityMobilityModel();
 
   /**
    * \param speed the new speed to set.
@@ -57,12 +57,12 @@ public:
    * Set the current speed now to (dx,dy,dz)
    * Unit is meters/s
    */
-  void SetVelocity (const Vector& speed);
+  void SetVelocity(const Vector& speed);
 
 private:
-  virtual Vector DoGetPosition (void) const;
-  virtual void DoSetPosition (const Vector& position);
-  virtual Vector DoGetVelocity (void) const;
+  virtual Vector DoGetPosition(void) const;
+  virtual void DoSetPosition(const Vector& position);
+  virtual Vector DoGetVelocity(void) const;
   ConstantVelocityHelper m_helper; //!< helper object for this model
 };
 

@@ -40,59 +40,59 @@ namespace ns3
 class UcdChannelEncodings
 {
 public:
-  UcdChannelEncodings (void);
-  virtual ~UcdChannelEncodings (void);
+  UcdChannelEncodings(void);
+  virtual ~UcdChannelEncodings(void);
 
   /**
    * Set BW request opp size
    * \param bwReqOppSize the bandwidth request opp size
    */
-  void SetBwReqOppSize (uint16_t bwReqOppSize);
+  void SetBwReqOppSize(uint16_t bwReqOppSize);
   /**
    * Set range request opp size
    * \param rangReqOppSize the ranging request opp size
    */
-  void SetRangReqOppSize (uint16_t rangReqOppSize);
+  void SetRangReqOppSize(uint16_t rangReqOppSize);
   /**
    * Set frequency
    * \param frequency the frequency
    */
-  void SetFrequency (uint32_t frequency);
+  void SetFrequency(uint32_t frequency);
 
   /**
    * Get BW request opp size
    * \returns the bandwidth request opp size
    */
-  uint16_t GetBwReqOppSize (void) const;
+  uint16_t GetBwReqOppSize(void) const;
   /**
    * Get range request opp size
    * \returns the ragning request opp size
    */
-  uint16_t GetRangReqOppSize (void) const;
+  uint16_t GetRangReqOppSize(void) const;
   /**
    * Get frequency
    * \returns the frequency
    */
-  uint32_t GetFrequency (void) const;
+  uint32_t GetFrequency(void) const;
 
   /**
    * Get size
    * \returns the size
    */
-  uint16_t GetSize (void) const;
+  uint16_t GetSize(void) const;
 
   /**
    * Write item
    * \param start the iterator
    * \returns the updated iterator
    */
-  Buffer::Iterator Write (Buffer::Iterator start) const;
+  Buffer::Iterator Write(Buffer::Iterator start) const;
   /**
    * Read item
    * \param start the iterator
    * \returns the updated iterator
    */
-  Buffer::Iterator Read (Buffer::Iterator start);
+  Buffer::Iterator Read(Buffer::Iterator start);
 
 private:
   /**
@@ -100,13 +100,13 @@ private:
    * \param start the iterator
    * \returns the updated iterator
    */
-  virtual Buffer::Iterator DoWrite (Buffer::Iterator start) const = 0;
+  virtual Buffer::Iterator DoWrite(Buffer::Iterator start) const = 0;
   /**
    * Read item
    * \param start the iterator
    * \returns the updated iterator
    */
-  virtual Buffer::Iterator DoRead (Buffer::Iterator start) = 0;
+  virtual Buffer::Iterator DoRead(Buffer::Iterator start) = 0;
 
   uint16_t m_bwReqOppSize;   ///< BW request opp size
   uint16_t m_rangReqOppSize; ///< range request opp size
@@ -135,36 +135,36 @@ namespace ns3
 class OfdmUcdChannelEncodings : public UcdChannelEncodings
 {
 public:
-  OfdmUcdChannelEncodings (void);
-  ~OfdmUcdChannelEncodings (void);
+  OfdmUcdChannelEncodings(void);
+  ~OfdmUcdChannelEncodings(void);
 
   /**
    * Set SB channel reguest region full parameters
    * \param sbchnlReqRegionFullParams the channel request region full parameters
    */
-  void SetSbchnlReqRegionFullParams (uint8_t sbchnlReqRegionFullParams);
+  void SetSbchnlReqRegionFullParams(uint8_t sbchnlReqRegionFullParams);
   /**
    * Set SB channel for control codes
    * \param sbchnlFocContCodes the channel control codes
    */
-  void SetSbchnlFocContCodes (uint8_t sbchnlFocContCodes);
+  void SetSbchnlFocContCodes(uint8_t sbchnlFocContCodes);
 
   /**
    * Get SB channel request region full parameters
    * \returns the channel request region full parameters
    */
-  uint8_t GetSbchnlReqRegionFullParams (void) const;
+  uint8_t GetSbchnlReqRegionFullParams(void) const;
   /**
    * Get SB channel for control codes
    * \returns the channel for control codes
    */
-  uint8_t GetSbchnlFocContCodes (void) const;
+  uint8_t GetSbchnlFocContCodes(void) const;
 
   /**
    * Get size
    * \returns the size
    */
-  uint16_t GetSize (void) const;
+  uint16_t GetSize(void) const;
 
 private:
   /**
@@ -172,13 +172,13 @@ private:
    * \param start the iterator
    * \returns the updated iterator
    */
-  virtual Buffer::Iterator DoWrite (Buffer::Iterator start) const;
+  virtual Buffer::Iterator DoWrite(Buffer::Iterator start) const;
   /**
    * Read item
    * \param start the iterator
    * \returns the updated iterator
    */
-  virtual Buffer::Iterator DoRead (Buffer::Iterator start);
+  virtual Buffer::Iterator DoRead(Buffer::Iterator start);
 
   uint8_t m_sbchnlReqRegionFullParams; ///< SB channel request region full parameters
   uint8_t m_sbchnlFocContCodes;        ///< SB channel for control codes
@@ -227,69 +227,69 @@ public:
     UIUC_END_OF_MAP
   };
 
-  OfdmUlBurstProfile (void);
-  ~OfdmUlBurstProfile (void);
+  OfdmUlBurstProfile(void);
+  ~OfdmUlBurstProfile(void);
 
   /**
    * Set type
    * \param type the type
    */
-  void SetType (uint8_t type);
+  void SetType(uint8_t type);
   /**
    * Set length
    * \param length the length
    */
-  void SetLength (uint8_t length);
+  void SetLength(uint8_t length);
   /**
    * Set UIUC
    * \param uiuc the UIUC
    */
-  void SetUiuc (uint8_t uiuc);
+  void SetUiuc(uint8_t uiuc);
   /**
    * Set FEC code type
    * \param fecCodeType the FEC code type
    */
-  void SetFecCodeType (uint8_t fecCodeType);
+  void SetFecCodeType(uint8_t fecCodeType);
 
   /**
    * Get type
    * \returns the type
    */
-  uint8_t GetType (void) const;
+  uint8_t GetType(void) const;
   /**
    * Get length
    * \returns the length
    */
-  uint8_t GetLength (void) const;
+  uint8_t GetLength(void) const;
   /**
    * Get UIUC
    * \returns the UIUC
    */
-  uint8_t GetUiuc (void) const;
+  uint8_t GetUiuc(void) const;
   /**
    * Get FEC code type
    * \returns the FEC code type
    */
-  uint8_t GetFecCodeType (void) const;
+  uint8_t GetFecCodeType(void) const;
 
   /**
    * Get size
    * \returns the size
    */
-  uint16_t GetSize (void) const;
+  uint16_t GetSize(void) const;
 
   /**
    * Write item
    * \param start the iterator
    * \returns the updated iterator
    */
-  Buffer::Iterator Write (Buffer::Iterator start) const;
+  Buffer::Iterator Write(Buffer::Iterator start) const;
   /**
    * Read item
    * \param start the iterator
    * \returns the updated iterator
    */
-  Buffer::Iterator Read (Buffer::Iterator start);
+  Buffer::Iterator Read(Buffer::Iterator start);
 
 private:
   uint8_t m_type;   ///< type
@@ -325,106 +325,106 @@ namespace ns3
 class Ucd : public Header
 {
 public:
-  Ucd (void);
-  virtual ~Ucd (void);
+  Ucd(void);
+  virtual ~Ucd(void);
 
   /**
    * Set configuration change count
    * \param ucdCount the UCD count
    */
-  void SetConfigurationChangeCount (uint8_t ucdCount);
+  void SetConfigurationChangeCount(uint8_t ucdCount);
   /**
    * Set ranging backoff start
    * \param rangingBackoffStart ranging backoff start
    */
-  void SetRangingBackoffStart (uint8_t rangingBackoffStart);
+  void SetRangingBackoffStart(uint8_t rangingBackoffStart);
   /**
    * Set ranging backoff end
    * \param rangingBackoffEnd the ranging backoff end
    */
-  void SetRangingBackoffEnd (uint8_t rangingBackoffEnd);
+  void SetRangingBackoffEnd(uint8_t rangingBackoffEnd);
   /**
    * Set request backoff start
    * \param requestBackoffStart the request backoff start
    */
-  void SetRequestBackoffStart (uint8_t requestBackoffStart);
+  void SetRequestBackoffStart(uint8_t requestBackoffStart);
   /**
    * Set request backoff end
    * \param requestBackoffEnd the request backoff end
    */
-  void SetRequestBackoffEnd (uint8_t requestBackoffEnd);
+  void SetRequestBackoffEnd(uint8_t requestBackoffEnd);
   /**
    * Set channel encodings
    * \param channelEncodings the channel encodings
    */
-  void SetChannelEncodings (OfdmUcdChannelEncodings channelEncodings);
+  void SetChannelEncodings(OfdmUcdChannelEncodings channelEncodings);
   /**
    * Add UL burst profile
    * \param ulBurstProfile the UL burst profile
    */
-  void AddUlBurstProfile (OfdmUlBurstProfile ulBurstProfile);
+  void AddUlBurstProfile(OfdmUlBurstProfile ulBurstProfile);
   /**
    * Set NR UL burst profiles
    * \param nrUlBurstProfiles the NR UL burst profiles
    */
-  void SetNrUlBurstProfiles (uint8_t nrUlBurstProfiles);
+  void SetNrUlBurstProfiles(uint8_t nrUlBurstProfiles);
 
   /**
    * Get configuration change count
    * \returns the configuration change count
    */
-  uint8_t GetConfigurationChangeCount (void) const;
+  uint8_t GetConfigurationChangeCount(void) const;
   /**
    * Get ranging backoff start
    * \returns the ranging backoff start
    */
-  uint8_t GetRangingBackoffStart (void) const;
+  uint8_t GetRangingBackoffStart(void) const;
   /**
    * Get ranging backoff end
    * \returns the ranging backoff end value
    */
-  uint8_t GetRangingBackoffEnd (void) const;
+  uint8_t GetRangingBackoffEnd(void) const;
   /**
    * Get request backoff start
    * \returns the request backoff start value
    */
-  uint8_t GetRequestBackoffStart (void) const;
+  uint8_t GetRequestBackoffStart(void) const;
   /**
    * Get request backoff end
    * \returns the request backoff end value
    */
-  uint8_t GetRequestBackoffEnd (void) const;
+  uint8_t GetRequestBackoffEnd(void) const;
   /**
    * Get channel encodings
    * \returns the OFDM UCD channel encodings
    */
-  OfdmUcdChannelEncodings GetChannelEncodings (void) const;
+  OfdmUcdChannelEncodings GetChannelEncodings(void) const;
   /**
    * Get UL burst profiles
    * \returns the UL burst profile
    */
-  std::vector<OfdmUlBurstProfile> GetUlBurstProfiles (void) const;
+  std::vector<OfdmUlBurstProfile> GetUlBurstProfiles(void) const;
   /**
    * Get number UL burst profiles
    * \returns the number of UL burst profiles
    */
-  uint8_t GetNrUlBurstProfiles (void) const;
+  uint8_t GetNrUlBurstProfiles(void) const;
 
   /**
    * Get name
    * \returns the name string
    */
-  std::string GetName (void) const;
+  std::string GetName(void) const;
   /**
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
-  virtual TypeId GetInstanceTypeId (void) const;
-  void Print (std::ostream& os) const;
-  uint32_t GetSerializedSize (void) const;
-  void Serialize (Buffer::Iterator start) const;
-  uint32_t Deserialize (Buffer::Iterator start);
+  static TypeId GetTypeId(void);
+  virtual TypeId GetInstanceTypeId(void) const;
+  void Print(std::ostream& os) const;
+  uint32_t GetSerializedSize(void) const;
+  void Serialize(Buffer::Iterator start) const;
+  uint32_t Deserialize(Buffer::Iterator start);
 
 private:
   uint8_t m_configurationChangeCount;         ///< configuration change count
@@ -464,89 +464,89 @@ namespace ns3
 class OfdmUlMapIe
 {
 public:
-  OfdmUlMapIe (void);
-  ~OfdmUlMapIe (void);
+  OfdmUlMapIe(void);
+  ~OfdmUlMapIe(void);
 
   /**
    * Set CID
    * \param cid the CID
    */
-  void SetCid (const Cid& cid);
+  void SetCid(const Cid& cid);
   /**
    * Set start time
    * \param startTime the start time
    */
-  void SetStartTime (uint16_t startTime);
+  void SetStartTime(uint16_t startTime);
   /**
    * Set subchannel index
    * \param subchannelIndex
    */
-  void SetSubchannelIndex (uint8_t subchannelIndex);
+  void SetSubchannelIndex(uint8_t subchannelIndex);
   /**
    * Set UIUC
    * \param uiuc the UIUC
    */
-  void SetUiuc (uint8_t uiuc);
+  void SetUiuc(uint8_t uiuc);
   /**
    * Set duration
    * \param duration the duration
    */
-  void SetDuration (uint16_t duration);
+  void SetDuration(uint16_t duration);
   /**
    * Set midambe repetition interval
    * \param midambleRepetitionInterval the midambe repetition interval
    */
-  void SetMidambleRepetitionInterval (uint8_t midambleRepetitionInterval);
+  void SetMidambleRepetitionInterval(uint8_t midambleRepetitionInterval);
 
   /**
    * Get CID
    * \returns the CID
    */
-  Cid GetCid (void) const;
+  Cid GetCid(void) const;
   /**
    * Get start time
    * \returns the start time
    */
-  uint16_t GetStartTime (void) const;
+  uint16_t GetStartTime(void) const;
   /**
    * Get subchannel index
    * \returns the subchannel index
    */
-  uint8_t GetSubchannelIndex (void) const;
+  uint8_t GetSubchannelIndex(void) const;
   /**
    * Get UIUC
    * \returns the UIUC
    */
-  uint8_t GetUiuc (void) const;
+  uint8_t GetUiuc(void) const;
   /**
    * Get duration
    * \returns the duration
    */
-  uint16_t GetDuration (void) const;
+  uint16_t GetDuration(void) const;
   /**
    * Get Midamble repetition interval
    * \returns the midamble repetition interval
    */
-  uint8_t GetMidambleRepetitionInterval (void) const;
+  uint8_t GetMidambleRepetitionInterval(void) const;
 
   /**
    * Get size
    * \returns the size
    */
-  uint16_t GetSize (void) const;
+  uint16_t GetSize(void) const;
 
   /**
    * Write item
    * \param start the iterator
    * \returns the updated iterator
    */
-  Buffer::Iterator Write (Buffer::Iterator start) const;
+  Buffer::Iterator Write(Buffer::Iterator start) const;
   /**
    * Read item
    * \param start the iterator
    * \returns the updated iterator
    */
-  Buffer::Iterator Read (Buffer::Iterator start);
+  Buffer::Iterator Read(Buffer::Iterator start);
 
 private:
   Cid m_cid;                            ///< CID
@@ -588,56 +588,56 @@ namespace ns3
 class UlMap : public Header
 {
 public:
-  UlMap (void);
-  virtual ~UlMap (void);
+  UlMap(void);
+  virtual ~UlMap(void);
 
   /**
    * Set UCD count
    * \param ucdCount the UCD count
    */
-  void SetUcdCount (uint8_t ucdCount);
+  void SetUcdCount(uint8_t ucdCount);
   /**
    * Set allocation start time
    * \param allocationStartTime the allocation start time
    */
-  void SetAllocationStartTime (uint32_t allocationStartTime);
+  void SetAllocationStartTime(uint32_t allocationStartTime);
   /**
    * Add UL map element
    * \param ulMapElement the UL map element
    */
-  void AddUlMapElement (OfdmUlMapIe ulMapElement);
+  void AddUlMapElement(OfdmUlMapIe ulMapElement);
 
   /**
    * Get UCD count
    * \returns the UCD count
    */
-  uint8_t GetUcdCount (void) const;
+  uint8_t GetUcdCount(void) const;
   /**
    * Get allocation start time
    * \returns the allocation start time
    */
-  uint32_t GetAllocationStartTime (void) const;
+  uint32_t GetAllocationStartTime(void) const;
   /**
    * Get UL map elements
    * \returns the UL map elements
    */
-  std::list<OfdmUlMapIe> GetUlMapElements (void) const;
+  std::list<OfdmUlMapIe> GetUlMapElements(void) const;
 
   /**
    * Get name
    * \returns the name
    */
-  std::string GetName (void) const;
+  std::string GetName(void) const;
   /**
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
-  virtual TypeId GetInstanceTypeId (void) const;
-  void Print (std::ostream& os) const;
-  uint32_t GetSerializedSize (void) const;
-  void Serialize (Buffer::Iterator start) const;
-  uint32_t Deserialize (Buffer::Iterator start);
+  static TypeId GetTypeId(void);
+  virtual TypeId GetInstanceTypeId(void) const;
+  void Print(std::ostream& os) const;
+  uint32_t GetSerializedSize(void) const;
+  void Serialize(Buffer::Iterator start) const;
+  uint32_t Deserialize(Buffer::Iterator start);
 
 private:
   uint8_t m_reserved; ///< changed as per the amendment 802.16e-2005

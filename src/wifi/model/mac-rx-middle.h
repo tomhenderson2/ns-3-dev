@@ -48,15 +48,15 @@ public:
    */
   typedef Callback<void, Ptr<WifiMacQueueItem>, uint8_t /* link ID */> ForwardUpCallback;
 
-  MacRxMiddle ();
-  ~MacRxMiddle ();
+  MacRxMiddle();
+  ~MacRxMiddle();
 
   /**
    * Set a callback to forward the packet up.
    *
    * \param callback the callback to set
    */
-  void SetForwardCallback (ForwardUpCallback callback);
+  void SetForwardCallback(ForwardUpCallback callback);
 
   /**
    * Receive an MPDU on the given link.
@@ -64,7 +64,7 @@ public:
    * \param mpdu the MPDU
    * \param linkId the ID of the given link
    */
-  void Receive (Ptr<WifiMacQueueItem> mpdu, uint8_t linkId);
+  void Receive(Ptr<WifiMacQueueItem> mpdu, uint8_t linkId);
 
 private:
   /// allow MacRxMiddleTest associated class access
@@ -78,7 +78,7 @@ private:
    *
    * \return OriginatorRxStatus
    */
-  OriginatorRxStatus* Lookup (const WifiMacHeader* hdr);
+  OriginatorRxStatus* Lookup(const WifiMacHeader* hdr);
   /**
    * Check if we have already received the packet from the sender before
    * (by looking at the sequence control field).
@@ -89,7 +89,7 @@ private:
    * \return true if we already received the packet previously,
    *         false otherwise
    */
-  bool IsDuplicate (const WifiMacHeader* hdr, OriginatorRxStatus* originator) const;
+  bool IsDuplicate(const WifiMacHeader* hdr, OriginatorRxStatus* originator) const;
   /**
    * Check if the received packet is a fragment and handle it appropriately.
    * If the packet is not a fragment, the method returns the packet.
@@ -105,9 +105,9 @@ private:
    * \return a packet if the packet is successfully reassembled (or not a fragment),
    *         0 if we failed to reassemble the packet (e.g. missing fragments/out-of-order).
    */
-  Ptr<const Packet> HandleFragments (Ptr<const Packet> packet,
-                                     const WifiMacHeader* hdr,
-                                     OriginatorRxStatus* originator);
+  Ptr<const Packet> HandleFragments(Ptr<const Packet> packet,
+                                    const WifiMacHeader* hdr,
+                                    OriginatorRxStatus* originator);
 
   /**
    * typedef for a map between address and OriginatorRxStatus

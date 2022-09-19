@@ -82,30 +82,30 @@ class A2A4RsrqHandoverAlgorithm : public LteHandoverAlgorithm
 {
 public:
   /// Creates an A2-A4-RSRQ handover algorithm instance.
-  A2A4RsrqHandoverAlgorithm ();
+  A2A4RsrqHandoverAlgorithm();
 
-  virtual ~A2A4RsrqHandoverAlgorithm ();
+  virtual ~A2A4RsrqHandoverAlgorithm();
 
   /**
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId ();
+  static TypeId GetTypeId();
 
   // inherited from LteHandoverAlgorithm
-  virtual void SetLteHandoverManagementSapUser (LteHandoverManagementSapUser* s);
-  virtual LteHandoverManagementSapProvider* GetLteHandoverManagementSapProvider ();
+  virtual void SetLteHandoverManagementSapUser(LteHandoverManagementSapUser* s);
+  virtual LteHandoverManagementSapProvider* GetLteHandoverManagementSapProvider();
 
   /// let the forwarder class access the protected and private members
   friend class MemberLteHandoverManagementSapProvider<A2A4RsrqHandoverAlgorithm>;
 
 protected:
   // inherited from Object
-  virtual void DoInitialize ();
-  virtual void DoDispose ();
+  virtual void DoInitialize();
+  virtual void DoDispose();
 
   // inherited from LteHandoverAlgorithm as a Handover Management SAP implementation
-  void DoReportUeMeas (uint16_t rnti, LteRrcSap::MeasResults measResults);
+  void DoReportUeMeas(uint16_t rnti, LteRrcSap::MeasResults measResults);
 
 private:
   /**
@@ -114,7 +114,7 @@ private:
    * \param rnti The RNTI of the UE who reported the event.
    * \param servingCellRsrq The RSRQ of this cell as reported by the UE.
    */
-  void EvaluateHandover (uint16_t rnti, uint8_t servingCellRsrq);
+  void EvaluateHandover(uint16_t rnti, uint8_t servingCellRsrq);
 
   /**
    * Determines if a neighbour cell is a valid destination for handover.
@@ -123,7 +123,7 @@ private:
    * \param cellId The cell ID of the neighbour cell.
    * \return True if the cell is a valid destination for handover.
    */
-  bool IsValidNeighbour (uint16_t cellId);
+  bool IsValidNeighbour(uint16_t cellId);
 
   /**
    * Called when Event A4 is reported, then update the measurements table.
@@ -135,7 +135,7 @@ private:
    * \param cellId The cell ID of the measured cell.
    * \param rsrq The RSRQ of the cell as measured by the UE.
    */
-  void UpdateNeighbourMeasurements (uint16_t rnti, uint16_t cellId, uint8_t rsrq);
+  void UpdateNeighbourMeasurements(uint16_t rnti, uint16_t cellId, uint8_t rsrq);
 
   /// The expected measurement identities for A2 measurements.
   std::vector<uint8_t> m_a2MeasIds;

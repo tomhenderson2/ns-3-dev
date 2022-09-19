@@ -42,39 +42,39 @@ namespace ns3
 class HtCapabilities : public WifiInformationElement
 {
 public:
-  HtCapabilities ();
+  HtCapabilities();
 
   // Implementations of pure virtual methods of WifiInformationElement
-  WifiInformationElementId ElementId () const override;
-  uint8_t GetInformationFieldSize () const override;
-  void SerializeInformationField (Buffer::Iterator start) const override;
-  uint8_t DeserializeInformationField (Buffer::Iterator start, uint8_t length) override;
+  WifiInformationElementId ElementId() const override;
+  uint8_t GetInformationFieldSize() const override;
+  void SerializeInformationField(Buffer::Iterator start) const override;
+  uint8_t DeserializeInformationField(Buffer::Iterator start, uint8_t length) override;
   /* This information element is a bit special in that it is only
      included if the STA is an HT STA. To support this we
      override the Serialize and GetSerializedSize methods of
      WifiInformationElement. */
-  Buffer::Iterator Serialize (Buffer::Iterator start) const override;
-  uint16_t GetSerializedSize () const override;
+  Buffer::Iterator Serialize(Buffer::Iterator start) const override;
+  uint16_t GetSerializedSize() const override;
 
   /**
    * Set the HT supported field.
    *
    * \param htSupported the HT supported field
    */
-  void SetHtSupported (uint8_t htSupported);
+  void SetHtSupported(uint8_t htSupported);
 
   /**
    * Set the HT Capabilities Info field in the HT Capabilities information element.
    *
    * \param ctrl the HT Capabilities Info field in the HT Capabilities information element
    */
-  void SetHtCapabilitiesInfo (uint16_t ctrl);
+  void SetHtCapabilitiesInfo(uint16_t ctrl);
   /**
    * Set the A-MPDU Parameters field in the HT Capabilities information element.
    *
    * \param ctrl the A-MPDU Parameters field in the HT Capabilities information element
    */
-  void SetAmpduParameters (uint8_t ctrl);
+  void SetAmpduParameters(uint8_t ctrl);
   /**
    * Set the Supported MCS Set field in the HT Capabilities information element.
    *
@@ -82,13 +82,13 @@ public:
    * information element \param ctrl2 the last 64 bytes of the Supported MCS Set field in the HT
    * Capabilities information element
    */
-  void SetSupportedMcsSet (uint64_t ctrl1, uint64_t ctrl2);
+  void SetSupportedMcsSet(uint64_t ctrl1, uint64_t ctrl2);
   /**
    * Set the Extended HT Capabilities field in the HT Capabilities information element.
    *
    * \param ctrl the Extended HT Capabilities field in the HT Capabilities information element
    */
-  void SetExtendedHtCapabilities (uint16_t ctrl);
+  void SetExtendedHtCapabilities(uint16_t ctrl);
   /**
    * Set the Transmit Beamforming (TxBF) Capabilities field in the HT Capabilities information
    * element.
@@ -96,7 +96,7 @@ public:
    * \param ctrl the Transmit Beamforming (TxBF) Capabilities field in the HT Capabilities
    * information element
    */
-  void SetTxBfCapabilities (uint32_t ctrl);
+  void SetTxBfCapabilities(uint32_t ctrl);
   /**
    * Set the the Antenna Selection (ASEL) Capabilities field in the HT Capabilities information
    * element.
@@ -104,101 +104,101 @@ public:
    * \param ctrl the Antenna Selection (ASEL) Capabilities field in the HT Capabilities information
    * element
    */
-  void SetAntennaSelectionCapabilities (uint8_t ctrl);
+  void SetAntennaSelectionCapabilities(uint8_t ctrl);
 
   /**
    * Set the LDPC field.
    *
    * \param ldpc the LDPC field
    */
-  void SetLdpc (uint8_t ldpc);
+  void SetLdpc(uint8_t ldpc);
   /**
    * Set the supported channel width field.
    *
    * \param supportedChannelWidth the supported channel width field
    */
-  void SetSupportedChannelWidth (uint8_t supportedChannelWidth);
+  void SetSupportedChannelWidth(uint8_t supportedChannelWidth);
   /**
    * Set the short guard interval 20 field.
    *
    * \param shortGuardInterval the short guard interval
    */
-  void SetShortGuardInterval20 (uint8_t shortGuardInterval);
+  void SetShortGuardInterval20(uint8_t shortGuardInterval);
   /**
    * Set the short guard interval 40 field.
    *
    * \param shortGuardInterval the short guard interval
    */
-  void SetShortGuardInterval40 (uint8_t shortGuardInterval);
+  void SetShortGuardInterval40(uint8_t shortGuardInterval);
   /**
    * Set the maximum AMSDU length.
    *
    * \param maxAmsduLength Either 3839 or 7935
    */
-  void SetMaxAmsduLength (uint16_t maxAmsduLength);
+  void SetMaxAmsduLength(uint16_t maxAmsduLength);
   /**
    * Set the LSIG protection support.
    *
    * \param lSigProtection the LSIG protection support field
    */
-  void SetLSigProtectionSupport (uint8_t lSigProtection);
+  void SetLSigProtectionSupport(uint8_t lSigProtection);
 
   /**
    * Set the maximum AMPDU length.
    *
    * \param maxAmpduLength 2^(13 + x) - 1, x in the range 0 to 3
    */
-  void SetMaxAmpduLength (uint32_t maxAmpduLength);
+  void SetMaxAmpduLength(uint32_t maxAmpduLength);
 
   /**
    * Set the receive MCS bitmask.
    *
    * \param index the index of the receive MCS
    */
-  void SetRxMcsBitmask (uint8_t index);
+  void SetRxMcsBitmask(uint8_t index);
   /**
    * Set the receive highest supported data rate.
    *
    * \param maxSupportedRate the maximum supported data rate
    */
-  void SetRxHighestSupportedDataRate (uint16_t maxSupportedRate);
+  void SetRxHighestSupportedDataRate(uint16_t maxSupportedRate);
   /**
    * Set the transmit MCS set defined.
    *
    * \param txMcsSetDefined the TX MCS set defined
    */
-  void SetTxMcsSetDefined (uint8_t txMcsSetDefined);
+  void SetTxMcsSetDefined(uint8_t txMcsSetDefined);
   /**
    * Set the transmit / receive MCS set unequal.
    *
    * \param txRxMcsSetUnequal the TX/RX MCS set unequal field
    */
-  void SetTxRxMcsSetUnequal (uint8_t txRxMcsSetUnequal);
+  void SetTxRxMcsSetUnequal(uint8_t txRxMcsSetUnequal);
   /**
    * Set the transmit maximum N spatial streams.
    *
    * \param maxTxSpatialStreams the maximum number of TX SSs
    */
-  void SetTxMaxNSpatialStreams (uint8_t maxTxSpatialStreams);
+  void SetTxMaxNSpatialStreams(uint8_t maxTxSpatialStreams);
   /**
    * Set the transmit unequal modulation.
    *
    * \param txUnequalModulation the TX unequal modulation field
    */
-  void SetTxUnequalModulation (uint8_t txUnequalModulation);
+  void SetTxUnequalModulation(uint8_t txUnequalModulation);
 
   /**
    * Return the HT Capabilities Info field in the HT Capabilities information element.
    *
    * \return the HT Capabilities Info field in the HT Capabilities information element
    */
-  uint16_t GetHtCapabilitiesInfo (void) const;
+  uint16_t GetHtCapabilitiesInfo(void) const;
   /**
    * Return the A-MPDU Parameters field in the HT Capabilities information element.
    *
    * \return the A-MPDU Parameters field in the HT Capabilities information element
    */
-  uint8_t GetAmpduParameters (void) const;
+  uint8_t GetAmpduParameters(void) const;
   /**
    * Return the first 64 bytes of the Supported MCS Set field in the HT Capabilities information
    * element.
@@ -206,7 +206,7 @@ public:
    * \return the first 64 bytes of the Supported MCS Set field in the HT Capabilities information
    * element
    */
-  uint64_t GetSupportedMcsSet1 (void) const;
+  uint64_t GetSupportedMcsSet1(void) const;
   /**
    * Return the last 64 bytes of the Supported MCS Set field in the HT Capabilities information
    * element.
@@ -214,13 +214,13 @@ public:
    * \return the last 64 bytes of the Supported MCS Set field in the HT Capabilities information
    * element
    */
-  uint64_t GetSupportedMcsSet2 (void) const;
+  uint64_t GetSupportedMcsSet2(void) const;
   /**
    * Return the Extended HT Capabilities field in the HT Capabilities information element.
    *
    * \return the Extended HT Capabilities field in the HT Capabilities information element
    */
-  uint16_t GetExtendedHtCapabilities (void) const;
+  uint16_t GetExtendedHtCapabilities(void) const;
   /**
    * Return the Transmit Beamforming (TxBF) Capabilities field in the HT Capabilities information
    * element.
@@ -228,7 +228,7 @@ public:
    * \return the Transmit Beamforming (TxBF) Capabilities field in the HT Capabilities information
    * element
    */
-  uint32_t GetTxBfCapabilities (void) const;
+  uint32_t GetTxBfCapabilities(void) const;
   /**
    * Return the Antenna Selection (ASEL) Capabilities field in the HT Capabilities information
    * element.
@@ -236,38 +236,38 @@ public:
    * \return the Antenna Selection (ASEL) Capabilities field in the HT Capabilities information
    * element
    */
-  uint8_t GetAntennaSelectionCapabilities (void) const;
+  uint8_t GetAntennaSelectionCapabilities(void) const;
 
   /**
    * Return LDPC.
    *
    * \return the LDPC value
    */
-  uint8_t GetLdpc (void) const;
+  uint8_t GetLdpc(void) const;
   /**
    * Return the supported channel width.
    *
    * \return the supported channel width
    */
-  uint8_t GetSupportedChannelWidth (void) const;
+  uint8_t GetSupportedChannelWidth(void) const;
   /**
    * Return the short guard interval 20 value.
    *
    * \return the short guard interval 20 value
    */
-  uint8_t GetShortGuardInterval20 (void) const;
+  uint8_t GetShortGuardInterval20(void) const;
   /**
    * Return the maximum A-MSDU length.
    *
    * \return the maximum A-MSDU length
    */
-  uint16_t GetMaxAmsduLength (void) const;
+  uint16_t GetMaxAmsduLength(void) const;
   /**
    * Return the maximum A-MPDU length.
    *
    * \return the maximum A-MPDU length
    */
-  uint32_t GetMaxAmpduLength (void) const;
+  uint32_t GetMaxAmpduLength(void) const;
   /**
    * Return the is MCS supported flag.
    *
@@ -275,13 +275,13 @@ public:
    *
    * \return true if successful
    */
-  bool IsSupportedMcs (uint8_t mcs) const;
+  bool IsSupportedMcs(uint8_t mcs) const;
   /**
    * Return the receive highest supported antennas.
    *
    * \return the receive highest supported antennas
    */
-  uint8_t GetRxHighestSupportedAntennas (void) const;
+  uint8_t GetRxHighestSupportedAntennas(void) const;
 
 private:
   // HT Capabilities Info field
@@ -372,7 +372,7 @@ private:
  *
  * \returns output stream
  */
-std::ostream& operator<< (std::ostream& os, const HtCapabilities& htcapabilities);
+std::ostream& operator<<(std::ostream& os, const HtCapabilities& htcapabilities);
 
 } // namespace ns3
 

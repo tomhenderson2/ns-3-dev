@@ -35,28 +35,27 @@ using namespace flame;
  */
 struct FlameHeaderTest : public TestCase
 {
-  FlameHeaderTest ()
-      : TestCase ("FlameHeader roundtrip serialization")
+  FlameHeaderTest()
+      : TestCase("FlameHeader roundtrip serialization")
   {
   }
 
-  void DoRun ();
+  void DoRun();
 };
 
-void
-FlameHeaderTest::DoRun ()
+void FlameHeaderTest::DoRun()
 {
   FlameHeader a;
-  a.AddCost (123);
-  a.SetSeqno (456);
-  a.SetOrigDst (Mac48Address ("11:22:33:44:55:66"));
-  a.SetOrigSrc (Mac48Address ("00:11:22:33:44:55"));
-  a.SetProtocol (0x806);
-  Ptr<Packet> packet = Create<Packet> ();
-  packet->AddHeader (a);
+  a.AddCost(123);
+  a.SetSeqno(456);
+  a.SetOrigDst(Mac48Address("11:22:33:44:55:66"));
+  a.SetOrigSrc(Mac48Address("00:11:22:33:44:55"));
+  a.SetProtocol(0x806);
+  Ptr<Packet> packet = Create<Packet>();
+  packet->AddHeader(a);
   FlameHeader b;
-  packet->RemoveHeader (b);
-  NS_TEST_ASSERT_MSG_EQ (b, a, "FlameHeader roundtrip serialization works");
+  packet->RemoveHeader(b);
+  NS_TEST_ASSERT_MSG_EQ(b, a, "FlameHeader roundtrip serialization works");
 }
 
 //-----------------------------------------------------------------------------
@@ -70,17 +69,17 @@ FlameHeaderTest::DoRun ()
 class FlameRtableTest : public TestCase
 {
 public:
-  FlameRtableTest ();
-  void DoRun ();
+  FlameRtableTest();
+  void DoRun();
 
 private:
   /// Test Add apth and lookup path;
-  void TestLookup ();
+  void TestLookup();
 
   /// Test add path and try to lookup after entry has expired
-  void TestAddPath ();
+  void TestAddPath();
   /// Test add path and try to lookup after entry has expired
-  void TestExpire ();
+  void TestExpire();
 
 private:
   Mac48Address dst;       ///< destination address
@@ -94,52 +93,48 @@ private:
 /// Test instance
 static FlameRtableTest g_FlameRtableTest;
 
-FlameRtableTest::FlameRtableTest ()
-    : TestCase ("FlameRtable"),
-      dst ("01:00:00:01:00:01"),
-      hop ("01:00:00:01:00:03"),
-      iface (8010),
-      cost (10),
-      seqnum (1)
+FlameRtableTest::FlameRtableTest()
+    : TestCase("FlameRtable"),
+      dst("01:00:00:01:00:01"),
+      hop("01:00:00:01:00:03"),
+      iface(8010),
+      cost(10),
+      seqnum(1)
 {
 }
 
-void
-FlameRtableTest::TestLookup ()
+void FlameRtableTest::TestLookup()
 {
-  FlameRtable::LookupResult correct (hop, iface, cost, seqnum);
+  FlameRtable::LookupResult correct(hop, iface, cost, seqnum);
 
-  table->AddPath (dst, hop, iface, cost, seqnum);
-  NS_TEST_EXPECT_MSG_EQ ((table->Lookup (dst) == correct), true, "Routing table lookup works");
+  table->AddPath(dst, hop, iface, cost, seqnum);
+  NS_TEST_EXPECT_MSG_EQ((table->Lookup(dst) == correct), true, "Routing table lookup works");
 }
 
-void
-FlameRtableTest::TestAddPath ()
+void FlameRtableTest::TestAddPath()
 {
-  table->AddPath (dst, hop, iface, cost, seqnum);
+  table->AddPath(dst, hop, iface, cost, seqnum);
 }
 
-void
-FlameRtableTest::TestExpire ()
+void FlameRtableTest::TestExpire()
 {
   // this is assumed to be called when path records are already expired
-  FlameRtable::LookupResult correct (hop, iface, cost, seqnum);
-  NS_TEST_EXPECT_MSG_EQ (table->Lookup (dst).IsValid (),
-                         false,
-                         "Routing table records expirations works");
+  FlameRtable::LookupResult correct(hop, iface, cost, seqnum);
+  NS_TEST_EXPECT_MSG_EQ(table->Lookup(dst).IsValid(),
+                        false,
+                        "Routing table records expirations works");
 }
 
-void
-FlameRtableTest::DoRun ()
+void FlameRtableTest::DoRun()
 {
-  table = CreateObject<FlameRtable> ();
+  table = CreateObject<FlameRtable>();
 
-  Simulator::Schedule (Seconds (0), &FlameRtableTest::TestLookup, this);
-  Simulator::Schedule (Seconds (1), &FlameRtableTest::TestAddPath, this);
-  Simulator::Schedule (Seconds (122), &FlameRtableTest::TestExpire, this);
+  Simulator::Schedule(Seconds(0), &FlameRtableTest::TestLookup, this);
+  Simulator::Schedule(Seconds(1), &FlameRtableTest::TestAddPath, this);
+  Simulator::Schedule(Seconds(122), &FlameRtableTest::TestExpire, this);
 
-  Simulator::Run ();
-  Simulator::Destroy ();
+  Simulator::Run();
+  Simulator::Destroy();
 }
 
 /**
@@ -151,14 +146,14 @@ FlameRtableTest::DoRun ()
 class FlameTestSuite : public TestSuite
 {
 public:
-  FlameTestSuite ();
+  FlameTestSuite();
 };
 
-FlameTestSuite::FlameTestSuite ()
-    : TestSuite ("devices-mesh-flame", UNIT)
+FlameTestSuite::FlameTestSuite()
+    : TestSuite("devices-mesh-flame", UNIT)
 {
-  AddTestCase (new FlameHeaderTest, TestCase::QUICK);
-  AddTestCase (new FlameRtableTest, TestCase::QUICK);
+  AddTestCase(new FlameHeaderTest, TestCase::QUICK);
+  AddTestCase(new FlameRtableTest, TestCase::QUICK);
 }
 
 static FlameTestSuite g_flameTestSuite; ///< the test suite

@@ -43,26 +43,26 @@ namespace ns3
 class BitDeserializer
 {
 public:
-  BitDeserializer ();
+  BitDeserializer();
 
   /**
    * Pushes some bytes into the blob to be deserialized.
    * \param bytes The bytes to add.
    */
-  void PushBytes (std::vector<uint8_t> bytes);
+  void PushBytes(std::vector<uint8_t> bytes);
 
   /**
    * Pushes some bytes into the blob to be deserialized.
    * \param bytes The bytes to add.
    * \param size The length of the array.
    */
-  void PushBytes (uint8_t* bytes, uint32_t size);
+  void PushBytes(uint8_t* bytes, uint32_t size);
 
   /**
    * Pushes one byte into the blob to be deserialized.
    * \param byte The byte to add.
    */
-  void PushByte (uint8_t byte);
+  void PushByte(uint8_t byte);
 
   /**
    * Pops a given number of bits from the blob front. In other terms,
@@ -74,13 +74,13 @@ public:
    * \param size The number of bits to pop.
    * \return The popped bits value
    */
-  uint64_t GetBits (uint8_t size);
+  uint64_t GetBits(uint8_t size);
 
 private:
   /**
    * Prepare the byte array to the deserialization.
    */
-  void PrepareDeserialization ();
+  void PrepareDeserialization();
 
   std::deque<bool> m_blob;          //!< Blob of bits ready to be deserialized.
   std::vector<uint8_t> m_bytesBlob; //!< Blob of bytes to be deserialized.

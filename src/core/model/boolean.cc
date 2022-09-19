@@ -31,97 +31,91 @@
 namespace ns3
 {
 
-NS_LOG_COMPONENT_DEFINE ("Boolean");
+NS_LOG_COMPONENT_DEFINE("Boolean");
 
-BooleanValue::BooleanValue ()
-    : m_value (false)
+BooleanValue::BooleanValue()
+    : m_value(false)
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
 }
 
-BooleanValue::BooleanValue (bool value)
-    : m_value (value)
+BooleanValue::BooleanValue(bool value)
+    : m_value(value)
 {
-  NS_LOG_FUNCTION (this << value);
+  NS_LOG_FUNCTION(this << value);
 }
 
-void
-BooleanValue::Set (bool value)
+void BooleanValue::Set(bool value)
 {
-  NS_LOG_FUNCTION (this << value);
+  NS_LOG_FUNCTION(this << value);
   m_value = value;
 }
 
-bool
-BooleanValue::Get (void) const
+bool BooleanValue::Get(void) const
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
   return m_value;
 }
 
-BooleanValue::operator bool () const
+BooleanValue::operator bool() const
 {
   return m_value;
 }
 
-std::ostream&
-operator<< (std::ostream& os, const BooleanValue& value)
+std::ostream& operator<<(std::ostream& os, const BooleanValue& value)
 {
-  if (value.Get ())
-    {
-      os << "true";
-    }
+  if (value.Get())
+  {
+    os << "true";
+  }
   else
-    {
-      os << "false";
-    }
+  {
+    os << "false";
+  }
   return os;
 }
 
-Ptr<AttributeValue>
-BooleanValue::Copy (void) const
+Ptr<AttributeValue> BooleanValue::Copy(void) const
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
 
-  return Create<BooleanValue> (*this);
+  return Create<BooleanValue>(*this);
 }
 
-std::string
-BooleanValue::SerializeToString (Ptr<const AttributeChecker> checker) const
+std::string BooleanValue::SerializeToString(Ptr<const AttributeChecker> checker) const
 {
-  NS_LOG_FUNCTION (this << checker);
+  NS_LOG_FUNCTION(this << checker);
 
   if (m_value)
-    {
-      return "true";
-    }
+  {
+    return "true";
+  }
   else
-    {
-      return "false";
-    }
+  {
+    return "false";
+  }
 }
 
-bool
-BooleanValue::DeserializeFromString (std::string value, Ptr<const AttributeChecker> checker)
+bool BooleanValue::DeserializeFromString(std::string value, Ptr<const AttributeChecker> checker)
 {
-  NS_LOG_FUNCTION (this << value << checker);
+  NS_LOG_FUNCTION(this << value << checker);
 
   if (value == "true" || value == "1" || value == "t")
-    {
-      m_value = true;
-      return true;
-    }
+  {
+    m_value = true;
+    return true;
+  }
   else if (value == "false" || value == "0" || value == "f")
-    {
-      m_value = false;
-      return true;
-    }
+  {
+    m_value = false;
+    return true;
+  }
   else
-    {
-      return false;
-    }
+  {
+    return false;
+  }
 }
 
-ATTRIBUTE_CHECKER_IMPLEMENT_WITH_NAME (Boolean, "bool");
+ATTRIBUTE_CHECKER_IMPLEMENT_WITH_NAME(Boolean, "bool");
 
 } // namespace ns3

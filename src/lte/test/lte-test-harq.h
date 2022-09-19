@@ -48,11 +48,11 @@ public:
    * \param amcBer the AMC bit error rate
    * \param thrRef the throughput reference
    */
-  LenaHarqTestCase (uint16_t nUser, uint16_t dist, uint16_t tbSize, double amcBer, double thrRef);
-  virtual ~LenaHarqTestCase ();
+  LenaHarqTestCase(uint16_t nUser, uint16_t dist, uint16_t tbSize, double amcBer, double thrRef);
+  virtual ~LenaHarqTestCase();
 
 private:
-  virtual void DoRun (void);
+  virtual void DoRun(void);
   /**
    * Build name string function
    *
@@ -61,7 +61,7 @@ private:
    * \param tbSize
    * \returns name string
    */
-  static std::string BuildNameString (uint16_t nUser, uint16_t dist, uint16_t tbSize);
+  static std::string BuildNameString(uint16_t nUser, uint16_t dist, uint16_t tbSize);
   uint16_t m_nUser;       ///< number of UE nodes
   uint16_t m_dist;        ///< distance between nodes
   double m_amcBer;        ///< AMC bit error rate
@@ -78,7 +78,7 @@ private:
 class LenaTestHarqSuite : public TestSuite
 {
 public:
-  LenaTestHarqSuite ();
+  LenaTestHarqSuite();
 };
 
 #endif /* LENA_TEST_HARQ_H */

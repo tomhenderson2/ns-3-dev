@@ -51,30 +51,30 @@ public:
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
-  PacketSocketServer ();
+  PacketSocketServer();
 
-  virtual ~PacketSocketServer ();
+  virtual ~PacketSocketServer();
 
   /**
    * \brief set the local address and protocol to be used
    * \param addr local address
    */
-  void SetLocal (PacketSocketAddress addr);
+  void SetLocal(PacketSocketAddress addr);
 
 protected:
-  virtual void DoDispose (void);
+  virtual void DoDispose(void);
 
 private:
-  virtual void StartApplication (void);
-  virtual void StopApplication (void);
+  virtual void StartApplication(void);
+  virtual void StopApplication(void);
 
   /**
    * \brief Handle a packet received by the application
    * \param socket the receiving socket
    */
-  void HandleRead (Ptr<Socket> socket);
+  void HandleRead(Ptr<Socket> socket);
 
   uint32_t m_pktRx;   //!< The number of received packets
   uint32_t m_bytesRx; //!< Total bytes received

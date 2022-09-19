@@ -95,27 +95,27 @@ public:
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
-  WifiMac ();
-  virtual ~WifiMac ();
+  WifiMac();
+  virtual ~WifiMac();
 
   // Delete copy constructor and assignment operator to avoid misuse
-  WifiMac (const WifiMac&) = delete;
-  WifiMac& operator= (const WifiMac&) = delete;
+  WifiMac(const WifiMac&) = delete;
+  WifiMac& operator=(const WifiMac&) = delete;
 
   /**
    * Sets the device this PHY is associated with.
    *
    * \param device the device this PHY is associated with
    */
-  void SetDevice (const Ptr<WifiNetDevice> device);
+  void SetDevice(const Ptr<WifiNetDevice> device);
   /**
    * Return the device this PHY is associated with
    *
    * \return the device this PHY is associated with
    */
-  Ptr<WifiNetDevice> GetDevice (void) const;
+  Ptr<WifiNetDevice> GetDevice(void) const;
 
   /**
    * Get the Frame Exchange Manager associated with the given link
@@ -123,7 +123,7 @@ public:
    * \param linkId the ID of the given link
    * \return the Frame Exchange Manager
    */
-  Ptr<FrameExchangeManager> GetFrameExchangeManager (uint8_t linkId = SINGLE_LINK_OP_ID) const;
+  Ptr<FrameExchangeManager> GetFrameExchangeManager(uint8_t linkId = SINGLE_LINK_OP_ID) const;
 
   /**
    * Get the Channel Access Manager associated with the given link
@@ -131,42 +131,42 @@ public:
    * \param linkId the ID of the given link
    * \return the Channel Access Manager
    */
-  Ptr<ChannelAccessManager> GetChannelAccessManager (uint8_t linkId = SINGLE_LINK_OP_ID) const;
+  Ptr<ChannelAccessManager> GetChannelAccessManager(uint8_t linkId = SINGLE_LINK_OP_ID) const;
 
   /**
    * Get the number of links (can be greater than 1 for 11be devices only).
    *
    * \return the number of links used by this MAC
    */
-  uint8_t GetNLinks (void) const;
+  uint8_t GetNLinks(void) const;
   /**
    * Get the ID of the link having the given MAC address, if any.
    *
    * \param address the given MAC address
    * \return the ID of the link having the given MAC address, if any
    */
-  virtual std::optional<uint8_t> GetLinkIdByAddress (const Mac48Address& address) const;
+  virtual std::optional<uint8_t> GetLinkIdByAddress(const Mac48Address& address) const;
 
   /**
    * Accessor for the Txop object
    *
    * \return a smart pointer to Txop
    */
-  Ptr<Txop> GetTxop (void) const;
+  Ptr<Txop> GetTxop(void) const;
   /**
    * Accessor for a specified EDCA object
    *
    * \param ac the Access Category
    * \return a smart pointer to a QosTxop
    */
-  Ptr<QosTxop> GetQosTxop (AcIndex ac) const;
+  Ptr<QosTxop> GetQosTxop(AcIndex ac) const;
   /**
    * Accessor for a specified EDCA object
    *
    * \param tid the Traffic ID
    * \return a smart pointer to a QosTxop
    */
-  Ptr<QosTxop> GetQosTxop (uint8_t tid) const;
+  Ptr<QosTxop> GetQosTxop(uint8_t tid) const;
   /**
    * Get the wifi MAC queue of the (Qos)Txop associated with the given AC,
    * if such (Qos)Txop is installed, or a null pointer, otherwise.
@@ -175,7 +175,7 @@ public:
    * \return the wifi MAC queue of the (Qos)Txop associated with the given AC,
    *         if such (Qos)Txop is installed, or a null pointer, otherwise
    */
-  virtual Ptr<WifiMacQueue> GetTxopQueue (AcIndex ac) const;
+  virtual Ptr<WifiMacQueue> GetTxopQueue(AcIndex ac) const;
 
   /**
    * This method is invoked by a subclass to specify what type of
@@ -184,18 +184,18 @@ public:
    *
    * \param type the type of station.
    */
-  void SetTypeOfStation (TypeOfStation type);
+  void SetTypeOfStation(TypeOfStation type);
   /**
    * Return the type of station.
    *
    * \return the type of station.
    */
-  TypeOfStation GetTypeOfStation (void) const;
+  TypeOfStation GetTypeOfStation(void) const;
 
   /**
    * \param ssid the current SSID of this MAC layer.
    */
-  void SetSsid (Ssid ssid);
+  void SetSsid(Ssid ssid);
   /**
    * \brief Sets the interface in promiscuous mode.
    *
@@ -203,35 +203,35 @@ public:
    * filtering on the incoming frame path may affect the overall
    * behavior.
    */
-  void SetPromisc (void);
+  void SetPromisc(void);
   /**
    * Enable or disable CTS-to-self feature.
    *
    * \param enable true if CTS-to-self is to be supported,
    *               false otherwise
    */
-  void SetCtsToSelfSupported (bool enable);
+  void SetCtsToSelfSupported(bool enable);
 
   /**
    * \return the MAC address associated to this MAC layer.
    */
-  Mac48Address GetAddress (void) const;
+  Mac48Address GetAddress(void) const;
   /**
    * \return the SSID which this MAC layer is going to try to stay in.
    */
-  Ssid GetSsid (void) const;
+  Ssid GetSsid(void) const;
   /**
    * \param address the current address of this MAC layer.
    */
-  virtual void SetAddress (Mac48Address address);
+  virtual void SetAddress(Mac48Address address);
   /**
    * \return the BSSID of the network this device belongs to.
    */
-  Mac48Address GetBssid (void) const;
+  Mac48Address GetBssid(void) const;
   /**
    * \param bssid the BSSID of the network that this device belongs to.
    */
-  void SetBssid (Mac48Address bssid);
+  void SetBssid(Mac48Address bssid);
 
   /**
    * Return true if packets can be forwarded to the given destination,
@@ -240,7 +240,7 @@ public:
    * \param to the address to which the packet should be sent
    * \return whether packets can be forwarded to the given destination
    */
-  virtual bool CanForwardPacketsTo (Mac48Address to) const = 0;
+  virtual bool CanForwardPacketsTo(Mac48Address to) const = 0;
   /**
    * \param packet the packet to send.
    * \param to the address to which the packet should be sent.
@@ -252,7 +252,7 @@ public:
    * this device to operate in a bridged mode, forwarding received
    * frames without altering the source address.
    */
-  virtual void Enqueue (Ptr<Packet> packet, Mac48Address to, Mac48Address from);
+  virtual void Enqueue(Ptr<Packet> packet, Mac48Address to, Mac48Address from);
   /**
    * \param packet the packet to send.
    * \param to the address to which the packet should be sent.
@@ -261,7 +261,7 @@ public:
    * dequeued as soon as the DCF function determines that
    * access it granted to this MAC.
    */
-  virtual void Enqueue (Ptr<Packet> packet, Mac48Address to) = 0;
+  virtual void Enqueue(Ptr<Packet> packet, Mac48Address to) = 0;
   /**
    * \return if this MAC supports sending from arbitrary address.
    *
@@ -269,36 +269,36 @@ public:
    * This function returns true if sending from arbitrary address is supported,
    * false otherwise.
    */
-  virtual bool SupportsSendFrom (void) const;
+  virtual bool SupportsSendFrom(void) const;
 
   /**
    * \param phys the physical layers attached to this MAC.
    */
-  virtual void SetWifiPhys (const std::vector<Ptr<WifiPhy>>& phys);
+  virtual void SetWifiPhys(const std::vector<Ptr<WifiPhy>>& phys);
   /**
    * \param linkId the index (starting at 0) of the PHY object to retrieve
    * \return the physical layer attached to this MAC
    */
-  Ptr<WifiPhy> GetWifiPhy (uint8_t linkId = SINGLE_LINK_OP_ID) const;
+  Ptr<WifiPhy> GetWifiPhy(uint8_t linkId = SINGLE_LINK_OP_ID) const;
   /**
    * Remove currently attached WifiPhy objects from this MAC.
    */
-  void ResetWifiPhys (void);
+  void ResetWifiPhys(void);
 
   /**
    * \param stationManager the station manager attached to this MAC.
    */
-  void SetWifiRemoteStationManager (Ptr<WifiRemoteStationManager> stationManager);
+  void SetWifiRemoteStationManager(Ptr<WifiRemoteStationManager> stationManager);
   /**
    * \param stationManagers the station managers attached to this MAC.
    */
-  void
-  SetWifiRemoteStationManagers (const std::vector<Ptr<WifiRemoteStationManager>>& stationManagers);
+  void SetWifiRemoteStationManagers(
+      const std::vector<Ptr<WifiRemoteStationManager>>& stationManagers);
   /**
    * \param linkId the ID (starting at 0) of the link of the RemoteStationManager object to retrieve
    * \return the remote station manager operating on the given link
    */
-  Ptr<WifiRemoteStationManager> GetWifiRemoteStationManager (uint8_t linkId = 0) const;
+  Ptr<WifiRemoteStationManager> GetWifiRemoteStationManager(uint8_t linkId = 0) const;
 
   /**
    * This type defines the callback of a higher layer that a
@@ -314,15 +314,15 @@ public:
    * \param upCallback the callback to invoke when a packet must be
    *        forwarded up the stack.
    */
-  void SetForwardUpCallback (ForwardUpCallback upCallback);
+  void SetForwardUpCallback(ForwardUpCallback upCallback);
   /**
    * \param linkUp the callback to invoke when the link becomes up.
    */
-  virtual void SetLinkUpCallback (Callback<void> linkUp);
+  virtual void SetLinkUpCallback(Callback<void> linkUp);
   /**
    * \param linkDown the callback to invoke when the link becomes down.
    */
-  void SetLinkDownCallback (Callback<void> linkDown);
+  void SetLinkDownCallback(Callback<void> linkDown);
   /* Next functions are not pure virtual so non QoS WifiMacs are not
    * forced to implement them.
    */
@@ -330,7 +330,7 @@ public:
   /**
    * Notify that channel has been switched.
    */
-  virtual void NotifyChannelSwitching (void);
+  virtual void NotifyChannelSwitching(void);
 
   /**
    * \param packet the packet being enqueued
@@ -339,7 +339,7 @@ public:
    * Note this trace indicates that the packet was accepted by the device only.
    * The packet may be dropped later (e.g. if the queue is full).
    */
-  void NotifyTx (Ptr<const Packet> packet);
+  void NotifyTx(Ptr<const Packet> packet);
   /**
    * \param packet the packet being dropped
    *
@@ -347,25 +347,25 @@ public:
    * This trace indicates that the packet was dropped before it was queued for
    * transmission (e.g. when a STA is not associated with an AP).
    */
-  void NotifyTxDrop (Ptr<const Packet> packet);
+  void NotifyTxDrop(Ptr<const Packet> packet);
   /**
    * \param packet the packet we received
    *
    * Public method used to fire a MacRx trace. Implemented for encapsulation purposes.
    */
-  void NotifyRx (Ptr<const Packet> packet);
+  void NotifyRx(Ptr<const Packet> packet);
   /**
    * \param packet the packet we received promiscuously
    *
    * Public method used to fire a MacPromiscRx trace. Implemented for encapsulation purposes.
    */
-  void NotifyPromiscRx (Ptr<const Packet> packet);
+  void NotifyPromiscRx(Ptr<const Packet> packet);
   /**
    * \param packet the packet we received but is not destined for us
    *
    * Public method used to fire a MacRxDrop trace. Implemented for encapsulation purposes.
    */
-  void NotifyRxDrop (Ptr<const Packet> packet);
+  void NotifyRxDrop(Ptr<const Packet> packet);
 
   /**
    * \param standard the wifi standard to be configured
@@ -375,100 +375,100 @@ public:
    * configuring the PHY dependent parameters.
    * This method can only be called after a configured PHY has been set.
    */
-  virtual void ConfigureStandard (WifiStandard standard);
+  virtual void ConfigureStandard(WifiStandard standard);
 
   /**
    * \return pointer to HtConfiguration if it exists
    */
-  Ptr<HtConfiguration> GetHtConfiguration (void) const;
+  Ptr<HtConfiguration> GetHtConfiguration(void) const;
   /**
    * \return pointer to VhtConfiguration if it exists
    */
-  Ptr<VhtConfiguration> GetVhtConfiguration (void) const;
+  Ptr<VhtConfiguration> GetVhtConfiguration(void) const;
   /**
    * \return pointer to HeConfiguration if it exists
    */
-  Ptr<HeConfiguration> GetHeConfiguration (void) const;
+  Ptr<HeConfiguration> GetHeConfiguration(void) const;
   /**
    * \return pointer to EhtConfiguration if it exists
    */
-  Ptr<EhtConfiguration> GetEhtConfiguration (void) const;
+  Ptr<EhtConfiguration> GetEhtConfiguration(void) const;
 
   /**
    * Return the extended capabilities of the device.
    *
    * \return the extended capabilities that we support
    */
-  ExtendedCapabilities GetExtendedCapabilities (void) const;
+  ExtendedCapabilities GetExtendedCapabilities(void) const;
   /**
    * Return the HT capabilities of the device.
    *
    * \return the HT capabilities that we support
    */
-  HtCapabilities GetHtCapabilities (void) const;
+  HtCapabilities GetHtCapabilities(void) const;
   /**
    * Return the VHT capabilities of the device.
    *
    * \return the VHT capabilities that we support
    */
-  VhtCapabilities GetVhtCapabilities (void) const;
+  VhtCapabilities GetVhtCapabilities(void) const;
   /**
    * Return the HE capabilities of the device.
    *
    * \return the HE capabilities that we support
    */
-  HeCapabilities GetHeCapabilities (void) const;
+  HeCapabilities GetHeCapabilities(void) const;
   /**
    * Return the EHT capabilities of the device.
    *
    * \return the EHT capabilities that we support
    */
-  EhtCapabilities GetEhtCapabilities (void) const;
+  EhtCapabilities GetEhtCapabilities(void) const;
 
   /**
    * Return whether the device supports QoS.
    *
    * \return true if QoS is supported, false otherwise
    */
-  bool GetQosSupported () const;
+  bool GetQosSupported() const;
   /**
    * Return whether the device supports ERP on the given link.
    *
    * \param linkId the ID of the given link
    * \return true if ERP is supported, false otherwise
    */
-  bool GetErpSupported (uint8_t linkId) const;
+  bool GetErpSupported(uint8_t linkId) const;
   /**
    * Return whether the device supports DSSS on the given link.
    *
    * \param linkId the ID of the given link
    * \return true if DSSS is supported, false otherwise
    */
-  bool GetDsssSupported (uint8_t linkId) const;
+  bool GetDsssSupported(uint8_t linkId) const;
   /**
    * Return whether the device supports HT.
    *
    * \return true if HT is supported, false otherwise
    */
-  bool GetHtSupported () const;
+  bool GetHtSupported() const;
   /**
    * Return whether the device supports VHT.
    *
    * \return true if VHT is supported, false otherwise
    */
-  bool GetVhtSupported () const;
+  bool GetVhtSupported() const;
   /**
    * Return whether the device supports HE.
    *
    * \return true if HE is supported, false otherwise
    */
-  bool GetHeSupported () const;
+  bool GetHeSupported() const;
   /**
    * Return whether the device supports EHT.
    *
    * \return true if EHT is supported, false otherwise
    */
-  bool GetEhtSupported () const;
+  bool GetEhtSupported() const;
 
   /**
    * Return the maximum A-MPDU size of the given Access Category.
@@ -476,18 +476,18 @@ public:
    * \param ac Access Category index
    * \return the maximum A-MPDU size
    */
-  uint32_t GetMaxAmpduSize (AcIndex ac) const;
+  uint32_t GetMaxAmpduSize(AcIndex ac) const;
   /**
    * Return the maximum A-MSDU size of the given Access Category.
    *
    * \param ac Access Category index
    * \return the maximum A-MSDU size
    */
-  uint16_t GetMaxAmsduSize (AcIndex ac) const;
+  uint16_t GetMaxAmsduSize(AcIndex ac) const;
 
 protected:
-  void DoInitialize () override;
-  void DoDispose () override;
+  void DoInitialize() override;
+  void DoDispose() override;
 
   /**
    * \param cwMin the minimum contention window size
@@ -496,7 +496,7 @@ protected:
    * This method is called to set the minimum and the maximum
    * contention window size.
    */
-  virtual void ConfigureContentionWindow (uint32_t cwMin, uint32_t cwMax);
+  virtual void ConfigureContentionWindow(uint32_t cwMin, uint32_t cwMax);
 
   /**
    * Enable or disable QoS support for the device. Construct a Txop object
@@ -505,7 +505,7 @@ protected:
    *
    * \param enable whether QoS is supported
    */
-  void SetQosSupported (bool enable);
+  void SetQosSupported(bool enable);
 
   /**
    * Enable or disable short slot time feature.
@@ -513,36 +513,36 @@ protected:
    * \param enable true if short slot time is to be supported,
    *               false otherwise
    */
-  void SetShortSlotTimeSupported (bool enable);
+  void SetShortSlotTimeSupported(bool enable);
   /**
    * \return whether the device supports short slot time capability.
    */
-  bool GetShortSlotTimeSupported (void) const;
+  bool GetShortSlotTimeSupported(void) const;
 
   /**
    * Accessor for the AC_VO channel access function
    *
    * \return a smart pointer to QosTxop
    */
-  Ptr<QosTxop> GetVOQueue (void) const;
+  Ptr<QosTxop> GetVOQueue(void) const;
   /**
    * Accessor for the AC_VI channel access function
    *
    * \return a smart pointer to QosTxop
    */
-  Ptr<QosTxop> GetVIQueue (void) const;
+  Ptr<QosTxop> GetVIQueue(void) const;
   /**
    * Accessor for the AC_BE channel access function
    *
    * \return a smart pointer to QosTxop
    */
-  Ptr<QosTxop> GetBEQueue (void) const;
+  Ptr<QosTxop> GetBEQueue(void) const;
   /**
    * Accessor for the AC_BK channel access function
    *
    * \return a smart pointer to QosTxop
    */
-  Ptr<QosTxop> GetBKQueue (void) const;
+  Ptr<QosTxop> GetBKQueue(void) const;
 
   /**
    * This method acts as the MacRxMiddle receive callback and is
@@ -564,7 +564,7 @@ protected:
    * \param mpdu the MPDU that has been received.
    * \param linkId the ID of the given link
    */
-  virtual void Receive (Ptr<WifiMacQueueItem> mpdu, uint8_t linkId);
+  virtual void Receive(Ptr<WifiMacQueueItem> mpdu, uint8_t linkId);
   /**
    * Forward the packet up to the device.
    *
@@ -572,7 +572,7 @@ protected:
    * \param from the address of the source
    * \param to the address of the destination
    */
-  void ForwardUp (Ptr<const Packet> packet, Mac48Address from, Mac48Address to);
+  void ForwardUp(Ptr<const Packet> packet, Mac48Address from, Mac48Address to);
 
   /**
    * This method can be called to de-aggregate an A-MSDU and forward
@@ -580,7 +580,7 @@ protected:
    *
    * \param mpdu the MPDU containing the A-MSDU.
    */
-  virtual void DeaggregateAmsduAndForward (Ptr<WifiMacQueueItem> mpdu);
+  virtual void DeaggregateAmsduAndForward(Ptr<WifiMacQueueItem> mpdu);
 
   /**
    * Structure holding information specific to a single link. Here, the meaning of
@@ -592,7 +592,7 @@ protected:
   struct LinkEntity
   {
     /// Destructor (a virtual method is needed to make this struct polymorphic)
-    virtual ~LinkEntity ();
+    virtual ~LinkEntity();
 
     uint8_t id;                                     //!< Link ID (starting at 0)
     Ptr<WifiPhy> phy;                               //!< Wifi PHY object
@@ -600,9 +600,9 @@ protected:
     Ptr<FrameExchangeManager> feManager;            //!< Frame Exchange Manager object
     Ptr<WifiRemoteStationManager> stationManager;   /**< Remote station manager (rate control,
                                                        RTS/CTS/   fragmentation thresholds etc.) */
-    bool erpSupported{ false };                     /**< set to \c true iff this WifiMac is
+    bool erpSupported{false};                       /**< set to \c true iff this WifiMac is
                                                          to model 802.11g */
-    bool dsssSupported{ false };                    /**< set to \c true iff this WifiMac is
+    bool dsssSupported{false};                      /**< set to \c true iff this WifiMac is
                                                          to model 802.11b */
   };
 
@@ -612,7 +612,7 @@ protected:
    * \param linkId the given link ID
    * \return a reference to the link associated with the given ID
    */
-  LinkEntity& GetLink (uint8_t linkId) const;
+  LinkEntity& GetLink(uint8_t linkId) const;
 
   Ptr<MacRxMiddle> m_rxMiddle; //!< RX middle (defragmentation etc.)
   Ptr<MacTxMiddle> m_txMiddle; //!< TX middle (aggregation etc.)
@@ -631,13 +631,16 @@ private:
    *
    * Configure the DCF with appropriate values depending on the given access category.
    */
-  void
-  ConfigureDcf (Ptr<Txop> dcf, uint32_t cwmin, uint32_t cwmax, std::list<bool> isDsss, AcIndex ac);
+  void ConfigureDcf(Ptr<Txop> dcf,
+                    uint32_t cwmin,
+                    uint32_t cwmax,
+                    std::list<bool> isDsss,
+                    AcIndex ac);
 
   /**
    * Configure PHY dependent parameters such as CWmin and CWmax.
    */
-  void ConfigurePhyDependentParameters (void);
+  void ConfigurePhyDependentParameters(void);
 
   /**
    * This method is a private utility invoked to configure the channel
@@ -645,7 +648,7 @@ private:
    *
    * \param ac the Access Category of the queue to initialise.
    */
-  void SetupEdcaQueue (AcIndex ac);
+  void SetupEdcaQueue(AcIndex ac);
 
   /**
    * Create a Frame Exchange Manager depending on the supported version
@@ -654,14 +657,14 @@ private:
    * \param standard the supported version of the standard
    * \return the created Frame Exchange Manager
    */
-  Ptr<FrameExchangeManager> SetupFrameExchangeManager (WifiStandard standard);
+  Ptr<FrameExchangeManager> SetupFrameExchangeManager(WifiStandard standard);
 
   /**
    * Create a LinkEntity object.
    *
    * \return a unique pointer to the created LinkEntity object
    */
-  virtual std::unique_ptr<LinkEntity> CreateLinkEntity (void) const;
+  virtual std::unique_ptr<LinkEntity> CreateLinkEntity(void) const;
 
   /**
    * Enable or disable ERP support for the given link.
@@ -669,64 +672,64 @@ private:
    * \param enable whether ERP is supported
    * \param linkId the ID of the given link
    */
-  void SetErpSupported (bool enable, uint8_t linkId);
+  void SetErpSupported(bool enable, uint8_t linkId);
   /**
    * Enable or disable DSSS support for the given link.
    *
    * \param enable whether DSSS is supported
    * \param linkId the ID of the given link
    */
-  void SetDsssSupported (bool enable, uint8_t linkId);
+  void SetDsssSupported(bool enable, uint8_t linkId);
 
   /**
    * Set the block ack threshold for AC_VO.
    *
    * \param threshold the block ack threshold for AC_VO.
    */
-  void SetVoBlockAckThreshold (uint8_t threshold);
+  void SetVoBlockAckThreshold(uint8_t threshold);
   /**
    * Set the block ack threshold for AC_VI.
    *
    * \param threshold the block ack threshold for AC_VI.
    */
-  void SetViBlockAckThreshold (uint8_t threshold);
+  void SetViBlockAckThreshold(uint8_t threshold);
   /**
    * Set the block ack threshold for AC_BE.
    *
    * \param threshold the block ack threshold for AC_BE.
    */
-  void SetBeBlockAckThreshold (uint8_t threshold);
+  void SetBeBlockAckThreshold(uint8_t threshold);
   /**
    * Set the block ack threshold for AC_BK.
    *
    * \param threshold the block ack threshold for AC_BK.
    */
-  void SetBkBlockAckThreshold (uint8_t threshold);
+  void SetBkBlockAckThreshold(uint8_t threshold);
 
   /**
    * Set VO block ack inactivity timeout.
    *
    * \param timeout the VO block ack inactivity timeout.
    */
-  void SetVoBlockAckInactivityTimeout (uint16_t timeout);
+  void SetVoBlockAckInactivityTimeout(uint16_t timeout);
   /**
    * Set VI block ack inactivity timeout.
    *
    * \param timeout the VI block ack inactivity timeout.
    */
-  void SetViBlockAckInactivityTimeout (uint16_t timeout);
+  void SetViBlockAckInactivityTimeout(uint16_t timeout);
   /**
    * Set BE block ack inactivity timeout.
    *
    * \param timeout the BE block ack inactivity timeout.
    */
-  void SetBeBlockAckInactivityTimeout (uint16_t timeout);
+  void SetBeBlockAckInactivityTimeout(uint16_t timeout);
   /**
    * Set BK block ack inactivity timeout.
    *
    * \param timeout the BK block ack inactivity timeout.
    */
-  void SetBkBlockAckInactivityTimeout (uint16_t timeout);
+  void SetBkBlockAckInactivityTimeout(uint16_t timeout);
 
   /**
    * This Boolean is set \c true iff this WifiMac is to model
@@ -823,7 +826,7 @@ private:
    * \param reason the reason why the MPDU was dropped (\see WifiMacDropReason)
    * \param mpdu the dropped MPDU
    */
-  typedef void (*DroppedMpduCallback) (WifiMacDropReason reason, Ptr<const WifiMacQueueItem> mpdu);
+  typedef void (*DroppedMpduCallback)(WifiMacDropReason reason, Ptr<const WifiMacQueueItem> mpdu);
 
   /// TracedCallback for MPDU drop events typedef
   typedef TracedCallback<WifiMacDropReason, Ptr<const WifiMacQueueItem>> DroppedMpduTracedCallback;
@@ -846,9 +849,9 @@ private:
    * \param mpdu the MPDU whose response was not received before the timeout
    * \param txVector the TXVECTOR used to transmit the MPDU
    */
-  typedef void (*MpduResponseTimeoutCallback) (uint8_t reason,
-                                               Ptr<const WifiMacQueueItem> mpdu,
-                                               const WifiTxVector& txVector);
+  typedef void (*MpduResponseTimeoutCallback)(uint8_t reason,
+                                              Ptr<const WifiMacQueueItem> mpdu,
+                                              const WifiTxVector& txVector);
 
   /// TracedCallback for MPDU response timeout events typedef
   typedef TracedCallback<uint8_t, Ptr<const WifiMacQueueItem>, const WifiTxVector&>
@@ -867,9 +870,9 @@ private:
    * \param psdu the PSDU whose response was not received before the timeout
    * \param txVector the TXVECTOR used to transmit the PSDU
    */
-  typedef void (*PsduResponseTimeoutCallback) (uint8_t reason,
-                                               Ptr<const WifiPsdu> psdu,
-                                               const WifiTxVector& txVector);
+  typedef void (*PsduResponseTimeoutCallback)(uint8_t reason,
+                                              Ptr<const WifiPsdu> psdu,
+                                              const WifiTxVector& txVector);
 
   /// TracedCallback for PSDU response timeout events typedef
   typedef TracedCallback<uint8_t, Ptr<const WifiPsdu>, const WifiTxVector&>
@@ -889,10 +892,10 @@ private:
    * \param missingStations the MAC addresses of the stations that did not respond
    * \param nTotalStations the total number of stations that had to respond
    */
-  typedef void (*PsduMapResponseTimeoutCallback) (uint8_t reason,
-                                                  WifiPsduMap* psduMap,
-                                                  const std::set<Mac48Address>* missingStations,
-                                                  std::size_t nTotalStations);
+  typedef void (*PsduMapResponseTimeoutCallback)(uint8_t reason,
+                                                 WifiPsduMap* psduMap,
+                                                 const std::set<Mac48Address>* missingStations,
+                                                 std::size_t nTotalStations);
 
   /// TracedCallback for PSDU map response timeout events typedef
   typedef TracedCallback<uint8_t, WifiPsduMap*, const std::set<Mac48Address>*, std::size_t>

@@ -40,30 +40,31 @@ public:
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId ();
-  JakesPropagationLossModel ();
-  virtual ~JakesPropagationLossModel ();
+  static TypeId GetTypeId();
+  JakesPropagationLossModel();
+  virtual ~JakesPropagationLossModel();
 
   // Delete copy constructor and assignment operator to avoid misuse
-  JakesPropagationLossModel (const JakesPropagationLossModel&) = delete;
-  JakesPropagationLossModel& operator= (const JakesPropagationLossModel&) = delete;
+  JakesPropagationLossModel(const JakesPropagationLossModel&) = delete;
+  JakesPropagationLossModel& operator=(const JakesPropagationLossModel&) = delete;
 
 protected:
-  virtual void DoDispose () override;
+  virtual void DoDispose() override;
 
 private:
   friend class JakesProcess;
 
-  double
-  DoCalcRxPower (double txPowerDbm, Ptr<MobilityModel> a, Ptr<MobilityModel> b) const override;
+  double DoCalcRxPower(double txPowerDbm,
+                       Ptr<MobilityModel> a,
+                       Ptr<MobilityModel> b) const override;
 
-  int64_t DoAssignStreams (int64_t stream) override;
+  int64_t DoAssignStreams(int64_t stream) override;
 
   /**
    * Get the underlying RNG stream
    * \return the RNG stream
    */
-  Ptr<UniformRandomVariable> GetUniformRandomVariable () const;
+  Ptr<UniformRandomVariable> GetUniformRandomVariable() const;
 
   Ptr<UniformRandomVariable> m_uniformVariable;              //!< random stream
   mutable PropagationCache<JakesProcess> m_propagationCache; //!< Propagation cache

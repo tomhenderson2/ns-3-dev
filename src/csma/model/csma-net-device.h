@@ -65,7 +65,7 @@ public:
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
   /**
    * Enumeration of the types of packets supported in the class.
@@ -82,14 +82,14 @@ public:
    *
    * This is the default constructor for a CsmaNetDevice.
    */
-  CsmaNetDevice ();
+  CsmaNetDevice();
 
   /**
    * Destroy a CsmaNetDevice
    *
    * This is the destructor for a CsmaNetDevice.
    */
-  virtual ~CsmaNetDevice ();
+  virtual ~CsmaNetDevice();
 
   /**
    * Set the interframe gap used to separate packets.  The interframe gap
@@ -98,7 +98,7 @@ public:
    *
    * \param t the interframe gap time
    */
-  void SetInterframeGap (Time t);
+  void SetInterframeGap(Time t);
 
   /**
    * Set the backoff parameters used to determine the wait to retry
@@ -111,11 +111,11 @@ public:
    * \param maxRetries Maximum number of retries before packet is discard
    * \param ceiling Cap on the exponential function when calculating max slots
    */
-  void SetBackoffParams (Time slotTime,
-                         uint32_t minSlots,
-                         uint32_t maxSlots,
-                         uint32_t maxRetries,
-                         uint32_t ceiling);
+  void SetBackoffParams(Time slotTime,
+                        uint32_t minSlots,
+                        uint32_t maxSlots,
+                        uint32_t maxRetries,
+                        uint32_t ceiling);
 
   /**
    * Attach the device to a channel.
@@ -127,7 +127,7 @@ public:
    * \param ch a pointer to the channel to which this object is being attached.
    * \returns true if no error
    */
-  bool Attach (Ptr<CsmaChannel> ch);
+  bool Attach(Ptr<CsmaChannel> ch);
 
   /**
    * Attach a queue to the CsmaNetDevice.
@@ -140,14 +140,14 @@ public:
    * \see DropTailQueue
    * \param queue a Ptr to the queue for being assigned to the device.
    */
-  void SetQueue (Ptr<Queue<Packet>> queue);
+  void SetQueue(Ptr<Queue<Packet>> queue);
 
   /**
    * Get a copy of the attached Queue.
    *
    * \return a pointer to the queue.
    */
-  Ptr<Queue<Packet>> GetQueue (void) const;
+  Ptr<Queue<Packet>> GetQueue(void) const;
 
   /**
    * Attach a receive ErrorModel to the CsmaNetDevice.
@@ -158,7 +158,7 @@ public:
    * \see ErrorModel
    * \param em a pointer to the ErrorModel
    */
-  void SetReceiveErrorModel (Ptr<ErrorModel> em);
+  void SetReceiveErrorModel(Ptr<ErrorModel> em);
 
   /**
    * Receive a packet from a connected CsmaChannel.
@@ -172,35 +172,35 @@ public:
    * \param p a reference to the received packet
    * \param sender the CsmaNetDevice that transmitted the packet in the first place
    */
-  void Receive (Ptr<Packet> p, Ptr<CsmaNetDevice> sender);
+  void Receive(Ptr<Packet> p, Ptr<CsmaNetDevice> sender);
 
   /**
    * Is the send side of the network device enabled?
    *
    * \returns True if the send side is enabled, otherwise false.
    */
-  bool IsSendEnabled (void);
+  bool IsSendEnabled(void);
 
   /**
    * Enable or disable the send side of the network device.
    *
    * \param enable Enable the send side if true, otherwise disable.
    */
-  void SetSendEnable (bool enable);
+  void SetSendEnable(bool enable);
 
   /**
    * Is the receive side of the network device enabled?
    *
    * \returns True if the receiver side is enabled, otherwise false.
    */
-  bool IsReceiveEnabled (void);
+  bool IsReceiveEnabled(void);
 
   /**
    * Enable or disable the receive side of the network device.
    *
    * \param enable Enable the receive side if true, otherwise disable.
    */
-  void SetReceiveEnable (bool enable);
+  void SetReceiveEnable(bool enable);
 
   /**
    * Set the encapsulation mode of this device.
@@ -208,30 +208,30 @@ public:
    * \param mode The encapsulation mode of this device.
    *
    */
-  void SetEncapsulationMode (CsmaNetDevice::EncapsulationMode mode);
+  void SetEncapsulationMode(CsmaNetDevice::EncapsulationMode mode);
 
   /**
    * Get the encapsulation mode of this device.
    *
    * \returns The encapsulation mode of this device.
    */
-  CsmaNetDevice::EncapsulationMode GetEncapsulationMode (void);
+  CsmaNetDevice::EncapsulationMode GetEncapsulationMode(void);
 
   //
   // The following methods are inherited from NetDevice base class.
   //
-  virtual void SetIfIndex (const uint32_t index);
-  virtual uint32_t GetIfIndex (void) const;
-  virtual Ptr<Channel> GetChannel (void) const;
-  virtual bool SetMtu (const uint16_t mtu);
-  virtual uint16_t GetMtu (void) const;
-  virtual void SetAddress (Address address);
-  virtual Address GetAddress (void) const;
-  virtual bool IsLinkUp (void) const;
-  virtual void AddLinkChangeCallback (Callback<void> callback);
-  virtual bool IsBroadcast (void) const;
-  virtual Address GetBroadcast (void) const;
-  virtual bool IsMulticast (void) const;
+  virtual void SetIfIndex(const uint32_t index);
+  virtual uint32_t GetIfIndex(void) const;
+  virtual Ptr<Channel> GetChannel(void) const;
+  virtual bool SetMtu(const uint16_t mtu);
+  virtual uint16_t GetMtu(void) const;
+  virtual void SetAddress(Address address);
+  virtual Address GetAddress(void) const;
+  virtual bool IsLinkUp(void) const;
+  virtual void AddLinkChangeCallback(Callback<void> callback);
+  virtual bool IsBroadcast(void) const;
+  virtual Address GetBroadcast(void) const;
+  virtual bool IsMulticast(void) const;
 
   /**
    * \brief Make and return a MAC multicast address using the provided
@@ -255,19 +255,19 @@ public:
    * \see Mac48Address
    * \see Address
    */
-  virtual Address GetMulticast (Ipv4Address multicastGroup) const;
+  virtual Address GetMulticast(Ipv4Address multicastGroup) const;
 
   /**
    * Is this a point to point link?
    * \returns false.
    */
-  virtual bool IsPointToPoint (void) const;
+  virtual bool IsPointToPoint(void) const;
 
   /**
    * Is this a bridge?
    * \returns false.
    */
-  virtual bool IsBridge (void) const;
+  virtual bool IsBridge(void) const;
 
   /**
    * Start sending a packet down the channel.
@@ -276,7 +276,7 @@ public:
    * \param protocolNumber protocol number
    * \return true if successful, false otherwise (drop, ...)
    */
-  virtual bool Send (Ptr<Packet> packet, const Address& dest, uint16_t protocolNumber);
+  virtual bool Send(Ptr<Packet> packet, const Address& dest, uint16_t protocolNumber);
 
   /**
    * Start sending a packet down the channel, with MAC spoofing
@@ -286,24 +286,24 @@ public:
    * \param protocolNumber protocol number
    * \return true if successful, false otherwise (drop, ...)
    */
-  virtual bool SendFrom (Ptr<Packet> packet,
-                         const Address& source,
-                         const Address& dest,
-                         uint16_t protocolNumber);
+  virtual bool SendFrom(Ptr<Packet> packet,
+                        const Address& source,
+                        const Address& dest,
+                        uint16_t protocolNumber);
 
   /**
    * Get the node to which this device is attached.
    *
    * \returns Ptr to the Node to which the device is attached.
    */
-  virtual Ptr<Node> GetNode (void) const;
+  virtual Ptr<Node> GetNode(void) const;
 
   /**
    * Set the node to which this device is being attached.
    *
    * \param node Ptr to the Node to which the device is being attached.
    */
-  virtual void SetNode (Ptr<Node> node);
+  virtual void SetNode(Ptr<Node> node);
 
   /**
    * Does this device need to use the address resolution protocol?
@@ -311,7 +311,7 @@ public:
    * \returns True if the encapsulation mode is set to a value that requires
    * ARP (IP_ARP or LLC).
    */
-  virtual bool NeedsArp (void) const;
+  virtual bool NeedsArp(void) const;
 
   /**
    * Set the callback to be used to notify higher layers when a packet has been
@@ -319,7 +319,7 @@ public:
    *
    * \param cb The callback.
    */
-  virtual void SetReceiveCallback (NetDevice::ReceiveCallback cb);
+  virtual void SetReceiveCallback(NetDevice::ReceiveCallback cb);
 
   /**
    * \brief Get the MAC multicast address corresponding
@@ -328,10 +328,10 @@ public:
    * \return the MAC multicast address
    * \warning Calling this method is invalid if IsMulticast returns not true.
    */
-  virtual Address GetMulticast (Ipv6Address addr) const;
+  virtual Address GetMulticast(Ipv6Address addr) const;
 
-  virtual void SetPromiscReceiveCallback (PromiscReceiveCallback cb);
-  virtual bool SupportsSendFrom (void) const;
+  virtual void SetPromiscReceiveCallback(PromiscReceiveCallback cb);
+  virtual bool SupportsSendFrom(void) const;
 
   /**
    * Assign a fixed random variable stream number to the random variables
@@ -341,14 +341,14 @@ public:
    * \param stream first stream index to use
    * \return the number of stream indices assigned by this model
    */
-  int64_t AssignStreams (int64_t stream);
+  int64_t AssignStreams(int64_t stream);
 
 protected:
   /**
    * Perform any object release functionality required to break reference
    * cycles in reference counted objects held by the device.
    */
-  virtual void DoDispose (void);
+  virtual void DoDispose(void);
 
   /**
    * Adds the necessary headers and trailers to a packet of data in order to
@@ -360,7 +360,7 @@ protected:
    * \param protocolNumber In some protocols, identifies the type of
    * payload contained in this packet.
    */
-  void AddHeader (Ptr<Packet> p, Mac48Address source, Mac48Address dest, uint16_t protocolNumber);
+  void AddHeader(Ptr<Packet> p, Mac48Address source, Mac48Address dest, uint16_t protocolNumber);
 
 private:
   /**
@@ -369,21 +369,21 @@ private:
    * \param o object to copy
    * \returns the copied object
    */
-  CsmaNetDevice& operator= (const CsmaNetDevice& o);
+  CsmaNetDevice& operator=(const CsmaNetDevice& o);
 
   /**
    * Copy constructor is declared but not implemented.  This disables the
    * copy constructor for CsmaNetDevice objects.
    * \param o object to copy
    */
-  CsmaNetDevice (const CsmaNetDevice& o);
+  CsmaNetDevice(const CsmaNetDevice& o);
 
   /**
    * Initialization function used during object construction.
    * \param sendEnable if device will be allowed to send
    * \param receiveEnable if device will be allowed to receive
    */
-  void Init (bool sendEnable, bool receiveEnable);
+  void Init(bool sendEnable, bool receiveEnable);
 
   /**
    * Start Sending a Packet Down the Wire.
@@ -402,7 +402,7 @@ private:
    * \see CsmaChannel::TransmitStart ()
    * \see TransmitCompleteEvent ()
    */
-  void TransmitStart ();
+  void TransmitStart();
 
   /**
    * Stop Sending a Packet Down the Wire and Begin the Interframe Gap.
@@ -420,7 +420,7 @@ private:
    * \see CsmaChannel::TransmitEnd ()
    * \see TransmitReadyEvent ()
    */
-  void TransmitCompleteEvent (void);
+  void TransmitCompleteEvent(void);
 
   /**
    * Cause the Transmitter to Become Ready to Send Another Packet.
@@ -436,7 +436,7 @@ private:
    *
    * \see TransmitStart ()
    */
-  void TransmitReadyEvent (void);
+  void TransmitReadyEvent(void);
 
   /**
    * Aborts the transmission of the current packet
@@ -445,12 +445,12 @@ private:
    * than the maximum allowed number of retries (channel always busy)
    * then the packet is dropped.
    */
-  void TransmitAbort (void);
+  void TransmitAbort(void);
 
   /**
    * Notify any interested parties that the link has come up.
    */
-  void NotifyLinkUp (void);
+  void NotifyLinkUp(void);
 
   /**
    * Device ID returned by the attached functions. It is used by the

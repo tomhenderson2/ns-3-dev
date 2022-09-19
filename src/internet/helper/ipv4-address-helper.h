@@ -53,7 +53,7 @@ public:
    * @brief Construct a helper class to make life easier while doing simple IPv4
    * address assignment in scripts.
    */
-  Ipv4AddressHelper ();
+  Ipv4AddressHelper();
 
   /**
    * @brief Construct a helper class to make life easier while doing simple IPv4
@@ -63,7 +63,7 @@ public:
    * @param mask the address mask
    * @param base the host part to start from
    */
-  Ipv4AddressHelper (Ipv4Address network, Ipv4Mask mask, Ipv4Address base = "0.0.0.1");
+  Ipv4AddressHelper(Ipv4Address network, Ipv4Mask mask, Ipv4Address base = "0.0.0.1");
 
   /**
    * @brief Set the base network number, network mask and base address.
@@ -93,7 +93,7 @@ public:
    * IP address allocation.  Will be combined (ORed) with the network number to
    * generate the first IP address.  Defaults to 0.0.0.1.
    */
-  void SetBase (Ipv4Address network, Ipv4Mask mask, Ipv4Address base = "0.0.0.1");
+  void SetBase(Ipv4Address network, Ipv4Mask mask, Ipv4Address base = "0.0.0.1");
 
   /**
    * @brief Increment the network number and reset the IP address counter to
@@ -121,7 +121,7 @@ public:
    * @see SetBase
    * @see NewAddress
    */
-  Ipv4Address NewNetwork (void);
+  Ipv4Address NewNetwork(void);
 
   /**
    * @brief Increment the IP address counter used to allocate IP addresses
@@ -147,7 +147,7 @@ public:
    * @see SetBase
    * @see NewNetwork
    */
-  Ipv4Address NewAddress (void);
+  Ipv4Address NewAddress(void);
 
   /**
    * @brief Assign IP addresses to the net devices specified in the container
@@ -177,7 +177,7 @@ public:
    * @see SetBase
    * @see NewNetwork
    */
-  Ipv4InterfaceContainer Assign (const NetDeviceContainer& c);
+  Ipv4InterfaceContainer Assign(const NetDeviceContainer& c);
 
 private:
   /**
@@ -185,7 +185,7 @@ private:
    * \param maskbits the netmask
    * \returns the number of bits in the hostpart
    */
-  uint32_t NumAddressBits (uint32_t maskbits) const;
+  uint32_t NumAddressBits(uint32_t maskbits) const;
 
   uint32_t m_network; //!< network address
   uint32_t m_mask;    //!< network mask

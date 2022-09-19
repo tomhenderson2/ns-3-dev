@@ -40,31 +40,31 @@ class UanTransducerHd : public UanTransducer
 {
 public:
   /** Constructor */
-  UanTransducerHd ();
+  UanTransducerHd();
   /** Dummy destructor, see DoDispose */
-  virtual ~UanTransducerHd ();
+  virtual ~UanTransducerHd();
 
   /**
    * Register this type.
    * \return The object TypeId.
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
   // inherited methods
-  virtual State GetState (void) const;
-  virtual bool IsRx (void) const;
-  virtual bool IsTx (void) const;
-  virtual const ArrivalList& GetArrivalList (void) const;
-  virtual double ApplyRxGainDb (double rxPowerDb, UanTxMode mode);
-  virtual void SetRxGainDb (double gainDb);
-  virtual double GetRxGainDb (void);
-  virtual void Receive (Ptr<Packet> packet, double rxPowerDb, UanTxMode txMode, UanPdp pdp);
-  virtual void Transmit (Ptr<UanPhy> src, Ptr<Packet> packet, double txPowerDb, UanTxMode txMode);
-  virtual void SetChannel (Ptr<UanChannel> chan);
-  virtual Ptr<UanChannel> GetChannel (void) const;
-  virtual void AddPhy (Ptr<UanPhy>);
-  virtual const UanPhyList& GetPhyList (void) const;
-  virtual void Clear (void);
+  virtual State GetState(void) const;
+  virtual bool IsRx(void) const;
+  virtual bool IsTx(void) const;
+  virtual const ArrivalList& GetArrivalList(void) const;
+  virtual double ApplyRxGainDb(double rxPowerDb, UanTxMode mode);
+  virtual void SetRxGainDb(double gainDb);
+  virtual double GetRxGainDb(void);
+  virtual void Receive(Ptr<Packet> packet, double rxPowerDb, UanTxMode txMode, UanPdp pdp);
+  virtual void Transmit(Ptr<UanPhy> src, Ptr<Packet> packet, double txPowerDb, UanTxMode txMode);
+  virtual void SetChannel(Ptr<UanChannel> chan);
+  virtual Ptr<UanChannel> GetChannel(void) const;
+  virtual void AddPhy(Ptr<UanPhy>);
+  virtual const UanPhyList& GetPhyList(void) const;
+  virtual void Clear(void);
 
 private:
   State m_state;             //!< Transducer state.
@@ -81,12 +81,12 @@ private:
    *
    * \param arrival The packet arrival to remove.
    */
-  void RemoveArrival (UanPacketArrival arrival);
+  void RemoveArrival(UanPacketArrival arrival);
   /** Handle end of transmission event. */
-  void EndTx (void);
+  void EndTx(void);
 
 protected:
-  virtual void DoDispose ();
+  virtual void DoDispose();
 
 }; // class UanTransducerHd
 

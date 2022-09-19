@@ -56,14 +56,14 @@ public:
    * \param exp expiration time
    * \param p protocol number
    */
-  DsrSendBuffEntry (Ptr<const Packet> pa = 0,
-                    Ipv4Address d = Ipv4Address (),
-                    Time exp = Simulator::Now (),
-                    uint8_t p = 0)
-      : m_packet (pa),
-        m_dst (d),
-        m_expire (exp + Simulator::Now ()),
-        m_protocol (p)
+  DsrSendBuffEntry(Ptr<const Packet> pa = 0,
+                   Ipv4Address d = Ipv4Address(),
+                   Time exp = Simulator::Now(),
+                   uint8_t p = 0)
+      : m_packet(pa),
+        m_dst(d),
+        m_expire(exp + Simulator::Now()),
+        m_protocol(p)
   {
   }
 
@@ -72,8 +72,7 @@ public:
    * \param o another DsrSendBuffEntry
    * \return true if equal
    */
-  bool
-  operator== (const DsrSendBuffEntry& o) const
+  bool operator==(const DsrSendBuffEntry& o) const
   {
     return ((m_packet == o.m_packet) && (m_dst == o.m_dst) && (m_expire == o.m_expire));
   }
@@ -83,8 +82,7 @@ public:
    * Get pointer to entry's packet
    * \returns the current packet
    */
-  Ptr<const Packet>
-  GetPacket () const
+  Ptr<const Packet> GetPacket() const
   {
     return m_packet;
   }
@@ -93,8 +91,7 @@ public:
    * Set pointer to entry's packet
    * \param p the current packet
    */
-  void
-  SetPacket (Ptr<const Packet> p)
+  void SetPacket(Ptr<const Packet> p)
   {
     m_packet = p;
   }
@@ -103,8 +100,7 @@ public:
    * Get destination address of entry
    * \returns the destination IPv4 address
    */
-  Ipv4Address
-  GetDestination () const
+  Ipv4Address GetDestination() const
   {
     return m_dst;
   }
@@ -113,8 +109,7 @@ public:
    * Set destination address of entry
    * \param d the destination IP address
    */
-  void
-  SetDestination (Ipv4Address d)
+  void SetDestination(Ipv4Address d)
   {
     m_dst = d;
   }
@@ -123,28 +118,25 @@ public:
    * Set expire time for entry
    * \param exp the expire time
    */
-  void
-  SetExpireTime (Time exp)
+  void SetExpireTime(Time exp)
   {
-    m_expire = exp + Simulator::Now ();
+    m_expire = exp + Simulator::Now();
   }
 
   /**
    * Get expire time for entry
    * \returns the expire time
    */
-  Time
-  GetExpireTime () const
+  Time GetExpireTime() const
   {
-    return m_expire - Simulator::Now ();
+    return m_expire - Simulator::Now();
   }
 
   /**
    * Set protocol value
    * \param p the protocol
    */
-  void
-  SetProtocol (uint8_t p)
+  void SetProtocol(uint8_t p)
   {
     m_protocol = p;
   }
@@ -153,8 +145,7 @@ public:
    * Get protocol value
    * \returns the protocol
    */
-  uint8_t
-  GetProtocol () const
+  uint8_t GetProtocol() const
   {
     return m_protocol;
   }
@@ -181,7 +172,7 @@ public:
   /**
    * Default constructor
    */
-  DsrSendBuffer ()
+  DsrSendBuffer()
   {
   }
 
@@ -193,7 +184,7 @@ public:
    * \return true if successfully enqueued,
    *         false otherwise
    */
-  bool Enqueue (DsrSendBuffEntry& entry);
+  bool Enqueue(DsrSendBuffEntry& entry);
   /**
    * Return first found (the earliest) entry for
    * the given destination.
@@ -203,34 +194,33 @@ public:
    * \return true if successfully dequeued,
    *         false otherwise
    */
-  bool Dequeue (Ipv4Address dst, DsrSendBuffEntry& entry);
+  bool Dequeue(Ipv4Address dst, DsrSendBuffEntry& entry);
   /**
    * Remove all packets with destination IP address dst
    *
    * \param dst IPv4 address of the destination
    */
-  void DropPacketWithDst (Ipv4Address dst);
+  void DropPacketWithDst(Ipv4Address dst);
   /**
    * Check if a packet with destination dst exists in the queue
    *
    * \param dst IPv4 address of the destination
    * \return true if found, false otherwise
    */
-  bool Find (Ipv4Address dst);
+  bool Find(Ipv4Address dst);
   /**
    * Number of entries
    *
    * \return the number of entries in the queue
    */
-  uint32_t GetSize ();
+  uint32_t GetSize();
 
   /**
    * Return the maximum queue length
    *
    * \return the maximum queue length
    */
-  uint32_t
-  GetMaxQueueLen () const
+  uint32_t GetMaxQueueLen() const
   {
     return m_maxLen;
   }
@@ -240,8 +230,7 @@ public:
    *
    * \param len the maximum queue length
    */
-  void
-  SetMaxQueueLen (uint32_t len)
+  void SetMaxQueueLen(uint32_t len)
   {
     m_maxLen = len;
   }
@@ -251,8 +240,7 @@ public:
    *
    * \return the entry lifetime in the queue
    */
-  Time
-  GetSendBufferTimeout () const
+  Time GetSendBufferTimeout() const
   {
     return m_sendBufferTimeout;
   }
@@ -262,8 +250,7 @@ public:
    *
    * \param t the entry lifetime in the queue
    */
-  void
-  SetSendBufferTimeout (Time t)
+  void SetSendBufferTimeout(Time t)
   {
     m_sendBufferTimeout = t;
   }
@@ -275,20 +262,19 @@ public:
    *
    * \return a pointer to the internal queue
    */
-  std::vector<DsrSendBuffEntry>&
-  GetBuffer ()
+  std::vector<DsrSendBuffEntry>& GetBuffer()
   {
     return m_sendBuffer;
   }
 
 private:
   std::vector<DsrSendBuffEntry> m_sendBuffer; ///< The send buffer to cache unsent packet
-  void Purge ();                              ///< Remove all expired entries
+  void Purge();                               ///< Remove all expired entries
 
   /// Notify that packet is dropped from queue by timeout
   /// \param en BuffEntry Buffer entry
   /// \param reason Drop reason
-  void Drop (DsrSendBuffEntry en, std::string reason);
+  void Drop(DsrSendBuffEntry en, std::string reason);
 
   uint32_t m_maxLen; ///< The maximum number of packets that we allow a routing protocol to buffer.
   Time m_sendBufferTimeout; ///< The maximum period of time that a routing protocol is allowed to

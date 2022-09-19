@@ -46,21 +46,21 @@ public:
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
-  ItuR1411LosPropagationLossModel ();
-  virtual ~ItuR1411LosPropagationLossModel ();
+  ItuR1411LosPropagationLossModel();
+  virtual ~ItuR1411LosPropagationLossModel();
 
   // Delete copy constructor and assignment operator to avoid misuse
-  ItuR1411LosPropagationLossModel (const ItuR1411LosPropagationLossModel&) = delete;
-  ItuR1411LosPropagationLossModel& operator= (const ItuR1411LosPropagationLossModel&) = delete;
+  ItuR1411LosPropagationLossModel(const ItuR1411LosPropagationLossModel&) = delete;
+  ItuR1411LosPropagationLossModel& operator=(const ItuR1411LosPropagationLossModel&) = delete;
 
   /**
    * Set the operating frequency
    *
    * \param freq the frequency in Hz
    */
-  void SetFrequency (double freq);
+  void SetFrequency(double freq);
 
   /**
    *
@@ -71,13 +71,14 @@ public:
    * \return the loss in dBm for the propagation between
    * the two given mobility models
    */
-  double GetLoss (Ptr<MobilityModel> a, Ptr<MobilityModel> b) const;
+  double GetLoss(Ptr<MobilityModel> a, Ptr<MobilityModel> b) const;
 
 private:
-  double
-  DoCalcRxPower (double txPowerDbm, Ptr<MobilityModel> a, Ptr<MobilityModel> b) const override;
+  double DoCalcRxPower(double txPowerDbm,
+                       Ptr<MobilityModel> a,
+                       Ptr<MobilityModel> b) const override;
 
-  int64_t DoAssignStreams (int64_t stream) override;
+  int64_t DoAssignStreams(int64_t stream) override;
 
   double m_lambda; //!< wavelength
 };

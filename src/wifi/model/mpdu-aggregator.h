@@ -55,10 +55,10 @@ public:
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
-  MpduAggregator ();
-  virtual ~MpduAggregator ();
+  MpduAggregator();
+  virtual ~MpduAggregator();
 
   /**
    * Aggregate an MPDU to an A-MPDU.
@@ -67,7 +67,7 @@ public:
    * \param ampdu the A-MPDU.
    * \param isSingle whether it is a single MPDU.
    */
-  static void Aggregate (Ptr<const WifiMacQueueItem> mpdu, Ptr<Packet> ampdu, bool isSingle);
+  static void Aggregate(Ptr<const WifiMacQueueItem> mpdu, Ptr<Packet> ampdu, bool isSingle);
 
   /**
    * Compute the size of the A-MPDU resulting from the aggregation of an MPDU of
@@ -77,7 +77,7 @@ public:
    * \param ampduSize the A-MPDU size in bytes.
    * \return the size of the resulting A-MPDU in bytes.
    */
-  static uint32_t GetSizeIfAggregated (uint32_t mpduSize, uint32_t ampduSize);
+  static uint32_t GetSizeIfAggregated(uint32_t mpduSize, uint32_t ampduSize);
 
   /**
    * Determine the maximum size for an A-MPDU of the given TID that can be sent
@@ -88,8 +88,9 @@ public:
    * \param modulation the modulation class.
    * \return the maximum A-MPDU size in bytes.
    */
-  uint32_t
-  GetMaxAmpduSize (Mac48Address recipient, uint8_t tid, WifiModulationClass modulation) const;
+  uint32_t GetMaxAmpduSize(Mac48Address recipient,
+                           uint8_t tid,
+                           WifiModulationClass modulation) const;
 
   /**
    * Attempt to aggregate other MPDUs to the given MPDU, while meeting the
@@ -122,15 +123,16 @@ public:
    * \param availableTime the time available for the frame exchange
    * \return the resulting A-MPDU, if aggregation is possible.
    */
-  std::vector<Ptr<WifiMacQueueItem>>
-  GetNextAmpdu (Ptr<WifiMacQueueItem> mpdu, WifiTxParameters& txParams, Time availableTime) const;
+  std::vector<Ptr<WifiMacQueueItem>> GetNextAmpdu(Ptr<WifiMacQueueItem> mpdu,
+                                                  WifiTxParameters& txParams,
+                                                  Time availableTime) const;
 
   /**
    * Set the MAC layer to use.
    *
    * \param mac the MAC layer to use
    */
-  void SetWifiMac (const Ptr<WifiMac> mac);
+  void SetWifiMac(const Ptr<WifiMac> mac);
 
   /**
    * \param ampduSize the size of the A-MPDU that needs to be padded in bytes
@@ -140,7 +142,7 @@ public:
    * (once another MPDU is aggregated).
    * Each A-MPDU subframe is padded so that its length is multiple of 4 octets.
    */
-  static uint8_t CalculatePadding (uint32_t ampduSize);
+  static uint8_t CalculatePadding(uint32_t ampduSize);
 
   /**
    * Get the A-MPDU subframe header corresponding to the MPDU size and
@@ -150,10 +152,10 @@ public:
    * \param isSingle true if S-MPDU.
    * \return the A-MPDU subframe header
    */
-  static AmpduSubframeHeader GetAmpduSubframeHeader (uint16_t mpduSize, bool isSingle);
+  static AmpduSubframeHeader GetAmpduSubframeHeader(uint16_t mpduSize, bool isSingle);
 
 protected:
-  void DoDispose () override;
+  void DoDispose() override;
 
 private:
   Ptr<WifiMac> m_mac; //!< the MAC of this station

@@ -53,21 +53,21 @@ public:
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
-  WaveFrameExchangeManager ();
-  virtual ~WaveFrameExchangeManager ();
+  static TypeId GetTypeId(void);
+  WaveFrameExchangeManager();
+  virtual ~WaveFrameExchangeManager();
 
   // Overridden from FrameExchangeManager
-  virtual bool StartTransmission (Ptr<Txop> dcf, uint16_t allowedWidth);
+  virtual bool StartTransmission(Ptr<Txop> dcf, uint16_t allowedWidth);
 
   /**
    * \param device WaveNetDevice associated with WaveFrameExchangeManager
    */
-  void SetWaveNetDevice (Ptr<WaveNetDevice> device);
+  void SetWaveNetDevice(Ptr<WaveNetDevice> device);
 
 protected:
   // Overridden from FrameExchangeManager
-  virtual void DoDispose (void);
+  virtual void DoDispose(void);
 
 private:
   /**
@@ -78,7 +78,7 @@ private:
    * \param item the item being asked for TXVECTOR
    * \return TXVECTOR for the given item
    */
-  virtual WifiTxVector GetDataTxVector (Ptr<const WifiMacQueueItem> item) const;
+  virtual WifiTxVector GetDataTxVector(Ptr<const WifiMacQueueItem> item) const;
 
   Ptr<ChannelScheduler> m_scheduler;     ///< the channel scheduler
   Ptr<ChannelCoordinator> m_coordinator; ///< the channel coordinator

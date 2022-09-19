@@ -30,61 +30,56 @@
 namespace ns3
 {
 
-NS_LOG_COMPONENT_DEFINE ("SimpleFrameCaptureModel");
+NS_LOG_COMPONENT_DEFINE("SimpleFrameCaptureModel");
 
-NS_OBJECT_ENSURE_REGISTERED (SimpleFrameCaptureModel);
+NS_OBJECT_ENSURE_REGISTERED(SimpleFrameCaptureModel);
 
-TypeId
-SimpleFrameCaptureModel::GetTypeId (void)
+TypeId SimpleFrameCaptureModel::GetTypeId(void)
 {
-  static TypeId tid
-      = TypeId ("ns3::SimpleFrameCaptureModel")
-            .SetParent<FrameCaptureModel> ()
-            .SetGroupName ("Wifi")
-            .AddConstructor<SimpleFrameCaptureModel> ()
-            .AddAttribute (
-                "Margin",
-                "Reception is switched if the newly arrived frame has a power higher than "
-                "this value above the frame currently being received (expressed in dB).",
-                DoubleValue (5),
-                MakeDoubleAccessor (&SimpleFrameCaptureModel::GetMargin,
-                                    &SimpleFrameCaptureModel::SetMargin),
-                MakeDoubleChecker<double> ());
+  static TypeId tid =
+      TypeId("ns3::SimpleFrameCaptureModel")
+          .SetParent<FrameCaptureModel>()
+          .SetGroupName("Wifi")
+          .AddConstructor<SimpleFrameCaptureModel>()
+          .AddAttribute("Margin",
+                        "Reception is switched if the newly arrived frame has a power higher than "
+                        "this value above the frame currently being received (expressed in dB).",
+                        DoubleValue(5),
+                        MakeDoubleAccessor(&SimpleFrameCaptureModel::GetMargin,
+                                           &SimpleFrameCaptureModel::SetMargin),
+                        MakeDoubleChecker<double>());
   return tid;
 }
 
-SimpleFrameCaptureModel::SimpleFrameCaptureModel ()
+SimpleFrameCaptureModel::SimpleFrameCaptureModel()
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
 }
 
-SimpleFrameCaptureModel::~SimpleFrameCaptureModel ()
+SimpleFrameCaptureModel::~SimpleFrameCaptureModel()
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
 }
 
-void
-SimpleFrameCaptureModel::SetMargin (double margin)
+void SimpleFrameCaptureModel::SetMargin(double margin)
 {
-  NS_LOG_FUNCTION (this << margin);
+  NS_LOG_FUNCTION(this << margin);
   m_margin = margin;
 }
 
-double
-SimpleFrameCaptureModel::GetMargin (void) const
+double SimpleFrameCaptureModel::GetMargin(void) const
 {
   return m_margin;
 }
 
-bool
-SimpleFrameCaptureModel::CaptureNewFrame (Ptr<Event> currentEvent, Ptr<Event> newEvent) const
+bool SimpleFrameCaptureModel::CaptureNewFrame(Ptr<Event> currentEvent, Ptr<Event> newEvent) const
 {
-  NS_LOG_FUNCTION (this);
-  if ((WToDbm (currentEvent->GetRxPowerW ()) + GetMargin ()) < WToDbm (newEvent->GetRxPowerW ())
-      && (IsInCaptureWindow (currentEvent->GetStartTime ())))
-    {
-      return true;
-    }
+  NS_LOG_FUNCTION(this);
+  if ((WToDbm(currentEvent->GetRxPowerW()) + GetMargin()) < WToDbm(newEvent->GetRxPowerW()) &&
+      (IsInCaptureWindow(currentEvent->GetStartTime())))
+  {
+    return true;
+  }
   return false;
 }
 

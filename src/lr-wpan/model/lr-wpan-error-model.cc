@@ -26,21 +26,20 @@
 namespace ns3
 {
 
-NS_LOG_COMPONENT_DEFINE ("LrWpanErrorModel");
+NS_LOG_COMPONENT_DEFINE("LrWpanErrorModel");
 
-NS_OBJECT_ENSURE_REGISTERED (LrWpanErrorModel);
+NS_OBJECT_ENSURE_REGISTERED(LrWpanErrorModel);
 
-TypeId
-LrWpanErrorModel::GetTypeId (void)
+TypeId LrWpanErrorModel::GetTypeId(void)
 {
-  static TypeId tid = TypeId ("ns3::LrWpanErrorModel")
-                          .SetParent<Object> ()
-                          .SetGroupName ("LrWpan")
-                          .AddConstructor<LrWpanErrorModel> ();
+  static TypeId tid = TypeId("ns3::LrWpanErrorModel")
+                          .SetParent<Object>()
+                          .SetGroupName("LrWpan")
+                          .AddConstructor<LrWpanErrorModel>();
   return tid;
 }
 
-LrWpanErrorModel::LrWpanErrorModel (void)
+LrWpanErrorModel::LrWpanErrorModel(void)
 {
   m_binomialCoefficients[0] = 1;
   m_binomialCoefficients[1] = -16;
@@ -61,20 +60,19 @@ LrWpanErrorModel::LrWpanErrorModel (void)
   m_binomialCoefficients[16] = 1;
 }
 
-double
-LrWpanErrorModel::GetChunkSuccessRate (double snr, uint32_t nbits) const
+double LrWpanErrorModel::GetChunkSuccessRate(double snr, uint32_t nbits) const
 {
   double ber = 0.0;
 
   for (uint32_t k = 2; k <= 16; k++)
-    {
-      ber += m_binomialCoefficients[k] * exp (20.0 * snr * (1.0 / k - 1.0));
-    }
+  {
+    ber += m_binomialCoefficients[k] * exp(20.0 * snr * (1.0 / k - 1.0));
+  }
 
   ber = ber * 8.0 / 15.0 / 16.0;
 
-  ber = std::min (ber, 1.0);
-  double retval = pow (1.0 - ber, nbits);
+  ber = std::min(ber, 1.0);
+  double retval = pow(1.0 - ber, nbits);
   return retval;
 }
 

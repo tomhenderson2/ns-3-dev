@@ -43,89 +43,89 @@ public:
    * \param ipv6 the IPv6 address
    * \param port the port
    */
-  Inet6SocketAddress (Ipv6Address ipv6, uint16_t port);
+  Inet6SocketAddress(Ipv6Address ipv6, uint16_t port);
 
   /**
    * \brief Constructor (the port is set to zero).
    * \param ipv6 the IPv6 address
    */
-  Inet6SocketAddress (Ipv6Address ipv6);
+  Inet6SocketAddress(Ipv6Address ipv6);
 
   /**
    * \brief Constructor (the address is set to "any").
    * \param port the port
    */
-  Inet6SocketAddress (uint16_t port);
+  Inet6SocketAddress(uint16_t port);
 
   /**
    * \brief Constructor.
    * \param ipv6 string which represents an IPv6 address
    * \param port the port
    */
-  Inet6SocketAddress (const char* ipv6, uint16_t port);
+  Inet6SocketAddress(const char* ipv6, uint16_t port);
 
   /**
    * \brief Constructor.
    * \param ipv6 string which represents an IPv6 address
    */
-  Inet6SocketAddress (const char* ipv6);
+  Inet6SocketAddress(const char* ipv6);
 
   /**
    * \brief Get the port.
    * \return the port
    */
-  uint16_t GetPort (void) const;
+  uint16_t GetPort(void) const;
 
   /**
    * \brief Set the port
    * \param port the port
    */
-  void SetPort (uint16_t port);
+  void SetPort(uint16_t port);
 
   /**
    * \brief Get the IPv6 address.
    * \return the IPv6 address
    */
-  Ipv6Address GetIpv6 (void) const;
+  Ipv6Address GetIpv6(void) const;
 
   /**
    * \brief Set the IPv6 address.
    * \param ipv6 the address
    */
-  void SetIpv6 (Ipv6Address ipv6);
+  void SetIpv6(Ipv6Address ipv6);
 
   /**
    * \brief If the address match.
    * \param addr the address to test
    * \return true if the address match, false otherwise
    */
-  static bool IsMatchingType (const Address& addr);
+  static bool IsMatchingType(const Address& addr);
 
   /**
    * \brief Get an Address instance which represents this
    * Inet6SocketAddress instance.
    */
-  operator Address (void) const;
+  operator Address(void) const;
 
   /**
    * \brief Convert the address to a InetSocketAddress.
    * \param addr the address to convert
    * \return an Inet6SocketAddress instance corresponding to address
    */
-  static Inet6SocketAddress ConvertFrom (const Address& addr);
+  static Inet6SocketAddress ConvertFrom(const Address& addr);
 
 private:
   /**
    * \brief Convert to Address.
    * \return Address instance
    */
-  Address ConvertTo (void) const;
+  Address ConvertTo(void) const;
 
   /**
    * \brief Get the type.
    * \return the type of Inet6SocketAddress
    */
-  static uint8_t GetType (void);
+  static uint8_t GetType(void);
 
   /**
    * \brief The IPv6 address.

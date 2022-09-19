@@ -40,18 +40,18 @@ public:
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
-  AdhocWifiMac ();
-  virtual ~AdhocWifiMac ();
+  AdhocWifiMac();
+  virtual ~AdhocWifiMac();
 
-  void SetAddress (Mac48Address address) override;
-  void SetLinkUpCallback (Callback<void> linkUp) override;
-  void Enqueue (Ptr<Packet> packet, Mac48Address to) override;
-  bool CanForwardPacketsTo (Mac48Address to) const override;
+  void SetAddress(Mac48Address address) override;
+  void SetLinkUpCallback(Callback<void> linkUp) override;
+  void Enqueue(Ptr<Packet> packet, Mac48Address to) override;
+  bool CanForwardPacketsTo(Mac48Address to) const override;
 
 private:
-  void Receive (Ptr<WifiMacQueueItem> mpdu, uint8_t linkId) override;
+  void Receive(Ptr<WifiMacQueueItem> mpdu, uint8_t linkId) override;
 };
 
 } // namespace ns3

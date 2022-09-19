@@ -28,54 +28,50 @@
 namespace ns3
 {
 
-NS_LOG_COMPONENT_DEFINE ("LteSimpleNetDevice");
+NS_LOG_COMPONENT_DEFINE("LteSimpleNetDevice");
 
-NS_OBJECT_ENSURE_REGISTERED (LteSimpleNetDevice);
+NS_OBJECT_ENSURE_REGISTERED(LteSimpleNetDevice);
 
-TypeId
-LteSimpleNetDevice::GetTypeId (void)
+TypeId LteSimpleNetDevice::GetTypeId(void)
 {
-  static TypeId tid = TypeId ("ns3::LteSimpleNetDevice")
-                          .SetParent<SimpleNetDevice> ()
-                          .AddConstructor<LteSimpleNetDevice> ();
+  static TypeId tid = TypeId("ns3::LteSimpleNetDevice")
+                          .SetParent<SimpleNetDevice>()
+                          .AddConstructor<LteSimpleNetDevice>();
 
   return tid;
 }
 
-LteSimpleNetDevice::LteSimpleNetDevice (void)
+LteSimpleNetDevice::LteSimpleNetDevice(void)
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
 }
 
-LteSimpleNetDevice::LteSimpleNetDevice (Ptr<Node> node)
+LteSimpleNetDevice::LteSimpleNetDevice(Ptr<Node> node)
 {
-  NS_LOG_FUNCTION (this);
-  SetNode (node);
+  NS_LOG_FUNCTION(this);
+  SetNode(node);
 }
 
-LteSimpleNetDevice::~LteSimpleNetDevice (void)
+LteSimpleNetDevice::~LteSimpleNetDevice(void)
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
 }
 
-void
-LteSimpleNetDevice::DoDispose (void)
+void LteSimpleNetDevice::DoDispose(void)
 {
-  NS_LOG_FUNCTION (this);
-  SimpleNetDevice::DoDispose ();
+  NS_LOG_FUNCTION(this);
+  SimpleNetDevice::DoDispose();
 }
 
-void
-LteSimpleNetDevice::DoInitialize (void)
+void LteSimpleNetDevice::DoInitialize(void)
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
 }
 
-bool
-LteSimpleNetDevice::Send (Ptr<Packet> packet, const Address& dest, uint16_t protocolNumber)
+bool LteSimpleNetDevice::Send(Ptr<Packet> packet, const Address& dest, uint16_t protocolNumber)
 {
-  NS_LOG_FUNCTION (this << dest << protocolNumber);
-  return SimpleNetDevice::Send (packet, dest, protocolNumber);
+  NS_LOG_FUNCTION(this << dest << protocolNumber);
+  return SimpleNetDevice::Send(packet, dest, protocolNumber);
 }
 
 } // namespace ns3

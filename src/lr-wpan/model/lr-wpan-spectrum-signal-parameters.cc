@@ -25,26 +25,25 @@
 namespace ns3
 {
 
-NS_LOG_COMPONENT_DEFINE ("LrWpanSpectrumSignalParameters");
+NS_LOG_COMPONENT_DEFINE("LrWpanSpectrumSignalParameters");
 
-LrWpanSpectrumSignalParameters::LrWpanSpectrumSignalParameters (void)
+LrWpanSpectrumSignalParameters::LrWpanSpectrumSignalParameters(void)
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
 }
 
-LrWpanSpectrumSignalParameters::LrWpanSpectrumSignalParameters (
+LrWpanSpectrumSignalParameters::LrWpanSpectrumSignalParameters(
     const LrWpanSpectrumSignalParameters& p)
-    : SpectrumSignalParameters (p)
+    : SpectrumSignalParameters(p)
 {
-  NS_LOG_FUNCTION (this << &p);
-  packetBurst = p.packetBurst->Copy ();
+  NS_LOG_FUNCTION(this << &p);
+  packetBurst = p.packetBurst->Copy();
 }
 
-Ptr<SpectrumSignalParameters>
-LrWpanSpectrumSignalParameters::Copy (void) const
+Ptr<SpectrumSignalParameters> LrWpanSpectrumSignalParameters::Copy(void) const
 {
-  NS_LOG_FUNCTION (this);
-  return Create<LrWpanSpectrumSignalParameters> (*this);
+  NS_LOG_FUNCTION(this);
+  return Create<LrWpanSpectrumSignalParameters>(*this);
 }
 
 } // namespace ns3

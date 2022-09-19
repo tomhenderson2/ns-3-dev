@@ -43,10 +43,9 @@
 
 using namespace ns3;
 
-NS_LOG_COMPONENT_DEFINE ("WifiMultiTos");
+NS_LOG_COMPONENT_DEFINE("WifiMultiTos");
 
-int
-main (int argc, char* argv[])
+int main(int argc, char* argv[])
 {
   uint32_t nWifi = 4;
   double simulationTime = 10; // seconds
@@ -56,143 +55,141 @@ main (int argc, char* argv[])
   bool useShortGuardInterval = false;
   bool useRts = false;
 
-  CommandLine cmd (__FILE__);
-  cmd.AddValue ("nWifi", "Number of stations", nWifi);
-  cmd.AddValue ("distance",
-                "Distance in meters between the stations and the access point",
-                distance);
-  cmd.AddValue ("simulationTime", "Simulation time in seconds", simulationTime);
-  cmd.AddValue ("useRts", "Enable/disable RTS/CTS", useRts);
-  cmd.AddValue ("mcs", "MCS value (0 - 7)", mcs);
-  cmd.AddValue ("channelWidth", "Channel width in MHz", channelWidth);
-  cmd.AddValue ("useShortGuardInterval",
-                "Enable/disable short guard interval",
-                useShortGuardInterval);
-  cmd.Parse (argc, argv);
+  CommandLine cmd(__FILE__);
+  cmd.AddValue("nWifi", "Number of stations", nWifi);
+  cmd.AddValue("distance",
+               "Distance in meters between the stations and the access point",
+               distance);
+  cmd.AddValue("simulationTime", "Simulation time in seconds", simulationTime);
+  cmd.AddValue("useRts", "Enable/disable RTS/CTS", useRts);
+  cmd.AddValue("mcs", "MCS value (0 - 7)", mcs);
+  cmd.AddValue("channelWidth", "Channel width in MHz", channelWidth);
+  cmd.AddValue("useShortGuardInterval",
+               "Enable/disable short guard interval",
+               useShortGuardInterval);
+  cmd.Parse(argc, argv);
 
   NodeContainer wifiStaNodes;
-  wifiStaNodes.Create (nWifi);
+  wifiStaNodes.Create(nWifi);
   NodeContainer wifiApNode;
-  wifiApNode.Create (1);
+  wifiApNode.Create(1);
 
-  YansWifiChannelHelper channel = YansWifiChannelHelper::Default ();
+  YansWifiChannelHelper channel = YansWifiChannelHelper::Default();
   YansWifiPhyHelper phy;
-  phy.SetChannel (channel.Create ());
+  phy.SetChannel(channel.Create());
 
   WifiMacHelper mac;
   WifiHelper wifi;
-  wifi.SetStandard (WIFI_STANDARD_80211n);
+  wifi.SetStandard(WIFI_STANDARD_80211n);
 
   std::ostringstream oss;
   oss << "HtMcs" << mcs;
-  wifi.SetRemoteStationManager ("ns3::ConstantRateWifiManager",
-                                "DataMode",
-                                StringValue (oss.str ()),
-                                "ControlMode",
-                                StringValue (oss.str ()),
-                                "RtsCtsThreshold",
-                                UintegerValue (useRts ? 0 : 999999));
+  wifi.SetRemoteStationManager("ns3::ConstantRateWifiManager",
+                               "DataMode",
+                               StringValue(oss.str()),
+                               "ControlMode",
+                               StringValue(oss.str()),
+                               "RtsCtsThreshold",
+                               UintegerValue(useRts ? 0 : 999999));
 
-  Ssid ssid = Ssid ("ns3-80211n");
+  Ssid ssid = Ssid("ns3-80211n");
 
-  mac.SetType ("ns3::StaWifiMac", "Ssid", SsidValue (ssid));
+  mac.SetType("ns3::StaWifiMac", "Ssid", SsidValue(ssid));
 
   NetDeviceContainer staDevices;
-  staDevices = wifi.Install (phy, mac, wifiStaNodes);
+  staDevices = wifi.Install(phy, mac, wifiStaNodes);
 
-  mac.SetType ("ns3::ApWifiMac", "Ssid", SsidValue (ssid));
+  mac.SetType("ns3::ApWifiMac", "Ssid", SsidValue(ssid));
 
   NetDeviceContainer apDevice;
-  apDevice = wifi.Install (phy, mac, wifiApNode);
+  apDevice = wifi.Install(phy, mac, wifiApNode);
 
   // Set channel width
-  Config::Set ("/NodeList/*/DeviceList/*/$ns3::WifiNetDevice/Phy/ChannelSettings",
-               StringValue ("{0, " + std::to_string (channelWidth) + ", BAND_2_4GHZ, 0}"));
+  Config::Set("/NodeList/*/DeviceList/*/$ns3::WifiNetDevice/Phy/ChannelSettings",
+              StringValue("{0, " + std::to_string(channelWidth) + ", BAND_2_4GHZ, 0}"));
 
   // Set guard interval
-  Config::Set (
+  Config::Set(
       "/NodeList/*/DeviceList/*/$ns3::WifiNetDevice/HtConfiguration/ShortGuardIntervalSupported",
-      BooleanValue (useShortGuardInterval));
+      BooleanValue(useShortGuardInterval));
 
   // mobility
   MobilityHelper mobility;
-  Ptr<ListPositionAllocator> positionAlloc = CreateObject<ListPositionAllocator> ();
-  positionAlloc->Add (Vector (0.0, 0.0, 0.0));
+  Ptr<ListPositionAllocator> positionAlloc = CreateObject<ListPositionAllocator>();
+  positionAlloc->Add(Vector(0.0, 0.0, 0.0));
   for (uint32_t i = 0; i < nWifi; i++)
-    {
-      positionAlloc->Add (Vector (distance, 0.0, 0.0));
-    }
-  mobility.SetPositionAllocator (positionAlloc);
-  mobility.SetMobilityModel ("ns3::ConstantPositionMobilityModel");
-  mobility.Install (wifiApNode);
-  mobility.Install (wifiStaNodes);
+  {
+    positionAlloc->Add(Vector(distance, 0.0, 0.0));
+  }
+  mobility.SetPositionAllocator(positionAlloc);
+  mobility.SetMobilityModel("ns3::ConstantPositionMobilityModel");
+  mobility.Install(wifiApNode);
+  mobility.Install(wifiStaNodes);
 
   // Internet stack
   InternetStackHelper stack;
-  stack.Install (wifiApNode);
-  stack.Install (wifiStaNodes);
+  stack.Install(wifiApNode);
+  stack.Install(wifiStaNodes);
   Ipv4AddressHelper address;
 
-  address.SetBase ("192.168.1.0", "255.255.255.0");
+  address.SetBase("192.168.1.0", "255.255.255.0");
   Ipv4InterfaceContainer staNodeInterfaces, apNodeInterface;
 
-  staNodeInterfaces = address.Assign (staDevices);
-  apNodeInterface = address.Assign (apDevice);
+  staNodeInterfaces = address.Assign(staDevices);
+  apNodeInterface = address.Assign(apDevice);
 
   // Setting applications
   ApplicationContainer sourceApplications, sinkApplications;
-  std::vector<uint8_t> tosValues = { 0x70, 0x28, 0xb8, 0xc0 }; // AC_BE, AC_BK, AC_VI, AC_VO
+  std::vector<uint8_t> tosValues = {0x70, 0x28, 0xb8, 0xc0}; // AC_BE, AC_BK, AC_VI, AC_VO
   uint32_t portNumber = 9;
   for (uint32_t index = 0; index < nWifi; ++index)
+  {
+    for (uint8_t tosValue : tosValues)
     {
-      for (uint8_t tosValue : tosValues)
-        {
-          auto ipv4 = wifiApNode.Get (0)->GetObject<Ipv4> ();
-          const auto address = ipv4->GetAddress (1, 0).GetLocal ();
-          InetSocketAddress sinkSocket (address, portNumber++);
-          sinkSocket.SetTos (tosValue);
-          OnOffHelper onOffHelper ("ns3::UdpSocketFactory", sinkSocket);
-          onOffHelper.SetAttribute ("OnTime",
-                                    StringValue ("ns3::ConstantRandomVariable[Constant=1]"));
-          onOffHelper.SetAttribute ("OffTime",
-                                    StringValue ("ns3::ConstantRandomVariable[Constant=0]"));
-          onOffHelper.SetAttribute ("DataRate", DataRateValue (50000000 / nWifi));
-          onOffHelper.SetAttribute ("PacketSize", UintegerValue (1472)); // bytes
-          sourceApplications.Add (onOffHelper.Install (wifiStaNodes.Get (index)));
-          PacketSinkHelper packetSinkHelper ("ns3::UdpSocketFactory", sinkSocket);
-          sinkApplications.Add (packetSinkHelper.Install (wifiApNode.Get (0)));
-        }
+      auto ipv4 = wifiApNode.Get(0)->GetObject<Ipv4>();
+      const auto address = ipv4->GetAddress(1, 0).GetLocal();
+      InetSocketAddress sinkSocket(address, portNumber++);
+      sinkSocket.SetTos(tosValue);
+      OnOffHelper onOffHelper("ns3::UdpSocketFactory", sinkSocket);
+      onOffHelper.SetAttribute("OnTime", StringValue("ns3::ConstantRandomVariable[Constant=1]"));
+      onOffHelper.SetAttribute("OffTime", StringValue("ns3::ConstantRandomVariable[Constant=0]"));
+      onOffHelper.SetAttribute("DataRate", DataRateValue(50000000 / nWifi));
+      onOffHelper.SetAttribute("PacketSize", UintegerValue(1472)); // bytes
+      sourceApplications.Add(onOffHelper.Install(wifiStaNodes.Get(index)));
+      PacketSinkHelper packetSinkHelper("ns3::UdpSocketFactory", sinkSocket);
+      sinkApplications.Add(packetSinkHelper.Install(wifiApNode.Get(0)));
     }
+  }
 
-  sinkApplications.Start (Seconds (0.0));
-  sinkApplications.Stop (Seconds (simulationTime + 1));
-  sourceApplications.Start (Seconds (1.0));
-  sourceApplications.Stop (Seconds (simulationTime + 1));
+  sinkApplications.Start(Seconds(0.0));
+  sinkApplications.Stop(Seconds(simulationTime + 1));
+  sourceApplications.Start(Seconds(1.0));
+  sourceApplications.Stop(Seconds(simulationTime + 1));
 
-  Ipv4GlobalRoutingHelper::PopulateRoutingTables ();
+  Ipv4GlobalRoutingHelper::PopulateRoutingTables();
 
-  Simulator::Stop (Seconds (simulationTime + 1));
-  Simulator::Run ();
+  Simulator::Stop(Seconds(simulationTime + 1));
+  Simulator::Run();
 
   double throughput = 0;
-  for (uint32_t index = 0; index < sinkApplications.GetN (); ++index)
-    {
-      uint64_t totalPacketsThrough
-          = DynamicCast<PacketSink> (sinkApplications.Get (index))->GetTotalRx ();
-      throughput += ((totalPacketsThrough * 8) / (simulationTime * 1000000.0)); // Mbit/s
-    }
+  for (uint32_t index = 0; index < sinkApplications.GetN(); ++index)
+  {
+    uint64_t totalPacketsThrough =
+        DynamicCast<PacketSink>(sinkApplications.Get(index))->GetTotalRx();
+    throughput += ((totalPacketsThrough * 8) / (simulationTime * 1000000.0)); // Mbit/s
+  }
 
-  Simulator::Destroy ();
+  Simulator::Destroy();
 
   if (throughput > 0)
-    {
-      std::cout << "Aggregated throughput: " << throughput << " Mbit/s" << std::endl;
-    }
+  {
+    std::cout << "Aggregated throughput: " << throughput << " Mbit/s" << std::endl;
+  }
   else
-    {
-      NS_LOG_ERROR ("Obtained throughput is 0!");
-      exit (1);
-    }
+  {
+    NS_LOG_ERROR("Obtained throughput is 0!");
+    exit(1);
+  }
 
   return 0;
 }

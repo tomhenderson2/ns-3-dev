@@ -66,7 +66,7 @@ public:
    * \param path (possibly wildcarded) path to a RandomVariableStream PointerValue
    * \param stream stream number to set; must be non-negative
    */
-  static int64_t AssignStreams (std::string path, int64_t stream);
+  static int64_t AssignStreams(std::string path, int64_t stream);
 };
 
 } // namespace ns3

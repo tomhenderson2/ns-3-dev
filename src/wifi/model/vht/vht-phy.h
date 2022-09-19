@@ -55,50 +55,50 @@ public:
    * \param buildModeList flag used to add VHT modes to list (disabled
    *                      by child classes to only add child classes' modes)
    */
-  VhtPhy (bool buildModeList = true);
+  VhtPhy(bool buildModeList = true);
   /**
    * Destructor for VHT PHY
    */
-  virtual ~VhtPhy ();
+  virtual ~VhtPhy();
 
-  WifiMode GetSigMode (WifiPpduField field, const WifiTxVector& txVector) const override;
-  const PpduFormats& GetPpduFormats (void) const override;
-  Time GetDuration (WifiPpduField field, const WifiTxVector& txVector) const override;
-  Time GetLSigDuration (WifiPreamble preamble) const override;
-  Time GetTrainingDuration (const WifiTxVector& txVector,
-                            uint8_t nDataLtf,
-                            uint8_t nExtensionLtf = 0) const override;
-  Ptr<WifiPpdu> BuildPpdu (const WifiConstPsduMap& psdus,
-                           const WifiTxVector& txVector,
-                           Time ppduDuration) override;
-  double GetCcaThreshold (const Ptr<const WifiPpdu> ppdu,
-                          WifiChannelListType channelType) const override;
+  WifiMode GetSigMode(WifiPpduField field, const WifiTxVector& txVector) const override;
+  const PpduFormats& GetPpduFormats(void) const override;
+  Time GetDuration(WifiPpduField field, const WifiTxVector& txVector) const override;
+  Time GetLSigDuration(WifiPreamble preamble) const override;
+  Time GetTrainingDuration(const WifiTxVector& txVector,
+                           uint8_t nDataLtf,
+                           uint8_t nExtensionLtf = 0) const override;
+  Ptr<WifiPpdu> BuildPpdu(const WifiConstPsduMap& psdus,
+                          const WifiTxVector& txVector,
+                          Time ppduDuration) override;
+  double GetCcaThreshold(const Ptr<const WifiPpdu> ppdu,
+                         WifiChannelListType channelType) const override;
 
   /**
    * \return the WifiMode used for the SIG-A field
    */
-  virtual WifiMode GetSigAMode (void) const;
+  virtual WifiMode GetSigAMode(void) const;
   /**
    * \param txVector the transmission parameters
    * \return the WifiMode used for the SIG-B field
    */
-  virtual WifiMode GetSigBMode (const WifiTxVector& txVector) const;
+  virtual WifiMode GetSigBMode(const WifiTxVector& txVector) const;
 
   /**
    * \param preamble the type of preamble
    * \return the duration of the SIG-A field
    */
-  virtual Time GetSigADuration (WifiPreamble preamble) const;
+  virtual Time GetSigADuration(WifiPreamble preamble) const;
   /**
    * \param txVector the transmission parameters
    * \return the duration of the SIG-B field
    */
-  virtual Time GetSigBDuration (const WifiTxVector& txVector) const;
+  virtual Time GetSigBDuration(const WifiTxVector& txVector) const;
 
   /**
    * Initialize all VHT modes.
    */
-  static void InitializeModes (void);
+  static void InitializeModes(void);
   /**
    * Return the VHT MCS corresponding to
    * the provided index.
@@ -106,68 +106,68 @@ public:
    * \param index the index of the MCS
    * \return an VHT MCS
    */
-  static WifiMode GetVhtMcs (uint8_t index);
+  static WifiMode GetVhtMcs(uint8_t index);
 
   /**
    * Return MCS 0 from VHT MCS values.
    *
    * \return MCS 0 from VHT MCS values
    */
-  static WifiMode GetVhtMcs0 (void);
+  static WifiMode GetVhtMcs0(void);
   /**
    * Return MCS 1 from VHT MCS values.
    *
    * \return MCS 1 from VHT MCS values
    */
-  static WifiMode GetVhtMcs1 (void);
+  static WifiMode GetVhtMcs1(void);
   /**
    * Return MCS 2 from VHT MCS values.
    *
    * \return MCS 2 from VHT MCS values
    */
-  static WifiMode GetVhtMcs2 (void);
+  static WifiMode GetVhtMcs2(void);
   /**
    * Return MCS 3 from VHT MCS values.
    *
    * \return MCS 3 from VHT MCS values
    */
-  static WifiMode GetVhtMcs3 (void);
+  static WifiMode GetVhtMcs3(void);
   /**
    * Return MCS 4 from VHT MCS values.
    *
    * \return MCS 4 from VHT MCS values
    */
-  static WifiMode GetVhtMcs4 (void);
+  static WifiMode GetVhtMcs4(void);
   /**
    * Return MCS 5 from VHT MCS values.
    *
    * \return MCS 5 from VHT MCS values
    */
-  static WifiMode GetVhtMcs5 (void);
+  static WifiMode GetVhtMcs5(void);
   /**
    * Return MCS 6 from VHT MCS values.
    *
    * \return MCS 6 from VHT MCS values
    */
-  static WifiMode GetVhtMcs6 (void);
+  static WifiMode GetVhtMcs6(void);
   /**
    * Return MCS 7 from VHT MCS values.
    *
    * \return MCS 7 from VHT MCS values
    */
-  static WifiMode GetVhtMcs7 (void);
+  static WifiMode GetVhtMcs7(void);
   /**
    * Return MCS 8 from VHT MCS values.
    *
    * \return MCS 8 from VHT MCS values
    */
-  static WifiMode GetVhtMcs8 (void);
+  static WifiMode GetVhtMcs8(void);
   /**
    * Return MCS 9 from VHT MCS values.
    *
    * \return MCS 9 from VHT MCS values
    */
-  static WifiMode GetVhtMcs9 (void);
+  static WifiMode GetVhtMcs9(void);
 
   /**
    * Return the coding rate corresponding to
@@ -178,7 +178,7 @@ public:
    * \param mcsValue the MCS index
    * \return the coding rate.
    */
-  static WifiCodeRate GetCodeRate (uint8_t mcsValue);
+  static WifiCodeRate GetCodeRate(uint8_t mcsValue);
   /**
    * Return the constellation size corresponding
    * to the supplied VHT MCS index. This function is
@@ -188,7 +188,7 @@ public:
    * \param mcsValue the MCS index
    * \return the size of modulation constellation.
    */
-  static uint16_t GetConstellationSize (uint8_t mcsValue);
+  static uint16_t GetConstellationSize(uint8_t mcsValue);
   /**
    * Return the PHY rate corresponding to the supplied VHT MCS
    * index, channel width, guard interval, and number of
@@ -202,8 +202,10 @@ public:
    *
    * \return the physical bit rate of this signal in bps.
    */
-  static uint64_t
-  GetPhyRate (uint8_t mcsValue, uint16_t channelWidth, uint16_t guardInterval, uint8_t nss);
+  static uint64_t GetPhyRate(uint8_t mcsValue,
+                             uint16_t channelWidth,
+                             uint16_t guardInterval,
+                             uint8_t nss);
   /**
    * Return the PHY rate corresponding to
    * the supplied TXVECTOR.
@@ -214,7 +216,7 @@ public:
    * \param staId the station ID (only here to have a common signature for all callbacks)
    * \return the physical bit rate of this signal in bps.
    */
-  static uint64_t GetPhyRateFromTxVector (const WifiTxVector& txVector, uint16_t staId);
+  static uint64_t GetPhyRateFromTxVector(const WifiTxVector& txVector, uint16_t staId);
   /**
    * Return the data rate corresponding to
    * the supplied TXVECTOR.
@@ -225,7 +227,7 @@ public:
    * \param staId the station ID (only here to have a common signature for all callbacks)
    * \return the data bit rate in bps.
    */
-  static uint64_t GetDataRateFromTxVector (const WifiTxVector& txVector, uint16_t staId);
+  static uint64_t GetDataRateFromTxVector(const WifiTxVector& txVector, uint16_t staId);
   /**
    * Return the data rate corresponding to
    * the supplied VHT MCS index, channel width,
@@ -238,8 +240,10 @@ public:
    * \param nss the number of spatial streams
    * \return the data bit rate in bps.
    */
-  static uint64_t
-  GetDataRate (uint8_t mcsValue, uint16_t channelWidth, uint16_t guardInterval, uint8_t nss);
+  static uint64_t GetDataRate(uint8_t mcsValue,
+                              uint16_t channelWidth,
+                              uint16_t guardInterval,
+                              uint8_t nss);
   /**
    * Calculate the rate in bps of the non-HT Reference Rate corresponding
    * to the supplied VHT MCS index. This function calls CalculateNonHtReferenceRate
@@ -248,7 +252,7 @@ public:
    * \param mcsValue the VHT MCS index
    * \return the rate in bps of the non-HT Reference Rate.
    */
-  static uint64_t GetNonHtReferenceRate (uint8_t mcsValue);
+  static uint64_t GetNonHtReferenceRate(uint8_t mcsValue);
   /**
    * Check whether the combination of <MCS, channel width, NSS> is allowed.
    * This function is used as a callback for WifiMode operation.
@@ -258,7 +262,7 @@ public:
    * \param nss the considered number of streams
    * \returns true if this <MCS, channel width, NSS> combination is allowed, false otherwise.
    */
-  static bool IsCombinationAllowed (uint8_t mcsValue, uint16_t channelWidth, uint8_t nss);
+  static bool IsCombinationAllowed(uint8_t mcsValue, uint16_t channelWidth, uint8_t nss);
   /**
    * Check whether the combination in TXVECTOR is allowed.
    * This function is used as a callback for WifiMode operation.
@@ -266,16 +270,16 @@ public:
    * \param txVector the TXVECTOR
    * \returns true if this combination is allowed, false otherwise.
    */
-  static bool IsAllowed (const WifiTxVector& txVector);
+  static bool IsAllowed(const WifiTxVector& txVector);
 
 protected:
-  WifiMode GetHtSigMode (void) const override;
-  Time GetHtSigDuration (void) const override;
-  uint8_t GetNumberBccEncoders (const WifiTxVector& txVector) const override;
-  PhyFieldRxStatus DoEndReceiveField (WifiPpduField field, Ptr<Event> event) override;
-  bool IsAllConfigSupported (WifiPpduField field, Ptr<const WifiPpdu> ppdu) const override;
-  uint32_t GetMaxPsduSize (void) const override;
-  CcaIndication GetCcaIndication (const Ptr<const WifiPpdu> ppdu) override;
+  WifiMode GetHtSigMode(void) const override;
+  Time GetHtSigDuration(void) const override;
+  uint8_t GetNumberBccEncoders(const WifiTxVector& txVector) const override;
+  PhyFieldRxStatus DoEndReceiveField(WifiPpduField field, Ptr<Event> event) override;
+  bool IsAllConfigSupported(WifiPpduField field, Ptr<const WifiPpdu> ppdu) const override;
+  uint32_t GetMaxPsduSize(void) const override;
+  CcaIndication GetCcaIndication(const Ptr<const WifiPpdu> ppdu) override;
 
   /**
    * End receiving the SIG-A or SIG-B, perform VHT-specific actions, and
@@ -288,7 +292,7 @@ protected:
    * \param field the current PPDU field
    * \return status of the reception of the SIG-A of SIG-B
    */
-  PhyFieldRxStatus EndReceiveSig (Ptr<Event> event, WifiPpduField field);
+  PhyFieldRxStatus EndReceiveSig(Ptr<Event> event, WifiPpduField field);
 
   /**
    * Get the failure reason corresponding to the unsuccessful processing of a given PPDU field.
@@ -296,7 +300,7 @@ protected:
    * \param field the PPDU field
    * \return the failure reason corresponding to the unsuccessful processing of the PPDU field
    */
-  virtual WifiPhyRxfailureReason GetFailureReason (WifiPpduField field) const;
+  virtual WifiPhyRxfailureReason GetFailureReason(WifiPpduField field) const;
 
   /**
    * Process SIG-A or SIG-B, perform amendment-specific actions, and
@@ -307,8 +311,9 @@ protected:
    * configuration support check \param field the current PPDU field to identify whether it is SIG-A
    * or SIG-B \return the updated status of the reception of the SIG-A or SIG-B
    */
-  virtual PhyFieldRxStatus
-  ProcessSig (Ptr<Event> event, PhyFieldRxStatus status, WifiPpduField field);
+  virtual PhyFieldRxStatus ProcessSig(Ptr<Event> event,
+                                      PhyFieldRxStatus status,
+                                      WifiPpduField field);
 
   /**
    * Return the rate (in bps) of the non-HT Reference Rate
@@ -323,15 +328,15 @@ protected:
    * use the modulation and coding rate of the HT MCS
    * and lookup in Table 10-7 of IEEE 802.11-2016.
    */
-  static uint64_t CalculateNonHtReferenceRate (WifiCodeRate codeRate, uint16_t constellationSize);
+  static uint64_t CalculateNonHtReferenceRate(WifiCodeRate codeRate, uint16_t constellationSize);
   /**
    * \param channelWidth the channel width in MHz
    * \return he number of usable subcarriers for data
    */
-  static uint16_t GetUsableSubcarriers (uint16_t channelWidth);
+  static uint16_t GetUsableSubcarriers(uint16_t channelWidth);
 
 private:
-  void BuildModeList (void) override;
+  void BuildModeList(void) override;
 
   /**
    * Return the VHT MCS corresponding to
@@ -341,7 +346,7 @@ private:
    * \param index the index of the MCS
    * \return a VHT MCS
    */
-  static WifiMode CreateVhtMcs (uint8_t index);
+  static WifiMode CreateVhtMcs(uint8_t index);
 
   /**
    * Typedef for storing exceptions in the number of BCC encoders for VHT MCSs

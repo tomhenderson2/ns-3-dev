@@ -44,28 +44,28 @@ public:
    * \param uan The Uan stack helper to configure nodes in the model.
    * \return The data set of CW values and measured throughput
    */
-  Gnuplot2dDataset Run (UanHelper& uan);
+  Gnuplot2dDataset Run(UanHelper& uan);
   /**
    * Receive all available packets from a socket.
    *
    * \param socket The receive socket.
    */
-  void ReceivePacket (Ptr<Socket> socket);
+  void ReceivePacket(Ptr<Socket> socket);
   /**
    * Assign new random positions to a set of nodes.  New positions
    * are randomly assigned within the bounding box.
    *
    * \param nodes The nodes to reposition.
    */
-  void UpdatePositions (NodeContainer& nodes);
+  void UpdatePositions(NodeContainer& nodes);
   /** Save the throughput from a single run. */
-  void ResetData ();
+  void ResetData();
   /**
    * Compute average throughput for a set of runs, then increment CW.
    *
    * \param cw CW value for completed runs.
    */
-  void IncrementCw (uint32_t cw);
+  void IncrementCw(uint32_t cw);
 
   uint32_t m_numNodes;   //!< Number of transmitting nodes.
   uint32_t m_dataRate;   //!< DataRate in bps.
@@ -89,7 +89,7 @@ public:
   std::vector<double> m_throughputs; //!< Throughput for each run.
 
   /** Default constructor. */
-  Experiment ();
+  Experiment();
 };
 
 #endif /* UAN_CW_EXAMPLE_H */

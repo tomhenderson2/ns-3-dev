@@ -23,11 +23,11 @@
 namespace ns3
 {
 
-LtePdcpSapProvider::~LtePdcpSapProvider ()
+LtePdcpSapProvider::~LtePdcpSapProvider()
 {
 }
 
-LtePdcpSapUser::~LtePdcpSapUser ()
+LtePdcpSapUser::~LtePdcpSapUser()
 {
 }
 

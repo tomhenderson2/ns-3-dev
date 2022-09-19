@@ -79,13 +79,13 @@ public:
    * will use (either 536 or 1460 bytes). The chosen size will be used while
    * creating the listener socket.
    */
-  ThreeGppHttpServer ();
+  ThreeGppHttpServer();
 
   /**
    * Returns the object TypeId.
    * \return The object TypeId.
    */
-  static TypeId GetTypeId ();
+  static TypeId GetTypeId();
 
   /**
    * Sets the maximum transmission unit (MTU) size used by the application.
@@ -96,13 +96,13 @@ public:
    *
    * \param mtuSize MTU size in bytes.
    */
-  void SetMtuSize (uint32_t mtuSize);
+  void SetMtuSize(uint32_t mtuSize);
 
   /**
    * Returns a pointer to the listening socket.
    * \return Pointer to the listening socket
    */
-  Ptr<Socket> GetSocket () const;
+  Ptr<Socket> GetSocket() const;
 
   /// The possible states of the application.
   enum State_t
@@ -116,27 +116,27 @@ public:
    * Returns the current state of the application.
    * \return The current state of the application.
    */
-  State_t GetState () const;
+  State_t GetState() const;
 
   /**
    * Returns the current state of the application in string format.
    * \return The current state of the application in string format.
    */
-  std::string GetStateString () const;
+  std::string GetStateString() const;
 
   /**
    * Returns the given state in string format.
    * \param state An arbitrary state of an application.
    * \return The given state equivalently expressed in string format.
    */
-  static std::string GetStateString (State_t state);
+  static std::string GetStateString(State_t state);
 
   /**
    * Common callback signature for `MainObject` and `EmbeddedObject` trace
    * sources.
    * \param size Size of the generated object in bytes.
    */
-  typedef void (*ThreeGppHttpObjectCallback) (uint32_t size);
+  typedef void (*ThreeGppHttpObjectCallback)(uint32_t size);
 
   /**
    * Callback signature for `ConnectionEstablished` trace source.
@@ -144,16 +144,16 @@ public:
    *                   the trace originated.
    * \param socket Pointer to the socket where the connection is established.
    */
-  typedef void (*ConnectionEstablishedCallback) (Ptr<const ThreeGppHttpServer> httpServer,
-                                                 Ptr<Socket> socket);
+  typedef void (*ConnectionEstablishedCallback)(Ptr<const ThreeGppHttpServer> httpServer,
+                                                Ptr<Socket> socket);
 
 protected:
   // Inherited from Object base class
-  virtual void DoDispose ();
+  virtual void DoDispose();
 
   // Inherited from Application base class
-  virtual void StartApplication ();
-  virtual void StopApplication ();
+  virtual void StartApplication();
+  virtual void StopApplication();
 
 private:
   // SOCKET CALLBACK METHODS
@@ -166,26 +166,26 @@ private:
    * \return Always true, to indicate to the other end that the connection
    *         request is accepted.
    */
-  bool ConnectionRequestCallback (Ptr<Socket> socket, const Address& address);
+  bool ConnectionRequestCallback(Ptr<Socket> socket, const Address& address);
   /**
    * Invoked when a new connection has been established.
    * \param socket Pointer to the socket that maintains the connection to the
    *               remote client. This socket will be saved to the Tx buffer.
    * \param address The address the connection is incoming from.
    */
-  void NewConnectionCreatedCallback (Ptr<Socket> socket, const Address& address);
+  void NewConnectionCreatedCallback(Ptr<Socket> socket, const Address& address);
   /**
    * Invoked when a connection with a web client is terminated. The
    * corresponding socket will be removed from Tx buffer.
    * \param socket Pointer to the socket where the event originates from.
    */
-  void NormalCloseCallback (Ptr<Socket> socket);
+  void NormalCloseCallback(Ptr<Socket> socket);
   /**
    * Invoked when a connection with a web client is terminated. The
    * corresponding socket will be removed from Tx buffer.
    * \param socket Pointer to the socket where the event originates from.
    */
-  void ErrorCloseCallback (Ptr<Socket> socket);
+  void ErrorCloseCallback(Ptr<Socket> socket);
   /**
    * Invoked when #m_initialSocket receives some packet data. It will check the
    * packet for ThreeGppHttpHeader. It also fires the `Rx` trace source.
@@ -195,7 +195,7 @@ private:
    *
    * \param socket Pointer to the socket where the event originates from.
    */
-  void ReceivedDataCallback (Ptr<Socket> socket);
+  void ReceivedDataCallback(Ptr<Socket> socket);
   /**
    * Invoked when more buffer space for transmission is added to a socket. The
    * method will invoke ServeFromTxBuffer() to start some transmission using
@@ -204,7 +204,7 @@ private:
    * \param availableBufferSize The number of bytes available in the socket's
    *                            transmission buffer.
    */
-  void SendCallback (Ptr<Socket> socket, uint32_t availableBufferSize);
+  void SendCallback(Ptr<Socket> socket, uint32_t availableBufferSize);
 
   // TX-RELATED METHODS
 
@@ -218,7 +218,7 @@ private:
    * \param socket Pointer to the socket which is associated with the
    *               destination client.
    */
-  void ServeNewMainObject (Ptr<Socket> socket);
+  void ServeNewMainObject(Ptr<Socket> socket);
   /**
    * Generates a new embedded object and push it into the Tx buffer.
    *
@@ -229,7 +229,7 @@ private:
    * \param socket Pointer to the socket which is associated with the
    *               destination client.
    */
-  void ServeNewEmbeddedObject (Ptr<Socket> socket);
+  void ServeNewEmbeddedObject(Ptr<Socket> socket);
   /**
    * Creates a packet out of a pending object in the Tx buffer send it over the
    * given socket. If the socket capacity is smaller than the object size, then
@@ -249,13 +249,13 @@ private:
    *               destination client.
    * \return Size of the packet sent (in bytes).
    */
-  uint32_t ServeFromTxBuffer (Ptr<Socket> socket);
+  uint32_t ServeFromTxBuffer(Ptr<Socket> socket);
 
   /**
    * Change the state of the server. Fires the `StateTransition` trace source.
    * \param state The new state.
    */
-  void SwitchToState (State_t state);
+  void SwitchToState(State_t state);
 
   /// The current state of the client application. Begins with NOT_STARTED.
   State_t m_state;
@@ -313,7 +313,7 @@ class ThreeGppHttpServerTxBuffer : public SimpleRefCount<ThreeGppHttpServerTxBuf
 {
 public:
   /// Create an empty instance of transmission buffer.
-  ThreeGppHttpServerTxBuffer ();
+  ThreeGppHttpServerTxBuffer();
 
   // SOCKET MANAGEMENT
 
@@ -326,7 +326,7 @@ public:
    * \param socket Pointer to the socket to be found.
    * \return True if the given socket is found within the buffer.
    */
-  bool IsSocketAvailable (Ptr<Socket> socket) const;
+  bool IsSocketAvailable(Ptr<Socket> socket) const;
 
   /**
    * Add a new socket and create an empty transmission buffer for it. After the
@@ -337,7 +337,7 @@ public:
    * \warning Must be called only when IsSocketAvailable() for the given socket
    *          is false.
    */
-  void AddSocket (Ptr<Socket> socket);
+  void AddSocket(Ptr<Socket> socket);
 
   /**
    * Remove a socket and its associated transmission buffer, and then unset the
@@ -355,7 +355,7 @@ public:
    * \warning Must be called only when IsSocketAvailable() for the given socket
    *          is true.
    */
-  void RemoveSocket (Ptr<Socket> socket);
+  void RemoveSocket(Ptr<Socket> socket);
 
   /**
    * Close and remove a socket and its associated transmission buffer, and then
@@ -372,12 +372,12 @@ public:
    * \warning Must be called only when IsSocketAvailable() for the given socket
    *          is true.
    */
-  void CloseSocket (Ptr<Socket> socket);
+  void CloseSocket(Ptr<Socket> socket);
 
   /**
    * Close and remove all stored sockets, hence clearing the buffer.
    */
-  void CloseAllSockets ();
+  void CloseAllSockets();
 
   // BUFFER MANAGEMENT
 
@@ -389,7 +389,7 @@ public:
    * \warning Must be called only when IsSocketAvailable() for the given socket
    *          is true.
    */
-  bool IsBufferEmpty (Ptr<Socket> socket) const;
+  bool IsBufferEmpty(Ptr<Socket> socket) const;
 
   /**
    * \param socket Pointer to the socket which is associated with the
@@ -398,7 +398,7 @@ public:
    *         received by the given socket. It indicates the time the request
    *         packet was transmitted by the client.
    */
-  Time GetClientTs (Ptr<Socket> socket) const;
+  Time GetClientTs(Ptr<Socket> socket) const;
 
   /**
    * Returns ThreeGppHttpHeader::NOT_SET when the buffer is new and never been filled
@@ -411,7 +411,7 @@ public:
    * \warning Must be called only when IsSocketAvailable() for the given socket
    *          is true.
    */
-  ThreeGppHttpHeader::ContentType_t GetBufferContentType (Ptr<Socket> socket) const;
+  ThreeGppHttpHeader::ContentType_t GetBufferContentType(Ptr<Socket> socket) const;
 
   /**
    * \param socket Pointer to the socket which is associated with the
@@ -421,7 +421,7 @@ public:
    * \warning Must be called only when IsSocketAvailable() for the given socket
    *          is true.
    */
-  uint32_t GetBufferSize (Ptr<Socket> socket) const;
+  uint32_t GetBufferSize(Ptr<Socket> socket) const;
 
   /**
    * \param socket pointer to the socket which is associated with the
@@ -434,7 +434,7 @@ public:
    * This method returns true after WriteNewObject() method is called. It
    * becomes false after DepleteBufferSize() method is called.
    */
-  bool HasTxedPartOfObject (Ptr<Socket> socket) const;
+  bool HasTxedPartOfObject(Ptr<Socket> socket) const;
 
   /**
    * Writes a data representing a new main object or embedded object to the
@@ -452,9 +452,9 @@ public:
    * \warning Must be called only when both IsSocketAvailable() and
    *          IsBufferEmpty() for the given socket are true.
    */
-  void WriteNewObject (Ptr<Socket> socket,
-                       ThreeGppHttpHeader::ContentType_t contentType,
-                       uint32_t objectSize);
+  void WriteNewObject(Ptr<Socket> socket,
+                      ThreeGppHttpHeader::ContentType_t contentType,
+                      uint32_t objectSize);
 
   /**
    * Informs about a pending transmission event associated with the socket, so
@@ -472,7 +472,7 @@ public:
    * \warning Must be called only when IsSocketAvailable() for the given socket
    *          is true.
    */
-  void RecordNextServe (Ptr<Socket> socket, const EventId& eventId, const Time& clientTs);
+  void RecordNextServe(Ptr<Socket> socket, const EventId& eventId, const Time& clientTs);
 
   /**
    * Decrements a buffer size by a given amount.
@@ -493,7 +493,7 @@ public:
    *          the current buffer size, which can be checked by calling the
    *          GetBufferSize() method.
    */
-  void DepleteBufferSize (Ptr<Socket> socket, uint32_t amount);
+  void DepleteBufferSize(Ptr<Socket> socket, uint32_t amount);
 
   /**
    * Tell the buffer to close the associated socket once the buffer becomes
@@ -503,7 +503,7 @@ public:
    * \warning Must be called only when IsSocketAvailable() for the given socket
    *          is true.
    */
-  void PrepareClose (Ptr<Socket> socket);
+  void PrepareClose(Ptr<Socket> socket);
 
 private:
   /**

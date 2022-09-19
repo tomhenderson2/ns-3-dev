@@ -58,9 +58,9 @@ class Watchdog
 {
 public:
   /** Constructor. */
-  Watchdog ();
+  Watchdog();
   /** Destructor. */
-  ~Watchdog ();
+  ~Watchdog();
 
   /**
    * Delay the timer.
@@ -71,7 +71,7 @@ public:
    * until the delay specified has been expired. This operation is
    * sometimes named "re-arming" a watchdog in some operating systems.
    */
-  void Ping (Time delay);
+  void Ping(Time delay);
 
   /**
    * Set the function to execute when the timer expires.
@@ -82,7 +82,7 @@ public:
    * Store this function in this Timer for later use by Timer::Schedule.
    */
   template <typename FN>
-  void SetFunction (FN fn);
+  void SetFunction(FN fn);
 
   /**
    * Set the function to execute when the timer expires.
@@ -95,7 +95,7 @@ public:
    * Store this function and object in this Timer for later use by Timer::Schedule.
    */
   template <typename MEM_PTR, typename OBJ_PTR>
-  void SetFunction (MEM_PTR memPtr, OBJ_PTR objPtr);
+  void SetFunction(MEM_PTR memPtr, OBJ_PTR objPtr);
 
   /**
    * Set the arguments to be used when invoking the expire function.
@@ -106,12 +106,12 @@ public:
    * \param [in] args arguments
    */
   template <typename... Ts>
-  void SetArguments (Ts&&... args);
+  void SetArguments(Ts&&... args);
   /**@}*/
 
 private:
   /** Internal callback invoked when the timer expires. */
-  void Expire (void);
+  void Expire(void);
   /**
    * The timer implementation, which contains the bound callback
    * function and arguments.
@@ -135,31 +135,28 @@ namespace ns3
 {
 
 template <typename FN>
-void
-Watchdog::SetFunction (FN fn)
+void Watchdog::SetFunction(FN fn)
 {
   delete m_impl;
-  m_impl = MakeTimerImpl (fn);
+  m_impl = MakeTimerImpl(fn);
 }
 
 template <typename MEM_PTR, typename OBJ_PTR>
-void
-Watchdog::SetFunction (MEM_PTR memPtr, OBJ_PTR objPtr)
+void Watchdog::SetFunction(MEM_PTR memPtr, OBJ_PTR objPtr)
 {
   delete m_impl;
-  m_impl = MakeTimerImpl (memPtr, objPtr);
+  m_impl = MakeTimerImpl(memPtr, objPtr);
 }
 
 template <typename... Ts>
-void
-Watchdog::SetArguments (Ts&&... args)
+void Watchdog::SetArguments(Ts&&... args)
 {
   if (m_impl == 0)
-    {
-      NS_FATAL_ERROR ("You cannot set the arguments of a Watchdog before setting its function.");
-      return;
-    }
-  m_impl->SetArgs (std::forward<Ts> (args)...);
+  {
+    NS_FATAL_ERROR("You cannot set the arguments of a Watchdog before setting its function.");
+    return;
+  }
+  m_impl->SetArgs(std::forward<Ts>(args)...);
 }
 
 } // namespace ns3

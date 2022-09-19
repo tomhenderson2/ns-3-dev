@@ -53,7 +53,7 @@ public:
    *
    * \returns a Default-configured SpectrumChannelHelper
    */
-  static SpectrumChannelHelper Default ();
+  static SpectrumChannelHelper Default();
 
   /**
    * \param type the type of the SpectrumChannel to use
@@ -74,23 +74,23 @@ public:
    * \param n7 the name of the attribute to set
    * \param v7 the value of the attribute to set
    */
-  void SetChannel (std::string type,
-                   std::string n0 = "",
-                   const AttributeValue& v0 = EmptyAttributeValue (),
-                   std::string n1 = "",
-                   const AttributeValue& v1 = EmptyAttributeValue (),
-                   std::string n2 = "",
-                   const AttributeValue& v2 = EmptyAttributeValue (),
-                   std::string n3 = "",
-                   const AttributeValue& v3 = EmptyAttributeValue (),
-                   std::string n4 = "",
-                   const AttributeValue& v4 = EmptyAttributeValue (),
-                   std::string n5 = "",
-                   const AttributeValue& v5 = EmptyAttributeValue (),
-                   std::string n6 = "",
-                   const AttributeValue& v6 = EmptyAttributeValue (),
-                   std::string n7 = "",
-                   const AttributeValue& v7 = EmptyAttributeValue ());
+  void SetChannel(std::string type,
+                  std::string n0 = "",
+                  const AttributeValue& v0 = EmptyAttributeValue(),
+                  std::string n1 = "",
+                  const AttributeValue& v1 = EmptyAttributeValue(),
+                  std::string n2 = "",
+                  const AttributeValue& v2 = EmptyAttributeValue(),
+                  std::string n3 = "",
+                  const AttributeValue& v3 = EmptyAttributeValue(),
+                  std::string n4 = "",
+                  const AttributeValue& v4 = EmptyAttributeValue(),
+                  std::string n5 = "",
+                  const AttributeValue& v5 = EmptyAttributeValue(),
+                  std::string n6 = "",
+                  const AttributeValue& v6 = EmptyAttributeValue(),
+                  std::string n7 = "",
+                  const AttributeValue& v7 = EmptyAttributeValue());
   /**
    * \param name the name of the model to set
    * \param n0 the name of the attribute to set
@@ -112,30 +112,30 @@ public:
    *
    * Add a new single-frequency propagation loss model to this channel helper.
    */
-  void AddPropagationLoss (std::string name,
-                           std::string n0 = "",
-                           const AttributeValue& v0 = EmptyAttributeValue (),
-                           std::string n1 = "",
-                           const AttributeValue& v1 = EmptyAttributeValue (),
-                           std::string n2 = "",
-                           const AttributeValue& v2 = EmptyAttributeValue (),
-                           std::string n3 = "",
-                           const AttributeValue& v3 = EmptyAttributeValue (),
-                           std::string n4 = "",
-                           const AttributeValue& v4 = EmptyAttributeValue (),
-                           std::string n5 = "",
-                           const AttributeValue& v5 = EmptyAttributeValue (),
-                           std::string n6 = "",
-                           const AttributeValue& v6 = EmptyAttributeValue (),
-                           std::string n7 = "",
-                           const AttributeValue& v7 = EmptyAttributeValue ());
+  void AddPropagationLoss(std::string name,
+                          std::string n0 = "",
+                          const AttributeValue& v0 = EmptyAttributeValue(),
+                          std::string n1 = "",
+                          const AttributeValue& v1 = EmptyAttributeValue(),
+                          std::string n2 = "",
+                          const AttributeValue& v2 = EmptyAttributeValue(),
+                          std::string n3 = "",
+                          const AttributeValue& v3 = EmptyAttributeValue(),
+                          std::string n4 = "",
+                          const AttributeValue& v4 = EmptyAttributeValue(),
+                          std::string n5 = "",
+                          const AttributeValue& v5 = EmptyAttributeValue(),
+                          std::string n6 = "",
+                          const AttributeValue& v6 = EmptyAttributeValue(),
+                          std::string n7 = "",
+                          const AttributeValue& v7 = EmptyAttributeValue());
 
   /**
    * Add a new single-frequency propagation loss model instance to this channel helper.
    *
    * \param m a pointer to the instance of the propagation loss model
    */
-  void AddPropagationLoss (Ptr<PropagationLossModel> m);
+  void AddPropagationLoss(Ptr<PropagationLossModel> m);
 
   /**
    * \param name the name of the model to set
@@ -158,30 +158,30 @@ public:
    *
    * Add a new frequency-dependent propagation loss model to this channel helper.
    */
-  void AddSpectrumPropagationLoss (std::string name,
-                                   std::string n0 = "",
-                                   const AttributeValue& v0 = EmptyAttributeValue (),
-                                   std::string n1 = "",
-                                   const AttributeValue& v1 = EmptyAttributeValue (),
-                                   std::string n2 = "",
-                                   const AttributeValue& v2 = EmptyAttributeValue (),
-                                   std::string n3 = "",
-                                   const AttributeValue& v3 = EmptyAttributeValue (),
-                                   std::string n4 = "",
-                                   const AttributeValue& v4 = EmptyAttributeValue (),
-                                   std::string n5 = "",
-                                   const AttributeValue& v5 = EmptyAttributeValue (),
-                                   std::string n6 = "",
-                                   const AttributeValue& v6 = EmptyAttributeValue (),
-                                   std::string n7 = "",
-                                   const AttributeValue& v7 = EmptyAttributeValue ());
+  void AddSpectrumPropagationLoss(std::string name,
+                                  std::string n0 = "",
+                                  const AttributeValue& v0 = EmptyAttributeValue(),
+                                  std::string n1 = "",
+                                  const AttributeValue& v1 = EmptyAttributeValue(),
+                                  std::string n2 = "",
+                                  const AttributeValue& v2 = EmptyAttributeValue(),
+                                  std::string n3 = "",
+                                  const AttributeValue& v3 = EmptyAttributeValue(),
+                                  std::string n4 = "",
+                                  const AttributeValue& v4 = EmptyAttributeValue(),
+                                  std::string n5 = "",
+                                  const AttributeValue& v5 = EmptyAttributeValue(),
+                                  std::string n6 = "",
+                                  const AttributeValue& v6 = EmptyAttributeValue(),
+                                  std::string n7 = "",
+                                  const AttributeValue& v7 = EmptyAttributeValue());
 
   /**
    * Add a new frequency-dependent propagation loss model instance to this channel helper.
    *
    * \param m a pointer to the instance of the propagation loss model
    */
-  void AddSpectrumPropagationLoss (Ptr<SpectrumPropagationLossModel> m);
+  void AddSpectrumPropagationLoss(Ptr<SpectrumPropagationLossModel> m);
 
   /**
    * \param name the name of the model to set
@@ -204,30 +204,30 @@ public:
    *
    * Configure a propagation delay for this channel.
    */
-  void SetPropagationDelay (std::string name,
-                            std::string n0 = "",
-                            const AttributeValue& v0 = EmptyAttributeValue (),
-                            std::string n1 = "",
-                            const AttributeValue& v1 = EmptyAttributeValue (),
-                            std::string n2 = "",
-                            const AttributeValue& v2 = EmptyAttributeValue (),
-                            std::string n3 = "",
-                            const AttributeValue& v3 = EmptyAttributeValue (),
-                            std::string n4 = "",
-                            const AttributeValue& v4 = EmptyAttributeValue (),
-                            std::string n5 = "",
-                            const AttributeValue& v5 = EmptyAttributeValue (),
-                            std::string n6 = "",
-                            const AttributeValue& v6 = EmptyAttributeValue (),
-                            std::string n7 = "",
-                            const AttributeValue& v7 = EmptyAttributeValue ());
+  void SetPropagationDelay(std::string name,
+                           std::string n0 = "",
+                           const AttributeValue& v0 = EmptyAttributeValue(),
+                           std::string n1 = "",
+                           const AttributeValue& v1 = EmptyAttributeValue(),
+                           std::string n2 = "",
+                           const AttributeValue& v2 = EmptyAttributeValue(),
+                           std::string n3 = "",
+                           const AttributeValue& v3 = EmptyAttributeValue(),
+                           std::string n4 = "",
+                           const AttributeValue& v4 = EmptyAttributeValue(),
+                           std::string n5 = "",
+                           const AttributeValue& v5 = EmptyAttributeValue(),
+                           std::string n6 = "",
+                           const AttributeValue& v6 = EmptyAttributeValue(),
+                           std::string n7 = "",
+                           const AttributeValue& v7 = EmptyAttributeValue());
 
   /**
    * \returns a new channel
    *
    * Create a channel based on the configuration parameters set previously.
    */
-  Ptr<SpectrumChannel> Create (void) const;
+  Ptr<SpectrumChannel> Create(void) const;
 
 private:
   Ptr<SpectrumPropagationLossModel>
@@ -264,37 +264,37 @@ public:
    * \param n7 the name of the attribute to set
    * \param v7 the value of the attribute to set
    */
-  void SetPhy (std::string name,
-               std::string n0 = "",
-               const AttributeValue& v0 = EmptyAttributeValue (),
-               std::string n1 = "",
-               const AttributeValue& v1 = EmptyAttributeValue (),
-               std::string n2 = "",
-               const AttributeValue& v2 = EmptyAttributeValue (),
-               std::string n3 = "",
-               const AttributeValue& v3 = EmptyAttributeValue (),
-               std::string n4 = "",
-               const AttributeValue& v4 = EmptyAttributeValue (),
-               std::string n5 = "",
-               const AttributeValue& v5 = EmptyAttributeValue (),
-               std::string n6 = "",
-               const AttributeValue& v6 = EmptyAttributeValue (),
-               std::string n7 = "",
-               const AttributeValue& v7 = EmptyAttributeValue ());
+  void SetPhy(std::string name,
+              std::string n0 = "",
+              const AttributeValue& v0 = EmptyAttributeValue(),
+              std::string n1 = "",
+              const AttributeValue& v1 = EmptyAttributeValue(),
+              std::string n2 = "",
+              const AttributeValue& v2 = EmptyAttributeValue(),
+              std::string n3 = "",
+              const AttributeValue& v3 = EmptyAttributeValue(),
+              std::string n4 = "",
+              const AttributeValue& v4 = EmptyAttributeValue(),
+              std::string n5 = "",
+              const AttributeValue& v5 = EmptyAttributeValue(),
+              std::string n6 = "",
+              const AttributeValue& v6 = EmptyAttributeValue(),
+              std::string n7 = "",
+              const AttributeValue& v7 = EmptyAttributeValue());
 
   /**
    * set the channel that will be used by SpectrumPhy instances created by this helper
    *
    * @param channel
    */
-  void SetChannel (Ptr<SpectrumChannel> channel);
+  void SetChannel(Ptr<SpectrumChannel> channel);
 
   /**
    * set the channel that will be used by SpectrumPhy instances created by this helper
    *
    * @param channelName
    */
-  void SetChannel (std::string channelName);
+  void SetChannel(std::string channelName);
 
   /**
    * \param name the name of the attribute to set
@@ -302,7 +302,7 @@ public:
    *
    * Set an attribute of the SpectrumPhy instances to be created
    */
-  void SetPhyAttribute (std::string name, const AttributeValue& v);
+  void SetPhyAttribute(std::string name, const AttributeValue& v);
 
   /**
    *
@@ -311,7 +311,7 @@ public:
    *
    * @return a  newly created SpectrumPhy instance
    */
-  Ptr<SpectrumPhy> Create (Ptr<Node> node, Ptr<NetDevice> device) const;
+  Ptr<SpectrumPhy> Create(Ptr<Node> node, Ptr<NetDevice> device) const;
 
 private:
   ObjectFactory m_phy;            //!< Object factory for the phy objects

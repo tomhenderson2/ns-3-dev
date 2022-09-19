@@ -45,9 +45,9 @@ class NetmapNetDevice;
 class NetmapNetDeviceHelper : public FdNetDeviceHelper
 {
 public:
-  NetmapNetDeviceHelper ();
+  NetmapNetDeviceHelper();
 
-  virtual ~NetmapNetDeviceHelper ()
+  virtual ~NetmapNetDeviceHelper()
   {
   }
 
@@ -55,13 +55,13 @@ public:
    * \brief Get the device name of this device.
    * \returns The device name of this device.
    */
-  std::string GetDeviceName (void);
+  std::string GetDeviceName(void);
 
   /**
    * \brief Set the device name of this device.
    * \param deviceName The device name of this device.
    */
-  void SetDeviceName (std::string deviceName);
+  void SetDeviceName(std::string deviceName);
 
 protected:
   /**
@@ -70,27 +70,27 @@ protected:
    * \param node The node to install the device in
    * \returns A container holding the added net device.
    */
-  Ptr<NetDevice> InstallPriv (Ptr<Node> node) const;
+  Ptr<NetDevice> InstallPriv(Ptr<Node> node) const;
 
   /**
    * \brief Sets device flags and MTU.
    * \param device the FdNetDevice
    */
-  virtual void SetDeviceAttributes (Ptr<FdNetDevice> device) const;
+  virtual void SetDeviceAttributes(Ptr<FdNetDevice> device) const;
 
   /**
    * \brief Call out to a separate process running as suid root in order to get a raw
    * socket.  We do this to avoid having the entire simulation running as root.
    * \return the rawSocket number
    */
-  virtual int CreateFileDescriptor (void) const;
+  virtual int CreateFileDescriptor(void) const;
 
   /**
    * \brief Switch the fd in netmap mode.
    * \param fd the file descriptor
    * \param device the NetmapNetDevice
    */
-  void SwitchInNetmapMode (int fd, Ptr<NetmapNetDevice> device) const;
+  void SwitchInNetmapMode(int fd, Ptr<NetmapNetDevice> device) const;
 
   std::string m_deviceName; //!< The unix/linux name of the underlying device (e.g., eth0)
 };

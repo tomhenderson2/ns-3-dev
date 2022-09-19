@@ -60,28 +60,28 @@ public:
      * \param c cost
      * \param s sequence number
      */
-    LookupResult (Mac48Address r = Mac48Address::GetBroadcast (),
-                  uint32_t i = INTERFACE_ANY,
-                  uint8_t c = MAX_COST,
-                  uint16_t s = 0)
-        : retransmitter (r),
-          ifIndex (i),
-          cost (c),
-          seqnum (s)
+    LookupResult(Mac48Address r = Mac48Address::GetBroadcast(),
+                 uint32_t i = INTERFACE_ANY,
+                 uint8_t c = MAX_COST,
+                 uint16_t s = 0)
+        : retransmitter(r),
+          ifIndex(i),
+          cost(c),
+          seqnum(s)
     {
     }
 
     /**
      * \returns True for valid route
      */
-    bool IsValid () const;
+    bool IsValid() const;
     /**
      * Compare route lookup results, used by tests
      *
      * \param o the object to compare
      * \returns true if equal
      */
-    bool operator== (const LookupResult& o) const;
+    bool operator==(const LookupResult& o) const;
   };
 
 public:
@@ -89,16 +89,16 @@ public:
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId ();
+  static TypeId GetTypeId();
 
-  FlameRtable ();
-  ~FlameRtable ();
+  FlameRtable();
+  ~FlameRtable();
 
   // Delete copy constructor and assignment operator to avoid misuse
-  FlameRtable (const FlameRtable&) = delete;
-  FlameRtable& operator= (const FlameRtable&) = delete;
+  FlameRtable(const FlameRtable&) = delete;
+  FlameRtable& operator=(const FlameRtable&) = delete;
 
-  void DoDispose ();
+  void DoDispose();
 
   /**
    * Add path
@@ -109,17 +109,17 @@ public:
    * \param cost the cost
    * \param seqnum the sequence number
    */
-  void AddPath (const Mac48Address destination,
-                const Mac48Address retransmitter,
-                const uint32_t interface,
-                const uint8_t cost,
-                const uint16_t seqnum);
+  void AddPath(const Mac48Address destination,
+               const Mac48Address retransmitter,
+               const uint32_t interface,
+               const uint8_t cost,
+               const uint16_t seqnum);
   /**
    * \brief Lookup path to destination
    * \param destination
    * \return Broadcast if not found
    */
-  LookupResult Lookup (Mac48Address destination);
+  LookupResult Lookup(Mac48Address destination);
 
 private:
   /// Routing table entry

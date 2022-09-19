@@ -33,7 +33,7 @@
 
 using namespace ns3;
 
-NS_LOG_COMPONENT_DEFINE ("AttributeValueSample");
+NS_LOG_COMPONENT_DEFINE("AttributeValueSample");
 
 //
 // This is a basic example of how to use the attribute system to
@@ -41,10 +41,9 @@ NS_LOG_COMPONENT_DEFINE ("AttributeValueSample");
 // size of the FIFO queue in the PointToPointNetDevice
 //
 
-int
-main (int argc, char* argv[])
+int main(int argc, char* argv[])
 {
-  LogComponentEnable ("AttributeValueSample", LOG_LEVEL_INFO);
+  LogComponentEnable("AttributeValueSample", LOG_LEVEL_INFO);
 
   // Queues in ns-3 are objects that hold items (other objects) in
   // a queue structure.  The C++ implementation uses templates to
@@ -62,27 +61,27 @@ main (int argc, char* argv[])
   //
   // Here, we set it to 80 packets.  We could use one of two value types:
   // a string-based value or a QueueSizeValue value
-  Config::SetDefault ("ns3::DropTailQueue<Packet>::MaxSize", StringValue ("80p"));
+  Config::SetDefault("ns3::DropTailQueue<Packet>::MaxSize", StringValue("80p"));
   // The below function call is redundant
-  Config::SetDefault ("ns3::DropTailQueue<Packet>::MaxSize",
-                      QueueSizeValue (QueueSize (QueueSizeUnit::PACKETS, 80)));
+  Config::SetDefault("ns3::DropTailQueue<Packet>::MaxSize",
+                     QueueSizeValue(QueueSize(QueueSizeUnit::PACKETS, 80)));
 
   // Allow the user to override any of the defaults and the above
   // SetDefaults() at run-time, via command-line arguments
   // For example, via "--ns3::DropTailQueue<Packet>::MaxSize=80p"
-  CommandLine cmd (__FILE__);
+  CommandLine cmd(__FILE__);
   // This provides yet another way to set the value from the command line:
-  cmd.AddValue ("maxSize", "ns3::DropTailQueue<Packet>::MaxSize");
-  cmd.Parse (argc, argv);
+  cmd.AddValue("maxSize", "ns3::DropTailQueue<Packet>::MaxSize");
+  cmd.Parse(argc, argv);
 
   // Now, we will create a few objects using the low-level API
-  Ptr<Node> n0 = CreateObject<Node> ();
+  Ptr<Node> n0 = CreateObject<Node>();
 
-  Ptr<PointToPointNetDevice> net0 = CreateObject<PointToPointNetDevice> ();
-  n0->AddDevice (net0);
+  Ptr<PointToPointNetDevice> net0 = CreateObject<PointToPointNetDevice>();
+  n0->AddDevice(net0);
 
-  Ptr<Queue<Packet>> q = CreateObject<DropTailQueue<Packet>> ();
-  net0->SetQueue (q);
+  Ptr<Queue<Packet>> q = CreateObject<DropTailQueue<Packet>>();
+  net0->SetQueue(q);
 
   // At this point, we have created a single node (Node 0) and a
   // single PointToPointNetDevice (NetDevice 0) and added a
@@ -103,13 +102,13 @@ main (int argc, char* argv[])
   // queue via the PointToPointNetDevice attributes, where it is called
   // TxQueue
   PointerValue ptr;
-  net0->GetAttribute ("TxQueue", ptr);
-  Ptr<Queue<Packet>> txQueue = ptr.Get<Queue<Packet>> ();
+  net0->GetAttribute("TxQueue", ptr);
+  Ptr<Queue<Packet>> txQueue = ptr.Get<Queue<Packet>>();
 
   // Using the GetObject function, we can perform a safe downcast
   // to a DropTailQueue
-  Ptr<DropTailQueue<Packet>> dtq = txQueue->GetObject<DropTailQueue<Packet>> ();
-  NS_ASSERT (dtq);
+  Ptr<DropTailQueue<Packet>> dtq = txQueue->GetObject<DropTailQueue<Packet>>();
+  NS_ASSERT(dtq);
 
   // Next, we can get the value of an attribute on this queue
   // We have introduced wrapper "Value" classes for the underlying
@@ -118,22 +117,22 @@ main (int argc, char* argv[])
   // Here, the attribute value is assigned to a QueueSizeValue, and
   // the Get() method on this value produces the (unwrapped) QueueSize.
   QueueSizeValue limit;
-  dtq->GetAttribute ("MaxSize", limit);
-  NS_LOG_INFO ("1.  dtq limit: " << limit.Get ());
+  dtq->GetAttribute("MaxSize", limit);
+  NS_LOG_INFO("1.  dtq limit: " << limit.Get());
 
   // Note that the above downcast is not really needed; we could have
   // done the same using the Ptr<Queue> even though the attribute
   // is a member of the subclass
-  txQueue->GetAttribute ("MaxSize", limit);
-  NS_LOG_INFO ("2.  txQueue limit: " << limit.Get ());
+  txQueue->GetAttribute("MaxSize", limit);
+  NS_LOG_INFO("2.  txQueue limit: " << limit.Get());
 
   // Now, let's set it to another value (60 packets).  Let's also make
   // use of the StringValue shorthand notation to set the size by
   // passing in a string (the string must be a positive integer suffixed
   // by either the 'p' or 'b' character).
-  txQueue->SetAttribute ("MaxSize", StringValue ("60p"));
-  txQueue->GetAttribute ("MaxSize", limit);
-  NS_LOG_INFO ("3.  txQueue limit changed: " << limit.Get ());
+  txQueue->SetAttribute("MaxSize", StringValue("60p"));
+  txQueue->GetAttribute("MaxSize", limit);
+  NS_LOG_INFO("3.  txQueue limit changed: " << limit.Get());
 
   // 2.  Namespace-based access
   //
@@ -142,16 +141,16 @@ main (int argc, char* argv[])
   // namespace; this approach is useful if one doesn't have access to
   // the underlying pointers and would like to configure a specific
   // attribute with a single statement.
-  Config::Set ("/NodeList/0/DeviceList/0/TxQueue/MaxSize", StringValue ("25p"));
-  txQueue->GetAttribute ("MaxSize", limit);
-  NS_LOG_INFO ("4.  txQueue limit changed through namespace: " << limit.Get ());
+  Config::Set("/NodeList/0/DeviceList/0/TxQueue/MaxSize", StringValue("25p"));
+  txQueue->GetAttribute("MaxSize", limit);
+  NS_LOG_INFO("4.  txQueue limit changed through namespace: " << limit.Get());
 
   // we could have also used wildcards to set this value for all nodes
   // and all net devices (which in this simple example has the same
   // effect as the previous Set())
-  Config::Set ("/NodeList/*/DeviceList/*/TxQueue/MaxSize", StringValue ("15p"));
-  txQueue->GetAttribute ("MaxSize", limit);
-  NS_LOG_INFO ("5.  txQueue limit changed through wildcarded namespace: " << limit.Get ());
+  Config::Set("/NodeList/*/DeviceList/*/TxQueue/MaxSize", StringValue("15p"));
+  txQueue->GetAttribute("MaxSize", limit);
+  NS_LOG_INFO("5.  txQueue limit changed through wildcarded namespace: " << limit.Get());
 
-  Simulator::Destroy ();
+  Simulator::Destroy();
 }

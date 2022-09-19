@@ -41,8 +41,8 @@ namespace ns3
 class Wifi80211pHelper : public WifiHelper
 {
 public:
-  Wifi80211pHelper ();
-  virtual ~Wifi80211pHelper ();
+  Wifi80211pHelper();
+  virtual ~Wifi80211pHelper();
 
   /**
    * \returns a new Wifi80211pHelper in a default state
@@ -51,7 +51,7 @@ public:
    * layer with constant rate OfdmRate6MbpsBW10MHz
    * and both objects using their default attribute values.
    */
-  static Wifi80211pHelper Default (void);
+  static Wifi80211pHelper Default(void);
 
   /**
    * \param standard the phy standard to configure during installation
@@ -59,7 +59,7 @@ public:
    * Users can only configure 802.11p with 10MHz or 5 MHz channel bandwidth.
    * The default 802.11p standard uses 10MHz.
    */
-  virtual void SetStandard (enum WifiStandard standard);
+  virtual void SetStandard(enum WifiStandard standard);
 
   /**
    * \param phy the PHY helper to create PHY objects
@@ -67,13 +67,14 @@ public:
    * \param c the set of nodes on which a wifi device must be created
    * \returns a device container which contains all the devices created by this method.
    */
-  virtual NetDeviceContainer
-  Install (const WifiPhyHelper& phy, const WifiMacHelper& macHelper, NodeContainer c) const;
+  virtual NetDeviceContainer Install(const WifiPhyHelper& phy,
+                                     const WifiMacHelper& macHelper,
+                                     NodeContainer c) const;
 
   /**
    * Helper to enable all WifiNetDevice log components with one statement
    */
-  static void EnableLogComponents (void);
+  static void EnableLogComponents(void);
 };
 
 } // namespace ns3

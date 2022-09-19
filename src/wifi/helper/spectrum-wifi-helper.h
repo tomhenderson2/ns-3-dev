@@ -43,20 +43,20 @@ public:
    *
    * \param nLinks the number of links to configure (>1 only for 11be devices)
    */
-  SpectrumWifiPhyHelper (uint8_t nLinks = 1);
+  SpectrumWifiPhyHelper(uint8_t nLinks = 1);
 
   /**
    * \param channel the channel to associate to this helper
    *
    * Every PHY created by a call to Install is associated to this channel.
    */
-  void SetChannel (Ptr<SpectrumChannel> channel);
+  void SetChannel(Ptr<SpectrumChannel> channel);
   /**
    * \param channelName The name of the channel to associate to this helper
    *
    * Every PHY created by a call to Install is associated to this channel.
    */
-  void SetChannel (std::string channelName);
+  void SetChannel(std::string channelName);
   /**
    * \param channel the channel to associate to this helper
    * \param linkId ID of the link to configure (>0 only for 11be devices)
@@ -64,7 +64,7 @@ public:
    * The PHY associated with the given link and created by a call to Install
    * is associated to this channel.
    */
-  void SetChannel (uint8_t linkId, Ptr<SpectrumChannel> channel);
+  void SetChannel(uint8_t linkId, Ptr<SpectrumChannel> channel);
   /**
    * \param channelName The name of the channel to associate to this helper
    * \param linkId ID of the link to configure (>0 only for 11be devices)
@@ -72,7 +72,7 @@ public:
    * The PHY associated with the given link and created by a call to Install
    * is associated to this channel.
    */
-  void SetChannel (uint8_t linkId, std::string channelName);
+  void SetChannel(uint8_t linkId, std::string channelName);
 
 private:
   /**
@@ -82,7 +82,7 @@ private:
    *
    * This method implements the pure virtual method defined in \ref ns3::WifiPhyHelper.
    */
-  std::vector<Ptr<WifiPhy>> Create (Ptr<Node> node, Ptr<WifiNetDevice> device) const override;
+  std::vector<Ptr<WifiPhy>> Create(Ptr<Node> node, Ptr<WifiNetDevice> device) const override;
 
   std::vector<Ptr<SpectrumChannel>> m_channels; ///< the channels
 };

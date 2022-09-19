@@ -26,358 +26,327 @@
 namespace ns3
 {
 
-NS_LOG_COMPONENT_DEFINE ("SpectrumValue");
+NS_LOG_COMPONENT_DEFINE("SpectrumValue");
 
-SpectrumValue::SpectrumValue ()
+SpectrumValue::SpectrumValue()
 {
 }
 
-SpectrumValue::SpectrumValue (Ptr<const SpectrumModel> sof)
-    : m_spectrumModel (sof),
-      m_values (sof->GetNumBands ())
+SpectrumValue::SpectrumValue(Ptr<const SpectrumModel> sof)
+    : m_spectrumModel(sof),
+      m_values(sof->GetNumBands())
 {
 }
 
-double&
-SpectrumValue::operator[] (size_t index)
+double& SpectrumValue::operator[](size_t index)
 {
-  return m_values.at (index);
+  return m_values.at(index);
 }
 
-const double&
-SpectrumValue::operator[] (size_t index) const
+const double& SpectrumValue::operator[](size_t index) const
 {
-  return m_values.at (index);
+  return m_values.at(index);
 }
 
-SpectrumModelUid_t
-SpectrumValue::GetSpectrumModelUid () const
+SpectrumModelUid_t SpectrumValue::GetSpectrumModelUid() const
 {
-  return m_spectrumModel->GetUid ();
+  return m_spectrumModel->GetUid();
 }
 
-Ptr<const SpectrumModel>
-SpectrumValue::GetSpectrumModel () const
+Ptr<const SpectrumModel> SpectrumValue::GetSpectrumModel() const
 {
   return m_spectrumModel;
 }
 
-Values::const_iterator
-SpectrumValue::ConstValuesBegin () const
+Values::const_iterator SpectrumValue::ConstValuesBegin() const
 {
-  return m_values.begin ();
+  return m_values.begin();
 }
 
-Values::const_iterator
-SpectrumValue::ConstValuesEnd () const
+Values::const_iterator SpectrumValue::ConstValuesEnd() const
 {
-  return m_values.end ();
+  return m_values.end();
 }
 
-Values::iterator
-SpectrumValue::ValuesBegin ()
+Values::iterator SpectrumValue::ValuesBegin()
 {
-  return m_values.begin ();
+  return m_values.begin();
 }
 
-Values::iterator
-SpectrumValue::ValuesEnd ()
+Values::iterator SpectrumValue::ValuesEnd()
 {
-  return m_values.end ();
+  return m_values.end();
 }
 
-Bands::const_iterator
-SpectrumValue::ConstBandsBegin () const
+Bands::const_iterator SpectrumValue::ConstBandsBegin() const
 {
-  return m_spectrumModel->Begin ();
+  return m_spectrumModel->Begin();
 }
 
-Bands::const_iterator
-SpectrumValue::ConstBandsEnd () const
+Bands::const_iterator SpectrumValue::ConstBandsEnd() const
 {
-  return m_spectrumModel->End ();
+  return m_spectrumModel->End();
 }
 
-void
-SpectrumValue::Add (const SpectrumValue& x)
+void SpectrumValue::Add(const SpectrumValue& x)
 {
-  Values::iterator it1 = m_values.begin ();
-  Values::const_iterator it2 = x.m_values.begin ();
+  Values::iterator it1 = m_values.begin();
+  Values::const_iterator it2 = x.m_values.begin();
 
-  NS_ASSERT (m_spectrumModel == x.m_spectrumModel);
-  NS_ASSERT (m_values.size () == x.m_values.size ());
+  NS_ASSERT(m_spectrumModel == x.m_spectrumModel);
+  NS_ASSERT(m_values.size() == x.m_values.size());
 
-  while (it1 != m_values.end ())
-    {
-      *it1 += *it2;
-      ++it1;
-      ++it2;
-    }
+  while (it1 != m_values.end())
+  {
+    *it1 += *it2;
+    ++it1;
+    ++it2;
+  }
 }
 
-void
-SpectrumValue::Add (double s)
+void SpectrumValue::Add(double s)
 {
-  Values::iterator it1 = m_values.begin ();
+  Values::iterator it1 = m_values.begin();
 
-  while (it1 != m_values.end ())
-    {
-      *it1 += s;
-      ++it1;
-    }
+  while (it1 != m_values.end())
+  {
+    *it1 += s;
+    ++it1;
+  }
 }
 
-void
-SpectrumValue::Subtract (const SpectrumValue& x)
+void SpectrumValue::Subtract(const SpectrumValue& x)
 {
-  Values::iterator it1 = m_values.begin ();
-  Values::const_iterator it2 = x.m_values.begin ();
+  Values::iterator it1 = m_values.begin();
+  Values::const_iterator it2 = x.m_values.begin();
 
-  NS_ASSERT (m_spectrumModel == x.m_spectrumModel);
-  NS_ASSERT (m_values.size () == x.m_values.size ());
+  NS_ASSERT(m_spectrumModel == x.m_spectrumModel);
+  NS_ASSERT(m_values.size() == x.m_values.size());
 
-  while (it1 != m_values.end ())
-    {
-      *it1 -= *it2;
-      ++it1;
-      ++it2;
-    }
+  while (it1 != m_values.end())
+  {
+    *it1 -= *it2;
+    ++it1;
+    ++it2;
+  }
 }
 
-void
-SpectrumValue::Subtract (double s)
+void SpectrumValue::Subtract(double s)
 {
-  Add (-s);
+  Add(-s);
 }
 
-void
-SpectrumValue::Multiply (const SpectrumValue& x)
+void SpectrumValue::Multiply(const SpectrumValue& x)
 {
-  Values::iterator it1 = m_values.begin ();
-  Values::const_iterator it2 = x.m_values.begin ();
+  Values::iterator it1 = m_values.begin();
+  Values::const_iterator it2 = x.m_values.begin();
 
-  NS_ASSERT (m_spectrumModel == x.m_spectrumModel);
-  NS_ASSERT (m_values.size () == x.m_values.size ());
+  NS_ASSERT(m_spectrumModel == x.m_spectrumModel);
+  NS_ASSERT(m_values.size() == x.m_values.size());
 
-  while (it1 != m_values.end ())
-    {
-      *it1 *= *it2;
-      ++it1;
-      ++it2;
-    }
+  while (it1 != m_values.end())
+  {
+    *it1 *= *it2;
+    ++it1;
+    ++it2;
+  }
 }
 
-void
-SpectrumValue::Multiply (double s)
+void SpectrumValue::Multiply(double s)
 {
-  Values::iterator it1 = m_values.begin ();
+  Values::iterator it1 = m_values.begin();
 
-  while (it1 != m_values.end ())
-    {
-      *it1 *= s;
-      ++it1;
-    }
+  while (it1 != m_values.end())
+  {
+    *it1 *= s;
+    ++it1;
+  }
 }
 
-void
-SpectrumValue::Divide (const SpectrumValue& x)
+void SpectrumValue::Divide(const SpectrumValue& x)
 {
-  Values::iterator it1 = m_values.begin ();
-  Values::const_iterator it2 = x.m_values.begin ();
+  Values::iterator it1 = m_values.begin();
+  Values::const_iterator it2 = x.m_values.begin();
 
-  NS_ASSERT (m_spectrumModel == x.m_spectrumModel);
-  NS_ASSERT (m_values.size () == x.m_values.size ());
+  NS_ASSERT(m_spectrumModel == x.m_spectrumModel);
+  NS_ASSERT(m_values.size() == x.m_values.size());
 
-  while (it1 != m_values.end ())
-    {
-      *it1 /= *it2;
-      ++it1;
-      ++it2;
-    }
+  while (it1 != m_values.end())
+  {
+    *it1 /= *it2;
+    ++it1;
+    ++it2;
+  }
 }
 
-void
-SpectrumValue::Divide (double s)
+void SpectrumValue::Divide(double s)
 {
-  NS_LOG_FUNCTION (this << s);
-  Values::iterator it1 = m_values.begin ();
+  NS_LOG_FUNCTION(this << s);
+  Values::iterator it1 = m_values.begin();
 
-  while (it1 != m_values.end ())
-    {
-      *it1 /= s;
-      ++it1;
-    }
+  while (it1 != m_values.end())
+  {
+    *it1 /= s;
+    ++it1;
+  }
 }
 
-void
-SpectrumValue::ChangeSign ()
+void SpectrumValue::ChangeSign()
 {
-  Values::iterator it1 = m_values.begin ();
+  Values::iterator it1 = m_values.begin();
 
-  while (it1 != m_values.end ())
-    {
-      *it1 = -(*it1);
-      ++it1;
-    }
+  while (it1 != m_values.end())
+  {
+    *it1 = -(*it1);
+    ++it1;
+  }
 }
 
-void
-SpectrumValue::ShiftLeft (int n)
+void SpectrumValue::ShiftLeft(int n)
 {
   int i = 0;
-  while (i < (int)m_values.size () - n)
-    {
-      m_values.at (i) = m_values.at (i + n);
-      i++;
-    }
-  while (i < (int)m_values.size ())
-    {
-      m_values.at (i) = 0;
-      i++;
-    }
+  while (i < (int)m_values.size() - n)
+  {
+    m_values.at(i) = m_values.at(i + n);
+    i++;
+  }
+  while (i < (int)m_values.size())
+  {
+    m_values.at(i) = 0;
+    i++;
+  }
 }
 
-void
-SpectrumValue::ShiftRight (int n)
+void SpectrumValue::ShiftRight(int n)
 {
-  int i = m_values.size () - 1;
+  int i = m_values.size() - 1;
   while (i - n >= 0)
-    {
-      m_values.at (i) = m_values.at (i - n);
-      i = i - 1;
-    }
+  {
+    m_values.at(i) = m_values.at(i - n);
+    i = i - 1;
+  }
   while (i >= 0)
-    {
-      m_values.at (i) = 0;
-      --i;
-    }
+  {
+    m_values.at(i) = 0;
+    --i;
+  }
 }
 
-void
-SpectrumValue::Pow (double exp)
+void SpectrumValue::Pow(double exp)
 {
-  NS_LOG_FUNCTION (this << exp);
-  Values::iterator it1 = m_values.begin ();
+  NS_LOG_FUNCTION(this << exp);
+  Values::iterator it1 = m_values.begin();
 
-  while (it1 != m_values.end ())
-    {
-      *it1 = std::pow (*it1, exp);
-      ++it1;
-    }
+  while (it1 != m_values.end())
+  {
+    *it1 = std::pow(*it1, exp);
+    ++it1;
+  }
 }
 
-void
-SpectrumValue::Exp (double base)
+void SpectrumValue::Exp(double base)
 {
-  NS_LOG_FUNCTION (this << base);
-  Values::iterator it1 = m_values.begin ();
+  NS_LOG_FUNCTION(this << base);
+  Values::iterator it1 = m_values.begin();
 
-  while (it1 != m_values.end ())
-    {
-      *it1 = std::pow (base, *it1);
-      ++it1;
-    }
+  while (it1 != m_values.end())
+  {
+    *it1 = std::pow(base, *it1);
+    ++it1;
+  }
 }
 
-void
-SpectrumValue::Log10 ()
+void SpectrumValue::Log10()
 {
-  NS_LOG_FUNCTION (this);
-  Values::iterator it1 = m_values.begin ();
+  NS_LOG_FUNCTION(this);
+  Values::iterator it1 = m_values.begin();
 
-  while (it1 != m_values.end ())
-    {
-      *it1 = std::log10 (*it1);
-      ++it1;
-    }
+  while (it1 != m_values.end())
+  {
+    *it1 = std::log10(*it1);
+    ++it1;
+  }
 }
 
-void
-SpectrumValue::Log2 ()
+void SpectrumValue::Log2()
 {
-  NS_LOG_FUNCTION (this);
-  Values::iterator it1 = m_values.begin ();
+  NS_LOG_FUNCTION(this);
+  Values::iterator it1 = m_values.begin();
 
-  while (it1 != m_values.end ())
-    {
-      *it1 = log2 (*it1);
-      ++it1;
-    }
+  while (it1 != m_values.end())
+  {
+    *it1 = log2(*it1);
+    ++it1;
+  }
 }
 
-void
-SpectrumValue::Log ()
+void SpectrumValue::Log()
 {
-  NS_LOG_FUNCTION (this);
-  Values::iterator it1 = m_values.begin ();
+  NS_LOG_FUNCTION(this);
+  Values::iterator it1 = m_values.begin();
 
-  while (it1 != m_values.end ())
-    {
-      *it1 = std::log (*it1);
-      ++it1;
-    }
+  while (it1 != m_values.end())
+  {
+    *it1 = std::log(*it1);
+    ++it1;
+  }
 }
 
-double
-Norm (const SpectrumValue& x)
+double Norm(const SpectrumValue& x)
 {
   double s = 0;
-  Values::const_iterator it1 = x.ConstValuesBegin ();
-  while (it1 != x.ConstValuesEnd ())
-    {
-      s += (*it1) * (*it1);
-      ++it1;
-    }
-  return std::sqrt (s);
+  Values::const_iterator it1 = x.ConstValuesBegin();
+  while (it1 != x.ConstValuesEnd())
+  {
+    s += (*it1) * (*it1);
+    ++it1;
+  }
+  return std::sqrt(s);
 }
 
-double
-Sum (const SpectrumValue& x)
+double Sum(const SpectrumValue& x)
 {
   double s = 0;
-  Values::const_iterator it1 = x.ConstValuesBegin ();
-  while (it1 != x.ConstValuesEnd ())
-    {
-      s += (*it1);
-      ++it1;
-    }
+  Values::const_iterator it1 = x.ConstValuesBegin();
+  while (it1 != x.ConstValuesEnd())
+  {
+    s += (*it1);
+    ++it1;
+  }
   return s;
 }
 
-double
-Prod (const SpectrumValue& x)
+double Prod(const SpectrumValue& x)
 {
   double s = 0;
-  Values::const_iterator it1 = x.ConstValuesBegin ();
-  while (it1 != x.ConstValuesEnd ())
-    {
-      s *= (*it1);
-      ++it1;
-    }
+  Values::const_iterator it1 = x.ConstValuesBegin();
+  while (it1 != x.ConstValuesEnd())
+  {
+    s *= (*it1);
+    ++it1;
+  }
   return s;
 }
 
-double
-Integral (const SpectrumValue& arg)
+double Integral(const SpectrumValue& arg)
 {
   double i = 0;
-  Values::const_iterator vit = arg.ConstValuesBegin ();
-  Bands::const_iterator bit = arg.ConstBandsBegin ();
-  while (vit != arg.ConstValuesEnd ())
-    {
-      NS_ASSERT (bit != arg.ConstBandsEnd ());
-      i += (*vit) * (bit->fh - bit->fl);
-      ++vit;
-      ++bit;
-    }
-  NS_ASSERT (bit == arg.ConstBandsEnd ());
+  Values::const_iterator vit = arg.ConstValuesBegin();
+  Bands::const_iterator bit = arg.ConstBandsBegin();
+  while (vit != arg.ConstValuesEnd())
+  {
+    NS_ASSERT(bit != arg.ConstBandsEnd());
+    i += (*vit) * (bit->fh - bit->fl);
+    ++vit;
+    ++bit;
+  }
+  NS_ASSERT(bit == arg.ConstBandsEnd());
   return i;
 }
 
-Ptr<SpectrumValue>
-SpectrumValue::Copy () const
+Ptr<SpectrumValue> SpectrumValue::Copy() const
 {
-  Ptr<SpectrumValue> p = Create<SpectrumValue> (m_spectrumModel);
+  Ptr<SpectrumValue> p = Create<SpectrumValue>(m_spectrumModel);
   *p = *this;
   return p;
 
@@ -390,265 +359,232 @@ SpectrumValue::Copy () const
  * \param pvf the SpectrumValue to print
  * \return an output stream
  */
-std::ostream&
-operator<< (std::ostream& os, const SpectrumValue& pvf)
+std::ostream& operator<<(std::ostream& os, const SpectrumValue& pvf)
 {
-  Values::const_iterator it1 = pvf.ConstValuesBegin ();
-  while (it1 != pvf.ConstValuesEnd ())
-    {
-      os << *it1 << " ";
-      ++it1;
-    }
+  Values::const_iterator it1 = pvf.ConstValuesBegin();
+  while (it1 != pvf.ConstValuesEnd())
+  {
+    os << *it1 << " ";
+    ++it1;
+  }
   os << std::endl;
   return os;
 }
 
-SpectrumValue
-operator+ (const SpectrumValue& lhs, const SpectrumValue& rhs)
+SpectrumValue operator+(const SpectrumValue& lhs, const SpectrumValue& rhs)
 {
   SpectrumValue res = lhs;
-  res.Add (rhs);
+  res.Add(rhs);
   return res;
 }
 
-SpectrumValue
-operator+ (const SpectrumValue& lhs, double rhs)
+SpectrumValue operator+(const SpectrumValue& lhs, double rhs)
 {
   SpectrumValue res = lhs;
-  res.Add (rhs);
+  res.Add(rhs);
   return res;
 }
 
-SpectrumValue
-operator+ (double lhs, const SpectrumValue& rhs)
+SpectrumValue operator+(double lhs, const SpectrumValue& rhs)
 {
   SpectrumValue res = rhs;
-  res.Add (lhs);
+  res.Add(lhs);
   return res;
 }
 
-SpectrumValue
-operator- (const SpectrumValue& lhs, const SpectrumValue& rhs)
+SpectrumValue operator-(const SpectrumValue& lhs, const SpectrumValue& rhs)
 {
   SpectrumValue res = rhs;
-  res.ChangeSign ();
-  res.Add (lhs);
+  res.ChangeSign();
+  res.Add(lhs);
   return res;
 }
 
-SpectrumValue
-operator- (const SpectrumValue& lhs, double rhs)
+SpectrumValue operator-(const SpectrumValue& lhs, double rhs)
 {
   SpectrumValue res = lhs;
-  res.Subtract (rhs);
+  res.Subtract(rhs);
   return res;
 }
 
-SpectrumValue
-operator- (double lhs, const SpectrumValue& rhs)
+SpectrumValue operator-(double lhs, const SpectrumValue& rhs)
 {
   SpectrumValue res = rhs;
-  res.Subtract (lhs);
+  res.Subtract(lhs);
   return res;
 }
 
-SpectrumValue
-operator* (const SpectrumValue& lhs, const SpectrumValue& rhs)
+SpectrumValue operator*(const SpectrumValue& lhs, const SpectrumValue& rhs)
 {
   SpectrumValue res = lhs;
-  res.Multiply (rhs);
+  res.Multiply(rhs);
   return res;
 }
 
-SpectrumValue
-operator* (const SpectrumValue& lhs, double rhs)
+SpectrumValue operator*(const SpectrumValue& lhs, double rhs)
 {
   SpectrumValue res = lhs;
-  res.Multiply (rhs);
+  res.Multiply(rhs);
   return res;
 }
 
-SpectrumValue
-operator* (double lhs, const SpectrumValue& rhs)
+SpectrumValue operator*(double lhs, const SpectrumValue& rhs)
 {
   SpectrumValue res = rhs;
-  res.Multiply (lhs);
+  res.Multiply(lhs);
   return res;
 }
 
-SpectrumValue
-operator/ (const SpectrumValue& lhs, const SpectrumValue& rhs)
+SpectrumValue operator/(const SpectrumValue& lhs, const SpectrumValue& rhs)
 {
   SpectrumValue res = lhs;
-  res.Divide (rhs);
+  res.Divide(rhs);
   return res;
 }
 
-SpectrumValue
-operator/ (const SpectrumValue& lhs, double rhs)
+SpectrumValue operator/(const SpectrumValue& lhs, double rhs)
 {
   SpectrumValue res = lhs;
-  res.Divide (rhs);
+  res.Divide(rhs);
   return res;
 }
 
-SpectrumValue
-operator/ (double lhs, const SpectrumValue& rhs)
+SpectrumValue operator/(double lhs, const SpectrumValue& rhs)
 {
   SpectrumValue res = rhs;
-  res.Divide (lhs);
+  res.Divide(lhs);
   return res;
 }
 
-SpectrumValue
-operator+ (const SpectrumValue& rhs)
+SpectrumValue operator+(const SpectrumValue& rhs)
 {
   return rhs;
 }
 
-SpectrumValue
-operator- (const SpectrumValue& rhs)
+SpectrumValue operator-(const SpectrumValue& rhs)
 {
   SpectrumValue res = rhs;
-  res.ChangeSign ();
+  res.ChangeSign();
   return res;
 }
 
-SpectrumValue
-Pow (double lhs, const SpectrumValue& rhs)
+SpectrumValue Pow(double lhs, const SpectrumValue& rhs)
 {
   SpectrumValue res = rhs;
-  res.Exp (lhs);
+  res.Exp(lhs);
   return res;
 }
 
-SpectrumValue
-Pow (const SpectrumValue& lhs, double rhs)
+SpectrumValue Pow(const SpectrumValue& lhs, double rhs)
 {
   SpectrumValue res = lhs;
-  res.Pow (rhs);
+  res.Pow(rhs);
   return res;
 }
 
-SpectrumValue
-Log10 (const SpectrumValue& arg)
+SpectrumValue Log10(const SpectrumValue& arg)
 {
   SpectrumValue res = arg;
-  res.Log10 ();
+  res.Log10();
   return res;
 }
 
-SpectrumValue
-Log2 (const SpectrumValue& arg)
+SpectrumValue Log2(const SpectrumValue& arg)
 {
   SpectrumValue res = arg;
-  res.Log2 ();
+  res.Log2();
   return res;
 }
 
-SpectrumValue
-Log (const SpectrumValue& arg)
+SpectrumValue Log(const SpectrumValue& arg)
 {
   SpectrumValue res = arg;
-  res.Log ();
+  res.Log();
   return res;
 }
 
-SpectrumValue&
-SpectrumValue::operator+= (const SpectrumValue& rhs)
+SpectrumValue& SpectrumValue::operator+=(const SpectrumValue& rhs)
 {
-  Add (rhs);
+  Add(rhs);
   return *this;
 }
 
-SpectrumValue&
-SpectrumValue::operator-= (const SpectrumValue& rhs)
+SpectrumValue& SpectrumValue::operator-=(const SpectrumValue& rhs)
 {
-  Subtract (rhs);
+  Subtract(rhs);
   return *this;
 }
 
-SpectrumValue&
-SpectrumValue::operator*= (const SpectrumValue& rhs)
+SpectrumValue& SpectrumValue::operator*=(const SpectrumValue& rhs)
 {
-  Multiply (rhs);
+  Multiply(rhs);
   return *this;
 }
 
-SpectrumValue&
-SpectrumValue::operator/= (const SpectrumValue& rhs)
+SpectrumValue& SpectrumValue::operator/=(const SpectrumValue& rhs)
 {
-  Divide (rhs);
+  Divide(rhs);
   return *this;
 }
 
-SpectrumValue&
-SpectrumValue::operator+= (double rhs)
+SpectrumValue& SpectrumValue::operator+=(double rhs)
 {
-  Add (rhs);
+  Add(rhs);
   return *this;
 }
 
-SpectrumValue&
-SpectrumValue::operator-= (double rhs)
+SpectrumValue& SpectrumValue::operator-=(double rhs)
 {
-  Subtract (rhs);
+  Subtract(rhs);
   return *this;
 }
 
-SpectrumValue&
-SpectrumValue::operator*= (double rhs)
+SpectrumValue& SpectrumValue::operator*=(double rhs)
 {
-  Multiply (rhs);
+  Multiply(rhs);
   return *this;
 }
 
-SpectrumValue&
-SpectrumValue::operator/= (double rhs)
+SpectrumValue& SpectrumValue::operator/=(double rhs)
 {
-  Divide (rhs);
+  Divide(rhs);
   return *this;
 }
 
-SpectrumValue&
-SpectrumValue::operator= (double rhs)
+SpectrumValue& SpectrumValue::operator=(double rhs)
 {
-  Values::iterator it1 = m_values.begin ();
+  Values::iterator it1 = m_values.begin();
 
-  while (it1 != m_values.end ())
-    {
-      *it1 = rhs;
-      ++it1;
-    }
+  while (it1 != m_values.end())
+  {
+    *it1 = rhs;
+    ++it1;
+  }
   return *this;
 }
 
-SpectrumValue
-SpectrumValue::operator<< (int n) const
+SpectrumValue SpectrumValue::operator<<(int n) const
 {
   SpectrumValue res = *this;
-  res.ShiftLeft (n);
+  res.ShiftLeft(n);
   return res;
 }
 
-SpectrumValue
-SpectrumValue::operator>> (int n) const
+SpectrumValue SpectrumValue::operator>>(int n) const
 {
   SpectrumValue res = *this;
-  res.ShiftRight (n);
+  res.ShiftRight(n);
   return res;
 }
 
-uint32_t
-SpectrumValue::GetValuesN () const
+uint32_t SpectrumValue::GetValuesN() const
 {
-  return m_values.size ();
+  return m_values.size();
 }
 
-const double&
-SpectrumValue::ValuesAt (uint32_t pos) const
+const double& SpectrumValue::ValuesAt(uint32_t pos) const
 {
-  return m_values.at (pos);
+  return m_values.at(pos);
 }
 
 } // namespace ns3

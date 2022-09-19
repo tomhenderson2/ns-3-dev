@@ -55,57 +55,57 @@ public:
   /**
    * Constructor
    */
-  PhyRxStatsCalculator ();
+  PhyRxStatsCalculator();
 
   /**
    * Destructor
    */
-  virtual ~PhyRxStatsCalculator ();
+  virtual ~PhyRxStatsCalculator();
 
   // Inherited from ns3::Object
   /**
    *  Register this type.
    *  \return The object TypeId.
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
   /**
    * Set the name of the file where the UL Rx PHY statistics will be stored.
    *
    * \param outputFilename string with the name of the file
    */
-  void SetUlRxOutputFilename (std::string outputFilename);
+  void SetUlRxOutputFilename(std::string outputFilename);
 
   /**
    * Get the name of the file where the UL RX PHY statistics will be stored.
    * @return the name of the file where the UL RX PHY statistics will be stored
    */
-  std::string GetUlRxOutputFilename (void);
+  std::string GetUlRxOutputFilename(void);
 
   /**
    * Set the name of the file where the DL RX PHY statistics will be stored.
    *
    * @param outputFilename string with the name of the file
    */
-  void SetDlRxOutputFilename (std::string outputFilename);
+  void SetDlRxOutputFilename(std::string outputFilename);
 
   /**
    * Get the name of the file where the DL RX PHY statistics will be stored.
    * @return the name of the file where the DL RX PHY statistics will be stored
    */
-  std::string GetDlRxOutputFilename (void);
+  std::string GetDlRxOutputFilename(void);
 
   /**
    * Notifies the stats calculator that an downlink reception has occurred.
    * @param params Trace information regarding PHY reception stats
    */
-  void DlPhyReception (PhyReceptionStatParameters params);
+  void DlPhyReception(PhyReceptionStatParameters params);
 
   /**
    * Notifies the stats calculator that an uplink reception has occurred.
    * @param params Trace information regarding PHY reception stats
    */
-  void UlPhyReception (PhyReceptionStatParameters params);
+  void UlPhyReception(PhyReceptionStatParameters params);
 
   /**
    * trace sink
@@ -114,9 +114,9 @@ public:
    * \param path
    * \param params
    */
-  static void DlPhyReceptionCallback (Ptr<PhyRxStatsCalculator> phyRxStats,
-                                      std::string path,
-                                      PhyReceptionStatParameters params);
+  static void DlPhyReceptionCallback(Ptr<PhyRxStatsCalculator> phyRxStats,
+                                     std::string path,
+                                     PhyReceptionStatParameters params);
 
   /**
    * trace sink
@@ -125,9 +125,9 @@ public:
    * \param path
    * \param params
    */
-  static void UlPhyReceptionCallback (Ptr<PhyRxStatsCalculator> phyRxStats,
-                                      std::string path,
-                                      PhyReceptionStatParameters params);
+  static void UlPhyReceptionCallback(Ptr<PhyRxStatsCalculator> phyRxStats,
+                                     std::string path,
+                                     PhyReceptionStatParameters params);
 
 private:
   /**

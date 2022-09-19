@@ -76,64 +76,64 @@ public:
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
   /**
    * Create an unbound udp socket.
    */
-  UdpSocketImpl ();
-  virtual ~UdpSocketImpl ();
+  UdpSocketImpl();
+  virtual ~UdpSocketImpl();
 
   /**
    * \brief Set the associated node.
    * \param node the node
    */
-  void SetNode (Ptr<Node> node);
+  void SetNode(Ptr<Node> node);
   /**
    * \brief Set the associated UDP L4 protocol.
    * \param udp the UDP L4 protocol
    */
-  void SetUdp (Ptr<UdpL4Protocol> udp);
+  void SetUdp(Ptr<UdpL4Protocol> udp);
 
-  virtual enum SocketErrno GetErrno (void) const;
-  virtual enum SocketType GetSocketType (void) const;
-  virtual Ptr<Node> GetNode (void) const;
-  virtual int Bind (void);
-  virtual int Bind6 (void);
-  virtual int Bind (const Address& address);
-  virtual int Close (void);
-  virtual int ShutdownSend (void);
-  virtual int ShutdownRecv (void);
-  virtual int Connect (const Address& address);
-  virtual int Listen (void);
-  virtual uint32_t GetTxAvailable (void) const;
-  virtual int Send (Ptr<Packet> p, uint32_t flags);
-  virtual int SendTo (Ptr<Packet> p, uint32_t flags, const Address& address);
-  virtual uint32_t GetRxAvailable (void) const;
-  virtual Ptr<Packet> Recv (uint32_t maxSize, uint32_t flags);
-  virtual Ptr<Packet> RecvFrom (uint32_t maxSize, uint32_t flags, Address& fromAddress);
-  virtual int GetSockName (Address& address) const;
-  virtual int GetPeerName (Address& address) const;
-  virtual int MulticastJoinGroup (uint32_t interfaceIndex, const Address& groupAddress);
-  virtual int MulticastLeaveGroup (uint32_t interfaceIndex, const Address& groupAddress);
-  virtual void BindToNetDevice (Ptr<NetDevice> netdevice);
-  virtual bool SetAllowBroadcast (bool allowBroadcast);
-  virtual bool GetAllowBroadcast () const;
-  virtual void Ipv6JoinGroup (Ipv6Address address,
-                              Socket::Ipv6MulticastFilterMode filterMode,
-                              std::vector<Ipv6Address> sourceAddresses);
+  virtual enum SocketErrno GetErrno(void) const;
+  virtual enum SocketType GetSocketType(void) const;
+  virtual Ptr<Node> GetNode(void) const;
+  virtual int Bind(void);
+  virtual int Bind6(void);
+  virtual int Bind(const Address& address);
+  virtual int Close(void);
+  virtual int ShutdownSend(void);
+  virtual int ShutdownRecv(void);
+  virtual int Connect(const Address& address);
+  virtual int Listen(void);
+  virtual uint32_t GetTxAvailable(void) const;
+  virtual int Send(Ptr<Packet> p, uint32_t flags);
+  virtual int SendTo(Ptr<Packet> p, uint32_t flags, const Address& address);
+  virtual uint32_t GetRxAvailable(void) const;
+  virtual Ptr<Packet> Recv(uint32_t maxSize, uint32_t flags);
+  virtual Ptr<Packet> RecvFrom(uint32_t maxSize, uint32_t flags, Address& fromAddress);
+  virtual int GetSockName(Address& address) const;
+  virtual int GetPeerName(Address& address) const;
+  virtual int MulticastJoinGroup(uint32_t interfaceIndex, const Address& groupAddress);
+  virtual int MulticastLeaveGroup(uint32_t interfaceIndex, const Address& groupAddress);
+  virtual void BindToNetDevice(Ptr<NetDevice> netdevice);
+  virtual bool SetAllowBroadcast(bool allowBroadcast);
+  virtual bool GetAllowBroadcast() const;
+  virtual void Ipv6JoinGroup(Ipv6Address address,
+                             Socket::Ipv6MulticastFilterMode filterMode,
+                             std::vector<Ipv6Address> sourceAddresses);
 
 private:
   // Attributes set through UdpSocket base class
-  virtual void SetRcvBufSize (uint32_t size);
-  virtual uint32_t GetRcvBufSize (void) const;
-  virtual void SetIpMulticastTtl (uint8_t ipTtl);
-  virtual uint8_t GetIpMulticastTtl (void) const;
-  virtual void SetIpMulticastIf (int32_t ipIf);
-  virtual int32_t GetIpMulticastIf (void) const;
-  virtual void SetIpMulticastLoop (bool loop);
-  virtual bool GetIpMulticastLoop (void) const;
-  virtual void SetMtuDiscover (bool discover);
-  virtual bool GetMtuDiscover (void) const;
+  virtual void SetRcvBufSize(uint32_t size);
+  virtual uint32_t GetRcvBufSize(void) const;
+  virtual void SetIpMulticastTtl(uint8_t ipTtl);
+  virtual uint8_t GetIpMulticastTtl(void) const;
+  virtual void SetIpMulticastIf(int32_t ipIf);
+  virtual int32_t GetIpMulticastIf(void) const;
+  virtual void SetIpMulticastLoop(bool loop);
+  virtual bool GetIpMulticastLoop(void) const;
+  virtual void SetMtuDiscover(bool discover);
+  virtual bool GetMtuDiscover(void) const;
 
   /**
    * \brief UdpSocketFactory friend class.
@@ -146,7 +146,7 @@ private:
    * Finish the binding process
    * \returns 0 on success, -1 on failure
    */
-  int FinishBind (void);
+  int FinishBind(void);
 
   /**
    * \brief Called by the L3 protocol when it received a packet to pass on to TCP.
@@ -156,10 +156,10 @@ private:
    * \param port the remote port
    * \param incomingInterface the incoming interface
    */
-  void ForwardUp (Ptr<Packet> packet,
-                  Ipv4Header header,
-                  uint16_t port,
-                  Ptr<Ipv4Interface> incomingInterface);
+  void ForwardUp(Ptr<Packet> packet,
+                 Ipv4Header header,
+                 uint16_t port,
+                 Ptr<Ipv4Interface> incomingInterface);
 
   /**
    * \brief Called by the L3 protocol when it received a packet to pass on to TCP.
@@ -169,10 +169,10 @@ private:
    * \param port the remote port
    * \param incomingInterface the incoming interface
    */
-  void ForwardUp6 (Ptr<Packet> packet,
-                   Ipv6Header header,
-                   uint16_t port,
-                   Ptr<Ipv6Interface> incomingInterface);
+  void ForwardUp6(Ptr<Packet> packet,
+                  Ipv6Header header,
+                  uint16_t port,
+                  Ptr<Ipv6Interface> incomingInterface);
 
   /**
    * \brief Kill this socket by zeroing its attributes (IPv4)
@@ -180,7 +180,7 @@ private:
    * This is a callback function configured to m_endpoint in
    * SetupCallback(), invoked when the endpoint is destroyed.
    */
-  void Destroy (void);
+  void Destroy(void);
 
   /**
    * \brief Kill this socket by zeroing its attributes (IPv6)
@@ -188,19 +188,19 @@ private:
    * This is a callback function configured to m_endpoint in
    * SetupCallback(), invoked when the endpoint is destroyed.
    */
-  void Destroy6 (void);
+  void Destroy6(void);
 
   /**
    * \brief Deallocate m_endPoint and m_endPoint6
    */
-  void DeallocateEndPoint (void);
+  void DeallocateEndPoint(void);
 
   /**
    * \brief Send a packet
    * \param p packet
    * \returns 0 on success, -1 on failure
    */
-  int DoSend (Ptr<Packet> p);
+  int DoSend(Ptr<Packet> p);
   /**
    * \brief Send a packet to a specific destination and port (IPv4)
    * \param p packet
@@ -209,7 +209,7 @@ private:
    * \param tos ToS
    * \returns 0 on success, -1 on failure
    */
-  int DoSendTo (Ptr<Packet> p, Ipv4Address daddr, uint16_t dport, uint8_t tos);
+  int DoSendTo(Ptr<Packet> p, Ipv4Address daddr, uint16_t dport, uint8_t tos);
   /**
    * \brief Send a packet to a specific destination and port (IPv6)
    * \param p packet
@@ -217,7 +217,7 @@ private:
    * \param dport destination port
    * \returns 0 on success, -1 on failure
    */
-  int DoSendTo (Ptr<Packet> p, Ipv6Address daddr, uint16_t dport);
+  int DoSendTo(Ptr<Packet> p, Ipv6Address daddr, uint16_t dport);
 
   /**
    * \brief Called by the L3 protocol when it received an ICMP packet to pass on to TCP.
@@ -228,11 +228,11 @@ private:
    * \param icmpCode the ICMP Code
    * \param icmpInfo the ICMP Info
    */
-  void ForwardIcmp (Ipv4Address icmpSource,
-                    uint8_t icmpTtl,
-                    uint8_t icmpType,
-                    uint8_t icmpCode,
-                    uint32_t icmpInfo);
+  void ForwardIcmp(Ipv4Address icmpSource,
+                   uint8_t icmpTtl,
+                   uint8_t icmpType,
+                   uint8_t icmpCode,
+                   uint32_t icmpInfo);
 
   /**
    * \brief Called by the L3 protocol when it received an ICMPv6 packet to pass on to TCP.
@@ -243,11 +243,11 @@ private:
    * \param icmpCode the ICMP Code
    * \param icmpInfo the ICMP Info
    */
-  void ForwardIcmp6 (Ipv6Address icmpSource,
-                     uint8_t icmpTtl,
-                     uint8_t icmpType,
-                     uint8_t icmpCode,
-                     uint32_t icmpInfo);
+  void ForwardIcmp6(Ipv6Address icmpSource,
+                    uint8_t icmpTtl,
+                    uint8_t icmpType,
+                    uint8_t icmpCode,
+                    uint32_t icmpInfo);
 
   // Connections to other layers of TCP/IP
   Ipv4EndPoint* m_endPoint;  //!< the IPv4 endpoint

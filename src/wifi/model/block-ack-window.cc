@@ -27,79 +27,71 @@
 namespace ns3
 {
 
-NS_LOG_COMPONENT_DEFINE ("BlockAckWindow");
+NS_LOG_COMPONENT_DEFINE("BlockAckWindow");
 
-BlockAckWindow::BlockAckWindow ()
-    : m_winStart (0),
-      m_head (0)
+BlockAckWindow::BlockAckWindow()
+    : m_winStart(0),
+      m_head(0)
 {
 }
 
-void
-BlockAckWindow::Init (uint16_t winStart, uint16_t winSize)
+void BlockAckWindow::Init(uint16_t winStart, uint16_t winSize)
 {
-  NS_LOG_FUNCTION (this << winStart << winSize);
+  NS_LOG_FUNCTION(this << winStart << winSize);
   m_winStart = winStart;
-  m_window.assign (winSize, false);
+  m_window.assign(winSize, false);
   m_head = 0;
 }
 
-void
-BlockAckWindow::Reset (uint16_t winStart)
+void BlockAckWindow::Reset(uint16_t winStart)
 {
-  Init (winStart, m_window.size ());
+  Init(winStart, m_window.size());
 }
 
-uint16_t
-BlockAckWindow::GetWinStart (void) const
+uint16_t BlockAckWindow::GetWinStart(void) const
 {
   return m_winStart;
 }
 
-uint16_t
-BlockAckWindow::GetWinEnd (void) const
+uint16_t BlockAckWindow::GetWinEnd(void) const
 {
-  return (m_winStart + m_window.size () - 1) % SEQNO_SPACE_SIZE;
+  return (m_winStart + m_window.size() - 1) % SEQNO_SPACE_SIZE;
 }
 
-std::size_t
-BlockAckWindow::GetWinSize (void) const
+std::size_t BlockAckWindow::GetWinSize(void) const
 {
-  return m_window.size ();
+  return m_window.size();
 }
 
-std::vector<bool>::reference
-BlockAckWindow::At (std::size_t distance)
+std::vector<bool>::reference BlockAckWindow::At(std::size_t distance)
 {
-  NS_ASSERT (distance < m_window.size ());
+  NS_ASSERT(distance < m_window.size());
 
-  return m_window.at ((m_head + distance) % m_window.size ());
+  return m_window.at((m_head + distance) % m_window.size());
 }
 
-std::vector<bool>::const_reference
-BlockAckWindow::At (std::size_t distance) const
+std::vector<bool>::const_reference BlockAckWindow::At(std::size_t distance) const
 {
-  NS_ASSERT (distance < m_window.size ());
+  NS_ASSERT(distance < m_window.size());
 
-  return m_window.at ((m_head + distance) % m_window.size ());
+  return m_window.at((m_head + distance) % m_window.size());
 }
 
-void
-BlockAckWindow::Advance (std::size_t count)
+void BlockAckWindow::Advance(std::size_t count)
 {
-  NS_LOG_FUNCTION (this << count);
+  NS_LOG_FUNCTION(this << count);
 
-  if (count >= m_window.size ())
-    {
-      Reset ((m_winStart + count) % SEQNO_SPACE_SIZE);
-      return;
-    }
+  if (count >= m_window.size())
+  {
+    Reset((m_winStart + count) % SEQNO_SPACE_SIZE);
+    return;
+  }
 
   for (std::size_t i = 0; i < count; i++)
-    {
-      m_window[m_head] = false;
-      m_head = (m_head + 1) % m_window.size ();
-    }
+  {
+    m_window[m_head] = false;
+    m_head = (m_head + 1) % m_window.size();
+  }
   m_winStart = (m_winStart + count) % SEQNO_SPACE_SIZE;
 }
 

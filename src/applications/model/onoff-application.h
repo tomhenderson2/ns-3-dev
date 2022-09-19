@@ -100,11 +100,11 @@ public:
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
-  OnOffApplication ();
+  OnOffApplication();
 
-  virtual ~OnOffApplication ();
+  virtual ~OnOffApplication();
 
   /**
    * \brief Set the total number of bytes to send.
@@ -114,13 +114,13 @@ public:
    *
    * \param maxBytes the total number of bytes to send
    */
-  void SetMaxBytes (uint64_t maxBytes);
+  void SetMaxBytes(uint64_t maxBytes);
 
   /**
    * \brief Return a pointer to associated socket.
    * \return pointer to associated socket
    */
-  Ptr<Socket> GetSocket (void) const;
+  Ptr<Socket> GetSocket(void) const;
 
   /**
    * \brief Assign a fixed random variable stream number to the random variables
@@ -129,55 +129,55 @@ public:
    * \param stream first stream index to use
    * \return the number of stream indices assigned by this model
    */
-  int64_t AssignStreams (int64_t stream);
+  int64_t AssignStreams(int64_t stream);
 
 protected:
-  virtual void DoDispose (void);
+  virtual void DoDispose(void);
 
 private:
   // inherited from Application base class.
-  virtual void StartApplication (void); // Called at time specified by Start
-  virtual void StopApplication (void);  // Called at time specified by Stop
+  virtual void StartApplication(void); // Called at time specified by Start
+  virtual void StopApplication(void);  // Called at time specified by Stop
 
   // helpers
   /**
    * \brief Cancel all pending events.
    */
-  void CancelEvents ();
+  void CancelEvents();
 
   // Event handlers
   /**
    * \brief Start an On period
    */
-  void StartSending ();
+  void StartSending();
   /**
    * \brief Start an Off period
    */
-  void StopSending ();
+  void StopSending();
   /**
    * \brief Send a packet
    */
-  void SendPacket ();
+  void SendPacket();
 
-  Ptr<Socket> m_socket;                  //!< Associated socket
-  Address m_peer;                        //!< Peer address
-  Address m_local;                       //!< Local address to bind to
-  bool m_connected;                      //!< True if connected
-  Ptr<RandomVariableStream> m_onTime;    //!< rng for On Time
-  Ptr<RandomVariableStream> m_offTime;   //!< rng for Off Time
-  DataRate m_cbrRate;                    //!< Rate that data is generated
-  DataRate m_cbrRateFailSafe;            //!< Rate that data is generated (check copy)
-  uint32_t m_pktSize;                    //!< Size of packets
-  uint32_t m_residualBits;               //!< Number of generated, but not sent, bits
-  Time m_lastStartTime;                  //!< Time last packet sent
-  uint64_t m_maxBytes;                   //!< Limit total number of bytes sent
-  uint64_t m_totBytes;                   //!< Total bytes sent so far
-  EventId m_startStopEvent;              //!< Event id for next start or stop event
-  EventId m_sendEvent;                   //!< Event id of pending "send packet" event
-  TypeId m_tid;                          //!< Type of the socket used
-  uint32_t m_seq{ 0 };                   //!< Sequence
-  Ptr<Packet> m_unsentPacket;            //!< Unsent packet cached for future attempt
-  bool m_enableSeqTsSizeHeader{ false }; //!< Enable or disable the use of SeqTsSizeHeader
+  Ptr<Socket> m_socket;                //!< Associated socket
+  Address m_peer;                      //!< Peer address
+  Address m_local;                     //!< Local address to bind to
+  bool m_connected;                    //!< True if connected
+  Ptr<RandomVariableStream> m_onTime;  //!< rng for On Time
+  Ptr<RandomVariableStream> m_offTime; //!< rng for Off Time
+  DataRate m_cbrRate;                  //!< Rate that data is generated
+  DataRate m_cbrRateFailSafe;          //!< Rate that data is generated (check copy)
+  uint32_t m_pktSize;                  //!< Size of packets
+  uint32_t m_residualBits;             //!< Number of generated, but not sent, bits
+  Time m_lastStartTime;                //!< Time last packet sent
+  uint64_t m_maxBytes;                 //!< Limit total number of bytes sent
+  uint64_t m_totBytes;                 //!< Total bytes sent so far
+  EventId m_startStopEvent;            //!< Event id for next start or stop event
+  EventId m_sendEvent;                 //!< Event id of pending "send packet" event
+  TypeId m_tid;                        //!< Type of the socket used
+  uint32_t m_seq{0};                   //!< Sequence
+  Ptr<Packet> m_unsentPacket;          //!< Unsent packet cached for future attempt
+  bool m_enableSeqTsSizeHeader{false}; //!< Enable or disable the use of SeqTsSizeHeader
 
   /// Traced Callback: transmitted packets.
   TracedCallback<Ptr<const Packet>> m_txTrace;
@@ -194,25 +194,25 @@ private:
   /**
    * \brief Schedule the next packet transmission
    */
-  void ScheduleNextTx ();
+  void ScheduleNextTx();
   /**
    * \brief Schedule the next On period start
    */
-  void ScheduleStartEvent ();
+  void ScheduleStartEvent();
   /**
    * \brief Schedule the next Off period start
    */
-  void ScheduleStopEvent ();
+  void ScheduleStopEvent();
   /**
    * \brief Handle a Connection Succeed event
    * \param socket the connected socket
    */
-  void ConnectionSucceeded (Ptr<Socket> socket);
+  void ConnectionSucceeded(Ptr<Socket> socket);
   /**
    * \brief Handle a Connection Failed event
    * \param socket the not connected socket
    */
-  void ConnectionFailed (Ptr<Socket> socket);
+  void ConnectionFailed(Ptr<Socket> socket);
 };
 
 } // namespace ns3

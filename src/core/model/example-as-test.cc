@@ -38,60 +38,57 @@
 namespace ns3
 {
 
-NS_LOG_COMPONENT_DEFINE ("ExampleAsTestCase");
+NS_LOG_COMPONENT_DEFINE("ExampleAsTestCase");
 
 // Running tests as examples currently requires bash shell; uses Unix
 // piping that does not work on Windows.
 #if defined(NS3_ENABLE_EXAMPLES) && !defined(__win32__)
 
-ExampleAsTestCase::ExampleAsTestCase (const std::string name,
-                                      const std::string program,
-                                      const std::string dataDir,
-                                      const std::string args /* = "" */)
-    : TestCase (name),
-      m_program (program),
-      m_dataDir (dataDir),
-      m_args (args)
+ExampleAsTestCase::ExampleAsTestCase(const std::string name,
+                                     const std::string program,
+                                     const std::string dataDir,
+                                     const std::string args /* = "" */)
+    : TestCase(name),
+      m_program(program),
+      m_dataDir(dataDir),
+      m_args(args)
 {
-  NS_LOG_FUNCTION (this << name << program << dataDir << args);
+  NS_LOG_FUNCTION(this << name << program << dataDir << args);
 }
 
-ExampleAsTestCase::~ExampleAsTestCase (void)
+ExampleAsTestCase::~ExampleAsTestCase(void)
 {
-  NS_LOG_FUNCTION_NOARGS ();
+  NS_LOG_FUNCTION_NOARGS();
 }
 
-std::string
-ExampleAsTestCase::GetCommandTemplate (void) const
+std::string ExampleAsTestCase::GetCommandTemplate(void) const
 {
-  NS_LOG_FUNCTION_NOARGS ();
-  std::string command ("%s ");
+  NS_LOG_FUNCTION_NOARGS();
+  std::string command("%s ");
   command += m_args;
   return command;
 }
 
-std::string
-ExampleAsTestCase::GetPostProcessingCommand (void) const
+std::string ExampleAsTestCase::GetPostProcessingCommand(void) const
 {
-  NS_LOG_FUNCTION_NOARGS ();
-  std::string command ("");
+  NS_LOG_FUNCTION_NOARGS();
+  std::string command("");
   return command;
 }
 
-void
-ExampleAsTestCase::DoRun (void)
+void ExampleAsTestCase::DoRun(void)
 {
-  NS_LOG_FUNCTION_NOARGS ();
+  NS_LOG_FUNCTION_NOARGS();
   // Set up the output file names
-  SetDataDir (m_dataDir);
-  std::string refFile = CreateDataDirFilename (GetName () + ".reflog");
-  std::string testFile = CreateTempDirFilename (GetName () + ".reflog");
+  SetDataDir(m_dataDir);
+  std::string refFile = CreateDataDirFilename(GetName() + ".reflog");
+  std::string testFile = CreateTempDirFilename(GetName() + ".reflog");
 
   std::stringstream ss;
 
   // Use bash as shell to allow use of PIPESTATUS
   ss << "bash -c './ns3 run " << m_program << " --no-build --command-template=\""
-     << GetCommandTemplate ()
+     << GetCommandTemplate()
      << "\""
 
      // redirect std::clog, std::cerr to std::cout
@@ -99,52 +96,52 @@ ExampleAsTestCase::DoRun (void)
 
      // Suppress the waf lines from output; waf output contains directory paths which will
      // obviously differ during a test run
-     << " | grep -v 'Waf:' " << GetPostProcessingCommand () << " > "
+     << " | grep -v 'Waf:' " << GetPostProcessingCommand() << " > "
      << testFile
 
      // Get the status of ns3
      << "; exit ${PIPESTATUS[0]}'";
 
-  int status = std::system (ss.str ().c_str ());
+  int status = std::system(ss.str().c_str());
 
-  std::cout << "command:  " << ss.str () << "\n"
+  std::cout << "command:  " << ss.str() << "\n"
             << "status:   " << status << "\n"
             << "refFile:  " << refFile << "\n"
             << "testFile: " << testFile << "\n"
             << std::endl;
   std::cout << "testFile contents:" << std::endl;
 
-  std::ifstream logF (testFile);
+  std::ifstream logF(testFile);
   std::string line;
-  while (getline (logF, line))
-    {
-      std::cout << line << "\n";
-    }
-  logF.close ();
+  while (getline(logF, line))
+  {
+    std::cout << line << "\n";
+  }
+  logF.close();
 
   // Make sure the example didn't outright crash
-  NS_TEST_ASSERT_MSG_EQ (status, 0, "example " + m_program + " failed");
+  NS_TEST_ASSERT_MSG_EQ(status, 0, "example " + m_program + " failed");
 
   // Check that we're not just introspecting the command-line
-  const char* envVar = std::getenv ("NS_COMMANDLINE_INTROSPECTION");
-  if (envVar != 0 && std::strlen (envVar) != 0)
-    {
-      return;
-    }
+  const char* envVar = std::getenv("NS_COMMANDLINE_INTROSPECTION");
+  if (envVar != 0 && std::strlen(envVar) != 0)
+  {
+    return;
+  }
 
   // Compare the testFile to the reference file
-  NS_ASCII_TEST_EXPECT_EQ (testFile, refFile);
+  NS_ASCII_TEST_EXPECT_EQ(testFile, refFile);
 }
 
-ExampleAsTestSuite::ExampleAsTestSuite (const std::string name,
-                                        const std::string program,
-                                        const std::string dataDir,
-                                        const std::string args /* = "" */,
-                                        const TestDuration duration /* =QUICK */)
-    : TestSuite (name, EXAMPLE)
+ExampleAsTestSuite::ExampleAsTestSuite(const std::string name,
+                                       const std::string program,
+                                       const std::string dataDir,
+                                       const std::string args /* = "" */,
+                                       const TestDuration duration /* =QUICK */)
+    : TestSuite(name, EXAMPLE)
 {
-  NS_LOG_FUNCTION (this << name << program << dataDir << args << duration);
-  AddTestCase (new ExampleAsTestCase (name, program, dataDir, args), duration);
+  NS_LOG_FUNCTION(this << name << program << dataDir << args << duration);
+  AddTestCase(new ExampleAsTestCase(name, program, dataDir, args), duration);
 }
 
 #endif // NS3_ENABLE_EXAMPLES && !defined (__win32__)

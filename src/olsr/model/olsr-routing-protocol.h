@@ -65,12 +65,12 @@ struct RoutingTableEntry
   uint32_t interface;   //!< Interface index
   uint32_t distance;    //!< Distance in hops to the destination.
 
-  RoutingTableEntry (void)
+  RoutingTableEntry(void)
       : // default values
-        destAddr (),
-        nextAddr (),
-        interface (0),
-        distance (0)
+        destAddr(),
+        nextAddr(),
+        interface(0),
+        distance(0)
   {
   }
 };
@@ -96,66 +96,66 @@ public:
    * \brief Get the type ID.
    * \return The object TypeId.
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
-  RoutingProtocol (void);
-  virtual ~RoutingProtocol (void);
+  RoutingProtocol(void);
+  virtual ~RoutingProtocol(void);
 
   /**
    * \brief Set the OLSR main address to the first address on the indicated interface.
    *
    * \param interface IPv4 interface index
    */
-  void SetMainInterface (uint32_t interface);
+  void SetMainInterface(uint32_t interface);
 
   /**
    * Dump the neighbor table, two-hop neighbor table, and routing table
    * to logging output (NS_LOG_DEBUG log level).  If logging is disabled,
    * this function does nothing.
    */
-  void Dump (void);
+  void Dump(void);
 
   /**
    * Get the routing table entries.
    * \return the list of routing table entries discovered by OLSR
    */
-  std::vector<RoutingTableEntry> GetRoutingTableEntries (void) const;
+  std::vector<RoutingTableEntry> GetRoutingTableEntries(void) const;
 
   /**
    * Gets the MPR set.
    * \return The MPR set.
    */
-  MprSet GetMprSet (void) const;
+  MprSet GetMprSet(void) const;
 
   /**
    * Gets the MPR selectors.
    * \returns The MPR selectors.
    */
-  const MprSelectorSet& GetMprSelectors (void) const;
+  const MprSelectorSet& GetMprSelectors(void) const;
 
   /**
    * Get the one hop neighbors.
    * \return the set of neighbors discovered by OLSR
    */
-  const NeighborSet& GetNeighbors (void) const;
+  const NeighborSet& GetNeighbors(void) const;
 
   /**
    * Get the two hop neighbors.
    * \return the set of two hop neighbors discovered by OLSR
    */
-  const TwoHopNeighborSet& GetTwoHopNeighbors (void) const;
+  const TwoHopNeighborSet& GetTwoHopNeighbors(void) const;
 
   /**
    * Gets the topology set.
    * \returns The topology set discovery by OLSR
    */
-  const TopologySet& GetTopologySet (void) const;
+  const TopologySet& GetTopologySet(void) const;
 
   /**
    * Gets the underlying OLSR state object
    * \returns The OLSR state object
    */
-  const OlsrState& GetOlsrState (void) const;
+  const OlsrState& GetOlsrState(void) const;
 
   /**
    * Assign a fixed random variable stream number to the random variables
@@ -165,7 +165,7 @@ public:
    * \param stream first stream index to use
    * \return the number of stream indices assigned by this model
    */
-  int64_t AssignStreams (int64_t stream);
+  int64_t AssignStreams(int64_t stream);
 
   /**
    * TracedCallback signature for Packet transmit and receive events.
@@ -173,15 +173,14 @@ public:
    * \param [in] header
    * \param [in] messages
    */
-  typedef void (*PacketTxRxTracedCallback) (const PacketHeader& header,
-                                            const MessageList& messages);
+  typedef void (*PacketTxRxTracedCallback)(const PacketHeader& header, const MessageList& messages);
 
   /**
    * TracedCallback signature for routing table computation.
    *
    * \param [in] size Final routing table size.
    */
-  typedef void (*TableChangeTracedCallback) (uint32_t size);
+  typedef void (*TableChangeTracedCallback)(uint32_t size);
 
 private:
   std::set<uint32_t> m_interfaceExclusions; //!< Set of interfaces excluded by OSLR.
@@ -193,8 +192,7 @@ public:
    * Get the excluded interfaces.
    * \returns Container of excluded interfaces.
    */
-  std::set<uint32_t>
-  GetInterfaceExclusions (void) const
+  std::set<uint32_t> GetInterfaceExclusions(void) const
   {
     return m_interfaceExclusions;
   }
@@ -203,7 +201,7 @@ public:
    * Set the interfaces to be excluded.
    * \param exceptions Container of excluded interfaces.
    */
-  void SetInterfaceExclusions (std::set<uint32_t> exceptions);
+  void SetInterfaceExclusions(std::set<uint32_t> exceptions);
 
   /**
    *  \brief Injects the specified (networkAddr, netmask) tuple in the list of
@@ -213,7 +211,7 @@ public:
    * \param networkAddr The network address.
    * \param netmask The network mask.
    */
-  void AddHostNetworkAssociation (Ipv4Address networkAddr, Ipv4Mask netmask);
+  void AddHostNetworkAssociation(Ipv4Address networkAddr, Ipv4Mask netmask);
 
   /**
    * \brief Removes the specified (networkAddr, netmask) tuple from the list of
@@ -223,7 +221,7 @@ public:
    * \param networkAddr The network address.
    * \param netmask The network mask.
    */
-  void RemoveHostNetworkAssociation (Ipv4Address networkAddr, Ipv4Mask netmask);
+  void RemoveHostNetworkAssociation(Ipv4Address networkAddr, Ipv4Mask netmask);
 
   /**
    * \brief Associates the specified Ipv4StaticRouting routing table
@@ -235,17 +233,17 @@ public:
    *         association are deleted before entries from the new one are added.
    *  \param routingTable the Ipv4StaticRouting routing table to be associated.
    */
-  void SetRoutingTableAssociation (Ptr<Ipv4StaticRouting> routingTable);
+  void SetRoutingTableAssociation(Ptr<Ipv4StaticRouting> routingTable);
 
   /**
    * \brief Returns the internal HNA table
    * \returns the internal HNA table
    */
-  Ptr<const Ipv4StaticRouting> GetRoutingTableAssociation (void) const;
+  Ptr<const Ipv4StaticRouting> GetRoutingTableAssociation(void) const;
 
 protected:
-  virtual void DoInitialize (void);
-  virtual void DoDispose (void);
+  virtual void DoInitialize(void);
+  virtual void DoDispose(void);
 
 private:
   std::map<Ipv4Address, RoutingTableEntry> m_table; //!< Data structure for the routing table.
@@ -270,23 +268,22 @@ private:
   /**
    * \brief Clears the routing table and frees the memory assigned to each one of its entries.
    */
-  void Clear (void);
+  void Clear(void);
 
   /**
    * Returns the routing table size.
    * \return The routing table size.
    */
-  uint32_t
-  GetSize (void) const
+  uint32_t GetSize(void) const
   {
-    return m_table.size ();
+    return m_table.size();
   }
 
   /**
    * \brief Deletes the entry whose destination address is given.
    * \param dest address of the destination node.
    */
-  void RemoveEntry (const Ipv4Address& dest);
+  void RemoveEntry(const Ipv4Address& dest);
   /**
    * \brief Adds a new entry into the routing table.
    *
@@ -297,10 +294,10 @@ private:
    * \param interface address of the local interface.
    * \param distance distance to the destination node.
    */
-  void AddEntry (const Ipv4Address& dest,
-                 const Ipv4Address& next,
-                 uint32_t interface,
-                 uint32_t distance);
+  void AddEntry(const Ipv4Address& dest,
+                const Ipv4Address& next,
+                uint32_t interface,
+                uint32_t distance);
   /**
    * \brief Adds a new entry into the routing table.
    *
@@ -311,10 +308,10 @@ private:
    * \param interfaceAddress address of the local interface.
    * \param distance distance to the destination node.
    */
-  void AddEntry (const Ipv4Address& dest,
-                 const Ipv4Address& next,
-                 const Ipv4Address& interfaceAddress,
-                 uint32_t distance);
+  void AddEntry(const Ipv4Address& dest,
+                const Ipv4Address& next,
+                const Ipv4Address& interfaceAddress,
+                uint32_t distance);
 
   /**
    * \brief Looks up an entry for the specified destination address.
@@ -322,7 +319,7 @@ private:
    * \param [out] outEntry Holds the routing entry result, if found.
    * \return true if found, false if not found.
    */
-  bool Lookup (const Ipv4Address& dest, RoutingTableEntry& outEntry) const;
+  bool Lookup(const Ipv4Address& dest, RoutingTableEntry& outEntry) const;
 
   /**
    * \brief Finds the appropriate entry which must be used in order to forward
@@ -342,70 +339,70 @@ private:
    *
    * \return True if an entry was found, false otherwise.
    */
-  bool FindSendEntry (const RoutingTableEntry& entry, RoutingTableEntry& outEntry) const;
+  bool FindSendEntry(const RoutingTableEntry& entry, RoutingTableEntry& outEntry) const;
 
 public:
   // From Ipv4RoutingProtocol
-  virtual Ptr<Ipv4Route> RouteOutput (Ptr<Packet> p,
-                                      const Ipv4Header& header,
-                                      Ptr<NetDevice> oif,
-                                      Socket::SocketErrno& sockerr);
-  virtual bool RouteInput (Ptr<const Packet> p,
-                           const Ipv4Header& header,
-                           Ptr<const NetDevice> idev,
-                           UnicastForwardCallback ucb,
-                           MulticastForwardCallback mcb,
-                           LocalDeliverCallback lcb,
-                           ErrorCallback ecb);
-  virtual void SetIpv4 (Ptr<Ipv4> ipv4);
+  virtual Ptr<Ipv4Route> RouteOutput(Ptr<Packet> p,
+                                     const Ipv4Header& header,
+                                     Ptr<NetDevice> oif,
+                                     Socket::SocketErrno& sockerr);
+  virtual bool RouteInput(Ptr<const Packet> p,
+                          const Ipv4Header& header,
+                          Ptr<const NetDevice> idev,
+                          UnicastForwardCallback ucb,
+                          MulticastForwardCallback mcb,
+                          LocalDeliverCallback lcb,
+                          ErrorCallback ecb);
+  virtual void SetIpv4(Ptr<Ipv4> ipv4);
 
   /**
    * \returns the ipv4 object this routing protocol is associated with
    */
   NS_DEPRECATED_3_34
-  virtual Ptr<Ipv4> GetIpv4 (void) const;
-  virtual void PrintRoutingTable (Ptr<OutputStreamWrapper> stream, Time::Unit unit = Time::S) const;
+  virtual Ptr<Ipv4> GetIpv4(void) const;
+  virtual void PrintRoutingTable(Ptr<OutputStreamWrapper> stream, Time::Unit unit = Time::S) const;
 
 private:
-  virtual void NotifyInterfaceUp (uint32_t interface);
-  virtual void NotifyInterfaceDown (uint32_t interface);
-  virtual void NotifyAddAddress (uint32_t interface, Ipv4InterfaceAddress address);
-  virtual void NotifyRemoveAddress (uint32_t interface, Ipv4InterfaceAddress address);
+  virtual void NotifyInterfaceUp(uint32_t interface);
+  virtual void NotifyInterfaceDown(uint32_t interface);
+  virtual void NotifyAddAddress(uint32_t interface, Ipv4InterfaceAddress address);
+  virtual void NotifyRemoveAddress(uint32_t interface, Ipv4InterfaceAddress address);
 
   /**
    * Send an OLSR message.
    * \param packet The packet to be sent.
    * \param containedMessages The messages contained in the packet.
    */
-  void SendPacket (Ptr<Packet> packet, const MessageList& containedMessages);
+  void SendPacket(Ptr<Packet> packet, const MessageList& containedMessages);
 
   /**
    * Increments packet sequence number and returns the new value.
    * \return The packet sequence number.
    */
-  inline uint16_t GetPacketSequenceNumber (void);
+  inline uint16_t GetPacketSequenceNumber(void);
 
   /**
    * Increments message sequence number and returns the new value.
    * \return The message sequence number.
    */
-  inline uint16_t GetMessageSequenceNumber (void);
+  inline uint16_t GetMessageSequenceNumber(void);
 
   /**
    * Receive an OLSR message.
    * \param socket The receiving socket.
    */
-  void RecvOlsr (Ptr<Socket> socket);
+  void RecvOlsr(Ptr<Socket> socket);
 
   /**
    * \brief Computates MPR set of a node following \RFC{3626} hints.
    */
-  void MprComputation (void);
+  void MprComputation(void);
 
   /**
    * \brief Creates the routing table of the node following \RFC{3626} hints.
    */
-  void RoutingTableComputation (void);
+  void RoutingTableComputation(void);
 
 public:
   /**
@@ -413,7 +410,7 @@ public:
    * \param iface_addr the interface address.
    * \return the corresponding main address.
    */
-  Ipv4Address GetMainAddress (Ipv4Address iface_addr) const;
+  Ipv4Address GetMainAddress(Ipv4Address iface_addr) const;
 
 private:
   /**
@@ -422,34 +419,34 @@ private:
    *  \returns True if the outgoing interface of the specified route is a non-OLSR interface, false
    * otherwise.
    */
-  bool UsesNonOlsrOutgoingInterface (const Ipv4RoutingTableEntry& route);
+  bool UsesNonOlsrOutgoingInterface(const Ipv4RoutingTableEntry& route);
 
   // Timer handlers
   Timer m_helloTimer; //!< Timer for the HELLO message.
   /**
    * \brief Sends a HELLO message and reschedules the HELLO timer.
    */
-  void HelloTimerExpire (void);
+  void HelloTimerExpire(void);
 
   Timer m_tcTimer; //!< Timer for the TC message.
   /**
    * \brief Sends a TC message (if there exists any MPR selector) and reschedules the TC timer.
    */
-  void TcTimerExpire (void);
+  void TcTimerExpire(void);
 
   Timer m_midTimer; //!< Timer for the MID message.
   /**
    * \brief \brief Sends a MID message (if the node has more than one interface) and resets the MID
    * timer.
    */
-  void MidTimerExpire (void);
+  void MidTimerExpire(void);
 
   Timer m_hnaTimer; //!< Timer for the HNA message.
   /**
    * \brief Sends an HNA message (if the node has associated hosts/networks) and reschedules the HNA
    * timer.
    */
-  void HnaTimerExpire (void);
+  void HnaTimerExpire(void);
 
   /**
    * \brief Removes tuple if expired. Else timer is rescheduled to expire at tuple.expirationTime.
@@ -459,7 +456,7 @@ private:
    * \param address The address of the tuple.
    * \param sequenceNumber The sequence number of the tuple.
    */
-  void DupTupleTimerExpire (Ipv4Address address, uint16_t sequenceNumber);
+  void DupTupleTimerExpire(Ipv4Address address, uint16_t sequenceNumber);
 
   bool m_linkTupleTimerFirstTime; //!< Flag to indicate if it is the first time the LinkTupleTimer
                                   //!< fires.
@@ -474,7 +471,7 @@ private:
    *
    * \param neighborIfaceAddr The tuple neighbor interface address.
    */
-  void LinkTupleTimerExpire (Ipv4Address neighborIfaceAddr);
+  void LinkTupleTimerExpire(Ipv4Address neighborIfaceAddr);
 
   /**
    * \brief Removes 2_hop neighbor tuple_ if expired. Else the timer is rescheduled to expire at
@@ -485,7 +482,7 @@ private:
    * \param neighborMainAddr The neighbor main address.
    * \param twoHopNeighborAddr The 2-hop neighbor address.
    */
-  void Nb2hopTupleTimerExpire (Ipv4Address neighborMainAddr, Ipv4Address twoHopNeighborAddr);
+  void Nb2hopTupleTimerExpire(Ipv4Address neighborMainAddr, Ipv4Address twoHopNeighborAddr);
 
   /**
    * \brief Removes MPR selector tuple_ if expired. Else the timer is rescheduled to expire at
@@ -495,7 +492,7 @@ private:
    *
    * \param mainAddr The tuple IPv4 address.
    */
-  void MprSelTupleTimerExpire (Ipv4Address mainAddr);
+  void MprSelTupleTimerExpire(Ipv4Address mainAddr);
 
   /**
    * \brief Removes topology tuple_ if expired. Else the timer is rescheduled to expire at
@@ -506,7 +503,7 @@ private:
    * \param destAddr The destination address.
    * \param lastAddr The last address.
    */
-  void TopologyTupleTimerExpire (Ipv4Address destAddr, Ipv4Address lastAddr);
+  void TopologyTupleTimerExpire(Ipv4Address destAddr, Ipv4Address lastAddr);
 
   /**
    * \brief Removes interface association tuple_ if expired. Else the timer is rescheduled to expire
@@ -514,7 +511,7 @@ private:
    *
    * \param ifaceAddr The interface address.
    */
-  void IfaceAssocTupleTimerExpire (Ipv4Address ifaceAddr);
+  void IfaceAssocTupleTimerExpire(Ipv4Address ifaceAddr);
 
   /**
    * \brief Removes association tuple_ if expired. Else timer is rescheduled to expire at
@@ -524,13 +521,14 @@ private:
    * \param networkAddr The network address.
    * \param netmask  The network mask.
    */
-  void
-  AssociationTupleTimerExpire (Ipv4Address gatewayAddr, Ipv4Address networkAddr, Ipv4Mask netmask);
+  void AssociationTupleTimerExpire(Ipv4Address gatewayAddr,
+                                   Ipv4Address networkAddr,
+                                   Ipv4Mask netmask);
 
   /**
    * Increments the ANSN counter.
    */
-  void IncrementAnsn (void);
+  void IncrementAnsn(void);
 
   /// A list of pending messages which are buffered awaiting for being sent.
   olsr::MessageList m_queuedMessages;
@@ -546,10 +544,10 @@ private:
    * tuple in other case. \param localIface The address of the interface where the message was
    * received from. \param senderAddress The sender IPv4 address.
    */
-  void ForwardDefault (olsr::MessageHeader olsrMessage,
-                       DuplicateTuple* duplicated,
-                       const Ipv4Address& localIface,
-                       const Ipv4Address& senderAddress);
+  void ForwardDefault(olsr::MessageHeader olsrMessage,
+                      DuplicateTuple* duplicated,
+                      const Ipv4Address& localIface,
+                      const Ipv4Address& senderAddress);
 
   /**
    * \brief Enques an %OLSR message which will be sent with a delay of (0, delay].
@@ -560,7 +558,7 @@ private:
    * \param message the %OLSR message which must be sent.
    * \param delay maximum delay the %OLSR message is going to be buffered.
    */
-  void QueueMessage (const olsr::MessageHeader& message, Time delay);
+  void QueueMessage(const olsr::MessageHeader& message, Time delay);
 
   /**
    * \brief Creates as many %OLSR packets as needed in order to send all buffered
@@ -569,27 +567,27 @@ private:
    * Maximum number of messages which can be contained in an %OLSR packet is
    * dictated by OLSR_MAX_MSGS constant.
    */
-  void SendQueuedMessages (void);
+  void SendQueuedMessages(void);
 
   /**
    * \brief Creates a new %OLSR HELLO message which is buffered for being sent later on.
    */
-  void SendHello (void);
+  void SendHello(void);
 
   /**
    * \brief Creates a new %OLSR TC message which is buffered for being sent later on.
    */
-  void SendTc (void);
+  void SendTc(void);
 
   /**
    * \brief Creates a new %OLSR MID message which is buffered for being sent later on.
    */
-  void SendMid (void);
+  void SendMid(void);
 
   /**
    * \brief Creates a new %OLSR HNA message which is buffered for being sent later on.
    */
-  void SendHna (void);
+  void SendHna(void);
 
   /**
    * \brief Performs all actions needed when a neighbor loss occurs.
@@ -598,35 +596,35 @@ private:
    *
    * \param tuple link tuple with the information of the link to the neighbor which has been lost.
    */
-  void NeighborLoss (const LinkTuple& tuple);
+  void NeighborLoss(const LinkTuple& tuple);
 
   /**
    * \brief Adds a duplicate tuple to the Duplicate Set.
    *
    * \param tuple The duplicate tuple to be added.
    */
-  void AddDuplicateTuple (const DuplicateTuple& tuple);
+  void AddDuplicateTuple(const DuplicateTuple& tuple);
 
   /**
    * \brief Removes a duplicate tuple from the Duplicate Set.
    *
    * \param tuple The duplicate tuple to be removed.
    */
-  void RemoveDuplicateTuple (const DuplicateTuple& tuple);
+  void RemoveDuplicateTuple(const DuplicateTuple& tuple);
 
   /**
    * Adds a link tuple.
    * \param tuple Thetuple to be added.
    * \param willingness The tuple willingness.
    */
-  void LinkTupleAdded (const LinkTuple& tuple, uint8_t willingness);
+  void LinkTupleAdded(const LinkTuple& tuple, uint8_t willingness);
 
   /**
    * \brief Removes a link tuple from the Link Set.
    *
    * \param tuple The link tuple to be removed.
    */
-  void RemoveLinkTuple (const LinkTuple& tuple);
+  void RemoveLinkTuple(const LinkTuple& tuple);
 
   /**
    * \brief This function is invoked when a link tuple is updated. Its aim is to
@@ -635,35 +633,35 @@ private:
    * \param tuple The link tuple which has been updated.
    * \param willingness The tuple willingness.
    */
-  void LinkTupleUpdated (const LinkTuple& tuple, uint8_t willingness);
+  void LinkTupleUpdated(const LinkTuple& tuple, uint8_t willingness);
 
   /**
    * \brief Adds a neighbor tuple to the Neighbor Set.
    *
    * \param tuple The neighbor tuple to be added.
    */
-  void AddNeighborTuple (const NeighborTuple& tuple);
+  void AddNeighborTuple(const NeighborTuple& tuple);
 
   /**
    * \brief Removes a neighbor tuple from the Neighbor Set.
    *
    * \param tuple The neighbor tuple to be removed.
    */
-  void RemoveNeighborTuple (const NeighborTuple& tuple);
+  void RemoveNeighborTuple(const NeighborTuple& tuple);
 
   /**
    * \brief Adds a 2-hop neighbor tuple to the 2-hop Neighbor Set.
    *
    * \param tuple The 2-hop neighbor tuple to be added.
    */
-  void AddTwoHopNeighborTuple (const TwoHopNeighborTuple& tuple);
+  void AddTwoHopNeighborTuple(const TwoHopNeighborTuple& tuple);
 
   /**
    * \brief Removes a 2-hop neighbor tuple from the 2-hop Neighbor Set.
    *
    * \param tuple The 2-hop neighbor tuple to be removed.
    */
-  void RemoveTwoHopNeighborTuple (const TwoHopNeighborTuple& tuple);
+  void RemoveTwoHopNeighborTuple(const TwoHopNeighborTuple& tuple);
 
   /**
    * \brief Adds an MPR selector tuple to the MPR Selector Set.
@@ -671,7 +669,7 @@ private:
    *
    * \param tuple The MPR selector tuple to be added.
    */
-  void AddMprSelectorTuple (const MprSelectorTuple& tuple);
+  void AddMprSelectorTuple(const MprSelectorTuple& tuple);
 
   /**
    * \brief Removes an MPR selector tuple from the MPR Selector Set.
@@ -679,49 +677,49 @@ private:
    *
    * \param tuple The MPR selector tuple to be removed.
    */
-  void RemoveMprSelectorTuple (const MprSelectorTuple& tuple);
+  void RemoveMprSelectorTuple(const MprSelectorTuple& tuple);
 
   /**
    * \brief Adds a topology tuple to the Topology Set.
    *
    * \param tuple The topology tuple to be added.
    */
-  void AddTopologyTuple (const TopologyTuple& tuple);
+  void AddTopologyTuple(const TopologyTuple& tuple);
 
   /**
    * \brief Removes a topology tuple to the Topology Set.
    *
    * \param tuple The topology tuple to be removed.
    */
-  void RemoveTopologyTuple (const TopologyTuple& tuple);
+  void RemoveTopologyTuple(const TopologyTuple& tuple);
 
   /**
    * \brief Adds an interface association tuple to the Interface Association Set.
    *
    * \param tuple The interface association tuple to be added.
    */
-  void AddIfaceAssocTuple (const IfaceAssocTuple& tuple);
+  void AddIfaceAssocTuple(const IfaceAssocTuple& tuple);
 
   /**
    * \brief Removed an interface association tuple to the Interface Association Set.
    *
    * \param tuple The interface association tuple to be removed.
    */
-  void RemoveIfaceAssocTuple (const IfaceAssocTuple& tuple);
+  void RemoveIfaceAssocTuple(const IfaceAssocTuple& tuple);
 
   /**
    * \brief Adds a host network association tuple to the Association Set.
    *
    * \param tuple The host network association tuple to be added.
    */
-  void AddAssociationTuple (const AssociationTuple& tuple);
+  void AddAssociationTuple(const AssociationTuple& tuple);
 
   /**
    * \brief Removes a host network association tuple to the Association Set.
    *
    * \param tuple The host network association tuple to be removed.
    */
-  void RemoveAssociationTuple (const AssociationTuple& tuple);
+  void RemoveAssociationTuple(const AssociationTuple& tuple);
 
   /**
    * \brief Processes a HELLO message following \RFC{3626} specification.
@@ -733,9 +731,9 @@ private:
    * \param receiverIface the address of the interface where the message was received from.
    * \param senderIface the address of the interface where the message was sent from.
    */
-  void ProcessHello (const olsr::MessageHeader& msg,
-                     const Ipv4Address& receiverIface,
-                     const Ipv4Address& senderIface);
+  void ProcessHello(const olsr::MessageHeader& msg,
+                    const Ipv4Address& receiverIface,
+                    const Ipv4Address& senderIface);
 
   /**
    * \brief Processes a TC message following \RFC{3626} specification.
@@ -747,7 +745,7 @@ private:
    * \param senderIface The address of the interface where the message was sent from.
    *
    */
-  void ProcessTc (const olsr::MessageHeader& msg, const Ipv4Address& senderIface);
+  void ProcessTc(const olsr::MessageHeader& msg, const Ipv4Address& senderIface);
 
   /**
    * \brief Processes a MID message following \RFC{3626} specification.
@@ -758,7 +756,7 @@ private:
    * \param msg the %OLSR message which contains the MID message.
    * \param senderIface the address of the interface where the message was sent from.
    */
-  void ProcessMid (const olsr::MessageHeader& msg, const Ipv4Address& senderIface);
+  void ProcessMid(const olsr::MessageHeader& msg, const Ipv4Address& senderIface);
 
   /**
    *
@@ -771,7 +769,7 @@ private:
    * \param senderIface the address of the interface where the message was sent from.
    *
    */
-  void ProcessHna (const olsr::MessageHeader& msg, const Ipv4Address& senderIface);
+  void ProcessHna(const olsr::MessageHeader& msg, const Ipv4Address& senderIface);
 
   /**
    * \brief Updates Link Set according to a new received HELLO message
@@ -781,10 +779,10 @@ private:
    * \param receiverIface The interface that received the message.
    * \param senderIface The sender interface.
    */
-  void LinkSensing (const olsr::MessageHeader& msg,
-                    const olsr::MessageHeader::Hello& hello,
-                    const Ipv4Address& receiverIface,
-                    const Ipv4Address& senderIface);
+  void LinkSensing(const olsr::MessageHeader& msg,
+                   const olsr::MessageHeader::Hello& hello,
+                   const Ipv4Address& receiverIface,
+                   const Ipv4Address& senderIface);
 
   /**
    * \brief Updates the Neighbor Set according to the information contained in
@@ -792,8 +790,7 @@ private:
    * \param msg The received message.
    * \param hello The received HELLO sub-message.
    */
-  void PopulateNeighborSet (const olsr::MessageHeader& msg,
-                            const olsr::MessageHeader::Hello& hello);
+  void PopulateNeighborSet(const olsr::MessageHeader& msg, const olsr::MessageHeader::Hello& hello);
 
   /**
    * \brief Updates the 2-hop Neighbor Set according to the information contained
@@ -801,8 +798,8 @@ private:
    * \param msg The received message.
    * \param hello The received HELLO sub-message.
    */
-  void PopulateTwoHopNeighborSet (const olsr::MessageHeader& msg,
-                                  const olsr::MessageHeader::Hello& hello);
+  void PopulateTwoHopNeighborSet(const olsr::MessageHeader& msg,
+                                 const olsr::MessageHeader::Hello& hello);
 
   /**
    * \brief Updates the MPR Selector Set according to the information contained in
@@ -810,17 +807,17 @@ private:
    * \param msg The received message.
    * \param hello The received HELLO sub-message.
    */
-  void PopulateMprSelectorSet (const olsr::MessageHeader& msg,
-                               const olsr::MessageHeader::Hello& hello);
+  void PopulateMprSelectorSet(const olsr::MessageHeader& msg,
+                              const olsr::MessageHeader::Hello& hello);
 
-  int Degree (const NeighborTuple& tuple);
+  int Degree(const NeighborTuple& tuple);
 
   /**
    *  Check that address is one of my interfaces.
    *  \param a the address to check.
    *  \return true if the address is own by the node.
    */
-  bool IsMyOwnAddress (const Ipv4Address& a) const;
+  bool IsMyOwnAddress(const Ipv4Address& a) const;
 
   Ipv4Address m_mainAddress; //!< the node main address.
 

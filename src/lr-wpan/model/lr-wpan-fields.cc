@@ -26,123 +26,109 @@
 namespace ns3
 {
 
-SuperframeField::SuperframeField ()
+SuperframeField::SuperframeField()
 {
-  SetBeaconOrder (15);
-  SetSuperframeOrder (15);
-  SetFinalCapSlot (0);
-  SetBattLifeExt (false);
-  SetPanCoor (false);
-  SetAssocPermit (false);
+  SetBeaconOrder(15);
+  SetSuperframeOrder(15);
+  SetFinalCapSlot(0);
+  SetBattLifeExt(false);
+  SetPanCoor(false);
+  SetAssocPermit(false);
 }
 
-void
-SuperframeField::SetSuperframe (uint16_t superFrmSpec)
+void SuperframeField::SetSuperframe(uint16_t superFrmSpec)
 {
-  m_sspecBcnOrder = (superFrmSpec) & (0x0F);         // Bits 0-3
-  m_sspecSprFrmOrder = (superFrmSpec >> 4) & (0x0F); // Bits 4-7
-  m_sspecFnlCapSlot = (superFrmSpec >> 8) & (0x0F);  // Bits 8-11
-  m_sspecBatLifeExt = (superFrmSpec >> 12) & (0x01); // Bit 12
-                                                     // Bit 13 (Reserved)
+  m_sspecBcnOrder = (superFrmSpec) & (0x0F);          // Bits 0-3
+  m_sspecSprFrmOrder = (superFrmSpec >> 4) & (0x0F);  // Bits 4-7
+  m_sspecFnlCapSlot = (superFrmSpec >> 8) & (0x0F);   // Bits 8-11
+  m_sspecBatLifeExt = (superFrmSpec >> 12) & (0x01);  // Bit 12
+                                                      // Bit 13 (Reserved)
   m_sspecPanCoor = (superFrmSpec >> 14) & (0x01);     // Bit 14
   m_sspecAssocPermit = (superFrmSpec >> 15) & (0x01); // Bit 15
 }
 
-void
-SuperframeField::SetBeaconOrder (uint8_t bcnOrder)
+void SuperframeField::SetBeaconOrder(uint8_t bcnOrder)
 {
   if (bcnOrder > 15)
-    {
-      std::cout << "SuperframeField Beacon Order value must be 15 or less\n";
-    }
+  {
+    std::cout << "SuperframeField Beacon Order value must be 15 or less\n";
+  }
   else
-    {
-      m_sspecBcnOrder = bcnOrder;
-    }
+  {
+    m_sspecBcnOrder = bcnOrder;
+  }
 }
 
-void
-SuperframeField::SetSuperframeOrder (uint8_t frmOrder)
+void SuperframeField::SetSuperframeOrder(uint8_t frmOrder)
 {
   if (frmOrder > 15)
-    {
-      std::cout << "SuperframeField Frame Order value must be 15 or less\n";
-    }
+  {
+    std::cout << "SuperframeField Frame Order value must be 15 or less\n";
+  }
   else
-    {
-      m_sspecSprFrmOrder = frmOrder;
-    }
+  {
+    m_sspecSprFrmOrder = frmOrder;
+  }
 }
 
-void
-SuperframeField::SetFinalCapSlot (uint8_t capSlot)
+void SuperframeField::SetFinalCapSlot(uint8_t capSlot)
 {
   if (capSlot > 15)
-    {
-      std::cout << "The final slot cannot greater than the slots in a CAP (15)\n";
-    }
+  {
+    std::cout << "The final slot cannot greater than the slots in a CAP (15)\n";
+  }
   else
-    {
-      m_sspecFnlCapSlot = capSlot;
-    }
+  {
+    m_sspecFnlCapSlot = capSlot;
+  }
 }
 
-void
-SuperframeField::SetBattLifeExt (bool battLifeExt)
+void SuperframeField::SetBattLifeExt(bool battLifeExt)
 {
   m_sspecBatLifeExt = battLifeExt;
 }
 
-void
-SuperframeField::SetPanCoor (bool panCoor)
+void SuperframeField::SetPanCoor(bool panCoor)
 {
   m_sspecPanCoor = panCoor;
 }
 
-void
-SuperframeField::SetAssocPermit (bool assocPermit)
+void SuperframeField::SetAssocPermit(bool assocPermit)
 {
   m_sspecAssocPermit = assocPermit;
 }
 
-uint8_t
-SuperframeField::GetBeaconOrder (void) const
+uint8_t SuperframeField::GetBeaconOrder(void) const
 {
   return m_sspecBcnOrder;
 }
 
-uint8_t
-SuperframeField::GetFrameOrder (void) const
+uint8_t SuperframeField::GetFrameOrder(void) const
 {
   return m_sspecSprFrmOrder;
 }
 
-uint8_t
-SuperframeField::GetFinalCapSlot (void) const
+uint8_t SuperframeField::GetFinalCapSlot(void) const
 {
   return m_sspecFnlCapSlot;
 }
 
-bool
-SuperframeField::IsBattLifeExt (void) const
+bool SuperframeField::IsBattLifeExt(void) const
 {
   return m_sspecBatLifeExt;
 }
 
-bool
-SuperframeField::IsPanCoor (void) const
+bool SuperframeField::IsPanCoor(void) const
 {
   return m_sspecPanCoor;
 }
 
-bool
-SuperframeField::IsAssocPermit (void) const
+bool SuperframeField::IsAssocPermit(void) const
 {
   return m_sspecAssocPermit;
 }
 
-uint16_t
-SuperframeField::GetSuperframe (void) const
+uint16_t SuperframeField::GetSuperframe(void) const
 {
   uint16_t superframe;
 
@@ -157,37 +143,33 @@ SuperframeField::GetSuperframe (void) const
   return superframe;
 }
 
-uint32_t
-SuperframeField::GetSerializedSize (void) const
+uint32_t SuperframeField::GetSerializedSize(void) const
 {
   return 2; // 2 Octets (superframeSpec)
 }
 
-Buffer::Iterator
-SuperframeField::Serialize (Buffer::Iterator i) const
+Buffer::Iterator SuperframeField::Serialize(Buffer::Iterator i) const
 {
-  i.WriteHtolsbU16 (GetSuperframe ());
+  i.WriteHtolsbU16(GetSuperframe());
   return i;
 }
 
-Buffer::Iterator
-SuperframeField::Deserialize (Buffer::Iterator i)
+Buffer::Iterator SuperframeField::Deserialize(Buffer::Iterator i)
 {
-  uint16_t superframe = i.ReadLsbtohU16 ();
-  SetSuperframe (superframe);
+  uint16_t superframe = i.ReadLsbtohU16();
+  SetSuperframe(superframe);
 
   return i;
 }
 
-std::ostream&
-operator<< (std::ostream& os, const SuperframeField& superframeField)
+std::ostream& operator<<(std::ostream& os, const SuperframeField& superframeField)
 {
-  os << " Beacon Order = " << uint32_t (superframeField.GetBeaconOrder ())
-     << ", Frame Order = " << uint32_t (superframeField.GetFrameOrder ())
-     << ", Final CAP slot = " << uint32_t (superframeField.GetFinalCapSlot ())
-     << ", Battery Life Ext = " << bool (superframeField.IsBattLifeExt ())
-     << ", PAN Coordinator = " << bool (superframeField.IsPanCoor ())
-     << ", Association Permit = " << bool (superframeField.IsAssocPermit ());
+  os << " Beacon Order = " << uint32_t(superframeField.GetBeaconOrder())
+     << ", Frame Order = " << uint32_t(superframeField.GetFrameOrder())
+     << ", Final CAP slot = " << uint32_t(superframeField.GetFinalCapSlot())
+     << ", Battery Life Ext = " << bool(superframeField.IsBattLifeExt())
+     << ", PAN Coordinator = " << bool(superframeField.IsPanCoor())
+     << ", Association Permit = " << bool(superframeField.IsAssocPermit());
   return os;
 }
 
@@ -195,7 +177,7 @@ operator<< (std::ostream& os, const SuperframeField& superframeField)
  *         Guaranteed Time Slots (GTS) Fields
  ***********************************************************/
 
-GtsFields::GtsFields ()
+GtsFields::GtsFields()
 {
   // GTS Specification Field
   m_gtsSpecDescCount = 0;
@@ -204,8 +186,7 @@ GtsFields::GtsFields ()
   m_gtsDirMask = 0;
 }
 
-uint8_t
-GtsFields::GetGtsSpecField (void) const
+uint8_t GtsFields::GetGtsSpecField(void) const
 {
   uint8_t gtsSpecField;
 
@@ -216,8 +197,7 @@ GtsFields::GetGtsSpecField (void) const
   return gtsSpecField;
 }
 
-uint8_t
-GtsFields::GetGtsDirectionField (void) const
+uint8_t GtsFields::GetGtsDirectionField(void) const
 {
   uint8_t gtsDirectionField;
 
@@ -226,94 +206,87 @@ GtsFields::GetGtsDirectionField (void) const
   return gtsDirectionField;
 }
 
-void
-GtsFields::SetGtsSpecField (uint8_t gtsSpec)
+void GtsFields::SetGtsSpecField(uint8_t gtsSpec)
 {
   m_gtsSpecDescCount = (gtsSpec) & (0x07);   // Bits 0-2
                                              // Bits 3-6 (Reserved)
   m_gtsSpecPermit = (gtsSpec >> 7) & (0x01); // Bit 7
 }
 
-void
-GtsFields::SetGtsDirectionField (uint8_t gtsDir)
+void GtsFields::SetGtsDirectionField(uint8_t gtsDir)
 {
   m_gtsDirMask = (gtsDir) & (0x7F); // Bits 0-6
                                     // Bit 7 (Reserved)
 }
 
-bool
-GtsFields::GetGtsPermit (void) const
+bool GtsFields::GetGtsPermit(void) const
 {
   return m_gtsSpecPermit;
 }
 
-uint32_t
-GtsFields::GetSerializedSize (void) const
+uint32_t GtsFields::GetSerializedSize(void) const
 {
   uint32_t size;
 
   size = 1; // 1 octet  GTS Specification Field
   if (m_gtsSpecDescCount > 0)
-    {
-      size += 1;                        // 1 octet GTS Direction Field
-      size += (m_gtsSpecDescCount * 3); // 3 octets per GTS descriptor
-    }
+  {
+    size += 1;                        // 1 octet GTS Direction Field
+    size += (m_gtsSpecDescCount * 3); // 3 octets per GTS descriptor
+  }
 
   return size;
 }
 
-Buffer::Iterator
-GtsFields::Serialize (Buffer::Iterator i) const
+Buffer::Iterator GtsFields::Serialize(Buffer::Iterator i) const
 {
-  i.WriteU8 (GetGtsSpecField ());
+  i.WriteU8(GetGtsSpecField());
 
   if (m_gtsSpecDescCount > 0)
+  {
+    uint8_t gtsDescStartAndLenght;
+    i.WriteU8(GetGtsDirectionField());
+
+    for (int j = 0; j < m_gtsSpecDescCount; j++)
     {
-      uint8_t gtsDescStartAndLenght;
-      i.WriteU8 (GetGtsDirectionField ());
+      WriteTo(i, m_gtsList[j].m_gtsDescDevShortAddr);
 
-      for (int j = 0; j < m_gtsSpecDescCount; j++)
-        {
-          WriteTo (i, m_gtsList[j].m_gtsDescDevShortAddr);
+      gtsDescStartAndLenght = m_gtsList[j].m_gtsDescStartSlot & (0x0F);
+      gtsDescStartAndLenght = (m_gtsList[j].m_gtsDescLength << 4) & (0x0F);
 
-          gtsDescStartAndLenght = m_gtsList[j].m_gtsDescStartSlot & (0x0F);
-          gtsDescStartAndLenght = (m_gtsList[j].m_gtsDescLength << 4) & (0x0F);
-
-          i.WriteU8 (gtsDescStartAndLenght);
-        }
+      i.WriteU8(gtsDescStartAndLenght);
     }
+  }
   return i;
 }
 
-Buffer::Iterator
-GtsFields::Deserialize (Buffer::Iterator i)
+Buffer::Iterator GtsFields::Deserialize(Buffer::Iterator i)
 {
-  uint8_t gtsSpecField = i.ReadU8 ();
-  SetGtsSpecField (gtsSpecField);
+  uint8_t gtsSpecField = i.ReadU8();
+  SetGtsSpecField(gtsSpecField);
 
   if (m_gtsSpecDescCount > 0)
+  {
+    uint8_t gtsDirectionField = i.ReadU8();
+    SetGtsDirectionField(gtsDirectionField);
+
+    uint8_t gtsDescStartAndLenght;
+    for (int j = 0; j < m_gtsSpecDescCount; j++)
     {
-      uint8_t gtsDirectionField = i.ReadU8 ();
-      SetGtsDirectionField (gtsDirectionField);
+      ReadFrom(i, m_gtsList[j].m_gtsDescDevShortAddr);
 
-      uint8_t gtsDescStartAndLenght;
-      for (int j = 0; j < m_gtsSpecDescCount; j++)
-        {
-          ReadFrom (i, m_gtsList[j].m_gtsDescDevShortAddr);
-
-          gtsDescStartAndLenght = i.ReadU8 ();
-          m_gtsList[j].m_gtsDescStartSlot = (gtsDescStartAndLenght) & (0x0F);
-          m_gtsList[j].m_gtsDescLength = (gtsDescStartAndLenght >> 4) & (0x0F);
-        }
+      gtsDescStartAndLenght = i.ReadU8();
+      m_gtsList[j].m_gtsDescStartSlot = (gtsDescStartAndLenght) & (0x0F);
+      m_gtsList[j].m_gtsDescLength = (gtsDescStartAndLenght >> 4) & (0x0F);
     }
+  }
   return i;
 }
 
-std::ostream&
-operator<< (std::ostream& os, const GtsFields& gtsFields)
+std::ostream& operator<<(std::ostream& os, const GtsFields& gtsFields)
 {
-  os << " GTS specification = " << uint32_t (gtsFields.GetGtsSpecField ())
-     << ", GTS direction = " << uint32_t (gtsFields.GetGtsDirectionField ());
+  os << " GTS specification = " << uint32_t(gtsFields.GetGtsSpecField())
+     << ", GTS direction = " << uint32_t(gtsFields.GetGtsDirectionField());
   return os;
 }
 
@@ -321,26 +294,23 @@ operator<< (std::ostream& os, const GtsFields& gtsFields)
  *              Pending Address Fields
  ***********************************************************/
 
-PendingAddrFields::PendingAddrFields ()
+PendingAddrFields::PendingAddrFields()
 {
   m_pndAddrSpecNumShortAddr = 0;
   m_pndAddrSpecNumExtAddr = 0;
 }
 
-uint8_t
-PendingAddrFields::GetNumShortAddr (void) const
+uint8_t PendingAddrFields::GetNumShortAddr(void) const
 {
   return m_pndAddrSpecNumShortAddr;
 }
 
-uint8_t
-PendingAddrFields::GetNumExtAddr (void) const
+uint8_t PendingAddrFields::GetNumExtAddr(void) const
 {
   return m_pndAddrSpecNumExtAddr;
 }
 
-uint8_t
-PendingAddrFields::GetPndAddrSpecField (void) const
+uint8_t PendingAddrFields::GetPndAddrSpecField(void) const
 {
   uint8_t pndAddrSpecField;
 
@@ -352,68 +322,63 @@ PendingAddrFields::GetPndAddrSpecField (void) const
   return pndAddrSpecField;
 }
 
-void
-PendingAddrFields::AddAddress (Mac16Address shortAddr)
+void PendingAddrFields::AddAddress(Mac16Address shortAddr)
 {
   uint8_t totalPendAddr = m_pndAddrSpecNumShortAddr + m_pndAddrSpecNumExtAddr;
 
   if (totalPendAddr == 7)
-    {
-      return;
-    }
+  {
+    return;
+  }
   else
-    {
-      m_shortAddrList[m_pndAddrSpecNumShortAddr] = shortAddr;
-      m_pndAddrSpecNumShortAddr++;
-    }
+  {
+    m_shortAddrList[m_pndAddrSpecNumShortAddr] = shortAddr;
+    m_pndAddrSpecNumShortAddr++;
+  }
 }
 
-void
-PendingAddrFields::AddAddress (Mac64Address extAddr)
+void PendingAddrFields::AddAddress(Mac64Address extAddr)
 {
   uint8_t totalPendAddr = m_pndAddrSpecNumShortAddr + m_pndAddrSpecNumExtAddr;
 
   if (totalPendAddr == 7)
-    {
-      return;
-    }
+  {
+    return;
+  }
   else
-    {
-      m_extAddrList[m_pndAddrSpecNumExtAddr] = extAddr;
-      m_pndAddrSpecNumExtAddr++;
-    }
+  {
+    m_extAddrList[m_pndAddrSpecNumExtAddr] = extAddr;
+    m_pndAddrSpecNumExtAddr++;
+  }
 }
 
-bool
-PendingAddrFields::SearchAddress (Mac16Address shortAddr)
+bool PendingAddrFields::SearchAddress(Mac16Address shortAddr)
 {
   for (int j = 0; j <= m_pndAddrSpecNumShortAddr; j++)
+  {
+    if (shortAddr == m_shortAddrList[j])
     {
-      if (shortAddr == m_shortAddrList[j])
-        {
-          return true;
-        }
+      return true;
     }
+  }
 
   return false;
 }
 
-bool
-PendingAddrFields::SearchAddress (Mac64Address extAddr)
+bool PendingAddrFields::SearchAddress(Mac64Address extAddr)
 {
   for (int j = 0; j <= m_pndAddrSpecNumExtAddr; j++)
+  {
+    if (extAddr == m_extAddrList[j])
     {
-      if (extAddr == m_extAddrList[j])
-        {
-          return true;
-        }
+      return true;
     }
+  }
 
   return false;
 }
 
-void
-PendingAddrFields::SetPndAddrSpecField (uint8_t pndAddrSpecField)
+void PendingAddrFields::SetPndAddrSpecField(uint8_t pndAddrSpecField)
 {
   m_pndAddrSpecNumShortAddr = (pndAddrSpecField) & (0x07);    // Bit 0-2
                                                               // Bit 3
@@ -421,8 +386,7 @@ PendingAddrFields::SetPndAddrSpecField (uint8_t pndAddrSpecField)
                                                               // Bit 7
 }
 
-uint32_t
-PendingAddrFields::GetSerializedSize (void) const
+uint32_t PendingAddrFields::GetSerializedSize(void) const
 {
   uint32_t size;
 
@@ -433,49 +397,46 @@ PendingAddrFields::GetSerializedSize (void) const
   return size;
 }
 
-Buffer::Iterator
-PendingAddrFields::Serialize (Buffer::Iterator i) const
+Buffer::Iterator PendingAddrFields::Serialize(Buffer::Iterator i) const
 {
-  i.WriteU8 (GetPndAddrSpecField ());
+  i.WriteU8(GetPndAddrSpecField());
 
   for (int j = 0; j < m_pndAddrSpecNumShortAddr; j++)
-    {
-      WriteTo (i, m_shortAddrList[j]);
-    }
+  {
+    WriteTo(i, m_shortAddrList[j]);
+  }
 
   for (int k = 0; k < m_pndAddrSpecNumExtAddr; k++)
-    {
-      WriteTo (i, m_extAddrList[k]);
-    }
+  {
+    WriteTo(i, m_extAddrList[k]);
+  }
 
   return i;
 }
 
-Buffer::Iterator
-PendingAddrFields::Deserialize (Buffer::Iterator i)
+Buffer::Iterator PendingAddrFields::Deserialize(Buffer::Iterator i)
 {
-  uint8_t pndAddrSpecField = i.ReadU8 ();
+  uint8_t pndAddrSpecField = i.ReadU8();
 
-  SetPndAddrSpecField (pndAddrSpecField);
+  SetPndAddrSpecField(pndAddrSpecField);
 
   for (int j = 0; j < m_pndAddrSpecNumShortAddr; j++)
-    {
-      ReadFrom (i, m_shortAddrList[j]);
-    }
+  {
+    ReadFrom(i, m_shortAddrList[j]);
+  }
 
   for (int k = 0; k < m_pndAddrSpecNumExtAddr; k++)
-    {
-      ReadFrom (i, m_extAddrList[k]);
-    }
+  {
+    ReadFrom(i, m_extAddrList[k]);
+  }
 
   return i;
 }
 
-std::ostream&
-operator<< (std::ostream& os, const PendingAddrFields& pendingAddrFields)
+std::ostream& operator<<(std::ostream& os, const PendingAddrFields& pendingAddrFields)
 {
-  os << " Num. Short Addr = " << uint32_t (pendingAddrFields.GetNumShortAddr ())
-     << ", Num. Ext   Addr = " << uint32_t (pendingAddrFields.GetNumExtAddr ());
+  os << " Num. Short Addr = " << uint32_t(pendingAddrFields.GetNumShortAddr())
+     << ", Num. Ext   Addr = " << uint32_t(pendingAddrFields.GetNumExtAddr());
   return os;
 }
 
@@ -483,7 +444,7 @@ operator<< (std::ostream& os, const PendingAddrFields& pendingAddrFields)
  *              Capability Information Field
  ***********************************************************/
 
-CapabilityField::CapabilityField ()
+CapabilityField::CapabilityField()
 {
   m_deviceType = true;
   m_powerSource = false;
@@ -492,14 +453,12 @@ CapabilityField::CapabilityField ()
   m_allocAddr = true;
 }
 
-uint32_t
-CapabilityField::GetSerializedSize (void) const
+uint32_t CapabilityField::GetSerializedSize(void) const
 {
   return 1;
 }
 
-Buffer::Iterator
-CapabilityField::Serialize (Buffer::Iterator i) const
+Buffer::Iterator CapabilityField::Serialize(Buffer::Iterator i) const
 {
   uint8_t capability;
 
@@ -510,14 +469,13 @@ CapabilityField::Serialize (Buffer::Iterator i) const
                                                            //!< Bit 4-5 (reserved)
   capability |= (m_securityCap << 6) & (0x01 << 6);        //!< Bit 6
   capability |= (m_allocAddr << 7) & (0x01 << 7);          //!< Bit 7
-  i.WriteU8 (capability);
+  i.WriteU8(capability);
   return i;
 }
 
-Buffer::Iterator
-CapabilityField::Deserialize (Buffer::Iterator i)
+Buffer::Iterator CapabilityField::Deserialize(Buffer::Iterator i)
 {
-  uint8_t capability = i.ReadU8 ();
+  uint8_t capability = i.ReadU8();
   //!< Bit 0 (reserved)
   m_deviceType = (capability >> 1) & (0x01);         //!< Bit 1
   m_powerSource = (capability >> 2) & (0x01);        //!< Bit 2
@@ -529,62 +487,52 @@ CapabilityField::Deserialize (Buffer::Iterator i)
   return i;
 }
 
-bool
-CapabilityField::IsDeviceTypeFfd (void) const
+bool CapabilityField::IsDeviceTypeFfd(void) const
 {
   return m_deviceType;
 }
 
-bool
-CapabilityField::IsPowSrcAvailable (void) const
+bool CapabilityField::IsPowSrcAvailable(void) const
 {
   return m_powerSource;
 }
 
-bool
-CapabilityField::IsReceiverOnWhenIdle (void) const
+bool CapabilityField::IsReceiverOnWhenIdle(void) const
 {
   return m_receiverOnWhenIdle;
 }
 
-bool
-CapabilityField::IsSecurityCapability (void) const
+bool CapabilityField::IsSecurityCapability(void) const
 {
   return m_securityCap;
 }
 
-bool
-CapabilityField::IsShortAddrAllocOn (void) const
+bool CapabilityField::IsShortAddrAllocOn(void) const
 {
   return m_allocAddr;
 }
 
-void
-CapabilityField::SetFfdDevice (bool devType)
+void CapabilityField::SetFfdDevice(bool devType)
 {
   m_deviceType = devType;
 }
 
-void
-CapabilityField::SetPowSrcAvailable (bool pow)
+void CapabilityField::SetPowSrcAvailable(bool pow)
 {
   m_powerSource = pow;
 }
 
-void
-CapabilityField::SetRxOnWhenIdle (bool rxIdle)
+void CapabilityField::SetRxOnWhenIdle(bool rxIdle)
 {
   m_receiverOnWhenIdle = rxIdle;
 }
 
-void
-CapabilityField::SetSecurityCap (bool sec)
+void CapabilityField::SetSecurityCap(bool sec)
 {
   m_securityCap = sec;
 }
 
-void
-CapabilityField::SetShortAddrAllocOn (bool addrAlloc)
+void CapabilityField::SetShortAddrAllocOn(bool addrAlloc)
 {
   m_allocAddr = addrAlloc;
 }
@@ -597,14 +545,13 @@ CapabilityField::SetShortAddrAllocOn (bool addrAlloc)
  *
  * \returns output stream
  */
-std::ostream&
-operator<< (std::ostream& os, const CapabilityField& capabilityField)
+std::ostream& operator<<(std::ostream& os, const CapabilityField& capabilityField)
 {
-  os << " FFD device capable = " << bool (capabilityField.IsDeviceTypeFfd ())
-     << ", Alternate Power Current Available  = " << bool (capabilityField.IsPowSrcAvailable ())
-     << ", Receiver On When Idle  = " << bool (capabilityField.IsReceiverOnWhenIdle ())
-     << ", Security Capable  = " << bool (capabilityField.IsSecurityCapability ())
-     << ", Coordinator Allocate Short Address  = " << bool (capabilityField.IsShortAddrAllocOn ());
+  os << " FFD device capable = " << bool(capabilityField.IsDeviceTypeFfd())
+     << ", Alternate Power Current Available  = " << bool(capabilityField.IsPowSrcAvailable())
+     << ", Receiver On When Idle  = " << bool(capabilityField.IsReceiverOnWhenIdle())
+     << ", Security Capable  = " << bool(capabilityField.IsSecurityCapability())
+     << ", Coordinator Allocate Short Address  = " << bool(capabilityField.IsShortAddrAllocOn());
   return os;
 }
 

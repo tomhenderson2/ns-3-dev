@@ -43,7 +43,7 @@ public:
    * Create a channel helper without any parameter set. The user must set
    * them all to be able to call Create later.
    */
-  YansWifiChannelHelper ();
+  YansWifiChannelHelper();
 
   /**
    * Create a channel helper in a default working state. By default, we create
@@ -52,7 +52,7 @@ public:
    * at reference distance of 1m.
    * \returns YansWifiChannelHelper
    */
-  static YansWifiChannelHelper Default (void);
+  static YansWifiChannelHelper Default(void);
 
   /**
    * \param name the name of the model to add
@@ -82,23 +82,23 @@ public:
    * are therefore not commutative. The final receive power (excluding receiver
    * gains) are calculated in the order the models are added.
    */
-  void AddPropagationLoss (std::string name,
-                           std::string n0 = "",
-                           const AttributeValue& v0 = EmptyAttributeValue (),
-                           std::string n1 = "",
-                           const AttributeValue& v1 = EmptyAttributeValue (),
-                           std::string n2 = "",
-                           const AttributeValue& v2 = EmptyAttributeValue (),
-                           std::string n3 = "",
-                           const AttributeValue& v3 = EmptyAttributeValue (),
-                           std::string n4 = "",
-                           const AttributeValue& v4 = EmptyAttributeValue (),
-                           std::string n5 = "",
-                           const AttributeValue& v5 = EmptyAttributeValue (),
-                           std::string n6 = "",
-                           const AttributeValue& v6 = EmptyAttributeValue (),
-                           std::string n7 = "",
-                           const AttributeValue& v7 = EmptyAttributeValue ());
+  void AddPropagationLoss(std::string name,
+                          std::string n0 = "",
+                          const AttributeValue& v0 = EmptyAttributeValue(),
+                          std::string n1 = "",
+                          const AttributeValue& v1 = EmptyAttributeValue(),
+                          std::string n2 = "",
+                          const AttributeValue& v2 = EmptyAttributeValue(),
+                          std::string n3 = "",
+                          const AttributeValue& v3 = EmptyAttributeValue(),
+                          std::string n4 = "",
+                          const AttributeValue& v4 = EmptyAttributeValue(),
+                          std::string n5 = "",
+                          const AttributeValue& v5 = EmptyAttributeValue(),
+                          std::string n6 = "",
+                          const AttributeValue& v6 = EmptyAttributeValue(),
+                          std::string n7 = "",
+                          const AttributeValue& v7 = EmptyAttributeValue());
   /**
    * \param name the name of the model to set
    * \param n0 the name of the attribute to set
@@ -120,30 +120,30 @@ public:
    *
    * Configure a propagation delay for this channel.
    */
-  void SetPropagationDelay (std::string name,
-                            std::string n0 = "",
-                            const AttributeValue& v0 = EmptyAttributeValue (),
-                            std::string n1 = "",
-                            const AttributeValue& v1 = EmptyAttributeValue (),
-                            std::string n2 = "",
-                            const AttributeValue& v2 = EmptyAttributeValue (),
-                            std::string n3 = "",
-                            const AttributeValue& v3 = EmptyAttributeValue (),
-                            std::string n4 = "",
-                            const AttributeValue& v4 = EmptyAttributeValue (),
-                            std::string n5 = "",
-                            const AttributeValue& v5 = EmptyAttributeValue (),
-                            std::string n6 = "",
-                            const AttributeValue& v6 = EmptyAttributeValue (),
-                            std::string n7 = "",
-                            const AttributeValue& v7 = EmptyAttributeValue ());
+  void SetPropagationDelay(std::string name,
+                           std::string n0 = "",
+                           const AttributeValue& v0 = EmptyAttributeValue(),
+                           std::string n1 = "",
+                           const AttributeValue& v1 = EmptyAttributeValue(),
+                           std::string n2 = "",
+                           const AttributeValue& v2 = EmptyAttributeValue(),
+                           std::string n3 = "",
+                           const AttributeValue& v3 = EmptyAttributeValue(),
+                           std::string n4 = "",
+                           const AttributeValue& v4 = EmptyAttributeValue(),
+                           std::string n5 = "",
+                           const AttributeValue& v5 = EmptyAttributeValue(),
+                           std::string n6 = "",
+                           const AttributeValue& v6 = EmptyAttributeValue(),
+                           std::string n7 = "",
+                           const AttributeValue& v7 = EmptyAttributeValue());
 
   /**
    * \returns a new channel
    *
    * Create a channel based on the configuration parameters set previously.
    */
-  Ptr<YansWifiChannel> Create (void) const;
+  Ptr<YansWifiChannel> Create(void) const;
 
   /**
    * Assign a fixed random variable stream number to the random variables
@@ -157,7 +157,7 @@ public:
    *
    * \return the number of stream indices assigned by this helper
    */
-  int64_t AssignStreams (Ptr<YansWifiChannel> c, int64_t stream);
+  int64_t AssignStreams(Ptr<YansWifiChannel> c, int64_t stream);
 
 private:
   std::vector<ObjectFactory> m_propagationLoss; ///< vector of propagation loss models
@@ -181,20 +181,20 @@ public:
   /**
    * Create a PHY helper.
    */
-  YansWifiPhyHelper ();
+  YansWifiPhyHelper();
 
   /**
    * \param channel the channel to associate to this helper
    *
    * Every PHY created by a call to Install is associated to this channel.
    */
-  void SetChannel (Ptr<YansWifiChannel> channel);
+  void SetChannel(Ptr<YansWifiChannel> channel);
   /**
    * \param channelName The name of the channel to associate to this helper
    *
    * Every PHY created by a call to Install is associated to this channel.
    */
-  void SetChannel (std::string channelName);
+  void SetChannel(std::string channelName);
 
 private:
   /**
@@ -204,7 +204,7 @@ private:
    *
    * This method implements the pure virtual method defined in \ref ns3::WifiPhyHelper.
    */
-  std::vector<Ptr<WifiPhy>> Create (Ptr<Node> node, Ptr<WifiNetDevice> device) const override;
+  std::vector<Ptr<WifiPhy>> Create(Ptr<Node> node, Ptr<WifiNetDevice> device) const override;
 
   Ptr<YansWifiChannel> m_channel; ///< YANS wifi channel
 };

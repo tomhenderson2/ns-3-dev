@@ -27,31 +27,27 @@
 namespace ns3
 {
 
-NS_LOG_COMPONENT_DEFINE ("MeshL2RoutingProtocol");
+NS_LOG_COMPONENT_DEFINE("MeshL2RoutingProtocol");
 
-NS_OBJECT_ENSURE_REGISTERED (MeshL2RoutingProtocol);
+NS_OBJECT_ENSURE_REGISTERED(MeshL2RoutingProtocol);
 
-TypeId
-MeshL2RoutingProtocol::GetTypeId (void)
+TypeId MeshL2RoutingProtocol::GetTypeId(void)
 {
-  static TypeId tid
-      = TypeId ("ns3::MeshL2RoutingProtocol").SetParent<Object> ().SetGroupName ("Mesh");
+  static TypeId tid = TypeId("ns3::MeshL2RoutingProtocol").SetParent<Object>().SetGroupName("Mesh");
   return tid;
 }
 
-MeshL2RoutingProtocol::~MeshL2RoutingProtocol ()
+MeshL2RoutingProtocol::~MeshL2RoutingProtocol()
 {
   m_mp = 0;
 }
 
-void
-MeshL2RoutingProtocol::SetMeshPoint (Ptr<MeshPointDevice> mp)
+void MeshL2RoutingProtocol::SetMeshPoint(Ptr<MeshPointDevice> mp)
 {
   m_mp = mp;
 }
 
-Ptr<MeshPointDevice>
-MeshL2RoutingProtocol::GetMeshPoint () const
+Ptr<MeshPointDevice> MeshL2RoutingProtocol::GetMeshPoint() const
 {
   return m_mp;
 }

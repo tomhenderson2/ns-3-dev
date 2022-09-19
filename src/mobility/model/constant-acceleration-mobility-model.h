@@ -38,24 +38,24 @@ public:
    * Register this type with the TypeId system.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
   /**
    * Create position located at coordinates (0,0,0) with
    * speed (0,0,0).
    */
-  ConstantAccelerationMobilityModel ();
-  virtual ~ConstantAccelerationMobilityModel ();
+  ConstantAccelerationMobilityModel();
+  virtual ~ConstantAccelerationMobilityModel();
   /**
    * Set the model's velocity and acceleration
    * \param velocity the velocity (m/s)
    * \param acceleration the acceleration (m/s^2)
    */
-  void SetVelocityAndAcceleration (const Vector& velocity, const Vector& acceleration);
+  void SetVelocityAndAcceleration(const Vector& velocity, const Vector& acceleration);
 
 private:
-  virtual Vector DoGetPosition (void) const;
-  virtual void DoSetPosition (const Vector& position);
-  virtual Vector DoGetVelocity (void) const;
+  virtual Vector DoGetPosition(void) const;
+  virtual void DoSetPosition(const Vector& position);
+  virtual Vector DoGetVelocity(void) const;
 
   Time m_baseTime;       //!< the base time
   Vector m_basePosition; //!< the base position

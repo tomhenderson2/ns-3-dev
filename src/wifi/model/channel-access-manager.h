@@ -57,33 +57,33 @@ class FrameExchangeManager;
 class ChannelAccessManager : public Object
 {
 public:
-  ChannelAccessManager ();
-  virtual ~ChannelAccessManager ();
+  ChannelAccessManager();
+  virtual ~ChannelAccessManager();
 
   /**
    * Set up listener for PHY events.
    *
    * \param phy the WifiPhy to listen to
    */
-  void SetupPhyListener (Ptr<WifiPhy> phy);
+  void SetupPhyListener(Ptr<WifiPhy> phy);
   /**
    * Remove current registered listener for PHY events.
    *
    * \param phy the WifiPhy to listen to
    */
-  void RemovePhyListener (Ptr<WifiPhy> phy);
+  void RemovePhyListener(Ptr<WifiPhy> phy);
   /**
    * Set the ID of the link this Channel Access Manager is associated with.
    *
    * \param linkId the ID of the link this Channel Access Manager is associated with
    */
-  void SetLinkId (uint8_t linkId);
+  void SetLinkId(uint8_t linkId);
   /**
    * Set up the Frame Exchange Manager.
    *
    * \param feManager the Frame Exchange Manager
    */
-  void SetupFrameExchangeManager (Ptr<FrameExchangeManager> feManager);
+  void SetupFrameExchangeManager(Ptr<FrameExchangeManager> feManager);
 
   /**
    * \param txop a new Txop.
@@ -95,7 +95,7 @@ public:
    * has the highest priority, the second Txop added, has the second
    * highest priority, etc.
    */
-  void Add (Ptr<Txop> txop);
+  void Add(Ptr<Txop> txop);
 
   /**
    * Determine if a new backoff needs to be generated when a packet is queued
@@ -104,7 +104,7 @@ public:
    * \param txop the Txop requesting to generate a backoff
    * \return true if backoff needs to be generated, false otherwise
    */
-  bool NeedBackoffUponAccess (Ptr<Txop> txop);
+  bool NeedBackoffUponAccess(Ptr<Txop> txop);
 
   /**
    * \param txop a Txop
@@ -114,7 +114,7 @@ public:
    * timer and, invoking FrameExchangeManager::StartTransmission when the access
    * is granted if it ever gets granted.
    */
-  void RequestAccess (Ptr<Txop> txop);
+  void RequestAccess(Ptr<Txop> txop);
 
   /**
    * Access will never be granted to the medium _before_
@@ -124,7 +124,7 @@ public:
    *
    * \returns the absolute time at which access could start to be granted
    */
-  Time GetAccessGrantStart (bool ignoreNav = false) const;
+  Time GetAccessGrantStart(bool ignoreNav = false) const;
 
   /**
    * \param qosTxop a QosTxop that needs to be disabled
@@ -135,7 +135,7 @@ public:
    * After this period, the EDCA will start normal operations again by resuming
    * the backoff timer.
    */
-  void DisableEdcaFor (Ptr<Txop> qosTxop, Time duration);
+  void DisableEdcaFor(Ptr<Txop> qosTxop, Time duration);
 
   /**
    * Return the width of the largest primary channel that has been idle for the
@@ -148,7 +148,7 @@ public:
    *         given time interval before the given time, if any primary channel has
    *         been idle, or zero, otherwise
    */
-  uint16_t GetLargestIdlePrimaryChannel (Time interval, Time end);
+  uint16_t GetLargestIdlePrimaryChannel(Time interval, Time end);
 
   /**
    * \param duration expected duration of reception
@@ -156,17 +156,17 @@ public:
    * Notify the Txop that a packet reception started
    * for the expected duration.
    */
-  void NotifyRxStartNow (Time duration);
+  void NotifyRxStartNow(Time duration);
   /**
    * Notify the Txop that a packet reception was just
    * completed successfully.
    */
-  void NotifyRxEndOkNow (void);
+  void NotifyRxEndOkNow(void);
   /**
    * Notify the Txop that a packet reception was just
    * completed unsuccessfully.
    */
-  void NotifyRxEndErrorNow (void);
+  void NotifyRxEndErrorNow(void);
   /**
    * \param duration expected duration of transmission
    *
@@ -174,7 +174,7 @@ public:
    * just started and is expected to last for the specified
    * duration.
    */
-  void NotifyTxStartNow (Time duration);
+  void NotifyTxStartNow(Time duration);
   /**
    * \param duration expected duration of CCA busy period
    * \param channelType the channel type for which the CCA busy state is reported.
@@ -185,9 +185,9 @@ public:
    *
    * Notify the Txop that a CCA busy period has just started.
    */
-  void NotifyCcaBusyStartNow (Time duration,
-                              WifiChannelListType channelType,
-                              const std::vector<Time>& per20MhzDurations);
+  void NotifyCcaBusyStartNow(Time duration,
+                             WifiChannelListType channelType,
+                             const std::vector<Time>& per20MhzDurations);
   /**
    * \param duration expected duration of channel switching period
    *
@@ -195,55 +195,55 @@ public:
    * During switching state, new packets can be enqueued in Txop/QosTxop
    * but they won't access to the medium until the end of the channel switching.
    */
-  void NotifySwitchingStartNow (Time duration);
+  void NotifySwitchingStartNow(Time duration);
   /**
    * Notify the Txop that the device has been put in sleep mode.
    */
-  void NotifySleepNow (void);
+  void NotifySleepNow(void);
   /**
    * Notify the Txop that the device has been put in off mode.
    */
-  void NotifyOffNow (void);
+  void NotifyOffNow(void);
   /**
    * Notify the Txop that the device has been resumed from sleep mode.
    */
-  void NotifyWakeupNow (void);
+  void NotifyWakeupNow(void);
   /**
    * Notify the Txop that the device has been resumed from off mode.
    */
-  void NotifyOnNow (void);
+  void NotifyOnNow(void);
   /**
    * \param duration the value of the received NAV.
    *
    * Called at end of RX
    */
-  void NotifyNavResetNow (Time duration);
+  void NotifyNavResetNow(Time duration);
   /**
    * \param duration the value of the received NAV.
    *
    * Called at end of RX
    */
-  void NotifyNavStartNow (Time duration);
+  void NotifyNavStartNow(Time duration);
   /**
    * Notify that ack timer has started for the given duration.
    *
    * \param duration the duration of the timer
    */
-  void NotifyAckTimeoutStartNow (Time duration);
+  void NotifyAckTimeoutStartNow(Time duration);
   /**
    * Notify that ack timer has reset.
    */
-  void NotifyAckTimeoutResetNow (void);
+  void NotifyAckTimeoutResetNow(void);
   /**
    * Notify that CTS timer has started for the given duration.
    *
    * \param duration the duration of the timer
    */
-  void NotifyCtsTimeoutStartNow (Time duration);
+  void NotifyCtsTimeoutStartNow(Time duration);
   /**
    * Notify that CTS timer has reset.
    */
-  void NotifyCtsTimeoutResetNow (void);
+  void NotifyCtsTimeoutResetNow(void);
 
   /**
    * Check if the device is busy sending or receiving,
@@ -252,21 +252,21 @@ public:
    * \return true if the device is busy,
    *         false otherwise
    */
-  bool IsBusy (void) const;
+  bool IsBusy(void) const;
 
 protected:
-  void DoDispose (void) override;
+  void DoDispose(void) override;
 
 private:
   /**
    * Initialize the structures holding busy end times per channel type (primary,
    * secondary, etc.) and per 20 MHz channel.
    */
-  void InitLastBusyStructs (void);
+  void InitLastBusyStructs(void);
   /**
    * Update backoff slots for all Txops.
    */
-  void UpdateBackoff (void);
+  void UpdateBackoff(void);
   /**
    * Return the time when the backoff procedure
    * started for the given Txop.
@@ -275,7 +275,7 @@ private:
    *
    * \return the time when the backoff procedure started
    */
-  Time GetBackoffStartFor (Ptr<Txop> txop);
+  Time GetBackoffStartFor(Ptr<Txop> txop);
   /**
    * Return the time when the backoff procedure
    * ended (or will ended) for the given Txop.
@@ -284,7 +284,7 @@ private:
    *
    * \return the time when the backoff procedure ended (or will ended)
    */
-  Time GetBackoffEndFor (Ptr<Txop> txop);
+  Time GetBackoffEndFor(Ptr<Txop> txop);
   /**
    * This method determines whether the medium has been idle during a period (of
    * non-null duration) immediately preceding the time this method is called. If
@@ -294,46 +294,46 @@ private:
    * transmission, reception, CCA Busy or switching to correctly maintain the
    * information about the last idle period.
    */
-  void UpdateLastIdlePeriod (void);
+  void UpdateLastIdlePeriod(void);
 
-  void DoRestartAccessTimeoutIfNeeded (void);
+  void DoRestartAccessTimeoutIfNeeded(void);
 
   /**
    * Called when access timeout should occur
    * (e.g. backoff procedure expired).
    */
-  void AccessTimeout (void);
+  void AccessTimeout(void);
   /**
    * Grant access to Txop using DCF/EDCF contention rules
    */
-  void DoGrantDcfAccess (void);
+  void DoGrantDcfAccess(void);
 
   /**
    * Return the Short Interframe Space (SIFS) for this PHY.
    *
    * \return the SIFS duration
    */
-  virtual Time GetSifs (void) const;
+  virtual Time GetSifs(void) const;
   /**
    * Return the slot duration for this PHY.
    *
    * \return the slot duration
    */
-  virtual Time GetSlot (void) const;
+  virtual Time GetSlot(void) const;
   /**
    * Return the EIFS duration minus a DIFS.
    *
    * \return the EIFS duration minus a DIFS
    */
-  virtual Time GetEifsNoDifs (void) const;
+  virtual Time GetEifsNoDifs(void) const;
 
   /**
    * Structure defining start time and end time for a given state.
    */
   struct Timespan
   {
-    Time start{ 0 }; //!< start time
-    Time end{ 0 };   //!< end time
+    Time start{0}; //!< start time
+    Time end{0};   //!< end time
   };
 
   /**

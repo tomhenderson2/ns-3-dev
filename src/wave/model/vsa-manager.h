@@ -81,20 +81,20 @@ struct VsaInfo
    * \param repeat the repeat value
    * \param interval the transmit interval
    */
-  VsaInfo (Mac48Address peer,
-           OrganizationIdentifier identifier,
-           uint8_t manageId,
-           Ptr<Packet> vscPacket,
-           uint32_t channel,
-           uint8_t repeat,
-           enum VsaTransmitInterval interval)
-      : peer (peer),
-        oi (identifier),
-        managementId (manageId),
-        vsc (vscPacket),
-        channelNumber (channel),
-        repeatRate (repeat),
-        sendInterval (interval)
+  VsaInfo(Mac48Address peer,
+          OrganizationIdentifier identifier,
+          uint8_t manageId,
+          Ptr<Packet> vscPacket,
+          uint32_t channel,
+          uint8_t repeat,
+          enum VsaTransmitInterval interval)
+      : peer(peer),
+        oi(identifier),
+        managementId(manageId),
+        vsc(vscPacket),
+        channelNumber(channel),
+        repeatRate(repeat),
+        sendInterval(interval)
   {
   }
 };
@@ -129,42 +129,42 @@ public:
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
-  VsaManager (void);
-  virtual ~VsaManager (void);
+  static TypeId GetTypeId(void);
+  VsaManager(void);
+  virtual ~VsaManager(void);
 
   /**
    * \param device WaveNetDevice associated with VsaManager
    */
-  void SetWaveNetDevice (Ptr<WaveNetDevice> device);
+  void SetWaveNetDevice(Ptr<WaveNetDevice> device);
 
   /**
    * Set wave vsa callback function
    * \param vsaCallback the callback
    */
-  void SetWaveVsaCallback (
+  void SetWaveVsaCallback(
       Callback<bool, Ptr<const Packet>, const Address&, uint32_t, uint32_t> vsaCallback);
 
   /**
    * \param vsaInfo the tx information for VSA transmissions
    */
-  void SendVsa (const VsaInfo& vsaInfo);
+  void SendVsa(const VsaInfo& vsaInfo);
   /**
    * cancel all VSA transmissions
    */
-  void RemoveAll (void);
+  void RemoveAll(void);
   /**
    * \param channelNumber cancel VSA transmission specified by channel number
    */
-  void RemoveByChannel (uint32_t channelNumber);
+  void RemoveByChannel(uint32_t channelNumber);
   /**
    * \param oi cancel VSA transmission specified by organization identifier
    */
-  void RemoveByOrganizationIdentifier (const OrganizationIdentifier& oi);
+  void RemoveByOrganizationIdentifier(const OrganizationIdentifier& oi);
 
 private:
-  void DoDispose (void);
-  void DoInitialize (void);
+  void DoDispose(void);
+  void DoInitialize(void);
 
   /**
    * \param mac the MAC entity which receives VSA frame
@@ -173,10 +173,10 @@ private:
    * \param src the source address of received VSA frame
    * \return true if successful
    */
-  bool ReceiveVsc (Ptr<WifiMac> mac,
-                   const OrganizationIdentifier& oi,
-                   Ptr<const Packet> vsc,
-                   const Address& src);
+  bool ReceiveVsc(Ptr<WifiMac> mac,
+                  const OrganizationIdentifier& oi,
+                  Ptr<const Packet> vsc,
+                  const Address& src);
 
   /// A number of VSA frames will be transmitted repeatedly during the period of 5s.
   const static uint32_t VSA_REPEAT_PERIOD = 5;
@@ -198,7 +198,7 @@ private:
    *
    * Repeat to send VSA frames
    */
-  void DoRepeat (VsaWork* vsa);
+  void DoRepeat(VsaWork* vsa);
   /**
    * \param interval the specific channel interval for VSA transmission
    * \param channel the specific channel number for VSA transmission
@@ -206,11 +206,11 @@ private:
    * \param oi the Organization Identifier for VSA frame
    * \param peer the destination address
    */
-  void DoSendVsa (enum VsaTransmitInterval interval,
-                  uint32_t channel,
-                  Ptr<Packet> vsc,
-                  OrganizationIdentifier oi,
-                  Mac48Address peer);
+  void DoSendVsa(enum VsaTransmitInterval interval,
+                 uint32_t channel,
+                 Ptr<Packet> vsc,
+                 OrganizationIdentifier oi,
+                 Mac48Address peer);
 
   Callback<bool, Ptr<const Packet>, const Address&, uint32_t, uint32_t>
       m_vsaReceived;            ///< VSA received callback

@@ -28,41 +28,37 @@
 namespace ns3
 {
 
-NS_LOG_COMPONENT_DEFINE ("WimaxChannel");
+NS_LOG_COMPONENT_DEFINE("WimaxChannel");
 
-NS_OBJECT_ENSURE_REGISTERED (WimaxChannel);
+NS_OBJECT_ENSURE_REGISTERED(WimaxChannel);
 
-TypeId
-WimaxChannel::GetTypeId (void)
+TypeId WimaxChannel::GetTypeId(void)
 {
-  static TypeId tid = TypeId ("ns3::WimaxChannel").SetParent<Channel> ().SetGroupName ("Wimax");
+  static TypeId tid = TypeId("ns3::WimaxChannel").SetParent<Channel>().SetGroupName("Wimax");
   return tid;
 }
 
-WimaxChannel::WimaxChannel (void)
+WimaxChannel::WimaxChannel(void)
 {
 }
 
-WimaxChannel::~WimaxChannel (void)
+WimaxChannel::~WimaxChannel(void)
 {
 }
 
-void
-WimaxChannel::Attach (Ptr<WimaxPhy> phy)
+void WimaxChannel::Attach(Ptr<WimaxPhy> phy)
 {
-  DoAttach (phy);
+  DoAttach(phy);
 }
 
-std::size_t
-WimaxChannel::GetNDevices (void) const
+std::size_t WimaxChannel::GetNDevices(void) const
 {
-  return DoGetNDevices ();
+  return DoGetNDevices();
 }
 
-Ptr<NetDevice>
-WimaxChannel::GetDevice (std::size_t index) const
+Ptr<NetDevice> WimaxChannel::GetDevice(std::size_t index) const
 {
-  return DoGetDevice (index);
+  return DoGetDevice(index);
 }
 
 } // namespace ns3

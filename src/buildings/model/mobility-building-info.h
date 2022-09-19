@@ -50,22 +50,22 @@ public:
    *
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
-  MobilityBuildingInfo ();
+  static TypeId GetTypeId(void);
+  MobilityBuildingInfo();
 
   /**
    * \brief Parameterized constructor
    *
    * \param building The building in which the MobilityBuildingInfo instance would be placed
    */
-  MobilityBuildingInfo (Ptr<Building> building);
+  MobilityBuildingInfo(Ptr<Building> building);
 
   /**
    * \brief Is indoor method.
    *
    * \return true if the MobilityBuildingInfo instance is indoor, false otherwise
    */
-  bool IsIndoor (void);
+  bool IsIndoor(void);
 
   /**
    * \brief Mark this MobilityBuildingInfo instance as indoor
@@ -76,7 +76,7 @@ public:
    * is located \param nroomy the Y room number 1...nRoomsY at which the  MobilityBuildingInfo
    * instance is located
    */
-  void SetIndoor (Ptr<Building> building, uint8_t nfloor, uint8_t nroomx, uint8_t nroomy);
+  void SetIndoor(Ptr<Building> building, uint8_t nfloor, uint8_t nroomx, uint8_t nroomy);
 
   /**
    * \brief Mark this MobilityBuildingInfo instance as indoor
@@ -87,40 +87,40 @@ public:
    * instance is located
    */
 
-  void SetIndoor (uint8_t nfloor, uint8_t nroomx, uint8_t nroomy);
+  void SetIndoor(uint8_t nfloor, uint8_t nroomx, uint8_t nroomy);
 
   /**
    * \brief Mark this MobilityBuildingInfo instance as outdoor
    */
-  void SetOutdoor ();
+  void SetOutdoor();
 
   /**
    * \brief Get the floor number at which the MobilityBuildingInfo instance is located
    *
    * \return The floor number
    */
-  uint8_t GetFloorNumber (void);
+  uint8_t GetFloorNumber(void);
 
   /**
    * \brief Get the room number along x-axis at which the MobilityBuildingInfo instance is located
    *
    * \return The room number
    */
-  uint8_t GetRoomNumberX (void);
+  uint8_t GetRoomNumberX(void);
 
   /**
    * \brief Get the room number along y-axis at which the MobilityBuildingInfo instance is located
    *
    * \return The room number
    */
-  uint8_t GetRoomNumberY (void);
+  uint8_t GetRoomNumberY(void);
 
   /**
    * \brief Get the building in which the MobilityBuildingInfo instance is located
    *
    * \return The building in which the MobilityBuildingInfo instance is located
    */
-  Ptr<Building> GetBuilding ();
+  Ptr<Building> GetBuilding();
   /**
    * \brief Make the given mobility model consistent, by determining whether
    * its position falls inside any of the building in BuildingList, and
@@ -128,11 +128,11 @@ public:
    *
    * \param mm the mobility model to be made consistent
    */
-  void MakeConsistent (Ptr<MobilityModel> mm);
+  void MakeConsistent(Ptr<MobilityModel> mm);
 
 protected:
   // inherited from Object
-  virtual void DoInitialize ();
+  virtual void DoInitialize();
 
 private:
   Ptr<Building> m_myBuilding; ///< Building

@@ -40,12 +40,12 @@ public:
   /**
    * Construct a helper which is used to add a radio energy model to a node
    */
-  WifiRadioEnergyModelHelper ();
+  WifiRadioEnergyModelHelper();
 
   /**
    * Destroy a RadioEnergy Helper
    */
-  ~WifiRadioEnergyModelHelper ();
+  ~WifiRadioEnergyModelHelper();
 
   /**
    * \param name the name of the attribute to set
@@ -53,21 +53,21 @@ public:
    *
    * Sets an attribute of the underlying PHY object.
    */
-  void Set (std::string name, const AttributeValue& v) override;
+  void Set(std::string name, const AttributeValue& v) override;
 
   /**
    * \param callback Callback function for energy depletion handling.
    *
    * Sets the callback to be invoked when energy is depleted.
    */
-  void SetDepletionCallback (WifiRadioEnergyModel::WifiRadioEnergyDepletionCallback callback);
+  void SetDepletionCallback(WifiRadioEnergyModel::WifiRadioEnergyDepletionCallback callback);
 
   /**
    * \param callback Callback function for energy recharged handling.
    *
    * Sets the callback to be invoked when energy is recharged.
    */
-  void SetRechargedCallback (WifiRadioEnergyModel::WifiRadioEnergyRechargedCallback callback);
+  void SetRechargedCallback(WifiRadioEnergyModel::WifiRadioEnergyRechargedCallback callback);
 
   /**
    * \param name the name of the model to set
@@ -90,23 +90,23 @@ public:
    *
    * Configure a Transmission Current model for this EnergySource.
    */
-  void SetTxCurrentModel (std::string name,
-                          std::string n0 = "",
-                          const AttributeValue& v0 = EmptyAttributeValue (),
-                          std::string n1 = "",
-                          const AttributeValue& v1 = EmptyAttributeValue (),
-                          std::string n2 = "",
-                          const AttributeValue& v2 = EmptyAttributeValue (),
-                          std::string n3 = "",
-                          const AttributeValue& v3 = EmptyAttributeValue (),
-                          std::string n4 = "",
-                          const AttributeValue& v4 = EmptyAttributeValue (),
-                          std::string n5 = "",
-                          const AttributeValue& v5 = EmptyAttributeValue (),
-                          std::string n6 = "",
-                          const AttributeValue& v6 = EmptyAttributeValue (),
-                          std::string n7 = "",
-                          const AttributeValue& v7 = EmptyAttributeValue ());
+  void SetTxCurrentModel(std::string name,
+                         std::string n0 = "",
+                         const AttributeValue& v0 = EmptyAttributeValue(),
+                         std::string n1 = "",
+                         const AttributeValue& v1 = EmptyAttributeValue(),
+                         std::string n2 = "",
+                         const AttributeValue& v2 = EmptyAttributeValue(),
+                         std::string n3 = "",
+                         const AttributeValue& v3 = EmptyAttributeValue(),
+                         std::string n4 = "",
+                         const AttributeValue& v4 = EmptyAttributeValue(),
+                         std::string n5 = "",
+                         const AttributeValue& v5 = EmptyAttributeValue(),
+                         std::string n6 = "",
+                         const AttributeValue& v6 = EmptyAttributeValue(),
+                         std::string n7 = "",
+                         const AttributeValue& v7 = EmptyAttributeValue());
 
 private:
   /**
@@ -116,8 +116,8 @@ private:
    *
    * Implements DeviceEnergyModel::Install.
    */
-  virtual Ptr<DeviceEnergyModel> DoInstall (Ptr<NetDevice> device,
-                                            Ptr<EnergySource> source) const override;
+  virtual Ptr<DeviceEnergyModel> DoInstall(Ptr<NetDevice> device,
+                                           Ptr<EnergySource> source) const override;
 
 private:
   ObjectFactory m_radioEnergy; ///< radio energy

@@ -37,7 +37,7 @@ using namespace ns3;
 class LteUplinkPowerControlTestSuite : public TestSuite
 {
 public:
-  LteUplinkPowerControlTestSuite ();
+  LteUplinkPowerControlTestSuite();
 };
 
 /**
@@ -54,8 +54,8 @@ public:
    *
    * \param name the reference name
    */
-  LteUplinkPowerControlTestCase (std::string name);
-  virtual ~LteUplinkPowerControlTestCase ();
+  LteUplinkPowerControlTestCase(std::string name);
+  virtual ~LteUplinkPowerControlTestCase();
 
   /**
    * Teleport UE funcction
@@ -66,11 +66,11 @@ public:
    * \param expectedPucchTxPower the expected PUCCH transmit power
    * \param expectedSrsTxPower the expected SRS transmit power
    */
-  void TeleportUe (uint32_t x,
-                   uint32_t y,
-                   double expectedPuschTxPower,
-                   double expectedPucchTxPower,
-                   double expectedSrsTxPower);
+  void TeleportUe(uint32_t x,
+                  uint32_t y,
+                  double expectedPuschTxPower,
+                  double expectedPucchTxPower,
+                  double expectedSrsTxPower);
 
   /**
    * Set TPC configuration funcction
@@ -81,11 +81,11 @@ public:
    * \param expectedPucchTxPower the expected PUCCH transmit power
    * \param expectedSrsTxPower the expected SRS transmit power
    */
-  void SetTpcConfiguration (uint32_t tpc,
-                            uint32_t tpcNum,
-                            double expectedPuschTxPower,
-                            double expectedPucchTxPower,
-                            double expectedSrsTxPower);
+  void SetTpcConfiguration(uint32_t tpc,
+                           uint32_t tpcNum,
+                           double expectedPuschTxPower,
+                           double expectedPucchTxPower,
+                           double expectedSrsTxPower);
 
   /**
    * PUSCH transmit power trace funcction
@@ -94,7 +94,7 @@ public:
    * \param rnti the RNTI
    * \param txPower the transmit power
    */
-  void PuschTxPowerTrace (uint16_t cellId, uint16_t rnti, double txPower);
+  void PuschTxPowerTrace(uint16_t cellId, uint16_t rnti, double txPower);
   /**
    * PUCCH transmit power trace funcction
    *
@@ -102,7 +102,7 @@ public:
    * \param rnti the RNTI
    * \param txPower the transmit power
    */
-  void PucchTxPowerTrace (uint16_t cellId, uint16_t rnti, double txPower);
+  void PucchTxPowerTrace(uint16_t cellId, uint16_t rnti, double txPower);
   /**
    * SRS transmit power trace funcction
    *
@@ -110,10 +110,10 @@ public:
    * \param rnti the RNTI
    * \param txPower the transmit power
    */
-  void SrsTxPowerTrace (uint16_t cellId, uint16_t rnti, double txPower);
+  void SrsTxPowerTrace(uint16_t cellId, uint16_t rnti, double txPower);
 
 protected:
-  virtual void DoRun (void);
+  virtual void DoRun(void);
 
   Ptr<MobilityModel> m_ueMobility; ///< UE mobility model
   Time m_teleportTime;             ///< teleport time
@@ -142,11 +142,11 @@ public:
    *
    * \param name the reference name
    */
-  LteUplinkOpenLoopPowerControlTestCase (std::string name);
-  virtual ~LteUplinkOpenLoopPowerControlTestCase ();
+  LteUplinkOpenLoopPowerControlTestCase(std::string name);
+  virtual ~LteUplinkOpenLoopPowerControlTestCase();
 
 private:
-  virtual void DoRun (void);
+  virtual void DoRun(void);
 };
 
 /**
@@ -163,11 +163,11 @@ public:
    *
    * \param name the reference name
    */
-  LteUplinkClosedLoopPowerControlAbsoluteModeTestCase (std::string name);
-  virtual ~LteUplinkClosedLoopPowerControlAbsoluteModeTestCase ();
+  LteUplinkClosedLoopPowerControlAbsoluteModeTestCase(std::string name);
+  virtual ~LteUplinkClosedLoopPowerControlAbsoluteModeTestCase();
 
 private:
-  virtual void DoRun (void);
+  virtual void DoRun(void);
 };
 
 /**
@@ -184,11 +184,11 @@ public:
    *
    * \param name the reference name
    */
-  LteUplinkClosedLoopPowerControlAccumulatedModeTestCase (std::string name);
-  virtual ~LteUplinkClosedLoopPowerControlAccumulatedModeTestCase ();
+  LteUplinkClosedLoopPowerControlAccumulatedModeTestCase(std::string name);
+  virtual ~LteUplinkClosedLoopPowerControlAccumulatedModeTestCase();
 
 private:
-  virtual void DoRun (void);
+  virtual void DoRun(void);
 };
 
 #endif /* LTE_TEST_UPLINK_POWER_CONTROL_H */

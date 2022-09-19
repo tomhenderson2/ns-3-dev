@@ -30,177 +30,160 @@
 namespace ns3
 {
 
-NS_OBJECT_ENSURE_REGISTERED (WimaxConnection);
+NS_OBJECT_ENSURE_REGISTERED(WimaxConnection);
 
-TypeId
-WimaxConnection::GetTypeId (void)
+TypeId WimaxConnection::GetTypeId(void)
 {
-  static TypeId tid = TypeId ("ns3::WimaxConnection")
+  static TypeId tid = TypeId("ns3::WimaxConnection")
 
-                          .SetParent<Object> ()
+                          .SetParent<Object>()
 
-                          .SetGroupName ("Wimax")
+                          .SetGroupName("Wimax")
 
-                          .AddAttribute ("Type",
-                                         "Connection type",
-                                         EnumValue (Cid::INITIAL_RANGING),
-                                         MakeEnumAccessor (&WimaxConnection::GetType),
-                                         MakeEnumChecker (Cid::BROADCAST,
-                                                          "Broadcast",
-                                                          Cid::INITIAL_RANGING,
-                                                          "InitialRanging",
-                                                          Cid::BASIC,
-                                                          "Basic",
-                                                          Cid::PRIMARY,
-                                                          "Primary",
-                                                          Cid::TRANSPORT,
-                                                          "Transport",
-                                                          Cid::MULTICAST,
-                                                          "Multicast",
-                                                          Cid::PADDING,
-                                                          "Padding"))
+                          .AddAttribute("Type",
+                                        "Connection type",
+                                        EnumValue(Cid::INITIAL_RANGING),
+                                        MakeEnumAccessor(&WimaxConnection::GetType),
+                                        MakeEnumChecker(Cid::BROADCAST,
+                                                        "Broadcast",
+                                                        Cid::INITIAL_RANGING,
+                                                        "InitialRanging",
+                                                        Cid::BASIC,
+                                                        "Basic",
+                                                        Cid::PRIMARY,
+                                                        "Primary",
+                                                        Cid::TRANSPORT,
+                                                        "Transport",
+                                                        Cid::MULTICAST,
+                                                        "Multicast",
+                                                        Cid::PADDING,
+                                                        "Padding"))
 
-                          .AddAttribute ("TxQueue",
-                                         "Transmit queue",
-                                         PointerValue (),
-                                         MakePointerAccessor (&WimaxConnection::GetQueue),
-                                         MakePointerChecker<WimaxMacQueue> ());
+                          .AddAttribute("TxQueue",
+                                        "Transmit queue",
+                                        PointerValue(),
+                                        MakePointerAccessor(&WimaxConnection::GetQueue),
+                                        MakePointerChecker<WimaxMacQueue>());
   return tid;
 }
 
-WimaxConnection::WimaxConnection (Cid cid, enum Cid::Type type)
-    : m_cid (cid),
-      m_cidType (type),
-      m_queue (CreateObject<WimaxMacQueue> (1024)),
-      m_serviceFlow (0)
+WimaxConnection::WimaxConnection(Cid cid, enum Cid::Type type)
+    : m_cid(cid),
+      m_cidType(type),
+      m_queue(CreateObject<WimaxMacQueue>(1024)),
+      m_serviceFlow(0)
 {
 }
 
-WimaxConnection::~WimaxConnection (void)
+WimaxConnection::~WimaxConnection(void)
 {
 }
 
-void
-WimaxConnection::DoDispose (void)
+void WimaxConnection::DoDispose(void)
 {
   m_queue = 0;
   // m_serviceFlow = 0;
 }
 
-Cid
-WimaxConnection::GetCid (void) const
+Cid WimaxConnection::GetCid(void) const
 {
   return m_cid;
 }
 
-enum Cid::Type
-WimaxConnection::GetType (void) const
+enum Cid::Type WimaxConnection::GetType(void) const
 {
   return m_cidType;
 }
 
-Ptr<WimaxMacQueue>
-WimaxConnection::GetQueue (void) const
+Ptr<WimaxMacQueue> WimaxConnection::GetQueue(void) const
 {
   return m_queue;
 }
 
-void
-WimaxConnection::SetServiceFlow (ServiceFlow* serviceFlow)
+void WimaxConnection::SetServiceFlow(ServiceFlow* serviceFlow)
 {
   m_serviceFlow = serviceFlow;
 }
 
-ServiceFlow*
-WimaxConnection::GetServiceFlow (void) const
+ServiceFlow* WimaxConnection::GetServiceFlow(void) const
 {
   return m_serviceFlow;
 }
 
-uint8_t
-WimaxConnection::GetSchedulingType (void) const
+uint8_t WimaxConnection::GetSchedulingType(void) const
 {
-  return m_serviceFlow->GetSchedulingType ();
+  return m_serviceFlow->GetSchedulingType();
 }
 
-bool
-WimaxConnection::Enqueue (Ptr<Packet> packet,
-                          const MacHeaderType& hdrType,
-                          const GenericMacHeader& hdr)
+bool WimaxConnection::Enqueue(Ptr<Packet> packet,
+                              const MacHeaderType& hdrType,
+                              const GenericMacHeader& hdr)
 {
-  return m_queue->Enqueue (packet, hdrType, hdr);
+  return m_queue->Enqueue(packet, hdrType, hdr);
 }
 
-Ptr<Packet>
-WimaxConnection::Dequeue (MacHeaderType::HeaderType packetType)
+Ptr<Packet> WimaxConnection::Dequeue(MacHeaderType::HeaderType packetType)
 {
-  return m_queue->Dequeue (packetType);
+  return m_queue->Dequeue(packetType);
 }
 
-Ptr<Packet>
-WimaxConnection::Dequeue (MacHeaderType::HeaderType packetType, uint32_t availableByte)
+Ptr<Packet> WimaxConnection::Dequeue(MacHeaderType::HeaderType packetType, uint32_t availableByte)
 {
-  return m_queue->Dequeue (packetType, availableByte);
+  return m_queue->Dequeue(packetType, availableByte);
 }
 
-bool
-WimaxConnection::HasPackets (void) const
+bool WimaxConnection::HasPackets(void) const
 {
-  return !m_queue->IsEmpty ();
+  return !m_queue->IsEmpty();
 }
 
-bool
-WimaxConnection::HasPackets (MacHeaderType::HeaderType packetType) const
+bool WimaxConnection::HasPackets(MacHeaderType::HeaderType packetType) const
 {
-  return !m_queue->IsEmpty (packetType);
+  return !m_queue->IsEmpty(packetType);
 }
 
-std::string
-WimaxConnection::GetTypeStr (void) const
+std::string WimaxConnection::GetTypeStr(void) const
 {
   switch (m_cidType)
-    {
-    case Cid::BROADCAST:
-      return "Broadcast";
-      break;
-    case Cid::INITIAL_RANGING:
-      return "Initial Ranging";
-      break;
-    case Cid::BASIC:
-      return "Basic";
-      break;
-    case Cid::PRIMARY:
-      return "Primary";
-      break;
-    case Cid::TRANSPORT:
-      return "Transport";
-      break;
-    case Cid::MULTICAST:
-      return "Multicast";
-      break;
-    default:
-      NS_FATAL_ERROR ("Invalid connection type");
-    }
+  {
+  case Cid::BROADCAST:
+    return "Broadcast";
+    break;
+  case Cid::INITIAL_RANGING:
+    return "Initial Ranging";
+    break;
+  case Cid::BASIC:
+    return "Basic";
+    break;
+  case Cid::PRIMARY:
+    return "Primary";
+    break;
+  case Cid::TRANSPORT:
+    return "Transport";
+    break;
+  case Cid::MULTICAST:
+    return "Multicast";
+    break;
+  default:
+    NS_FATAL_ERROR("Invalid connection type");
+  }
 
   return "";
 }
 
 // Defragmentation Function
-const WimaxConnection::FragmentsQueue
-WimaxConnection::GetFragmentsQueue (void) const
+const WimaxConnection::FragmentsQueue WimaxConnection::GetFragmentsQueue(void) const
 {
   return m_fragmentsQueue;
 }
 
-void
-WimaxConnection::FragmentEnqueue (Ptr<const Packet> fragment)
+void WimaxConnection::FragmentEnqueue(Ptr<const Packet> fragment)
 {
-  m_fragmentsQueue.push_back (fragment);
+  m_fragmentsQueue.push_back(fragment);
 }
 
-void
-WimaxConnection::ClearFragmentsQueue (void)
+void WimaxConnection::ClearFragmentsQueue(void)
 {
-  m_fragmentsQueue.clear ();
+  m_fragmentsQueue.clear();
 }
 } // namespace ns3

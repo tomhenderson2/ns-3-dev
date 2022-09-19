@@ -40,7 +40,7 @@ using namespace ns3;
 class LtePrimaryCellChangeTestSuite : public TestSuite
 {
 public:
-  LtePrimaryCellChangeTestSuite ();
+  LtePrimaryCellChangeTestSuite();
 };
 
 /**
@@ -64,21 +64,21 @@ public:
    * If sourceComponentCarrier or targetComponentCarrier is greater than
    * number of component carriers, it identifies component carrier on second eNB.
    */
-  LtePrimaryCellChangeTestCase (std::string name,
-                                bool isIdealRrc,
-                                int64_t rngRun,
-                                uint8_t numberOfComponentCarriers,
-                                uint8_t sourceComponentCarrier,
-                                uint8_t targetComponentCarrier);
+  LtePrimaryCellChangeTestCase(std::string name,
+                               bool isIdealRrc,
+                               int64_t rngRun,
+                               uint8_t numberOfComponentCarriers,
+                               uint8_t sourceComponentCarrier,
+                               uint8_t targetComponentCarrier);
 
-  virtual ~LtePrimaryCellChangeTestCase ();
+  virtual ~LtePrimaryCellChangeTestCase();
 
 private:
   /**
    * \brief Setup the simulation according to the configuration set by the
    *        class constructor, run it, and verify the result.
    */
-  virtual void DoRun ();
+  virtual void DoRun();
 
   /**
    * \brief State transition callback function
@@ -89,19 +89,19 @@ private:
    * \param oldState the old state
    * \param newState the new state
    */
-  void StateTransitionCallback (std::string context,
-                                uint64_t imsi,
-                                uint16_t cellId,
-                                uint16_t rnti,
-                                LteUeRrc::State oldState,
-                                LteUeRrc::State newState);
+  void StateTransitionCallback(std::string context,
+                               uint64_t imsi,
+                               uint16_t cellId,
+                               uint16_t rnti,
+                               LteUeRrc::State oldState,
+                               LteUeRrc::State newState);
   /**
    * \brief Initial cell selection end ok callback function
    * \param context the context string
    * \param imsi the IMSI
    * \param cellId the cell ID
    */
-  void InitialPrimaryCellChangeEndOkCallback (std::string context, uint64_t imsi, uint16_t cellId);
+  void InitialPrimaryCellChangeEndOkCallback(std::string context, uint64_t imsi, uint16_t cellId);
   /**
    * \brief Connection established callback function
    * \param context the context string
@@ -109,10 +109,10 @@ private:
    * \param cellId the cell ID
    * \param rnti the RNTI
    */
-  void ConnectionEstablishedCallback (std::string context,
-                                      uint64_t imsi,
-                                      uint16_t cellId,
-                                      uint16_t rnti);
+  void ConnectionEstablishedCallback(std::string context,
+                                     uint64_t imsi,
+                                     uint16_t cellId,
+                                     uint16_t rnti);
 
   bool m_isIdealRrc;                   ///< whether the LTE is configured to use ideal RRC
   int64_t m_rngRun;                    ///< rng run

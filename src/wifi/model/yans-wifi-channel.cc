@@ -37,144 +37,137 @@
 namespace ns3
 {
 
-NS_LOG_COMPONENT_DEFINE ("YansWifiChannel");
+NS_LOG_COMPONENT_DEFINE("YansWifiChannel");
 
-NS_OBJECT_ENSURE_REGISTERED (YansWifiChannel);
+NS_OBJECT_ENSURE_REGISTERED(YansWifiChannel);
 
-TypeId
-YansWifiChannel::GetTypeId (void)
+TypeId YansWifiChannel::GetTypeId(void)
 {
-  static TypeId tid
-      = TypeId ("ns3::YansWifiChannel")
-            .SetParent<Channel> ()
-            .SetGroupName ("Wifi")
-            .AddConstructor<YansWifiChannel> ()
-            .AddAttribute ("PropagationLossModel",
-                           "A pointer to the propagation loss model attached to this channel.",
-                           PointerValue (),
-                           MakePointerAccessor (&YansWifiChannel::m_loss),
-                           MakePointerChecker<PropagationLossModel> ())
-            .AddAttribute ("PropagationDelayModel",
-                           "A pointer to the propagation delay model attached to this channel.",
-                           PointerValue (),
-                           MakePointerAccessor (&YansWifiChannel::m_delay),
-                           MakePointerChecker<PropagationDelayModel> ());
+  static TypeId tid =
+      TypeId("ns3::YansWifiChannel")
+          .SetParent<Channel>()
+          .SetGroupName("Wifi")
+          .AddConstructor<YansWifiChannel>()
+          .AddAttribute("PropagationLossModel",
+                        "A pointer to the propagation loss model attached to this channel.",
+                        PointerValue(),
+                        MakePointerAccessor(&YansWifiChannel::m_loss),
+                        MakePointerChecker<PropagationLossModel>())
+          .AddAttribute("PropagationDelayModel",
+                        "A pointer to the propagation delay model attached to this channel.",
+                        PointerValue(),
+                        MakePointerAccessor(&YansWifiChannel::m_delay),
+                        MakePointerChecker<PropagationDelayModel>());
   return tid;
 }
 
-YansWifiChannel::YansWifiChannel ()
+YansWifiChannel::YansWifiChannel()
 {
-  NS_LOG_FUNCTION (this);
+  NS_LOG_FUNCTION(this);
 }
 
-YansWifiChannel::~YansWifiChannel ()
+YansWifiChannel::~YansWifiChannel()
 {
-  NS_LOG_FUNCTION (this);
-  m_phyList.clear ();
+  NS_LOG_FUNCTION(this);
+  m_phyList.clear();
 }
 
-void
-YansWifiChannel::SetPropagationLossModel (const Ptr<PropagationLossModel> loss)
+void YansWifiChannel::SetPropagationLossModel(const Ptr<PropagationLossModel> loss)
 {
-  NS_LOG_FUNCTION (this << loss);
+  NS_LOG_FUNCTION(this << loss);
   m_loss = loss;
 }
 
-void
-YansWifiChannel::SetPropagationDelayModel (const Ptr<PropagationDelayModel> delay)
+void YansWifiChannel::SetPropagationDelayModel(const Ptr<PropagationDelayModel> delay)
 {
-  NS_LOG_FUNCTION (this << delay);
+  NS_LOG_FUNCTION(this << delay);
   m_delay = delay;
 }
 
-void
-YansWifiChannel::Send (Ptr<YansWifiPhy> sender, Ptr<const WifiPpdu> ppdu, double txPowerDbm) const
+void YansWifiChannel::Send(Ptr<YansWifiPhy> sender,
+                           Ptr<const WifiPpdu> ppdu,
+                           double txPowerDbm) const
 {
-  NS_LOG_FUNCTION (this << sender << ppdu << txPowerDbm);
-  Ptr<MobilityModel> senderMobility = sender->GetMobility ();
-  NS_ASSERT (senderMobility);
-  for (PhyList::const_iterator i = m_phyList.begin (); i != m_phyList.end (); i++)
+  NS_LOG_FUNCTION(this << sender << ppdu << txPowerDbm);
+  Ptr<MobilityModel> senderMobility = sender->GetMobility();
+  NS_ASSERT(senderMobility);
+  for (PhyList::const_iterator i = m_phyList.begin(); i != m_phyList.end(); i++)
+  {
+    if (sender != (*i))
     {
-      if (sender != (*i))
-        {
-          // For now don't account for inter channel interference nor channel bonding
-          if ((*i)->GetChannelNumber () != sender->GetChannelNumber ())
-            {
-              continue;
-            }
+      // For now don't account for inter channel interference nor channel bonding
+      if ((*i)->GetChannelNumber() != sender->GetChannelNumber())
+      {
+        continue;
+      }
 
-          Ptr<MobilityModel> receiverMobility = (*i)->GetMobility ()->GetObject<MobilityModel> ();
-          Time delay = m_delay->GetDelay (senderMobility, receiverMobility);
-          double rxPowerDbm = m_loss->CalcRxPower (txPowerDbm, senderMobility, receiverMobility);
-          NS_LOG_DEBUG ("propagation: txPower="
-                        << txPowerDbm << "dbm, rxPower=" << rxPowerDbm << "dbm, "
-                        << "distance=" << senderMobility->GetDistanceFrom (receiverMobility)
-                        << "m, delay=" << delay);
-          Ptr<NetDevice> dstNetDevice = (*i)->GetDevice ();
-          uint32_t dstNode;
-          if (!dstNetDevice)
-            {
-              dstNode = 0xffffffff;
-            }
-          else
-            {
-              dstNode = dstNetDevice->GetNode ()->GetId ();
-            }
+      Ptr<MobilityModel> receiverMobility = (*i)->GetMobility()->GetObject<MobilityModel>();
+      Time delay = m_delay->GetDelay(senderMobility, receiverMobility);
+      double rxPowerDbm = m_loss->CalcRxPower(txPowerDbm, senderMobility, receiverMobility);
+      NS_LOG_DEBUG("propagation: txPower=" << txPowerDbm << "dbm, rxPower=" << rxPowerDbm << "dbm, "
+                                           << "distance="
+                                           << senderMobility->GetDistanceFrom(receiverMobility)
+                                           << "m, delay=" << delay);
+      Ptr<NetDevice> dstNetDevice = (*i)->GetDevice();
+      uint32_t dstNode;
+      if (!dstNetDevice)
+      {
+        dstNode = 0xffffffff;
+      }
+      else
+      {
+        dstNode = dstNetDevice->GetNode()->GetId();
+      }
 
-          Simulator::ScheduleWithContext (dstNode,
-                                          delay,
-                                          &YansWifiChannel::Receive,
-                                          (*i),
-                                          ppdu,
-                                          rxPowerDbm);
-        }
+      Simulator::ScheduleWithContext(dstNode,
+                                     delay,
+                                     &YansWifiChannel::Receive,
+                                     (*i),
+                                     ppdu,
+                                     rxPowerDbm);
     }
+  }
 }
 
-void
-YansWifiChannel::Receive (Ptr<YansWifiPhy> phy, Ptr<const WifiPpdu> ppdu, double rxPowerDbm)
+void YansWifiChannel::Receive(Ptr<YansWifiPhy> phy, Ptr<const WifiPpdu> ppdu, double rxPowerDbm)
 {
-  NS_LOG_FUNCTION (phy << ppdu << rxPowerDbm);
+  NS_LOG_FUNCTION(phy << ppdu << rxPowerDbm);
   // Do no further processing if signal is too weak
   // Current implementation assumes constant RX power over the PPDU duration
   // Compare received TX power per MHz to normalized RX sensitivity
-  uint16_t txWidth = ppdu->GetTransmissionChannelWidth ();
-  if ((rxPowerDbm + phy->GetRxGain ()) < phy->GetRxSensitivity () + RatioToDb (txWidth / 20.0))
-    {
-      NS_LOG_INFO ("Received signal too weak to process: " << rxPowerDbm << " dBm");
-      return;
-    }
+  uint16_t txWidth = ppdu->GetTransmissionChannelWidth();
+  if ((rxPowerDbm + phy->GetRxGain()) < phy->GetRxSensitivity() + RatioToDb(txWidth / 20.0))
+  {
+    NS_LOG_INFO("Received signal too weak to process: " << rxPowerDbm << " dBm");
+    return;
+  }
   RxPowerWattPerChannelBand rxPowerW;
-  rxPowerW.insert (
-      { std::make_pair (0, 0), (DbmToW (rxPowerDbm + phy->GetRxGain ())) }); // dummy band for YANS
-  phy->StartReceivePreamble (ppdu, rxPowerW, ppdu->GetTxDuration ());
+  rxPowerW.insert(
+      {std::make_pair(0, 0), (DbmToW(rxPowerDbm + phy->GetRxGain()))}); // dummy band for YANS
+  phy->StartReceivePreamble(ppdu, rxPowerW, ppdu->GetTxDuration());
 }
 
-std::size_t
-YansWifiChannel::GetNDevices (void) const
+std::size_t YansWifiChannel::GetNDevices(void) const
 {
-  return m_phyList.size ();
+  return m_phyList.size();
 }
 
-Ptr<NetDevice>
-YansWifiChannel::GetDevice (std::size_t i) const
+Ptr<NetDevice> YansWifiChannel::GetDevice(std::size_t i) const
 {
-  return m_phyList[i]->GetDevice ();
+  return m_phyList[i]->GetDevice();
 }
 
-void
-YansWifiChannel::Add (Ptr<YansWifiPhy> phy)
+void YansWifiChannel::Add(Ptr<YansWifiPhy> phy)
 {
-  NS_LOG_FUNCTION (this << phy);
-  m_phyList.push_back (phy);
+  NS_LOG_FUNCTION(this << phy);
+  m_phyList.push_back(phy);
 }
 
-int64_t
-YansWifiChannel::AssignStreams (int64_t stream)
+int64_t YansWifiChannel::AssignStreams(int64_t stream)
 {
-  NS_LOG_FUNCTION (this << stream);
+  NS_LOG_FUNCTION(this << stream);
   int64_t currentStream = stream;
-  currentStream += m_loss->AssignStreams (stream);
+  currentStream += m_loss->AssignStreams(stream);
   return (currentStream - stream);
 }
 

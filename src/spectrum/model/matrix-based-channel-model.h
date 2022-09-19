@@ -48,7 +48,7 @@ public:
   /**
    * Destructor for MatrixBasedChannelModel
    */
-  virtual ~MatrixBasedChannelModel ();
+  virtual ~MatrixBasedChannelModel();
 
   typedef std::vector<double> DoubleVector;         //!< type definition for vectors of doubles
   typedef std::vector<DoubleVector> Double2DVector; //!< type definition for matrices of doubles
@@ -78,7 +78,7 @@ public:
     /**
      * Destructor for ChannelMatrix
      */
-    virtual ~ChannelMatrix () = default;
+    virtual ~ChannelMatrix() = default;
 
     /**
      * Returns true if the ChannelMatrix object was generated
@@ -87,15 +87,14 @@ public:
      * \param bAntennaId the ID of the antenna array of the b node
      * \return true if b is the rx and a is the tx, false otherwise
      */
-    bool
-    IsReverse (uint32_t aAntennaId, uint32_t bAntennaId) const
+    bool IsReverse(uint32_t aAntennaId, uint32_t bAntennaId) const
     {
       uint32_t sAntennaId, uAntennaId;
-      std::tie (sAntennaId, uAntennaId) = m_antennaPair;
-      NS_ASSERT_MSG ((sAntennaId == aAntennaId && uAntennaId == bAntennaId)
-                         || (sAntennaId == bAntennaId && uAntennaId == aAntennaId),
-                     "This channel matrix does not represent the channel among the antenna arrays "
-                     "for which are provided IDs.");
+      std::tie(sAntennaId, uAntennaId) = m_antennaPair;
+      NS_ASSERT_MSG((sAntennaId == aAntennaId && uAntennaId == bAntennaId) ||
+                        (sAntennaId == bAntennaId && uAntennaId == aAntennaId),
+                    "This channel matrix does not represent the channel among the antenna arrays "
+                    "for which are provided IDs.");
       return (sAntennaId == bAntennaId && uAntennaId == aAntennaId);
     }
   };
@@ -120,7 +119,7 @@ public:
     /**
      * Destructor for ChannelParams
      */
-    virtual ~ChannelParams () = default;
+    virtual ~ChannelParams() = default;
   };
 
   /**
@@ -141,11 +140,10 @@ public:
    * \param bAntenna antenna of the b device
    * \return the channel matrix
    */
-  virtual Ptr<const ChannelMatrix> GetChannel (Ptr<const MobilityModel> aMob,
-                                               Ptr<const MobilityModel> bMob,
-                                               Ptr<const PhasedArrayModel> aAntenna,
-                                               Ptr<const PhasedArrayModel> bAntenna)
-      = 0;
+  virtual Ptr<const ChannelMatrix> GetChannel(Ptr<const MobilityModel> aMob,
+                                              Ptr<const MobilityModel> bMob,
+                                              Ptr<const PhasedArrayModel> aAntenna,
+                                              Ptr<const PhasedArrayModel> bAntenna) = 0;
 
   /**
    * Returns a channel parameters structure used to obtain the channel between
@@ -155,8 +153,8 @@ public:
    * \param bMob mobility model of the b device
    * \return the channel matrix
    */
-  virtual Ptr<const ChannelParams> GetParams (Ptr<const MobilityModel> aMob,
-                                              Ptr<const MobilityModel> bMob) const = 0;
+  virtual Ptr<const ChannelParams> GetParams(Ptr<const MobilityModel> aMob,
+                                             Ptr<const MobilityModel> bMob) const = 0;
 
   /**
    * Generate a unique value for the pair of unsigned integer of 32 bits,
@@ -165,10 +163,9 @@ public:
    * \param b the second value
    * \return return an integer representing a unique value for the pair of values
    */
-  static uint64_t
-  GetKey (uint32_t a, uint32_t b)
+  static uint64_t GetKey(uint32_t a, uint32_t b)
   {
-    return (uint64_t)std::min (a, b) << 32 | std::max (a, b);
+    return (uint64_t)std::min(a, b) << 32 | std::max(a, b);
   }
 
   static const uint8_t AOA_INDEX = 0; //!< index of the AOA value in the m_angle array

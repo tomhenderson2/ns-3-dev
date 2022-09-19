@@ -55,10 +55,10 @@ public:
    *
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
-  LrWpanNetDevice (void);
-  virtual ~LrWpanNetDevice (void);
+  LrWpanNetDevice(void);
+  virtual ~LrWpanNetDevice(void);
 
   /**
    * How the pseudo-MAC address is built from
@@ -77,21 +77,21 @@ public:
    *
    * \param mac the MAC to be used
    */
-  void SetMac (Ptr<LrWpanMac> mac);
+  void SetMac(Ptr<LrWpanMac> mac);
 
   /**
    * Set the PHY to be used by the MAC and this NetDevice.
    *
    * \param phy the PHY to be used
    */
-  void SetPhy (Ptr<LrWpanPhy> phy);
+  void SetPhy(Ptr<LrWpanPhy> phy);
 
   /**
    * Set the CSMA/CA implementation to be used by the MAC and this NetDevice.
    *
    * \param csmaca the CSMA/CA implementation to be used
    */
-  void SetCsmaCa (Ptr<LrWpanCsmaCa> csmaca);
+  void SetCsmaCa(Ptr<LrWpanCsmaCa> csmaca);
 
   /**
    * Set the channel to which the NetDevice, and therefore the PHY, should be
@@ -99,66 +99,66 @@ public:
    *
    * \param channel the channel to be used
    */
-  void SetChannel (Ptr<SpectrumChannel> channel);
+  void SetChannel(Ptr<SpectrumChannel> channel);
 
   /**
    * Get the MAC used by this NetDevice.
    *
    * \return the MAC object
    */
-  Ptr<LrWpanMac> GetMac (void) const;
+  Ptr<LrWpanMac> GetMac(void) const;
 
   /**
    * Get the PHY used by this NetDevice.
    *
    * \return the PHY object
    */
-  Ptr<LrWpanPhy> GetPhy (void) const;
+  Ptr<LrWpanPhy> GetPhy(void) const;
 
   /**
    * Get the CSMA/CA implementation used by this NetDevice.
    *
    * \return the CSMA/CA implementation object
    */
-  Ptr<LrWpanCsmaCa> GetCsmaCa (void) const;
+  Ptr<LrWpanCsmaCa> GetCsmaCa(void) const;
 
   // From class NetDevice
-  virtual void SetIfIndex (const uint32_t index);
-  virtual uint32_t GetIfIndex (void) const;
-  virtual Ptr<Channel> GetChannel (void) const;
+  virtual void SetIfIndex(const uint32_t index);
+  virtual uint32_t GetIfIndex(void) const;
+  virtual Ptr<Channel> GetChannel(void) const;
   /**
    * This method indirects to LrWpanMac::SetShortAddress ()
    * \param address The short address.
    */
-  virtual void SetAddress (Address address);
+  virtual void SetAddress(Address address);
   /**
    * This method indirects to LrWpanMac::SetShortAddress ()
    * \returns The short address.
    */
-  virtual Address GetAddress (void) const;
-  virtual bool SetMtu (const uint16_t mtu);
-  virtual uint16_t GetMtu (void) const;
-  virtual bool IsLinkUp (void) const;
-  virtual void AddLinkChangeCallback (Callback<void> callback);
-  virtual bool IsBroadcast (void) const;
-  virtual Address GetBroadcast (void) const;
-  virtual bool IsMulticast (void) const;
-  virtual Address GetMulticast (Ipv4Address multicastGroup) const;
-  virtual Address GetMulticast (Ipv6Address addr) const;
-  virtual bool IsBridge (void) const;
-  virtual bool IsPointToPoint (void) const;
-  virtual bool Send (Ptr<Packet> packet, const Address& dest, uint16_t protocolNumber);
-  virtual bool SendFrom (Ptr<Packet> packet,
-                         const Address& source,
-                         const Address& dest,
-                         uint16_t protocolNumber);
-  virtual Ptr<Node> GetNode (void) const;
-  virtual void SetNode (Ptr<Node> node);
-  virtual bool NeedsArp (void) const;
+  virtual Address GetAddress(void) const;
+  virtual bool SetMtu(const uint16_t mtu);
+  virtual uint16_t GetMtu(void) const;
+  virtual bool IsLinkUp(void) const;
+  virtual void AddLinkChangeCallback(Callback<void> callback);
+  virtual bool IsBroadcast(void) const;
+  virtual Address GetBroadcast(void) const;
+  virtual bool IsMulticast(void) const;
+  virtual Address GetMulticast(Ipv4Address multicastGroup) const;
+  virtual Address GetMulticast(Ipv6Address addr) const;
+  virtual bool IsBridge(void) const;
+  virtual bool IsPointToPoint(void) const;
+  virtual bool Send(Ptr<Packet> packet, const Address& dest, uint16_t protocolNumber);
+  virtual bool SendFrom(Ptr<Packet> packet,
+                        const Address& source,
+                        const Address& dest,
+                        uint16_t protocolNumber);
+  virtual Ptr<Node> GetNode(void) const;
+  virtual void SetNode(Ptr<Node> node);
+  virtual bool NeedsArp(void) const;
 
-  virtual void SetReceiveCallback (NetDevice::ReceiveCallback cb);
-  virtual void SetPromiscReceiveCallback (PromiscReceiveCallback cb);
-  virtual bool SupportsSendFrom (void) const;
+  virtual void SetReceiveCallback(NetDevice::ReceiveCallback cb);
+  virtual void SetPromiscReceiveCallback(PromiscReceiveCallback cb);
+  virtual bool SupportsSendFrom(void) const;
 
   /**
    * The callback used by the MAC to hand over incoming packets to the
@@ -168,7 +168,7 @@ public:
    * \param params 802.15.4 specific parameters, including source and destination addresses
    * \param pkt the packet do be delivered
    */
-  void McpsDataIndication (McpsDataIndicationParams params, Ptr<Packet> pkt);
+  void McpsDataIndication(McpsDataIndicationParams params, Ptr<Packet> pkt);
 
   /**
    * Assign a fixed random variable stream number to the random variables
@@ -177,34 +177,34 @@ public:
    * \param stream first stream index to use
    * \return the number of stream indices assigned by this model
    */
-  int64_t AssignStreams (int64_t stream);
+  int64_t AssignStreams(int64_t stream);
 
 private:
   // Inherited from NetDevice/Object
-  virtual void DoDispose (void);
-  virtual void DoInitialize (void);
+  virtual void DoDispose(void);
+  virtual void DoInitialize(void);
 
   /**
    * Mark NetDevice link as up.
    */
-  void LinkUp (void);
+  void LinkUp(void);
 
   /**
    * Mark NetDevice link as down.
    */
-  void LinkDown (void);
+  void LinkDown(void);
 
   /**
    * Attribute accessor method for the "Channel" attribute.
    *
    * \return the channel to which this NetDevice is attached
    */
-  Ptr<SpectrumChannel> DoGetChannel (void) const;
+  Ptr<SpectrumChannel> DoGetChannel(void) const;
 
   /**
    * Configure PHY, MAC and CSMA/CA.
    */
-  void CompleteConfig (void);
+  void CompleteConfig(void);
 
   /**
    * Builds a "pseudo 48-bit address" from the PanId and Short Address
@@ -223,7 +223,7 @@ private:
    * \param shortAddr The Short MAC address
    * \return a Pseudo-Mac48Adress
    */
-  Mac48Address BuildPseudoMacAddress (uint16_t panId, Mac16Address shortAddr) const;
+  Mac48Address BuildPseudoMacAddress(uint16_t panId, Mac16Address shortAddr) const;
 
   /**
    * The MAC for this NetDevice.

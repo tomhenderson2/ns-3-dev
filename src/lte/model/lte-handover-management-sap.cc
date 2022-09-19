@@ -24,11 +24,11 @@
 namespace ns3
 {
 
-LteHandoverManagementSapProvider::~LteHandoverManagementSapProvider ()
+LteHandoverManagementSapProvider::~LteHandoverManagementSapProvider()
 {
 }
 
-LteHandoverManagementSapUser::~LteHandoverManagementSapUser ()
+LteHandoverManagementSapUser::~LteHandoverManagementSapUser()
 {
 }
 

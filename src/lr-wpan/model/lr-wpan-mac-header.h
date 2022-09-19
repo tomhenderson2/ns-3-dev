@@ -86,314 +86,314 @@ public:
     LONGKEYSOURCE = 3
   };
 
-  LrWpanMacHeader (void);
+  LrWpanMacHeader(void);
 
   /**
    * Constructor
    * \param wpanMacType the header MAC type
    * \param seqNum the sequence number
    */
-  LrWpanMacHeader (enum LrWpanMacType wpanMacType, // Data, ACK, Control MAC Header must have
-                   uint8_t seqNum);                // frame control and sequence number.
-                                                   // Beacon MAC Header must have frame control,
-                                    // sequence number, source PAN Id, source address.
+  LrWpanMacHeader(enum LrWpanMacType wpanMacType, // Data, ACK, Control MAC Header must have
+                  uint8_t seqNum);                // frame control and sequence number.
+                                                  // Beacon MAC Header must have frame control,
+                                                  // sequence number, source PAN Id, source address.
 
-  ~LrWpanMacHeader (void);
+  ~LrWpanMacHeader(void);
 
   /**
    * Get the header type
    * \return the header type
    */
-  enum LrWpanMacType GetType (void) const;
+  enum LrWpanMacType GetType(void) const;
   /**
    * Get the Frame control field
    * \return the Frame control field
    */
-  uint16_t GetFrameControl (void) const;
+  uint16_t GetFrameControl(void) const;
   /**
    * Check if Security Enabled bit of Frame Control is enabled
    * \return true if Security Enabled bit is enabled
    */
-  bool IsSecEnable (void) const;
+  bool IsSecEnable(void) const;
   /**
    * Check if Frame Pending bit of Frame Control is enabled
    * \return true if Frame Pending bit is enabled
    */
-  bool IsFrmPend (void) const;
+  bool IsFrmPend(void) const;
   /**
    * Check if Ack. Request bit of Frame Control is enabled
    * \return true if Ack. Request bit is enabled
    */
-  bool IsAckReq (void) const;
+  bool IsAckReq(void) const;
   /**
    * Check if PAN ID Compression bit of Frame Control is enabled
    * \return true if PAN ID Compression bit is enabled
    */
-  bool IsPanIdComp (void) const;
+  bool IsPanIdComp(void) const;
   /**
    * Get the Reserved bits of Frame control field
    * \return the Reserved bits
    */
-  uint8_t GetFrmCtrlRes (void) const;
+  uint8_t GetFrmCtrlRes(void) const;
   /**
    * Get the Dest. Addressing Mode of Frame control field
    * \return the Dest. Addressing Mode bits
    */
-  uint8_t GetDstAddrMode (void) const;
+  uint8_t GetDstAddrMode(void) const;
   /**
    * Get the Frame Version of Frame control field
    * \return the Frame Version bits
    */
-  uint8_t GetFrameVer (void) const;
+  uint8_t GetFrameVer(void) const;
   /**
    * Get the Source Addressing Mode of Frame control field
    * \return the Source Addressing Mode bits
    */
-  uint8_t GetSrcAddrMode (void) const;
+  uint8_t GetSrcAddrMode(void) const;
   /**
    * Get the frame Sequence number
    * \return the sequence number
    */
-  uint8_t GetSeqNum (void) const;
+  uint8_t GetSeqNum(void) const;
   /**
    * Get the Destination PAN ID
    * \return the Destination PAN ID
    */
-  uint16_t GetDstPanId (void) const;
+  uint16_t GetDstPanId(void) const;
   /**
    * Get the Destination Short address
    * \return the Destination Short address
    */
-  Mac16Address GetShortDstAddr (void) const;
+  Mac16Address GetShortDstAddr(void) const;
   /**
    * Get the Destination Extended address
    * \return the Destination Extended address
    */
-  Mac64Address GetExtDstAddr (void) const;
+  Mac64Address GetExtDstAddr(void) const;
   /**
    * Get the Source PAN ID
    * \return the Source PAN ID
    */
-  uint16_t GetSrcPanId (void) const;
+  uint16_t GetSrcPanId(void) const;
   /**
    * Get the Source Short address
    * \return the Source Short address
    */
-  Mac16Address GetShortSrcAddr (void) const;
+  Mac16Address GetShortSrcAddr(void) const;
   /**
    * Get the Source Extended address
    * \return the Source Extended address
    */
-  Mac64Address GetExtSrcAddr (void) const;
+  Mac64Address GetExtSrcAddr(void) const;
   /**
    * Get the Auxiliary Security Header - Security Control Octect
    * \return the Auxiliary Security Header - Security Control Octect
    */
-  uint8_t GetSecControl (void) const;
+  uint8_t GetSecControl(void) const;
   /**
    * Get the Auxiliary Security Header - Frame Counter Octects
    * \return the Auxiliary Security Header - Frame Counter Octects
    */
-  uint32_t GetFrmCounter (void) const;
+  uint32_t GetFrmCounter(void) const;
 
   /**
    * Get the Auxiliary Security Header - Security Control - Security Level bits
    * \return the Auxiliary Security Header - Security Control - Security Level bits
    */
-  uint8_t GetSecLevel (void) const;
+  uint8_t GetSecLevel(void) const;
   /**
    * Get the Auxiliary Security Header - Security Control - Key Identifier Mode bits
    * \return the Auxiliary Security Header - Security Control - Key Identifier Mode bits
    */
-  uint8_t GetKeyIdMode (void) const;
+  uint8_t GetKeyIdMode(void) const;
   /**
    * Get the Auxiliary Security Header - Security Control - Reserved bits
    * \return the Auxiliary Security Header - Security Control - Reserved bits
    */
-  uint8_t GetSecCtrlReserved (void) const;
+  uint8_t GetSecCtrlReserved(void) const;
   /**
    * Get the Auxiliary Security Header - Key Identifier - Key Source (2 Octects)
    * \return the Auxiliary Security Header - Key Identifier - Key Source  (2 Octects)
    */
-  uint32_t GetKeyIdSrc32 (void) const;
+  uint32_t GetKeyIdSrc32(void) const;
   /**
    * Get the Auxiliary Security Header - Key Identifier - Key Source (4 Octects)
    * \return the Auxiliary Security Header - Key Identifier - Key Source  (4 Octects)
    */
-  uint64_t GetKeyIdSrc64 (void) const;
+  uint64_t GetKeyIdSrc64(void) const;
   /**
    * Get the Auxiliary Security Header - Key Identifier - Key Index
    * \return the Auxiliary Security Header - Key Identifier - Key Index
    */
-  uint8_t GetKeyIdIndex (void) const;
+  uint8_t GetKeyIdIndex(void) const;
   /**
    * Returns true if the header is a beacon
    * \return true if the header is a beacon
    */
-  bool IsBeacon (void) const;
+  bool IsBeacon(void) const;
   /**
    * Returns true if the header is a data
    * \return true if the header is a data
    */
-  bool IsData (void) const;
+  bool IsData(void) const;
   /**
    * Returns true if the header is an ack
    * \return true if the header is an ack
    */
-  bool IsAcknowledgment (void) const;
+  bool IsAcknowledgment(void) const;
   /**
    * Returns true if the header is a command
    * \return true if the header is a command
    */
-  bool IsCommand (void) const;
+  bool IsCommand(void) const;
   /**
    * Set the Frame Control field "Frame Type" bits
    * \param wpanMacType the frame type
    */
-  void SetType (enum LrWpanMacType wpanMacType);
+  void SetType(enum LrWpanMacType wpanMacType);
   /**
    * Set the whole Frame Control field
    * \param frameControl the Frame Control field
    */
-  void SetFrameControl (uint16_t frameControl);
+  void SetFrameControl(uint16_t frameControl);
   /**
    * Set the Frame Control field "Security Enabled" bit to true
    */
-  void SetSecEnable (void);
+  void SetSecEnable(void);
   /**
    * Set the Frame Control field "Security Enabled" bit to false
    */
-  void SetSecDisable (void);
+  void SetSecDisable(void);
   /**
    * Set the Frame Control field "Frame Pending" bit to true
    */
-  void SetFrmPend (void);
+  void SetFrmPend(void);
   /**
    * Set the Frame Control field "Frame Pending" bit to false
    */
-  void SetNoFrmPend (void);
+  void SetNoFrmPend(void);
   /**
    * Set the Frame Control field "Ack. Request" bit to true
    */
-  void SetAckReq (void);
+  void SetAckReq(void);
   /**
    * Set the Frame Control field "Ack. Request" bit to false
    */
-  void SetNoAckReq (void);
+  void SetNoAckReq(void);
   /**
    * Set the Frame Control field "PAN ID Compression" bit to true
    */
-  void SetPanIdComp (void);
+  void SetPanIdComp(void);
   /**
    * Set the Frame Control field "PAN ID Compression" bit to false
    */
-  void SetNoPanIdComp (void);
+  void SetNoPanIdComp(void);
   /**
    * Set the Frame Control field "Reserved" bits
    * \param res reserved bits
    */
-  void SetFrmCtrlRes (uint8_t res);
+  void SetFrmCtrlRes(uint8_t res);
   /**
    * Set the Destination address mode
    * \param addrMode Destination address mode
    */
-  void SetDstAddrMode (uint8_t addrMode);
+  void SetDstAddrMode(uint8_t addrMode);
   /**
    * Set the Frame version
    * \param ver frame version
    */
-  void SetFrameVer (uint8_t ver);
+  void SetFrameVer(uint8_t ver);
   /**
    * Set the Source address mode
    * \param addrMode Source address mode
    */
-  void SetSrcAddrMode (uint8_t addrMode);
+  void SetSrcAddrMode(uint8_t addrMode);
   /**
    * Set the Sequence number
    * \param seqNum sequence number
    */
-  void SetSeqNum (uint8_t seqNum);
+  void SetSeqNum(uint8_t seqNum);
   /* The Source/Destination Addressing fields are only set if SrcAddrMode/DstAddrMode are set */
   /**
    * Set Source address fields
    * \param panId source PAN ID
    * \param addr source address (16 bit)
    */
-  void SetSrcAddrFields (uint16_t panId, Mac16Address addr);
+  void SetSrcAddrFields(uint16_t panId, Mac16Address addr);
   /**
    * Set Source address fields
    * \param panId source PAN ID
    * \param addr source address (64 bit)
    */
-  void SetSrcAddrFields (uint16_t panId, Mac64Address addr);
+  void SetSrcAddrFields(uint16_t panId, Mac64Address addr);
   /**
    * Set Destination address fields
    * \param panId destination PAN ID
    * \param addr destination address (16 bit)
    */
-  void SetDstAddrFields (uint16_t panId, Mac16Address addr);
+  void SetDstAddrFields(uint16_t panId, Mac16Address addr);
   /**
    * Set Destination address fields
    * \param panId destination PAN ID
    * \param addr destination address (64 bit)
    */
-  void SetDstAddrFields (uint16_t panId, Mac64Address addr);
+  void SetDstAddrFields(uint16_t panId, Mac64Address addr);
 
   /* Auxiliary Security Header is only set if Sec Enable (SecU) field is set to 1 */
   /**
    * Set the auxiliary security header "Security Control" octet
    * \param secLevel the "Security Control" octect
    */
-  void SetSecControl (uint8_t secLevel);
+  void SetSecControl(uint8_t secLevel);
   /**
    * Set the auxiliary security header "Frame Counter" octet
    * \param frmCntr the "Frame Counter" octect
    */
-  void SetFrmCounter (uint32_t frmCntr);
+  void SetFrmCounter(uint32_t frmCntr);
   /**
    * Set the Security Control field "Security Level" bits (3 bits)
    * \param secLevel the "Security Level" bits
    */
-  void SetSecLevel (uint8_t secLevel);
+  void SetSecLevel(uint8_t secLevel);
   /**
    * Set the Security Control field "Key Identifier Mode" bits (2 bits)
    * \param keyIdMode the "Key Identifier Mode" bits
    */
-  void SetKeyIdMode (uint8_t keyIdMode);
+  void SetKeyIdMode(uint8_t keyIdMode);
   /**
    * Set the Security Control field "Reserved" bits (3 bits)
    * \param res the "Reserved" bits
    */
-  void SetSecCtrlReserved (uint8_t res);
+  void SetSecCtrlReserved(uint8_t res);
   /* Variable length will be dependent on Key Id Mode*/
   /**
    * Set the Key Index
    * \param keyIndex the Key index
    */
-  void SetKeyId (uint8_t keyIndex);
+  void SetKeyId(uint8_t keyIndex);
   /**
    * Set the Key Index and originator
    * \param keySrc the originator of a group key
    * \param keyIndex the Key index
    */
-  void SetKeyId (uint32_t keySrc, uint8_t keyIndex);
+  void SetKeyId(uint32_t keySrc, uint8_t keyIndex);
   /**
    * Set the Key Index and originator
    * \param keySrc the originator of a group key
    * \param keyIndex the Key index
    */
-  void SetKeyId (uint64_t keySrc, uint8_t keyIndex);
+  void SetKeyId(uint64_t keySrc, uint8_t keyIndex);
   /**
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
-  virtual TypeId GetInstanceTypeId (void) const;
+  static TypeId GetTypeId(void);
+  virtual TypeId GetInstanceTypeId(void) const;
 
-  void Print (std::ostream& os) const;
-  uint32_t GetSerializedSize (void) const;
-  void Serialize (Buffer::Iterator start) const;
-  uint32_t Deserialize (Buffer::Iterator start);
+  void Print(std::ostream& os) const;
+  uint32_t GetSerializedSize(void) const;
+  void Serialize(Buffer::Iterator start) const;
+  uint32_t Deserialize(Buffer::Iterator start);
 
 private:
   /* Frame Control 2 Octets */
@@ -440,8 +440,7 @@ private:
 
   uint8_t m_secctrlReserved; //!< Auxiliary security header - Security Control field - Bit 5-7
 
-  union
-  {
+  union {
     uint32_t m_auxKeyIdKeySrc32; //!< Auxiliary security header - Key Source (4 Octets)
     uint64_t m_auxKeyIdKeySrc64; //!< Auxiliary security header - Key Source (8 Octets)
   };                             //!< Auxiliary security header

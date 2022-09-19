@@ -44,69 +44,69 @@ public:
    * \param I1 the lower boundary of the confidence interval
    * \param I2 the upper boundary of the confidence interval
    */
-  SNRToBlockErrorRateRecord (double snrValue,
-                             double bitErrorRate,
-                             double BlockErrorRate,
-                             double sigma2,
-                             double I1,
-                             double I2);
-  ~SNRToBlockErrorRateRecord (void);
+  SNRToBlockErrorRateRecord(double snrValue,
+                            double bitErrorRate,
+                            double BlockErrorRate,
+                            double sigma2,
+                            double I1,
+                            double I2);
+  ~SNRToBlockErrorRateRecord(void);
 
   /**
    * \return the SNR value
    */
-  double GetSNRValue (void);
+  double GetSNRValue(void);
   /**
    * \return the BER value
    */
-  double GetBitErrorRate (void);
+  double GetBitErrorRate(void);
   /**
    * \return the BlcER value
    */
-  double GetBlockErrorRate (void);
+  double GetBlockErrorRate(void);
   /**
    * \return the standard deviation
    */
-  double GetSigma2 (void);
+  double GetSigma2(void);
   /**
    * \return the lower boundary of the confidence interval
    */
-  double GetI1 (void);
+  double GetI1(void);
   /**
    * \return the upper boundary of the confidence interval
    */
-  double GetI2 (void);
+  double GetI2(void);
   /**
    * \brief copy a record
    * \return a copy of this record
    */
-  SNRToBlockErrorRateRecord* Copy ();
+  SNRToBlockErrorRateRecord* Copy();
 
   /**
    * \brief set the snr value
    * \param snrValue the SNR value
    */
-  void SetSNRValue (double snrValue);
+  void SetSNRValue(double snrValue);
   /**
    * \brief set the BER value
    * \param bitErrorRate the bit error rate value
    */
-  void SetBitErrorRate (double bitErrorRate);
+  void SetBitErrorRate(double bitErrorRate);
   /**
    * \brief set the BlcER value
    * \param blockErrorRate the block error rate value
    */
-  void SetBlockErrorRate (double blockErrorRate);
+  void SetBlockErrorRate(double blockErrorRate);
   /**
    * \brief set the lower boundary of the confidence interval
    * \param i1 the lower boundary of the confidence interval
    */
-  void SetI1 (double i1);
+  void SetI1(double i1);
   /**
    * \brief set the upper boundary of the confidence interval
    * \param i2 the upper boundary of the confidence interval
    */
-  void SetI2 (double i2);
+  void SetI2(double i2);
 
 private:
   double m_snrValue;       ///< SNR value

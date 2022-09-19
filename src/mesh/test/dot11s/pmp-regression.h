@@ -47,8 +47,8 @@ using namespace ns3;
 class PeerManagementProtocolRegressionTest : public TestCase
 {
 public:
-  PeerManagementProtocolRegressionTest ();
-  ~PeerManagementProtocolRegressionTest ();
+  PeerManagementProtocolRegressionTest();
+  ~PeerManagementProtocolRegressionTest();
 
 private:
   /// \internal It is important to have pointers here
@@ -57,11 +57,11 @@ private:
   Time m_time;
 
   /// Create nodes function
-  void CreateNodes ();
+  void CreateNodes();
   /// Create devices function
-  void CreateDevices ();
+  void CreateDevices();
   /// Check results function
-  void CheckResults ();
-  void DoRun ();
+  void CheckResults();
+  void DoRun();
 };
 #endif /* PMP_REGRESSION_H */

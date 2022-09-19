@@ -52,21 +52,21 @@ public:
    * constructor
    *
    */
-  SpectrumChannel ();
+  SpectrumChannel();
   /**
    * destructor
    *
    */
-  virtual ~SpectrumChannel ();
+  virtual ~SpectrumChannel();
 
   // inherited from Object
-  virtual void DoDispose (void);
+  virtual void DoDispose(void);
 
   /**
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
   /**
    * Add the single-frequency propagation loss model to be used
@@ -74,53 +74,53 @@ public:
    *
    * \param loss a pointer to the propagation loss model to be used.
    */
-  void AddPropagationLossModel (Ptr<PropagationLossModel> loss);
+  void AddPropagationLossModel(Ptr<PropagationLossModel> loss);
 
   /**
    * Add the frequency-dependent propagation loss model to be used
    * \param loss a pointer to the propagation loss model to be used.
    */
-  void AddSpectrumPropagationLossModel (Ptr<SpectrumPropagationLossModel> loss);
+  void AddSpectrumPropagationLossModel(Ptr<SpectrumPropagationLossModel> loss);
 
   /**
    * Add the frequency-dependent propagation loss model
    * that is compapatible with the phased antenna arrays at the TX and RX
    * \param loss a pointer to the propagation loss model to be used.
    */
-  void
-  AddPhasedArraySpectrumPropagationLossModel (Ptr<PhasedArraySpectrumPropagationLossModel> loss);
+  void AddPhasedArraySpectrumPropagationLossModel(
+      Ptr<PhasedArraySpectrumPropagationLossModel> loss);
 
   /**
    * Set the propagation delay model to be used
    * \param delay Ptr to the propagation delay model to be used.
    */
-  void SetPropagationDelayModel (Ptr<PropagationDelayModel> delay);
+  void SetPropagationDelayModel(Ptr<PropagationDelayModel> delay);
 
   /**
    * Get the frequency-dependent propagation loss model.
    * \returns a pointer to the propagation loss model.
    */
-  Ptr<SpectrumPropagationLossModel> GetSpectrumPropagationLossModel (void);
+  Ptr<SpectrumPropagationLossModel> GetSpectrumPropagationLossModel(void);
 
   /**
    * Get the frequency-dependent propagation loss model that is
    * compatible with the phased antenna arrays at TX and RX
    * \returns a pointer to the propagation loss model.
    */
-  Ptr<PhasedArraySpectrumPropagationLossModel> GetPhasedArraySpectrumPropagationLossModel (void);
+  Ptr<PhasedArraySpectrumPropagationLossModel> GetPhasedArraySpectrumPropagationLossModel(void);
 
   /**
    * Get the propagation loss model.
    * \returns a pointer to the propagation loss model.
    */
-  Ptr<PropagationLossModel> GetPropagationLossModel (void);
+  Ptr<PropagationLossModel> GetPropagationLossModel(void);
 
   /**
    * Used by attached PHY instances to transmit signals on the channel
    *
    * \param params the parameters of the signals being transmitted
    */
-  virtual void StartTx (Ptr<SpectrumSignalParameters> params) = 0;
+  virtual void StartTx(Ptr<SpectrumSignalParameters> params) = 0;
 
   /**
    * \brief Remove a SpectrumPhy from a channel
@@ -135,7 +135,7 @@ public:
    * @param phy the SpectrumPhy instance to be removed from the channel as
    * a receiver.
    */
-  virtual void RemoveRx (Ptr<SpectrumPhy> phy) = 0;
+  virtual void RemoveRx(Ptr<SpectrumPhy> phy) = 0;
 
   /**
    * \brief Add a SpectrumPhy to a channel, so it can receive packets
@@ -152,7 +152,7 @@ public:
    * \param phy the SpectrumPhy instance to be added to the channel as
    * a receiver.
    */
-  virtual void AddRx (Ptr<SpectrumPhy> phy) = 0;
+  virtual void AddRx(Ptr<SpectrumPhy> phy) = 0;
 
   /**
    * TracedCallback signature for path loss calculation events.
@@ -161,9 +161,9 @@ public:
    * \param [in] rxPhy The RX SpectrumPhy instance.
    * \param [in] lossDb The loss value, in dB.
    */
-  typedef void (*LossTracedCallback) (Ptr<const SpectrumPhy> txPhy,
-                                      Ptr<const SpectrumPhy> rxPhy,
-                                      double lossDb);
+  typedef void (*LossTracedCallback)(Ptr<const SpectrumPhy> txPhy,
+                                     Ptr<const SpectrumPhy> rxPhy,
+                                     double lossDb);
   /**
    * TracedCallback signature for path loss calculation events.
    *
@@ -174,18 +174,18 @@ public:
    * \param [in] propagationGain The propagation gain, in dB.
    * \param [in] pathloss The path loss value, in dB.
    */
-  typedef void (*GainTracedCallback) (Ptr<const MobilityModel> txMobility,
-                                      Ptr<const MobilityModel> rxMobility,
-                                      double txAntennaGain,
-                                      double rxAntennaGain,
-                                      double propagationGain,
-                                      double pathloss);
+  typedef void (*GainTracedCallback)(Ptr<const MobilityModel> txMobility,
+                                     Ptr<const MobilityModel> rxMobility,
+                                     double txAntennaGain,
+                                     double rxAntennaGain,
+                                     double propagationGain,
+                                     double pathloss);
   /**
    * TracedCallback signature for Ptr<const SpectrumSignalParameters>.
    *
    * \param [in] params SpectrumSignalParameters instance.
    */
-  typedef void (*SignalParametersTracedCallback) (Ptr<SpectrumSignalParameters> params);
+  typedef void (*SignalParametersTracedCallback)(Ptr<SpectrumSignalParameters> params);
 
 protected:
   /**

@@ -27,73 +27,68 @@
 namespace ns3
 {
 
-NS_OBJECT_ENSURE_REGISTERED (WimaxMacToMacHeader);
+NS_OBJECT_ENSURE_REGISTERED(WimaxMacToMacHeader);
 
-WimaxMacToMacHeader::WimaxMacToMacHeader (void)
-    : m_len (0)
+WimaxMacToMacHeader::WimaxMacToMacHeader(void)
+    : m_len(0)
 {
 }
 
-WimaxMacToMacHeader::WimaxMacToMacHeader (uint32_t len)
-    : m_len (len)
+WimaxMacToMacHeader::WimaxMacToMacHeader(uint32_t len)
+    : m_len(len)
 {
 }
 
-WimaxMacToMacHeader::~WimaxMacToMacHeader (void)
+WimaxMacToMacHeader::~WimaxMacToMacHeader(void)
 {
 }
 
-TypeId
-WimaxMacToMacHeader::GetTypeId (void)
+TypeId WimaxMacToMacHeader::GetTypeId(void)
 {
-  static TypeId tid = TypeId ("ns3::WimaxMacToMacHeader")
-                          .SetParent<Header> ()
-                          .SetGroupName ("Wimax")
-                          .AddConstructor<WimaxMacToMacHeader> ();
+  static TypeId tid = TypeId("ns3::WimaxMacToMacHeader")
+                          .SetParent<Header>()
+                          .SetGroupName("Wimax")
+                          .AddConstructor<WimaxMacToMacHeader>();
   return tid;
 }
 
-TypeId
-WimaxMacToMacHeader::GetInstanceTypeId (void) const
+TypeId WimaxMacToMacHeader::GetInstanceTypeId(void) const
 {
-  return GetTypeId ();
+  return GetTypeId();
 }
 
-uint8_t
-WimaxMacToMacHeader::GetSizeOfLen (void) const
+uint8_t WimaxMacToMacHeader::GetSizeOfLen(void) const
 {
   uint8_t sizeOfLen = 1;
 
   if (m_len > 127)
+  {
+    sizeOfLen = 2;
+    uint64_t testValue = 0xFF;
+    while (m_len > testValue)
     {
-      sizeOfLen = 2;
-      uint64_t testValue = 0xFF;
-      while (m_len > testValue)
-        {
-          sizeOfLen++;
-          testValue *= 0xFF;
-        }
+      sizeOfLen++;
+      testValue *= 0xFF;
     }
+  }
   return sizeOfLen;
 }
 
-uint32_t
-WimaxMacToMacHeader::GetSerializedSize (void) const
+uint32_t WimaxMacToMacHeader::GetSerializedSize(void) const
 {
-  uint8_t sizeOfLen = GetSizeOfLen ();
+  uint8_t sizeOfLen = GetSizeOfLen();
   if (sizeOfLen == 1)
-    {
-      return 20;
-    }
+  {
+    return 20;
+  }
   else
-    {
-      return 20 + sizeOfLen - 1;
-    }
+  {
+    return 20 + sizeOfLen - 1;
+  }
   // return 19+sizeOfLen;
 }
 
-void
-WimaxMacToMacHeader::Serialize (Buffer::Iterator i) const
+void WimaxMacToMacHeader::Serialize(Buffer::Iterator i) const
 {
   // The following header encoding was reverse-engineered by looking
   // at existing live pcap traces which could be opened with wireshark
@@ -112,37 +107,35 @@ WimaxMacToMacHeader::Serialize (Buffer::Iterator i) const
   uint8_t zero = 0;
 
   for (int j = 0; j < 12; j++)
-    {
-      i.WriteU8 (zero);
-    }
-  i.WriteU16 (0xf008); // eth length/type
-  i.WriteU16 (0x0100); // sequence number
-  i.WriteU16 (0x0100); // number of tlvs
-  i.WriteU8 (0x09);    // type of first tlv
-  uint8_t lenSize = GetSizeOfLen ();
+  {
+    i.WriteU8(zero);
+  }
+  i.WriteU16(0xf008); // eth length/type
+  i.WriteU16(0x0100); // sequence number
+  i.WriteU16(0x0100); // number of tlvs
+  i.WriteU8(0x09);    // type of first tlv
+  uint8_t lenSize = GetSizeOfLen();
   if (lenSize == 1)
-    {
-      i.WriteU8 (m_len);
-    }
+  {
+    i.WriteU8(m_len);
+  }
   else
+  {
+    i.WriteU8((lenSize - 1) | 0x80);
+    for (int j = 0; j < lenSize - 1; j++)
     {
-      i.WriteU8 ((lenSize - 1) | 0x80);
-      for (int j = 0; j < lenSize - 1; j++)
-        {
-          i.WriteU8 ((uint8_t)(m_len >> ((lenSize - 1 - 1 - j) * 8)));
-        }
+      i.WriteU8((uint8_t)(m_len >> ((lenSize - 1 - 1 - j) * 8)));
     }
+  }
 }
 
-uint32_t
-WimaxMacToMacHeader::Deserialize (Buffer::Iterator start)
+uint32_t WimaxMacToMacHeader::Deserialize(Buffer::Iterator start)
 {
   // not needed here
   return 20;
 }
 
-void
-WimaxMacToMacHeader::Print (std::ostream& os) const
+void WimaxMacToMacHeader::Print(std::ostream& os) const
 {
 }
 } // namespace ns3

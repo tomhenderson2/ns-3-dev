@@ -39,18 +39,18 @@ public:
   /**
    * Constructor
    */
-  PhasedArrayModel (void);
+  PhasedArrayModel(void);
 
   /**
    * Destructor
    */
-  virtual ~PhasedArrayModel (void);
+  virtual ~PhasedArrayModel(void);
 
   /**
    * \brief Get the type ID.
    * \return The object TypeId.
    */
-  static TypeId GetTypeId (void);
+  static TypeId GetTypeId(void);
 
   typedef std::vector<std::complex<double>> ComplexVector; //!< type definition for complex vectors
 
@@ -62,7 +62,7 @@ public:
    *         of the field pattern and the second element is the vertical
    *         component of the field pattern
    */
-  virtual std::pair<double, double> GetElementFieldPattern (Angles a) const = 0;
+  virtual std::pair<double, double> GetElementFieldPattern(Angles a) const = 0;
 
   /**
    * Returns the location of the antenna element with the specified
@@ -70,57 +70,57 @@ public:
    * \param index the index of the antenna element
    * \return the 3D vector that represents the position of the element
    */
-  virtual Vector GetElementLocation (uint64_t index) const = 0;
+  virtual Vector GetElementLocation(uint64_t index) const = 0;
 
   /**
    * Returns the number of antenna elements
    * \return the number of antenna elements
    */
-  virtual uint64_t GetNumberOfElements (void) const = 0;
+  virtual uint64_t GetNumberOfElements(void) const = 0;
 
   /**
    * Sets the beamforming vector to be used
    * \param beamformingVector the beamforming vector
    */
-  void SetBeamformingVector (const ComplexVector& beamformingVector);
+  void SetBeamformingVector(const ComplexVector& beamformingVector);
 
   /**
    * Returns the beamforming vector that is currently being used
    * \return the current beamforming vector
    */
-  ComplexVector GetBeamformingVector (void) const;
+  ComplexVector GetBeamformingVector(void) const;
 
   /**
    * Returns the beamforming vector that points towards the specified position
    * \param a the beamforming angle
    * \return the beamforming vector
    */
-  ComplexVector GetBeamformingVector (Angles a) const;
+  ComplexVector GetBeamformingVector(Angles a) const;
 
   /**
    * Returns the steering vector that points toward the specified position
    * \param a the steering angle
    * \return the steering vector
    */
-  ComplexVector GetSteeringVector (Angles a) const;
+  ComplexVector GetSteeringVector(Angles a) const;
 
   /**
    * Sets the antenna model to be used
    * \param antennaElement the antenna model
    */
-  void SetAntennaElement (Ptr<AntennaModel> antennaElement);
+  void SetAntennaElement(Ptr<AntennaModel> antennaElement);
 
   /**
    * Returns a pointer to the AntennaModel instance used to model the elements of the array
    * \return pointer to the AntennaModel instance
    */
-  Ptr<const AntennaModel> GetAntennaElement (void) const;
+  Ptr<const AntennaModel> GetAntennaElement(void) const;
 
   /**
    * Returns the ID of this antenna array instance
    * \return the ID value
    */
-  uint32_t GetId () const;
+  uint32_t GetId() const;
 
 protected:
   /**
@@ -128,14 +128,14 @@ protected:
    * \param vector the ComplexVector
    * \return the euclidean norm
    */
-  static double ComputeNorm (const ComplexVector& vector);
+  static double ComputeNorm(const ComplexVector& vector);
 
   ComplexVector m_beamformingVector;  //!< the beamforming vector in use
   Ptr<AntennaModel> m_antennaElement; //!< the model of the antenna element in use
   bool m_isBfVectorValid;             //!< ensures the validity of the beamforming vector
   static uint32_t
-      m_idCounter;    //!< the ID counter that is used to determine the unique antenna array ID
-  uint32_t m_id{ 0 }; //!< the ID of this antenna array instance
+      m_idCounter;  //!< the ID counter that is used to determine the unique antenna array ID
+  uint32_t m_id{0}; //!< the ID of this antenna array instance
 };
 
 /**
@@ -145,7 +145,7 @@ protected:
  * \param [in] cv A vector of complex values.
  * \returns The reference to the output stream.
  */
-std::ostream& operator<< (std::ostream& os, const PhasedArrayModel::ComplexVector& cv);
+std::ostream& operator<<(std::ostream& os, const PhasedArrayModel::ComplexVector& cv);
 
 } /* namespace ns3 */
 

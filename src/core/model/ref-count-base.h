@@ -49,7 +49,7 @@ public:
   /**
    * This only thing this class does it declare a virtual destructor
    */
-  virtual ~RefCountBase ();
+  virtual ~RefCountBase();
 };
 
 } // namespace ns3

@@ -44,16 +44,16 @@ public:
    * \brief Get the type ID.
    * \return The object TypeId.
    */
-  static TypeId GetTypeId (void);
-  OhBuildingsPropagationLossModel ();
-  ~OhBuildingsPropagationLossModel ();
+  static TypeId GetTypeId(void);
+  OhBuildingsPropagationLossModel();
+  ~OhBuildingsPropagationLossModel();
 
   /**
    * \param a the mobility model of the source
    * \param b the mobility model of the destination
    * \returns the propagation loss (in dBm)
    */
-  virtual double GetLoss (Ptr<MobilityModel> a, Ptr<MobilityModel> b) const;
+  virtual double GetLoss(Ptr<MobilityModel> a, Ptr<MobilityModel> b) const;
 
 private:
   Ptr<OkumuraHataPropagationLossModel> m_okumuraHata; //!< OkumuraHata Propagation Loss Model
