@@ -137,6 +137,8 @@ class WifiPpdu : public SimpleRefCount<WifiPpdu>
     virtual uint16_t GetTransmissionChannelWidth() const;
 
     /**
+     * Get the center frequency of the channel used for transmission.
+     *
      * \return the center frequency (MHz) used for the transmission of this PPDU
      */
     uint16_t GetTxCenterFreq() const;
