@@ -413,7 +413,12 @@ class Ipv4L3Protocol : public Ipv4
 
     /**
      * \brief Process a packet fragment
-     * \param packet the packet
+     *
+     * If this fragment does not complete the packet, the input packet will be unchanged.
+     * If this fragment completes the packet, the packet pointer will be updated
+     * to point to the complete packet and the method will return true.
+     *
+     * \param packet Reference to packet pointer (input and output parameter; see description)
      * \param ipHeader the IP header
      * \param iif Input Interface
      * \return true is the fragment completed the packet

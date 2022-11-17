@@ -659,18 +659,38 @@ Ipv4L3Protocol::Receive(Ptr<NetDevice> device,
         }
     }
 
-    for (SocketList::iterator i = m_sockets.begin(); i != m_sockets.end(); ++i)
-    {
-        NS_LOG_LOGIC("Forwarding to raw socket");
-        Ptr<Ipv4RawSocketImpl> socket = *i;
-        socket->ForwardUp(packet, ipHeader, ipv4Interface);
-    }
-
     if (m_enableDpd && ipHeader.GetDestination().IsMulticast() && UpdateDuplicate(packet, ipHeader))
     {
         NS_LOG_LOGIC("Dropping received packet -- duplicate.");
         m_dropTrace(ipHeader, packet, DROP_DUPLICATE, this, interface);
         return;
+    }
+
+    // Pass complete packets to raw sockets, if any are present
+    if (m_sockets.size())
+    {
+        bool isPacketComplete = true;
+        Ipv4Header finalIpHeader = ipHeader;
+        if (!ipHeader.IsLastFragment() || ipHeader.GetFragmentOffset() != 0)
+        {
+            NS_LOG_LOGIC("Received a fragment, processing " << *packet);
+            isPacketComplete = ProcessFragment(packet, ipHeader, GetInterfaceForDevice(device));
+            if (isPacketComplete)
+            {
+                NS_LOG_LOGIC("Got last fragment, Packet is complete " << *packet);
+                finalIpHeader.SetFragmentOffset(0);
+                finalIpHeader.SetPayloadSize(packet->GetSize());
+            }
+        }
+        if (isPacketComplete)
+        {
+            for (SocketList::iterator i = m_sockets.begin(); i != m_sockets.end(); ++i)
+            {
+                NS_LOG_LOGIC("Forwarding to raw socket");
+                Ptr<Ipv4RawSocketImpl> socket = *i;
+                socket->ForwardUp(packet, finalIpHeader, ipv4Interface);
+            }
+        }
     }
 
     NS_ASSERT_MSG(m_routingProtocol, "Need a routing protocol object to process packets");
