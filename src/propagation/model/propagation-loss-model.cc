@@ -3,7 +3,7 @@
  * Copyright (c) 2005,2006,2007 INRIA
  *
  * This program is free software; you can redistribute it and/or modify
- * it under the terms of the GNU General Public License version 2 as 
+ * it under the terms of the GNU General Public License version 2 as
  * published by the Free Software Foundation;
  *
  * This program is distributed in the hope that it will be useful,
@@ -29,6 +29,8 @@
 #include "ns3/string.h"
 #include "ns3/pointer.h"
 #include <cmath>
+#define PI 3.14159265
+#include <math.h>       /* atan2 */
 
 namespace ns3 {
 
@@ -38,7 +40,7 @@ NS_LOG_COMPONENT_DEFINE ("PropagationLossModel");
 
 NS_OBJECT_ENSURE_REGISTERED (PropagationLossModel);
 
-TypeId 
+TypeId
 PropagationLossModel::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::PropagationLossModel")
@@ -98,14 +100,14 @@ PropagationLossModel::AssignStreams (int64_t stream)
 
 NS_OBJECT_ENSURE_REGISTERED (RandomPropagationLossModel);
 
-TypeId 
+TypeId
 RandomPropagationLossModel::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::RandomPropagationLossModel")
     .SetParent<PropagationLossModel> ()
     .SetGroupName ("Propagation")
     .AddConstructor<RandomPropagationLossModel> ()
-    .AddAttribute ("Variable", "The random variable used to pick a loss every time CalcRxPower is invoked.",
+    .AddAttribute ("Variable", "The random variable used to pick a loss everytime CalcRxPower is invoked.",
                    StringValue ("ns3::ConstantRandomVariable[Constant=1.0]"),
                    MakePointerAccessor (&RandomPropagationLossModel::m_variable),
                    MakePointerChecker<RandomVariableStream> ())
@@ -142,14 +144,14 @@ RandomPropagationLossModel::DoAssignStreams (int64_t stream)
 
 NS_OBJECT_ENSURE_REGISTERED (FriisPropagationLossModel);
 
-TypeId 
+TypeId
 FriisPropagationLossModel::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::FriisPropagationLossModel")
     .SetParent<PropagationLossModel> ()
     .SetGroupName ("Propagation")
     .AddConstructor<FriisPropagationLossModel> ()
-    .AddAttribute ("Frequency", 
+    .AddAttribute ("Frequency",
                    "The carrier frequency (in Hz) at which propagation occurs  (default is 5.15 GHz).",
                    DoubleValue (5.150e9),
                    MakeDoubleAccessor (&FriisPropagationLossModel::SetFrequency,
@@ -159,7 +161,7 @@ FriisPropagationLossModel::GetTypeId (void)
                    DoubleValue (1.0),
                    MakeDoubleAccessor (&FriisPropagationLossModel::m_systemLoss),
                    MakeDoubleChecker<double> ())
-    .AddAttribute ("MinLoss", 
+    .AddAttribute ("MinLoss",
                    "The minimum value (dB) of the total loss, used at short ranges. Note: ",
                    DoubleValue (0.0),
                    MakeDoubleAccessor (&FriisPropagationLossModel::SetMinLoss,
@@ -221,7 +223,7 @@ FriisPropagationLossModel::DbmFromW (double w) const
   return dbm;
 }
 
-double 
+double
 FriisPropagationLossModel::DoCalcRxPower (double txPowerDbm,
                                           Ptr<MobilityModel> a,
                                           Ptr<MobilityModel> b) const
@@ -242,7 +244,7 @@ FriisPropagationLossModel::DoCalcRxPower (double txPowerDbm,
    * L: system loss
    * lambda: wavelength (m)
    *
-   * Here, we ignore tx and rx gain and the input and output values 
+   * Here, we ignore tx and rx gain and the input and output values
    * are in dB or dBm:
    *
    *                           lambda^2
@@ -282,14 +284,14 @@ FriisPropagationLossModel::DoAssignStreams (int64_t stream)
 
 NS_OBJECT_ENSURE_REGISTERED (TwoRayGroundPropagationLossModel);
 
-TypeId 
+TypeId
 TwoRayGroundPropagationLossModel::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::TwoRayGroundPropagationLossModel")
     .SetParent<PropagationLossModel> ()
     .SetGroupName ("Propagation")
     .AddConstructor<TwoRayGroundPropagationLossModel> ()
-    .AddAttribute ("Frequency", 
+    .AddAttribute ("Frequency",
                    "The carrier frequency (in Hz) at which propagation occurs  (default is 5.15 GHz).",
                    DoubleValue (5.150e9),
                    MakeDoubleAccessor (&TwoRayGroundPropagationLossModel::SetFrequency,
@@ -357,7 +359,7 @@ TwoRayGroundPropagationLossModel::GetFrequency (void) const
   return m_frequency;
 }
 
-double 
+double
 TwoRayGroundPropagationLossModel::DbmToW (double dbm) const
 {
   double mw = std::pow (10.0,dbm / 10.0);
@@ -371,7 +373,7 @@ TwoRayGroundPropagationLossModel::DbmFromW (double w) const
   return dbm;
 }
 
-double 
+double
 TwoRayGroundPropagationLossModel::DoCalcRxPower (double txPowerDbm,
                                                  Ptr<MobilityModel> a,
                                                  Ptr<MobilityModel> b) const
@@ -414,7 +416,7 @@ TwoRayGroundPropagationLossModel::DoCalcRxPower (double txPowerDbm,
 
   // Calculate a crossover distance, under which we use Friis
   /*
-   * 
+   *
    * dCross = (4 * pi * Ht * Hr) / lambda
    *
    */
@@ -477,7 +479,7 @@ LogDistancePropagationLossModel::GetTypeId (void)
                    DoubleValue (46.6777),
                    MakeDoubleAccessor (&LogDistancePropagationLossModel::m_referenceLoss),
                    MakeDoubleChecker<double> ())
-  ;
+    ;
   return tid;
 
 }
@@ -531,6 +533,7 @@ LogDistancePropagationLossModel::DoCalcRxPower (double txPowerDbm,
   double rxc = -m_referenceLoss - pathLossDb;
   NS_LOG_DEBUG ("distance="<<distance<<"m, reference-attenuation="<< -m_referenceLoss<<"dB, "<<
                 "attenuation coefficient="<<rxc<<"db");
+
   return txPowerDbm + rxc;
 }
 
@@ -595,7 +598,7 @@ ThreeLogDistancePropagationLossModel::ThreeLogDistancePropagationLossModel ()
 {
 }
 
-double 
+double
 ThreeLogDistancePropagationLossModel::DoCalcRxPower (double txPowerDbm,
                                                      Ptr<MobilityModel> a,
                                                      Ptr<MobilityModel> b) const
@@ -761,7 +764,7 @@ NakagamiPropagationLossModel::DoAssignStreams (int64_t stream)
 
 NS_OBJECT_ENSURE_REGISTERED (FixedRssLossModel);
 
-TypeId 
+TypeId
 FixedRssLossModel::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::FixedRssLossModel")
@@ -808,7 +811,7 @@ FixedRssLossModel::DoAssignStreams (int64_t stream)
 
 NS_OBJECT_ENSURE_REGISTERED (MatrixPropagationLossModel);
 
-TypeId 
+TypeId
 MatrixPropagationLossModel::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::MatrixPropagationLossModel")
@@ -832,7 +835,7 @@ MatrixPropagationLossModel::~MatrixPropagationLossModel ()
 {
 }
 
-void 
+void
 MatrixPropagationLossModel::SetDefaultLoss (double loss)
 {
   m_default = loss;
@@ -861,7 +864,7 @@ MatrixPropagationLossModel::SetLoss (Ptr<MobilityModel> ma, Ptr<MobilityModel> m
     }
 }
 
-double 
+double
 MatrixPropagationLossModel::DoCalcRxPower (double txPowerDbm,
                                            Ptr<MobilityModel> a,
                                            Ptr<MobilityModel> b) const
@@ -932,4 +935,136 @@ RangePropagationLossModel::DoAssignStreams (int64_t stream)
 
 // ------------------------------------------------------------------------- //
 
+NS_OBJECT_ENSURE_REGISTERED (RandomWallPropagationLossModel);
+
+TypeId
+RandomWallPropagationLossModel::GetTypeId (void)
+{
+  static TypeId tid = TypeId ("ns3::RandomWallPropagationLossModel")
+    .SetParent<PropagationLossModel> ()
+    .SetGroupName ("Propagation")
+    .AddConstructor<RandomWallPropagationLossModel> ()
+    .AddAttribute ("Walls",
+                   "Number of walls (unitless)",
+                   DoubleValue (5),
+                   MakeDoubleAccessor (&RandomWallPropagationLossModel::m_walls),
+                   MakeDoubleChecker<double> ())
+    .AddAttribute ("Radius",
+                   "Radius of the wall (meters)",
+                   DoubleValue (30),
+                   MakeDoubleAccessor(&RandomWallPropagationLossModel::m_radius),
+                   MakeDoubleChecker<double> ())
+    .AddAttribute  ("wallLoss",
+                   "Loss incurred by the presence of a wall (dB)",
+                    DoubleValue (15),
+                    MakeDoubleAccessor(&RandomWallPropagationLossModel::m_wallLoss),
+                    MakeDoubleChecker<double> ())
+
+  ;
+  return tid;
+}
+
+RandomWallPropagationLossModel::RandomWallPropagationLossModel ()
+{
+}
+
+double
+RandomWallPropagationLossModel::DoCalcRxPower (double txPowerDbm,
+                                          Ptr<MobilityModel> a,
+                                          Ptr<MobilityModel> b) const
+{
+  double distance = a->GetDistanceFrom (b);
+
+  if (distance <= m_radius)
+    {
+      return txPowerDbm;
+    }
+  else
+    {
+      Vector pos_a = a->GetPosition ();
+      Vector pos_b = b->GetPosition ();
+      Vector pos;
+      if ((pos_a.x != 0) or (pos_a.y !=0)) {
+        // Node A is the STA
+        pos = pos_a;
+      } else {
+        // Node B is the STA
+        pos = pos_b;
+      }
+      double angle = 0;
+      int behindWall = 0;
+      angle = atan2 (pos.y, pos.x) * 180 / PI;
+      angle = std::fmod(angle + 360, 360);
+      if (((int (angle / (360/(2*m_walls)))) % 2) == 1) {
+        behindWall = 1;
+      }
+      return txPowerDbm - behindWall*m_wallLoss;
+    }
+}
+
+int64_t
+RandomWallPropagationLossModel::DoAssignStreams (int64_t stream)
+{
+  return 0;
+}
+
+
+// ------------------------------------------------------------------------- //
+
+// ------------------------------------------------------------------------- //
+
+NS_OBJECT_ENSURE_REGISTERED (RandomLossPropagationLossModel);
+
+TypeId
+RandomLossPropagationLossModel::GetTypeId (void)
+{
+  static TypeId tid = TypeId ("ns3::RandomLossPropagationLossModel")
+    .SetParent<PropagationLossModel> ()
+    .SetGroupName ("Propagation")
+    .AddConstructor<RandomLossPropagationLossModel> ()
+    .AddAttribute ("RvNormal",
+                   "Access to the underlying NormalRandomVariable",
+                   StringValue ("ns3::NormalRandomVariable"),
+                   MakePointerAccessor (&RandomLossPropagationLossModel::m_normalRandomVariable),
+                   MakePointerChecker<NormalRandomVariable> ())
+    .AddAttribute("RandomMean",
+                  "The mean of the normal distribution loss applied for each frame (dB). (Default is 0)",
+                  DoubleValue (0),
+                  MakeDoubleAccessor (&RandomLossPropagationLossModel::m_randomMean),
+                  MakeDoubleChecker<double> ())
+    .AddAttribute("RandomVariance",
+                  "The variance of the normal distribution loss applied for each frame (dB). (Default is 1)",
+                  DoubleValue (1),
+                  MakeDoubleAccessor (&RandomLossPropagationLossModel::m_randomVariance),
+                  MakeDoubleChecker<double> ())
+    .AddAttribute("RandomBound",
+                  "The bound of the normal distribution loss applied for each frame (dB). (Default is 5)",
+                  DoubleValue (1),
+                  MakeDoubleAccessor (&RandomLossPropagationLossModel::m_randomBound),
+                  MakeDoubleChecker<double> ())
+  ;
+  return tid;
+
+}
+
+RandomLossPropagationLossModel::RandomLossPropagationLossModel ()
+{
+}
+
+double
+RandomLossPropagationLossModel::DoCalcRxPower (double txPowerDbm,
+                                                Ptr<MobilityModel> a,
+                                                Ptr<MobilityModel> b) const
+{
+  double randomValue = m_normalRandomVariable->GetValue (m_randomMean, m_randomVariance, m_randomBound);
+  return txPowerDbm + randomValue;
+}
+
+int64_t
+RandomLossPropagationLossModel::DoAssignStreams (int64_t stream)
+{
+  return 0;
+}
+
+// ------------------------------------------------------------------------- //
 } // namespace ns3
