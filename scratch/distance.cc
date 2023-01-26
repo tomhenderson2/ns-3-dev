@@ -55,7 +55,7 @@
 
 using namespace ns3;
 
-NS_LOG_COMPONENT_DEFINE ("vht-wifi-network");
+NS_LOG_COMPONENT_DEFINE ("distance");
 
 /*
 * Function used to dump the mobility of the node on stdout.
@@ -137,6 +137,7 @@ int main (int argc, char *argv[])
   double distance = 30;
   double simulationTime = 30;
   bool verbose = false;
+  bool mobilityPrint = false;
   bool pcap = false;
 
   CommandLine cmd;
@@ -150,6 +151,7 @@ int main (int argc, char *argv[])
   cmd.AddValue ("distance", "Distance between the STA and the AP", distance);
   cmd.AddValue ("dataRate", "Velocity of the STA", dataRate);
   cmd.AddValue("verbose", "Verbose output (tx, rx)", verbose);
+  cmd.AddValue("mobilityPrint", "Mobility print (Remy's output)", mobilityPrint);
   cmd.Parse (argc,argv);
 
   NodeContainer wifiStaNodes;
@@ -279,7 +281,10 @@ int main (int argc, char *argv[])
   Packet::EnablePrinting ();
   Packet::EnableChecking ();
 
-  Simulator::Schedule (Seconds (0), &MobilityPrint, wifiStaNodes.Get(0));
+  if (mobilityPrint)
+    {
+      Simulator::Schedule (Seconds (0), &MobilityPrint, wifiStaNodes.Get(0));
+    }
 
   if(verbose) {
     Config::ConnectWithoutContext ("/NodeList/*/DeviceList/*/$ns3::WifiNetDevice/Phy/MonitorSnifferRx", MakeCallback(&DevMonitorSnifferRx));
@@ -294,13 +299,30 @@ int main (int argc, char *argv[])
   monitor->CheckForLostPackets ();
   Ptr<Ipv4FlowClassifier> classifier = DynamicCast<Ipv4FlowClassifier> (flowmon.GetClassifier ());
   FlowMonitor::FlowStatsContainer stats = monitor->GetFlowStats ();
-  std::cout << "summary,Source Address,Destination Address,Tx Packets,Tx Bytes,Tx Offered,Rx Packets,Rx Bytes,Throughput\n";
+  // Trim the program name from the full pathname
+  const char *programName = strrchr(argv[0], '/');
+  if (programName)
+    // skip past the last /
+    ++programName;   
+  else
+    programName = argv[0];
+  if (mobilityPrint)
+    {
+      std::cout << "summary,Source Address,Destination Address,Tx Packets,Tx Bytes,Tx Offered,Rx Packets,Rx Bytes,Throughput\n";
+    }
   for (std::map<FlowId, FlowMonitor::FlowStats>::const_iterator i = stats.begin (); i != stats.end (); ++i)
   {
-    Ipv4FlowClassifier::FiveTuple t = classifier->FindFlow (i->first);
-    std::cout << "summary," << t.sourceAddress << "," << t.destinationAddress << "," << i->second.txPackets << ","
-    << i->second.txBytes  << "," << i->second.txBytes * 8.0 / (simulationTime-1.0) / 1000 / 1000 << ","
-    << i->second.rxPackets << "," << i->second.rxBytes << ", " << i->second.rxBytes * 8.0 / (simulationTime-1.0) / 1000 / 1000  << "\n";
+    if (mobilityPrint)
+      {
+        Ipv4FlowClassifier::FiveTuple t = classifier->FindFlow (i->first);
+        std::cout << "summary," << t.sourceAddress << "," << t.destinationAddress << "," << i->second.txPackets << ","
+          << i->second.txBytes  << "," << i->second.txBytes * 8.0 / (simulationTime-1.0) / 1000 / 1000 << ","
+          << i->second.rxPackets << "," << i->second.rxBytes << ", " << i->second.rxBytes * 8.0 / (simulationTime-1.0) / 1000 / 1000  << "\n";
+      }
+    else
+      { 
+        std::cout << programName << " " << manager << " " << distance << " " << i->second.rxBytes * 8.0 / (simulationTime-1.0) / 1000 / 1000  << "\n";
+      }
   }
 
   Simulator::Destroy ();
