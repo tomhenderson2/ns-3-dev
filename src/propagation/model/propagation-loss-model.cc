@@ -30,6 +30,7 @@
 #include "ns3/string.h"
 
 #include <cmath>
+#define PI 3.14159265
 
 namespace ns3
 {
@@ -955,5 +956,136 @@ RangePropagationLossModel::DoAssignStreams(int64_t stream)
 }
 
 // ------------------------------------------------------------------------- //
+
+NS_OBJECT_ENSURE_REGISTERED (RandomWallPropagationLossModel);
+
+TypeId
+RandomWallPropagationLossModel::GetTypeId (void)
+{
+  static TypeId tid = TypeId ("ns3::RandomWallPropagationLossModel")
+    .SetParent<PropagationLossModel> ()
+    .SetGroupName ("Propagation")
+    .AddConstructor<RandomWallPropagationLossModel> ()
+    .AddAttribute ("Walls",
+                   "Number of walls (unitless)",
+                   DoubleValue (5),
+                   MakeDoubleAccessor (&RandomWallPropagationLossModel::m_walls),
+                   MakeDoubleChecker<double> ())
+    .AddAttribute ("Radius",
+                   "Radius of the wall (meters)",
+                   DoubleValue (30),
+                   MakeDoubleAccessor(&RandomWallPropagationLossModel::m_radius),
+                   MakeDoubleChecker<double> ())
+    .AddAttribute  ("wallLoss",
+                   "Loss incurred by the presence of a wall (dB)",
+                    DoubleValue (15),
+                    MakeDoubleAccessor(&RandomWallPropagationLossModel::m_wallLoss),
+                    MakeDoubleChecker<double> ())
+
+  ;
+  return tid;
+}
+
+RandomWallPropagationLossModel::RandomWallPropagationLossModel ()
+{
+}
+
+double
+RandomWallPropagationLossModel::DoCalcRxPower (double txPowerDbm,
+                                          Ptr<MobilityModel> a,
+                                          Ptr<MobilityModel> b) const
+{
+  double distance = a->GetDistanceFrom (b);
+
+  if (distance <= m_radius)
+    {
+      return txPowerDbm;
+    }
+  else
+    {
+      Vector pos_a = a->GetPosition ();
+      Vector pos_b = b->GetPosition ();
+      Vector pos;
+      if ((pos_a.x != 0) or (pos_a.y !=0)) {
+        // Node A is the STA
+        pos = pos_a;
+      } else {
+        // Node B is the STA
+        pos = pos_b;
+      }
+      double angle = 0;
+      int behindWall = 0;
+      angle = atan2 (pos.y, pos.x) * 180 / PI;
+      angle = std::fmod(angle + 360, 360);
+      if (((int (angle / (360/(2*m_walls)))) % 2) == 1) {
+        behindWall = 1;
+      }
+      return txPowerDbm - behindWall*m_wallLoss;
+    }
+}
+
+int64_t
+RandomWallPropagationLossModel::DoAssignStreams (int64_t stream)
+{
+  return 0;
+}
+
+
+// ------------------------------------------------------------------------- //
+
+// ------------------------------------------------------------------------- //
+
+NS_OBJECT_ENSURE_REGISTERED (RandomLossPropagationLossModel);
+
+TypeId
+RandomLossPropagationLossModel::GetTypeId (void)
+{
+  static TypeId tid = TypeId ("ns3::RandomLossPropagationLossModel")
+    .SetParent<PropagationLossModel> ()
+    .SetGroupName ("Propagation")
+    .AddConstructor<RandomLossPropagationLossModel> ()
+    .AddAttribute ("RvNormal",
+                   "Access to the underlying NormalRandomVariable",
+                   StringValue ("ns3::NormalRandomVariable"),
+                   MakePointerAccessor (&RandomLossPropagationLossModel::m_normalRandomVariable),
+                   MakePointerChecker<NormalRandomVariable> ())
+    .AddAttribute("RandomMean",
+                  "The mean of the normal distribution loss applied for each frame (dB). (Default is 0)",
+                  DoubleValue (0),
+                  MakeDoubleAccessor (&RandomLossPropagationLossModel::m_randomMean),
+                  MakeDoubleChecker<double> ())
+    .AddAttribute("RandomVariance",
+                  "The variance of the normal distribution loss applied for each frame (dB). (Default is 1)",
+                  DoubleValue (1),
+                  MakeDoubleAccessor (&RandomLossPropagationLossModel::m_randomVariance),
+                  MakeDoubleChecker<double> ())
+    .AddAttribute("RandomBound",
+                  "The bound of the normal distribution loss applied for each frame (dB). (Default is 5)",
+                  DoubleValue (1),
+                  MakeDoubleAccessor (&RandomLossPropagationLossModel::m_randomBound),
+                  MakeDoubleChecker<double> ())
+  ;
+  return tid;
+
+}
+
+RandomLossPropagationLossModel::RandomLossPropagationLossModel ()
+{
+}
+
+double
+RandomLossPropagationLossModel::DoCalcRxPower (double txPowerDbm,
+                                                Ptr<MobilityModel> a,
+                                                Ptr<MobilityModel> b) const
+{
+  double randomValue = m_normalRandomVariable->GetValue (m_randomMean, m_randomVariance, m_randomBound);
+  return txPowerDbm + randomValue;
+}
+
+int64_t
+RandomLossPropagationLossModel::DoAssignStreams (int64_t stream)
+{
+  return 0;
+}
 
 } // namespace ns3
