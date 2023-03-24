@@ -237,6 +237,11 @@ ThompsonSamplingWifiManager::UpdateNextMode(WifiRemoteStation* st) const
         // Thompson sampling
         frameSuccessRate = SampleBetaVariable(1.0 + station->m_mcsStats.at(i).success,
                                               1.0 + station->m_mcsStats.at(i).fails);
+
+        // std::cout << mode << "," << Simulator::Now().GetSeconds() << "," << frameSuccessRate *
+        // rate
+        //           << std::endl;
+
         NS_LOG_DEBUG("Draw"
                      << " success=" << station->m_mcsStats.at(i).success
                      << " fails=" << station->m_mcsStats.at(i).fails

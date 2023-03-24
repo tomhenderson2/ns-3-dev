@@ -1427,6 +1427,7 @@ WifiPhy::CalculateTxDuration(uint32_t size,
     Time duration = CalculatePhyPreambleAndHeaderDuration(txVector) +
                     GetPayloadDuration(size, txVector, band, NORMAL_MPDU, staId);
     NS_ASSERT(duration.IsStrictlyPositive());
+    // std::cout << "p Size: " << size << std::endl;
     return duration;
 }
 
@@ -1726,7 +1727,6 @@ WifiPhy::Send(WifiConstPsduMap psdus, const WifiTxVector& txVector)
 
     m_endTxEvent =
         Simulator::Schedule(txDuration, &WifiPhy::NotifyTxEnd, this, psdus); // TODO: fix for MU
-
     StartTx(ppdu, txVector);
 
     m_channelAccessRequested = false;

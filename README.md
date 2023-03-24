@@ -1,122 +1,120 @@
-# The Network Simulator, Version 3
+Steps to reproduce plots found in:
+Verification of ns-3 Wi-Fi Rate Adaptation Models on AWGN Channels
+authored by Juan Leon, Tom Henderson, Sumit Roy
+(published in Proceedings of 2023 Workshop on ns-3)
+==================================================================
 
-## Table of Contents
+This file overwrites the usual README.md file in ns-3, with instructions
+on how to reproduce Figures 4, 5, and 7 of the WNS3 2023 submission.
+It also provides a program to test all combinations of parameters for
+the three rate control algorithms as described in Section 3.1 Basic Operation.
 
-1) [An overview](#an-open-source-project)
-2) [Building ns-3](#building-ns-3)
-3) [Running ns-3](#running-ns-3)
-4) [Getting access to the ns-3 documentation](#getting-access-to-the-ns-3-documentation)
-5) [Working with the development version of ns-3](#working-with-the-development-version-of-ns-3)
+The code is based on ns-3.37 release with new C++ programs found
+in the scratch directory, and small modifications to ns-3's gnuplot
+and wifi modules.  No change to the wifi module logic has been
+made; the only change was to introduce a new trace source,
+WifiRemoteStationManager::TxVectorChange, to facilitate the plots.
 
-> **NOTE**: Much more substantial information about ns-3 can be found at
-<https://www.nsnam.org>
+## Table of Contents:
 
-## An Open Source project
+1) [File Organization](#file-organization)
+2) [Initial Setup](#initial-setup)
+3) [Steps to reproduce plots found in Figures 4, 5 and 7](#Figures-4-5-7)
 
-ns-3 is a free open source project aiming to build a discrete-event
-network simulator targeted for simulation research and education.
-This is a collaborative project; we hope that
-the missing pieces of the models we have not yet implemented
-will be contributed by the community in an open collaboration
-process.
+## File Organization
 
-The process of contributing to the ns-3 project varies with
-the people involved, the amount of time they can invest
-and the type of model they want to work on, but the current
-process that the project tries to follow is described here:
-<https://www.nsnam.org/developers/contributing-code/>
+This repository is based on ns-3.37 with the following changes and additions.
 
-This README excerpts some details from a more extensive
-tutorial that is maintained at:
-<https://www.nsnam.org/documentation/latest/>
+1) This README.md file has been overwritten
+2) Four C++ programs in the scratch/ directory
+3) Python and YAML files in the scripts/ directory
+4) Small patches to the wifi and stats modules
+5) Top-level shell scripts to reproduce figures
 
-## Building ns-3
+## Initial Setup
 
-The code for the framework and the default models provided
-by ns-3 is built as a set of libraries. User simulations
-are expected to be written as simple programs that make
-use of these ns-3 libraries.
+Prerequisites:  You must have the following Python modules installed:
 
-To build the set of default libraries and the example
-programs included in this package, you need to use the
-tool 'ns3'. Detailed information on how to use ns3 is
-included in the file doc/build.txt
+  matplotlib, pandas, numpy, collections, statistics, yaml
 
-However, the real quick and dirty way to get started is to
-type the command
+and some other modules that are typically built-in but may not be in all
+Python distributions.  See the import statements in the Python scripts in
+the scripts/ directory.
+
+1) Configure ns-3 in optimized mode for fastest execution
 
 ```shell
-./ns3 configure --enable-examples
+./ns3 configure -d optimized --enable-examples
 ```
 
-followed by
+2) Run shell scripts to regenerate figures from the paper.
+
+There are three figures (4, 5, and 7) in the paper that show simulation
+data.  Additionally, the paper notes that the rate controls were
+tested by stepping through a range of received signal strength values
+and by checking all valid combinatorial parameter sets for each rate control,
+and confirming that they converged to an appropriate MCS for the given SNR.
+Scripts to reproduce these tests are also provided.
+
+First, give execution permissions to shell scripts, if not already done.
 
 ```shell
-./ns3
+sudo chmod +x generate-figure-4.sh generate-figure-5.sh generate-figure-7.sh run-raa-combinations.sh
 ```
 
-in the directory which contains this README file. The files
-built will be copied in the build/ directory.
-
-The current codebase is expected to build and run on the
-set of platforms listed in the [release notes](RELEASE_NOTES.md)
-file.
-
-Other platforms may or may not work: we welcome patches to
-improve the portability of the code to these other platforms.
-
-## Running ns-3
-
-On recent Linux systems, once you have built ns-3 (with examples
-enabled), it should be easy to run the sample programs with the
-following command, such as:
+Then, run any or all of the above scripts depending on the results that
+need to be reproduced, such as:
 
 ```shell
-./ns3 run simple-global-routing
+./generate-figure-4.sh
+./generate-figure-5.sh
+./generate-figure-7.sh
+./run-raa-combinations.sh
 ```
+Note that the simulations to generate all of the data for Figure 7 and
+to run all of the combinations take a long time to run (possibly days,
+depending on the CPU).  The scripts do not parallelize across multiple
+CPU cores.
 
-That program should generate a `simple-global-routing.tr` text
-trace file and a set of `simple-global-routing-xx-xx.pcap` binary
-pcap trace files, which can be read by `tcpdump -tt -r filename.pcap`
-The program source can be found in the examples/routing directory.
+3) Output files:
 
-## Getting access to the ns-3 documentation
+Output files produced:
 
-Once you have verified that your build of ns-3 works by running
-the simple-point-to-point example as outlined in 3) above, it is
-quite likely that you will want to get started on reading
-some ns-3 documentation.
+generate-figure-4.sh produces:
+- figure-4-output.txt
+- figure-4.png
 
-All of that documentation should always be available from
-the ns-3 website: <https://www.nsnam.org/documentation/>.
+generate-figure-5.sh produces:
+- figure
+- figure-5-Ideal.eps
+- figure-5-Ideal.plt
+- figure-5-MinstrelHt.eps
+- figure-5-MinstrelHt.plt
+- figure-5-ThompsonSampling.eps
+- figure-5-ThompsonSampling.plt
 
-This documentation includes:
+generate-figure-7.sh produces:
+- figure-7a.csv
+- figure-7a-noconvergence.csv
+- figure-7a.png
+- figure-7b.csv
+- figure-7b-noconvergence.csv
+- figure-7b.png
+- figure-7c.csv
+- figure-7c-noconvergence.csv
+- figure-7c.png
+- figure-7d.csv
+- figure-7d-noconvergence.csv
+- figure-7d.png
 
-- a tutorial
-- a reference manual
-- models in the ns-3 model library
-- a wiki for user-contributed tips: <https://www.nsnam.org/wiki/>
-- API documentation generated using doxygen: this is
-  a reference manual, most likely not very well suited
-  as introductory text:
-  <https://www.nsnam.org/doxygen/index.html>
+run-raa-combinations.sh
+- all-combinations.txt
 
-## Working with the development version of ns-3
+4) Errata
 
-If you want to download and use the development version of ns-3, you
-need to use the tool `git`. A quick and dirty cheat sheet is included
-in the manual, but reading through the git
-tutorials found in the Internet is usually a good idea if you are not
-familiar with it.
-
-If you have successfully installed git, you can get
-a copy of the development version with the following command:
-
-```shell
-git clone https://gitlab.com/nsnam/ns-3-dev.git
-```
-
-However, we recommend to follow the Gitlab guidelines for starters,
-that includes creating a Gitlab account, forking the ns-3-dev project
-under the new account's name, and then cloning the forked repository.
-You can find more information in the [manual](https://www.nsnam.org/docs/manual/html/working-with-git.html).
+The scenario details in Figure 5a do not exactly match the simulations in 
+Figures 5b,c,d.  The starting SNR was 32 dB, not 31 dB, and the SNR decrease was
+20 dB in Figure 5b for Ideal but 25 dB for Figures 5c and 5d.  These changes
+from parameters described in Figure 5a were made to better illustrate
+convergence behavior, but the small differences were not removed from the plots
+and figures before camera-ready submission.
