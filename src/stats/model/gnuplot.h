@@ -161,6 +161,11 @@ class Gnuplot2dDataset : public GnuplotDataset
     void SetStyle(enum Style style);
 
     /**
+     * \param style the style of plotting to use for this dataset with a string.
+     */
+    void SetStyle(const std::string& style);
+
+    /**
      * Change default errorbars style for all newly created objects.
      * \param errorBars the style of errorbars to use for newly created datasets.
      */
@@ -175,6 +180,12 @@ class Gnuplot2dDataset : public GnuplotDataset
      * method.
      */
     void SetErrorBars(enum ErrorBars errorBars);
+
+    /**
+     *
+     * Inverts dataset
+     */
+    void Invert();
 
     /**
      * \param x x coord to new data point
@@ -204,6 +215,15 @@ class Gnuplot2dDataset : public GnuplotDataset
     void Add(double x, double y, double xErrorDelta, double yErrorDelta);
 
     /**
+     * \param x x coord to new data point
+     * \param y y coord to new data point
+     * \param label label to show at point
+     *
+     * Use this method to add a new 2D point with a label
+     */
+    void Add(double x, double y, std::string label);
+
+    /**
      * Add an empty line in the data output sequence. Empty lines in the plot
      * data break continuous lines and do other things in the output.
      */
@@ -215,17 +235,19 @@ class Gnuplot2dDataset : public GnuplotDataset
      */
     struct Point
     {
-        bool empty; //!< the point is empty
-        double x;   //!< X coordinate
-        double y;   //!< Y coordinate
-        double dx;  //!< X error delta
-        double dy;  //!< Y error delta
+        bool empty;        //!< the point is empty
+        double x;          //!< X coordinate
+        double y;          //!< Y coordinate
+        double dx;         //!< X error delta
+        double dy;         //!< Y error delta
+        std::string label; //!< the label for the point
     };
 
     /// The set of points in the dataset
     typedef std::vector<struct Point> PointSet;
 
     static enum Style m_defaultStyle;         //!< default plot style
+    static std::string m_defaultStringStyle;  //!< default plot style
     static enum ErrorBars m_defaultErrorBars; //!< default error bars type
 
     /// Forward declaration of the internal data class.
@@ -300,6 +322,16 @@ class Gnuplot3dDataset : public GnuplotDataset
     void Add(double x, double y, double z);
 
     /**
+     * \param x x coord to new data point
+     * \param y y coord to new data point
+     * \param z z coord to new data point
+     * \param label label to show at point
+     *
+     * Use this method to add a new 3D point with a label
+     */
+    void Add(double x, double y, double z, std::string label);
+
+    /**
      * Add an empty line in the data output sequence. Empty lines in the plot
      * data break continuous lines and do other things in the output.
      */
@@ -315,6 +347,7 @@ class Gnuplot3dDataset : public GnuplotDataset
         double x;   //!< X coordinate
         double y;   //!< Y coordinate
         double z;   //!< Z coordinate
+        std::string label;
     };
 
     /// The set of points in the dataset
