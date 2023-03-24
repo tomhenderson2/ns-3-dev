@@ -1097,6 +1097,7 @@ MinstrelHtWifiManager::DoGetDataTxVector(WifiRemoteStation* st, uint16_t allowed
         if (m_currentRate != dataRate && !station->m_isSampling)
         {
             NS_LOG_DEBUG("New datarate: " << dataRate);
+            m_currentTxVector(txVector);
             m_currentRate = dataRate;
         }
         return txVector;
