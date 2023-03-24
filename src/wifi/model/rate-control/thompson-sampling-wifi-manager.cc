@@ -336,13 +336,7 @@ ThompsonSamplingWifiManager::DoGetDataTxVector(WifiRemoteStation* st, uint16_t a
                  << " guardInterval=" << guardInterval);
 
     uint64_t rate = mode.GetDataRate(channelWidth, guardInterval, nss);
-    if (m_currentRate != rate)
-    {
-        NS_LOG_DEBUG("New datarate: " << rate);
-        m_currentRate = rate;
-    }
-
-    return WifiTxVector(
+    WifiTxVector txVector = WifiTxVector(
         mode,
         GetDefaultTxPowerLevel(),
         GetPreambleForTransmission(mode.GetModulationClass(), GetShortPreambleEnabled()),
@@ -353,6 +347,13 @@ ThompsonSamplingWifiManager::DoGetDataTxVector(WifiRemoteStation* st, uint16_t a
         GetChannelWidthForTransmission(mode, channelWidth),
         GetAggregation(station),
         false);
+    if (m_currentRate != rate)
+    {
+        NS_LOG_DEBUG("New datarate: " << rate);
+        m_currentTxVector(txVector);
+        m_currentRate = rate;
+    }
+    return txVector;
 }
 
 WifiTxVector
