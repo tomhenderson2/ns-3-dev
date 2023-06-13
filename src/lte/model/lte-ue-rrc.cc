@@ -3490,10 +3490,7 @@ void
 LteUeRrc::DoActivateNrSlRadioBearer (bool isTransmit, bool isReceive, const struct SidelinkInfo& slInfo)
 {
   NS_LOG_FUNCTION (this << isTransmit << isReceive);
-  if (slInfo.m_castType != SidelinkInfo::CastType::Unicast)
-    {
-      ActivateNrSlDrb (isTransmit, isReceive, slInfo);
-    }
+  ActivateNrSlDrb (isTransmit, isReceive, slInfo);
 }
 
 void
