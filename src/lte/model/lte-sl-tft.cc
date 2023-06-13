@@ -112,7 +112,7 @@ LteSlTft::LteSlTft (Ptr<LteSlTft> tft)
 }
 
 bool
-LteSlTft::Matches (Ipv4Address ra)
+LteSlTft::Matches (Ipv4Address ra) const
 {
   NS_LOG_FUNCTION (this << ra);
   bool ok = false;
@@ -122,7 +122,7 @@ LteSlTft::Matches (Ipv4Address ra)
 }
 
 bool
-LteSlTft::Matches (Ipv6Address ra)
+LteSlTft::Matches (Ipv6Address ra) const
 {
   NS_LOG_FUNCTION (this << ra);
   bool ok = false;
@@ -132,7 +132,7 @@ LteSlTft::Matches (Ipv6Address ra)
 }
 
 bool
-LteSlTft::Matches (Ipv6Address ra, uint16_t rp)
+LteSlTft::Matches (Ipv6Address ra, uint16_t rp) const
 {
   NS_LOG_FUNCTION (this << ra << rp);
 
@@ -145,7 +145,7 @@ LteSlTft::Matches (Ipv6Address ra, uint16_t rp)
 }
 
 bool
-LteSlTft::Matches (Ipv4Address ra, uint16_t rp)
+LteSlTft::Matches (Ipv4Address ra, uint16_t rp) const
 {
   NS_LOG_FUNCTION (this << ra << rp);
 
@@ -158,7 +158,7 @@ LteSlTft::Matches (Ipv4Address ra, uint16_t rp)
 }
 
 bool
-LteSlTft::Equals (Ptr<LteSlTft> tft)
+LteSlTft::Equals (Ptr<LteSlTft> tft) const
 {
   NS_LOG_FUNCTION (this);
   bool equals = true;
@@ -182,7 +182,7 @@ LteSlTft::Equals (Ptr<LteSlTft> tft)
 }
 
 struct SidelinkInfo
-LteSlTft::GetSidelinkInfo ()
+LteSlTft::GetSidelinkInfo () const
 {
   return m_sidelinkInfo;
 }
@@ -193,7 +193,7 @@ void LteSlTft::SetSidelinkInfoLcId (uint8_t lcId)
 }
 
 bool
-LteSlTft::isReceive ()
+LteSlTft::IsReceive () const
 {
   //receiving if RECEIVE or BIDIRECTIONAL
   NS_ASSERT_MSG (m_direction != LteSlTft::Direction::INVALID, "Invalid TFT direction");
@@ -201,7 +201,7 @@ LteSlTft::isReceive ()
 }
 
 bool
-LteSlTft::isTransmit ()
+LteSlTft::IsTransmit () const
 {
   //transmitting if TRANSMIT or BIDIRECTIONAL
   NS_ASSERT_MSG (m_direction != LteSlTft::Direction::INVALID, "Invalid TFT direction");
@@ -209,7 +209,7 @@ LteSlTft::isTransmit ()
 }
 
 bool
-LteSlTft::isUnicast ()
+LteSlTft::IsUnicast () const
 {
   NS_ASSERT_MSG (m_sidelinkInfo.m_castType != SidelinkInfo::CastType::Invalid, "Invalid TFT communication type");
   return (m_sidelinkInfo.m_castType == SidelinkInfo::CastType::Unicast);

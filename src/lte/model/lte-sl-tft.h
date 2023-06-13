@@ -156,7 +156,7 @@ public:
    * \param ra the remote address
    * \return true if the TFT matches with the parameters, false otherwise.
    */
-  bool Matches (Ipv4Address ra);
+  bool Matches (Ipv4Address ra) const;
 
   /**
    * \brief Function to evaluate if the SL TFT matches the remote IPv6 address
@@ -167,7 +167,7 @@ public:
    *
    * \return true if the TFT matches with the parameters, false otherwise.
    */
-  bool Matches (Ipv6Address ra, uint16_t rp);
+  bool Matches (Ipv6Address ra, uint16_t rp) const;
 
   /**
    * \brief Function to evaluate if the SL TFT matches the remote IPv4 address
@@ -178,7 +178,7 @@ public:
    *
    * \return true if the TFT matches with the parameters, false otherwise.
    */
-  bool Matches (Ipv4Address ra, uint16_t rp);
+  bool Matches (Ipv4Address ra, uint16_t rp) const;
 
   /**
    * \brief Function to evaluate if the SL TFT matches the remote IPv6 address
@@ -188,7 +188,7 @@ public:
    * \return true if the TFT matches with the
    * parameters, false otherwise.
    */
-  bool Matches (Ipv6Address ra);
+  bool Matches (Ipv6Address ra) const;
 
   /**
    * \brief Function to evaluate if the SL TFT is completely equal to another SL TFT
@@ -197,13 +197,13 @@ public:
    * \return true if the provided SL TFT matches with the
    *         actual SL TFT parameters, false otherwise.
    */
-  bool Equals (Ptr<LteSlTft> tft);
+  bool Equals (Ptr<LteSlTft> tft) const;
 
   /**
    * \brief Gets the SidelinkInfo associated with the TFT
    * \return The SidelinkInfo associated with the TFT
    */
-  struct SidelinkInfo GetSidelinkInfo ();
+  struct SidelinkInfo GetSidelinkInfo () const;
 
   /**
    * \brief Set the lcId of the SidelinkInfo associated with the TFT
@@ -216,19 +216,19 @@ public:
    * \brief Indicates if the TFT is for an incoming sidelink bearer
    * \return true if the TFT is for an incoming sidelink bearer
    */
-  bool isReceive ();
+  bool IsReceive () const;
 
   /**
    * \brief Indicates if the TFT is for an outgoing sidelink bearer
    * \return true if the TFT is for an outgoing sidelink bearer
    */
-  bool isTransmit ();
+  bool IsTransmit () const;
 
   /**
    * \brief Indicates if the TFT is for unicast communication
    * \return true if the TFT is for the unicast communication
    */
-  bool isUnicast ();
+  bool IsUnicast () const;
 
 private:
   Direction m_direction {Direction::INVALID}; /**< whether the filter needs to be applied
