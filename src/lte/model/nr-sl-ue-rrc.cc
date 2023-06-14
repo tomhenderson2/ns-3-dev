@@ -155,6 +155,38 @@ NrSlUeRrc::SetTddPattern ()
    m_tddPattern = vector;
 }
 
+std::vector<NrSlUeRrc::LteNrTddSlotType>
+NrSlUeRrc::ConvertTddPattern (std::string tddPattern)
+{
+  static std::unordered_map<std::string, NrSlUeRrc::LteNrTddSlotType> lookupTable =
+  {
+    { "DL", NrSlUeRrc::LteNrTddSlotType::DL },
+    { "UL", NrSlUeRrc::LteNrTddSlotType::UL },
+    { "S",  NrSlUeRrc::LteNrTddSlotType::S },
+    { "F",  NrSlUeRrc::LteNrTddSlotType::F },
+  };
+
+  std::vector<NrSlUeRrc::LteNrTddSlotType> vector;
+  std::stringstream ss (tddPattern);
+  std::string token;
+  std::vector<std::string> extracted;
+
+   while (std::getline(ss, token, '|'))
+     {
+       extracted.push_back(token);
+     }
+
+   for (const auto & v : extracted)
+     {
+       if (lookupTable.find (v) == lookupTable.end())
+         {
+           NS_FATAL_ERROR ("Pattern type " << v << " not valid. Valid values are: DL UL F S");
+         }
+       vector.push_back (lookupTable[v]);
+     }
+  return vector;
+}
+
 const LteRrcSap::SidelinkPreconfigNr
 NrSlUeRrc::DoGetNrSlPreconfiguration ()
 {
