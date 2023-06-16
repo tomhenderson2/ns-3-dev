@@ -3612,9 +3612,9 @@ LteUeRrc::SetOutofCovrgUeRnti ()
 }
 
 void
-LteUeRrc::DoNotifySidelinkReception (uint8_t lcId, uint32_t srcL2Id, uint32_t dstL2Id)
+LteUeRrc::DoNotifySidelinkReception (uint8_t lcId, uint32_t srcL2Id, uint32_t dstL2Id, uint8_t castType, bool harqEnabled)
 {
-  NS_LOG_FUNCTION (this << (uint16_t)lcId << srcL2Id << dstL2Id);
+  NS_LOG_FUNCTION (this << (uint16_t)lcId << srcL2Id << dstL2Id << static_cast<uint16_t> (castType) << harqEnabled);
   //add LC
   Ptr<NrSlDataRadioBearerInfo> slbInfo = AddNrSlRxDrb (srcL2Id, dstL2Id, lcId);
   NS_LOG_INFO ("Created new RX SLRB for group " << dstL2Id << " LCID=" << (slbInfo->m_logicalChannelIdentity & 0xF));
