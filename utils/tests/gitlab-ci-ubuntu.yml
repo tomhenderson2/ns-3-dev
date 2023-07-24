@@ -14,7 +14,7 @@
     - if: $CI_PIPELINE_SOURCE == 'merge_request_event'
       allow_failure: true
   before_script:
-    # The following ppa is needed only for Ubuntu 18.04 to install g++9
+    # The following ppa is needed to install non-default compilers
     - apt update
     - DEBIAN_FRONTEND=noninteractive apt install -y software-properties-common
     - add-apt-repository ppa:ubuntu-toolchain-r/test -y
@@ -44,139 +44,173 @@ weekly-ubuntu:
   script:
     - echo "Starting Ubuntu jobs"
 
-# Ubuntu 18.04 (Until April 2023)
-weekly-build-ubuntu-18.04-debug:
+# Ubuntu 20.04 (Until April 2025) -- tests g++-9
+weekly-build-ubuntu-20.04-debug:
   extends: .weekly-base-ubuntu
   needs: ["weekly-ubuntu"]
-  image: ubuntu:18.04
+  image: ubuntu:20.04
   stage: build
   variables:
     MODE: debug
     LIBGSL: libgsl23
-    COMPILER: g++-9
+    COMPILER: g++
 
-weekly-build-ubuntu-18.04-default:
+weekly-build-ubuntu-20.04-default:
   extends: .weekly-base-ubuntu
   needs: ["weekly-ubuntu"]
-  image: ubuntu:18.04
+  image: ubuntu:20.04
   stage: build
   variables:
     MODE: default
     LIBGSL: libgsl23
-    COMPILER: g++-9
+    COMPILER: g++
 
-weekly-build-ubuntu-18.04-optimized:
+weekly-build-ubuntu-20.04-optimized:
   extends: .weekly-base-ubuntu
   needs: ["weekly-ubuntu"]
-  image: ubuntu:18.04
+  image: ubuntu:20.04
   stage: build
   variables:
     MODE: optimized
     LIBGSL: libgsl23
-    COMPILER: g++-9
+    COMPILER: g++
 
-weekly-test-ubuntu-18.04-default:
+weekly-test-ubuntu-20.04-default:
   extends: .weekly-base-ubuntu
-  image: ubuntu:18.04
+  image: ubuntu:20.04
   stage: test
-  needs: ["weekly-build-ubuntu-18.04-default"]
+  needs: ["weekly-build-ubuntu-20.04-default"]
   dependencies:
-    - weekly-build-ubuntu-18.04-default
+    - weekly-build-ubuntu-20.04-default
   variables:
     MODE: default
     LIBGSL: libgsl23
-    COMPILER: g++-9
+    COMPILER: g++
 
-weekly-test-ubuntu-18.04-optimized:
+weekly-test-ubuntu-20.04-optimized:
   extends: .weekly-base-ubuntu
-  image: ubuntu:18.04
+  image: ubuntu:20.04
   stage: test
-  needs: ["weekly-build-ubuntu-18.04-optimized"]
+  needs: ["weekly-build-ubuntu-20.04-optimized"]
   dependencies:
-    - weekly-build-ubuntu-18.04-optimized
+    - weekly-build-ubuntu-20.04-optimized
   variables:
     MODE: optimized
     LIBGSL: libgsl23
-    COMPILER: g++-9
+    COMPILER: g++
 
-# # Ubuntu 20.04 (Until April 2025)
-# weekly-build-ubuntu-20.04-debug:
-#   extends: .weekly-base-ubuntu
-#   image: ubuntu:20.04
-#   variables:
-#     MODE: debug
-#     LIBGSL: libgsl23
+# Ubuntu 22.04 (Until January 2032) -- tests g++-11
+weekly-build-ubuntu-22.04-debug:
+  extends: .weekly-base-ubuntu
+  needs: ["weekly-ubuntu"]
+  image: ubuntu:22.04
+  stage: build
+  variables:
+    MODE: debug
+    LIBGSL: libgsl27
+    COMPILER: g++
 
-# weekly-build-ubuntu-20.04-default:
-#   extends: .weekly-base-ubuntu
-#   image: ubuntu:20.04
-#   variables:
-#     MODE: default
-#     LIBGSL: libgsl23
+weekly-build-ubuntu-22.04-default:
+  extends: .weekly-base-ubuntu
+  needs: ["weekly-ubuntu"]
+  image: ubuntu:22.04
+  stage: build
+  variables:
+    MODE: default
+    LIBGSL: libgsl27
+    COMPILER: g++
 
-# weekly-build-ubuntu-20.04-optimized:
-#   extends: .weekly-base-ubuntu
-#   image: ubuntu:20.04
-#   variables:
-#     MODE: optimized
-#     LIBGSL: libgsl23
+weekly-build-ubuntu-22.04-optimized:
+  extends: .weekly-base-ubuntu
+  needs: ["weekly-ubuntu"]
+  image: ubuntu:22.04
+  stage: build
+  variables:
+    MODE: optimized
+    LIBGSL: libgsl27
+    COMPILER: g++
 
-# Ubuntu 22.04 (Until January 2032) -- commented out because we are using Ubuntu 22.04 for gcc jobs
-# weekly-build-ubuntu-22.04-debug:
-#   extends: .weekly-base-ubuntu
-#   needs: ["weekly-ubuntu"]
-#   image: ubuntu:22.04
-#   stage: build
-#   variables:
-#     MODE: debug
-#     LIBGSL: libgsl27
-#     COMPILER: g++
+weekly-test-ubuntu-22.04-default:
+  extends: .weekly-base-ubuntu
+  image: ubuntu:22.04
+  stage: test
+  needs: ["weekly-build-ubuntu-22.04-default"]
+  dependencies:
+    - weekly-build-ubuntu-22.04-default
+  variables:
+    MODE: default
+    LIBGSL: libgsl27
+    COMPILER: g++
 
-# weekly-build-ubuntu-22.04-default:
-#   extends: .weekly-base-ubuntu
-#   needs: ["weekly-ubuntu"]
-#   image: ubuntu:22.04
-#   stage: build
-#   variables:
-#     MODE: default
-#     LIBGSL: libgsl27
-#     COMPILER: g++
+weekly-test-ubuntu-22.04-optimized:
+  extends: .weekly-base-ubuntu
+  image: ubuntu:22.04
+  stage: test
+  needs: ["weekly-build-ubuntu-22.04-optimized"]
+  dependencies:
+    - weekly-build-ubuntu-22.04-optimized
+  variables:
+    MODE: optimized
+    LIBGSL: libgsl27
+    COMPILER: g++
 
-# weekly-build-ubuntu-22.04-optimized:
-#   extends: .weekly-base-ubuntu
-#   needs: ["weekly-ubuntu"]
-#   image: ubuntu:22.04
-#   stage: build
-#   variables:
-#     MODE: optimized
-#     LIBGSL: libgsl27
-#     COMPILER: g++
+# Ubuntu 23.04 (Until October 2023) -- tests g++-12
+weekly-build-ubuntu-23.04-debug:
+  extends: .weekly-base-ubuntu
+  needs: ["weekly-ubuntu"]
+  image: ubuntu:23.04
+  stage: build
+  variables:
+    MODE: debug
+    LIBGSL: libgsl27
+    COMPILER: g++
 
-# weekly-test-ubuntu-22.04-default:
-#   extends: .weekly-base-ubuntu
-#   image: ubuntu:22.04
-#   stage: test
-#   needs: ["weekly-build-ubuntu-22.04-default"]
-#   dependencies:
-#     - weekly-build-ubuntu-22.04-default
-#   variables:
-#     MODE: default
-#     LIBGSL: libgsl27
-#     COMPILER: g++
+weekly-build-ubuntu-23.04-default:
+  extends: .weekly-base-ubuntu
+  needs: ["weekly-ubuntu"]
+  image: ubuntu:23.04
+  stage: build
+  variables:
+    MODE: default
+    LIBGSL: libgsl27
+    COMPILER: g++
 
-# weekly-test-ubuntu-22.04-optimized:
-#   extends: .weekly-base-ubuntu
-#   image: ubuntu:22.04
-#   stage: test
-#   needs: ["weekly-build-ubuntu-22.04-optimized"]
-#   dependencies:
-#     - weekly-build-ubuntu-22.04-optimized
-#   variables:
-#     MODE: optimized
-#     LIBGSL: libgsl27
-#     COMPILER: g++
+weekly-build-ubuntu-23.04-optimized:
+  extends: .weekly-base-ubuntu
+  needs: ["weekly-ubuntu"]
+  image: ubuntu:23.04
+  stage: build
+  variables:
+    MODE: optimized
+    LIBGSL: libgsl27
+    COMPILER: g++
 
-# Ubuntu Latest
+weekly-test-ubuntu-23.04-default:
+  extends: .weekly-base-ubuntu
+  image: ubuntu:23.04
+  stage: test
+  needs: ["weekly-build-ubuntu-23.04-default"]
+  dependencies:
+    - weekly-build-ubuntu-23.04-default
+  variables:
+    MODE: default
+    LIBGSL: libgsl27
+    COMPILER: g++
+
+weekly-test-ubuntu-23.04-optimized:
+  extends: .weekly-base-ubuntu
+  image: ubuntu:23.04
+  stage: test
+  needs: ["weekly-build-ubuntu-23.04-optimized"]
+  dependencies:
+    - weekly-build-ubuntu-23.04-optimized
+  variables:
+    MODE: optimized
+    LIBGSL: libgsl27
+    COMPILER: g++
+
+# Ubuntu latest corresponds to the latest LTS release
+# Currently Ubuntu 22.04 LTS -- tests g++-11
 weekly-build-ubuntu-latest-debug:
   extends: .weekly-base-ubuntu
   needs: ["weekly-ubuntu"]
@@ -231,24 +265,59 @@ weekly-test-ubuntu-latest-optimized:
     LIBGSL: libgsl27
     COMPILER: g++
 
-# Ubuntu Rolling
-# weekly-build-ubuntu-rolling-debug:
-#   extends: .weekly-base-ubuntu
-#   image: ubuntu:rolling
-#   variables:
-#     MODE: debug
-#     LIBGSL: libgsl27
+# Ubuntu rolling corresponds to the latest release (LTS or otherwise)
+# Ubuntu 23.04 (Until October 2023) -- tests g++-12
+weekly-build-ubuntu-rolling-debug:
+  extends: .weekly-base-ubuntu
+  needs: ["weekly-ubuntu"]
+  image: ubuntu:rolling
+  stage: build
+  variables:
+    MODE: debug
+    LIBGSL: libgsl27
+    COMPILER: g++
 
-# weekly-build-ubuntu-rolling-default:
-#   extends: .weekly-base-ubuntu
-#   image: ubuntu:rolling
-#   variables:
-#     MODE: default
-#     LIBGSL: libgsl27
+weekly-build-ubuntu-rolling-default:
+  extends: .weekly-base-ubuntu
+  needs: ["weekly-ubuntu"]
+  image: ubuntu:rolling
+  stage: build
+  variables:
+    MODE: default
+    LIBGSL: libgsl27
+    COMPILER: g++
 
-# weekly-build-ubuntu-rolling-optimized:
-#   extends: .weekly-base-ubuntu
-#   image: ubuntu:rolling
-#   variables:
-#     MODE: optimized
-#     LIBGSL: libgsl27
+weekly-build-ubuntu-rolling-optimized:
+  extends: .weekly-base-ubuntu
+  needs: ["weekly-ubuntu"]
+  image: ubuntu:rolling
+  stage: build
+  variables:
+    MODE: optimized
+    LIBGSL: libgsl27
+    COMPILER: g++
+
+weekly-test-ubuntu-rolling-default:
+  extends: .weekly-base-ubuntu
+  image: ubuntu:rolling
+  stage: test
+  needs: ["weekly-build-ubuntu-rolling-default"]
+  dependencies:
+    - weekly-build-ubuntu-rolling-default
+  variables:
+    MODE: default
+    LIBGSL: libgsl27
+    COMPILER: g++
+
+weekly-test-ubuntu-rolling-optimized:
+  extends: .weekly-base-ubuntu
+  image: ubuntu:rolling
+  stage: test
+  needs: ["weekly-build-ubuntu-rolling-optimized"]
+  dependencies:
+    - weekly-build-ubuntu-rolling-optimized
+  variables:
+    MODE: optimized
+    LIBGSL: libgsl27
+    COMPILER: g++
+
