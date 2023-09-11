@@ -251,8 +251,6 @@ NotifyEdcaEnqueue(Ptr<const WifiMpdu> item)
     {
         return;
     }
-    // std::cout << "Enqueue UID " << item->GetPacket()->GetUid() << "  " << Simulator::Now()
-    //           << std::endl;
     // init a map entry if the packet's UID is not present
     auto mapIt =
         m_inFlightPacketMap.insert({item->GetPacket()->GetUid(), std::list<InFlightPacketInfo>()})
@@ -276,8 +274,6 @@ NotifyAppTx(Ptr<const Packet> packet, const Address& address)
     auto mapIt = m_inFlightPacketMap.find(p->GetUid());
     if (mapIt == m_inFlightPacketMap.end())
     {
-        // std::cout << "No packet with UID " << p->GetUid() << " is currently in queue" <<
-        // std::endl;
         return;
     }
 
@@ -288,7 +284,6 @@ NotifyAppTx(Ptr<const Packet> packet, const Address& address)
 
     if (listIt == mapIt->second.end())
     {
-        // std::cout << "Forwarding up a packet that has not been enqueued?" << std::endl;
         return;
     }
 
@@ -338,53 +333,10 @@ NotifyPhyTxBegin(std::string context, Ptr<const Packet> p, double txPowerW)
 
     totalTx += 1;
     nodePacketTxTime[ContextToNodeId(context)][p->GetUid()].push_back(Simulator::Now());
-    // WifiMacHeader hdr;
-    // p->PeekHeader(hdr);
-    // if (hdr.IsData() && (Simulator::Now().GetSeconds() > 9.99))
-    // {
-    //     std::cout << "PHY Tx Node ID " << ContextToNodeId(context)
-    //               << " at T= " << Simulator::Now().GetSeconds() << " for a duration of "
-    //               << hdr.GetRawDuration() << std::endl;
-    // }
-    // std::cout << "Sending addy: " << hdr.GetAddr2() << " receiving addy" << hdr.GetAddr1()
-    //           << " 3 addy" << hdr.GetAddr3() << " 4 addy" << hdr.GetAddr4() << std::endl;
 
-    // // Beacon frame
-    // if (hdr.GetAddr2() == Mac48Address("00:00:00:00:00:00"))
-    // {
-    //     std::cout << p->GetSize() << std::endl;
-
-    //     return;
-    //     uint32_t nodeId = std::stoi(ssid.substr(pos + 1));
-    //     nodePacketTxTime[nodeId][p->GetUid()].push_back(Simulator::Now());
-    // }
-    // else
-    // {
-    //     nodePacketTxTime[MacAddressToNodeId(hdr.GetAddr2())][p->GetUid()].push_back(
-    //         Simulator::Now());
-    // }
-
-    // hdr.GetAddr2();
-
-    // mgtHdr.std::cout << "Sending addy: " << mgtHdr.GetAddr2() << " receiving addy"
-    //                  << mgtHdr.GetAddr1() << " 3 addy" << mgtHdr.GetAddr3() << " 4 addy"
-    //                  << mgtHdr.GetAddr4() << std::endl;
-
-    // if (Simulator::Now().GetSeconds() > 5)
-    // {
-    //     WifiMacHeader hdr;
-    //     p->PeekHeader(hdr);
-    //     // hdr.GetAddr2()
-    //     // std::cout << "Sending addy: " << hdr.GetAddr2() << " receiving addy" << hdr.GetAddr1()
-    //     //           << " 3 addy" << hdr.GetAddr3() << " 4 addy" << hdr.GetAddr4() << std::endl;
-    //     nodePacketTxTime[MacAddressToNodeId(hdr.GetAddr2())][p->GetUid()].push_back(
-    //         Simulator::Now());
-    // }
     auto mapIt = m_inFlightPacketMap.find(p->GetUid());
     if (mapIt == m_inFlightPacketMap.end())
     {
-        // std::cout << "No packet with UID " << p->GetUid() << " is currently in queue" <<
-        // std::endl;
         return;
     }
 
@@ -396,24 +348,8 @@ NotifyPhyTxBegin(std::string context, Ptr<const Packet> p, double txPowerW)
 
     if (listIt == mapIt->second.end())
     {
-        // std::cout << "Forwarding up a packet that has not been enqueued?" << std::endl;
         return;
     }
-    // std::cout << "PHYtxBegin Node" << MacAddressToNodeId(listIt->m_srcAddress) << " "
-    //           << Simulator::Now().GetSeconds() << std::endl;
-
-    // auto iter = nodePacketTxTime[MacAddressToNodeId(listIt->m_srcAddress)].find(p->GetUid());
-    // if (iter == nodePacketTxTime[MacAddressToNodeId(listIt->m_srcAddress)].end())
-    // {
-    //     nodePacketTxTime[MacAddressToNodeId(listIt->m_srcAddress)][p->GetUid()].push_back(
-    //         Simulator::Now());
-    // }
-    // else
-    // {
-    //     // std::cout << "tx the same packet again?" << std::endl;
-    //     nodePacketTxTime[MacAddressToNodeId(listIt->m_srcAddress)][p->GetUid()].push_back(
-    //         Simulator::Now());
-    // }
 
     InFlightPacketInfo info;
     info.m_srcAddress = listIt->m_srcAddress;
@@ -422,8 +358,6 @@ NotifyPhyTxBegin(std::string context, Ptr<const Packet> p, double txPowerW)
     info.m_edcaEnqueueTime = listIt->m_edcaEnqueueTime;
     info.appTypeTxTime = listIt->appTypeTxTime;
     info.m_phyTxTime = Simulator::Now();
-    // info.appTypeRxTime = Simulator::Now();
-    // info.m_L2RxTime = Simulator::Now();
 
     mapIt->second.erase(listIt);
     mapIt->second.insert(mapIt->second.end(), info);
@@ -438,21 +372,6 @@ NotifyPhyTxBegin(std::string context, Ptr<const Packet> p, double txPowerW)
 void
 PhyTxDoneTrace(std::string context, Ptr<const Packet> p)
 {
-    // WifiMacHeader hdr;
-    // p->PeekHeader(hdr);
-    // if (hdr.IsData() && (Simulator::Now().GetSeconds() > 9.99))
-    // {
-    //     std::cout << "PHYTxEnd Node ID " << ContextToNodeId(context)
-    //               << " at T= " << Simulator::Now().GetSeconds() << std::endl;
-    // }
-    // std::cout << "PHYTxDone " << p->GetUid() << std::endl;
-    // auto it = nodePacketTxTime[ContextToNodeId(context)].find(p->GetUid());
-    // if ((it != nodePacketTxTime[ContextToNodeId(context)].end()) &&
-    //     (Simulator::Now().GetSeconds() -
-    //          nodePacketTxTime[ContextToNodeId(context)][p->GetUid()].at(0).GetSeconds() >
-    //      0))
-    // {
-
     nodePacketTxEndTime[ContextToNodeId(context)][p->GetUid()].push_back(Simulator::Now());
 }
 
@@ -465,15 +384,6 @@ PhyTxDoneTrace(std::string context, Ptr<const Packet> p)
 void
 PhyTxDropTrace(std::string context, Ptr<const Packet> p)
 {
-    // auto it = nodePacketTxTime[ContextToNodeId(context)].find(p->GetUid());
-    // if ((it != nodePacketTxTime[ContextToNodeId(context)].end()) &&
-    //     (Simulator::Now().GetSeconds() -
-    //          nodePacketTxTime[ContextToNodeId(context)][p->GetUid()].at(0).GetSeconds() >
-    //      0))
-    // {
-
-    // std::cout << "PHYTxDrop " << Simulator::Now().GetSeconds() << std::endl;
-
     nodePacketTxEndTime[ContextToNodeId(context)][p->GetUid()].push_back(Simulator::Now());
 }
 
@@ -481,13 +391,10 @@ void
 NotifyMacForwardUp(Ptr<const Packet> p)
 {
     // std::cout << "MacForwardUp UID " << p->GetUid() << std::endl;
-    // Ptr<const Packet> p = packet;
 
     auto mapIt = m_inFlightPacketMap.find(p->GetUid());
     if (mapIt == m_inFlightPacketMap.end())
     {
-        // std::cout << "No packet with UID " << p->GetUid() << " is currently in queue" <<
-        // std::endl;
         return;
     }
 
@@ -499,7 +406,6 @@ NotifyMacForwardUp(Ptr<const Packet> p)
 
     if (listIt == mapIt->second.end())
     {
-        std::cout << "Forwarding up a packet that has not been enqueued?" << std::endl;
         return;
     }
     if (listIt->m_dstAddress.IsGroup())
@@ -514,7 +420,6 @@ NotifyMacForwardUp(Ptr<const Packet> p)
     info.m_edcaEnqueueTime = listIt->m_edcaEnqueueTime;
     info.appTypeTxTime = listIt->appTypeTxTime;
     info.m_phyTxTime = listIt->m_phyTxTime;
-    // info.appTypeRxTime = Simulator::Now();
     info.m_L2RxTime = Simulator::Now();
 
     mapIt->second.erase(listIt);
@@ -533,11 +438,9 @@ NotifyAppRx(Ptr<const Packet> packet, const Address& address)
     auto mapIt = m_inFlightPacketMap.find(p->GetUid());
     if (mapIt == m_inFlightPacketMap.end())
     {
-        // std::cout << "No packet with UID " << p->GetUid() << " is currently in queue" <<
-        // std::endl;
         return;
     }
-    // mapIt->second.;
+
     auto listIt = std::find_if(mapIt->second.begin(),
                                mapIt->second.end(),
                                [&p](const InFlightPacketInfo& info) {
@@ -546,7 +449,6 @@ NotifyAppRx(Ptr<const Packet> packet, const Address& address)
 
     if (listIt == mapIt->second.end())
     {
-        std::cout << "Forwarding up a packet that has not been enqueued?" << std::endl;
         return;
     }
     InFlightPacketInfo info;
@@ -560,7 +462,6 @@ NotifyAppRx(Ptr<const Packet> packet, const Address& address)
     info.appTypeRxTime = Simulator::Now();
 
     appTxrec++;
-    // std::cout << "APRX" << std::endl;
 
     mapIt->second.erase(listIt);
     mapIt->second.insert(mapIt->second.end(), info);
@@ -590,15 +491,12 @@ NotifyMsduDequeuedFromEdcaQueue(Ptr<const WifiMpdu> item)
     }
     if (iter->second == Simulator::Now())
     {
-        // std::cout << "last " << iter->second << " now " << Simulator::Now() << std::endl;
         return;
     }
 
     auto mapIt = m_inFlightPacketMap.find(p->GetUid());
     if (mapIt == m_inFlightPacketMap.end())
     {
-        // std::cout << "No packet with UID " << p->GetUid() << " is currently in queue" <<
-        // std::endl;
         return;
     }
 
@@ -609,7 +507,6 @@ NotifyMsduDequeuedFromEdcaQueue(Ptr<const WifiMpdu> item)
 
     if (listIt == mapIt->second.end())
     {
-        // std::cout << "Dequeue a packet that has not been enqueued?" << std::endl;
         return;
     }
 
@@ -641,7 +538,6 @@ NotifyMsduDequeuedFromEdcaQueue(Ptr<const WifiMpdu> item)
         tiVec.push_back(accessDelay);
         tiVec.push_back(txDelay);
         edcaHolSample.insert(std::make_pair(srcNodeId, tiVec));
-        // std::cout << "first Sample: " << newHolSample << "\n";
     }
     else
     {
@@ -659,7 +555,6 @@ NotifyMsduDequeuedFromEdcaQueue(Ptr<const WifiMpdu> item)
 void
 NotifyMsduDroppedAfterDequeueFromEdcaQueue(Ptr<const WifiMpdu> item)
 {
-    // std::cout << "did it work?" << std::endl;
 }
 
 void
@@ -672,9 +567,6 @@ StartStatistics()
         dev->GetMac()->TraceConnectWithoutContext("MacRx", MakeCallback(&NotifyMacForwardUp));
         dev->GetPhy()->TraceConnectWithoutContext("PhyTxPsduBegin",
                                                   MakeCallback(&NotifyPsduForwardedDown));
-        // dev->GetPhy()->TraceConnectWithoutContext(
-        //     "PhyTxBegin",
-        //     MakeCallback(&NotifyPhyTxBegin)); // Trace PHY Tx end events
 
         for (auto& ac : m_aciToString)
         {
@@ -750,8 +642,6 @@ CheckAssociation()
 {
     if (associatedStas < staNodes.GetN())
     {
-        // NS_ABORT_MSG("Not all STA associated. Missing: " << (staNodes.GetN() -
-        // associatedStas));
         std::cout << "RESTARTED ASSOCIATION" << std::endl;
         for (uint32_t i = 0; i < staNodes.GetN(); i++)
         {
@@ -832,11 +722,6 @@ GetRxPower(Ptr<TgaxResidentialPropagationLossModel> tgaxPropModel)
             Ptr<NetDevice> dev2 = wifiNodes.Get(x)->GetDevice(0);
             Ptr<WifiNetDevice> wifi_dev2 = DynamicCast<WifiNetDevice>(dev2);
             Ssid ssid2 = wifi_dev2->GetMac()->GetSsid();
-            // // Only count nodes from other BSS; BSS-1
-            // if (ssid.IsEqual(Ssid("BSS-0")))
-            // {
-            //     continue;
-            // }
             Ptr<Object> object2 = wifiNodes.Get(x);
             Ptr<MobilityModel> model2 = object2->GetObject<MobilityModel>();
             double rxPower = 0;
@@ -844,9 +729,8 @@ GetRxPower(Ptr<TgaxResidentialPropagationLossModel> tgaxPropModel)
             {
                 rxPower += tgaxPropModel->GetRxPower(wifi_phy->GetTxPowerStart(), model1, model2);
             }
-            // std::accumulate(rxPowerList.begin(), rxPowerList.end(), 0) / rxPowerList.size();
+
             nodeRxPower[wifiNodes.Get(i)->GetId()][wifiNodes.Get(x)->GetId()] = (rxPower / 100);
-            // std::accumulate(rxPowerList.begin(), rxPowerList.end(), 0) / rxPowerList.size();
         }
     }
 }
@@ -859,10 +743,6 @@ GetRxPower(Ptr<TgaxResidentialPropagationLossModel> tgaxPropModel)
 void
 PrintPythonPlotCSV(std::string filename)
 {
-    // for (uint32_t i = 0; i < bytes__Received.size(); i++)
-    // {
-    //     std::cout << "Bytes received: " << bytes__Received[i] << std::endl;
-    // }
     std::ofstream outFile;
     outFile.open(filename.c_str(), std::ios_base::trunc);
     if (!outFile.is_open())
@@ -889,20 +769,8 @@ PrintPythonPlotCSV(std::string filename)
     if (appType != "setup-done")
     { // Formula to draw radius of circle
         double max_loss = -(ccaSensitivity - txPower);
-        // double maxDistance = std::pow(10, (max_loss - 40.05 - 20 * std::log10(5e9 / 2.4e9)) /
-        // 20);
         maxDistance = pow(10, ((max_loss - 40.05 - 20 * std::log10(5e9 / 2.4e9)) / 20));
-        // maxDistance = (max_loss - 40.05 - 20 * std::log10(5e9 / 2.4e9)) / (5 - 4 *
-        // std::log10(5));
     }
-    // double maxDistance_log = std::pow(10, max_loss / (10 * 3));
-
-    // max_loss = txPower - ccaSensitivity;
-    // // double maxDistance2 = std::pow(10, (max_loss - 40.05 - 20 * std::log10(5e9 / 2.4e9)) /
-    // // 20);
-    // double maxDistance2 =
-    //     (max_loss - 40.05 - 20 * std::log10(5e9 / 2.4e9)) / (5 - 4 * std::log10(5));
-
     for (uint32_t i = 0; i < apNodes.GetN(); i++)
     {
         Ptr<NetDevice> dev = apNodes.Get(i)->GetDevice(0);
@@ -911,31 +779,15 @@ PrintPythonPlotCSV(std::string filename)
         Ptr<MobilityModel> model = object->GetObject<MobilityModel>();
         Vector pos = model->GetPosition();
         Ssid ssid = wifi_dev->GetMac()->GetSsid();
-        // Ptr<WifiPhy> wifi_phy = wifi_dev->GetPhy();
-        // wifi_phy->SetCcaSensitivityThreshold();
 
         if (appType == "setup-done")
         {
-            // std::string configString = configuration[apNodes.Get(i)->GetId()];
-
             std::string configString = configuration[apNodes.Get(i)->GetId()];
             std::vector<std::string> configValues = csv_split(configString, ',');
             double m_ccaSensitivity = std::stoi(configValues[1]);
             double m_txPower = std::stoi(configValues[2]);
-            // double m_chWidth = std::stoi(configValues[3]);
-            // double m_chNumber = std::stoi(configValues[4]);
-
-            // size_t pos = configString.find(',');
-            // configString = configString.substr(pos + 1);
-            // size_t pos2 = configString.find(',');
-            // std::cout << "CCaSensitivity: " << m_ccaSensitivity << std::endl;
-            // double m_ccaSensitivity = std::stoi(configString.substr(0, pos2));
-            // std::cout << "apTxPower: " << m_txPower << std::endl;
-            // double m_txPower = std::stoi(configString.substr(pos2 + 1));
             // Formula to draw radius of circle
             double max_loss = -(m_ccaSensitivity - m_txPower); // TODO: fix to specific tx power
-            // double maxDistance = std::pow(10, (max_loss - 40.05 - 20 * std::log10(5e9
-            // / 2.4e9)) / 20);
             maxDistance =
                 (max_loss - 40.05 - 20 * std::log10(5e9 / 2.4e9)) / (5 - 4 * std::log10(5));
         }
@@ -959,37 +811,14 @@ PrintPythonPlotCSV(std::string filename)
             std::vector<std::string> configValues = csv_split(configString, ',');
             double m_ccaSensitivity = std::stoi(configValues[1]);
             double m_txPower = std::stoi(configValues[2]);
-            // double m_chWidth = std::stoi(configValues[3]);
-            // double m_chNumber = std::stoi(configValues[4]);
-
-            // size_t pos = configString.find(',');
-            // configString = configString.substr(pos + 1);
-            // size_t pos2 = configString.find(',');
-            // std::cout << "CCaSensitivity: " << m_ccaSensitivity << std::endl;
-            // double m_ccaSensitivity = std::stoi(configString.substr(0, pos2));
-            // std::cout << "apTxPower: " << m_txPower << std::endl;
-
-            // size_t pos = configString.find(',');
-            // configString = configString.substr(pos + 1);
-            // size_t pos2 = configString.find(',');
-            // std::cout << "CCaSensitivity: " << configString.substr(0, pos2) << std::endl;
-            // double m_ccaSensitivity = std::stoi(configString.substr(0, pos2));
-            // std::cout << "apTxPower: " << configString.substr(pos2 + 1) << std::endl;
-            // double m_txPower = std::stoi(configString.substr(pos2 + 1));
             // Formula to draw radius of circle
             double max_loss = -(m_ccaSensitivity - m_txPower); // TODO: fix to specific tx power
-            // double maxDistance = std::pow(10, (max_loss - 40.05 - 20 * std::log10(5e9
-            // / 2.4e9)) / 20);
             maxDistance =
                 (max_loss - 40.05 - 20 * std::log10(5e9 / 2.4e9)) / (5 - 4 * std::log10(5));
         }
         outFile << "STA," << pos.x << "," << pos.y << "," << ssid.PeekString() << "-"
                 << staNodes.Get(i)->GetId() << "-"
                 << "HeMcs" << nodeMcs[staNodes.Get(i)->GetId()] << "," << maxDistance << std::endl;
-        // std::cout << "STA," << pos.x << "," << pos.y << "," << ssid.PeekString() << "-"
-        //           << staNodes.Get(i)->GetId() << "-"
-        //           << "HeMcs" << nodeMcs[staNodes.Get(i)->GetId()] << "," << maxDistance
-        //           << std::endl;
     }
 }
 
@@ -1008,13 +837,6 @@ PhyRxTrace(std::string context, Ptr<const Packet> p, RxPowerWattPerChannelBand p
         std::cout << "PHY-RX-START time=" << Simulator::Now().GetSeconds()
                   << " node=" << ContextToNodeId(context) << std::endl;
     }
-    // for (auto bandPower : power)
-    // {
-    //     std::cout << "PHY-RX-START time=" << Simulator::Now()
-    //               << " node=" << ContextToNodeId(context) << " size=" << p->GetSize()
-    //               << " Band Start " << bandPower.first.first << " Band end "
-    //               << bandPower.first.second << " rxPower: " << bandPower.second << std::endl;
-    // }
 }
 
 std::vector<uint64_t> pid_r_packets;
@@ -1036,28 +858,12 @@ TracePacketTransmission(std::string context,
         uint32_t extractedLength;
         packet->RemoveHeader(subHdr);
         extractedLength = subHdr.GetLength();
-        // std::cout << "Ampdu Length? " << extractedLength << std::endl;
         packet = packet->CreateFragment(0, static_cast<uint32_t>(extractedLength));
     }
     WifiMacHeader hdr;
     packet->PeekHeader(hdr);
     if (hdr.IsData()) // ignore non-data frames
     {
-        if (ContextToNodeId(context) == 3 && Simulator::Now().GetSeconds() > 9.999)
-        {
-            // std::cout << "PHY Tx width " << txVector.GetChannelWidth() << " Node ID "
-            //           << ContextToNodeId(context) << " at T= " << Simulator::Now().GetSeconds()
-            //           << " Ends at: "
-            //           << (WifiPhy::CalculateTxDuration(1538, txVector, WIFI_PHY_BAND_5GHZ) +
-            //               Simulator::Now())
-            //                  .GetSeconds()
-            //           << std::endl;
-        }
-
-        // << " for a duration of "
-        // << WifiPhy::CalculateTxDuration(1538, txVector, WIFI_PHY_BAND_5GHZ)
-        //         .GetSeconds()
-
         nodeWidthTxTime[ContextToNodeId(context)][txVector.GetChannelWidth()].push_back(
             Simulator::Now());
     }
@@ -1086,12 +892,6 @@ TracePacketReception(std::string context,
     Ptr<Packet> packet = p->Copy();
     auto it = std::find(pid_r_packets.begin(), pid_r_packets.end(), packet->GetUid());
 
-    // if (txVector.GetChannelWidth() != 20)
-    // {
-    //     times40MhzChanUsed.emplace_back(Simulator::Now());
-    //     // std::cout << "\n Used a width of: " << txVector.GetChannelWidth() << std::endl;
-    // }
-
     if (it == pid_r_packets.end())
     {
         pid_r_packets.push_back(packet->GetUid());
@@ -1100,14 +900,6 @@ TracePacketReception(std::string context,
     {
         return;
     }
-    // if (ContextToNodeId(context) == staId)
-    // {
-    //     std::cout << "Coincides" << std::endl;
-    // }
-    // else
-    // {
-    //     std::cout << "DOESN't Coincides" << std::endl;
-    // }
     if (txVector.IsAggregation())
     {
         AmpduSubframeHeader subHdr;
@@ -1123,13 +915,9 @@ TracePacketReception(std::string context,
     {
         return;
     }
-    // std::cout << "Sender " << hdr.GetAddr2() << " Destination (packet) " << hdr.GetAddr1()
-    //           << " t_Destination:" << ContextToMac(context) << std::endl;
 
     if (hdr.IsData()) // ignore non-data frames
     {
-        // std::cout << "Packet size: " << packet->GetSize() << std::endl;
-        // std::cout << "SNIFFERRX" << std::endl;
         nodeWidthRxTime[ContextToNodeId(context)][txVector.GetChannelWidth()].push_back(
             Simulator::Now());
         IncrementCounter(packetsReceived, hdr.GetAddr2());
@@ -1138,15 +926,11 @@ TracePacketReception(std::string context,
         auto itTimeFirstReceived = timeFirstReceived.find(hdr.GetAddr2());
         if (itTimeFirstReceived == timeFirstReceived.end())
         {
-            // std::cout << "First Time see addy: " << hdr.GetAddr2() << " at "
-            //           << Simulator::Now().GetSeconds() << std::endl;
             timeFirstReceived.insert(std::make_pair(hdr.GetAddr2(), Simulator::Now()));
         }
         auto itTimeLastReceived = timeLastReceived.find(hdr.GetAddr2());
         if (itTimeLastReceived != timeLastReceived.end())
         {
-            // std::cout << "Last Time see addy: " << hdr.GetAddr2() << " at "
-            //           << Simulator::Now().GetSeconds() << std::endl;
             itTimeLastReceived->second = Simulator::Now();
         }
         else
@@ -1179,65 +963,9 @@ PhyDrop(std::string context, Ptr<const Packet> p, WifiPhyRxfailureReason reas)
     nodeFailureCount[ContextToNodeId(context)][p->GetUid()].push_back(
         std::make_pair(reas, Simulator::Now()));
     drops++;
-    // if (hdr.HasData()) // ignore non-data frames
-    // {
-    //     if (packet->GetSize() >= pktSize)
-    //     {
 
-    // if (p->GetSize() >= pktSize)
-    // {
-    // std::cout << "PHYDROPP " << reas << " at " << Simulator::Now().GetSeconds() << " Packet "
-    //           << p->GetUid() << std::endl;
     typeFailCount[reas] += 1;
-
-    //     }
-    // }
-
-    // if (packet->GetSize() >= pktSize) // ignore non-data frames
-    // {
-    //     drops++;
-    //     // std::cout << "PHYDROP" << std::endl;
-    // }
-    // if (reas == WifiPhyRxfailureReason(RXING))
-    // {
-
-    // }
-    // nodeFailureCount[ContextToNodeId(context)][reas] += 1;
-
-    // std::cout << "PHYDROP Reason: " << reas << std::endl;
 }
-
-// /**
-//  * \ingroup wifi
-//  * Enumeration of the possible reception failure reasons.
-//  */
-// enum WifiPhyRxfailureReason
-// {
-//     UNKNOWN = 0,
-//     UNSUPPORTED_SETTINGS,
-//     CHANNEL_SWITCHING,
-//     RXING,
-//     TXING,
-//     SLEEPING,
-//     POWERED_OFF,
-//     TRUNCATED_TX,
-//     BUSY_DECODING_PREAMBLE,
-//     PREAMBLE_DETECT_FAILURE,
-//     RECEPTION_ABORTED_BY_TX,
-//     L_SIG_FAILURE,
-//     HT_SIG_FAILURE,
-//     SIG_A_FAILURE,
-//     SIG_B_FAILURE,
-//     U_SIG_FAILURE,
-//     EHT_SIG_FAILURE,
-//     PREAMBLE_DETECTION_PACKET_SWITCH,
-//     FRAME_CAPTURE_PACKET_SWITCH,
-//     OBSS_PD_CCA_RESET,
-//     HE_TB_PPDU_TOO_LATE,
-//     FILTERED,
-//     DMG_HEADER_FAILURE,
-//     DMG_ALLOCATION_ENDED
-// };
 
 std::map<uint32_t, std::map<uint64_t, Time>> nodeSuccessCount;
 
@@ -1258,28 +986,7 @@ PhyEnd(std::string context, Ptr<const Packet> p)
     if (packet->GetSize() >= pktSize) // ignore non-data frames
     {
         receives++;
-        // std::cout << "PHYDROP" << std::endl;
     }
-}
-
-void
-ChangeCcaSensitivity(double stepSize, double intervalLength)
-{
-    for (uint32_t i = 0; i < wifiNodes.GetN(); i++)
-    {
-        Ptr<NetDevice> dev = wifiNodes.Get(i)->GetDevice(0);
-        Ptr<WifiNetDevice> wifi_dev = DynamicCast<WifiNetDevice>(dev);
-        Ptr<WifiPhy> wifi_phy = wifi_dev->GetPhy();
-        double currentCca = wifi_phy->GetCcaSensitivityThreshold();
-        // std::cout << "Current Cca: " << currentCca << " next Cca: " << currentCca + stepSize
-        //           << std::endl;
-        Ptr<ThresholdPreambleDetectionModel> preambleCaptureModel =
-            CreateObject<ThresholdPreambleDetectionModel>();
-        preambleCaptureModel->SetAttribute("MinimumRssi", DoubleValue(currentCca + stepSize));
-        wifi_phy->SetCcaSensitivityThreshold(currentCca + stepSize);
-        wifi_phy->SetPreambleDetectionModel(preambleCaptureModel);
-    }
-    Simulator::Schedule(Seconds(intervalLength), &ChangeCcaSensitivity, stepSize, intervalLength);
 }
 
 void
@@ -1305,176 +1012,8 @@ AddressToString(const Address& addr)
     return addressStr.str();
 }
 
-// void
-// FragmentTx(Ptr<const Packet> fragment,
-//            const Address& from,
-//            const Address& to,
-//            const SeqTsSizeFragHeader& header)
-// {
-//     NS_LOG_INFO("Sent fragment " << header.GetFragSeq() << "/" << header.GetFrags()
-//                                  << " of burst seq=" << header.GetSeq()
-//                                  << " of header.GetSize ()=" << header.GetSize()
-//                                  << " (fragment->GetSize ()=" << fragment->GetSize()
-//                                  << ") bytes from " << AddressToString(from) << " to "
-//                                  << AddressToString(to) << " at " << header.GetTs().As(Time::S));
-//     Ptr<const Packet> p = fragment;
-
-//     auto mapIt = m_inFlightPacketMap.find(p->GetUid());
-//     if (mapIt == m_inFlightPacketMap.end())
-//     {
-//         // std::cout << "No packet with UID " << p->GetUid() << " is currently in queue" <<
-//         // std::endl;
-//         return;
-//     }
-
-//     auto listIt =
-//         std::find_if(mapIt->second.begin(),
-//                      mapIt->second.end(),
-//                      [&p](const InFlightPacketInfo& info) { return info.m_ptrToPacket == p; });
-
-//     if (listIt == mapIt->second.end())
-//     {
-//         // std::cout << "Forwarding up a packet that has not been enqueued?" << std::endl;
-//         return;
-//     }
-
-//     InFlightPacketInfo info;
-//     info.m_srcAddress = listIt->m_srcAddress;
-//     info.m_dstAddress = listIt->m_dstAddress;
-//     info.m_ptrToPacket = listIt->m_ptrToPacket;
-//     info.m_edcaEnqueueTime = listIt->m_edcaEnqueueTime;
-//     info.m_edcaDequeueTime = listIt->m_edcaDequeueTime;
-//     info.appTypeTxTime = Simulator::Now();
-
-//     mapIt->second.erase(listIt);
-//     mapIt->second.insert(mapIt->second.end(), info);
-// }
-
-// void
-// FragmentRx(Ptr<const Packet> fragment,
-//            const Address& from,
-//            const Address& to,
-//            const SeqTsSizeFragHeader& header)
-// {
-//     NS_LOG_INFO("Received fragment "
-//                 << header.GetFragSeq() << "/" << header.GetFrags() << " of burst seq="
-//                 << header.GetSeq() << " of header.GetSize ()=" << header.GetSize()
-//                 << " (fragment->GetSize ()=" << fragment->GetSize() << ") bytes from "
-//                 << AddressToString(from) << " to " << AddressToString(to) << " at "
-//                 << header.GetTs().As(Time::S));
-//     Ptr<const Packet> p = fragment;
-
-//     auto mapIt = m_inFlightPacketMap.find(p->GetUid());
-//     if (mapIt == m_inFlightPacketMap.end())
-//     {
-//         std::cout << "No packet with UID " << p->GetUid() << " is currently in queue" <<
-//         std::endl; return;
-//     }
-//     // mapIt->second.;
-//     auto listIt = std::find_if(mapIt->second.begin(),
-//                                mapIt->second.end(),
-//                                [&p](const InFlightPacketInfo& info) {
-//                                    return info.m_ptrToPacket->GetUid() == p->GetUid();
-//                                });
-
-//     if (listIt == mapIt->second.end())
-//     {
-//         std::cout << "Forwarding up a packet that has not been enqueued?" << std::endl;
-//         return;
-//     }
-//     InFlightPacketInfo info;
-//     info.m_srcAddress = listIt->m_srcAddress;
-//     info.m_dstAddress = listIt->m_dstAddress;
-//     info.m_ptrToPacket = listIt->m_ptrToPacket;
-//     info.m_edcaEnqueueTime = listIt->m_edcaEnqueueTime;
-//     info.appTypeTxTime = listIt->appTypeTxTime;
-//     info.m_phyTxTime = listIt->m_phyTxTime;
-//     info.m_L2RxTime = listIt->m_L2RxTime;
-//     info.appTypeRxTime = Simulator::Now();
-//     // if (p->GetSize() >= pktSize) // ignore non-data frames
-//     // {
-//     appTxrec++;
-//     // }
-//     // else
-//     // {
-//     //     std::cout << "Size " << p->GetSize() << std::endl;
-//     // }
-//     // std::cout << "APRX" << std::endl;
-
-//     mapIt->second.erase(listIt);
-//     mapIt->second.insert(mapIt->second.end(), info);
-//     // appTxrec++;
-// }
-
-// void
-// BurstTx(Ptr<const Packet> burst,
-//         const Address& from,
-//         const Address& to,
-//         const SeqTsSizeFragHeader& header)
-// {
-//     NS_LOG_INFO("Sent burst seq=" << header.GetSeq() << " of header.GetSize ()=" <<
-//     header.GetSize()
-//                                   << " (burst->GetSize ()=" << burst->GetSize() << ") bytes from
-//                                   "
-//                                   << AddressToString(from) << " to " << AddressToString(to)
-//                                   << " at " << header.GetTs().As(Time::S));
-//     // std::cout << "APPTX" << std::endl;
-// }
-
-// void
-// BurstRx(Ptr<const Packet> burst,
-//         const Address& from,
-//         const Address& to,
-//         const SeqTsSizeFragHeader& header)
-// {
-//     NS_LOG_INFO("Received burst seq="
-//                 << header.GetSeq() << " of header.GetSize ()=" << header.GetSize()
-//                 << " (burst->GetSize ()=" << burst->GetSize() << ") bytes from "
-//                 << AddressToString(from) << " to " << AddressToString(to) << " at "
-//                 << header.GetTs().As(Time::S));
-//     // std::cout << "APPRX" << std::endl;
-//     // appTxrec++;
-//     // appTxrec++;
-//     // std::cout << "APRX" << std::endl;
-
-//     // Ptr<const Packet> p = burst;
-
-//     // auto mapIt = m_inFlightPacketMap.find(p->GetUid());
-//     // if (mapIt == m_inFlightPacketMap.end())
-//     // {
-//     //     std::cout << "No packet with UID " << p->GetUid() << " is currently in queue" <<
-//     //     std::endl; return;
-//     // }
-//     // // mapIt->second.;
-//     // auto listIt = std::find_if(mapIt->second.begin(),
-//     //                            mapIt->second.end(),
-//     //                            [&p](const InFlightPacketInfo& info) {
-//     //                                return info.m_ptrToPacket->GetUid() == p->GetUid();
-//     //                            });
-
-//     // if (listIt == mapIt->second.end())
-//     // {
-//     //     std::cout << "Forwarding up a packet that has not been enqueued?" << std::endl;
-//     //     return;
-//     // }
-//     // InFlightPacketInfo info;
-//     // info.m_srcAddress = listIt->m_srcAddress;
-//     // info.m_dstAddress = listIt->m_dstAddress;
-//     // info.m_ptrToPacket = listIt->m_ptrToPacket;
-//     // info.m_edcaEnqueueTime = listIt->m_edcaEnqueueTime;
-//     // info.appTypeTxTime = listIt->appTypeTxTime;
-//     // info.m_phyTxTime = listIt->m_phyTxTime;
-//     // info.m_L2RxTime = listIt->m_L2RxTime;
-//     // info.appTypeRxTime = Simulator::Now();
-
-//     // // appTxrec++;
-//     // // std::cout << "APRX" << std::endl;
-
-//     // mapIt->second.erase(listIt);
-//     // mapIt->second.insert(mapIt->second.end(), info);
-// }
-
-// Works by reading the full string into a file to later be parsed in main
+// Works by reading the full file into a map that relates a node to a string to later be parsed in
+// main
 std::map<int, std::string>
 readConfigFile(const std::string& filename)
 {
@@ -1498,7 +1037,6 @@ readConfigFile(const std::string& filename)
         size_t delimiterPos = line.find(':');
         if (delimiterPos != std::string::npos)
         {
-            // std::cout << line.substr(0, delimiterPos) << std::endl;
             int node = std::stoi(line.substr(0, delimiterPos));
             std::string configLine = line.substr(delimiterPos + 1);
             config[node] = configLine;
@@ -1592,7 +1130,6 @@ struct overlappingPackets
 std::vector<overlappingPackets> packetOverlapList;
 std::vector<overlappingPackets> packetOverlapSuccessList;
 std::unordered_map<WifiPhyRxfailureReason, int> typeOverlapCount;
-int totalSimulTx = 0;
 
 void
 createPacketPairs()
@@ -1658,10 +1195,6 @@ createPacketPairs()
                 {
                     if (packet.startTime < reasTime.second && packet.endTime > reasTime.second)
                     {
-                        // std::cout << "Time difference between end of tx and rx drop"
-                        //           << packet.endTime.GetMicroSeconds() -
-                        //                  reasTime.second.GetMicroSeconds()
-                        //           << std::endl;
                         overlappingPackets oPackets;
                         oPackets = packet;
                         oPackets.rxNodeID = packetReasTime.first;
@@ -1680,7 +1213,6 @@ createPacketPairs()
                                      WifiPhyRxfailureReason(RECEPTION_ABORTED_BY_TX)) &&
                                 (packet.ifNodeID != oPackets.rxNodeID))
                             {
-                                // std::cout << "drop txing" << std::endl;
                                 continue;
                             }
                             // Skip adding if the drop reason is RXING or BUSY_DECODING_PREAMBLE
@@ -1692,7 +1224,6 @@ createPacketPairs()
                                        WifiPhyRxfailureReason(PREAMBLE_DETECT_FAILURE))) &&
                                      (packet.ifNodeID == oPackets.rxNodeID))
                             {
-                                // std::cout << "dropped rxing" << std::endl;
                                 continue;
                             }
                             // Skip adding overlapping packets that were received at the same
@@ -1702,7 +1233,6 @@ createPacketPairs()
                             else if (oPackets.reason == WifiPhyRxfailureReason(RXING) &&
                                      oPackets.sync == "synchronously")
                             {
-                                // packetOverlapList.emplace_back(oPackets);
                                 continue;
                             }
                             else
@@ -1729,35 +1259,16 @@ createPacketPairs()
             {
                 if (!((packet.nodeID == packet.ifNodeID) || (packet.packet == packet.ifPacket)))
                 {
-                    // std::cout << "Packet " << iter->first
-                    //           << " Time difference between end of tx and rx done "
-                    //           << iter->second.GetNanoSeconds() -
-                    //           packet.endTime.GetNanoSeconds()
-                    //           << " start time: " << packet.startTime << std::endl;
                     if (packet.ifEndTime.GetSeconds() != 0)
                     {
                         if (std::abs(iter->second.GetNanoSeconds() -
                                      packet.endTime.GetNanoSeconds()) <= 30)
                         {
-                            // if ((duration + 10) - iter->second.GetSeconds() > 0.1)
-                            // {
                             overlappingPackets oPackets;
                             oPackets = packet;
                             oPackets.rxNodeID = packetSTime.first;
                             oPackets.phyDropTime = iter->second;
-                            // std::cout << "Node " << oPackets.nodeID << " Tx the packet "
-                            //           << oPackets.packet << " and it overlapped " <<
-                            //           oPackets.sync
-                            //           << " with packet " << oPackets.ifPacket << " from Node
-                            //           "
-                            //           << oPackets.ifNodeID
-                            //           << "\n but the first packet did not get dropped. It was
-                            //           "
-                            //              "succesfully received at T= "
-                            //           << oPackets.phyDropTime.GetSeconds() << "\n"
-                            //           << std::endl;
                             packetOverlapSuccessList.emplace_back(oPackets);
-                            // }
                         }
                     }
                 }
@@ -1776,8 +1287,6 @@ void
 RateChange(std::string context, uint64_t oldVal, uint64_t newVal)
 {
     nodeMcs[ContextToNodeId(context)] = dataRateToMcs[newVal];
-    // std::cout << "Datarate: " << dataRateToMcs[newVal] << std::endl;
-    // nodeMcs
 }
 
 std::unordered_map<uint64_t, int> bssNode;
@@ -1791,9 +1300,9 @@ main(int argc, char* argv[])
 
     std::string phyMode = "OfdmRate54Mbps"; ///< Constant PHY mode
     double frequency = 5;                   ///< The operating frequency band in GHz: 2.4, 5 or 6
-    uint16_t channelWidths = 20;     ///< The constant channel width in MHz (only for 11n/ac/ax)
-    uint16_t guardIntervalNs = 3200; ///< The guard interval in nanoseconds (800 or 400 for
-                                     ///< 11n/ac, 800 or 1600 or 3200 for 11 ax)
+    uint16_t channelWidth = 20; ///< The constant channel width in MHz (only for 11n/ac/ax)
+    uint16_t gi = 3200;         ///< The guard interval in nanoseconds (800 or 400 for
+                                ///< 11n/ac, 800 or 1600 or 3200 for 11 ax)
     uint16_t pktInterval =
         1000; ///< The socket packet interval in microseconds (a higher value is needed to reach
     ///< saturation conditions as the channel bandwidth or the MCS increases)
@@ -1802,12 +1311,11 @@ main(int argc, char* argv[])
                   ///< txPowers)
     ccaSensitivity = -82;
     std::string standard("11ax"); ///< the 802.11 standard
-    // Disable fragmentation and RTS/CTS
+
     int mcs = -1;
-    bool useObssPd = false;
 
     networkSize = 0;
-
+    // Disable fragmentation and RTS/CTS
     Config::SetDefault("ns3::WifiRemoteStationManager::FragmentationThreshold",
                        StringValue("22000"));
     Config::SetDefault("ns3::WifiRemoteStationManager::RtsCtsThreshold", StringValue("22000"));
@@ -1824,11 +1332,10 @@ main(int argc, char* argv[])
     Config::SetDefault("ns3::WifiMacQueue::MaxDelay", TimeValue(Seconds(20 * duration)));
     bool calculateStats = false;
     int ring = 0;
-    bool autoMCS = false;
+
     double edThreshold = -72;
     CommandLine cmd(__FILE__);
     cmd.AddValue("pktSize", "The packet size in bytes", pktSize);
-    cmd.AddValue("obssPd", "The packet size in bytes", useObssPd);
 
     cmd.AddValue("ed", "edThreshold for all secondary channels", edThreshold);
     cmd.AddValue("rng", "The seed run number", seedNumber);
@@ -1840,7 +1347,7 @@ main(int argc, char* argv[])
     cmd.AddValue("ccaSensitivity", "The cca sensitivity (-82dBm)", ccaSensitivity);
     cmd.AddValue("duration", "Time duration for each trial in seconds", duration);
     cmd.AddValue("pcap", "Enable/disable PCAP tracing", pcap);
-    cmd.AddValue("autoMCS", "Enable/disable automatic choice of MCS", autoMCS);
+
     cmd.AddValue("networkSize", "Number of stations per bss", networkSize);
     cmd.AddValue("standard", "Set the standard (11a, 11b, 11g, 11n, 11ac, 11ax)", standard);
     cmd.AddValue("apNodes", "Number of APs", apNodeCount);
@@ -1851,11 +1358,11 @@ main(int argc, char* argv[])
                  calculateStats);
     cmd.AddValue("channelWidth",
                  "Set the constant channel width in MHz (only for 11n/ac/ax)",
-                 channelWidths);
+                 channelWidth);
     cmd.AddValue("gi",
                  "Set the the guard interval in nanoseconds (800 or 400 for 11n/ac, 800 or 1600 or "
                  "3200 for 11 ax)",
-                 guardIntervalNs);
+                 gi);
     cmd.AddValue("maxMpdus",
                  "Set the maximum number of MPDUs in A-MPDUs (0 to disable MPDU aggregation)",
                  maxMpdus);
@@ -1865,50 +1372,23 @@ main(int argc, char* argv[])
     cmd.AddValue("boxsize", "Set the size of the box in meters", boxSize);
     cmd.Parse(argc, argv);
 
-    // // These test objects are not rooted in any ns-3 configuration namespace.
-    // // This is usually done automatically for ns3 nodes and channels, but
-    // // we can establish a new root and anchor one of them there (note; we
-    // // can't use two objects of the same type as roots).  Rooting one of these
-    // // is necessary for it to show up in the config namespace so that
-    // // ConfigureAttributes() will work below.
-    // Ptr<ConfigExample> b_obj = CreateObject<ConfigExample>();
-    // b_obj->SetAttribute("TestInt16", IntegerValue(-3));
-    // Config::RegisterRootNamespaceObject(b_obj);
-    // // Output config store to txt format
-    // Config::SetDefault("ns3::ConfigStore::Filename", StringValue("output-attributes.txt"));
-    // Config::SetDefault("ns3::ConfigStore::FileFormat", StringValue("RawText"));
-    // Config::SetDefault("ns3::ConfigStore::Mode", StringValue("Save"));
-    // ConfigStore outputConfig2;
-    // outputConfig2.ConfigureDefaults();
-    // outputConfig2.ConfigureAttributes();
-
     RngSeedManager::SetSeed(seedNumber);
     RngSeedManager::SetRun(seedNumber);
-
+    // Populates a map that relates datarate to MCS
     for (int i = 0; i < 12; i++)
     {
-        // std::cout << "Datarate: " << HePhy::GetDataRate(i, channelWidths, guardIntervalNs, 1)
-        //           << std::endl;
-        dataRateToMcs[HePhy::GetDataRate(i, channelWidths, guardIntervalNs, 1)] = i;
+        dataRateToMcs[HePhy::GetDataRate(i, channelWidth, gi, 1)] = i;
     }
-
+    // If not default get value from command line "HeMcs10"
     if (phyMode != "OfdmRate54Mbps")
     {
         mcs = std::stoi(phyMode.substr(phyMode.find("s") + 1));
     }
-    // if (networkSize < 3)
-    // {
-    //     pktInterval = 100;
-    // }
-    // LogComponentEnable("StaWifiMac", LOG_LEVEL_ALL);
-    // LogComponentEnable("WifiAssocManager", LOG_LEVEL_ALL);
-    // LogComponentEnable("ApWifiMac", LOG_LEVEL_ALL);
 
-    // LogComponentEnable("PhyEntity", LOG_LEVEL_ALL);
-    int channelWidth = channelWidths;
-    int gi = guardIntervalNs;
     apNodes.Create(apNodeCount);
     staNodes.Create(apNodeCount * networkSize);
+
+    // Generate "config.txt" if setup not done
     if (appType == "setup")
     {
         CreateTrafficConfigurationTemplate("config.txt");
@@ -1918,12 +1398,11 @@ main(int argc, char* argv[])
                   << std::endl;
         return 0;
     }
+    // Use configuration found in "config.txt"
     else if (appType == "setup-done")
     {
         configuration = readConfigFile("config.txt");
     }
-
-    // std::cout << "Traffic type for STA1: " << configuration[2] << std::endl;
 
     WifiStandard wifiStandard;
     if (standard == "11a")
@@ -2024,7 +1503,7 @@ main(int argc, char* argv[])
         }
         else if (propagationModel == "fixed")
         {
-            wifiChannel.AddPropagationLoss("ns3::FixedRssLossModel", "Rss", DoubleValue(160));
+            wifiChannel.AddPropagationLoss("ns3::FixedRssLossModel", "Rss", DoubleValue(-80));
         }
     }
     else if (frequency == 5)
@@ -2050,7 +1529,7 @@ main(int argc, char* argv[])
         }
         else if (propagationModel == "fixed")
         {
-            wifiChannel.AddPropagationLoss("ns3::FixedRssLossModel", "Rss", DoubleValue(160));
+            wifiChannel.AddPropagationLoss("ns3::FixedRssLossModel", "Rss", DoubleValue(-80));
         }
     }
     else
@@ -2076,51 +1555,35 @@ main(int argc, char* argv[])
         }
         else if (propagationModel == "fixed")
         {
-            wifiChannel.AddPropagationLoss("ns3::FixedRssLossModel", "Rss", DoubleValue(160));
+            wifiChannel.AddPropagationLoss("ns3::FixedRssLossModel", "Rss", DoubleValue(-80));
         }
     }
 
     WifiHelper wifi;
     wifi.SetStandard(wifiStandard);
-    if (!autoMCS)
-    {
-        wifi.SetRemoteStationManager("ns3::ConstantRateWifiManager",
-                                     "DataMode",
-                                     StringValue(phyMode),
-                                     "ControlMode",
-                                     StringValue("OfdmRate54Mbps"));
-    }
-    else
-    {
-        Config::SetDefault("ns3::IdealWifiManager::autoMCS", BooleanValue(autoMCS));
-        wifi.SetRemoteStationManager("ns3::IdealWifiManager");
-    }
+    wifi.SetRemoteStationManager("ns3::ConstantRateWifiManager",
+                                 "DataMode",
+                                 StringValue(phyMode),
+                                 "ControlMode",
+                                 StringValue("OfdmRate54Mbps"));
+
     YansWifiPhyHelper phy;
     phy.SetErrorRateModel("ns3::NistErrorRateModel");
 
     phy.SetChannel(wifiChannel.Create());
     phy.SetPcapDataLinkType(WifiPhyHelper::DLT_IEEE802_11_RADIO);
 
-    // // phy.Set ("RxSensitivity", DoubleValue (-91));
-    // phy.DisablePreambleDetectionModel();
-    // // phy.SetCcaSensitivityThreshold(m_CcaSensitivityDbm);
-    // phy.Set("CcaEdThreshold", DoubleValue(ccaSensitivity + 40));
-
     if (appType != "setup-done")
     {
-        // phy.SetPreambleDetectionModel("ns3::ThresholdPreambleDetectionModel",
-        //                               "MinimumRssi",
-        //                               DoubleValue(ccaSensitivity));
-        phy.DisablePreambleDetectionModel();
+        phy.SetPreambleDetectionModel("ns3::ThresholdPreambleDetectionModel",
+                                      "MinimumRssi",
+                                      DoubleValue(ccaSensitivity));
         phy.Set("CcaSensitivity", DoubleValue(ccaSensitivity));
-        // phy.Set("CcaEdThreshold", DoubleValue(ccaSensitivity + 20));
         phy.Set("TxPowerStart", DoubleValue(txPower));
         phy.Set("TxPowerEnd", DoubleValue(txPower));
     }
     uint64_t beaconInterval = 100 * 1024;
 
-    // phy.Set("TxPowerStart", DoubleValue(txPower));
-    // phy.Set("TxPowerEnd", DoubleValue(txPower));
     WifiMacHelper mac;
     for (int i = 0; i < apNodeCount; ++i)
     {
@@ -2130,57 +1593,18 @@ main(int argc, char* argv[])
             std::vector<std::string> configValues = csv_split(configString, ',');
             double m_ccaSensitivity = std::stoi(configValues[1]);
             double m_txPower = std::stoi(configValues[2]);
-            // double m_chWidth = std::stoi(configValues[3]);
-            // double m_chNumber = std::stoi(configValues[4]);
 
-            // phy.Set("CcaEdThreshold", DoubleValue(edThreshold));
+            phy.Set("CcaSensitivity", DoubleValue(m_ccaSensitivity));
+            phy.SetPreambleDetectionModel("ns3::ThresholdPreambleDetectionModel",
+                                          "MinimumRssi",
+                                          DoubleValue(m_ccaSensitivity));
 
-            // Ptr<WifiNetDevice> wifi_dev = DynamicCast<WifiNetDevice>(dev);
-            // std::tuple<double, double, double> edThresholds{-82, -82, -82};
-            // wifi_dev->GetVhtConfiguration()->SetSecondaryCcaSensitivityThresholds(edThresholds);
-            // phy.Set("CcaEdThreshold", DoubleValue(m_ccaSensitivity - 20));
-            // phy.DisablePreambleDetectionModel();
-
-            if (useObssPd)
-            {
-                wifi.SetObssPdAlgorithm("ns3::ConstantObssPdAlgorithm",
-                                        "ObssPdLevel",
-                                        DoubleValue(m_ccaSensitivity));
-            }
-            else
-            {
-                phy.Set("CcaSensitivity", DoubleValue(m_ccaSensitivity));
-                phy.SetPreambleDetectionModel("ns3::ThresholdPreambleDetectionModel",
-                                              "MinimumRssi",
-                                              DoubleValue(m_ccaSensitivity));
-            }
             phy.Set("TxPowerStart", DoubleValue(m_txPower));
             phy.Set("TxPowerEnd", DoubleValue(m_txPower));
             std::string chStr = "{" + configValues[4] + "," + configValues[3] + ", BAND_5GHZ, " +
                                 configValues[5] + "}";
-            // std::string chStr = "{" + configValues[4] + "," + configValues[3] + ", BAND_5GHZ,
-            // 0}";
+
             phy.Set("ChannelSettings", StringValue(chStr));
-            // phy.Set("ChannelWidth", UintegerValue(m_chWidth));
-            // phy.Set("ChannelNumber", UintegerValue(m_chNumber));
-            // phy.Set("Frequency", UintegerValue(frequency));
-            // for(auto it :configValues ){
-            //     std::cout << "AP Values " << it << std::endl;
-            // }
-
-            // double m_ccaSensitivity = std::stoi(configValues[0]);
-
-            // size_t pos = configString.find(',');
-            // configString = configString.substr(pos + 1);
-            // size_t pos2 = configString.find(',');
-            // std::cout << "CCaSensitivity: " << configString.substr(0, pos2) << std::endl;
-            // double m_ccaSensitivity = std::stoi(configString.substr(0, pos2));
-            // std::cout << "apTxPower: " << configString.substr(pos2 + 1) << std::endl;
-            // double m_txPower = std::stoi(configString.substr(pos2 + 1));
-            // phy.Set("CcaSensitivity", DoubleValue(m_ccaSensitivity));
-
-            // phy.Set("TxPowerStart", DoubleValue(m_txPower));
-            // phy.Set("TxPowerEnd", DoubleValue(m_txPower));
         }
         std::string ssi = "BSS-" + std::to_string(i);
         Ssid ssid = Ssid(ssi);
@@ -2197,10 +1621,6 @@ main(int argc, char* argv[])
         wifiNodes.Add(apNodes.Get(i));
         std::cout << "AP MAC: " << tmp.Get(0)->GetAddress() << "," << ssi << std::endl;
     }
-    phy.EnablePcap("AP", apDevices);
-
-    // std::cout << "AP addy: " << devices.Get(0)->GetAddress() << std::endl;
-    // std::cout << "STA addy: " << devices.Get(i)->GetAddress() << std::endl;
 
     for (uint32_t i = 0; i < (apNodeCount * networkSize); ++i)
     {
@@ -2209,63 +1629,20 @@ main(int argc, char* argv[])
             std::string configString = configuration[staNodes.Get(i)->GetId()];
 
             std::vector<std::string> configValues = csv_split(configString, ',');
-            // for(auto it :configValues ){
-            //     std::cout << "STA Values " << it << std::endl;
-            // }
-
             double m_ccaSensitivity = std::stoi(configValues[1]);
             double m_txPower = std::stoi(configValues[2]);
-            // double m_chWidth = std::stoi(configValues[3]);
-            // double m_chNumber = std::stoi(configValues[4]);
 
-            // phy.Set("CcaSensitivity", DoubleValue(m_ccaSensitivity));
-            // // phy.Set("CcaEdThreshold", DoubleValue(edThreshold));
-            // wifi.SetObssPdAlgorithm("ns3::ConstantObssPdAlgorithm",
-            //                         "ObssPdLevel",
-            //                         DoubleValue(m_ccaSensitivity));
-            // // phy.DisablePreambleDetectionModel();
-            // phy.SetPreambleDetectionModel("ns3::ThresholdPreambleDetectionModel",
-            //                               "MinimumRssi",
-            //                               DoubleValue(m_ccaSensitivity));
+            phy.Set("CcaSensitivity", DoubleValue(m_ccaSensitivity));
+            phy.SetPreambleDetectionModel("ns3::ThresholdPreambleDetectionModel",
+                                          "MinimumRssi",
+                                          DoubleValue(m_ccaSensitivity));
 
-            if (useObssPd)
-            {
-                wifi.SetObssPdAlgorithm("ns3::ConstantObssPdAlgorithm",
-                                        "ObssPdLevel",
-                                        DoubleValue(m_ccaSensitivity));
-            }
-            else
-            {
-                phy.Set("CcaSensitivity", DoubleValue(m_ccaSensitivity));
-                phy.SetPreambleDetectionModel("ns3::ThresholdPreambleDetectionModel",
-                                              "MinimumRssi",
-                                              DoubleValue(m_ccaSensitivity));
-            }
             phy.Set("TxPowerStart", DoubleValue(m_txPower));
             phy.Set("TxPowerEnd", DoubleValue(m_txPower));
 
-            // std::string chStr = "{" + configValues[4] + "," + configValues[3] + ", BAND_5GHZ,
-            // 0}";
             std::string chStr = "{" + configValues[4] + "," + configValues[3] + ", BAND_5GHZ, " +
                                 configValues[5] + "}";
             phy.Set("ChannelSettings", StringValue(chStr));
-
-            // phy.Set("ChannelWidth", UintegerValue(m_chWidth));
-            //  phy.Set("ChannelNumber", UintegerValue(m_chNumber));
-            //  phy.Set("Frequency", UintegerValue(frequency));
-            // size_t pos = configString.find(',');
-            // configString = configString.substr(pos + 1);
-            // size_t pos2 = configString.find(',');
-            // std::cout << "CCaSensitivity: " << configString.substr(0, pos2) << std::endl;
-            // double m_ccaSensitivity = std::stoi(configString.substr(0, pos2));
-            // std::cout << "apTxPower: " << configString.substr(pos2 + 1) << std::endl;
-            // double m_txPower = std::stoi(configString.substr(pos2 + 1));
-            // phy.Set("CcaSensitivity", DoubleValue(m_ccaSensitivity));
-            // phy.SetPreambleDetectionModel("ns3::ThresholdPreambleDetectionModel",
-            //                               "MinimumRssi",
-            //                               DoubleValue(m_ccaSensitivity));
-            // phy.Set("TxPowerStart", DoubleValue(m_txPower));
-            // phy.Set("TxPowerEnd", DoubleValue(m_txPower));
         }
         // i % apNodeCount makes it so you can give each sta of the appropiate AP the correct
         // SSID
@@ -2282,28 +1659,18 @@ main(int argc, char* argv[])
         devices.Add(tmp.Get(0));
         staDevices.Add(tmp.Get(0));
         wifiNodes.Add(staNodes.Get(i));
-        // // TODO this is only according to what Hao wants to measure, this could change
-        // if (i % apNodeCount == 0)
-        // {
-        //     // Trace PHY Rx start events
-        //     Config::Connect(
-        //         "/NodeList/*/DeviceList/*/$ns3::WifiNetDevice/Phy/$ns3::WifiPhy/PhyRxBegin",
-        //         MakeCallback(&PhyRxTrace));
-        // }
         std::cout << "STA: " << i << std::endl;
         std::cout << "STA MAC: " << tmp.Get(0)->GetAddress() << "," << ssi << std::endl;
     }
-    // phy.EnablePcap("STA", staDevices.Get(7));
-    // phy.EnablePcap("STA", staDevices.Get(3));
     wifi.AssignStreams(devices, 0);
 
     // Set guard interval
     Config::Set("/NodeList/*/DeviceList/*/$ns3::WifiNetDevice/HeConfiguration/"
                 "GuardInterval",
                 TimeValue(NanoSeconds(gi)));
-    // double edT = edThreshold;
-    // std::tuple<double, double, double> edThresholds{edT, edT, edT};
-    // Configure AP aggregation
+
+    std::tuple<double, double, double> edThresholds{edThreshold, edThreshold, edThreshold};
+    // Configure AP aggregation and ED-Thresholds
     for (int i = 0; i < apNodeCount; ++i)
     {
         Ptr<NetDevice> dev = apNodes.Get(i)->GetDevice(0);
@@ -2314,7 +1681,7 @@ main(int argc, char* argv[])
         heConfiguration->SetAttribute("BssColor", UintegerValue(i + 1));
         std::cout << "Bss color: " << i + 1 << std::endl;
 
-        // wifi_dev->GetVhtConfiguration()->SetSecondaryCcaSensitivityThresholds(edThresholds);
+        wifi_dev->GetVhtConfiguration()->SetSecondaryCcaSensitivityThresholds(edThresholds);
         wifi_dev->GetMac()->SetAttribute("BE_MaxAmpduSize",
                                          UintegerValue(maxMpdus * (pktSize + 50)));
         wifi_dev->GetMac()->SetAttribute("BK_MaxAmpduSize",
@@ -2337,7 +1704,7 @@ main(int argc, char* argv[])
         Ptr<NetDevice> dev = staNodes.Get(i)->GetDevice(0);
 
         Ptr<WifiNetDevice> wifi_dev = DynamicCast<WifiNetDevice>(dev);
-        // wifi_dev->GetVhtConfiguration()->SetSecondaryCcaSensitivityThresholds(edThresholds);
+        wifi_dev->GetVhtConfiguration()->SetSecondaryCcaSensitivityThresholds(edThresholds);
         Ptr<HeConfiguration> heConfiguration = wifi_dev->GetHeConfiguration();
         std::cout << "Bss color: " << (i % apNodeCount) + 1 << std::endl;
         heConfiguration->SetAttribute("BssColor", UintegerValue((i % apNodeCount) + 1));
@@ -2386,10 +1753,8 @@ main(int argc, char* argv[])
     randomY->SetAttribute("Stream", IntegerValue(seedNumber + 1));
     randomY->SetAttribute("Max", DoubleValue(boxSize));
     randomY->SetAttribute("Min", DoubleValue(0.0));
-    // double ap_x = 0;
-    // double ap_y = 0;
-    // Set postion for AP
 
+    // Set postion for APs
     for (uint32_t i = 0; i < apNodes.GetN(); i++)
     {
         if (ring)
@@ -2414,17 +1779,11 @@ main(int argc, char* argv[])
             Vector l1(x, y, 1.5);
             positionAlloc->Add(l1);
             std::cout << "AP" << i << " " << x << "," << y << std::endl;
-            // boxOutput << "AP," << x << "," << y << std::endl;
         }
         else
         {
             double x = randomX->GetValue();
             double y = randomY->GetValue();
-            if (i == 0)
-            {
-                // ap_x = x;
-                // ap_y = y;
-            }
             if (i == 1)
             {
                 x = (boxSize / 2.0) + (boxSize);
@@ -2443,14 +1802,9 @@ main(int argc, char* argv[])
             Vector l1(x, y, 1.5);
             positionAlloc->Add(l1);
             std::cout << "AP" << i << " " << x << "," << y << std::endl;
-            // boxOutput << "AP," << x << "," << y << std::endl;
-            // Vector l2(5.0, 5.0, 1.5);
-            // std::cout << "Points intersect how many walls? " <<
-            // building->WallInLOS(l1, l2)
-            //           << std::endl;}
         }
     }
-
+    // Set postion for STAs
     std::vector<Vector> ringPos;
     std::vector<Vector> ringPosInv;
     if (ring)
@@ -2465,6 +1819,8 @@ main(int argc, char* argv[])
             Vector l1(x, y, 1.5);
             ringPos.push_back(l1);
         }
+        // Generate Inverse Ring positions and later move them accordingly to match inside the
+        // correct apartment
         for (uint32_t i = 0; i < networkSize; i++)
         {
             double angle = (static_cast<double>(360) / (networkSize));
@@ -2502,28 +1858,17 @@ main(int argc, char* argv[])
                 Vector l1(x, y, 1.5);
                 positionAlloc->Add(l1);
                 std::cout << "STA" << i << " " << x << "," << y << std::endl;
-                // std::cout << "STA " << (it.x) + (10 * (i % apNodeCount)) <<
-                // "," << it.y
-                //           << std::endl;
             }
             invC++;
         }
-        // positionAlloc->Add(l1);
-        // std::cout << "STA" << i << " " << x << "," << y << std::endl;
     }
     else
     {
-        // Set postion for STAs
         for (uint32_t i = 0; i < staNodes.GetN(); i++)
         {
             double x = randomX->GetValue();
             double y = randomY->GetValue();
             double currentAp = bssNode[staNodes.Get(i)->GetId()];
-            // if (i == 0)
-            // {
-            //     x = ((ap_x + distance) <= boxSize) ? (ap_x + distance) : (ap_x - distance);
-            //     y = ((ap_y + distance) <= boxSize) ? (ap_y + distance) : (ap_y - distance);
-            // }
             if (currentAp == 1)
             {
                 x = x + (boxSize);
@@ -2542,20 +1887,12 @@ main(int argc, char* argv[])
             Vector l1(x, y, 1.5);
             positionAlloc->Add(l1);
             std::cout << "STA" << i << " " << x << "," << y << std::endl;
-            // std::cout << "Points intersect how many walls? " <<
-            // building->WallInLOS(l1, l2)
-            //           << std::endl;
         }
     }
     mobility.SetPositionAllocator(positionAlloc);
     mobility.Install(wifiNodes);
     BuildingsHelper::Install(wifiNodes);
 
-    // Vector l1(7.1, 5.5, 1);
-    // Vector l2(25.0, 5.5, 1);
-    // // building->WallInLOS(l1, l2);
-    // std::cout << "Points intersect how many walls? " <<
-    // building->WallInLOS(l1, l2) << std::endl;
     if (appType == "constant")
     {
         PacketSocketHelper packetSocket;
@@ -2612,9 +1949,6 @@ main(int argc, char* argv[])
         startTime->SetAttribute("Min", DoubleValue(6));
         startTime->SetAttribute("Max", DoubleValue(8));
 
-        // PacketSocketHelper packetSocket;
-        // packetSocket.Install(wifiNodes);
-
         ApplicationContainer apps;
 
         InternetStackHelper stack;
@@ -2645,8 +1979,6 @@ main(int argc, char* argv[])
                         DynamicCast<WifiNetDevice>(staDevices.Get(x + i));
                     Ptr<StaWifiMac> sta_mac = DynamicCast<StaWifiMac>(wifi_staDev->GetMac());
 
-                    // std::cout << "Sta: " << staNodes.Get(x + i)->GetId() << " AP: " << i
-                    //           << std::endl;
                     PacketSocketAddress socketAddr;
                     socketAddr.SetSingleDevice(staDevices.Get((x + i))->GetIfIndex());
                     socketAddr.SetPhysicalAddress(apDevices.Get(i)->GetAddress());
@@ -2663,7 +1995,6 @@ main(int argc, char* argv[])
                     client->SetAttribute("Interval", TimeValue(Time(MicroSeconds(pktInterval))));
 
                     client->SetStartTime(Seconds(startTime->GetValue()));
-                    // std::cout << "APP START: " << start << std::endl;
 
                     server->SetLocal(socketAddr);
                     if (x == 0)
@@ -2706,19 +2037,12 @@ main(int argc, char* argv[])
                      "PhyRxEnd";
         Config::Connect(configPath, MakeCallback(&PhyEnd));
     }
-    if (autoMCS)
+
+    for (size_t i = 0; i < wifiNodes.GetN(); i++)
     {
-        Config::Connect("/NodeList/*/DeviceList/*/$ns3::WifiNetDevice/RemoteStationManager/"
-                        "$ns3::IdealWifiManager/Rate",
-                        MakeCallback(&RateChange));
+        nodeMcs[wifiNodes.Get(i)->GetId()] = mcs;
     }
-    else
-    {
-        for (size_t i = 0; i < wifiNodes.GetN(); i++)
-        {
-            nodeMcs[wifiNodes.Get(i)->GetId()] = mcs;
-        }
-    }
+
     // Sniff Tx
     std::string configPath = "/NodeList/*/DeviceList/*/$ns3::WifiNetDevice/Phys/*/$ns3::WifiPhy/"
                              "MonitorSnifferTx";
@@ -2751,18 +2075,6 @@ main(int argc, char* argv[])
     Config::Connect("/NodeList/*/DeviceList/*/$ns3::WifiNetDevice/Phy/$ns3::WifiPhy/PhyTxDrop",
                     MakeCallback(&PhyTxDropTrace));
 
-    // // Trace CW evolution
-
-    // Config::Connect(
-    //     "/NodeList/9/DeviceList/*/$ns3::WifiNetDevice/Mac/$ns3::WifiMac/BE_Txop/CwTrace",
-    //     MakeCallback(&CwTrace));
-    // // Trace backoff evolution
-
-    // Config::Connect(
-    //     "/NodeList/9/DeviceList/*/$ns3::WifiNetDevice/Mac/$ns3::WifiMac/BE_Txop/BackoffTrace",
-    //     MakeCallback(&BackoffTrace));
-
-    // Simulator::Schedule(Seconds(10), &ChangeCcaSensitivity, 1, 1);
     Simulator::Schedule(Seconds(1.5), &CheckAssociation);
     Simulator::Schedule(Seconds(10), &RestartCalc);
     Simulator::Schedule(Seconds(10), &TrackTime);
@@ -2794,56 +2106,6 @@ main(int argc, char* argv[])
         }
         os << "Node" << it.first << "AVG ContentionWindow: " << cwT / count << std::endl;
     }
-    // double cwT = 0;
-    // for (auto it : nodeCw)
-    // {
-    //     cwT += it;
-    // }
-    // os << "Node9 CW: " << cwT << std::endl;
-    // os << "Node9 Backoff: " << backoff << std::endl;
-
-    // backoff = 0;
-    // for (auto it : nodeBackoff[5])
-    // {
-    //     backoff += it;
-    // }
-    // cwT = 0;
-    // for (auto it : nodeBackoff[5])
-    // {
-    //     cwT += it;
-    // }
-    // os << "Node5 CW: " << cwT << std::endl;
-    // os << "Node5 Backoff: " << backoff << std::endl;
-
-    // for (auto& nodeEntry : nodePacketTxTime)
-    // {
-    //     uint32_t nodeID = nodeEntry.first;
-    //     std::map<uint64_t, std::vector<Time>>& eventMap = nodeEntry.second;
-
-    //     for (auto& eventEntry : eventMap)
-    //     {
-    //         uint64_t eventID = eventEntry.first;
-    //         std::vector<Time>& eventTimes = eventEntry.second;
-    //         std::vector<Time>& eventEndTimes = nodePacketTxEndTime[nodeID][eventID];
-    //         if ((eventTimes.size() != eventEndTimes.size()))
-    //         {
-    //             std::cout << "diff amount of times " << eventTimes.size() << " and "
-    //                       << eventEndTimes.size() << std::endl;
-    //             nodePacketTxEndTime[nodeID]->erase(eventID);
-    //             continue;
-    //         }
-    //         // for (size_t i = 0; i < eventTimes.size(); i++)
-    //         // {
-    //         //     std::cout << "Packet: " << eventID << " Start: " <<
-    //         eventTimes[i].GetSeconds()
-    //         //               << std::endl;
-    //         //     std::cout << "Packet: " << eventID << " end: " <<
-    //         eventEndTimes[i].GetSeconds()
-    //         //               << std::endl;
-    //         // }
-    //     }
-    // }
-
     std::cout << "\n" << std::endl;
     if (calculateStats)
     {
@@ -2860,14 +2122,11 @@ main(int argc, char* argv[])
                 (packet.packet == other.packet) && (packet.reason == other.reason) &&
                 (packet.phyDropTime == other.phyDropTime))
             {
-                // std::cout << "SKIP" << std::endl;
-                // typeOverlapCount[packet.reason] += 1;
                 continue;
             }
             other = packet;
             int bss1 = bssNode[packet.nodeID];
             int bss2 = bssNode[packet.ifNodeID];
-            // std::cout << "Tx Node BSS" << bss1 << " IF Node BSS" << bss2 << std::endl;
             if (bss1 != bss2)
             {
                 interBssCollissionsFails++;
@@ -2894,8 +2153,6 @@ main(int argc, char* argv[])
             if ((packet.packet == other2.packet) && (packet.nodeID == other2.nodeID) &&
                 (packet.startTime == other2.startTime))
             {
-                // std::cout << "SKIP" << std::endl;
-                // typeOverlapCount[packet.reason] += 1;
                 continue;
             }
             other2 = packet;
@@ -2909,14 +2166,6 @@ main(int argc, char* argv[])
             else
             {
                 intraBssCollissionsSuccess++;
-
-                // std::cout << "Node " << other2.nodeID << " Tx the packet " << other2.packet
-                //           << " and it overlapped " << other2.sync << " with packet "
-                //           << other2.ifPacket << " from Node " << other2.ifNodeID
-                //           << "\n but the first packet did not get dropped"
-                //           << ".It was succesfully received at T= "
-                //           << other2.phyDropTime.GetSeconds() << "\n"
-                //           << std::endl;
             }
             // std::cout << "Node " << other.nodeID << " Tx the packet " << other.packet
             //           << " and it overlapped " << other.sync << " with packet " <<
@@ -2930,29 +2179,10 @@ main(int argc, char* argv[])
             sucessfullSimulTx++;
         }
 
-        // int totalTx = 0;
-        // for (auto nodePacketTime : nodePacketTxTime)
-        // {
-        //     for (auto nodePacket : nodePacketTime.second)
-        //     {
-        //         totalTx += nodePacket.second.size();
-        //     }
-        // }
-
-        // for (auto packet : packetOverlapSuccessList)
-        // {
-        //     sucessfullSimulTx++;
-        // }
-
         for (auto fails : typeFailCount)
         {
             std::cout << "Failure Reason " << fails.first << " count " << fails.second << std::endl;
         }
-        // int failedSimulTx = 0;
-        // for (auto fails : typeOverlapCount)
-        // {
-        //     failedSimulTx += fails.second;
-        // }
 
         for (auto fails : typeOverlapCount)
         {
@@ -2977,60 +2207,12 @@ main(int argc, char* argv[])
                   << (interBssCollissionsSuccess * 100.0) /
                          (totalDropsByOverlap + sucessfullSimulTx)
                   << "%" << std::endl;
-
-        // std::cout << "Succesfull \nIntraBss Collisions: "
-        //           << (intraBssCollissionsSuccess * 100) / (totalDropsByOverlap +
-        //           sucessfullSimulTx)
-        //           << "\nInterBss Collisions: "
-        //           << (interBssCollissionsSuccess * 100) / (totalDropsByOverlap +
-        //           sucessfullSimulTx)
-        //           << std::endl;
-        // std::cout << "Succesfull \nIntraBss Collisions: "
-        //           << (intraBssCollissionsSuccess * 100) / (totalDropsByOverlap +
-        //           sucessfullSimulTx)
-        //           << "\nInterBss Collisions: "
-        //           << (interBssCollissionsSuccess * 100) / (totalDropsByOverlap +
-        //           sucessfullSimulTx)
-        //           << std::endl;
         std::cout << "Failures \nIntraBss Collisions: " << intraBssCollissionsFails
                   << "\nInterBss Collisions: " << interBssCollissionsFails << std::endl;
     }
     std::cout << "\n" << std::endl;
     double throughput = 0;
     double rPackets = 0;
-
-    // for (auto nodePacketTime : nodePacketTxTime)
-    // {
-    //     for (auto packetTime : nodePacketTime.second)
-    //     {
-    //         double startT = 0;
-    //         double endT = 0;
-
-    //         for (auto t : packetTime.second)
-    //         {
-    //             if (startT == 0)
-    //             {
-    //                 startT = t.GetSeconds();
-    //             }
-    //             else
-    //             {
-    //                 endT = t.GetSeconds();
-    //             }
-    //             // std::cout << "packet " << packetTime.first << " times: " << t <<
-    //             std::endl; if (endT != 0)
-    //             {
-    //                 std::cout << "Node " << nodePacketTime.first << " packet " <<
-    //                 packetTime.first
-    //                           << " start: " << startT << " end: " << endT << std::endl;
-    //             }
-    //         }
-
-    //         if (endT == 0)
-    //         {
-    //             nodePacketTime.second.erase(packetTime.first);
-    //         }
-    //     }
-    // }
 
     for (auto it = timeFirstReceived.begin(); it != timeFirstReceived.end(); it++)
     {
@@ -3051,44 +2233,12 @@ main(int argc, char* argv[])
         os << "Node " << MacAddressToNodeId(it->first) << " Aggregated Throughput: " << node_thru
            << std::endl;
     }
-    // std::cout << "percentage lost: " << ((rPackets + drops) / (drops * 100))
-    // << std::endl;
     os << "MCS value"
        << "\t\t"
        << "GI"
        << "\t\t\t"
        << "Throughput" << '\n';
     os << mcs << "\t\t\t" << gi << " ns\t\t\t" << throughput << " Mbit/s" << std::endl;
-    // Create a csv file to store the results
-    std::ofstream out;
-    out.open("results.csv", std::ios::trunc);
-    out << "srcNodeId,"
-        << "pktSize,"
-        << "lastPacketTime,"
-        << "dequeueTime,"
-        << "HOL,"
-        << "queuingDelay,"
-        << "accessDelay,"
-        << "txDelay"
-        << "\n";
-
-    for (auto mapIt : m_inFlightPacketMap)
-    {
-        for (auto listIt : mapIt.second)
-        {
-            if (listIt.m_dequeued)
-            {
-                uint32_t srcNodeId = MacAddressToNodeId(listIt.m_srcAddress);
-                out << srcNodeId << "," << listIt.m_ptrToPacket->GetSize() << ","
-                    << listIt.m_HoLTime << "," << listIt.m_edcaDequeueTime << ","
-                    << (listIt.m_edcaDequeueTime - listIt.m_HoLTime).ToDouble(Time::MS) << ","
-                    << (listIt.m_HoLTime - listIt.m_edcaEnqueueTime).ToDouble(Time::MS) << ","
-                    << (listIt.m_phyTxTime - listIt.m_HoLTime).ToDouble(Time::MS) << ","
-                    << (listIt.m_edcaDequeueTime - listIt.m_phyTxTime).ToDouble(Time::MS) << ","
-                    << std::endl;
-            }
-        }
-    }
 
     for (auto it : edcaHolSample)
     {
@@ -3111,23 +2261,14 @@ main(int argc, char* argv[])
            << " \n Average Queuing Delay: " << sum2 / (it.second.size() / 4) << "ms"
            << " \n Average Access Delay: " << sum3 / (it.second.size() / 4) << "ms"
            << " \n Average Tx Delay: " << sum4 / (it.second.size() / 4) << "ms" << std::endl;
-        // os << "Size: " << it.second.size() << "\n";
     }
     os << "\n";
-    out.close();
     std::cout << "PHYDROPs: " << drops << std::endl;
     std::cout << "PHYDROP counted as overlap: " << totalDropsByOverlap << std::endl;
     std::cout << "ReceivedPackets: " << rPackets << std::endl;
     std::cout << "AppReceivedPackets: " << appTxrec << std::endl;
-    // std::cout << "PHY Receives: " << receives << std::endl;
-
-    // out.open("test.csv", std::ios::app);
-    // // out << "phyMode,ccaSensitivity,throughput" << std::endl;
-    // out << phyMode << "," << ccaSensitivity << "," << throughput << std::endl;
-    // out.close();
     std::cout << "Aggregated Throughput: " << throughput << std::endl;
 
-    // int wideChanCount = 0;
     for (auto node : nodeWidthTxTime)
     {
         std::cout << "\nNode:" << node.first << std::endl;
@@ -3159,7 +2300,6 @@ main(int argc, char* argv[])
             std::cout << "Times used this channel width: " << wideChanCount << std::endl;
         }
     }
-    // std::cout << "Times used a wide channel:" << wideChanCount << std::endl;
     if (deassociatedStas > 0)
     {
         NS_ABORT_MSG("There was a station dessasociated");
