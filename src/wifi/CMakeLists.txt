@@ -107,6 +107,7 @@ set(source_files
     model/status-code.cc
     model/supported-rates.cc
     model/table-based-error-rate-model.cc
+    model/tgax-residential-propagation-loss-model.cc
     model/threshold-preamble-detection-model.cc
     model/txop.cc
     model/vht/vht-capabilities.cc
@@ -259,6 +260,7 @@ set(header_files
     model/status-code.h
     model/supported-rates.h
     model/table-based-error-rate-model.h
+    model/tgax-residential-propagation-loss-model.h
     model/threshold-preamble-detection-model.h
     model/txop.h
     model/vht/vht-capabilities.h
