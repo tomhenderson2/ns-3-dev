@@ -139,6 +139,81 @@ std::map<uint32_t, std::vector<double>> nodeBackoff;
 std::map<uint64_t, int> dataRateToMcs;
 std::map<uint32_t, int> nodeMcs;
 
+// Function object to compute the hash of a MAC address
+struct MacAddressHash
+{
+    std::size_t operator()(const Mac48Address& address) const;
+};
+
+std::unordered_map<Mac48Address, uint32_t, MacAddressHash> m_staMacAddressToNodeId;
+
+std::unordered_map<uint32_t, int> nodeTxCount;
+
+std::unordered_map<uint32_t, std::map<uint64_t, std::vector<Time>>> nodePacketTxTime;
+std::unordered_map<uint32_t, std::map<uint64_t, std::vector<Time>>> nodePacketTxEndTime;
+int totalTx = 0;
+
+uint32_t associatedStas = 0;
+uint32_t deassociatedStas = 0;
+std::map<uint32_t, std::map<uint64_t, std::vector<Time>>> nodeWidthTxTime;
+std::map<uint32_t, std::map<uint64_t, std::vector<Time>>> nodeWidthRxTime;
+
+std::map<uint32_t, std::map<uint32_t, double>> nodeRxPower;
+std::vector<uint64_t> pid_r_packets;
+int drops = 0;
+// rxNode, packet, reason, time
+std::map<uint32_t, std::map<uint64_t, std::vector<std::pair<WifiPhyRxfailureReason, Time>>>>
+    nodeFailureCount;
+std::map<WifiPhyRxfailureReason, int> typeFailCount;
+std::map<uint32_t, std::map<uint64_t, Time>> nodeSuccessCount;
+
+struct overlappingPackets
+{
+    uint32_t nodeID{0};
+    uint32_t ifNodeID{0};
+    uint32_t rxNodeID{0};
+    uint64_t packet{0};
+    uint64_t ifPacket{0};
+    Time startTime{0};
+    Time endTime{0};
+    Time ifStartTime{0};
+    Time ifEndTime{0};
+    Time phyDropTime{0};
+    WifiPhyRxfailureReason reason;
+    std::string sync{""};
+
+    bool operator==(const overlappingPackets& other)
+    {
+        return (nodeID == other.nodeID) && (ifNodeID == other.ifNodeID) &&
+               (rxNodeID == other.rxNodeID) && (packet == other.packet) &&
+               (ifPacket == other.ifPacket) && (reason == other.reason);
+    }
+};
+
+std::vector<overlappingPackets> packetOverlapList;
+std::vector<overlappingPackets> packetOverlapSuccessList;
+std::unordered_map<WifiPhyRxfailureReason, int> typeOverlapCount;
+std::unordered_map<uint64_t, int> bssNode;
+
+struct InFlightPacketInfo
+{
+    Mac48Address m_srcAddress;
+    Mac48Address m_dstAddress;
+    AcIndex m_ac;
+    Ptr<const Packet> m_ptrToPacket;
+    Time m_edcaEnqueueTime{Seconds(0)}; // time the packet was enqueued into an EDCA queue
+    Time m_edcaDequeueTime{Seconds(0)}; // time the packet was dequeued from EDCA queue
+    Time appTypeTxTime{Seconds(0)};     // time the packet was created by app (E2E)
+    Time appTypeRxTime{Seconds(0)};     // time the packet was received by app (E2E)
+    Time m_HoLTime{Seconds(0)};         // time the packet became Head of Line
+    Time m_L2RxTime{Seconds(0)};  // time packet got forwarded up to the Mac Layer (L2 latency =
+                                  // L2RxTime - edcaEnqueueTime)
+    Time m_phyTxTime{Seconds(0)}; // time packet began transmission
+    bool m_dequeued{false};
+};
+
+std::unordered_map<uint64_t /* UID */, std::list<InFlightPacketInfo>> m_inFlightPacketMap;
+
 std::vector<std::string>
 csv_split(std::string source, char delimeter)
 {
@@ -181,14 +256,6 @@ csv_split(std::string source, char delimeter)
     return ret;
 }
 
-// Function object to compute the hash of a MAC address
-struct MacAddressHash
-{
-    std::size_t operator()(const Mac48Address& address) const;
-};
-
-std::unordered_map<Mac48Address, uint32_t, MacAddressHash> m_staMacAddressToNodeId;
-
 std::size_t
 MacAddressHash::operator()(const Mac48Address& address) const
 {
@@ -204,25 +271,6 @@ const std::map<AcIndex, std::string> m_aciToString = {
     {AC_VI, "VI"},
     {AC_VO, "VO"},
 };
-
-struct InFlightPacketInfo
-{
-    Mac48Address m_srcAddress;
-    Mac48Address m_dstAddress;
-    AcIndex m_ac;
-    Ptr<const Packet> m_ptrToPacket;
-    Time m_edcaEnqueueTime{Seconds(0)}; // time the packet was enqueued into an EDCA queue
-    Time m_edcaDequeueTime{Seconds(0)}; // time the packet was dequeued from EDCA queue
-    Time appTypeTxTime{Seconds(0)};     // time the packet was created by app (E2E)
-    Time appTypeRxTime{Seconds(0)};     // time the packet was received by app (E2E)
-    Time m_HoLTime{Seconds(0)};         // time the packet became Head of Line
-    Time m_L2RxTime{Seconds(0)};  // time packet got forwarded up to the Mac Layer (L2 latency =
-                                  // L2RxTime - edcaEnqueueTime)
-    Time m_phyTxTime{Seconds(0)}; // time packet began transmission
-    bool m_dequeued{false};
-};
-
-std::unordered_map<uint64_t /* UID */, std::list<InFlightPacketInfo>> m_inFlightPacketMap;
 
 uint32_t
 MacAddressToNodeId(Mac48Address address)
@@ -318,12 +366,6 @@ void
 NotifyPsduForwardedDown(WifiConstPsduMap psduMap, WifiTxVector txVector, double txPowerW)
 {
 }
-
-std::unordered_map<uint32_t, int> nodeTxCount;
-
-std::unordered_map<uint32_t, std::map<uint64_t, std::vector<Time>>> nodePacketTxTime;
-std::unordered_map<uint32_t, std::map<uint64_t, std::vector<Time>>> nodePacketTxEndTime;
-int totalTx = 0;
 
 void
 NotifyPhyTxBegin(std::string context, Ptr<const Packet> p, double txPowerW)
@@ -606,11 +648,6 @@ IncrementCounter(std::map<Mac48Address, uint64_t>& counter,
     }
 }
 
-uint32_t associatedStas = 0;
-uint32_t deassociatedStas = 0;
-std::map<uint32_t, std::map<uint64_t, std::vector<Time>>> nodeWidthTxTime;
-std::map<uint32_t, std::map<uint64_t, std::vector<Time>>> nodeWidthRxTime;
-
 /**
  * Reset the stats.
  */
@@ -691,8 +728,6 @@ ContextToMac(std::string context)
     }
     return Mac48Address::ConvertFrom(d->GetAddress());
 }
-
-std::map<uint32_t, std::map<uint32_t, double>> nodeRxPower;
 
 void
 GetRxPower(Ptr<TgaxResidentialPropagationLossModel> tgaxPropModel)
@@ -839,8 +874,6 @@ PhyRxTrace(std::string context, Ptr<const Packet> p, RxPowerWattPerChannelBand p
     }
 }
 
-std::vector<uint64_t> pid_r_packets;
-
 void
 TracePacketTransmission(std::string context,
                         Ptr<const Packet> p,
@@ -940,13 +973,6 @@ TracePacketReception(std::string context,
     }
 }
 
-int drops = 0;
-int receives = 0;
-// rxNode, packet, reason, time
-std::map<uint32_t, std::map<uint64_t, std::vector<std::pair<WifiPhyRxfailureReason, Time>>>>
-    nodeFailureCount;
-std::map<WifiPhyRxfailureReason, int> typeFailCount;
-
 void
 PhyDrop(std::string context, Ptr<const Packet> p, WifiPhyRxfailureReason reas)
 {
@@ -967,8 +993,6 @@ PhyDrop(std::string context, Ptr<const Packet> p, WifiPhyRxfailureReason reas)
     typeFailCount[reas] += 1;
 }
 
-std::map<uint32_t, std::map<uint64_t, Time>> nodeSuccessCount;
-
 void
 PhyEnd(std::string context, Ptr<const Packet> p)
 {
@@ -983,10 +1007,6 @@ PhyEnd(std::string context, Ptr<const Packet> p)
         return;
     }
     nodeSuccessCount[ContextToNodeId(context)][p->GetUid()] = Simulator::Now();
-    if (packet->GetSize() >= pktSize) // ignore non-data frames
-    {
-        receives++;
-    }
 }
 
 void
@@ -1103,33 +1123,6 @@ BackoffTrace(std::string context, uint32_t newVal, uint8_t /* linkId */)
     //           << std::endl;
     nodeBackoff[ContextToNodeId(context)].push_back(newVal);
 }
-
-struct overlappingPackets
-{
-    uint32_t nodeID{0};
-    uint32_t ifNodeID{0};
-    uint32_t rxNodeID{0};
-    uint64_t packet{0};
-    uint64_t ifPacket{0};
-    Time startTime{0};
-    Time endTime{0};
-    Time ifStartTime{0};
-    Time ifEndTime{0};
-    Time phyDropTime{0};
-    WifiPhyRxfailureReason reason;
-    std::string sync{""};
-
-    bool operator==(const overlappingPackets& other)
-    {
-        return (nodeID == other.nodeID) && (ifNodeID == other.ifNodeID) &&
-               (rxNodeID == other.rxNodeID) && (packet == other.packet) &&
-               (ifPacket == other.ifPacket) && (reason == other.reason);
-    }
-};
-
-std::vector<overlappingPackets> packetOverlapList;
-std::vector<overlappingPackets> packetOverlapSuccessList;
-std::unordered_map<WifiPhyRxfailureReason, int> typeOverlapCount;
 
 void
 createPacketPairs()
@@ -1288,8 +1281,6 @@ RateChange(std::string context, uint64_t oldVal, uint64_t newVal)
 {
     nodeMcs[ContextToNodeId(context)] = dataRateToMcs[newVal];
 }
-
-std::unordered_map<uint64_t, int> bssNode;
 
 int
 main(int argc, char* argv[])
