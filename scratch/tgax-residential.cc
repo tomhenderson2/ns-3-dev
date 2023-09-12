@@ -214,6 +214,8 @@ struct InFlightPacketInfo
 
 std::unordered_map<uint64_t /* UID */, std::list<InFlightPacketInfo>> m_inFlightPacketMap;
 
+std::map<uint32_t, std::vector<double>> nodeRssi; ///< Node and the RSSI measurements received.
+
 std::vector<std::string>
 csv_split(std::string source, char delimeter)
 {
@@ -867,11 +869,30 @@ PrintPythonPlotCSV(std::string filename)
 void
 PhyRxTrace(std::string context, Ptr<const Packet> p, RxPowerWattPerChannelBand power)
 {
-    if (Simulator::Now().GetSeconds() > 9.999)
+    // std::cout << "PHY-RX-START time=" << Simulator::Now().GetSeconds()
+    //           << " node=" << ContextToNodeId(context) << std::endl;
+
+    for (auto it : power)
     {
-        std::cout << "PHY-RX-START time=" << Simulator::Now().GetSeconds()
-                  << " node=" << ContextToNodeId(context) << std::endl;
+        // std::cout << "Band " << it.first << " rssi " << WToDbm(it.second) << std::endl;
+        nodeRssi[ContextToNodeId(context)].emplace_back(WToDbm(it.second));
+        break;
     }
+
+    // only once
+    // for (auto it : power)
+    // {
+    //     // Check if the value is already in the vector
+    //     if (std::find(nodeRssi[ContextToNodeId(context)].begin(),
+    //                   nodeRssi[ContextToNodeId(context)].end(),
+    //                   WToDbm(it.second)) == nodeRssi[ContextToNodeId(context)].end())
+    //     {
+    //         // Value is not in the vector, so add it
+    //         nodeRssi[ContextToNodeId(context)].emplace_back(WToDbm(it.second));
+    //         break;
+    //     }
+    //     // std::cout << "Band " << it.first << " rssi " << WToDbm(it.second) << std::endl;
+    // }
 }
 
 void
@@ -1572,6 +1593,7 @@ main(int argc, char* argv[])
         phy.Set("CcaSensitivity", DoubleValue(ccaSensitivity));
         phy.Set("TxPowerStart", DoubleValue(txPower));
         phy.Set("TxPowerEnd", DoubleValue(txPower));
+        // phy.Set("RxSensitivity", DoubleValue(-200));
     }
     uint64_t beaconInterval = 100 * 1024;
 
@@ -2039,9 +2061,9 @@ main(int argc, char* argv[])
                              "MonitorSnifferTx";
     Config::Connect(configPath, MakeCallback(&TracePacketTransmission));
 
-    // // Trace PHY Rx start events (currently forced only on node two)
-    // Config::Connect("/NodeList/2/DeviceList/*/$ns3::WifiNetDevice/Phy/$ns3::WifiPhy/PhyRxBegin",
-    //                 MakeCallback(&PhyRxTrace));
+    // // Trace PHY Rx start events
+    Config::Connect("/NodeList/*/DeviceList/*/$ns3::WifiNetDevice/Phy/$ns3::WifiPhy/PhyRxBegin",
+                    MakeCallback(&PhyRxTrace));
 
     // Trace CW evolution
 
@@ -2291,6 +2313,25 @@ main(int argc, char* argv[])
             std::cout << "Times used this channel width: " << wideChanCount << std::endl;
         }
     }
+    std::ofstream outFile;
+    outFile.open("cdf-rssi.csv", std::ofstream::out | std::ofstream::trunc);
+    bool first = true;
+    for (auto node : nodeRssi)
+    {
+        for (auto rssi : node.second)
+        {
+            if (first)
+            {
+                first = false;
+                outFile << rssi;
+            }
+            else
+            {
+                outFile << "," << rssi;
+            }
+        }
+    }
+    outFile.close();
     if (deassociatedStas > 0)
     {
         NS_ABORT_MSG("There was a station dessasociated");
