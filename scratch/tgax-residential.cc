@@ -689,6 +689,9 @@ CheckAssociation()
 
             Ptr<WifiPhy> dev_phy = wifi_dev->GetPhy();
 
+            dev_phy->SetTxPowerStart(29);
+            dev_phy->SetTxPowerEnd(29);
+
             Ptr<WifiMac> q_mac = wifi_dev->GetMac();
 
             Ptr<StaWifiMac> staMac = StaticCast<StaWifiMac>(q_mac);
@@ -703,6 +706,16 @@ CheckAssociation()
     else
     {
         std::cout << "associated N Sta: " << associatedStas << std::endl;
+        for (uint32_t i = 0; i < staNodes.GetN(); i++)
+        {
+            Ptr<NetDevice> dev = staNodes.Get(i)->GetDevice(0);
+            Ptr<WifiNetDevice> wifi_dev = DynamicCast<WifiNetDevice>(dev);
+
+            Ptr<WifiPhy> dev_phy = wifi_dev->GetPhy();
+
+            dev_phy->SetTxPowerStart(txPower);
+            dev_phy->SetTxPowerEnd(txPower);
+        }
     }
 }
 
@@ -1381,7 +1394,7 @@ main(int argc, char* argv[])
     cmd.AddValue("distance", "Set the distance in meters between the AP and the STAs", distance);
     cmd.AddValue("txPower", "Set the transmit power of all nodes in dBm", txPower);
     cmd.AddValue("pktInterval", "Set the socket packet interval in microseconds", pktInterval);
-    cmd.AddValue("boxsize", "Set the size of the box in meters", boxSize);
+    cmd.AddValue("boxSize", "Set the size of the box in meters", boxSize);
     cmd.Parse(argc, argv);
 
     RngSeedManager::SetSeed(seedNumber);
@@ -1525,7 +1538,7 @@ main(int argc, char* argv[])
         {
             wifiChannel.AddPropagationLoss("ns3::LogDistancePropagationLossModel",
                                            "Exponent",
-                                           DoubleValue(3.0),
+                                           DoubleValue(3.5),
                                            "ReferenceDistance",
                                            DoubleValue(1.0),
                                            "ReferenceLoss",
@@ -2119,6 +2132,28 @@ main(int argc, char* argv[])
         }
         os << "Node" << it.first << "AVG ContentionWindow: " << cwT / count << std::endl;
     }
+    double throughput = 0;
+    double rPackets = 0;
+
+    for (auto it = timeFirstReceived.begin(); it != timeFirstReceived.end(); it++)
+    {
+        Time first = it->second;
+        Time last = timeLastReceived.find(it->first)->second;
+        Time dataTransferDuration = last - first;
+        if (dataTransferDuration.GetSeconds() <= 0)
+        {
+            os << "Link " << MacAddressToNodeId(it->first) << " Throughput: 0" << std::endl;
+            continue;
+        }
+        double node_thru = (bytesReceived.find(it->first)->second * 8) /
+                           static_cast<double>(dataTransferDuration.GetMicroSeconds());
+        rPackets += packetsReceived.find(it->first)->second;
+
+        throughput += node_thru;
+
+        os << "Node " << MacAddressToNodeId(it->first) << " Aggregated Throughput: " << node_thru
+           << std::endl;
+    }
     std::cout << "\n" << std::endl;
     if (calculateStats)
     {
@@ -2196,12 +2231,32 @@ main(int argc, char* argv[])
         {
             std::cout << "Failure Reason " << fails.first << " count " << fails.second << std::endl;
         }
-
+        double percetangePayload = 0;
+        double percetangePreamble = 0;
+        int countPayload = 0;
+        int countPreamble = 0;
         for (auto fails : typeOverlapCount)
         {
             std::cout << "\nOverlap Reason " << fails.first << " "
                       << (fails.second * 100.0) / (totalDropsByOverlap + sucessfullSimulTx) << "%"
                       << " Count " << fails.second << std::endl;
+
+            if (fails.first == WifiPhyRxfailureReason(RXING))
+            {
+                percetangePayload =
+                    (fails.second * 100.0) / (totalDropsByOverlap + sucessfullSimulTx);
+                countPayload = fails.second;
+            }
+            if (fails.first == WifiPhyRxfailureReason(PREAMBLE_DETECT_FAILURE) ||
+                fails.first == WifiPhyRxfailureReason(BUSY_DECODING_PREAMBLE) ||
+                fails.first == WifiPhyRxfailureReason(SIG_A_FAILURE) ||
+                fails.first == WifiPhyRxfailureReason(SIG_B_FAILURE) ||
+                fails.first == WifiPhyRxfailureReason(L_SIG_FAILURE))
+            {
+                percetangePreamble +=
+                    (fails.second * 100.0) / (totalDropsByOverlap + sucessfullSimulTx);
+                countPreamble += fails.second;
+            }
         }
         std::cout << "Total Tx: " << totalTx << std::endl;
         std::cout << "Total Simultaneus Tx: " << totalDropsByOverlap + sucessfullSimulTx << " "
@@ -2222,30 +2277,65 @@ main(int argc, char* argv[])
                   << "%" << std::endl;
         std::cout << "Failures \nIntraBss Collisions: " << intraBssCollissionsFails
                   << "\nInterBss Collisions: " << interBssCollissionsFails << std::endl;
+        // Specify the file name you want to check
+        std::string filename = "collision-stats.csv";
+
+        // Create an ifstream object to check if the file exists
+        std::ifstream file_check(filename);
+        std::ofstream outFile;
+        outFile.open("collision-stats.csv", std::ofstream::app);
+        if (file_check.good())
+        {
+            outFile << ccaSensitivity << ",0"
+                    << "," << totalTx << "," << totalDropsByOverlap + sucessfullSimulTx << " "
+                    << ((totalDropsByOverlap + sucessfullSimulTx) * 100) / totalTx << "%"
+                    << "," << totalDropsByOverlap << " "
+                    << (totalDropsByOverlap * 100.0) / (totalDropsByOverlap + sucessfullSimulTx)
+                    << "%"
+                    << "," << interBssCollissionsSuccess << " "
+                    << (interBssCollissionsSuccess * 100.0) /
+                           (totalDropsByOverlap + sucessfullSimulTx)
+                    << "%"
+                    << "," << intraBssCollissionsSuccess << " "
+                    << (intraBssCollissionsSuccess * 100.0) /
+                           (totalDropsByOverlap + sucessfullSimulTx)
+                    << "%"
+                    << "," << countPreamble << " " << percetangePreamble << "%"
+                    << "," << countPayload << " " << percetangePayload << "%"
+                    << "," << throughput << std::endl;
+        }
+        else
+        {
+            outFile << "CCA (dBm),CCA Range (m),Total Tx,Total Simultaneos Tx ('%' over Total "
+                       "Tx),Failed Simultaneos Tx ('%' over Total Simult Tx),Intra-BSS Success "
+                       "('%' over Total Simult Tx),Inter-BSS Success ('%' over Total Simult "
+                       "Tx),Data Collision During He Preamble('%' over Total Simult Tx),Data "
+                       "Collision During Payload('%' over Total Simult Tx),Aggregated Throughput "
+                    << std::endl;
+            outFile << ccaSensitivity << ",0"
+                    << "," << totalTx << "," << totalDropsByOverlap + sucessfullSimulTx << " "
+                    << ((totalDropsByOverlap + sucessfullSimulTx) * 100) / totalTx << "%"
+                    << "," << totalDropsByOverlap << " "
+                    << (totalDropsByOverlap * 100.0) / (totalDropsByOverlap + sucessfullSimulTx)
+                    << "%"
+                    << "," << interBssCollissionsSuccess << " "
+                    << (interBssCollissionsSuccess * 100.0) /
+                           (totalDropsByOverlap + sucessfullSimulTx)
+                    << "%"
+                    << "," << intraBssCollissionsSuccess << " "
+                    << (intraBssCollissionsSuccess * 100.0) /
+                           (totalDropsByOverlap + sucessfullSimulTx)
+                    << "%"
+                    << "," << countPreamble << " " << percetangePreamble << "%"
+                    << "," << countPayload << " " << percetangePayload << "%"
+                    << "," << throughput << std::endl;
+        }
+
+        // Close the ifstream object
+        file_check.close();
     }
     std::cout << "\n" << std::endl;
-    double throughput = 0;
-    double rPackets = 0;
 
-    for (auto it = timeFirstReceived.begin(); it != timeFirstReceived.end(); it++)
-    {
-        Time first = it->second;
-        Time last = timeLastReceived.find(it->first)->second;
-        Time dataTransferDuration = last - first;
-        if (dataTransferDuration.GetSeconds() <= 0)
-        {
-            os << "Link " << MacAddressToNodeId(it->first) << " Throughput: 0" << std::endl;
-            continue;
-        }
-        double node_thru = (bytesReceived.find(it->first)->second * 8) /
-                           static_cast<double>(dataTransferDuration.GetMicroSeconds());
-        rPackets += packetsReceived.find(it->first)->second;
-
-        throughput += node_thru;
-
-        os << "Node " << MacAddressToNodeId(it->first) << " Aggregated Throughput: " << node_thru
-           << std::endl;
-    }
     os << "MCS value"
        << "\t\t"
        << "GI"
@@ -2313,25 +2403,38 @@ main(int argc, char* argv[])
             std::cout << "Times used this channel width: " << wideChanCount << std::endl;
         }
     }
+    // std::ofstream outFile;
+    // outFile.open("cdf-rssi.csv", std::ofstream::out | std::ofstream::trunc);
+    // bool first = true;
+    // for (auto node : nodeRssi)
+    // {
+    //     for (auto rssi : node.second)
+    //     {
+    //         if (first)
+    //         {
+    //             first = false;
+    //             outFile << rssi;
+    //         }
+    //         else
+    //         {
+    //             outFile << "," << rssi;
+    //         }
+    //     }
+    // }
+    // outFile.close();
+    std::ifstream file_check("cca-mcs-throughput.csv");
     std::ofstream outFile;
-    outFile.open("cdf-rssi.csv", std::ofstream::out | std::ofstream::trunc);
-    bool first = true;
-    for (auto node : nodeRssi)
+    outFile.open("cca-mcs-throughput.csv", std::ofstream::app);
+    if (file_check.good())
     {
-        for (auto rssi : node.second)
-        {
-            if (first)
-            {
-                first = false;
-                outFile << rssi;
-            }
-            else
-            {
-                outFile << "," << rssi;
-            }
-        }
+        outFile << ccaSensitivity << "," << phyMode << "," << throughput << std::endl;
     }
-    outFile.close();
+    else
+    {
+        outFile << "cca,mcs,throughput" << std::endl;
+        outFile << ccaSensitivity << "," << phyMode << "," << throughput << std::endl;
+    }
+
     if (deassociatedStas > 0)
     {
         NS_ABORT_MSG("There was a station dessasociated");
