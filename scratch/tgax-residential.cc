@@ -1606,7 +1606,7 @@ main(int argc, char* argv[])
         phy.Set("CcaSensitivity", DoubleValue(ccaSensitivity));
         phy.Set("TxPowerStart", DoubleValue(txPower));
         phy.Set("TxPowerEnd", DoubleValue(txPower));
-        // phy.Set("RxSensitivity", DoubleValue(-200));
+        // phy.Set("RxSensitivity", DoubleValue(-300));
     }
     uint64_t beaconInterval = 100 * 1024;
 
@@ -2226,10 +2226,11 @@ main(int argc, char* argv[])
             //           << std::endl;
             sucessfullSimulTx++;
         }
-
+        int totalDrops = 0;
         for (auto fails : typeFailCount)
         {
             std::cout << "Failure Reason " << fails.first << " count " << fails.second << std::endl;
+            totalDrops += fails.second;
         }
         double percetangePayload = 0;
         double percetangePreamble = 0;
@@ -2277,55 +2278,101 @@ main(int argc, char* argv[])
                   << "%" << std::endl;
         std::cout << "Failures \nIntraBss Collisions: " << intraBssCollissionsFails
                   << "\nInterBss Collisions: " << interBssCollissionsFails << std::endl;
+
         // Specify the file name you want to check
         std::string filename = "collision-stats.csv";
-
         // Create an ifstream object to check if the file exists
         std::ifstream file_check(filename);
         std::ofstream outFile;
         outFile.open("collision-stats.csv", std::ofstream::app);
+
+        int simultTx = totalDropsByOverlap + sucessfullSimulTx;
+        int singleTx = totalTx - simultTx;
+        int singleFailureTx = totalDrops - totalDropsByOverlap;
+        int singleSuccessTx = singleTx - singleFailureTx;
+        int intraSimultTx = intraBssCollissionsFails + intraBssCollissionsSuccess;
+        int interSimultTx = interBssCollissionsFails + interBssCollissionsSuccess;
+        double maxDistance = 0;
+        double maxDistance2 = 0;
+
+        double max_loss =
+            -(ccaSensitivity -
+              txPower); // TODO: fix to specific tx power
+                        // Calculate the maximum distance (d_max) when rx equals CCA sensitivity
+        // Path loss parameters
+        const double n = 3.5;    // Path loss exponent
+        const double d0 = 1.0;   // Reference distance (m)
+        const double Pr0 = 50.0; // Reference power (dB)
+        double W = 0;
+
+        if (propagationModel == "tgax")
+        {
+            // maxDistance =
+            //     (max_loss - 40.05 - 20 * std::log10(5e9 / 2.4e9)) / (5 - 4 * std::log10(5));
+
+            maxDistance =
+                5 *
+                pow(10, (max_loss - 40.05 - 20 * log10(5e9 / 2.4e9) - 20 * log10(5) - 5 * W) / 35);
+            maxDistance2 =
+                5 *
+                pow(10, (max_loss - 40.05 - 20 * log10(5e9 / 2.4e9) - 20 * log10(5) - 5 * 1) / 35);
+            std::cout << "\nMax intra distance " << maxDistance << std::endl;
+            std::cout << "\nMax inter distance " << maxDistance2 << std::endl;
+        }
+        else
+        {
+            double targetPrx = (ccaSensitivity - txPower);
+            double logTerm = (targetPrx + Pr0) / (n * 10.0);
+            maxDistance = d0 * std::pow(10, -logTerm);
+        }
+
         if (file_check.good())
         {
-            outFile << ccaSensitivity << ",0"
-                    << "," << totalTx << "," << totalDropsByOverlap + sucessfullSimulTx << " "
-                    << ((totalDropsByOverlap + sucessfullSimulTx) * 100) / totalTx << "%"
-                    << "," << totalDropsByOverlap << " "
-                    << (totalDropsByOverlap * 100.0) / (totalDropsByOverlap + sucessfullSimulTx)
+            outFile << ccaSensitivity << std::setprecision(2) << std::fixed << "," << maxDistance
+                    << "," << maxDistance2 << "," << totalTx << "," << singleTx << " "
+                    << (singleTx * 100) / totalTx << "%"
+                    << "," << singleSuccessTx << " " << (singleSuccessTx * 100.0) / (singleTx)
                     << "%"
-                    << "," << interBssCollissionsSuccess << " "
-                    << (interBssCollissionsSuccess * 100.0) /
-                           (totalDropsByOverlap + sucessfullSimulTx)
-                    << "%"
+                    << "," << simultTx << " " << (simultTx * 100.0) / (totalTx) << "%"
+                    << "," << intraSimultTx << " " << (intraSimultTx * 100.0) / (simultTx) << "%"
                     << "," << intraBssCollissionsSuccess << " "
-                    << (intraBssCollissionsSuccess * 100.0) /
-                           (totalDropsByOverlap + sucessfullSimulTx)
-                    << "%"
+                    << (intraBssCollissionsSuccess * 100.0) / (intraSimultTx) << "%"
+                    << "," << interSimultTx << " " << (interSimultTx * 100.0) / (simultTx) << "%"
+                    << "," << interBssCollissionsSuccess << " "
+                    << (interBssCollissionsSuccess * 100.0) / (interSimultTx) << "%"
                     << "," << countPreamble << " " << percetangePreamble << "%"
                     << "," << countPayload << " " << percetangePayload << "%"
                     << "," << throughput << std::endl;
         }
         else
         {
-            outFile << "CCA (dBm),CCA Range (m),Total Tx,Total Simultaneos Tx ('%' over Total "
-                       "Tx),Failed Simultaneos Tx ('%' over Total Simult Tx),Intra-BSS Success "
-                       "('%' over Total Simult Tx),Inter-BSS Success ('%' over Total Simult "
-                       "Tx),Data Collision During He Preamble('%' over Total Simult Tx),Data "
-                       "Collision During Payload('%' over Total Simult Tx),Aggregated Throughput "
+            outFile << "CCA (dBm),Intra CCA Range (m),Inter CCA Range (m),Total Tx,Total Single Tx "
+                       "('%' over Total Tx),Total "
+                       "Single "
+                       "Tx Success ('%' over Total Single Tx),Total Simultaneos Tx ('%' over Total "
+                       "Tx),Intra-BSS Simultaneos Tx ('%' over Total Simult Tx),Intra-BSS Success "
+                       "Tx ('%' over "
+                       "Total "
+                       "Intra-BSS Tx),Inter-BSS Simultaneos Tx ('%' over Total Simult "
+                       "Tx),Inter-BSS Success Tx "
+                       "('%' "
+                       "over Total Inter-BSS Tx),Data Collision During He Preamble('%' over Total "
+                       "Simult "
+                       "Tx),Data Collision During Payload('%' over Total Simult Tx),Aggregated "
+                       "Throughput (Mbps)"
                     << std::endl;
-            outFile << ccaSensitivity << ",0"
-                    << "," << totalTx << "," << totalDropsByOverlap + sucessfullSimulTx << " "
-                    << ((totalDropsByOverlap + sucessfullSimulTx) * 100) / totalTx << "%"
-                    << "," << totalDropsByOverlap << " "
-                    << (totalDropsByOverlap * 100.0) / (totalDropsByOverlap + sucessfullSimulTx)
+            outFile << ccaSensitivity << std::setprecision(2) << std::fixed << "," << maxDistance
+                    << "," << maxDistance2 << "," << totalTx << "," << singleTx << " "
+                    << (singleTx * 100) / totalTx << "%"
+                    << "," << singleSuccessTx << " " << (singleSuccessTx * 100.0) / (singleTx)
                     << "%"
-                    << "," << interBssCollissionsSuccess << " "
-                    << (interBssCollissionsSuccess * 100.0) /
-                           (totalDropsByOverlap + sucessfullSimulTx)
-                    << "%"
+                    << "," << simultTx << " " << (simultTx * 100.0) / (totalTx) << "%"
+                    << "," << intraSimultTx << " " << (intraSimultTx * 100.0) / (simultTx) << "%"
                     << "," << intraBssCollissionsSuccess << " "
-                    << (intraBssCollissionsSuccess * 100.0) /
-                           (totalDropsByOverlap + sucessfullSimulTx)
-                    << "%"
+                    << (intraBssCollissionsSuccess * 100.0) / (intraSimultTx) << "%"
+                    << "," << interSimultTx << " " << (interSimultTx * 100.0) / (simultTx) << "%"
+                    << "," << interBssCollissionsSuccess << " "
+                    << (interBssCollissionsSuccess * 100.0) / (interSimultTx) << "%"
                     << "," << countPreamble << " " << percetangePreamble << "%"
                     << "," << countPayload << " " << percetangePayload << "%"
                     << "," << throughput << std::endl;
@@ -2403,25 +2450,25 @@ main(int argc, char* argv[])
             std::cout << "Times used this channel width: " << wideChanCount << std::endl;
         }
     }
-    // std::ofstream outFile;
-    // outFile.open("cdf-rssi.csv", std::ofstream::out | std::ofstream::trunc);
-    // bool first = true;
-    // for (auto node : nodeRssi)
-    // {
-    //     for (auto rssi : node.second)
-    //     {
-    //         if (first)
-    //         {
-    //             first = false;
-    //             outFile << rssi;
-    //         }
-    //         else
-    //         {
-    //             outFile << "," << rssi;
-    //         }
-    //     }
-    // }
-    // outFile.close();
+    std::ofstream outFile2;
+    outFile2.open("cdf-rssi.csv", std::ofstream::out | std::ofstream::trunc);
+    bool first = true;
+    for (auto node : nodeRssi)
+    {
+        for (auto rssi : node.second)
+        {
+            if (first)
+            {
+                first = false;
+                outFile2 << rssi;
+            }
+            else
+            {
+                outFile2 << "," << rssi;
+            }
+        }
+    }
+    outFile2.close();
     std::ifstream file_check("cca-mcs-throughput.csv");
     std::ofstream outFile;
     outFile.open("cca-mcs-throughput.csv", std::ofstream::app);
@@ -2440,6 +2487,100 @@ main(int argc, char* argv[])
         NS_ABORT_MSG("There was a station dessasociated");
     }
     PrintPythonPlotCSV("box.csv");
+
+    // for (int i = 0; i < 2; i++)
+    // {
+    //     double distance = 72.25;
+
+    //     if (distance == 0)
+    //     {
+    //         continue;
+    //     }
+
+    //     double pathlossDb = 0;
+    //     double breakpointDistance = 5; // meters
+    //     double fc = 2.4e9;             // carrier frequency, Hz
+    //     uint16_t floors = 0;
+    //     uint16_t walls = 1;
+
+    //     pathlossDb = 40.05 + 20 * std::log10(5e9 / fc) +
+    //                  20 * std::log10(std::min(distance, breakpointDistance));
+    //     if (distance > breakpointDistance)
+    //     {
+    //         pathlossDb += 35 * std::log10(distance / 5);
+    //     }
+    //     if (floors)
+    //     {
+    //         pathlossDb +=
+    //             18.3 * std::pow((distance / floors),
+    //                             ((distance / floors) + 2.0) / ((distance / floors) + 1.0) -
+    //                             0.46);
+    //     }
+    //     if (walls)
+    //     {
+    //         pathlossDb += 5.0 * (walls); // Changed (distance/walls) to only (walls) because the
+    //                                      // pathloss would isolate the rooms
+    //     }
+
+    //     // std::cout << "Distance " << distance << " Pathloss " << pathlossDb << " Floor " <<
+    //     // floors
+    //     //           << " walls " << walls << std::endl;
+    //     std::ofstream outFile;
+    //     outFile.open("tgax.csv", std::ofstream::app);
+    //     outFile << distance << "," << pathlossDb << std::endl;
+    //     outFile.close();
+    // }
+
+    // for (int i = 0; i < 101; i++)
+    // {
+    //     double distance = i;
+    //     std::ofstream outFile;
+    //     outFile.open("log.csv", std::ofstream::app);
+    //     if (distance <= 1)
+    //     {
+    //         continue;
+    //     }
+    //     /**
+    //      * The formula is:
+    //      * rx = 10 * log (Pr0(tx)) - n * 10 * log (d/d0)
+    //      *
+    //      * Pr0: rx power at reference distance d0 (W)
+    //      * d0: reference distance: 1.0 (m)
+    //      * d: distance (m)
+    //      * tx: tx power (dB)
+    //      * rx: dB
+    //      *
+    //      * Which, in our case is:
+    //      *
+    //      * rx = rx0(tx) - 10 * n * log (d/d0)
+    //      */
+    //     double pathLossDb = 10 * 3.5 * std::log10(distance / 1);
+    //     double rxc = -50 - pathLossDb;
+
+    //     outFile << distance << "," << rxc << std::endl;
+    //     outFile.close();
+    // }
+
+    // for (int i = 0; i < 101; i++)
+    // {
+    //     double distance = i;
+    //     double loss = 0;
+    //     double d_BP = 10;  // this is enterprise scenario
+    //     double fc = 2.4e9; // It is given in GHz in the documents above
+    //     double walls = 0;
+    //     loss = 40.05 + 20 * std::log10(5e9 / fc) + 20 * std::log10(std::min(distance, d_BP)) +
+    //            7.0 * (walls);
+    //     if (distance > d_BP)
+    //     {
+    //         loss += 35 * std::log10(distance / d_BP);
+    //     }
+
+    //     std::ofstream outFile;
+    //     outFile.open("tgax-enterprise1.csv", std::ofstream::app);
+    //     outFile << distance << "," << loss << std::endl;
+    //     outFile.close();
+    // }
+
     Simulator::Destroy();
     return 0;
 }
