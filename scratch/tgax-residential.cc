@@ -602,6 +602,15 @@ NotifyMsduDroppedAfterDequeueFromEdcaQueue(Ptr<const WifiMpdu> item)
 }
 
 void
+SpectrumRxTrace(std::string context,
+                bool signalType,
+                uint32_t senderNodeId,
+                double rxPower,
+                Time duration)
+{
+}
+
+void
 StartStatistics()
 {
     for (auto devIt = devices.Begin(); devIt != devices.End(); devIt++)
@@ -1619,12 +1628,14 @@ main(int argc, char* argv[])
             std::vector<std::string> configValues = csv_split(configString, ',');
             double m_ccaSensitivity = std::stoi(configValues[1]);
             double m_txPower = std::stoi(configValues[2]);
+            txPower = m_txPower;
 
             phy.Set("CcaSensitivity", DoubleValue(m_ccaSensitivity));
+            ccaSensitivity = m_ccaSensitivity;
             phy.SetPreambleDetectionModel("ns3::ThresholdPreambleDetectionModel",
                                           "MinimumRssi",
                                           DoubleValue(m_ccaSensitivity));
-
+            // std::cout << "TxPower: " << m_txPower << std::endl;
             phy.Set("TxPowerStart", DoubleValue(m_txPower));
             phy.Set("TxPowerEnd", DoubleValue(m_txPower));
             std::string chStr = "{" + configValues[4] + "," + configValues[3] + ", BAND_5GHZ, " +
@@ -2101,6 +2112,11 @@ main(int argc, char* argv[])
     Config::Connect("/NodeList/*/DeviceList/*/$ns3::WifiNetDevice/Phy/$ns3::WifiPhy/PhyTxDrop",
                     MakeCallback(&PhyTxDropTrace));
 
+    // // Trace Spectrum Rx events
+    Config::Connect(
+        "/NodeList/*/DeviceList/*/$ns3::WifiNetDevice/Phy/$ns3::SpectrumWifiPhy/SignalArrival",
+        MakeCallback(&SpectrumRxTrace));
+
     Simulator::Schedule(Seconds(1.5), &CheckAssociation);
     Simulator::Schedule(Seconds(10), &RestartCalc);
     Simulator::Schedule(Seconds(10), &TrackTime);
@@ -2451,12 +2467,18 @@ main(int argc, char* argv[])
         }
     }
     std::ofstream outFile2;
+    std::map<double, int> uniqueRssi;
     outFile2.open("cdf-rssi.csv", std::ofstream::out | std::ofstream::trunc);
     bool first = true;
     for (auto node : nodeRssi)
     {
         for (auto rssi : node.second)
         {
+            auto iter = uniqueRssi.find(rssi);
+            if (iter == uniqueRssi.end())
+            {
+                uniqueRssi.insert(std::make_pair(rssi, node.first));
+            }
             if (first)
             {
                 first = false;
@@ -2467,6 +2489,12 @@ main(int argc, char* argv[])
                 outFile2 << "," << rssi;
             }
         }
+    }
+    for (auto iter : uniqueRssi)
+    {
+        // This doesn't really show the node the rssi belongs to but only shows all unique RSSI
+        // values in the scenario
+        std::cout << "Rssi: " << iter.first << " Node: " << iter.second << std::endl;
     }
     outFile2.close();
     std::ifstream file_check("cca-mcs-throughput.csv");
@@ -2579,6 +2607,14 @@ main(int argc, char* argv[])
     //     outFile.open("tgax-enterprise1.csv", std::ofstream::app);
     //     outFile << distance << "," << loss << std::endl;
     //     outFile.close();
+    // }
+
+    // for (int i = 62; i < 95; i++)
+    // {
+    //     double targetPrx = (-(i)-20);
+    //     double logTerm = (targetPrx + 50) / (3.5 * 10.0);
+    //     double maxDistance = 1 * std::pow(10, -logTerm);
+    //     std::cout << -i << "," << maxDistance << std::endl;
     // }
 
     Simulator::Destroy();
