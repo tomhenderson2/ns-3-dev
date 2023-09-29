@@ -100,6 +100,7 @@ NS_LOG_COMPONENT_DEFINE("tgax-calibration");
 // Create random variable generator
 Ptr<UniformRandomVariable> randomX = CreateObject<UniformRandomVariable>();
 Ptr<UniformRandomVariable> randomY = CreateObject<UniformRandomVariable>();
+bool obssPd = false;         ///< Is OBSS-PD enabled
 double distance = 0.001;     ///< The distance in meters between the AP and the STAs
 double duration = 0;         ///< Duration of simulation currently total_duration = (10+duration)
 int totalDropsByOverlap = 0; ///< Count of how many drops ocurred due to overlap
@@ -369,11 +370,16 @@ NotifyPsduForwardedDown(WifiConstPsduMap psduMap, WifiTxVector txVector, double 
 {
 }
 
+std::vector<double> usedTxPower;
+
 void
 NotifyPhyTxBegin(std::string context, Ptr<const Packet> p, double txPowerW)
 {
     // std::cout << "PHY Tx UID " << p->GetUid() << " at T= " << Simulator::Now().GetSeconds()
     //           << std::endl;
+
+    usedTxPower.push_back(WToDbm(txPowerW));
+    // std::cout << WToDbm(txPowerW) << std::endl;
 
     totalTx += 1;
     nodePacketTxTime[ContextToNodeId(context)][p->GetUid()].push_back(Simulator::Now());
@@ -1367,7 +1373,7 @@ main(int argc, char* argv[])
     bool calculateStats = false;
     int ring = 0;
 
-    double edThreshold = -72;
+    double edThreshold = -62;
     CommandLine cmd(__FILE__);
     cmd.AddValue("pktSize", "The packet size in bytes", pktSize);
 
@@ -1377,6 +1383,7 @@ main(int argc, char* argv[])
                  "The type of application to set. (constant,bursty,bursty-trace,setup,setup-done)",
                  appType);
     cmd.AddValue("prop", "The propagation loss model", propagationModel);
+    cmd.AddValue("obssPd", "Use OBSS-PD", obssPd);
     cmd.AddValue("ring", "Set ring topology or not", ring);
     cmd.AddValue("ccaSensitivity", "The cca sensitivity (-82dBm)", ccaSensitivity);
     cmd.AddValue("duration", "Time duration for each trial in seconds", duration);
@@ -1511,59 +1518,56 @@ main(int argc, char* argv[])
         Config::SetDefault("ns3::WifiPhy::ChannelSettings", StringValue(channelStr));
     }
 
-    YansWifiChannelHelper wifiChannel;
+    Ptr<MultiModelSpectrumChannel> spectrumChannel = CreateObject<MultiModelSpectrumChannel>();
 
-    wifiChannel.SetPropagationDelay("ns3::ConstantSpeedPropagationDelayModel");
     if (frequency == 6)
     {
         if (propagationModel == "log")
         {
             // Reference Loss for Friss at 1 m with 6.0 GHz
-            wifiChannel.AddPropagationLoss("ns3::LogDistancePropagationLossModel",
-                                           "Exponent",
-                                           DoubleValue(2.0),
-                                           "ReferenceDistance",
-                                           DoubleValue(1.0),
-                                           "ReferenceLoss",
-                                           DoubleValue(49.013));
+            Ptr<LogDistancePropagationLossModel> lossModel =
+                CreateObject<LogDistancePropagationLossModel>();
+            lossModel->SetAttribute("Exponent", DoubleValue(2.0));
+            lossModel->SetAttribute("ReferenceDistance", DoubleValue(1.0));
+            lossModel->SetAttribute("ReferenceLoss", DoubleValue(49.013));
+            spectrumChannel->AddPropagationLossModel(lossModel);
         }
         else if (propagationModel == "tgax")
         {
-            wifiChannel.AddPropagationLoss("ns3::TgaxResidentialPropagationLossModel",
-                                           "Frequency",
-                                           DoubleValue(6e9),
-                                           "ShadowSigma",
-                                           DoubleValue(5.0));
+            Ptr<TgaxResidentialPropagationLossModel> lossModel =
+                CreateObject<TgaxResidentialPropagationLossModel>();
+            lossModel->SetAttribute("Frequency", DoubleValue(6e9));
+            lossModel->SetAttribute("ShadowSigma", DoubleValue(5.0));
         }
         else if (propagationModel == "fixed")
         {
-            wifiChannel.AddPropagationLoss("ns3::FixedRssLossModel", "Rss", DoubleValue(-80));
+            Ptr<FixedRssLossModel> lossModel = CreateObject<FixedRssLossModel>();
+            lossModel->SetAttribute("Rss", DoubleValue(-80));
         }
     }
     else if (frequency == 5)
     {
-        // Reference Loss for Friss at 1 m with 5.15 GHz
         if (propagationModel == "log")
         {
-            wifiChannel.AddPropagationLoss("ns3::LogDistancePropagationLossModel",
-                                           "Exponent",
-                                           DoubleValue(3.5),
-                                           "ReferenceDistance",
-                                           DoubleValue(1.0),
-                                           "ReferenceLoss",
-                                           DoubleValue(50));
+            // Reference Loss for Friss at 1 m with 5.15 GHz
+            Ptr<LogDistancePropagationLossModel> lossModel =
+                CreateObject<LogDistancePropagationLossModel>();
+            lossModel->SetAttribute("Exponent", DoubleValue(3.5));
+            lossModel->SetAttribute("ReferenceDistance", DoubleValue(1.0));
+            lossModel->SetAttribute("ReferenceLoss", DoubleValue(50));
+            spectrumChannel->AddPropagationLossModel(lossModel);
         }
         else if (propagationModel == "tgax")
         {
-            wifiChannel.AddPropagationLoss("ns3::TgaxResidentialPropagationLossModel",
-                                           "Frequency",
-                                           DoubleValue(5e9),
-                                           "ShadowSigma",
-                                           DoubleValue(5.0));
+            Ptr<TgaxResidentialPropagationLossModel> lossModel =
+                CreateObject<TgaxResidentialPropagationLossModel>();
+            lossModel->SetAttribute("Frequency", DoubleValue(5e9));
+            lossModel->SetAttribute("ShadowSigma", DoubleValue(5.0));
         }
         else if (propagationModel == "fixed")
         {
-            wifiChannel.AddPropagationLoss("ns3::FixedRssLossModel", "Rss", DoubleValue(-80));
+            Ptr<FixedRssLossModel> lossModel = CreateObject<FixedRssLossModel>();
+            lossModel->SetAttribute("Rss", DoubleValue(-80));
         }
     }
     else
@@ -1571,25 +1575,23 @@ main(int argc, char* argv[])
         // Reference Loss for Friss at 1 m with 2.4 GHz
         if (propagationModel == "log")
         {
-            wifiChannel.AddPropagationLoss("ns3::LogDistancePropagationLossModel",
-                                           "Exponent",
-                                           DoubleValue(2.0),
-                                           "ReferenceDistance",
-                                           DoubleValue(1.0),
-                                           "ReferenceLoss",
-                                           DoubleValue(40.046));
+            Ptr<LogDistancePropagationLossModel> lossModel =
+                CreateObject<LogDistancePropagationLossModel>();
+            lossModel->SetAttribute("Exponent", DoubleValue(2.0));
+            lossModel->SetAttribute("ReferenceDistance", DoubleValue(1.0));
+            lossModel->SetAttribute("ReferenceLoss", DoubleValue(40.046));
         }
         else if (propagationModel == "tgax")
         {
-            wifiChannel.AddPropagationLoss("ns3::TgaxResidentialPropagationLossModel",
-                                           "Frequency",
-                                           DoubleValue(2.4e9),
-                                           "ShadowSigma",
-                                           DoubleValue(5.0));
+            Ptr<TgaxResidentialPropagationLossModel> lossModel =
+                CreateObject<TgaxResidentialPropagationLossModel>();
+            lossModel->SetAttribute("Frequency", DoubleValue(2.4e9));
+            lossModel->SetAttribute("ShadowSigma", DoubleValue(5.0));
         }
         else if (propagationModel == "fixed")
         {
-            wifiChannel.AddPropagationLoss("ns3::FixedRssLossModel", "Rss", DoubleValue(-80));
+            Ptr<FixedRssLossModel> lossModel = CreateObject<FixedRssLossModel>();
+            lossModel->SetAttribute("Rss", DoubleValue(-80));
         }
     }
 
@@ -1601,18 +1603,31 @@ main(int argc, char* argv[])
                                  "ControlMode",
                                  StringValue("OfdmRate54Mbps"));
 
-    YansWifiPhyHelper phy;
+    SpectrumWifiPhyHelper phy;
     phy.SetErrorRateModel("ns3::NistErrorRateModel");
 
-    phy.SetChannel(wifiChannel.Create());
+    phy.SetChannel(spectrumChannel);
     phy.SetPcapDataLinkType(WifiPhyHelper::DLT_IEEE802_11_RADIO);
 
     if (appType != "setup-done")
     {
-        phy.SetPreambleDetectionModel("ns3::ThresholdPreambleDetectionModel",
-                                      "MinimumRssi",
-                                      DoubleValue(ccaSensitivity));
-        phy.Set("CcaSensitivity", DoubleValue(ccaSensitivity));
+        if (obssPd)
+        {
+            phy.Set("CcaSensitivity", DoubleValue(-82));
+            phy.SetPreambleDetectionModel("ns3::ThresholdPreambleDetectionModel",
+                                          "MinimumRssi",
+                                          DoubleValue(-82));
+            wifi.SetObssPdAlgorithm("ns3::ConstantObssPdAlgorithm",
+                                    "ObssPdLevel",
+                                    DoubleValue(ccaSensitivity));
+        }
+        else
+        {
+            phy.Set("CcaSensitivity", DoubleValue(ccaSensitivity));
+            phy.SetPreambleDetectionModel("ns3::ThresholdPreambleDetectionModel",
+                                          "MinimumRssi",
+                                          DoubleValue(ccaSensitivity));
+        }
         phy.Set("TxPowerStart", DoubleValue(txPower));
         phy.Set("TxPowerEnd", DoubleValue(txPower));
         // phy.Set("RxSensitivity", DoubleValue(-300));
@@ -1629,12 +1644,24 @@ main(int argc, char* argv[])
             double m_ccaSensitivity = std::stoi(configValues[1]);
             double m_txPower = std::stoi(configValues[2]);
             txPower = m_txPower;
-
-            phy.Set("CcaSensitivity", DoubleValue(m_ccaSensitivity));
-            ccaSensitivity = m_ccaSensitivity;
-            phy.SetPreambleDetectionModel("ns3::ThresholdPreambleDetectionModel",
-                                          "MinimumRssi",
-                                          DoubleValue(m_ccaSensitivity));
+            if (obssPd)
+            {
+                phy.Set("CcaSensitivity", DoubleValue(-82));
+                phy.SetPreambleDetectionModel("ns3::ThresholdPreambleDetectionModel",
+                                              "MinimumRssi",
+                                              DoubleValue(-82));
+                wifi.SetObssPdAlgorithm("ns3::ConstantObssPdAlgorithm",
+                                        "ObssPdLevel",
+                                        DoubleValue(m_ccaSensitivity));
+            }
+            else
+            {
+                phy.Set("CcaSensitivity", DoubleValue(m_ccaSensitivity));
+                ccaSensitivity = m_ccaSensitivity;
+                phy.SetPreambleDetectionModel("ns3::ThresholdPreambleDetectionModel",
+                                              "MinimumRssi",
+                                              DoubleValue(m_ccaSensitivity));
+            }
             // std::cout << "TxPower: " << m_txPower << std::endl;
             phy.Set("TxPowerStart", DoubleValue(m_txPower));
             phy.Set("TxPowerEnd", DoubleValue(m_txPower));
@@ -1669,10 +1696,24 @@ main(int argc, char* argv[])
             double m_ccaSensitivity = std::stoi(configValues[1]);
             double m_txPower = std::stoi(configValues[2]);
 
-            phy.Set("CcaSensitivity", DoubleValue(m_ccaSensitivity));
-            phy.SetPreambleDetectionModel("ns3::ThresholdPreambleDetectionModel",
-                                          "MinimumRssi",
-                                          DoubleValue(m_ccaSensitivity));
+            if (obssPd)
+            {
+                phy.Set("CcaSensitivity", DoubleValue(-82));
+                phy.SetPreambleDetectionModel("ns3::ThresholdPreambleDetectionModel",
+                                              "MinimumRssi",
+                                              DoubleValue(-82));
+                wifi.SetObssPdAlgorithm("ns3::ConstantObssPdAlgorithm",
+                                        "ObssPdLevel",
+                                        DoubleValue(m_ccaSensitivity));
+            }
+            else
+            {
+                phy.Set("CcaSensitivity", DoubleValue(m_ccaSensitivity));
+                ccaSensitivity = m_ccaSensitivity;
+                phy.SetPreambleDetectionModel("ns3::ThresholdPreambleDetectionModel",
+                                              "MinimumRssi",
+                                              DoubleValue(m_ccaSensitivity));
+            }
 
             phy.Set("TxPowerStart", DoubleValue(m_txPower));
             phy.Set("TxPowerEnd", DoubleValue(m_txPower));
@@ -2616,6 +2657,19 @@ main(int argc, char* argv[])
     //     double maxDistance = 1 * std::pow(10, -logTerm);
     //     std::cout << -i << "," << maxDistance << std::endl;
     // }
+    double avgTxPower = 0;
+    int countTx = 0;
+    for (double power : usedTxPower)
+    {
+        avgTxPower += power;
+        countTx += 1;
+    }
+
+    avgTxPower = avgTxPower / countTx;
+    std::cout << "Average TxPower: " << avgTxPower << std::endl;
+    std::ofstream outFile3;
+    outFile3.open("txPower-cca.csv", std::ofstream::app);
+    outFile3 << ccaSensitivity << "," << avgTxPower << std::endl;
 
     Simulator::Destroy();
     return 0;
