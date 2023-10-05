@@ -29,6 +29,7 @@
 #include "ns3/double.h"
 #include "ns3/enum.h"
 #include "ns3/flow-monitor-helper.h"
+#include "ns3/frame-capture-model.h"
 #include "ns3/frame-exchange-manager.h"
 #include "ns3/he-configuration.h"
 #include "ns3/he-phy.h"
@@ -56,6 +57,7 @@
 #include "ns3/queue-item.h"
 #include "ns3/queue-size.h"
 #include "ns3/rng-seed-manager.h"
+#include "ns3/simple-frame-capture-model.h"
 #include "ns3/spectrum-wifi-helper.h"
 #include "ns3/spectrum-wifi-phy.h"
 #include "ns3/ssid.h"
@@ -187,7 +189,8 @@ struct overlappingPackets
     {
         return (nodeID == other.nodeID) && (ifNodeID == other.ifNodeID) &&
                (rxNodeID == other.rxNodeID) && (packet == other.packet) &&
-               (ifPacket == other.ifPacket) && (reason == other.reason);
+               (ifPacket == other.ifPacket) && (reason == other.reason) &&
+               (startTime == other.startTime) && (endTime == other.endTime);
     }
 };
 
@@ -381,7 +384,7 @@ NotifyPhyTxBegin(std::string context, Ptr<const Packet> p, double txPowerW)
     usedTxPower.push_back(WToDbm(txPowerW));
     // std::cout << WToDbm(txPowerW) << std::endl;
 
-    totalTx += 1;
+    totalTx++;
     nodePacketTxTime[ContextToNodeId(context)][p->GetUid()].push_back(Simulator::Now());
 
     auto mapIt = m_inFlightPacketMap.find(p->GetUid());
@@ -413,6 +416,8 @@ NotifyPhyTxBegin(std::string context, Ptr<const Packet> p, double txPowerW)
     mapIt->second.insert(mapIt->second.end(), info);
 }
 
+int totalTxFinished = 0;
+
 /**
  * PHY TX end trace.
  *
@@ -423,6 +428,7 @@ void
 PhyTxDoneTrace(std::string context, Ptr<const Packet> p)
 {
     nodePacketTxEndTime[ContextToNodeId(context)][p->GetUid()].push_back(Simulator::Now());
+    totalTxFinished++;
 }
 
 /**
@@ -434,6 +440,7 @@ PhyTxDoneTrace(std::string context, Ptr<const Packet> p)
 void
 PhyTxDropTrace(std::string context, Ptr<const Packet> p)
 {
+    // std::cout << "Drop?" << std::endl;
     nodePacketTxEndTime[ContextToNodeId(context)][p->GetUid()].push_back(Simulator::Now());
 }
 
@@ -1022,6 +1029,7 @@ TracePacketReception(std::string context,
     }
 }
 
+// Drop while receiving packet
 void
 PhyDrop(std::string context, Ptr<const Packet> p, WifiPhyRxfailureReason reas)
 {
@@ -1174,6 +1182,68 @@ BackoffTrace(std::string context, uint32_t newVal, uint8_t /* linkId */)
 }
 
 void
+PlotTxTimes(std::vector<overlappingPackets> txList)
+{
+    std::ofstream outFile;
+    outFile.open("test-plot.csv", std::ofstream::out | std::ofstream::trunc);
+    outFile << "Source Node,PacketId,bool,Start Time,End Time" << std::endl;
+    Time lastStartTime = Time(0);
+    Time lastEndTime = Time(0);
+
+    std::vector<overlappingPackets> droppedTxList;
+
+    std::cout << "TxList size " << txList.size() << std::endl;
+
+    for (const auto& packet : txList)
+    {
+        if (drops)
+        {
+            for (auto packetReasTime : nodeFailureCount)
+            {
+                auto failTime = packetReasTime.second[packet.packet];
+                for (const auto& reasTime : failTime)
+                {
+                    overlappingPackets oPackets;
+                    oPackets = packet;
+                    // oPackets.rxNodeID = packetReasTime.first;
+                    // oPackets.reason = reasTime.first;
+                    // oPackets.phyDropTime = reasTime.second;
+                    if (packet.startTime <= reasTime.second && packet.endTime > reasTime.second)
+                    {
+                        droppedTxList.push_back(oPackets);
+
+                        outFile << packet.nodeID << "," << packet.packet << ",true,"
+                                << packet.startTime.GetSeconds() << ","
+                                << packet.endTime.GetSeconds() << std::endl;
+                    }
+                }
+            }
+        }
+        else
+        {
+            outFile << packet.nodeID << "," << packet.packet << ",false,"
+                    << packet.startTime.GetSeconds() << "," << packet.endTime.GetSeconds()
+                    << std::endl;
+        }
+    }
+    if (drops)
+    {
+        for (auto dropped : droppedTxList)
+        {
+            txList.erase(std::remove(txList.begin(), txList.end(), dropped), txList.end());
+        }
+        std::cout << "TxList size " << txList.size() << std::endl;
+        for (const auto& packet : txList)
+        {
+            outFile << packet.nodeID << "," << packet.packet << ",false,"
+                    << packet.startTime.GetSeconds() << "," << packet.endTime.GetSeconds()
+                    << std::endl;
+        }
+    }
+    outFile.close();
+}
+
+void
 createPacketPairs()
 {
     std::vector<overlappingPackets> packetPossibleOverlapList;
@@ -1201,6 +1271,8 @@ createPacketPairs()
             }
         }
     }
+
+    PlotTxTimes(packetPossibleOverlapList);
 
     std::vector<overlappingPackets> packetOverlapList2;
     packetOverlapList2.reserve(packetPossibleOverlapList.size());
@@ -1235,7 +1307,7 @@ createPacketPairs()
             {
                 for (const auto& reasTime : iter->second)
                 {
-                    if (packet.startTime < reasTime.second && packet.endTime > reasTime.second)
+                    if (packet.startTime <= reasTime.second && packet.endTime > reasTime.second)
                     {
                         overlappingPackets oPackets;
                         oPackets = packet;
@@ -1604,7 +1676,9 @@ main(int argc, char* argv[])
                                  StringValue("OfdmRate54Mbps"));
 
     SpectrumWifiPhyHelper phy;
-    phy.SetErrorRateModel("ns3::NistErrorRateModel");
+    phy.SetErrorRateModel("ns3::TableBasedErrorRateModel");
+    // Ptr<SimpleFrameCaptureModel> frameCaptureModel = CreateObject<SimpleFrameCaptureModel>();
+    // phy.SetFrameCaptureModel("ns3::SimpleFrameCaptureModel");
 
     phy.SetChannel(spectrumChannel);
     phy.SetPcapDataLinkType(WifiPhyHelper::DLT_IEEE802_11_RADIO);
@@ -2242,6 +2316,8 @@ main(int argc, char* argv[])
             }
             typeOverlapCount[packet.reason] += 1;
             totalDropsByOverlap++;
+            std::cout << "Packet start: " << packet.startTime << "Packet interfere"
+                      << packet.ifStartTime << std::endl;
             // std::cout << "Node " << packet.nodeID << " Tx to Node " << packet.rxNodeID
             //           << " the packet " << packet.packet << " and it overlapped " << packet.sync
             //           << " with packet " << packet.ifPacket << " from Node " << packet.ifNodeID
@@ -2362,6 +2438,56 @@ main(int argc, char* argv[])
         const double Pr0 = 50.0; // Reference power (dB)
         double W = 0;
 
+        // if (file_check.good())
+        // {
+        //     outFile << ccaSensitivity << std::setprecision(2) << std::fixed << "," << maxDistance
+        //             << "," << maxDistance2 << "," << totalTx << "," << singleTx << " "
+        //             << (singleTx * 100) / totalTx << "%"
+        //             << "," << singleSuccessTx << " " << (singleSuccessTx * 100.0) / (singleTx)
+        //             << "%"
+        //             << "," << simultTx << " " << (simultTx * 100.0) / (totalTx) << "%"
+        //             << "," << intraSimultTx << " " << (intraSimultTx * 100.0) / (simultTx) << "%"
+        //             << "," << intraBssCollissionsSuccess << " "
+        //             << (intraBssCollissionsSuccess * 100.0) / (intraSimultTx) << "%"
+        //             << "," << interSimultTx << " " << (interSimultTx * 100.0) / (simultTx) << "%"
+        //             << "," << interBssCollissionsSuccess << " "
+        //             << (interBssCollissionsSuccess * 100.0) / (interSimultTx) << "%"
+        //             << "," << countPreamble << " " << percetangePreamble << "%"
+        //             << "," << countPayload << " " << percetangePayload << "%"
+        //             << "," << throughput << std::endl;
+        // }
+        // else
+        // {
+        //     outFile << "CCA (dBm),Intra CCA Range (m),Inter CCA Range (m),Total Tx,Total Single
+        //     Tx "
+        //                "('%' over Total Tx),Total "
+        //                "Single "
+        //                "Tx Success ('%' over Total Single Tx),Total Simultaneos Tx ('%' over
+        //                Total " "Tx),Intra-BSS Simultaneos Tx ('%' over Total Simult Tx),Intra-BSS
+        //                Success " "Tx ('%' over " "Total " "Intra-BSS Tx),Inter-BSS Simultaneos Tx
+        //                ('%' over Total Simult " "Tx),Inter-BSS Success Tx "
+        //                "('%' "
+        //                "over Total Inter-BSS Tx),Data Collision During He Preamble('%' over Total
+        //                " "Simult " "Tx),Data Collision During Payload('%' over Total Simult
+        //                Tx),Aggregated " "Throughput (Mbps)"
+        //             << std::endl;
+        //     outFile << ccaSensitivity << std::setprecision(2) << std::fixed << "," << maxDistance
+        //             << "," << maxDistance2 << "," << totalTx << "," << singleTx << " "
+        //             << (singleTx * 100) / totalTx << "%"
+        //             << "," << singleSuccessTx << " " << (singleSuccessTx * 100.0) / (singleTx)
+        //             << "%"
+        //             << "," << simultTx << " " << (simultTx * 100.0) / (totalTx) << "%"
+        //             << "," << intraSimultTx << " " << (intraSimultTx * 100.0) / (simultTx) << "%"
+        //             << "," << intraBssCollissionsSuccess << " "
+        //             << (intraBssCollissionsSuccess * 100.0) / (intraSimultTx) << "%"
+        //             << "," << interSimultTx << " " << (interSimultTx * 100.0) / (simultTx) << "%"
+        //             << "," << interBssCollissionsSuccess << " "
+        //             << (interBssCollissionsSuccess * 100.0) / (interSimultTx) << "%"
+        //             << "," << countPreamble << " " << percetangePreamble << "%"
+        //             << "," << countPayload << " " << percetangePayload << "%"
+        //             << "," << throughput << std::endl;
+        // }
+
         if (propagationModel == "tgax")
         {
             // maxDistance =
@@ -2383,27 +2509,32 @@ main(int argc, char* argv[])
             maxDistance = d0 * std::pow(10, -logTerm);
         }
 
-        if (file_check.good())
+        if (!obssPd)
         {
-            outFile << ccaSensitivity << std::setprecision(2) << std::fixed << "," << maxDistance
-                    << "," << maxDistance2 << "," << totalTx << "," << singleTx << " "
-                    << (singleTx * 100) / totalTx << "%"
-                    << "," << singleSuccessTx << " " << (singleSuccessTx * 100.0) / (singleTx)
-                    << "%"
-                    << "," << simultTx << " " << (simultTx * 100.0) / (totalTx) << "%"
-                    << "," << intraSimultTx << " " << (intraSimultTx * 100.0) / (simultTx) << "%"
-                    << "," << intraBssCollissionsSuccess << " "
-                    << (intraBssCollissionsSuccess * 100.0) / (intraSimultTx) << "%"
-                    << "," << interSimultTx << " " << (interSimultTx * 100.0) / (simultTx) << "%"
-                    << "," << interBssCollissionsSuccess << " "
-                    << (interBssCollissionsSuccess * 100.0) / (interSimultTx) << "%"
-                    << "," << countPreamble << " " << percetangePreamble << "%"
-                    << "," << countPayload << " " << percetangePayload << "%"
-                    << "," << throughput << std::endl;
-        }
-        else
-        {
-            outFile << "CCA (dBm),Intra CCA Range (m),Inter CCA Range (m),Total Tx,Total Single Tx "
+            if (file_check.good())
+            {
+                outFile << ccaSensitivity << std::setprecision(2) << std::fixed << ","
+                        << maxDistance << "," << totalTx << "," << singleTx << " "
+                        << (singleTx * 100) / totalTx << "%"
+                        << "," << singleSuccessTx << " " << (singleSuccessTx * 100.0) / (singleTx)
+                        << "%"
+                        << "," << simultTx << " " << (simultTx * 100.0) / (totalTx) << "%"
+                        << "," << intraSimultTx << " " << (intraSimultTx * 100.0) / (simultTx)
+                        << "%"
+                        << "," << intraBssCollissionsSuccess << " "
+                        << (intraBssCollissionsSuccess * 100.0) / (intraSimultTx) << "%"
+                        << "," << interSimultTx << " " << (interSimultTx * 100.0) / (simultTx)
+                        << "%"
+                        << "," << interBssCollissionsSuccess << " "
+                        << (interBssCollissionsSuccess * 100.0) / (interSimultTx) << "%"
+                        << "," << countPreamble << " " << percetangePreamble << "%"
+                        << "," << countPayload << " " << percetangePayload << "%"
+                        << "," << throughput << std::endl;
+            }
+            else
+            {
+                outFile
+                    << "CCA-PD (dBm),Intra CCA Range (m),Total Tx,Total Single Tx "
                        "('%' over Total Tx),Total "
                        "Single "
                        "Tx Success ('%' over Total Single Tx),Total Simultaneos Tx ('%' over Total "
@@ -2418,21 +2549,83 @@ main(int argc, char* argv[])
                        "Tx),Data Collision During Payload('%' over Total Simult Tx),Aggregated "
                        "Throughput (Mbps)"
                     << std::endl;
-            outFile << ccaSensitivity << std::setprecision(2) << std::fixed << "," << maxDistance
-                    << "," << maxDistance2 << "," << totalTx << "," << singleTx << " "
-                    << (singleTx * 100) / totalTx << "%"
-                    << "," << singleSuccessTx << " " << (singleSuccessTx * 100.0) / (singleTx)
-                    << "%"
-                    << "," << simultTx << " " << (simultTx * 100.0) / (totalTx) << "%"
-                    << "," << intraSimultTx << " " << (intraSimultTx * 100.0) / (simultTx) << "%"
-                    << "," << intraBssCollissionsSuccess << " "
-                    << (intraBssCollissionsSuccess * 100.0) / (intraSimultTx) << "%"
-                    << "," << interSimultTx << " " << (interSimultTx * 100.0) / (simultTx) << "%"
-                    << "," << interBssCollissionsSuccess << " "
-                    << (interBssCollissionsSuccess * 100.0) / (interSimultTx) << "%"
-                    << "," << countPreamble << " " << percetangePreamble << "%"
-                    << "," << countPayload << " " << percetangePayload << "%"
-                    << "," << throughput << std::endl;
+                outFile << ccaSensitivity << std::setprecision(2) << std::fixed << ","
+                        << maxDistance << "," << totalTx << "," << singleTx << " "
+                        << (singleTx * 100) / totalTx << "%"
+                        << "," << singleSuccessTx << " " << (singleSuccessTx * 100.0) / (singleTx)
+                        << "%"
+                        << "," << simultTx << " " << (simultTx * 100.0) / (totalTx) << "%"
+                        << "," << intraSimultTx << " " << (intraSimultTx * 100.0) / (simultTx)
+                        << "%"
+                        << "," << intraBssCollissionsSuccess << " "
+                        << (intraBssCollissionsSuccess * 100.0) / (intraSimultTx) << "%"
+                        << "," << interSimultTx << " " << (interSimultTx * 100.0) / (simultTx)
+                        << "%"
+                        << "," << interBssCollissionsSuccess << " "
+                        << (interBssCollissionsSuccess * 100.0) / (interSimultTx) << "%"
+                        << "," << countPreamble << " " << percetangePreamble << "%"
+                        << "," << countPayload << " " << percetangePayload << "%"
+                        << "," << throughput << std::endl;
+            }
+        }
+        else
+        {
+            if (file_check.good())
+            {
+                outFile << ccaSensitivity << std::setprecision(2) << std::fixed << ","
+                        << maxDistance << "," << totalTx << "," << singleTx << " "
+                        << (singleTx * 100) / totalTx << "%"
+                        << "," << singleSuccessTx << " " << (singleSuccessTx * 100.0) / (singleTx)
+                        << "%"
+                        << "," << simultTx << " " << (simultTx * 100.0) / (totalTx) << "%"
+                        << "," << intraSimultTx << " " << (intraSimultTx * 100.0) / (simultTx)
+                        << "%"
+                        << "," << intraBssCollissionsSuccess << " "
+                        << (intraBssCollissionsSuccess * 100.0) / (intraSimultTx) << "%"
+                        << "," << interSimultTx << " " << (interSimultTx * 100.0) / (simultTx)
+                        << "%"
+                        << "," << interBssCollissionsSuccess << " "
+                        << (interBssCollissionsSuccess * 100.0) / (interSimultTx) << "%"
+                        << "," << countPreamble << " " << percetangePreamble << "%"
+                        << "," << countPayload << " " << percetangePayload << "%"
+                        << "," << throughput << std::endl;
+            }
+            else
+            {
+                outFile
+                    << "OBSS-PD (dBm),OBSS-PD Range (m),Total Tx,Total Single Tx "
+                       "('%' over Total Tx),Total "
+                       "Single "
+                       "Tx Success ('%' over Total Single Tx),Total Simultaneos Tx ('%' over Total "
+                       "Tx),Intra-BSS Simultaneos Tx ('%' over Total Simult Tx),Intra-BSS Success "
+                       "Tx ('%' over "
+                       "Total "
+                       "Intra-BSS Tx),Inter-BSS Simultaneos Tx ('%' over Total Simult "
+                       "Tx),Inter-BSS Success Tx "
+                       "('%' "
+                       "over Total Inter-BSS Tx),Data Collision During He Preamble('%' over Total "
+                       "Simult "
+                       "Tx),Data Collision During Payload('%' over Total Simult Tx),Aggregated "
+                       "Throughput (Mbps)"
+                    << std::endl;
+                outFile << ccaSensitivity << std::setprecision(2) << std::fixed << ","
+                        << maxDistance << "," << totalTx << "," << singleTx << " "
+                        << (singleTx * 100) / totalTx << "%"
+                        << "," << singleSuccessTx << " " << (singleSuccessTx * 100.0) / (singleTx)
+                        << "%"
+                        << "," << simultTx << " " << (simultTx * 100.0) / (totalTx) << "%"
+                        << "," << intraSimultTx << " " << (intraSimultTx * 100.0) / (simultTx)
+                        << "%"
+                        << "," << intraBssCollissionsSuccess << " "
+                        << (intraBssCollissionsSuccess * 100.0) / (intraSimultTx) << "%"
+                        << "," << interSimultTx << " " << (interSimultTx * 100.0) / (simultTx)
+                        << "%"
+                        << "," << interBssCollissionsSuccess << " "
+                        << (interBssCollissionsSuccess * 100.0) / (interSimultTx) << "%"
+                        << "," << countPreamble << " " << percetangePreamble << "%"
+                        << "," << countPayload << " " << percetangePayload << "%"
+                        << "," << throughput << std::endl;
+            }
         }
 
         // Close the ifstream object
@@ -2667,9 +2860,11 @@ main(int argc, char* argv[])
 
     avgTxPower = avgTxPower / countTx;
     std::cout << "Average TxPower: " << avgTxPower << std::endl;
-    std::ofstream outFile3;
-    outFile3.open("txPower-cca.csv", std::ofstream::app);
-    outFile3 << ccaSensitivity << "," << avgTxPower << std::endl;
+    std::cout << "Total Tx Finished " << totalTxFinished << std::endl;
+    // std::ofstream outFile3;
+    // outFile3.open("txPower-cca.csv", std::ofstream::app);
+    // outFile3 << ccaSensitivity << "," << avgTxPower << std::endl;
+    // outFile3.close();
 
     Simulator::Destroy();
     return 0;
