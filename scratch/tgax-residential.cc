@@ -141,6 +141,9 @@ std::map<uint32_t, std::vector<double>> nodeCw;
 std::map<uint32_t, std::vector<double>> nodeBackoff;
 std::map<uint64_t, int> dataRateToMcs;
 std::map<uint32_t, int> nodeMcs;
+std::vector<double> usedTxPower;
+
+int appTxrec = 0;
 
 // Function object to compute the hash of a MAC address
 struct MacAddressHash
@@ -262,6 +265,35 @@ csv_split(std::string source, char delimeter)
     return ret;
 }
 
+/**
+ * Reset the stats.
+ */
+void
+RestartCalc()
+{
+    bytesReceived.clear();
+    packetsReceived.clear();
+    nodeWidthTxTime.clear();
+    nodeWidthRxTime.clear();
+    timeFirstReceived.clear();
+    timeLastReceived.clear();
+    nodePacketTxTime.clear();
+    nodePacketTxEndTime.clear();
+    nodeFailureCount.clear();
+    nodeSuccessCount.clear();
+    nodeCw.clear();
+    nodeBackoff.clear();
+    nodeMcs.clear();
+    typeFailCount.clear();
+    appTxrec = 0;
+    totalTx = 0;
+    drops = 0;
+    if (associatedStas < staNodes.GetN())
+    {
+        NS_ABORT_MSG("Not all STA associated. Missing: " << (staNodes.GetN() - associatedStas));
+    }
+}
+
 std::size_t
 MacAddressHash::operator()(const Mac48Address& address) const
 {
@@ -298,27 +330,70 @@ MacAddressToNodeId(Mac48Address address)
     NS_ABORT_MSG("Found no node having MAC address " << address);
 }
 
-void
-NotifyEdcaEnqueue(Ptr<const WifiMpdu> item)
+/**
+ * Parse context strings of the form "/NodeList/x/DeviceList/x/..." to extract the NodeId
+ * integer
+ *
+ * \param context The context to parse.
+ * \return the NodeId
+ */
+uint32_t
+ContextToNodeId(std::string context)
 {
-    if (!item->GetHeader().IsQosData())
-    {
-        return;
-    }
-    // init a map entry if the packet's UID is not present
-    auto mapIt =
-        m_inFlightPacketMap.insert({item->GetPacket()->GetUid(), std::list<InFlightPacketInfo>()})
-            .first;
-
-    InFlightPacketInfo info;
-    info.m_srcAddress = item->GetHeader().GetAddr2();
-    info.m_dstAddress = item->GetHeader().GetAddr1();
-    info.m_ptrToPacket = item->GetPacket();
-    info.m_edcaEnqueueTime = Simulator::Now();
-
-    mapIt->second.insert(mapIt->second.end(), info);
+    std::string sub = context.substr(10);
+    uint32_t pos = sub.find("/Device");
+    return std::stoi(sub.substr(0, pos));
 }
 
+/**
+ * Incremement the counter for a given address.
+ *
+ * \param [out] counter The counter to increment.
+ * \param addr The address to incremement the counter for.
+ * \param increment The incremement (1 if omitted).
+ */
+void
+IncrementCounter(std::map<Mac48Address, uint64_t>& counter,
+                 Mac48Address addr,
+                 uint64_t increment = 1)
+{
+    auto it = counter.find(addr);
+    if (it != counter.end())
+    {
+        it->second += increment;
+    }
+    else
+    {
+        counter.insert(std::make_pair(addr, increment));
+    }
+}
+
+/**
+ * Parse context strings of the form "/NodeList/x/DeviceList/x/..." and fetch the Mac address
+ *
+ * \param context The context to parse.
+ * \return the device MAC address
+ */
+Mac48Address
+ContextToMac(std::string context)
+{
+    std::string sub = context.substr(10);
+    uint32_t pos = sub.find("/Device");
+    uint32_t nodeId = std::stoi(sub.substr(0, pos));
+    Ptr<Node> n = NodeList::GetNode(nodeId);
+    Ptr<WifiNetDevice> d;
+    for (uint32_t i = 0; i < n->GetNDevices(); i++)
+    {
+        d = n->GetDevice(i)->GetObject<WifiNetDevice>();
+        if (d)
+        {
+            break;
+        }
+    }
+    return Mac48Address::ConvertFrom(d->GetAddress());
+}
+
+// App Traces
 void
 NotifyAppTx(Ptr<const Packet> packet, const Address& address)
 {
@@ -353,39 +428,12 @@ NotifyAppTx(Ptr<const Packet> packet, const Address& address)
     mapIt->second.insert(mapIt->second.end(), info);
 }
 
-/**
- * Parse context strings of the form "/NodeList/x/DeviceList/x/..." to extract the NodeId
- * integer
- *
- * \param context The context to parse.
- * \return the NodeId
- */
-uint32_t
-ContextToNodeId(std::string context)
-{
-    std::string sub = context.substr(10);
-    uint32_t pos = sub.find("/Device");
-    return std::stoi(sub.substr(0, pos));
-}
-
 void
-NotifyPsduForwardedDown(WifiConstPsduMap psduMap, WifiTxVector txVector, double txPowerW)
+NotifyAppRx(Ptr<const Packet> packet, const Address& address)
 {
-}
+    // std::cout << "App Rx UID " << packet->GetUid() << std::endl;
 
-std::vector<double> usedTxPower;
-
-void
-NotifyPhyTxBegin(std::string context, Ptr<const Packet> p, double txPowerW)
-{
-    // std::cout << "PHY Tx UID " << p->GetUid() << " at T= " << Simulator::Now().GetSeconds()
-    //           << std::endl;
-
-    usedTxPower.push_back(WToDbm(txPowerW));
-    // std::cout << WToDbm(txPowerW) << std::endl;
-
-    totalTx++;
-    nodePacketTxTime[ContextToNodeId(context)][p->GetUid()].push_back(Simulator::Now());
+    Ptr<const Packet> p = packet;
 
     auto mapIt = m_inFlightPacketMap.find(p->GetUid());
     if (mapIt == m_inFlightPacketMap.end())
@@ -403,45 +451,41 @@ NotifyPhyTxBegin(std::string context, Ptr<const Packet> p, double txPowerW)
     {
         return;
     }
-
     InFlightPacketInfo info;
     info.m_srcAddress = listIt->m_srcAddress;
     info.m_dstAddress = listIt->m_dstAddress;
     info.m_ptrToPacket = listIt->m_ptrToPacket;
     info.m_edcaEnqueueTime = listIt->m_edcaEnqueueTime;
     info.appTypeTxTime = listIt->appTypeTxTime;
-    info.m_phyTxTime = Simulator::Now();
+    info.m_phyTxTime = listIt->m_phyTxTime;
+    info.m_L2RxTime = listIt->m_L2RxTime;
+    info.appTypeRxTime = Simulator::Now();
 
     mapIt->second.erase(listIt);
     mapIt->second.insert(mapIt->second.end(), info);
 }
 
-int totalTxFinished = 0;
+// MAC/Queue Traces
 
-/**
- * PHY TX end trace.
- *
- * \param context The context.
- * \param p The packet.
- */
 void
-PhyTxDoneTrace(std::string context, Ptr<const Packet> p)
+NotifyEdcaEnqueue(Ptr<const WifiMpdu> item)
 {
-    nodePacketTxEndTime[ContextToNodeId(context)][p->GetUid()].push_back(Simulator::Now());
-    totalTxFinished++;
-}
+    if (!item->GetHeader().IsQosData())
+    {
+        return;
+    }
+    // init a map entry if the packet's UID is not present
+    auto mapIt =
+        m_inFlightPacketMap.insert({item->GetPacket()->GetUid(), std::list<InFlightPacketInfo>()})
+            .first;
 
-/**
- * PHY TX drop trace.
- *
- * \param context The context.
- * \param p The packet.
- */
-void
-PhyTxDropTrace(std::string context, Ptr<const Packet> p)
-{
-    // std::cout << "Drop?" << std::endl;
-    nodePacketTxEndTime[ContextToNodeId(context)][p->GetUid()].push_back(Simulator::Now());
+    InFlightPacketInfo info;
+    info.m_srcAddress = item->GetHeader().GetAddr2();
+    info.m_dstAddress = item->GetHeader().GetAddr1();
+    info.m_ptrToPacket = item->GetPacket();
+    info.m_edcaEnqueueTime = Simulator::Now();
+
+    mapIt->second.insert(mapIt->second.end(), info);
 }
 
 void
@@ -478,47 +522,6 @@ NotifyMacForwardUp(Ptr<const Packet> p)
     info.appTypeTxTime = listIt->appTypeTxTime;
     info.m_phyTxTime = listIt->m_phyTxTime;
     info.m_L2RxTime = Simulator::Now();
-
-    mapIt->second.erase(listIt);
-    mapIt->second.insert(mapIt->second.end(), info);
-}
-
-int appTxrec = 0;
-
-void
-NotifyAppRx(Ptr<const Packet> packet, const Address& address)
-{
-    // std::cout << "App Rx UID " << packet->GetUid() << std::endl;
-
-    Ptr<const Packet> p = packet;
-
-    auto mapIt = m_inFlightPacketMap.find(p->GetUid());
-    if (mapIt == m_inFlightPacketMap.end())
-    {
-        return;
-    }
-
-    auto listIt = std::find_if(mapIt->second.begin(),
-                               mapIt->second.end(),
-                               [&p](const InFlightPacketInfo& info) {
-                                   return info.m_ptrToPacket->GetUid() == p->GetUid();
-                               });
-
-    if (listIt == mapIt->second.end())
-    {
-        return;
-    }
-    InFlightPacketInfo info;
-    info.m_srcAddress = listIt->m_srcAddress;
-    info.m_dstAddress = listIt->m_dstAddress;
-    info.m_ptrToPacket = listIt->m_ptrToPacket;
-    info.m_edcaEnqueueTime = listIt->m_edcaEnqueueTime;
-    info.appTypeTxTime = listIt->appTypeTxTime;
-    info.m_phyTxTime = listIt->m_phyTxTime;
-    info.m_L2RxTime = listIt->m_L2RxTime;
-    info.appTypeRxTime = Simulator::Now();
-
-    appTxrec++;
 
     mapIt->second.erase(listIt);
     mapIt->second.insert(mapIt->second.end(), info);
@@ -614,6 +617,306 @@ NotifyMsduDroppedAfterDequeueFromEdcaQueue(Ptr<const WifiMpdu> item)
 {
 }
 
+// Phy traces
+void
+NotifyPsduForwardedDown(WifiConstPsduMap psduMap, WifiTxVector txVector, double txPowerW)
+{
+}
+
+void
+NotifyPhyTxBegin(std::string context, Ptr<const Packet> p, double txPowerW)
+{
+    // std::cout << "PHY Tx UID " << p->GetUid() << " at T= " << Simulator::Now().GetSeconds()
+    //           << std::endl;
+
+    usedTxPower.push_back(WToDbm(txPowerW));
+    // std::cout << WToDbm(txPowerW) << std::endl;
+
+    nodePacketTxTime[ContextToNodeId(context)][p->GetUid()].push_back(Simulator::Now());
+
+    auto mapIt = m_inFlightPacketMap.find(p->GetUid());
+    if (mapIt == m_inFlightPacketMap.end())
+    {
+        return;
+    }
+
+    auto listIt = std::find_if(mapIt->second.begin(),
+                               mapIt->second.end(),
+                               [&p](const InFlightPacketInfo& info) {
+                                   return info.m_ptrToPacket->GetUid() == p->GetUid();
+                               });
+
+    if (listIt == mapIt->second.end())
+    {
+        return;
+    }
+
+    InFlightPacketInfo info;
+    info.m_srcAddress = listIt->m_srcAddress;
+    info.m_dstAddress = listIt->m_dstAddress;
+    info.m_ptrToPacket = listIt->m_ptrToPacket;
+    info.m_edcaEnqueueTime = listIt->m_edcaEnqueueTime;
+    info.appTypeTxTime = listIt->appTypeTxTime;
+    info.m_phyTxTime = Simulator::Now();
+
+    mapIt->second.erase(listIt);
+    mapIt->second.insert(mapIt->second.end(), info);
+}
+
+int totalTxFinished = 0;
+
+/**
+ * PHY TX end trace.
+ *
+ * \param context The context.
+ * \param p The packet.
+ */
+void
+PhyTxDoneTrace(std::string context, Ptr<const Packet> p)
+{
+    nodePacketTxEndTime[ContextToNodeId(context)][p->GetUid()].push_back(Simulator::Now());
+    totalTxFinished++;
+    WifiMacHeader hdr;
+    p->PeekHeader(hdr);
+
+    if (hdr.IsData()) // ignore non-data frames
+    {
+        // std::cout << "Source node " << ContextToNodeId(context) << " PHY Tx UID " << p->GetUid()
+        //           << " at T= " << Simulator::Now().GetSeconds() << " Size: " << p->GetSize()
+        //           << std::endl;
+        totalTx++;
+    }
+}
+
+/**
+ * PHY TX drop trace.
+ *
+ * \param context The context.
+ * \param p The packet.
+ */
+void
+PhyTxDropTrace(std::string context, Ptr<const Packet> p)
+{
+    // std::cout << "Drop?" << std::endl;
+    nodePacketTxEndTime[ContextToNodeId(context)][p->GetUid()].push_back(Simulator::Now());
+}
+
+void
+TracePacketTransmission(std::string context,
+                        Ptr<const Packet> p,
+                        uint16_t channelFreqMhz,
+                        WifiTxVector txVector,
+                        MpduInfo aMpdu,
+                        uint16_t staId)
+{
+    Ptr<Packet> packet = p->Copy();
+
+    if (txVector.IsAggregation())
+    {
+        AmpduSubframeHeader subHdr;
+
+        uint32_t extractedLength;
+        packet->RemoveHeader(subHdr);
+        extractedLength = subHdr.GetLength();
+        packet = packet->CreateFragment(0, static_cast<uint32_t>(extractedLength));
+    }
+    WifiMacHeader hdr;
+    packet->PeekHeader(hdr);
+    if (hdr.IsData()) // ignore non-data frames
+    {
+        nodeWidthTxTime[ContextToNodeId(context)][txVector.GetChannelWidth()].push_back(
+            Simulator::Now());
+    }
+}
+
+/**
+ * Trace a packet reception.
+ *
+ * \param context The context.
+ * \param p The packet.
+ * \param channelFreqMhz The channel frequqncy.
+ * \param txVector The TX vector.
+ * \param aMpdu The AMPDU.
+ * \param signalNoise The signal and noise dBm.
+ * \param staId The STA ID.
+ */
+void
+TracePacketReception(std::string context,
+                     Ptr<const Packet> p,
+                     uint16_t channelFreqMhz,
+                     WifiTxVector txVector,
+                     MpduInfo aMpdu,
+                     SignalNoiseDbm signalNoise,
+                     uint16_t staId)
+{
+    Ptr<Packet> packet = p->Copy();
+    auto it = std::find(pid_r_packets.begin(), pid_r_packets.end(), packet->GetUid());
+
+    if (it == pid_r_packets.end())
+    {
+        pid_r_packets.push_back(packet->GetUid());
+    }
+    else
+    {
+        return;
+    }
+    if (txVector.IsAggregation())
+    {
+        AmpduSubframeHeader subHdr;
+        uint32_t extractedLength;
+        packet->RemoveHeader(subHdr);
+        extractedLength = subHdr.GetLength();
+        packet = packet->CreateFragment(0, static_cast<uint32_t>(extractedLength));
+    }
+    WifiMacHeader hdr;
+    packet->PeekHeader(hdr);
+
+    if (hdr.GetAddr1() != ContextToMac(context))
+    {
+        return;
+    }
+    nodeWidthRxTime[ContextToNodeId(context)][txVector.GetChannelWidth()].push_back(
+        Simulator::Now());
+    if (hdr.IsData()) // ignore non-data frames
+    {
+        IncrementCounter(packetsReceived, hdr.GetAddr2());
+        IncrementCounter(bytesReceived, hdr.GetAddr2(), packet->GetSize());
+
+        auto itTimeFirstReceived = timeFirstReceived.find(hdr.GetAddr2());
+        if (itTimeFirstReceived == timeFirstReceived.end())
+        {
+            timeFirstReceived.insert(std::make_pair(hdr.GetAddr2(), Simulator::Now()));
+        }
+        auto itTimeLastReceived = timeLastReceived.find(hdr.GetAddr2());
+        if (itTimeLastReceived != timeLastReceived.end())
+        {
+            itTimeLastReceived->second = Simulator::Now();
+        }
+        else
+        {
+            timeLastReceived.insert(std::make_pair(hdr.GetAddr2(), Simulator::Now()));
+        }
+    }
+}
+
+// Drop while receiving packet
+void
+PhyDrop(std::string context, Ptr<const Packet> p, WifiPhyRxfailureReason reas)
+{
+    Ptr<Packet> packet = p->Copy();
+
+    WifiMacHeader hdr;
+    packet->PeekHeader(hdr);
+
+    if (hdr.GetAddr1() != ContextToMac(context))
+    {
+        return;
+    }
+    if (hdr.IsData())
+    {
+        nodeFailureCount[ContextToNodeId(context)][p->GetUid()].push_back(
+            std::make_pair(reas, Simulator::Now()));
+        drops++;
+
+        typeFailCount[reas] += 1;
+    }
+}
+
+void
+PhyEnd(std::string context, Ptr<const Packet> p)
+{
+    // std::cout << "PHYRx End packet" << p->GetUid() << std::endl;
+    Ptr<Packet> packet = p->Copy();
+
+    WifiMacHeader hdr;
+    packet->PeekHeader(hdr);
+
+    if (hdr.GetAddr1() != ContextToMac(context))
+    {
+        return;
+    }
+    appTxrec++;
+    nodeSuccessCount[ContextToNodeId(context)][p->GetUid()] = Simulator::Now();
+}
+
+/**
+ * PHY Rx trace.
+ *
+ * \param context The context.
+ * \param p The packet.
+ * \param power The Rx power.
+ */
+void
+PhyRxTrace(std::string context, Ptr<const Packet> p, RxPowerWattPerChannelBand power)
+{
+    // std::cout << "PHY-RX-START time=" << Simulator::Now().GetSeconds()
+    //           << " node=" << ContextToNodeId(context) << std::endl;
+
+    for (auto it : power)
+    {
+        // std::cout << "Band " << it.first << " rssi " << WToDbm(it.second) << std::endl;
+        nodeRssi[ContextToNodeId(context)].emplace_back(WToDbm(it.second));
+        break;
+    }
+
+    // only once
+    // for (auto it : power)
+    // {
+    //     // Check if the value is already in the vector
+    //     if (std::find(nodeRssi[ContextToNodeId(context)].begin(),
+    //                   nodeRssi[ContextToNodeId(context)].end(),
+    //                   WToDbm(it.second)) == nodeRssi[ContextToNodeId(context)].end())
+    //     {
+    //         // Value is not in the vector, so add it
+    //         nodeRssi[ContextToNodeId(context)].emplace_back(WToDbm(it.second));
+    //         break;
+    //     }
+    //     // std::cout << "Band " << it.first << " rssi " << WToDbm(it.second) << std::endl;
+    // }
+}
+
+/**
+ * Contention window trace.
+ *
+ * \param context The context.
+ * \param cw The contention window.
+ */
+void
+CwTrace(std::string context, uint32_t cw, uint8_t /* linkId */)
+{
+    // std::cout << Simulator::Now().GetSeconds() << " " << ContextToNodeId(context) << " " <<
+    // cw
+    //           << std::endl;
+    nodeCw[ContextToNodeId(context)].push_back(cw);
+}
+
+/**
+ * Backoff trace.
+ *
+ * \param context The context.
+ * \param newVal The backoff value.
+ */
+void
+BackoffTrace(std::string context, uint32_t newVal, uint8_t /* linkId */)
+{
+    // std::cout << Simulator::Now().GetSeconds() << " " << ContextToNodeId(context) << " " <<
+    // newVal
+    //           << std::endl;
+    nodeBackoff[ContextToNodeId(context)].push_back(newVal);
+}
+
+/**
+ * Report Rate changed.
+ *
+ * \param oldVal Old value.
+ * \param newVal New value.
+ */
+void
+RateChange(std::string context, uint64_t oldVal, uint64_t newVal)
+{
+    nodeMcs[ContextToNodeId(context)] = dataRateToMcs[newVal];
+}
+
 void
 SpectrumRxTrace(std::string context,
                 bool signalType,
@@ -646,48 +949,6 @@ StartStatistics()
                 "DropAfterDequeue",
                 MakeCallback(&NotifyMsduDroppedAfterDequeueFromEdcaQueue));
         }
-    }
-}
-
-/**
- * Incremement the counter for a given address.
- *
- * \param [out] counter The counter to increment.
- * \param addr The address to incremement the counter for.
- * \param increment The incremement (1 if omitted).
- */
-void
-IncrementCounter(std::map<Mac48Address, uint64_t>& counter,
-                 Mac48Address addr,
-                 uint64_t increment = 1)
-{
-    auto it = counter.find(addr);
-    if (it != counter.end())
-    {
-        it->second += increment;
-    }
-    else
-    {
-        counter.insert(std::make_pair(addr, increment));
-    }
-}
-
-/**
- * Reset the stats.
- */
-void
-RestartCalc()
-{
-    bytesReceived.clear();
-    packetsReceived.clear();
-    nodeWidthTxTime.clear();
-    nodeWidthRxTime.clear();
-    timeFirstReceived.clear();
-    timeLastReceived.clear();
-    appTxrec = 0;
-    if (associatedStas < staNodes.GetN())
-    {
-        NS_ABORT_MSG("Not all STA associated. Missing: " << (staNodes.GetN() - associatedStas));
     }
 }
 
@@ -739,31 +1000,6 @@ CheckAssociation()
             dev_phy->SetTxPowerEnd(txPower);
         }
     }
-}
-
-/**
- * Parse context strings of the form "/NodeList/x/DeviceList/x/..." and fetch the Mac address
- *
- * \param context The context to parse.
- * \return the device MAC address
- */
-Mac48Address
-ContextToMac(std::string context)
-{
-    std::string sub = context.substr(10);
-    uint32_t pos = sub.find("/Device");
-    uint32_t nodeId = std::stoi(sub.substr(0, pos));
-    Ptr<Node> n = NodeList::GetNode(nodeId);
-    Ptr<WifiNetDevice> d;
-    for (uint32_t i = 0; i < n->GetNDevices(); i++)
-    {
-        d = n->GetDevice(i)->GetObject<WifiNetDevice>();
-        if (d)
-        {
-            break;
-        }
-    }
-    return Mac48Address::ConvertFrom(d->GetAddress());
 }
 
 void
@@ -894,178 +1130,6 @@ PrintPythonPlotCSV(std::string filename)
     }
 }
 
-/**
- * PHY Rx trace.
- *
- * \param context The context.
- * \param p The packet.
- * \param power The Rx power.
- */
-void
-PhyRxTrace(std::string context, Ptr<const Packet> p, RxPowerWattPerChannelBand power)
-{
-    // std::cout << "PHY-RX-START time=" << Simulator::Now().GetSeconds()
-    //           << " node=" << ContextToNodeId(context) << std::endl;
-
-    for (auto it : power)
-    {
-        // std::cout << "Band " << it.first << " rssi " << WToDbm(it.second) << std::endl;
-        nodeRssi[ContextToNodeId(context)].emplace_back(WToDbm(it.second));
-        break;
-    }
-
-    // only once
-    // for (auto it : power)
-    // {
-    //     // Check if the value is already in the vector
-    //     if (std::find(nodeRssi[ContextToNodeId(context)].begin(),
-    //                   nodeRssi[ContextToNodeId(context)].end(),
-    //                   WToDbm(it.second)) == nodeRssi[ContextToNodeId(context)].end())
-    //     {
-    //         // Value is not in the vector, so add it
-    //         nodeRssi[ContextToNodeId(context)].emplace_back(WToDbm(it.second));
-    //         break;
-    //     }
-    //     // std::cout << "Band " << it.first << " rssi " << WToDbm(it.second) << std::endl;
-    // }
-}
-
-void
-TracePacketTransmission(std::string context,
-                        Ptr<const Packet> p,
-                        uint16_t channelFreqMhz,
-                        WifiTxVector txVector,
-                        MpduInfo aMpdu,
-                        uint16_t staId)
-{
-    Ptr<Packet> packet = p->Copy();
-
-    if (txVector.IsAggregation())
-    {
-        AmpduSubframeHeader subHdr;
-
-        uint32_t extractedLength;
-        packet->RemoveHeader(subHdr);
-        extractedLength = subHdr.GetLength();
-        packet = packet->CreateFragment(0, static_cast<uint32_t>(extractedLength));
-    }
-    WifiMacHeader hdr;
-    packet->PeekHeader(hdr);
-    if (hdr.IsData()) // ignore non-data frames
-    {
-        nodeWidthTxTime[ContextToNodeId(context)][txVector.GetChannelWidth()].push_back(
-            Simulator::Now());
-    }
-}
-
-/**
- * Trace a packet reception.
- *
- * \param context The context.
- * \param p The packet.
- * \param channelFreqMhz The channel frequqncy.
- * \param txVector The TX vector.
- * \param aMpdu The AMPDU.
- * \param signalNoise The signal and noise dBm.
- * \param staId The STA ID.
- */
-void
-TracePacketReception(std::string context,
-                     Ptr<const Packet> p,
-                     uint16_t channelFreqMhz,
-                     WifiTxVector txVector,
-                     MpduInfo aMpdu,
-                     SignalNoiseDbm signalNoise,
-                     uint16_t staId)
-{
-    Ptr<Packet> packet = p->Copy();
-    auto it = std::find(pid_r_packets.begin(), pid_r_packets.end(), packet->GetUid());
-
-    if (it == pid_r_packets.end())
-    {
-        pid_r_packets.push_back(packet->GetUid());
-    }
-    else
-    {
-        return;
-    }
-    if (txVector.IsAggregation())
-    {
-        AmpduSubframeHeader subHdr;
-        uint32_t extractedLength;
-        packet->RemoveHeader(subHdr);
-        extractedLength = subHdr.GetLength();
-        packet = packet->CreateFragment(0, static_cast<uint32_t>(extractedLength));
-    }
-    WifiMacHeader hdr;
-    packet->PeekHeader(hdr);
-
-    if (hdr.GetAddr1() != ContextToMac(context))
-    {
-        return;
-    }
-
-    if (hdr.IsData()) // ignore non-data frames
-    {
-        nodeWidthRxTime[ContextToNodeId(context)][txVector.GetChannelWidth()].push_back(
-            Simulator::Now());
-        IncrementCounter(packetsReceived, hdr.GetAddr2());
-        IncrementCounter(bytesReceived, hdr.GetAddr2(), packet->GetSize());
-
-        auto itTimeFirstReceived = timeFirstReceived.find(hdr.GetAddr2());
-        if (itTimeFirstReceived == timeFirstReceived.end())
-        {
-            timeFirstReceived.insert(std::make_pair(hdr.GetAddr2(), Simulator::Now()));
-        }
-        auto itTimeLastReceived = timeLastReceived.find(hdr.GetAddr2());
-        if (itTimeLastReceived != timeLastReceived.end())
-        {
-            itTimeLastReceived->second = Simulator::Now();
-        }
-        else
-        {
-            timeLastReceived.insert(std::make_pair(hdr.GetAddr2(), Simulator::Now()));
-        }
-    }
-}
-
-// Drop while receiving packet
-void
-PhyDrop(std::string context, Ptr<const Packet> p, WifiPhyRxfailureReason reas)
-{
-    Ptr<Packet> packet = p->Copy();
-
-    WifiMacHeader hdr;
-    packet->PeekHeader(hdr);
-
-    if (hdr.GetAddr1() != ContextToMac(context))
-    {
-        return;
-    }
-
-    nodeFailureCount[ContextToNodeId(context)][p->GetUid()].push_back(
-        std::make_pair(reas, Simulator::Now()));
-    drops++;
-
-    typeFailCount[reas] += 1;
-}
-
-void
-PhyEnd(std::string context, Ptr<const Packet> p)
-{
-    // std::cout << "PHYRx End packet" << p->GetUid() << std::endl;
-    Ptr<Packet> packet = p->Copy();
-
-    WifiMacHeader hdr;
-    packet->PeekHeader(hdr);
-
-    if (hdr.GetAddr1() != ContextToMac(context))
-    {
-        return;
-    }
-    nodeSuccessCount[ContextToNodeId(context)][p->GetUid()] = Simulator::Now();
-}
-
 void
 AssociatedSta(uint16_t aid, Mac48Address addy /* addr */)
 {
@@ -1151,36 +1215,6 @@ CreateTrafficConfigurationTemplate(std::string filename)
     outFile.close();
 }
 
-/**
- * Contention window trace.
- *
- * \param context The context.
- * \param cw The contention window.
- */
-void
-CwTrace(std::string context, uint32_t cw, uint8_t /* linkId */)
-{
-    // std::cout << Simulator::Now().GetSeconds() << " " << ContextToNodeId(context) << " " <<
-    // cw
-    //           << std::endl;
-    nodeCw[ContextToNodeId(context)].push_back(cw);
-}
-
-/**
- * Backoff trace.
- *
- * \param context The context.
- * \param newVal The backoff value.
- */
-void
-BackoffTrace(std::string context, uint32_t newVal, uint8_t /* linkId */)
-{
-    // std::cout << Simulator::Now().GetSeconds() << " " << ContextToNodeId(context) << " " <<
-    // newVal
-    //           << std::endl;
-    nodeBackoff[ContextToNodeId(context)].push_back(newVal);
-}
-
 void
 PlotTxTimes(std::vector<overlappingPackets> txList)
 {
@@ -1192,7 +1226,7 @@ PlotTxTimes(std::vector<overlappingPackets> txList)
 
     std::vector<overlappingPackets> droppedTxList;
 
-    std::cout << "TxList size " << txList.size() << std::endl;
+    // std::cout << "TxList size " << txList.size() << std::endl;
 
     for (const auto& packet : txList)
     {
@@ -1389,18 +1423,6 @@ createPacketPairs()
             }
         }
     }
-}
-
-/**
- * Report Rate changed.
- *
- * \param oldVal Old value.
- * \param newVal New value.
- */
-void
-RateChange(std::string context, uint64_t oldVal, uint64_t newVal)
-{
-    nodeMcs[ContextToNodeId(context)] = dataRateToMcs[newVal];
 }
 
 int
@@ -2200,7 +2222,7 @@ main(int argc, char* argv[])
                              "MonitorSnifferTx";
     Config::Connect(configPath, MakeCallback(&TracePacketTransmission));
 
-    // // Trace PHY Rx start events
+    // // Trace PHY Rx start events for RSSI
     Config::Connect("/NodeList/*/DeviceList/*/$ns3::WifiNetDevice/Phy/$ns3::WifiPhy/PhyRxBegin",
                     MakeCallback(&PhyRxTrace));
 
@@ -2240,29 +2262,30 @@ main(int argc, char* argv[])
 
     std::ostream& os = std::cout;
 
-    for (auto it : nodeBackoff)
-    {
-        double backoff = 0;
-        int count = 0;
-        for (auto value : it.second)
-        {
-            backoff += value;
-            count++;
-        }
-        os << "Node" << it.first << "AVG Backoff: " << backoff / count << std::endl;
-    }
+    // for (auto it : nodeBackoff)
+    // {
+    //     double backoff = 0;
+    //     int count = 0;
+    //     for (auto value : it.second)
+    //     {
+    //         backoff += value;
+    //         count++;
+    //     }
+    //     os << "Node" << it.first << "AVG Backoff: " << backoff / count << std::endl;
+    // }
 
-    for (auto it : nodeCw)
-    {
-        double cwT = 0;
-        int count = 0;
-        for (auto value : it.second)
-        {
-            cwT += value;
-            count++;
-        }
-        os << "Node" << it.first << "AVG ContentionWindow: " << cwT / count << std::endl;
-    }
+    // for (auto it : nodeCw)
+    // {
+    //     double cwT = 0;
+    //     int count = 0;
+    //     for (auto value : it.second)
+    //     {
+    //         cwT += value;
+    //         count++;
+    //     }
+    //     os << "Node" << it.first << "AVG ContentionWindow: " << cwT / count << std::endl;
+    // }
+
     double throughput = 0;
     double rPackets = 0;
 
@@ -2286,6 +2309,8 @@ main(int argc, char* argv[])
            << std::endl;
     }
     std::cout << "\n" << std::endl;
+    std::vector<Time> overlapDelta;
+    std::vector<double> packetDuration;
     if (calculateStats)
     {
         createPacketPairs();
@@ -2316,8 +2341,14 @@ main(int argc, char* argv[])
             }
             typeOverlapCount[packet.reason] += 1;
             totalDropsByOverlap++;
-            std::cout << "Packet start: " << packet.startTime << "Packet interfere"
-                      << packet.ifStartTime << std::endl;
+
+            overlapDelta.push_back(packet.startTime - packet.ifStartTime);
+            packetDuration.push_back(packet.endTime.GetSeconds() - packet.startTime.GetSeconds());
+            // std::cout << "Packet duration "
+            //           << packet.endTime.GetSeconds() - packet.startTime.GetSeconds() <<
+            //           std::endl;
+            // std::cout << "Packet start: " << packet.startTime << "Packet interfere"
+            //           << packet.ifStartTime << std::endl;
             // std::cout << "Node " << packet.nodeID << " Tx to Node " << packet.rxNodeID
             //           << " the packet " << packet.packet << " and it overlapped " << packet.sync
             //           << " with packet " << packet.ifPacket << " from Node " << packet.ifNodeID
@@ -2348,6 +2379,7 @@ main(int argc, char* argv[])
             {
                 intraBssCollissionsSuccess++;
             }
+            overlapDelta.push_back(packet.startTime - packet.ifStartTime);
             // std::cout << "Node " << other.nodeID << " Tx the packet " << other.packet
             //           << " and it overlapped " << other.sync << " with packet " <<
             //           other.ifPacket
@@ -2359,12 +2391,49 @@ main(int argc, char* argv[])
             //           << std::endl;
             sucessfullSimulTx++;
         }
+
         int totalDrops = 0;
         for (auto fails : typeFailCount)
         {
             std::cout << "Failure Reason " << fails.first << " count " << fails.second << std::endl;
             totalDrops += fails.second;
         }
+        // double maxDelta = 0;
+        // double minDelta = 999999999999;
+        // double avgDelta = 0;
+
+        // for (auto deltaTime : overlapDelta)
+        // {
+        //     double delta = std::abs(deltaTime.GetSeconds());
+        //     if (delta > maxDelta)
+        //     {
+        //         maxDelta = delta;
+        //     }
+        //     if (delta < minDelta)
+        //     {
+        //         minDelta = delta;
+        //     }
+        //     avgDelta += delta;
+        // }
+        // avgDelta = avgDelta / overlapDelta.size();
+
+        // // Find the minimum value
+        // double minDur = *std::min_element(packetDuration.begin(), packetDuration.end());
+
+        // // Find the maximum value
+        // double maxDur = *std::max_element(packetDuration.begin(), packetDuration.end());
+
+        // // Calculate the average value
+        // double sum = std::accumulate(packetDuration.begin(), packetDuration.end(), 0.0);
+        // double avgDur = sum / packetDuration.size();
+
+        // std::cout << "\nDelta Max " << maxDelta << " Min " << minDelta << " Average " << avgDelta
+        //           << std::endl;
+
+        // std::cout << "\nOverlap Packet Duration Max " << maxDur << " Min " << minDur << " Average
+        // "
+        //           << avgDur << std::endl;
+
         double percetangePayload = 0;
         double percetangePreamble = 0;
         int countPayload = 0;
@@ -2663,43 +2732,48 @@ main(int argc, char* argv[])
            << " \n Average Tx Delay: " << sum4 / (it.second.size() / 4) << "ms" << std::endl;
     }
     os << "\n";
-    std::cout << "PHYDROPs: " << drops << std::endl;
-    std::cout << "PHYDROP counted as overlap: " << totalDropsByOverlap << std::endl;
-    std::cout << "ReceivedPackets: " << rPackets << std::endl;
-    std::cout << "AppReceivedPackets: " << appTxrec << std::endl;
+    std::cout << "Total Data Transmissions: " << totalTx << std::endl;
+    std::cout << "Total Data Drops (Tracesource): " << drops << std::endl;
+    std::cout << "Total Data Drops counted as overlap: " << totalDropsByOverlap << std::endl;
+    // std::cout << "ReceivedPackets: " << rPackets << std::endl;
+    std::cout << "Received Data Frames: " << appTxrec << std::endl;
+    std::cout << "Data Drops + Received DataFrames: " << appTxrec + drops << std::endl;
+
     std::cout << "Aggregated Throughput: " << throughput << std::endl;
 
-    for (auto node : nodeWidthTxTime)
-    {
-        std::cout << "\nNode:" << node.first << std::endl;
-        for (auto it : node.second)
-        {
-            int wideChanCount = 0;
-            std::cout << "Transmitted packets using a Channel width of: " << it.first << std::endl;
-            for (auto times : it.second)
-            {
-                // std::cout << "at T: " << times.GetSeconds() << std::endl;
-                wideChanCount++;
-            }
-            std::cout << "Times used this channel width: " << wideChanCount << std::endl;
-        }
-    }
+    os << "\n";
 
-    for (auto node : nodeWidthRxTime)
-    {
-        std::cout << "\nNode:" << node.first << std::endl;
-        for (auto it : node.second)
-        {
-            int wideChanCount = 0;
-            std::cout << "Received packets using a Channel width of: " << it.first << std::endl;
-            for (auto times : it.second)
-            {
-                // std::cout << "at T: " << times.GetSeconds() << std::endl;
-                wideChanCount++;
-            }
-            std::cout << "Times used this channel width: " << wideChanCount << std::endl;
-        }
-    }
+    // for (auto node : nodeWidthTxTime)
+    // {
+    //     std::cout << "\nNode:" << node.first << std::endl;
+    //     for (auto it : node.second)
+    //     {
+    //         int wideChanCount = 0;
+    //         std::cout << "Transmitted packets using a Channel width of: " << it.first <<
+    //         std::endl; for (auto times : it.second)
+    //         {
+    //             // std::cout << "at T: " << times.GetSeconds() << std::endl;
+    //             wideChanCount++;
+    //         }
+    //         std::cout << "Times used this channel width: " << wideChanCount << std::endl;
+    //     }
+    // }
+
+    // for (auto node : nodeWidthRxTime)
+    // {
+    //     std::cout << "\nNode:" << node.first << std::endl;
+    //     for (auto it : node.second)
+    //     {
+    //         int wideChanCount = 0;
+    //         std::cout << "Received packets using a Channel width of: " << it.first << std::endl;
+    //         for (auto times : it.second)
+    //         {
+    //             // std::cout << "at T: " << times.GetSeconds() << std::endl;
+    //             wideChanCount++;
+    //         }
+    //         std::cout << "Times used this channel width: " << wideChanCount << std::endl;
+    //     }
+    // }
     std::ofstream outFile2;
     std::map<double, int> uniqueRssi;
     outFile2.open("cdf-rssi.csv", std::ofstream::out | std::ofstream::trunc);
@@ -2724,12 +2798,12 @@ main(int argc, char* argv[])
             }
         }
     }
-    for (auto iter : uniqueRssi)
-    {
-        // This doesn't really show the node the rssi belongs to but only shows all unique RSSI
-        // values in the scenario
-        std::cout << "Rssi: " << iter.first << " Node: " << iter.second << std::endl;
-    }
+    // for (auto iter : uniqueRssi)
+    // {
+    //     // This doesn't really show the node the rssi belongs to but only shows all unique RSSI
+    //     // values in the scenario
+    //     std::cout << "Rssi: " << iter.first << " Node: " << iter.second << std::endl;
+    // }
     outFile2.close();
     std::ifstream file_check("cca-mcs-throughput.csv");
     std::ofstream outFile;
@@ -2860,7 +2934,7 @@ main(int argc, char* argv[])
 
     avgTxPower = avgTxPower / countTx;
     std::cout << "Average TxPower: " << avgTxPower << std::endl;
-    std::cout << "Total Tx Finished " << totalTxFinished << std::endl;
+    // std::cout << "Total Tx Finished " << totalTxFinished << std::endl;
     // std::ofstream outFile3;
     // outFile3.open("txPower-cca.csv", std::ofstream::app);
     // outFile3 << ccaSensitivity << "," << avgTxPower << std::endl;
