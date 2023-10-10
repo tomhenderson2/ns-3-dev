@@ -807,7 +807,14 @@ PhyDrop(std::string context, Ptr<const Packet> p, WifiPhyRxfailureReason reas)
 
     WifiMacHeader hdr;
     packet->PeekHeader(hdr);
-
+    // if (hdr.IsBeacon())
+    // {
+    //     std::cout << "Node Mac" << ContextToMac(context) << " Packet 1st address " <<
+    //     hdr.GetAddr2()
+    //               << std::endl;
+    // }
+    // Addr1 is the receiver address; skip drops produced by someone else asides from the intended
+    // receiver
     if (hdr.GetAddr1() != ContextToMac(context))
     {
         return;
@@ -971,9 +978,9 @@ CheckAssociation()
             Ptr<WifiNetDevice> wifi_dev = DynamicCast<WifiNetDevice>(dev);
 
             Ptr<WifiPhy> dev_phy = wifi_dev->GetPhy();
-
-            dev_phy->SetTxPowerStart(29);
-            dev_phy->SetTxPowerEnd(29);
+            dev_phy->SetCcaSensitivityThreshold(-82);
+            dev_phy->SetTxPowerStart(35);
+            dev_phy->SetTxPowerEnd(35);
 
             Ptr<WifiMac> q_mac = wifi_dev->GetMac();
 
@@ -983,6 +990,16 @@ CheckAssociation()
             {
                 staMac->ScanningTimeout(std::nullopt);
             }
+        }
+        for (uint32_t i = 0; i < apNodes.GetN(); i++)
+        {
+            Ptr<NetDevice> dev = apNodes.Get(i)->GetDevice(0);
+            Ptr<WifiNetDevice> wifi_dev = DynamicCast<WifiNetDevice>(dev);
+
+            Ptr<WifiPhy> dev_phy = wifi_dev->GetPhy();
+            dev_phy->SetCcaSensitivityThreshold(-82);
+            dev_phy->SetTxPowerStart(35);
+            dev_phy->SetTxPowerEnd(35);
         }
         Simulator::Schedule(Seconds(1), &CheckAssociation);
     }
@@ -995,7 +1012,31 @@ CheckAssociation()
             Ptr<WifiNetDevice> wifi_dev = DynamicCast<WifiNetDevice>(dev);
 
             Ptr<WifiPhy> dev_phy = wifi_dev->GetPhy();
+            if (obssPd)
+            {
+                dev_phy->SetCcaSensitivityThreshold(-82);
+            }
+            else
+            {
+                dev_phy->SetCcaSensitivityThreshold(ccaSensitivity);
+            }
+            dev_phy->SetTxPowerStart(txPower);
+            dev_phy->SetTxPowerEnd(txPower);
+        }
+        for (uint32_t i = 0; i < apNodes.GetN(); i++)
+        {
+            Ptr<NetDevice> dev = apNodes.Get(i)->GetDevice(0);
+            Ptr<WifiNetDevice> wifi_dev = DynamicCast<WifiNetDevice>(dev);
 
+            Ptr<WifiPhy> dev_phy = wifi_dev->GetPhy();
+            if (obssPd)
+            {
+                dev_phy->SetCcaSensitivityThreshold(-82);
+            }
+            else
+            {
+                dev_phy->SetCcaSensitivityThreshold(ccaSensitivity);
+            }
             dev_phy->SetTxPowerStart(txPower);
             dev_phy->SetTxPowerEnd(txPower);
         }
@@ -1246,16 +1287,28 @@ PlotTxTimes(std::vector<overlappingPackets> txList)
                     {
                         droppedTxList.push_back(oPackets);
 
-                        outFile << packet.nodeID << "," << packet.packet << ",true,"
-                                << packet.startTime.GetSeconds() << ","
-                                << packet.endTime.GetSeconds() << std::endl;
+                        // outFile << packet.nodeID << "," << packet.packet << "," << reasTime.first
+                        //         << "," << packet.startTime.GetSeconds() << ","
+                        //         << packet.endTime.GetSeconds() << std::endl;
+                        if (reasTime.first == WifiPhyRxfailureReason(RXING))
+                        {
+                            outFile << packet.nodeID << "," << packet.packet << ","
+                                    << reasTime.first << "," << packet.startTime.GetSeconds() << ","
+                                    << packet.endTime.GetSeconds() << std::endl;
+                        }
+                        else
+                        {
+                            outFile << packet.nodeID << "," << packet.packet << ",blue,"
+                                    << packet.startTime.GetSeconds() << ","
+                                    << packet.endTime.GetSeconds() << std::endl;
+                        }
                     }
                 }
             }
         }
         else
         {
-            outFile << packet.nodeID << "," << packet.packet << ",false,"
+            outFile << packet.nodeID << "," << packet.packet << ",green,"
                     << packet.startTime.GetSeconds() << "," << packet.endTime.GetSeconds()
                     << std::endl;
         }
@@ -1269,7 +1322,7 @@ PlotTxTimes(std::vector<overlappingPackets> txList)
         std::cout << "TxList size " << txList.size() << std::endl;
         for (const auto& packet : txList)
         {
-            outFile << packet.nodeID << "," << packet.packet << ",false,"
+            outFile << packet.nodeID << "," << packet.packet << ",green,"
                     << packet.startTime.GetSeconds() << "," << packet.endTime.GetSeconds()
                     << std::endl;
         }
@@ -1306,7 +1359,7 @@ createPacketPairs()
         }
     }
 
-    PlotTxTimes(packetPossibleOverlapList);
+    // PlotTxTimes(packetPossibleOverlapList);
 
     std::vector<overlappingPackets> packetOverlapList2;
     packetOverlapList2.reserve(packetPossibleOverlapList.size());
@@ -1843,6 +1896,12 @@ main(int argc, char* argv[])
                 "GuardInterval",
                 TimeValue(NanoSeconds(gi)));
 
+    // Config::Set("/NodeList/*/DeviceList/*/$ns3::WifiNetDevice/Mac/$ns3::WifiMac/BE_Txop/MaxCw",
+    //             UintegerValue(2000));
+
+    // Config::Set("/NodeList/*/DeviceList/*/$ns3::WifiNetDevice/Mac/$ns3::WifiMac/BE_Txop/MinCw",
+    //             UintegerValue(1500));
+
     std::tuple<double, double, double> edThresholds{edThreshold, edThreshold, edThreshold};
     // Configure AP aggregation and ED-Thresholds
     for (int i = 0; i < apNodeCount; ++i)
@@ -1852,8 +1911,11 @@ main(int argc, char* argv[])
         Ptr<WifiNetDevice> wifi_dev = DynamicCast<WifiNetDevice>(dev);
 
         Ptr<HeConfiguration> heConfiguration = wifi_dev->GetHeConfiguration();
-        heConfiguration->SetAttribute("BssColor", UintegerValue(i + 1));
-        std::cout << "Bss color: " << i + 1 << std::endl;
+        if (obssPd)
+        {
+            std::cout << "Bss color: " << i + 1 << std::endl;
+            heConfiguration->SetAttribute("BssColor", UintegerValue(i + 1));
+        }
 
         wifi_dev->GetVhtConfiguration()->SetSecondaryCcaSensitivityThresholds(edThresholds);
         wifi_dev->GetMac()->SetAttribute("BE_MaxAmpduSize",
@@ -1880,8 +1942,12 @@ main(int argc, char* argv[])
         Ptr<WifiNetDevice> wifi_dev = DynamicCast<WifiNetDevice>(dev);
         wifi_dev->GetVhtConfiguration()->SetSecondaryCcaSensitivityThresholds(edThresholds);
         Ptr<HeConfiguration> heConfiguration = wifi_dev->GetHeConfiguration();
-        std::cout << "Bss color: " << (i % apNodeCount) + 1 << std::endl;
-        heConfiguration->SetAttribute("BssColor", UintegerValue((i % apNodeCount) + 1));
+
+        if (obssPd)
+        {
+            std::cout << "Bss color: " << (i % apNodeCount) + 1 << std::endl;
+            heConfiguration->SetAttribute("BssColor", UintegerValue((i % apNodeCount) + 1));
+        }
         wifi_dev->GetMac()->SetAttribute("BE_MaxAmpduSize",
                                          UintegerValue(maxMpdus * (pktSize + 50)));
         wifi_dev->GetMac()->SetAttribute("BK_MaxAmpduSize",
