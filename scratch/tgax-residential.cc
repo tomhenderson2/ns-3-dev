@@ -1744,11 +1744,18 @@ main(int argc, char* argv[])
 
     WifiHelper wifi;
     wifi.SetStandard(wifiStandard);
-    wifi.SetRemoteStationManager("ns3::ConstantRateWifiManager",
-                                 "DataMode",
-                                 StringValue(phyMode),
-                                 "ControlMode",
-                                 StringValue("OfdmRate54Mbps"));
+    if (phyMode == "ideal")
+    {
+        wifi.SetRemoteStationManager("ns3::IdealWifiManager");
+    }
+    else
+    {
+        wifi.SetRemoteStationManager("ns3::ConstantRateWifiManager",
+                                     "DataMode",
+                                     StringValue(phyMode),
+                                     "ControlMode",
+                                     StringValue("OfdmRate54Mbps"));
+    }
 
     SpectrumWifiPhyHelper phy;
     phy.SetErrorRateModel("ns3::TableBasedErrorRateModel");
