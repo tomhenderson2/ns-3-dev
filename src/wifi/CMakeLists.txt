@@ -89,6 +89,7 @@ set(source_files
     model/rate-control/arf-wifi-manager.cc
     model/rate-control/cara-wifi-manager.cc
     model/rate-control/constant-rate-wifi-manager.cc
+    model/rate-control/distance-based-wifi-manager.cc
     model/rate-control/ideal-wifi-manager.cc
     model/rate-control/minstrel-ht-wifi-manager.cc
     model/rate-control/minstrel-wifi-manager.cc
@@ -241,6 +242,7 @@ set(header_files
     model/rate-control/arf-wifi-manager.h
     model/rate-control/cara-wifi-manager.h
     model/rate-control/constant-rate-wifi-manager.h
+    model/rate-control/distance-based-wifi-manager.h
     model/rate-control/ideal-wifi-manager.h
     model/rate-control/minstrel-ht-wifi-manager.h
     model/rate-control/minstrel-wifi-manager.h

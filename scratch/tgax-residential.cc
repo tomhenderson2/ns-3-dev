@@ -26,6 +26,7 @@
 #include "ns3/config.h"
 #include "ns3/core-module.h"
 #include "ns3/ctrl-headers.h"
+#include "ns3/distance-based-wifi-manager.h"
 #include "ns3/double.h"
 #include "ns3/enum.h"
 #include "ns3/flow-monitor-helper.h"
@@ -45,7 +46,6 @@
 #include "ns3/mobility-module.h"
 #include "ns3/multi-model-spectrum-channel.h"
 #include "ns3/node-list.h"
-#include "ns3/ns3-ai-module.h"
 #include "ns3/on-off-helper.h"
 #include "ns3/packet-sink-helper.h"
 #include "ns3/packet-sink.h"
@@ -63,6 +63,7 @@
 #include "ns3/ssid.h"
 #include "ns3/sta-wifi-mac.h"
 #include "ns3/string.h"
+#include "ns3/table-based-error-rate-model.h"
 #include "ns3/threshold-preamble-detection-model.h"
 #include "ns3/traffic-control-helper.h"
 #include "ns3/traffic-control-layer.h"
@@ -1568,7 +1569,7 @@ main(int argc, char* argv[])
         dataRateToMcs[HePhy::GetDataRate(i, channelWidth, gi, 1)] = i;
     }
     // If not default get value from command line "HeMcs10"
-    if (phyMode != "OfdmRate54Mbps")
+    if ((phyMode != "OfdmRate54Mbps") && (phyMode != "auto") && (phyMode != "ideal"))
     {
         mcs = std::stoi(phyMode.substr(phyMode.find("s") + 1));
     }
@@ -1748,6 +1749,15 @@ main(int argc, char* argv[])
     {
         wifi.SetRemoteStationManager("ns3::IdealWifiManager");
     }
+    else if (phyMode == "auto")
+    {
+        std::cout << "Using Distance Based Manager" << std::endl;
+        wifi.SetRemoteStationManager("ns3::DistanceBasedWifiManager",
+                                     "DataMode",
+                                     StringValue("HeMcs0"),
+                                     "ControlMode",
+                                     StringValue("OfdmRate54Mbps"));
+    }
     else
     {
         wifi.SetRemoteStationManager("ns3::ConstantRateWifiManager",
@@ -1834,6 +1844,7 @@ main(int argc, char* argv[])
                     TimeValue(MicroSeconds(beaconInterval)),
                     "Ssid",
                     SsidValue(ssid));
+
         NetDeviceContainer tmp = wifi.Install(phy, mac, apNodes.Get(i));
 
         apDevices.Add(tmp.Get(0));
@@ -2140,6 +2151,88 @@ main(int argc, char* argv[])
     mobility.Install(wifiNodes);
     BuildingsHelper::Install(wifiNodes);
 
+    std::vector<WifiMode> modes;
+    for (uint8_t mcs = 0; mcs < 12; mcs++)
+    {
+        modes.push_back(WifiMode("HeMcs" + std::to_string(mcs)));
+    }
+
+    if (phyMode == "auto")
+    { // Configure STA AUTOMCS
+        Ptr<TableBasedErrorRateModel> table = CreateObject<TableBasedErrorRateModel>();
+        WifiTxVector txVector;
+        for (uint32_t i = 0; i < (apNodeCount * networkSize); ++i)
+        {
+            // distanceManager->SetMcs(WifiMode("HeMcs0"));
+            Ptr<WifiNetDevice> wifi_dev = staNodes.Get(i)->GetDevice(0)->GetObject<WifiNetDevice>();
+            Ptr<DistanceBasedWifiManager> distanceManagerSta =
+                wifi_dev->GetRemoteStationManager(0)->GetObject<DistanceBasedWifiManager>();
+
+            // distanceManagerSta->SetMcs();
+            // Ptr<WifiNetDevice> wifi_dev = DynamicCast<WifiNetDevice>(dev);
+            Ptr<WifiNetDevice> wifi_dev_ap =
+                apNodes.Get(i % apNodeCount)->GetDevice(0)->GetObject<WifiNetDevice>();
+            Ptr<DistanceBasedWifiManager> distanceManagerAp =
+                wifi_dev_ap->GetRemoteStationManager(0)->GetObject<DistanceBasedWifiManager>();
+
+            // Ptr<WifiNetDevice> wifi_dev_ap = DynamicCast<WifiNetDevice>(apDev);
+            // if (int(i) < apNodeCount)
+            // {
+
+            Ptr<Object> object1 = staNodes.Get(i);
+            Ptr<MobilityModel> model1 = object1->GetObject<MobilityModel>();
+
+            Ptr<Object> object2 = apNodes.Get(i % apNodeCount);
+            Ptr<MobilityModel> model2 = object2->GetObject<MobilityModel>();
+            double distance = model1->GetDistanceFrom(model2);
+            /**
+             * The formula is:
+             * rx = 10 * log (Pr0(tx)) - n * 10 * log (d/d0)
+             *
+             * Pr0: rx power at reference distance d0 (W)
+             * d0: reference distance: 1.0 (m)
+             * d: distance (m)
+             * tx: tx power (dB)
+             * rx: dB
+             *
+             * Which, in our case is:
+             *
+             * rx = rx0(tx) - 10 * n * log (d/d0)
+             */
+            double pathLossDb = 10 * 3.5 * std::log10(distance / 1);
+            double rxc = -50 - pathLossDb + txPower;
+            double snr = rxc + 93.966;
+            WifiMode bestMode = WifiMode("HeMcs0");
+            std::cout << "RSSI: " << rxc << std::endl;
+            std::cout << "SNR: " << rxc + 93.966 << std::endl;
+
+            for (uint32_t b = 0; b < 12; b++)
+            {
+                txVector.SetMode(modes[b]);
+                double ps = table->GetChunkSuccessRate(modes[b],
+                                                       txVector,
+                                                       std::pow(10.0, snr / 10.0),
+                                                       pktSize);
+                // if (ps < 0 || ps > 1)
+                // {
+                //     // error
+                //     exit(1);
+                // }
+                if (1 - ps < 1e-6)
+                {
+                    bestMode = modes[b];
+                }
+            }
+            std::cout << "STA " << staNodes.Get(i)->GetId() << " Best Mode " << bestMode << " AP "
+                      << apNodes.Get(i % apNodeCount)->GetId() << std::endl;
+            distanceManagerSta->SetMcs(bestMode);
+            distanceManagerAp->SetMcs(bestMode);
+
+            // wifi_dev->SetRemoteStationManager(distanceManager);
+            // wifi_dev_ap->SetRemoteStationManager(distanceManager);
+        }
+    }
+
     if (appType == "constant")
     {
         PacketSocketHelper packetSocket;
@@ -2423,8 +2516,10 @@ main(int argc, char* argv[])
             // std::cout << "Packet start: " << packet.startTime << "Packet interfere"
             //           << packet.ifStartTime << std::endl;
             // std::cout << "Node " << packet.nodeID << " Tx to Node " << packet.rxNodeID
-            //           << " the packet " << packet.packet << " and it overlapped " << packet.sync
-            //           << " with packet " << packet.ifPacket << " from Node " << packet.ifNodeID
+            //           << " the packet " << packet.packet << " and it overlapped " <<
+            //           packet.sync
+            //           << " with packet " << packet.ifPacket << " from Node " <<
+            //           packet.ifNodeID
             //           << "\nCausing the first packet to drop due to " << packet.reason
             //           << " at T= " << packet.phyDropTime.GetSeconds() << "\n"
             //           << std::endl;
@@ -2500,10 +2595,12 @@ main(int argc, char* argv[])
         // double sum = std::accumulate(packetDuration.begin(), packetDuration.end(), 0.0);
         // double avgDur = sum / packetDuration.size();
 
-        // std::cout << "\nDelta Max " << maxDelta << " Min " << minDelta << " Average " << avgDelta
+        // std::cout << "\nDelta Max " << maxDelta << " Min " << minDelta << " Average " <<
+        // avgDelta
         //           << std::endl;
 
-        // std::cout << "\nOverlap Packet Duration Max " << maxDur << " Min " << minDur << " Average
+        // std::cout << "\nOverlap Packet Duration Max " << maxDur << " Min " << minDur << "
+        // Average
         // "
         //           << avgDur << std::endl;
 
@@ -2582,16 +2679,20 @@ main(int argc, char* argv[])
 
         // if (file_check.good())
         // {
-        //     outFile << ccaSensitivity << std::setprecision(2) << std::fixed << "," << maxDistance
+        //     outFile << ccaSensitivity << std::setprecision(2) << std::fixed << "," <<
+        //     maxDistance
         //             << "," << maxDistance2 << "," << totalTx << "," << singleTx << " "
         //             << (singleTx * 100) / totalTx << "%"
-        //             << "," << singleSuccessTx << " " << (singleSuccessTx * 100.0) / (singleTx)
+        //             << "," << singleSuccessTx << " " << (singleSuccessTx * 100.0) /
+        //             (singleTx)
         //             << "%"
         //             << "," << simultTx << " " << (simultTx * 100.0) / (totalTx) << "%"
-        //             << "," << intraSimultTx << " " << (intraSimultTx * 100.0) / (simultTx) << "%"
+        //             << "," << intraSimultTx << " " << (intraSimultTx * 100.0) / (simultTx) <<
+        //             "%"
         //             << "," << intraBssCollissionsSuccess << " "
         //             << (intraBssCollissionsSuccess * 100.0) / (intraSimultTx) << "%"
-        //             << "," << interSimultTx << " " << (interSimultTx * 100.0) / (simultTx) << "%"
+        //             << "," << interSimultTx << " " << (interSimultTx * 100.0) / (simultTx) <<
+        //             "%"
         //             << "," << interBssCollissionsSuccess << " "
         //             << (interBssCollissionsSuccess * 100.0) / (interSimultTx) << "%"
         //             << "," << countPreamble << " " << percetangePreamble << "%"
@@ -2600,29 +2701,34 @@ main(int argc, char* argv[])
         // }
         // else
         // {
-        //     outFile << "CCA (dBm),Intra CCA Range (m),Inter CCA Range (m),Total Tx,Total Single
-        //     Tx "
+        //     outFile << "CCA (dBm),Intra CCA Range (m),Inter CCA Range (m),Total Tx,Total
+        //     Single Tx "
         //                "('%' over Total Tx),Total "
         //                "Single "
         //                "Tx Success ('%' over Total Single Tx),Total Simultaneos Tx ('%' over
-        //                Total " "Tx),Intra-BSS Simultaneos Tx ('%' over Total Simult Tx),Intra-BSS
-        //                Success " "Tx ('%' over " "Total " "Intra-BSS Tx),Inter-BSS Simultaneos Tx
+        //                Total " "Tx),Intra-BSS Simultaneos Tx ('%' over Total Simult
+        //                Tx),Intra-BSS Success " "Tx ('%' over " "Total " "Intra-BSS
+        //                Tx),Inter-BSS Simultaneos Tx
         //                ('%' over Total Simult " "Tx),Inter-BSS Success Tx "
         //                "('%' "
-        //                "over Total Inter-BSS Tx),Data Collision During He Preamble('%' over Total
-        //                " "Simult " "Tx),Data Collision During Payload('%' over Total Simult
-        //                Tx),Aggregated " "Throughput (Mbps)"
+        //                "over Total Inter-BSS Tx),Data Collision During He Preamble('%' over
+        //                Total " "Simult " "Tx),Data Collision During Payload('%' over Total
+        //                Simult Tx),Aggregated " "Throughput (Mbps)"
         //             << std::endl;
-        //     outFile << ccaSensitivity << std::setprecision(2) << std::fixed << "," << maxDistance
+        //     outFile << ccaSensitivity << std::setprecision(2) << std::fixed << "," <<
+        //     maxDistance
         //             << "," << maxDistance2 << "," << totalTx << "," << singleTx << " "
         //             << (singleTx * 100) / totalTx << "%"
-        //             << "," << singleSuccessTx << " " << (singleSuccessTx * 100.0) / (singleTx)
+        //             << "," << singleSuccessTx << " " << (singleSuccessTx * 100.0) /
+        //             (singleTx)
         //             << "%"
         //             << "," << simultTx << " " << (simultTx * 100.0) / (totalTx) << "%"
-        //             << "," << intraSimultTx << " " << (intraSimultTx * 100.0) / (simultTx) << "%"
+        //             << "," << intraSimultTx << " " << (intraSimultTx * 100.0) / (simultTx) <<
+        //             "%"
         //             << "," << intraBssCollissionsSuccess << " "
         //             << (intraBssCollissionsSuccess * 100.0) / (intraSimultTx) << "%"
-        //             << "," << interSimultTx << " " << (interSimultTx * 100.0) / (simultTx) << "%"
+        //             << "," << interSimultTx << " " << (interSimultTx * 100.0) / (simultTx) <<
+        //             "%"
         //             << "," << interBssCollissionsSuccess << " "
         //             << (interBssCollissionsSuccess * 100.0) / (interSimultTx) << "%"
         //             << "," << countPreamble << " " << percetangePreamble << "%"
@@ -2675,22 +2781,24 @@ main(int argc, char* argv[])
             }
             else
             {
-                outFile
-                    << "CCA-PD (dBm),Intra CCA Range (m),Total Tx,Total Single Tx "
-                       "('%' over Total Tx),Total "
-                       "Single "
-                       "Tx Success ('%' over Total Single Tx),Total Simultaneos Tx ('%' over Total "
-                       "Tx),Intra-BSS Simultaneos Tx ('%' over Total Simult Tx),Intra-BSS Success "
-                       "Tx ('%' over "
-                       "Total "
-                       "Intra-BSS Tx),Inter-BSS Simultaneos Tx ('%' over Total Simult "
-                       "Tx),Inter-BSS Success Tx "
-                       "('%' "
-                       "over Total Inter-BSS Tx),Data Collision During He Preamble('%' over Total "
-                       "Simult "
-                       "Tx),Data Collision During Payload('%' over Total Simult Tx),Aggregated "
-                       "Throughput (Mbps)"
-                    << std::endl;
+                outFile << "CCA-PD (dBm),Intra CCA Range (m),Total Tx,Total Single Tx "
+                           "('%' over Total Tx),Total "
+                           "Single "
+                           "Tx Success ('%' over Total Single Tx),Total Simultaneos Tx ('%' over "
+                           "Total "
+                           "Tx),Intra-BSS Simultaneos Tx ('%' over Total Simult Tx),Intra-BSS "
+                           "Success "
+                           "Tx ('%' over "
+                           "Total "
+                           "Intra-BSS Tx),Inter-BSS Simultaneos Tx ('%' over Total Simult "
+                           "Tx),Inter-BSS Success Tx "
+                           "('%' "
+                           "over Total Inter-BSS Tx),Data Collision During He Preamble('%' over "
+                           "Total "
+                           "Simult "
+                           "Tx),Data Collision During Payload('%' over Total Simult Tx),Aggregated "
+                           "Throughput (Mbps)"
+                        << std::endl;
                 outFile << ccaSensitivity << std::setprecision(2) << std::fixed << ","
                         << maxDistance << "," << totalTx << "," << singleTx << " "
                         << (singleTx * 100) / totalTx << "%"
@@ -2734,22 +2842,24 @@ main(int argc, char* argv[])
             }
             else
             {
-                outFile
-                    << "OBSS-PD (dBm),OBSS-PD Range (m),Total Tx,Total Single Tx "
-                       "('%' over Total Tx),Total "
-                       "Single "
-                       "Tx Success ('%' over Total Single Tx),Total Simultaneos Tx ('%' over Total "
-                       "Tx),Intra-BSS Simultaneos Tx ('%' over Total Simult Tx),Intra-BSS Success "
-                       "Tx ('%' over "
-                       "Total "
-                       "Intra-BSS Tx),Inter-BSS Simultaneos Tx ('%' over Total Simult "
-                       "Tx),Inter-BSS Success Tx "
-                       "('%' "
-                       "over Total Inter-BSS Tx),Data Collision During He Preamble('%' over Total "
-                       "Simult "
-                       "Tx),Data Collision During Payload('%' over Total Simult Tx),Aggregated "
-                       "Throughput (Mbps)"
-                    << std::endl;
+                outFile << "OBSS-PD (dBm),OBSS-PD Range (m),Total Tx,Total Single Tx "
+                           "('%' over Total Tx),Total "
+                           "Single "
+                           "Tx Success ('%' over Total Single Tx),Total Simultaneos Tx ('%' over "
+                           "Total "
+                           "Tx),Intra-BSS Simultaneos Tx ('%' over Total Simult Tx),Intra-BSS "
+                           "Success "
+                           "Tx ('%' over "
+                           "Total "
+                           "Intra-BSS Tx),Inter-BSS Simultaneos Tx ('%' over Total Simult "
+                           "Tx),Inter-BSS Success Tx "
+                           "('%' "
+                           "over Total Inter-BSS Tx),Data Collision During He Preamble('%' over "
+                           "Total "
+                           "Simult "
+                           "Tx),Data Collision During Payload('%' over Total Simult Tx),Aggregated "
+                           "Throughput (Mbps)"
+                        << std::endl;
                 outFile << ccaSensitivity << std::setprecision(2) << std::fixed << ","
                         << maxDistance << "," << totalTx << "," << singleTx << " "
                         << (singleTx * 100) / totalTx << "%"
@@ -2780,7 +2890,14 @@ main(int argc, char* argv[])
        << "GI"
        << "\t\t\t"
        << "Throughput" << '\n';
-    os << mcs << "\t\t\t" << gi << " ns\t\t\t" << throughput << " Mbit/s" << std::endl;
+    if (phyMode != "auto")
+    {
+        os << mcs << "\t\t\t" << gi << " ns\t\t\t" << throughput << " Mbit/s" << std::endl;
+    }
+    else
+    {
+        os << "auto\t\t\t" << gi << " ns\t\t\t" << throughput << " Mbit/s" << std::endl;
+    }
 
     for (auto it : edcaHolSample)
     {
@@ -2873,7 +2990,8 @@ main(int argc, char* argv[])
     }
     // for (auto iter : uniqueRssi)
     // {
-    //     // This doesn't really show the node the rssi belongs to but only shows all unique RSSI
+    //     // This doesn't really show the node the rssi belongs to but only shows all unique
+    //     RSSI
     //     // values in the scenario
     //     std::cout << "Rssi: " << iter.first << " Node: " << iter.second << std::endl;
     // }
@@ -2927,7 +3045,8 @@ main(int argc, char* argv[])
     //     }
     //     if (walls)
     //     {
-    //         pathlossDb += 5.0 * (walls); // Changed (distance/walls) to only (walls) because the
+    //         pathlossDb += 5.0 * (walls); // Changed (distance/walls) to only (walls) because
+    //         the
     //                                      // pathloss would isolate the rooms
     //     }
 
@@ -2977,7 +3096,8 @@ main(int argc, char* argv[])
     //     double d_BP = 10;  // this is enterprise scenario
     //     double fc = 2.4e9; // It is given in GHz in the documents above
     //     double walls = 0;
-    //     loss = 40.05 + 20 * std::log10(5e9 / fc) + 20 * std::log10(std::min(distance, d_BP)) +
+    //     loss = 40.05 + 20 * std::log10(5e9 / fc) + 20 * std::log10(std::min(distance, d_BP))
+    //     +
     //            7.0 * (walls);
     //     if (distance > d_BP)
     //     {
