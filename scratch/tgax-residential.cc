@@ -284,7 +284,7 @@ RestartCalc()
     nodeSuccessCount.clear();
     nodeCw.clear();
     nodeBackoff.clear();
-    nodeMcs.clear();
+    // nodeMcs.clear();
     typeFailCount.clear();
     appTxrec = 0;
     totalTx = 0;
@@ -2022,7 +2022,6 @@ main(int argc, char* argv[])
             if (i == 1)
             {
                 x = (boxSize / 2.0) + (boxSize);
-                y = (boxSize / 2.0);
             }
             if (i == 2)
             {
@@ -2044,18 +2043,16 @@ main(int argc, char* argv[])
             double y = randomY->GetValue();
             if (i == 1)
             {
-                x = (boxSize / 2.0) + (boxSize);
-                y = (boxSize / 2.0);
+                x = x + (boxSize);
             }
             if (i == 2)
             {
-                x = (boxSize / 2.0);
-                y = (boxSize / 2.0) + (boxSize);
+                y = y + (boxSize);
             }
             else if (i == 3)
             {
-                x = (boxSize / 2.0) + (boxSize);
-                y = (boxSize / 2.0) + (boxSize);
+                x = x + (boxSize);
+                y = y + (boxSize);
             }
             Vector l1(x, y, 1.5);
             positionAlloc->Add(l1);
@@ -2151,6 +2148,8 @@ main(int argc, char* argv[])
     mobility.Install(wifiNodes);
     BuildingsHelper::Install(wifiNodes);
 
+    std::vector<double> distances;
+
     std::vector<WifiMode> modes;
     for (uint8_t mcs = 0; mcs < 12; mcs++)
     {
@@ -2185,6 +2184,7 @@ main(int argc, char* argv[])
             Ptr<Object> object2 = apNodes.Get(i % apNodeCount);
             Ptr<MobilityModel> model2 = object2->GetObject<MobilityModel>();
             double distance = model1->GetDistanceFrom(model2);
+            distances.push_back(distance);
             /**
              * The formula is:
              * rx = 10 * log (Pr0(tx)) - n * 10 * log (d/d0)
@@ -2225,6 +2225,8 @@ main(int argc, char* argv[])
             }
             std::cout << "STA " << staNodes.Get(i)->GetId() << " Best Mode " << bestMode << " AP "
                       << apNodes.Get(i % apNodeCount)->GetId() << std::endl;
+
+            nodeMcs[staNodes.Get(i)->GetId()] = int(bestMode.GetMcsValue());
             distanceManagerSta->SetMcs(bestMode);
             distanceManagerAp->SetMcs(bestMode);
 
@@ -2378,9 +2380,12 @@ main(int argc, char* argv[])
         Config::Connect(configPath, MakeCallback(&PhyEnd));
     }
 
-    for (size_t i = 0; i < wifiNodes.GetN(); i++)
+    if (phyMode != "auto")
     {
-        nodeMcs[wifiNodes.Get(i)->GetId()] = mcs;
+        for (size_t i = 0; i < wifiNodes.GetN(); i++)
+        {
+            nodeMcs[wifiNodes.Get(i)->GetId()] = mcs;
+        }
     }
 
     // Sniff Tx
@@ -2991,11 +2996,43 @@ main(int argc, char* argv[])
     // for (auto iter : uniqueRssi)
     // {
     //     // This doesn't really show the node the rssi belongs to but only shows all unique
-    //     RSSI
-    //     // values in the scenario
+    //     // RSSI
+    //     //         values in the scenario
     //     std::cout << "Rssi: " << iter.first << " Node: " << iter.second << std::endl;
     // }
     outFile2.close();
+    for (uint32_t i = 0; i < wifiNodes.GetN(); ++i)
+    {
+        Ptr<Object> object1 = wifiNodes.Get(i);
+        Ptr<MobilityModel> model1 = object1->GetObject<MobilityModel>();
+        for (uint32_t y = 0; y < (apNodeCount * networkSize); ++y)
+        {
+            Ptr<Object> object2 = wifiNodes.Get(y);
+            Ptr<MobilityModel> model2 = object2->GetObject<MobilityModel>();
+            double distance = model1->GetDistanceFrom(model2);
+            if (distance == 0)
+            {
+                continue;
+            }
+            distances.push_back(distance);
+        }
+    }
+    outFile2.open("cdf-distance.csv", std::ofstream::out | std::ofstream::trunc);
+    std::cout << "Distances size: " << distances.size() << std::endl;
+    int cCount = 0;
+    for (auto dis : distances)
+    {
+        std::cout << dis << std::endl;
+        if (cCount == distances.size() - 1)
+        {
+            outFile2 << dis;
+            break;
+        }
+        outFile2 << dis << ",";
+        cCount++;
+    }
+    outFile2.close();
+
     std::ifstream file_check("cca-mcs-throughput.csv");
     std::ofstream outFile;
     outFile.open("cca-mcs-throughput.csv", std::ofstream::app);
