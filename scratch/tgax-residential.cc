@@ -103,11 +103,12 @@ NS_LOG_COMPONENT_DEFINE("tgax-calibration");
 // Create random variable generator
 Ptr<UniformRandomVariable> randomX = CreateObject<UniformRandomVariable>();
 Ptr<UniformRandomVariable> randomY = CreateObject<UniformRandomVariable>();
+Ptr<UniformRandomVariable> randomAngle = CreateObject<UniformRandomVariable>();
 bool obssPd = false;         ///< Is OBSS-PD enabled
-double distance = 0.001;     ///< The distance in meters between the AP and the STAs
+double radius = 0.001;       ///< The distance in meters between the AP and the STAs
 double duration = 0;         ///< Duration of simulation currently total_duration = (10+duration)
 int totalDropsByOverlap = 0; ///< Count of how many drops ocurred due to overlap
-uint8_t boxSize = 10;        ///< Total box size. It is the same as saying the distance between APs
+uint8_t distanceAps = 10;    ///< Total box size. It is the same as saying the distance between APs
 std::map<int, std::string>
     configuration;       ///< String that carries the config string for each STA/AP from config.txt
 uint32_t pktSize = 1500; ///< packet size used for the simulation (in bytes)
@@ -1479,6 +1480,26 @@ createPacketPairs()
     }
 }
 
+struct Point
+{
+    double x;
+    double y;
+};
+
+Point
+generateRandomPointInCircle(double radius, Point origin)
+{
+    Point result;
+
+    double randomRadius = sqrt(radius * radius * randomAngle->GetValue(0.0, 1.0));
+    double randomAngleInRadians = 2 * M_PI * randomAngle->GetValue(0.0, 1.0);
+
+    result.x = origin.x + randomRadius * cos(randomAngleInRadians);
+    result.y = origin.y + randomRadius * sin(randomAngleInRadians);
+
+    return result;
+}
+
 int
 main(int argc, char* argv[])
 {
@@ -1520,6 +1541,7 @@ main(int argc, char* argv[])
     Config::SetDefault("ns3::WifiMacQueue::MaxDelay", TimeValue(Seconds(20 * duration)));
     bool calculateStats = false;
     int ring = 0;
+    std::string topology = "square";
 
     double edThreshold = -62;
     CommandLine cmd(__FILE__);
@@ -1555,14 +1577,17 @@ main(int argc, char* argv[])
     cmd.AddValue("maxMpdus",
                  "Set the maximum number of MPDUs in A-MPDUs (0 to disable MPDU aggregation)",
                  maxMpdus);
-    cmd.AddValue("distance", "Set the distance in meters between the AP and the STAs", distance);
+    cmd.AddValue("radius", "Set the radius in meters between the AP and the STAs", radius);
     cmd.AddValue("txPower", "Set the transmit power of all nodes in dBm", txPower);
     cmd.AddValue("pktInterval", "Set the socket packet interval in microseconds", pktInterval);
-    cmd.AddValue("boxSize", "Set the size of the box in meters", boxSize);
+    cmd.AddValue("distanceAps", "Set the size of the box in meters", distanceAps);
+    cmd.AddValue("topology", "Set the type of topology", topology);
+
     cmd.Parse(argc, argv);
 
     RngSeedManager::SetSeed(seedNumber);
     RngSeedManager::SetRun(seedNumber);
+
     // Populates a map that relates datarate to MCS
     for (int i = 0; i < 12; i++)
     {
@@ -1929,11 +1954,10 @@ main(int argc, char* argv[])
         Ptr<WifiNetDevice> wifi_dev = DynamicCast<WifiNetDevice>(dev);
 
         Ptr<HeConfiguration> heConfiguration = wifi_dev->GetHeConfiguration();
-        if (obssPd)
-        {
-            std::cout << "Bss color: " << i + 1 << std::endl;
-            heConfiguration->SetAttribute("BssColor", UintegerValue(i + 1));
-        }
+        // if (obssPd)
+        // {
+        std::cout << "Bss color: " << i + 1 << std::endl;
+        heConfiguration->SetAttribute("BssColor", UintegerValue(i + 1));
 
         wifi_dev->GetVhtConfiguration()->SetSecondaryCcaSensitivityThresholds(edThresholds);
         wifi_dev->GetMac()->SetAttribute("BE_MaxAmpduSize",
@@ -1961,11 +1985,11 @@ main(int argc, char* argv[])
         wifi_dev->GetVhtConfiguration()->SetSecondaryCcaSensitivityThresholds(edThresholds);
         Ptr<HeConfiguration> heConfiguration = wifi_dev->GetHeConfiguration();
 
-        if (obssPd)
-        {
-            std::cout << "Bss color: " << (i % apNodeCount) + 1 << std::endl;
-            heConfiguration->SetAttribute("BssColor", UintegerValue((i % apNodeCount) + 1));
-        }
+        // if (obssPd)
+        // {
+        std::cout << "Bss color: " << (i % apNodeCount) + 1 << std::endl;
+        heConfiguration->SetAttribute("BssColor", UintegerValue((i % apNodeCount) + 1));
+
         wifi_dev->GetMac()->SetAttribute("BE_MaxAmpduSize",
                                          UintegerValue(maxMpdus * (pktSize + 50)));
         wifi_dev->GetMac()->SetAttribute("BK_MaxAmpduSize",
@@ -1979,6 +2003,17 @@ main(int argc, char* argv[])
     MobilityHelper mobility;
     Ptr<ListPositionAllocator> positionAlloc = CreateObject<ListPositionAllocator>();
     mobility.SetMobilityModel("ns3::ConstantPositionMobilityModel");
+    randomX->SetAttribute("Stream", IntegerValue(seedNumber));
+    randomX->SetAttribute("Max", DoubleValue(distanceAps));
+    randomX->SetAttribute("Min", DoubleValue(0.0));
+
+    randomY->SetAttribute("Stream", IntegerValue(seedNumber + 1));
+    randomY->SetAttribute("Max", DoubleValue(distanceAps));
+    randomY->SetAttribute("Min", DoubleValue(0.0));
+
+    randomAngle->SetAttribute("Stream", IntegerValue(seedNumber + 2));
+    randomAngle->SetAttribute("Max", DoubleValue(360));
+    randomAngle->SetAttribute("Min", DoubleValue(0.0));
 
     // create a set of rooms in a building
 
@@ -1992,9 +2027,9 @@ main(int argc, char* argv[])
 
     double floorCount = 1;
 
-    double buildingSizeX = boxSize * xRoomCount; // m
-    double buildingSizeY = boxSize * yRoomCount; // m
-    double buildingHeight = 3 * floorCount;      // m
+    double buildingSizeX = distanceAps * xRoomCount; // m
+    double buildingSizeY = distanceAps * yRoomCount; // m
+    double buildingHeight = 3 * floorCount;          // m
 
     Ptr<Building> building;
     building = CreateObject<Building>();
@@ -2002,148 +2037,181 @@ main(int argc, char* argv[])
     building->SetBoundaries(Box(0, buildingSizeX, 0, buildingSizeY, 0, buildingHeight));
     building->SetNRoomsX(xRoomCount);
     building->SetNRoomsY(yRoomCount);
-    building->SetNFloors(floorCount);
-
-    randomX->SetAttribute("Stream", IntegerValue(seedNumber));
-    randomX->SetAttribute("Max", DoubleValue(boxSize));
-    randomX->SetAttribute("Min", DoubleValue(0.0));
-
-    randomY->SetAttribute("Stream", IntegerValue(seedNumber + 1));
-    randomY->SetAttribute("Max", DoubleValue(boxSize));
-    randomY->SetAttribute("Min", DoubleValue(0.0));
-
-    // Set postion for APs
+    building->SetNFloors(floorCount); // Set postion for APs
+    std::vector<Point> apPositions;
     for (uint32_t i = 0; i < apNodes.GetN(); i++)
     {
         if (ring)
         {
-            double x = (boxSize / 2.0);
-            double y = (boxSize / 2.0);
+            double x = (distanceAps / 2.0);
+            double y = (distanceAps / 2.0);
             if (i == 1)
             {
-                x = (boxSize / 2.0) + (boxSize);
+                x = (distanceAps / 2.0) + (distanceAps);
             }
             if (i == 2)
             {
-                x = (boxSize / 2.0);
-                y = (boxSize / 2.0) + (boxSize);
+                x = (distanceAps / 2.0);
+                y = (distanceAps / 2.0) + (distanceAps);
             }
             else if (i == 3)
             {
-                x = (boxSize / 2.0) + (boxSize);
-                y = (boxSize / 2.0) + (boxSize);
+                x = (distanceAps / 2.0) + (distanceAps);
+                y = (distanceAps / 2.0) + (distanceAps);
             }
             Vector l1(x, y, 1.5);
             positionAlloc->Add(l1);
+            Point apPos;
+            apPos.x = x;
+            apPos.y = y;
+            apPositions.push_back(apPos);
             std::cout << "AP" << i << " " << x << "," << y << std::endl;
         }
         else
         {
-            double x = randomX->GetValue();
-            double y = randomY->GetValue();
+            // Ap random position or same position
+            // double x = randomX->GetValue();
+            // double y = randomY->GetValue();
+
+            // if (i == 1)
+            // {
+            //     x = x + (distanceAps);
+            // }
+            // if (i == 2)
+            // {
+            //     y = y + (distanceAps);
+            // }
+            // else if (i == 3)
+            // {
+            //     x = x + (distanceAps);
+            //     y = y + (distanceAps);
+            // }
+            double x = (distanceAps / 2.0);
+            double y = (distanceAps / 2.0);
             if (i == 1)
             {
-                x = x + (boxSize);
+                x = (distanceAps / 2.0) + (distanceAps);
             }
             if (i == 2)
             {
-                y = y + (boxSize);
+                x = (distanceAps / 2.0);
+                y = (distanceAps / 2.0) + (distanceAps);
             }
             else if (i == 3)
             {
-                x = x + (boxSize);
-                y = y + (boxSize);
+                x = (distanceAps / 2.0) + (distanceAps);
+                y = (distanceAps / 2.0) + (distanceAps);
             }
             Vector l1(x, y, 1.5);
             positionAlloc->Add(l1);
+            Point apPos;
+            apPos.x = x;
+            apPos.y = y;
+            apPositions.push_back(apPos);
             std::cout << "AP" << i << " " << x << "," << y << std::endl;
         }
     }
-    // Set postion for STAs
-    std::vector<Vector> ringPos;
-    std::vector<Vector> ringPosInv;
-    if (ring)
+    if (topology == "square")
     {
-        // Generate Ring positions and later move them accordingly to match inside the correct
-        // apartment
-        for (uint32_t i = 0; i < networkSize; i++)
+        // Set postion for STAs
+        std::vector<Vector> ringPos;
+        std::vector<Vector> ringPosInv;
+        if (ring)
         {
-            double angle = (static_cast<double>(360) / (networkSize));
-            double x = (boxSize / 2.0) + (distance * cos(((i * angle * PI) / 180)));
-            double y = (boxSize / 2.0) + (distance * sin(((i * angle * PI) / 180)));
-            Vector l1(x, y, 1.5);
-            ringPos.push_back(l1);
-        }
-        // Generate Inverse Ring positions and later move them accordingly to match inside the
-        // correct apartment
-        for (uint32_t i = 0; i < networkSize; i++)
-        {
-            double angle = (static_cast<double>(360) / (networkSize));
-            double x = (boxSize / 2.0) - (distance * cos(((i * angle * PI) / 180)));
-            double y = (boxSize / 2.0) - (distance * sin(((i * angle * PI) / 180)));
-            Vector l1(x, y, 1.5);
-            ringPosInv.push_back(l1);
-        }
-        int invC = 0;
-        for (auto it : ringPos)
-        {
-            for (int i = 0; i < apNodeCount; i++)
+            // Generate Ring positions and later move them accordingly to match inside the
+            // correct apartment
+            for (uint32_t i = 0; i < networkSize; i++)
             {
-                double x = it.x;
-                double y = it.y;
-                if (i == 0)
+                double angle = (static_cast<double>(360) / (networkSize));
+                double x = (distanceAps / 2.0) + (radius * cos(((i * angle * PI) / 180)));
+                double y = (distanceAps / 2.0) + (radius * sin(((i * angle * PI) / 180)));
+                Vector l1(x, y, 1.5);
+                ringPos.push_back(l1);
+            }
+            // Generate Inverse Ring positions and later move them accordingly to match inside
+            // the correct apartment
+            for (uint32_t i = 0; i < networkSize; i++)
+            {
+                double angle = (static_cast<double>(360) / (networkSize));
+                double x = (distanceAps / 2.0) - (radius * cos(((i * angle * PI) / 180)));
+                double y = (distanceAps / 2.0) - (radius * sin(((i * angle * PI) / 180)));
+                Vector l1(x, y, 1.5);
+                ringPosInv.push_back(l1);
+            }
+            int invC = 0;
+            for (auto it : ringPos)
+            {
+                for (int i = 0; i < apNodeCount; i++)
                 {
-                    x = ringPosInv[invC].x;
+                    double x = it.x;
+                    double y = it.y;
+                    if (i == 0)
+                    {
+                        x = ringPosInv[invC].x;
+                    }
+                    if (i == 1)
+                    {
+                        x = x + (distanceAps);
+                        y = y;
+                    }
+                    if (i == 2)
+                    {
+                        x = ringPosInv[invC].x;
+                        y = y + (distanceAps);
+                    }
+                    else if (i == 3)
+                    {
+                        x = x + (distanceAps);
+                        y = y + (distanceAps);
+                    }
+                    Vector l1(x, y, 1.5);
+                    positionAlloc->Add(l1);
+                    std::cout << "STA" << i << " " << x << "," << y << std::endl;
                 }
-                if (i == 1)
+                invC++;
+            }
+        }
+        else
+        {
+            for (uint32_t i = 0; i < staNodes.GetN(); i++)
+            {
+                double x = randomX->GetValue();
+                double y = randomY->GetValue();
+                double currentAp = bssNode[staNodes.Get(i)->GetId()];
+                if (currentAp == 1)
                 {
-                    x = x + (boxSize);
+                    x = x + (distanceAps);
                     y = y;
                 }
-                if (i == 2)
+                if (currentAp == 2)
                 {
-                    x = ringPosInv[invC].x;
-                    y = y + (boxSize);
+                    x = x;
+                    y = y + (distanceAps);
                 }
-                else if (i == 3)
+                else if (currentAp == 3)
                 {
-                    x = x + (boxSize);
-                    y = y + (boxSize);
+                    x = x + (distanceAps);
+                    y = y + (distanceAps);
                 }
                 Vector l1(x, y, 1.5);
                 positionAlloc->Add(l1);
                 std::cout << "STA" << i << " " << x << "," << y << std::endl;
             }
-            invC++;
         }
     }
     else
     {
         for (uint32_t i = 0; i < staNodes.GetN(); i++)
         {
-            double x = randomX->GetValue();
-            double y = randomY->GetValue();
             double currentAp = bssNode[staNodes.Get(i)->GetId()];
-            if (currentAp == 1)
-            {
-                x = x + (boxSize);
-                y = y;
-            }
-            if (currentAp == 2)
-            {
-                x = x;
-                y = y + (boxSize);
-            }
-            else if (currentAp == 3)
-            {
-                x = x + (boxSize);
-                y = y + (boxSize);
-            }
-            Vector l1(x, y, 1.5);
+            Point apPos = apPositions[currentAp];
+            Point staPos = generateRandomPointInCircle(radius, apPos);
+            Vector l1(staPos.x, staPos.y, 1.5);
             positionAlloc->Add(l1);
-            std::cout << "STA" << i << " " << x << "," << y << std::endl;
+            std::cout << "STA" << i << " " << staPos.x << "," << staPos.y << std::endl;
         }
     }
+
     mobility.SetPositionAllocator(positionAlloc);
     mobility.Install(wifiNodes);
     BuildingsHelper::Install(wifiNodes);
@@ -3022,6 +3090,10 @@ main(int argc, char* argv[])
     int cCount = 0;
     for (auto dis : distances)
     {
+        if (topology == "circle" && (dis > (radius + distanceAps + radius)))
+        {
+            NS_ABORT_MSG("There was a distance greater than radius^2 + distance between aps");
+        }
         std::cout << dis << std::endl;
         if (cCount == distances.size() - 1)
         {
