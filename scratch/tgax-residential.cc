@@ -772,13 +772,6 @@ TracePacketReception(std::string context,
     }
     WifiMacHeader hdr;
     packet->PeekHeader(hdr);
-
-    if (hdr.GetAddr1() != ContextToMac(context))
-    {
-        return;
-    }
-    nodeWidthRxTime[ContextToNodeId(context)][txVector.GetChannelWidth()].push_back(
-        Simulator::Now());
     if (hdr.IsData()) // ignore non-data frames
     {
         IncrementCounter(packetsReceived, hdr.GetAddr2());
@@ -799,6 +792,17 @@ TracePacketReception(std::string context,
             timeLastReceived.insert(std::make_pair(hdr.GetAddr2(), Simulator::Now()));
         }
     }
+    // if (hdr.GetAddr1() == ContextToMac(context))
+    // {
+    //     std::cout << "Same Context " << ContextToMac(context) << " ADDR1: " << hdr.GetAddr1()
+    //               << " ADDR2: " << hdr.GetAddr2() << std::endl;
+    // }
+    // else
+    // {
+    //     std::cout << "Different Context " << ContextToMac(context) << " ADDR1: " <<
+    //     hdr.GetAddr1()
+    //               << " ADDR2: " << hdr.GetAddr2() << std::endl;
+    // }
 }
 
 // Drop while receiving packet
@@ -846,6 +850,7 @@ PhyEnd(std::string context, Ptr<const Packet> p)
     }
     appTxrec++;
     nodeSuccessCount[ContextToNodeId(context)][p->GetUid()] = Simulator::Now();
+    nodeWidthRxTime[ContextToNodeId(context)][20].push_back(Simulator::Now());
 }
 
 /**
@@ -1542,6 +1547,7 @@ main(int argc, char* argv[])
     bool calculateStats = false;
     int ring = 0;
     std::string topology = "square";
+    bool bssColor = true;
 
     double edThreshold = -62;
     CommandLine cmd(__FILE__);
@@ -1581,6 +1587,8 @@ main(int argc, char* argv[])
     cmd.AddValue("txPower", "Set the transmit power of all nodes in dBm", txPower);
     cmd.AddValue("pktInterval", "Set the socket packet interval in microseconds", pktInterval);
     cmd.AddValue("distanceAps", "Set the size of the box in meters", distanceAps);
+    cmd.AddValue("bssColor", "Enable BSS Color", bssColor);
+
     cmd.AddValue("topology", "Set the type of topology", topology);
 
     cmd.Parse(argc, argv);
@@ -1954,10 +1962,11 @@ main(int argc, char* argv[])
         Ptr<WifiNetDevice> wifi_dev = DynamicCast<WifiNetDevice>(dev);
 
         Ptr<HeConfiguration> heConfiguration = wifi_dev->GetHeConfiguration();
-        // if (obssPd)
-        // {
-        std::cout << "Bss color: " << i + 1 << std::endl;
-        heConfiguration->SetAttribute("BssColor", UintegerValue(i + 1));
+        if (bssColor)
+        {
+            std::cout << "Bss color: " << i + 1 << std::endl;
+            heConfiguration->SetAttribute("BssColor", UintegerValue(i + 1));
+        }
 
         wifi_dev->GetVhtConfiguration()->SetSecondaryCcaSensitivityThresholds(edThresholds);
         wifi_dev->GetMac()->SetAttribute("BE_MaxAmpduSize",
@@ -1985,11 +1994,11 @@ main(int argc, char* argv[])
         wifi_dev->GetVhtConfiguration()->SetSecondaryCcaSensitivityThresholds(edThresholds);
         Ptr<HeConfiguration> heConfiguration = wifi_dev->GetHeConfiguration();
 
-        // if (obssPd)
-        // {
-        std::cout << "Bss color: " << (i % apNodeCount) + 1 << std::endl;
-        heConfiguration->SetAttribute("BssColor", UintegerValue((i % apNodeCount) + 1));
-
+        if (bssColor)
+        {
+            std::cout << "Bss color: " << (i % apNodeCount) + 1 << std::endl;
+            heConfiguration->SetAttribute("BssColor", UintegerValue((i % apNodeCount) + 1));
+        }
         wifi_dev->GetMac()->SetAttribute("BE_MaxAmpduSize",
                                          UintegerValue(maxMpdus * (pktSize + 50)));
         wifi_dev->GetMac()->SetAttribute("BK_MaxAmpduSize",
@@ -3094,7 +3103,7 @@ main(int argc, char* argv[])
         {
             NS_ABORT_MSG("There was a distance greater than radius^2 + distance between aps");
         }
-        std::cout << dis << std::endl;
+        // std::cout << dis << std::endl;
         if (cCount == distances.size() - 1)
         {
             outFile2 << dis;
