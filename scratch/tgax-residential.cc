@@ -92,7 +92,6 @@
 #include <type_traits>
 #include <unordered_map>
 #include <vector>
-
 /// Avoid std::numbers::pi because it's C++20
 #define PI 3.1415926535
 
@@ -157,7 +156,8 @@ std::unordered_map<Mac48Address, uint32_t, MacAddressHash> m_staMacAddressToNode
 
 std::unordered_map<uint32_t, int> nodeTxCount;
 
-std::unordered_map<uint32_t, std::map<uint64_t, std::vector<Time>>> nodePacketTxTime;
+std::unordered_map<uint32_t, std::map<uint64_t, std::vector<std::pair<Time, uint32_t>>>>
+    nodePacketTxTime; // Pair keep the time and receiver
 std::unordered_map<uint32_t, std::map<uint64_t, std::vector<Time>>> nodePacketTxEndTime;
 int totalTx = 0;
 
@@ -202,7 +202,7 @@ struct overlappingPackets
 std::vector<overlappingPackets> packetOverlapList;
 std::vector<overlappingPackets> packetOverlapSuccessList;
 std::unordered_map<WifiPhyRxfailureReason, int> typeOverlapCount;
-std::unordered_map<uint64_t, int> bssNode;
+std::unordered_map<uint64_t, int> bssNode; // Put node in get BSS out
 
 struct InFlightPacketInfo
 {
@@ -628,13 +628,23 @@ NotifyPsduForwardedDown(WifiConstPsduMap psduMap, WifiTxVector txVector, double 
 void
 NotifyPhyTxBegin(std::string context, Ptr<const Packet> p, double txPowerW)
 {
-    // std::cout << "PHY Tx UID " << p->GetUid() << " at T= " << Simulator::Now().GetSeconds()
+    // std::cout << "PHY Tx UID " << p->GetUid() << " at T= " << Simulator::Now().GetMicroSeconds()
     //           << std::endl;
 
     usedTxPower.push_back(WToDbm(txPowerW));
     // std::cout << WToDbm(txPowerW) << std::endl;
-
-    nodePacketTxTime[ContextToNodeId(context)][p->GetUid()].push_back(Simulator::Now());
+    WifiMacHeader hdr;
+    p->PeekHeader(hdr);
+    if (hdr.GetAddr1() == Mac48Address("ff:ff:ff:ff:ff:ff"))
+    {
+        nodePacketTxTime[ContextToNodeId(context)][p->GetUid()].push_back(
+            std::make_pair(Simulator::Now(), ContextToNodeId(context)));
+    }
+    else
+    {
+        nodePacketTxTime[ContextToNodeId(context)][p->GetUid()].push_back(
+            std::make_pair(Simulator::Now(), MacAddressToNodeId(hdr.GetAddr1())));
+    }
 
     auto mapIt = m_inFlightPacketMap.find(p->GetUid());
     if (mapIt == m_inFlightPacketMap.end())
@@ -1268,9 +1278,7 @@ PlotTxTimes(std::vector<overlappingPackets> txList)
 {
     std::ofstream outFile;
     outFile.open("test-plot.csv", std::ofstream::out | std::ofstream::trunc);
-    outFile << "Source Node,PacketId,bool,Start Time,End Time" << std::endl;
-    Time lastStartTime = Time(0);
-    Time lastEndTime = Time(0);
+    outFile << "Source Node,PacketId,bool,Start Time,End Time,RSSI" << std::endl;
 
     std::vector<overlappingPackets> droppedTxList;
 
@@ -1278,6 +1286,29 @@ PlotTxTimes(std::vector<overlappingPackets> txList)
 
     for (const auto& packet : txList)
     {
+        Ptr<Object> object1 = wifiNodes.Get(packet.nodeID);
+        Ptr<MobilityModel> model1 = object1->GetObject<MobilityModel>();
+
+        Ptr<Object> object2 = wifiNodes.Get(packet.rxNodeID);
+        Ptr<MobilityModel> model2 = object2->GetObject<MobilityModel>();
+        double distance = model1->GetDistanceFrom(model2);
+        /**
+         * The formula is:
+         * rx = 10 * log (Pr0(tx)) - n * 10 * log (d/d0)
+         *
+         * Pr0: rx power at reference distance d0 (W)
+         * d0: reference distance: 1.0 (m)
+         * d: distance (m)
+         * tx: tx power (dB)
+         * rx: dB
+         *
+         * Which, in our case is:
+         *
+         * rx = rx0(tx) - 10 * n * log (d/d0)
+         */
+        double pathLossDb = 10 * 3.5 * std::log10(distance / 1);
+        double rxc = -50 - pathLossDb + txPower;
+
         if (drops)
         {
             for (auto packetReasTime : nodeFailureCount)
@@ -1294,20 +1325,21 @@ PlotTxTimes(std::vector<overlappingPackets> txList)
                     {
                         droppedTxList.push_back(oPackets);
 
-                        // outFile << packet.nodeID << "," << packet.packet << "," << reasTime.first
+                        // outFile << packet.nodeID << "," << packet.packet << "," <<
+                        // reasTime.first
                         //         << "," << packet.startTime.GetSeconds() << ","
                         //         << packet.endTime.GetSeconds() << std::endl;
                         if (reasTime.first == WifiPhyRxfailureReason(RXING))
                         {
                             outFile << packet.nodeID << "," << packet.packet << ","
                                     << reasTime.first << "," << packet.startTime.GetSeconds() << ","
-                                    << packet.endTime.GetSeconds() << std::endl;
+                                    << packet.endTime.GetSeconds() << "," << rxc << std::endl;
                         }
                         else
                         {
                             outFile << packet.nodeID << "," << packet.packet << ",blue,"
                                     << packet.startTime.GetSeconds() << ","
-                                    << packet.endTime.GetSeconds() << std::endl;
+                                    << packet.endTime.GetSeconds() << "," << rxc << std::endl;
                         }
                     }
                 }
@@ -1316,8 +1348,8 @@ PlotTxTimes(std::vector<overlappingPackets> txList)
         else
         {
             outFile << packet.nodeID << "," << packet.packet << ",green,"
-                    << packet.startTime.GetSeconds() << "," << packet.endTime.GetSeconds()
-                    << std::endl;
+                    << packet.startTime.GetSeconds() << "," << packet.endTime.GetSeconds() << ","
+                    << rxc << std::endl;
         }
     }
     if (drops)
@@ -1329,9 +1361,32 @@ PlotTxTimes(std::vector<overlappingPackets> txList)
         std::cout << "TxList size " << txList.size() << std::endl;
         for (const auto& packet : txList)
         {
+            Ptr<Object> object1 = wifiNodes.Get(packet.nodeID);
+            Ptr<MobilityModel> model1 = object1->GetObject<MobilityModel>();
+
+            Ptr<Object> object2 = wifiNodes.Get(packet.rxNodeID);
+            Ptr<MobilityModel> model2 = object2->GetObject<MobilityModel>();
+            double distance = model1->GetDistanceFrom(model2);
+            /**
+             * The formula is:
+             * rx = 10 * log (Pr0(tx)) - n * 10 * log (d/d0)
+             *
+             * Pr0: rx power at reference distance d0 (W)
+             * d0: reference distance: 1.0 (m)
+             * d: distance (m)
+             * tx: tx power (dB)
+             * rx: dB
+             *
+             * Which, in our case is:
+             *
+             * rx = rx0(tx) - 10 * n * log (d/d0)
+             */
+            double pathLossDb = 10 * 3.5 * std::log10(distance / 1);
+            double rxc = -50 - pathLossDb + txPower;
+
             outFile << packet.nodeID << "," << packet.packet << ",green,"
-                    << packet.startTime.GetSeconds() << "," << packet.endTime.GetSeconds()
-                    << std::endl;
+                    << packet.startTime.GetSeconds() << "," << packet.endTime.GetSeconds() << ","
+                    << rxc << std::endl;
         }
     }
     outFile.close();
@@ -1359,14 +1414,15 @@ createPacketPairs()
                 overlappingPackets oPackets;
                 oPackets.nodeID = nodeID;
                 oPackets.packet = packetID;
-                oPackets.startTime = packetTime.second[i];
+                oPackets.startTime = packetTime.second[i].first;
+                oPackets.rxNodeID = packetTime.second[i].second;
                 oPackets.endTime = txEndTimes[i];
                 packetPossibleOverlapList.push_back(oPackets);
             }
         }
     }
 
-    // PlotTxTimes(packetPossibleOverlapList);
+    PlotTxTimes(packetPossibleOverlapList);
 
     std::vector<overlappingPackets> packetOverlapList2;
     packetOverlapList2.reserve(packetPossibleOverlapList.size());
@@ -1505,9 +1561,65 @@ generateRandomPointInCircle(double radius, Point origin)
     return result;
 }
 
+// class UniqueTagGenerator
+// {
+//   public:
+//     UniqueTagGenerator()
+//         : counter(0)
+//     {
+//     }
+
+//     // Generate a unique tag for a given number
+//     int generateUniqueTag(int number)
+//     {
+//         std::hash<int> hasher;
+//         int hashValue = hasher(number);
+
+//         // Combine the hash with a counter to ensure uniqueness
+//         int tag = (hashValue << 16) | counter++;
+
+//         return tag;
+//     }
+
+//   private:
+//     int counter;
+// };
+
+// class UniqueTagGenerator
+// {
+//   public:
+//     UniqueTagGenerator()
+//         : counter(0)
+//     {
+//     }
+
+//     // Generate a unique tag for a given number
+//     int generateUniqueTag(int number)
+//     {
+//         return (number << 16) | counter++;
+//     }
+
+//   private:
+//     int counter;
+// };
+
 int
 main(int argc, char* argv[])
 {
+    // UniqueTagGenerator tagGenerator;
+
+    // int number1 = 42;
+    // int number2 = 42;
+    // int number3 = 41;
+
+    // int tag1 = tagGenerator.generateUniqueTag(number1);
+    // int tag2 = tagGenerator.generateUniqueTag(number2);
+    // int tag3 = tagGenerator.generateUniqueTag(number3);
+
+    // std::cout << "Tag for number1: " << tag1 << std::endl;
+    // std::cout << "Tag for number2: " << tag2 << std::endl;
+    // std::cout << "Tag for number3: " << tag3 << std::endl;
+
     duration = 100;    ///< duration (in seconds)
     bool pcap = false; ///< Flag to enable/disable PCAP files generation
     uint32_t seedNumber = 1;
@@ -3133,9 +3245,10 @@ main(int argc, char* argv[])
     }
     PrintPythonPlotCSV("box.csv");
 
-    // for (int i = 0; i < 2; i++)
-    // {
-    //     double distance = 72.25;
+    // Doesn't work
+    //  for (int i = 0; i < 2; i++)
+    //  {
+    //      double distance = 72.25;
 
     //     if (distance == 0)
     //     {
