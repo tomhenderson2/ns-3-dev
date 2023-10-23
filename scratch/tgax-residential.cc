@@ -103,6 +103,29 @@ NS_LOG_COMPONENT_DEFINE("tgax-calibration");
 Ptr<UniformRandomVariable> randomX = CreateObject<UniformRandomVariable>();
 Ptr<UniformRandomVariable> randomY = CreateObject<UniformRandomVariable>();
 Ptr<UniformRandomVariable> randomAngle = CreateObject<UniformRandomVariable>();
+std::map<int, WifiTxVector> nodeTxVector;
+std::string phyMode = "OfdmRate54Mbps"; ///< Constant PHY mode
+
+class UniqueTagGenerator
+{
+  public:
+    UniqueTagGenerator()
+        : counter(0)
+    {
+    }
+
+    // Generate a unique tag for a given number
+    int generateUniqueTag(int number)
+    {
+        return (number << 16) | counter++;
+    }
+
+  private:
+    int counter;
+};
+
+UniqueTagGenerator tagGenerator;
+
 bool obssPd = false;         ///< Is OBSS-PD enabled
 double radius = 0.001;       ///< The distance in meters between the AP and the STAs
 double duration = 0;         ///< Duration of simulation currently total_duration = (10+duration)
@@ -625,16 +648,124 @@ NotifyPsduForwardedDown(WifiConstPsduMap psduMap, WifiTxVector txVector, double 
 {
 }
 
+struct AirPacket
+{
+    uint32_t senderNodeID{0};   // Who transmitted the packet
+    uint32_t receiverNodeID{0}; // Inteded receiver
+    uint32_t rxNodeID{0};       // Who actually received the packet
+    uint64_t txId{0};           // Unique tag that relates the PID to a transmission
+    uint64_t rxId{0};           // Unique tag that relates the PID to a reception
+    Time startTime{0};
+    Time endTime{0};
+    Time phyDropTime{0};
+    Time duration{0}; // Packet duration
+    double rssi{0};
+    double txPower{0};
+    WifiMacHeader hdr;
+    WifiPhyRxfailureReason reason;
+    std::vector<AirPacket> ifPackets; // Tx ID of all overlapping transmissions
+    bool transmission{false}; // Mark if packet should never have rxId because it is used for TXING
+                              // to detect that the collision was on the txnode
+
+    bool operator==(const AirPacket& other)
+    {
+        return (txId == other.txId && rxId == other.rxId);
+    }
+
+    bool operator!=(const AirPacket& other)
+    {
+        return (txId != other.txId || rxId != other.rxId);
+    }
+
+    bool operator<(const AirPacket& other) const
+    {
+        if (txId == other.txId)
+        {
+            return rxId < other.rxId;
+        }
+        return txId < other.txId;
+    }
+};
+
+std::map<int, std::vector<AirPacket>> allNodesPackets;
+
+std::map<int, std::map<int, AirPacket>> allPackets;
+
+std::map<uint64_t, int> pidToTxId;
+
+std::map<int, AirPacket> uniqueIdToPacket;
+
+std::map<uint32_t, std::vector<AirPacket>> nodeRxPackets;
+std::map<int, std::vector<AirPacket>> overlapRxPackets; // rxId and overlapping packets
+std::map<int, std::map<int, int>> nodePidToRxId;
+std::map<int, bool> nodeTransmitting;
+
+std::map<int, AirPacket> nodeCurrentTx;
+
+void
+EndTx(int txNode)
+{
+    nodeTransmitting[txNode] = false;
+}
+
 void
 NotifyPhyTxBegin(std::string context, Ptr<const Packet> p, double txPowerW)
 {
     // std::cout << "PHY Tx UID " << p->GetUid() << " at T= " << Simulator::Now().GetMicroSeconds()
     //           << std::endl;
+    AirPacket airP;
+    pidToTxId[p->GetUid()] = tagGenerator.generateUniqueTag(p->GetUid());
+    airP.txId = pidToTxId[p->GetUid()];
+    airP.senderNodeID = ContextToNodeId(context);
+    airP.txPower = WToDbm(txPowerW);
+    WifiMacHeader hdr;
+    p->PeekHeader(hdr);
+    airP.hdr = hdr;
+
+    if (hdr.GetAddr1() == Mac48Address("ff:ff:ff:ff:ff:ff"))
+    {
+        airP.receiverNodeID = 99999;
+    }
+    else
+    {
+        airP.receiverNodeID = MacAddressToNodeId(hdr.GetAddr1());
+    }
+
+    Time txDuration;
+
+    if (hdr.IsData())
+    {
+        if (phyMode == "auto")
+        {
+            txDuration = WifiPhy::CalculateTxDuration(p->GetSize(),
+                                                      nodeTxVector[ContextToNodeId(context)],
+                                                      WifiPhyBand(WIFI_PHY_BAND_5GHZ));
+        }
+        else
+        {
+            WifiTxVector txVector;
+            txVector.SetMode(WifiMode(phyMode));
+            txDuration = WifiPhy::CalculateTxDuration(p->GetSize(),
+                                                      txVector,
+                                                      WifiPhyBand(WIFI_PHY_BAND_5GHZ));
+        }
+    }
+    else
+    {
+        WifiTxVector txVector;
+        txVector.SetMode(WifiMode("OfdmRate54Mbps"));
+        txDuration =
+            WifiPhy::CalculateTxDuration(p->GetSize(), txVector, WifiPhyBand(WIFI_PHY_BAND_5GHZ));
+    }
+    airP.duration = txDuration;
+    uniqueIdToPacket[airP.txId] = airP;
+    nodeTransmitting[airP.senderNodeID] = true;
+    airP.transmission = true;
+    nodeCurrentTx[airP.senderNodeID] = airP;
+    Simulator::Schedule(airP.duration, &EndTx, ContextToNodeId(context));
 
     usedTxPower.push_back(WToDbm(txPowerW));
     // std::cout << WToDbm(txPowerW) << std::endl;
-    WifiMacHeader hdr;
-    p->PeekHeader(hdr);
     if (hdr.GetAddr1() == Mac48Address("ff:ff:ff:ff:ff:ff"))
     {
         nodePacketTxTime[ContextToNodeId(context)][p->GetUid()].push_back(
@@ -675,6 +806,448 @@ NotifyPhyTxBegin(std::string context, Ptr<const Packet> p, double txPowerW)
     mapIt->second.insert(mapIt->second.end(), info);
 }
 
+void
+PhyRxEnd(uint32_t nodeId, int rxId)
+{
+    AirPacket rPacket = uniqueIdToPacket[rxId];
+    for (auto it : nodeRxPackets[rPacket.rxNodeID])
+    {
+        for (auto iter : nodeRxPackets[rPacket.rxNodeID])
+        {
+            if (it.rxId != iter.rxId)
+            {
+                overlapRxPackets[it.rxId].push_back(iter);
+            }
+        }
+    }
+
+    for (auto it : nodeRxPackets[rPacket.rxNodeID])
+    {
+        // First, sort the vector to bring duplicates together
+        std::sort(overlapRxPackets[it.rxId].begin(), overlapRxPackets[it.rxId].end());
+        // Use std::unique to remove duplicates (adjacent identical elements)
+        overlapRxPackets[it.rxId].erase(
+            std::unique(overlapRxPackets[it.rxId].begin(), overlapRxPackets[it.rxId].end()),
+            overlapRxPackets[it.rxId].end());
+    }
+
+    for (auto it : overlapRxPackets[rxId])
+    {
+        if (rPacket.rxNodeID == it.rxNodeID)
+        {
+            rPacket.ifPackets.push_back(it);
+        }
+    }
+    uniqueIdToPacket[rPacket.rxId] = rPacket;
+
+    nodeRxPackets[nodeId].erase(
+        std::remove(nodeRxPackets[nodeId].begin(), nodeRxPackets[nodeId].end(), rPacket),
+        nodeRxPackets[nodeId].end());
+
+    allPackets[rPacket.rxNodeID][rPacket.rxId] = rPacket;
+    allNodesPackets[rPacket.rxNodeID].push_back(rPacket);
+}
+
+void
+RemoveTx(uint32_t nodeId, int rxId)
+{
+    AirPacket txPacket = nodeCurrentTx[nodeId];
+    nodeRxPackets[nodeId].erase(
+        std::remove(nodeRxPackets[nodeId].begin(), nodeRxPackets[nodeId].end(), txPacket),
+        nodeRxPackets[nodeId].end());
+}
+
+/**
+ * PHY Rx trace.
+ *
+ * \param context The context.
+ * \param p The packet.
+ * \param power The Rx power.
+ */
+void
+PhyRxTrace(std::string context, Ptr<const Packet> p, RxPowerWattPerChannelBand power)
+{
+    AirPacket rPacket = uniqueIdToPacket[pidToTxId[p->GetUid()]];
+    nodePidToRxId[ContextToNodeId(context)][p->GetUid()] =
+        tagGenerator.generateUniqueTag(p->GetUid());
+    rPacket.rxNodeID = ContextToNodeId(context);
+    for (auto it : power)
+    {
+        rPacket.rssi = WToDbm(it.second);
+        break;
+    }
+    rPacket.startTime = Simulator::Now();
+    rPacket.rxId = nodePidToRxId[ContextToNodeId(context)][p->GetUid()];
+    rPacket.endTime = Simulator::Now() + rPacket.duration;
+
+    uniqueIdToPacket[rPacket.rxId] = rPacket;
+
+    nodeRxPackets[rPacket.rxNodeID].push_back(rPacket);
+    AirPacket txPacket = nodeCurrentTx[ContextToNodeId(context)];
+
+    for (auto it : nodeRxPackets[rPacket.rxNodeID])
+    {
+        for (auto iter : nodeRxPackets[rPacket.rxNodeID])
+        {
+            if (it.rxId != iter.rxId)
+            {
+                overlapRxPackets[it.rxId].push_back(iter);
+            }
+        }
+        if (nodeTransmitting[rPacket.rxNodeID])
+        {
+            overlapRxPackets[it.rxId].push_back(txPacket);
+        }
+    }
+
+    for (auto it : nodeRxPackets[rPacket.rxNodeID])
+    {
+        // First, sort the vector to bring duplicates together
+        std::sort(overlapRxPackets[it.rxId].begin(), overlapRxPackets[it.rxId].end());
+        // Use std::unique to remove duplicates (adjacent identical elements)
+        overlapRxPackets[it.rxId].erase(
+            std::unique(overlapRxPackets[it.rxId].begin(), overlapRxPackets[it.rxId].end()),
+            overlapRxPackets[it.rxId].end());
+    }
+    Simulator::Schedule(rPacket.duration, &PhyRxEnd, ContextToNodeId(context), rPacket.rxId);
+
+    // std::set<int> uniquePackets; // Use a set to track unique packet IDs
+
+    // for (auto it : nodeRxPackets[rPacket.rxNodeID])
+    // {
+    //     uniquePackets.insert(it.rxId);
+    // }
+
+    // for (auto it : nodeRxPackets[rPacket.rxNodeID])
+    // {
+    //     if (uniquePackets.find(it.rxId) == uniquePackets.end())
+    //     {
+    //         if (it.rxId != rPacket.rxId)
+    //         {
+    //             overlapRxPackets[it.rxId].push_back(it);
+    //         }
+    //     }
+    // }
+    // if (nodeTransmitting[rPacket.rxNodeID])
+    // {
+    //     // std::cout << "Transmitting when receiving" << std::endl;
+    //     overlapRxPackets[it.rxId].push_back(txPacket);
+    // }
+
+    // For each received packet create a list of all currently received packets. Then notify
+    // packets already received of new arrival.
+    // for (auto it : nodeRxPackets[rPacket.rxNodeID])
+    // {
+    //     std::set<int> uniquePackets; // Use a set to track unique packet IDs
+
+    //     for (auto iter : nodeRxPackets[rPacket.rxNodeID])
+    //     {
+    //         if (it.rxId != iter.rxId)
+    //         {
+    //             if (uniquePackets.find(iter.rxId) == uniquePackets.end())
+    //             {
+    //                 uniquePackets.insert(iter.rxId);
+    //                 overlapRxPackets[it.rxId].push_back(iter);
+    //             }
+    //         }
+    //     }
+    //     if (nodeTransmitting[rPacket.rxNodeID])
+    //     {
+    //         // std::cout << "Transmitting when receiving" << std::endl;
+    //         overlapRxPackets[it.rxId].push_back(txPacket);
+    //     }
+    // }
+
+    // std::cout << "Node " << rPacket.rxNodeID << " currently receiving "
+    //           << nodeRxPackets[rPacket.rxNodeID].size() << " packets" << std::endl;
+    // std::cout << "Packet " << rPacket.rxId << " received while receiving additional "
+    //           << overlapRxPackets[rPacket.rxId].size() << " packet(s)" << std::endl;
+
+    // for (auto it : nodeRxPackets[rPacket.rxNodeID])
+    // {
+    //     std::vector<AirPacket>& packetVector = overlapRxPackets[it.rxId];
+    //     std::set<AirPacket> uniquePackets; // Use a set to track unique packet IDs
+
+    //     // Use an iterator to iterate through the vector and remove duplicates
+    //     auto iter = packetVector.begin();
+    //     while (iter != packetVector.end())
+    //     {
+    //         if (uniquePackets.count(iter) == 0)
+    //         {
+    //             uniquePackets.insert(iter->packetId);
+    //             ++iter;
+    //         }
+    //         else
+    //         {
+    //             it = packetVector.erase(iter);
+    //         }
+    //     }
+    // }
+    // // To ensure that the integers within overlapRxPackets are not repeated,
+    // // use std::set to remove duplicates from overlappingPackets.
+    // for (auto it : nodeRxPackets[rPacket.rxNodeID])
+    // {
+    //     std::set<AirPacket> uniqueOverlappingPackets(overlapRxPackets[it.rxId].begin(),
+    //                                                  overlapRxPackets[it.rxId].end());
+    //     overlapRxPackets[it.rxId] = std::vector<AirPacket>(uniqueOverlappingPackets.begin(),
+    //                                                        uniqueOverlappingPackets.end());
+    // }
+
+    // Time txDuration;
+
+    // WifiMacHeader hdr;
+    // p->PeekHeader(hdr);
+
+    // if (hdr.IsData())
+    // {
+    //     if (phyMode == "auto")
+    //     {
+    //         txDuration = WifiPhy::CalculateTxDuration(p->GetSize(),
+    //                                                   nodeTxVector[ContextToNodeId(context)],
+    //                                                   WifiPhyBand(WIFI_PHY_BAND_5GHZ));
+    //     }
+    //     else
+    //     {
+    //         WifiTxVector txVector;
+    //         txVector.SetMode(WifiMode(phyMode));
+    //         txDuration = WifiPhy::CalculateTxDuration(p->GetSize(),
+    //                                                   txVector,
+    //                                                   WifiPhyBand(WIFI_PHY_BAND_5GHZ));
+    //     }
+    // }
+    // else
+    // {
+    //     WifiTxVector txVector;
+    //     txVector.SetMode(WifiMode("OfdmRate54Mbps"));
+    //     txDuration =
+    //         WifiPhy::CalculateTxDuration(p->GetSize(), txVector,
+    //         WifiPhyBand(WIFI_PHY_BAND_5GHZ));
+    // }
+    // std::cout << "Tx Last for " << txDuration.GetMicroSeconds() << std::endl;
+    // std::cout << "RSSI " << rPacket.rssi << std::endl;
+    // if (hdr.IsBeacon())
+    // {
+    //     std::cout << "Node Mac:" << ContextToMac(context) << " receiver:" << hdr.GetAddr1()
+    //               << " sender:" << hdr.GetAddr2() << std::endl;
+    // }
+
+    // std::cout << "PHY-RX-START time=" << Simulator::Now().GetSeconds()
+    //           << " node=" << ContextToNodeId(context) << std::endl;
+
+    for (auto it : power)
+    {
+        // std::cout << "Band " << it.first << " rssi " << WToDbm(it.second) << std::endl;
+        nodeRssi[ContextToNodeId(context)].emplace_back(WToDbm(it.second));
+        // break;
+    }
+
+    // only once
+    // for (auto it : power)
+    // {
+    //     // Check if the value is already in the vector
+    //     if (std::find(nodeRssi[ContextToNodeId(context)].begin(),
+    //                   nodeRssi[ContextToNodeId(context)].end(),
+    //                   WToDbm(it.second)) == nodeRssi[ContextToNodeId(context)].end())
+    //     {
+    //         // Value is not in the vector, so add it
+    //         nodeRssi[ContextToNodeId(context)].emplace_back(WToDbm(it.second));
+    //         break;
+    //     }
+    //     // std::cout << "Band " << it.first << " rssi " << WToDbm(it.second) << std::endl;
+    // }
+}
+
+// Drop while receiving packet
+void
+PhyDrop(std::string context, Ptr<const Packet> p, WifiPhyRxfailureReason reas)
+{
+    Ptr<Packet> packet = p->Copy();
+    AirPacket rPacket = uniqueIdToPacket[nodePidToRxId[ContextToNodeId(context)][p->GetUid()]];
+    // std::cout << "Drop receive " << rPacket.rxId << std::endl;
+    // std::cout << "Node " << ContextToNodeId(context) << " Dropped due to " << reas << std::endl;
+
+    rPacket.phyDropTime = Simulator::Now();
+    rPacket.reason = reas;
+    uniqueIdToPacket[rPacket.rxId] = rPacket;
+
+    for (auto it : nodeRxPackets[rPacket.rxNodeID])
+    {
+        for (auto iter : nodeRxPackets[rPacket.rxNodeID])
+        {
+            if (it.rxId != iter.rxId)
+            {
+                overlapRxPackets[it.rxId].push_back(iter);
+            }
+        }
+    }
+
+    for (auto it : nodeRxPackets[rPacket.rxNodeID])
+    {
+        // First, sort the vector to bring duplicates together
+        std::sort(overlapRxPackets[it.rxId].begin(), overlapRxPackets[it.rxId].end());
+        // Use std::unique to remove duplicates (adjacent identical elements)
+        overlapRxPackets[it.rxId].erase(
+            std::unique(overlapRxPackets[it.rxId].begin(), overlapRxPackets[it.rxId].end()),
+            overlapRxPackets[it.rxId].end());
+    }
+
+    // // Check if collisions happened during the preamble (preamble detection
+    // // failures)
+    // if (reas == WifiPhyRxfailureReason(PREAMBLE_DETECT_FAILURE) ||
+    //     reas == WifiPhyRxfailureReason(BUSY_DECODING_PREAMBLE) ||
+    //     reas == WifiPhyRxfailureReason(TXING) || reas == WifiPhyRxfailureReason(L_SIG_FAILURE) ||
+    //     reas == WifiPhyRxfailureReason(HT_SIG_FAILURE) ||
+    //     reas == WifiPhyRxfailureReason(SIG_A_FAILURE) ||
+    //     reas == WifiPhyRxfailureReason(SIG_B_FAILURE) ||
+    //     reas == WifiPhyRxfailureReason(EHT_SIG_FAILURE))
+    // {
+    // }
+    // // Check if collisions happened during payload (RXING)
+    // else if (reas == WifiPhyRxfailureReason::RXING)
+    // {
+    // }
+    // else
+    // {
+    //     std::cout << reas << std::endl;
+    // }
+
+    // // For all packets received at the current node add them to the list of overlapping
+    // // packets for the specific packet. If it is the first packet it is fine because this
+    // // should be empty. If it is the second it is fine because before you added all packets
+    // // from past.
+    // for (auto it : nodeRxPackets[rPacket.rxNodeID])
+    // {
+    //     if (it != rPacket)
+    //     {
+    //         overlapRxPackets[rPacket.rxId].push_back(it);
+    //     }
+    // }
+
+    // for (auto it : overlapRxPackets[rPacket.rxId])
+    // {
+    //     if (it != rPacket)
+    //     {
+    //         rPacket.ifPacketIds.push_back(it.rxId);
+    //     }
+    // }
+
+    // nodeRxPackets[ContextToNodeId(context)].erase(
+    //     std::remove(nodeRxPackets[ContextToNodeId(context)].begin(),
+    //                 nodeRxPackets[ContextToNodeId(context)].end(),
+    //                 rPacket),
+    //     nodeRxPackets[ContextToNodeId(context)].end());
+    // std::cout << "UniqueId: " << rPacket.rxId << " Sender: " << rPacket.senderNodeID
+    //           << " Intended Receiver:" << rPacket.receiverNodeID
+    //           << " Actual Recepient:" << rPacket.rxNodeID
+    //           << " startTime:" << rPacket.startTime.GetSeconds() << " txPower:" <<
+    //           rPacket.txPower
+    //           << " rssi:" << rPacket.rssi << std::endl;
+    // if (rPacket.ifPacketIds.size() > 0)
+    // {
+    //     std::cout << "Interfered with packets:" << std::endl;
+    //     for (auto it : rPacket.ifPacketIds)
+    //     {
+    //         std::cout << it << std::endl;
+    //     }
+    // }
+
+    // std::cout << "And was Dropped due to " << rPacket.reason << " at "
+    //           << rPacket.phyDropTime.GetSeconds() << std::endl;
+
+    WifiMacHeader hdr;
+    packet->PeekHeader(hdr);
+    // if (hdr.IsBeacon())
+    // {
+    //     std::cout << "Node Mac" << ContextToMac(context) << " Packet 1st address " <<
+    //     hdr.GetAddr2()
+    //               << std::endl;
+    // }
+    // Addr1 is the receiver address; skip drops produced by someone else asides from the
+    // intended receiver
+    if (hdr.GetAddr1() != ContextToMac(context))
+    {
+        return;
+    }
+    if (hdr.IsData())
+    {
+        nodeFailureCount[ContextToNodeId(context)][p->GetUid()].push_back(
+            std::make_pair(reas, Simulator::Now()));
+        drops++;
+
+        typeFailCount[reas] += 1;
+    }
+}
+
+void
+PhyEnd(std::string context, Ptr<const Packet> p)
+{
+    // std::cout << "PHYRx End packet" << p->GetUid() << std::endl;
+
+    Ptr<Packet> packet = p->Copy();
+
+    WifiMacHeader hdr;
+    packet->PeekHeader(hdr);
+
+    if (hdr.GetAddr1() != ContextToMac(context))
+    {
+        return;
+    }
+    appTxrec++;
+    nodeSuccessCount[ContextToNodeId(context)][p->GetUid()] = Simulator::Now();
+    nodeWidthRxTime[ContextToNodeId(context)][20].push_back(Simulator::Now());
+}
+
+// /**
+//  * Trace a packet reception.
+//  *
+//  * \param context The context.
+//  * \param p The packet.
+//  * \param channelFreqMhz The channel frequqncy.
+//  * \param txVector The TX vector.
+//  * \param aMpdu The AMPDU.
+//  * \param signalNoise The signal and noise dBm.
+//  * \param staId The STA ID.
+//  */
+// void
+// TracePacketRx(std::string context,
+//               Ptr<const Packet> p,
+//               uint16_t channelFreqMhz,
+//               WifiTxVector txVector,
+//               MpduInfo aMpdu,
+//               SignalNoiseDbm signalNoise,
+//               uint16_t staId)
+// {
+//     // std::cout << "Context " << ContextToNodeId(context) << " StaId: " << staId << std::endl;
+//     std::cout << "Start receive" << std::endl;
+
+//     Ptr<Packet> packet = p->Copy();
+//     AirPacket rPacket = uniqueIdToPacket[pidToTxId[p->GetUid()]];
+//     nodePidToRxId[ContextToNodeId(context)][p->GetUid()] =
+//         tagGenerator.generateUniqueTag(p->GetUid());
+//     rPacket.rxNodeID = ContextToNodeId(context);
+//     rPacket.startTime = Simulator::Now();
+//     rPacket.signal = signalNoise.signal;
+//     rPacket.noise = signalNoise.noise;
+
+//     rPacket.rxId = nodePidToRxId[ContextToNodeId(context)][p->GetUid()];
+//     // if (rPacket.rxId == 18612914)
+//     // {
+//     //     std::cout << "Start Receiving 18612914" << std::endl;
+//     // }
+//     uniqueIdToPacket[rPacket.rxId] = rPacket;
+//     nodeRxPackets[rPacket.rxNodeID].push_back(rPacket);
+//     // For all packets received at the current node add them to the list of overlapping packets
+//     for
+//     // the specific packet
+//     for (auto it : nodeRxPackets[rPacket.rxNodeID])
+//     {
+//         if (it != rPacket)
+//         {
+//             overlapRxPackets[rPacket.rxId].push_back(it);
+//         }
+//     }
+// }
+
 int totalTxFinished = 0;
 
 /**
@@ -693,7 +1266,8 @@ PhyTxDoneTrace(std::string context, Ptr<const Packet> p)
 
     if (hdr.IsData()) // ignore non-data frames
     {
-        // std::cout << "Source node " << ContextToNodeId(context) << " PHY Tx UID " << p->GetUid()
+        // std::cout << "Source node " << ContextToNodeId(context) << " PHY Tx UID " <<
+        // p->GetUid()
         //           << " at T= " << Simulator::Now().GetSeconds() << " Size: " << p->GetSize()
         //           << std::endl;
         totalTx++;
@@ -812,90 +1386,6 @@ TracePacketReception(std::string context,
     //     std::cout << "Different Context " << ContextToMac(context) << " ADDR1: " <<
     //     hdr.GetAddr1()
     //               << " ADDR2: " << hdr.GetAddr2() << std::endl;
-    // }
-}
-
-// Drop while receiving packet
-void
-PhyDrop(std::string context, Ptr<const Packet> p, WifiPhyRxfailureReason reas)
-{
-    Ptr<Packet> packet = p->Copy();
-
-    WifiMacHeader hdr;
-    packet->PeekHeader(hdr);
-    // if (hdr.IsBeacon())
-    // {
-    //     std::cout << "Node Mac" << ContextToMac(context) << " Packet 1st address " <<
-    //     hdr.GetAddr2()
-    //               << std::endl;
-    // }
-    // Addr1 is the receiver address; skip drops produced by someone else asides from the intended
-    // receiver
-    if (hdr.GetAddr1() != ContextToMac(context))
-    {
-        return;
-    }
-    if (hdr.IsData())
-    {
-        nodeFailureCount[ContextToNodeId(context)][p->GetUid()].push_back(
-            std::make_pair(reas, Simulator::Now()));
-        drops++;
-
-        typeFailCount[reas] += 1;
-    }
-}
-
-void
-PhyEnd(std::string context, Ptr<const Packet> p)
-{
-    // std::cout << "PHYRx End packet" << p->GetUid() << std::endl;
-    Ptr<Packet> packet = p->Copy();
-
-    WifiMacHeader hdr;
-    packet->PeekHeader(hdr);
-
-    if (hdr.GetAddr1() != ContextToMac(context))
-    {
-        return;
-    }
-    appTxrec++;
-    nodeSuccessCount[ContextToNodeId(context)][p->GetUid()] = Simulator::Now();
-    nodeWidthRxTime[ContextToNodeId(context)][20].push_back(Simulator::Now());
-}
-
-/**
- * PHY Rx trace.
- *
- * \param context The context.
- * \param p The packet.
- * \param power The Rx power.
- */
-void
-PhyRxTrace(std::string context, Ptr<const Packet> p, RxPowerWattPerChannelBand power)
-{
-    // std::cout << "PHY-RX-START time=" << Simulator::Now().GetSeconds()
-    //           << " node=" << ContextToNodeId(context) << std::endl;
-
-    for (auto it : power)
-    {
-        // std::cout << "Band " << it.first << " rssi " << WToDbm(it.second) << std::endl;
-        nodeRssi[ContextToNodeId(context)].emplace_back(WToDbm(it.second));
-        break;
-    }
-
-    // only once
-    // for (auto it : power)
-    // {
-    //     // Check if the value is already in the vector
-    //     if (std::find(nodeRssi[ContextToNodeId(context)].begin(),
-    //                   nodeRssi[ContextToNodeId(context)].end(),
-    //                   WToDbm(it.second)) == nodeRssi[ContextToNodeId(context)].end())
-    //     {
-    //         // Value is not in the vector, so add it
-    //         nodeRssi[ContextToNodeId(context)].emplace_back(WToDbm(it.second));
-    //         break;
-    //     }
-    //     // std::cout << "Band " << it.first << " rssi " << WToDbm(it.second) << std::endl;
     // }
 }
 
@@ -1211,8 +1701,8 @@ AddressToString(const Address& addr)
     return addressStr.str();
 }
 
-// Works by reading the full file into a map that relates a node to a string to later be parsed in
-// main
+// Works by reading the full file into a map that relates a node to a string to later be parsed
+// in main
 std::map<int, std::string>
 readConfigFile(const std::string& filename)
 {
@@ -1256,9 +1746,9 @@ CreateTrafficConfigurationTemplate(std::string filename)
         NS_LOG_ERROR("Can't open file " << filename);
         return;
     }
-    outFile
-        << "#NodeId:TrafficType,CcaSensitivity,TxPower,ChannelWidth,ChannelNumber,ChannelIndex\n"
-        << std::endl;
+    outFile << "#NodeId:TrafficType,CcaSensitivity,TxPower,ChannelWidth,ChannelNumber,"
+               "ChannelIndex\n"
+            << std::endl;
     for (uint32_t i = 0; i < apNodes.GetN(); i++)
     {
         outFile << "#BSS-" << i << "\n#AP\n"
@@ -1422,7 +1912,7 @@ createPacketPairs()
         }
     }
 
-    PlotTxTimes(packetPossibleOverlapList);
+    // PlotTxTimes(packetPossibleOverlapList);
 
     std::vector<overlappingPackets> packetOverlapList2;
     packetOverlapList2.reserve(packetPossibleOverlapList.size());
@@ -1561,71 +2051,14 @@ generateRandomPointInCircle(double radius, Point origin)
     return result;
 }
 
-// class UniqueTagGenerator
-// {
-//   public:
-//     UniqueTagGenerator()
-//         : counter(0)
-//     {
-//     }
-
-//     // Generate a unique tag for a given number
-//     int generateUniqueTag(int number)
-//     {
-//         std::hash<int> hasher;
-//         int hashValue = hasher(number);
-
-//         // Combine the hash with a counter to ensure uniqueness
-//         int tag = (hashValue << 16) | counter++;
-
-//         return tag;
-//     }
-
-//   private:
-//     int counter;
-// };
-
-// class UniqueTagGenerator
-// {
-//   public:
-//     UniqueTagGenerator()
-//         : counter(0)
-//     {
-//     }
-
-//     // Generate a unique tag for a given number
-//     int generateUniqueTag(int number)
-//     {
-//         return (number << 16) | counter++;
-//     }
-
-//   private:
-//     int counter;
-// };
-
 int
 main(int argc, char* argv[])
 {
-    // UniqueTagGenerator tagGenerator;
-
-    // int number1 = 42;
-    // int number2 = 42;
-    // int number3 = 41;
-
-    // int tag1 = tagGenerator.generateUniqueTag(number1);
-    // int tag2 = tagGenerator.generateUniqueTag(number2);
-    // int tag3 = tagGenerator.generateUniqueTag(number3);
-
-    // std::cout << "Tag for number1: " << tag1 << std::endl;
-    // std::cout << "Tag for number2: " << tag2 << std::endl;
-    // std::cout << "Tag for number3: " << tag3 << std::endl;
-
     duration = 100;    ///< duration (in seconds)
     bool pcap = false; ///< Flag to enable/disable PCAP files generation
     uint32_t seedNumber = 1;
 
-    std::string phyMode = "OfdmRate54Mbps"; ///< Constant PHY mode
-    double frequency = 5;                   ///< The operating frequency band in GHz: 2.4, 5 or 6
+    double frequency = 5;       ///< The operating frequency band in GHz: 2.4, 5 or 6
     uint16_t channelWidth = 20; ///< The constant channel width in MHz (only for 11n/ac/ax)
     uint16_t gi = 3200;         ///< The guard interval in nanoseconds (800 or 400 for
                                 ///< 11n/ac, 800 or 1600 or 3200 for 11 ax)
@@ -2414,6 +2847,7 @@ main(int argc, char* argv[])
             }
             std::cout << "STA " << staNodes.Get(i)->GetId() << " Best Mode " << bestMode << " AP "
                       << apNodes.Get(i % apNodeCount)->GetId() << std::endl;
+            nodeTxVector[staNodes.Get(i)->GetId()] = txVector;
 
             nodeMcs[staNodes.Get(i)->GetId()] = int(bestMode.GetMcsValue());
             distanceManagerSta->SetMcs(bestMode);
@@ -2556,17 +2990,17 @@ main(int argc, char* argv[])
                                  "MonitorSnifferRx";
         Config::Connect(configPath, MakeCallback(&TracePacketReception));
 
-        // Log packet drops
-        configPath = "/NodeList/" + std::to_string(apNodes.Get(i)->GetId()) +
-                     "/DeviceList/*/$ns3::WifiNetDevice/Phys/*/$ns3::WifiPhy/"
-                     "PhyRxDrop";
-        Config::Connect(configPath, MakeCallback(&PhyDrop));
+        //     // Log packet drops
+        //     configPath = "/NodeList/" + std::to_string(apNodes.Get(i)->GetId()) +
+        //                  "/DeviceList/*/$ns3::WifiNetDevice/Phys/*/$ns3::WifiPhy/"
+        //                  "PhyRxDrop";
+        //     Config::Connect(configPath, MakeCallback(&PhyDrop));
 
-        // Log packet reception
-        configPath = "/NodeList/" + std::to_string(apNodes.Get(i)->GetId()) +
-                     "/DeviceList/*/$ns3::WifiNetDevice/Phys/*/$ns3::WifiPhy/"
-                     "PhyRxEnd";
-        Config::Connect(configPath, MakeCallback(&PhyEnd));
+        //     // Log packet reception
+        //     configPath = "/NodeList/" + std::to_string(apNodes.Get(i)->GetId()) +
+        //                  "/DeviceList/*/$ns3::WifiNetDevice/Phys/*/$ns3::WifiPhy/"
+        //                  "PhyRxEnd";
+        //     Config::Connect(configPath, MakeCallback(&PhyEnd));
     }
 
     if (phyMode != "auto")
@@ -2613,6 +3047,16 @@ main(int argc, char* argv[])
     Config::Connect(
         "/NodeList/*/DeviceList/*/$ns3::WifiNetDevice/Phy/$ns3::SpectrumWifiPhy/SignalArrival",
         MakeCallback(&SpectrumRxTrace));
+
+    // Log packet drops
+    configPath = "/NodeList/*/DeviceList/*/$ns3::WifiNetDevice/Phys/*/$ns3::WifiPhy/"
+                 "PhyRxDrop";
+    Config::Connect(configPath, MakeCallback(&PhyDrop));
+
+    // Log packet reception
+    configPath = "/NodeList/*/DeviceList/*/$ns3::WifiNetDevice/Phys/*/$ns3::WifiPhy/"
+                 "PhyRxEnd";
+    Config::Connect(configPath, MakeCallback(&PhyEnd));
 
     Simulator::Schedule(Seconds(1.5), &CheckAssociation);
     Simulator::Schedule(Seconds(10), &RestartCalc);
@@ -3149,8 +3593,8 @@ main(int argc, char* argv[])
     //     for (auto it : node.second)
     //     {
     //         int wideChanCount = 0;
-    //         std::cout << "Received packets using a Channel width of: " << it.first << std::endl;
-    //         for (auto times : it.second)
+    //         std::cout << "Received packets using a Channel width of: " << it.first <<
+    //         std::endl; for (auto times : it.second)
     //         {
     //             // std::cout << "at T: " << times.GetSeconds() << std::endl;
     //             wideChanCount++;
@@ -3364,6 +3808,672 @@ main(int argc, char* argv[])
     // outFile3 << ccaSensitivity << "," << avgTxPower << std::endl;
     // outFile3.close();
 
+    // int interBssOverlaps = 0;
+    // int intraBssOverlaps = 0;
+    // int overlaps = 0;
+    // int singleRxs = 0;
+    // int totalDrops = 0;
+    // int totalSuccess = 0;
+    // int maxOverlappingTxs = 0;      // Most amount of transmissions that overlapped in time
+    // std::set<uint64_t> uniqueTxIds; // A set to store unique txId values
+    // bool overlapData = false;
+    // bool overlapManagement = false;
+
+    // for (auto it : allPackets)
+    // {
+    //     // std::cout << "Node: " << it.first << std::endl;
+    //     for (auto iter : it.second)
+    //     {
+    //         overlapData = false;
+    //         overlapManagement = false;
+    //         // if (iter.second.startTime.GetSeconds() >= 10 && iter.second.hdr.IsData())
+    //         // {
+    //         uniqueTxIds.insert(iter.second.txId);
+    //         int bss1 = bssNode[it.first];
+    //         std::cout << "\nReceived Tranmission: " << iter.second.rxId
+    //                   << " Sender: " << iter.second.senderNodeID
+    //                   << " Intended Receiver:" << iter.second.receiverNodeID
+    //                   << " Actual Recepient:" << iter.second.rxNodeID
+    //                   << " startTime:" << iter.second.startTime.GetSeconds()
+    //                   << " endTime:" << iter.second.endTime.GetSeconds()
+    //                   << " txPower:" << iter.second.txPower << " rssi:" << iter.second.rssi
+    //                   << std::endl;
+
+    //         // Check if there is overlap
+    //         if (iter.second.ifPackets.size() > 0)
+    //         {
+    //             std::cout << "Overlapped with received transmissions:" << std::endl;
+    //             overlaps++;
+    //             int max = 0;
+    //             for (auto iterB : iter.second.ifPackets)
+    //             {
+    //                 std::cout << iterB.rxId << std::endl;
+    //                 int bss2 = bssNode[iterB.senderNodeID];
+    //                 if (iterB.hdr.IsData())
+    //                 {
+    //                     overlapData = true;
+    //                 }
+    //                 else
+    //                 {
+    //                     overlapManagement = true;
+    //                 }
+    //                 if (bss1 != bss2)
+    //                 {
+    //                     interBssOverlaps++;
+    //                 }
+    //                 else
+    //                 {
+    //                     intraBssOverlaps++;
+    //                 }
+    //                 max++;
+    //             }
+    //             if (max > maxOverlappingTxs)
+    //             {
+    //                 maxOverlappingTxs = max;
+    //             }
+    //         }
+    //         else
+    //         {
+    //             singleRxs++;
+    //         }
+    //         if (iter.second.phyDropTime.GetSeconds() != 0)
+    //         {
+    //             if (iter.second.hdr.IsData())
+    //             {
+    //                 if (overlapManagement && !overlapData)
+    //                 {
+    //                     std::cout << "Data Frame Collided with Ack/Beacon" << std::endl;
+    //                 }
+    //                 else if (overlapData && !overlapManagement)
+    //                 {
+    //                     std::cout << "Data Frame overlapped with a data frame" << std::endl;
+    //                 }
+    //                 else if (overlapData && !overlapManagement)
+    //                 {
+    //                     std::cout << "Data Frame overlapped with Data and Beacon/Ack frame"
+    //                               << std::endl;
+    //                 }
+    //             }
+    //             else
+    //             {
+    //                 if (overlapManagement && !overlapData)
+    //                 {
+    //                     std::cout << "Beacon/Ack Collided with Ack/Beacon" << std::endl;
+    //                 }
+    //                 else if (overlapData && !overlapManagement)
+    //                 {
+    //                     std::cout << "Beacon/Ack overlapped with data frame" << std::endl;
+    //                 }
+    //                 else if (overlapData && !overlapManagement)
+    //                 {
+    //                     std::cout << "Beacon/Ack overlapped with Data and Beacon/Ack frame"
+    //                               << std::endl;
+    //                 }
+    //             }
+    //             std::cout << "And was Dropped due to " << iter.second.reason << " at "
+    //                       << iter.second.phyDropTime.GetSeconds() << std::endl;
+    //             totalDrops++;
+    //         }
+    //         else
+    //         {
+    //             if (iter.second.hdr.IsData())
+    //             {
+    //                 if (overlapManagement && !overlapData)
+    //                 {
+    //                     std::cout << "Data Frame overlapped with Ack/Beacon" << std::endl;
+    //                 }
+    //                 else if (overlapData && !overlapManagement)
+    //                 {
+    //                     std::cout << "Data Frame overlapped with a data frame" << std::endl;
+    //                 }
+    //                 else if (overlapData && !overlapManagement)
+    //                 {
+    //                     std::cout << "Data Frame overlapped with Data and Beacon/Ack frame"
+    //                               << std::endl;
+    //                 }
+    //             }
+    //             else
+    //             {
+    //                 if (overlapManagement && !overlapData)
+    //                 {
+    //                     std::cout << "Beacon/Ack overlapped with Ack/Beacon" << std::endl;
+    //                 }
+    //                 else if (overlapData && !overlapManagement)
+    //                 {
+    //                     std::cout << "Beacon/Ack overlapped with data frame" << std::endl;
+    //                 }
+    //                 else if (overlapData && !overlapManagement)
+    //                 {
+    //                     std::cout << "Beacon/Ack overlapped with Data and Beacon/Ack frame"
+    //                               << std::endl;
+    //                 }
+    //             }
+
+    //             std::cout << "And was Succesfully decoded" << std::endl;
+    //             totalSuccess++;
+    //         }
+    //     }
+    // }
+    // std::cout << "Total Tx: " << uniqueTxIds.size() << std::endl;
+    // std::cout << "Total Tx that Overlap: " << overlaps << std::endl;
+    // std::cout << "Total Transmissions Failed: " << totalDrops << std::endl;
+    // std::cout << "Total Receptions with no overlap: " << singleRxs << std::endl;
+    // std::cout << "Total Transmission Succeded: " << totalSuccess << std::endl;
+    // std::cout << "Largest amount of overlapping Txs at any time: " << maxOverlappingTxs + 1
+    //           << std::endl;
+    // std::cout << "Total Inter-BSS Overlapping Rx: " << interBssOverlaps << std::endl;
+    // std::cout << "Total Intra-BSS Overlapping Rx: " << intraBssOverlaps << std::endl;
+
+    // int interBssOverlaps = 0;
+    // int intraBssOverlaps = 0;
+    // int overlaps = 0;
+    // int singleRxs = 0;
+    // int totalDrops = 0;
+    // int totalSuccess = 0;
+    // int maxOverlappingTxs = 0;      // Most amount of transmissions that overlapped in time
+    // std::set<uint64_t> uniqueTxIds; // A set to store unique txId values
+
+    // for (auto it : allPackets)
+    // {
+    //     // std::cout << "Node: " << it.first << std::endl;
+    //     for (auto iter : it.second)
+    //     {
+    //         if (iter.second.startTime.GetSeconds() >= 10 && iter.second.hdr.IsData())
+    //         {
+    //             uniqueTxIds.insert(iter.second.txId);
+    //             int bss1 = bssNode[it.first];
+    //             if (iter.second.rxNodeID == 0 && iter.second.hdr.IsData())
+    //             {
+    //                 std::cout << "\nReceived Tranmission: " << iter.second.rxId
+    //                           << " Sender: " << iter.second.senderNodeID
+    //                           << " Intended Receiver:" << iter.second.receiverNodeID
+    //                           << " Actual Recepient:" << iter.second.rxNodeID
+    //                           << " startTime:" << iter.second.startTime.GetSeconds()
+    //                           << " endTime:" << iter.second.endTime.GetSeconds()
+    //                           << " txPower:" << iter.second.txPower << " rssi:" <<
+    //                           iter.second.rssi
+    //                           << std::endl;
+
+    //                 // Check if there is overlap
+    //                 if (iter.second.ifPackets.size() > 0)
+    //                 {
+    //                     std::cout << "Overlapped with received transmissions:" << std::endl;
+
+    //                     int max = 0;
+    //                     bool data = false;
+
+    //                     for (auto iterB : iter.second.ifPackets)
+    //                     {
+    //                         std::cout << iterB.rxId << std::endl;
+    //                         int bss2 = bssNode[iterB.senderNodeID];
+    //                         if (iterB.hdr.IsData())
+    //                         {
+    //                             data = true;
+    //                             intraBssOverlaps++; // This is where you need to add that
+    //                             logic
+    //                         }
+    //                         max++;
+    //                     }
+    //                     if (data)
+    //                     {
+    //                         overlaps++;
+    //                     }
+
+    //                     if (max > maxOverlappingTxs)
+    //                     {
+    //                         maxOverlappingTxs = max;
+    //                     }
+    //                 }
+    //                 else
+    //                 {
+    //                     singleRxs++;
+    //                 }
+    //                 // Check if they were dropped
+    //                 if (iter.second.phyDropTime.GetSeconds() != 0)
+    //                 {
+    //                     std::cout << "And was Dropped due to " << iter.second.reason << " at
+    //                     "
+    //                               << iter.second.phyDropTime.GetSeconds() << std::endl;
+    //                     totalDrops++;
+    //                 }
+    //                 else
+    //                 {
+    //                     std::cout << "And was Succesfully decoded" << std::endl;
+    //                     totalSuccess++;
+    //                 }
+    //             }
+    //         }
+    //     }
+    // }
+    // std::cout << "Total Tx: " << uniqueTxIds.size() << std::endl;
+    // std::cout << "Total Tx that Overlap: " << overlaps << std::endl;
+    // std::cout << "Total Transmissions Failed: " << totalDrops << std::endl;
+    // std::cout << "Total Receptions with no overlap: " << singleRxs << std::endl;
+    // std::cout << "Total Transmission Succeded: " << totalSuccess << std::endl;
+    // std::cout << "Largest amount of overlapping Txs at any time: " << maxOverlappingTxs + 1
+    //           << std::endl;
+    // std::cout << "Total Inter-BSS Overlapping Rx: " << interBssOverlaps << std::endl;
+    // std::cout << "Total Intra-BSS Overlapping Rx: " << intraBssOverlaps << std::endl;
+
+    // int interBssOverlaps = 0;
+    // int intraBssOverlaps = 0;
+    // int overlaps = 0;
+    // int singleRxs = 0;
+    // int totalDrops = 0;
+    // int totalSuccess = 0;
+    // int maxOverlappingTxs = 0;      // Most amount of transmissions that overlapped in time
+    // std::set<uint64_t> uniqueTxIds; // A set to store unique txId values
+    // bool markInter = false;
+    // bool markIntra = false;
+
+    // for (auto it : allPackets)
+    // {
+    //     // std::cout << "Node: " << it.first << std::endl;
+    //     markInter = false;
+    //     markIntra = false;
+    //     for (auto iter : it.second)
+    //     {
+    //         if (iter.second.startTime.GetSeconds() >= 10)
+    //         {
+    //             if (iter.second.hdr.IsData())
+    //             {
+    //                 uniqueTxIds.insert(iter.second.txId);
+    //                 int bss1 = bssNode[iter.second.rxNodeID];
+    //                 std::cout << "\nReceived Tranmission: " << iter.second.txId
+    //                           << " Sender: " << iter.second.senderNodeID
+    //                           << " Intended Receiver:" << iter.second.receiverNodeID
+    //                           << " Actual Recepient:" << iter.second.rxNodeID
+    //                           << " startTime:" << iter.second.startTime.GetSeconds()
+    //                           << " endTime:" << iter.second.endTime.GetSeconds()
+    //                           << " txPower:" << iter.second.txPower << " rssi:" <<
+    //                           iter.second.rssi
+    //                           << std::endl;
+    //                 std::cout << "Overlapped with transmissions:" << std::endl;
+
+    //                 // Check if there is overlap
+    //                 if (iter.second.ifPacketIds.size() > 0)
+    //                 {
+    //                     overlaps++;
+    //                     int max = 0;
+    //                     for (auto iterB : iter.second.ifPacketIds)
+    //                     {
+    //                         if (uniqueIdToPacket[iterB].hdr.IsData())
+    //                         {
+    //                             std::cout << iterB << std::endl;
+    //                             int bss2 = bssNode[uniqueIdToPacket[iterB].senderNodeID];
+    //                             if (bss1 != bss2)
+    //                             {
+    //                                 markInter = true;
+    //                             }
+    //                             else
+    //                             {
+    //                                 markIntra = true;
+    //                             }
+    //                             max++;
+    //                         }
+    //                     }
+    //                     if (max > maxOverlappingTxs)
+    //                     {
+    //                         maxOverlappingTxs = max;
+    //                     }
+    //                 }
+    //                 else
+    //                 {
+    //                     singleRxs++;
+    //                 }
+    //                 if (iter.second.phyDropTime.GetSeconds() != 0)
+    //                 {
+    //                     std::cout << "And was Dropped due to " << iter.second.reason << " at
+    //                     "
+    //                               << iter.second.phyDropTime.GetSeconds() << std::endl;
+    //                     totalDrops++;
+    //                 }
+    //                 else
+    //                 {
+    //                     std::cout << "And was Succesfully decoded" << std::endl;
+    //                     totalSuccess++;
+    //                 }
+    //                 if (markInter)
+    //                 {
+    //                     interBssOverlaps++;
+    //                 }
+    //                 else if (markIntra)
+    //                 {
+    //                     intraBssOverlaps++;
+    //                 }
+    //             }
+    //         }
+    //     }
+    // }
+    // std::cout << "Total Tx: " << uniqueTxIds.size() << std::endl;
+    // std::cout << "Total Tx that Overlap: " << overlaps << std::endl;
+    // std::cout << "Total Transmissions Failed: " << totalDrops << std::endl;
+    // std::cout << "Total Receptions with no overlap: " << singleRxs << std::endl;
+    // std::cout << "Total Transmission Succeded: " << totalSuccess << std::endl;
+    // std::cout << "Largest amount of overlapping Txs at any time: " << maxOverlappingTxs + 1
+    //           << std::endl;
+    // std::cout << "Total Inter-BSS Overlapping Rx: " << interBssOverlaps << std::endl;
+    // std::cout << "Total Intra-BSS Overlapping Rx: " << intraBssOverlaps << std::endl;
+
+    // for (auto it : allPackets)
+    // {
+    //     std::cout << "Node: " << it.first << std::endl;
+    //     for (auto iter : it.second)
+    //     {
+    //         std::cout << "\nReceived Tranmission: " << iter.second.txId
+    //                   << " Sender: " << iter.second.senderNodeID
+    //                   << " Intended Receiver:" << iter.second.receiverNodeID
+    //                   << " Actual Recepient:" << iter.second.rxNodeID
+    //                   << " startTime:" << iter.second.startTime.GetSeconds()
+    //                   << " endTime:" << iter.second.endTime.GetSeconds()
+    //                   << " txPower:" << iter.second.txPower << " rssi:" << iter.second.rssi
+    //                   << std::endl;
+    //         if (iter.second.ifPacketIds.size() > 0)
+    //         {
+    //             std::cout << "Overlapped with transmissions:" << std::endl;
+    //             for (auto iterB : iter.second.ifPacketIds)
+    //             {
+    //                 std::cout << iterB << std::endl;
+    //             }
+    //         }
+    //         if (iter.second.phyDropTime.GetSeconds() != 0)
+    //         {
+    //             std::cout << "And was Dropped due to " << iter.second.reason << " at "
+    //                       << iter.second.phyDropTime.GetSeconds() << std::endl;
+    //         }
+    //         else
+    //         {
+    //             std::cout << "And was Succesfully decoded" << std::endl;
+    //         }
+    //     }
+    // }
+    // for (auto it : allPackets)
+    // {
+    // std::cout << "\nUnique Transmission ID: " << it.second.txId
+    //           << " Sender: " << it.second.senderNodeID
+    //           << " Intended Receiver:" << it.second.receiverNodeID
+    //           << " Actual Recepient:" << it.second.rxNodeID
+    //           << " startTime:" << it.second.startTime.GetSeconds()
+    //           << " endTime:" << it.second.endTime.GetSeconds()
+    //           << " txPower:" << it.second.txPower << " rssi:" << it.second.rssi <<
+    //           std::endl;
+    // if (it.second.ifPacketIds.size() > 0)
+    // {
+    //     std::cout << "Overlapped with transmissions:" << std::endl;
+    //     for (auto it : it.second.ifPacketIds)
+    //     {
+    //         std::cout << it << std::endl;
+    //     }
+    // }
+    // if (it.second.phyDropTime.GetSeconds() != 0)
+    // {
+    //     std::cout << "And was Dropped due to " << it.second.reason << " at "
+    //               << it.second.phyDropTime.GetSeconds() << std::endl;
+    // }
+    // else
+    // {
+    //     std::cout << "And was Succesfully decoded" << std::endl;
+    // }
+    // }
+
+    // for (auto it : allPackets)
+    // {
+    //     // std::cout << "Node: " << it.first << std::endl;
+    //     for (auto iter : it.second)
+    //     {
+    //         std::cout << "\nReceived Tranmission: " << iter.second.rxId
+    //                   << " Sender: " << iter.second.senderNodeID
+    //                   << " Intended Receiver:" << iter.second.receiverNodeID
+    //                   << " Actual Recepient:" << iter.second.rxNodeID
+    //                   << " startTime:" << iter.second.startTime.GetSeconds()
+    //                   << " endTime:" << iter.second.endTime.GetSeconds()
+    //                   << " txPower:" << iter.second.txPower << " rssi:" << iter.second.rssi
+    //                   << std::endl;
+
+    //         // Check if there is overlap
+    //         if (iter.second.ifPacketIds.size() > 0)
+    //         {
+    //             std::cout << "Overlapped with received transmissions:" << std::endl;
+    //             for (auto iterB : iter.second.ifPacketIds)
+    //             {
+    //                 std::cout << iterB << std::endl;
+    //             }
+    //         }
+    //         else
+    //         {
+    //             std::cout << "Did not overlap with any frame:" << std::endl;
+    //         }
+    //         if (iter.second.phyDropTime.GetSeconds() != 0)
+    //         {
+    //             std::cout << "And was Dropped due to " << iter.second.reason << " at "
+    //                       << iter.second.phyDropTime.GetSeconds() << std::endl;
+    //         }
+    //         else
+    //         {
+    //             std::cout << "And was Succesfully decoded" << std::endl;
+    //         }
+    //     }
+    // }
+
+    int interBssOverlaps = 0;
+    int intraBssOverlaps = 0;
+    int overlaps = 0;
+    int singleRxs = 0;
+    int totalReceptions = 0;
+    int totalDrops = 0;
+    int totalSuccess = 0;
+    int maxOverlappingTxs = 0;
+    std::map<std::string, std::map<std::string, int>> overlapCount;
+
+    int preambleCollisions = 0;
+    int payloadCollisions = 0;
+    int unknownCollisions = 0;
+
+    std::set<uint64_t> uniqueTxIds;
+    std::ofstream outFiles;
+    outFiles.open("test-plot.csv", std::ofstream::out | std::ofstream::trunc);
+    outFiles << "Source Node,PacketId,DropReason,Start Time,End Time,RSSI" << std::endl;
+
+    // Print for plotting
+    for (const auto& nodePackets : allNodesPackets)
+    {
+        int nodeId = nodePackets.first;
+
+        for (const AirPacket& packet : nodePackets.second)
+        {
+            if (packet.rxNodeID == packet.receiverNodeID || packet.receiverNodeID == 99999)
+            {
+                if (packet.phyDropTime.GetSeconds() != 0)
+                {
+                    outFiles << packet.senderNodeID << "," << packet.txId << "," << packet.reason
+                             << "," << packet.startTime.GetMicroSeconds() << ","
+                             << packet.endTime.GetMicroSeconds() << "," << packet.rssi
+                             << std ::endl;
+                }
+                else
+                {
+                    outFiles << packet.senderNodeID << "," << packet.txId << ",Success,"
+                             << packet.startTime.GetMicroSeconds() << ","
+                             << packet.endTime.GetMicroSeconds() << "," << packet.rssi
+                             << std ::endl;
+                }
+            }
+        }
+    }
+    outFiles.close();
+
+    for (const auto& nodePackets : allNodesPackets)
+    {
+        int nodeId = nodePackets.first;
+
+        for (const AirPacket& packet : nodePackets.second)
+        {
+            if (packet.startTime.GetSeconds() > 10 && packet.hdr.IsData() &&
+                (packet.rxNodeID == packet.receiverNodeID || packet.receiverNodeID == 99999))
+            {
+                // Unique txId
+                uniqueTxIds.insert(packet.txId);
+                totalReceptions++;
+                int bss1 = bssNode[packet.rxNodeID];
+
+                // Check if the packet had overlaps
+                if (!packet.ifPackets.empty())
+                {
+                    overlaps++;
+
+                    int numOverlappingTxs = packet.ifPackets.size();
+                    if (numOverlappingTxs > maxOverlappingTxs)
+                    {
+                        maxOverlappingTxs = numOverlappingTxs;
+                    }
+
+                    // Check if overlaps are inter-BSS or intra-BSS
+                    for (const AirPacket& overlapPackets : packet.ifPackets)
+                    {
+                        AirPacket overlapPacket = uniqueIdToPacket[overlapPackets.rxId];
+
+                        // May be larger than receptions because if overlpas with more than 1
+                        // then it adds additional counts
+                        overlapCount[packet.hdr.GetTypeString()]
+                                    [overlapPacket.hdr.GetTypeString()]++;
+                    }
+                }
+                else
+                {
+                    singleRxs++;
+                }
+
+                // Check if the packet was dropped or successfully received
+                if (packet.phyDropTime.GetSeconds() != 0)
+                {
+                    totalDrops++;
+                    // Check if collisions happened during the preamble (preamble detection
+                    // failures)
+                    if (packet.reason == WifiPhyRxfailureReason(PREAMBLE_DETECT_FAILURE) ||
+                        packet.reason == WifiPhyRxfailureReason(BUSY_DECODING_PREAMBLE) ||
+                        packet.reason == WifiPhyRxfailureReason(TXING) ||
+                        packet.reason == WifiPhyRxfailureReason(L_SIG_FAILURE) ||
+                        packet.reason == WifiPhyRxfailureReason(HT_SIG_FAILURE) ||
+                        packet.reason == WifiPhyRxfailureReason(SIG_A_FAILURE) ||
+                        packet.reason == WifiPhyRxfailureReason(SIG_B_FAILURE) ||
+                        packet.reason == WifiPhyRxfailureReason(EHT_SIG_FAILURE))
+                    {
+                        preambleCollisions++;
+                    }
+                    // Check if collisions happened during payload (RXING)
+                    else if (packet.reason == WifiPhyRxfailureReason::RXING)
+                    {
+                        payloadCollisions++;
+                    }
+                    else
+                    {
+                        unknownCollisions++;
+                    }
+                }
+                else
+                {
+                    totalSuccess++;
+                    // Check if a succesfull transmission had any overlaps
+                    if (!packet.ifPackets.empty())
+                    {
+                        std::cout << "\nSuccesfully Received Overlapping Tranmission: "
+                                  << packet.txId << " Sender: " << packet.senderNodeID
+                                  << " Intended Receiver: " << packet.receiverNodeID
+                                  << " Actual Recepient: " << packet.rxNodeID
+                                  << " startTime: " << packet.startTime.GetMicroSeconds()
+                                  << " endTime: " << packet.endTime.GetMicroSeconds()
+                                  << " txPower: " << packet.txPower << " rssi:" << packet.rssi
+                                  << " Type: " << packet.hdr.GetTypeString() << std::endl;
+                        // Check if overlaps are inter-BSS or intra-BSS
+                        for (const AirPacket& overlapPackets : packet.ifPackets)
+                        {
+                            AirPacket overlapPacket = uniqueIdToPacket[overlapPackets.rxId];
+
+                            if (!overlapPacket.transmission)
+                            {
+                                if (overlapPacket.phyDropTime.GetSeconds() != 0)
+                                {
+                                    std::cout
+                                        << "Overlapped with Failed Tranmission: "
+                                        << overlapPacket.txId
+                                        << " Sender: " << overlapPacket.senderNodeID
+                                        << " Intended Receiver: " << overlapPacket.receiverNodeID
+                                        << " Actual Recepient: " << overlapPacket.rxNodeID
+                                        << " startTime: "
+                                        << overlapPacket.startTime.GetMicroSeconds()
+                                        << " endTime: " << overlapPacket.endTime.GetMicroSeconds()
+                                        << " txPower: " << overlapPacket.txPower
+                                        << " rssi: " << overlapPacket.rssi
+                                        << " Type: " << overlapPacket.hdr.GetTypeString()
+                                        << " Reason: " << overlapPacket.reason << " Delta: "
+                                        << (packet.startTime - overlapPacket.startTime)
+                                               .GetMicroSeconds()
+                                        << std::endl;
+                                }
+                                else
+                                {
+                                    std::cout
+                                        << "Overlapped with Succesfull Tranmission: "
+                                        << overlapPacket.txId
+                                        << " Sender: " << overlapPacket.senderNodeID
+                                        << " Intended Receiver: " << overlapPacket.receiverNodeID
+                                        << " Actual Recepient: " << overlapPacket.rxNodeID
+                                        << " startTime: "
+                                        << overlapPacket.startTime.GetMicroSeconds()
+                                        << " endTime: " << overlapPacket.endTime.GetMicroSeconds()
+                                        << " txPower: " << overlapPacket.txPower
+                                        << " rssi: " << overlapPacket.rssi
+                                        << " Type: " << overlapPacket.hdr.GetTypeString()
+                                        << " Delta: "
+                                        << (packet.startTime - overlapPacket.startTime)
+                                               .GetMicroSeconds()
+                                        << std::endl;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            if (packet.startTime.GetSeconds() > 10 && packet.hdr.IsData())
+            {
+                int bss1 = bssNode[packet.rxNodeID];
+                int bss2 = bssNode[packet.senderNodeID];
+
+                if (bss1 != bss2)
+                {
+                    interBssOverlaps++;
+                }
+                else
+                {
+                    intraBssOverlaps++;
+                }
+            }
+        }
+    }
+
+    // Print the calculated statistics
+    std::cout << "\nTotal Transmissions: " << uniqueTxIds.size() << std::endl;
+    std::cout << "Total Receptions at Intended Receiver: " << totalReceptions << std::endl;
+    std::cout << "Total Overlapping Receptions: " << overlaps << std::endl;
+    std::cout << "Total Failed Receptions: " << totalDrops << std::endl;
+    std::cout << "Total Non-Overlapping Reception: " << singleRxs << std::endl;
+    std::cout << "Total Successful Receptionss: " << totalSuccess << std::endl;
+    std::cout << "Max amount of Simultaneous Transmissions: " << maxOverlappingTxs + 1 << std::endl;
+    std::cout << "Total Inter-BSS Overlapping Rx: " << interBssOverlaps << std::endl;
+    std::cout << "Total Intra-BSS Overlapping Rx: " << intraBssOverlaps << std::endl;
+    std::cout << "Total Preamble Collisions: " << preambleCollisions << std::endl;
+    std::cout << "Total Payload Collisions: " << payloadCollisions << std::endl;
+    // std::cout << "Total Unknown Collisions: " << unknownCollisions << std::endl;
+
+    // for (auto it : overlapCount)
+    // {
+    //     for (auto it2 : it.second)
+    //     {
+    //         std::cout << "Count of times a " << it.first << " frame overlapped in time with a
+    //         "
+    //                   << it2.first << ": " << it2.second << std::endl;
+    //     }
+    // }
     Simulator::Destroy();
     return 0;
 }

@@ -1884,6 +1884,7 @@ WifiPhy::StartReceivePreamble(Ptr<const WifiPpdu> ppdu,
     NS_LOG_FUNCTION(this << ppdu << rxDuration);
     WifiModulationClass modulation = ppdu->GetModulation();
     NS_ASSERT(m_maxModClassSupported != WIFI_MOD_CLASS_UNKNOWN);
+    NotifyRxBegin(GetAddressedPsduInPpdu(ppdu), rxPowersW);
     if (auto it = m_phyEntities.find(modulation);
         it != m_phyEntities.end() && modulation <= m_maxModClassSupported)
     {
