@@ -312,6 +312,12 @@ WifiPhy::GetTypeId()
                             "by the device",
                             MakeTraceSourceAccessor(&WifiPhy::m_phyRxBeginTrace),
                             "ns3::WifiPhy::PhyRxBeginTracedCallback")
+            .AddTraceSource("PhyRxBegin2",
+                            "Trace source indicating a packet "
+                            "has begun being received from the channel medium "
+                            "by the device",
+                            MakeTraceSourceAccessor(&WifiPhy::m_phyRxBegin2Trace),
+                            "ns3::WifiPhy::PhyRxBeginTracedCallback")
             .AddTraceSource("PhyRxPayloadBegin",
                             "Trace source indicating the reception of the "
                             "payload of a PPDU has begun",
@@ -1596,6 +1602,18 @@ WifiPhy::NotifyRxBegin(Ptr<const WifiPsdu> psdu, const RxPowerWattPerChannelBand
         for (auto& mpdu : *PeekPointer(psdu))
         {
             m_phyRxBeginTrace(mpdu->GetProtocolDataUnit(), rxPowersW);
+        }
+    }
+}
+
+void
+WifiPhy::NotifyRxBegin2(Ptr<const WifiPsdu> psdu, const RxPowerWattPerChannelBand& rxPowersW)
+{
+    if (psdu && !m_phyRxBegin2Trace.IsEmpty())
+    {
+        for (auto& mpdu : *PeekPointer(psdu))
+        {
+            m_phyRxBegin2Trace(mpdu->GetProtocolDataUnit(), rxPowersW);
         }
     }
 }

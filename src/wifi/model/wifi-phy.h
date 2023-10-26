@@ -585,6 +585,15 @@ class WifiPhy : public Object
      * \param rxPowersW the receive power per channel band in Watts
      */
     void NotifyRxBegin(Ptr<const WifiPsdu> psdu, const RxPowerWattPerChannelBand& rxPowersW);
+
+    /**
+     * Public method used to fire a PhyRxBegin trace.
+     * Implemented for encapsulation purposes.
+     *
+     * \param psdu the PSDU being transmitted
+     * \param rxPowersW the receive power per channel band in Watts
+     */
+    void NotifyRxBegin2(Ptr<const WifiPsdu> psdu, const RxPowerWattPerChannelBand& rxPowersW);
     /**
      * Public method used to fire a PhyRxEnd trace.
      * Implemented for encapsulation purposes.
@@ -1409,6 +1418,14 @@ class WifiPhy : public Object
      * \see class CallBackTraceSource
      */
     TracedCallback<Ptr<const Packet>, RxPowerWattPerChannelBand> m_phyRxBeginTrace;
+
+    /**
+     * The trace source fired when a packet begins the reception process from
+     * the medium.
+     *
+     * \see class CallBackTraceSource
+     */
+    TracedCallback<Ptr<const Packet>, RxPowerWattPerChannelBand> m_phyRxBegin2Trace;
 
     /**
      * The trace source fired when the reception of the PHY payload (PSDU) begins.
