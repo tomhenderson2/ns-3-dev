@@ -672,6 +672,15 @@ std::map<uint64_t, AirPacket> nodeCurrentTx;
 void
 EndTx(int txNode)
 {
+    AirPacket txPacket = nodeCurrentTx[txNode];
+
+    for (auto it : nodeRxPackets[txNode])
+    {
+        if (nodeTransmitting[txNode])
+        {
+            overlapRxPackets[it.rxId].push_back(txPacket);
+        }
+    }
     nodeTransmitting[txNode] = false;
 }
 
@@ -814,6 +823,8 @@ void
 PhyRxEnd(uint32_t nodeId, uint64_t rxId, int PID)
 {
     AirPacket rPacket = uniqueIdToPacket[rxId];
+    AirPacket txPacket = nodeCurrentTx[nodeId];
+
     // std::cout << "Phy Rx End " << PID << " at T= " << Simulator::Now().GetMicroSeconds()
     //           << std::endl;
     // std::cout << "rPacket " << rPacket.rxId << std::endl;
@@ -825,6 +836,10 @@ PhyRxEnd(uint32_t nodeId, uint64_t rxId, int PID)
             {
                 overlapRxPackets[it.rxId].push_back(iter);
             }
+        }
+        if (nodeTransmitting[nodeId])
+        {
+            overlapRxPackets[it.rxId].push_back(txPacket);
         }
     }
 
@@ -838,14 +853,16 @@ PhyRxEnd(uint32_t nodeId, uint64_t rxId, int PID)
             overlapRxPackets[it.rxId].end());
     }
 
-    for (auto it : overlapRxPackets[rxId])
+    for (auto it : overlapRxPackets[rPacket.rxId])
     {
-        if (rPacket.rxNodeID == it.rxNodeID)
-        {
-            rPacket.ifPackets.push_back(it);
-        }
+        rPacket.ifPackets.push_back(it);
     }
     uniqueIdToPacket[rPacket.rxId] = rPacket;
+    if (rPacket.rxId == 18012307002)
+    {
+        std::cout << "4OverlapRx Size: " << overlapRxPackets[rPacket.rxId].size() << std::endl;
+        std::cout << "4 ifPackets Size: " << rPacket.ifPackets.size() << std::endl;
+    }
 
     nodeRxPackets[nodeId].erase(
         std::remove(nodeRxPackets[nodeId].begin(), nodeRxPackets[nodeId].end(), rPacket),
@@ -876,10 +893,6 @@ PhyRxTrace(std::string context, Ptr<const Packet> p, RxPowerWattPerChannelBand p
 
     rPacket.rxId = tagGenerator.generateUniqueTag(p->GetUid());
     // std::cout << "rPacket " << rPacket.rxId << std::endl;
-    if (rPacket.rxId == 3485145175)
-    {
-        std::cout << "Receive druplicate rxID at: " << Simulator::Now().GetSeconds() << std::endl;
-    }
 
     rPacket.rxNodeID = ContextToNodeId(context);
     for (auto it : power)
@@ -895,6 +908,15 @@ PhyRxTrace(std::string context, Ptr<const Packet> p, RxPowerWattPerChannelBand p
 
     nodeRxPackets[rPacket.rxNodeID].push_back(rPacket);
     AirPacket txPacket = nodeCurrentTx[ContextToNodeId(context)];
+    if (rPacket.rxId == 18012307002)
+    {
+        std::cout << "Is node TXINGNOW: " << nodeTransmitting[ContextToNodeId(context)]
+                  << std::endl;
+    }
+    if (rPacket.rxId == 18012307002)
+    {
+        std::cout << "1OverlapRx Size: " << overlapRxPackets[rPacket.rxId].size() << std::endl;
+    }
 
     for (auto it : nodeRxPackets[rPacket.rxNodeID])
     {
@@ -905,12 +927,15 @@ PhyRxTrace(std::string context, Ptr<const Packet> p, RxPowerWattPerChannelBand p
                 overlapRxPackets[it.rxId].push_back(iter);
             }
         }
-        if (nodeTransmitting[rPacket.rxNodeID])
+        if (nodeTransmitting[ContextToNodeId(context)])
         {
             overlapRxPackets[it.rxId].push_back(txPacket);
         }
     }
-
+    if (rPacket.rxId == 18012307002)
+    {
+        std::cout << "2OverlapRx Size: " << overlapRxPackets[rPacket.rxId].size() << std::endl;
+    }
     for (auto it : nodeRxPackets[rPacket.rxNodeID])
     {
         // First, sort the vector to bring duplicates together
@@ -919,6 +944,10 @@ PhyRxTrace(std::string context, Ptr<const Packet> p, RxPowerWattPerChannelBand p
         overlapRxPackets[it.rxId].erase(
             std::unique(overlapRxPackets[it.rxId].begin(), overlapRxPackets[it.rxId].end()),
             overlapRxPackets[it.rxId].end());
+    }
+    if (rPacket.rxId == 18012307002)
+    {
+        std::cout << "3OverlapRx Size: " << overlapRxPackets[rPacket.rxId].size() << std::endl;
     }
     Simulator::Schedule(rPacket.duration,
                         &PhyRxEnd,
@@ -2584,6 +2613,7 @@ main(int argc, char* argv[])
                     {
                         nonOverlapTypeFailCount["PayloadDecodeError"]++;
                         totalDrops++;
+                        singleFails++;
                     }
                     else if (packet.phyDropTime.GetSeconds() != 0 && !packet.payloadDrop)
                     {
@@ -2615,8 +2645,19 @@ main(int argc, char* argv[])
                         else if (packet.reason == WifiPhyRxfailureReason::RECEPTION_ABORTED_BY_TX)
                         {
                             nonOverlapTypeFailCount["ReceptionAbortedByTx"]++;
+                            std::cout
+                                << "\nMarked Reception as single while Reception Aborted By Tx: "
+                                << packet.txId << " RxId: " << packet.rxId
+                                << " Sender: " << packet.senderNodeID
+                                << " Intended Receiver: " << packet.receiverNodeID
+                                << " Actual Recepient: " << packet.rxNodeID
+                                << " startTime: " << packet.startTime.GetMicroSeconds()
+                                << " endTime: " << packet.endTime.GetMicroSeconds()
+                                << " txPower: " << packet.txPower << " rssi:" << packet.rssi
+                                << " Type: " << packet.hdr.GetTypeString() << std::endl;
                         }
                         totalDrops++;
+                        singleFails++;
                     }
                     else
                     {
