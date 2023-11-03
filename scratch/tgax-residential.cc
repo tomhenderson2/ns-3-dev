@@ -858,21 +858,21 @@ PhyRxEnd(uint32_t nodeId, uint64_t rxId, int PID)
         rPacket.ifPackets.push_back(it);
     }
     uniqueIdToPacket[rPacket.rxId] = rPacket;
-    if (rPacket.rxId == 18012307002)
-    {
-        std::cout << "4OverlapRx Size: " << overlapRxPackets[rPacket.rxId].size() << std::endl;
-        std::cout << "4 ifPackets Size: " << rPacket.ifPackets.size() << std::endl;
-    }
+    // if (rPacket.rxId == 18012307002)
+    // {
+    //     std::cout << "4OverlapRx Size: " << overlapRxPackets[rPacket.rxId].size() << std::endl;
+    //     std::cout << "4 ifPackets Size: " << rPacket.ifPackets.size() << std::endl;
+    // }
 
     nodeRxPackets[nodeId].erase(
         std::remove(nodeRxPackets[nodeId].begin(), nodeRxPackets[nodeId].end(), rPacket),
         nodeRxPackets[nodeId].end());
     nodeLastRxEndPacket[nodeId] = rPacket;
-    if (rPacket.rxId == 3485145175)
-    {
-        std::cout << "Adding possibly wrong packet at: " << Simulator::Now().GetSeconds()
-                  << std::endl;
-    }
+    // if (rPacket.rxId == 3485145175)
+    // {
+    //     std::cout << "Adding possibly wrong packet at: " << Simulator::Now().GetSeconds()
+    //               << std::endl;
+    // }
     allNodesPackets[rPacket.rxNodeID].push_back(rPacket.rxId);
 }
 
@@ -908,15 +908,15 @@ PhyRxTrace(std::string context, Ptr<const Packet> p, RxPowerWattPerChannelBand p
 
     nodeRxPackets[rPacket.rxNodeID].push_back(rPacket);
     AirPacket txPacket = nodeCurrentTx[ContextToNodeId(context)];
-    if (rPacket.rxId == 18012307002)
-    {
-        std::cout << "Is node TXINGNOW: " << nodeTransmitting[ContextToNodeId(context)]
-                  << std::endl;
-    }
-    if (rPacket.rxId == 18012307002)
-    {
-        std::cout << "1OverlapRx Size: " << overlapRxPackets[rPacket.rxId].size() << std::endl;
-    }
+    // if (rPacket.rxId == 18012307002)
+    // {
+    //     std::cout << "Is node TXINGNOW: " << nodeTransmitting[ContextToNodeId(context)]
+    //               << std::endl;
+    // }
+    // if (rPacket.rxId == 18012307002)
+    // {
+    //     std::cout << "1OverlapRx Size: " << overlapRxPackets[rPacket.rxId].size() << std::endl;
+    // }
 
     for (auto it : nodeRxPackets[rPacket.rxNodeID])
     {
@@ -932,10 +932,10 @@ PhyRxTrace(std::string context, Ptr<const Packet> p, RxPowerWattPerChannelBand p
             overlapRxPackets[it.rxId].push_back(txPacket);
         }
     }
-    if (rPacket.rxId == 18012307002)
-    {
-        std::cout << "2OverlapRx Size: " << overlapRxPackets[rPacket.rxId].size() << std::endl;
-    }
+    // if (rPacket.rxId == 18012307002)
+    // {
+    //     std::cout << "2OverlapRx Size: " << overlapRxPackets[rPacket.rxId].size() << std::endl;
+    // }
     for (auto it : nodeRxPackets[rPacket.rxNodeID])
     {
         // First, sort the vector to bring duplicates together
@@ -945,10 +945,10 @@ PhyRxTrace(std::string context, Ptr<const Packet> p, RxPowerWattPerChannelBand p
             std::unique(overlapRxPackets[it.rxId].begin(), overlapRxPackets[it.rxId].end()),
             overlapRxPackets[it.rxId].end());
     }
-    if (rPacket.rxId == 18012307002)
-    {
-        std::cout << "3OverlapRx Size: " << overlapRxPackets[rPacket.rxId].size() << std::endl;
-    }
+    // if (rPacket.rxId == 18012307002)
+    // {
+    //     std::cout << "3OverlapRx Size: " << overlapRxPackets[rPacket.rxId].size() << std::endl;
+    // }
     Simulator::Schedule(rPacket.duration,
                         &PhyRxEnd,
                         ContextToNodeId(context),
@@ -1456,6 +1456,24 @@ generateRandomPointInCircle(double radius, Point origin)
     result.y = origin.y + randomRadius * sin(randomAngleInRadians);
 
     return result;
+}
+
+int
+overlapTime(Time start1, Time end1, Time start2, Time end2)
+{
+    // Calculate the maximum of the start times and the minimum of the end times
+    int overlapStartTime = std::max(start1.GetMicroSeconds(), start2.GetMicroSeconds());
+    int overlapEndTime = std::min(end1.GetMicroSeconds(), end2.GetMicroSeconds());
+
+    // Check for overlap by comparing start and end times
+    if (overlapEndTime > overlapStartTime)
+    {
+        return overlapEndTime - overlapStartTime; // Calculate and return the overlap time
+    }
+    else
+    {
+        return 0; // Return 0 if there's no overlap
+    }
 }
 
 int
@@ -2524,12 +2542,14 @@ main(int argc, char* argv[])
     PrintPythonPlotCSV("box.csv");
 
     // Total Count
-    std::map<std::string, int> overlapTypeCount;
+    std::map<std::string, int> overlapTypeCount; // Data on Data, Data on other, Data on Both
     std::map<std::string, int> overlapTypeSuccessCount;
     std::map<std::string, int> overlapTypeFailCount;
-    std::map<std::string, int> nonOverlapTypeFailCount;
 
     std::map<std::string, int> dropCount;
+    std::map<std::string, int> nonOverlapTypeFailCount;
+    std::map<std::string, int> dropOtherCount;
+    std::map<std::string, int> dropBothCount;
 
     int singleRxs = 0;
     int singleSuccess = 0;
@@ -2557,10 +2577,17 @@ main(int argc, char* argv[])
             AirPacket packet = uniqueIdToPacket[packetIds];
             if (packet.rxNodeID == packet.receiverNodeID || packet.receiverNodeID == 99999)
             {
-                if (packet.phyDropTime.GetSeconds() != 0)
+                if (packet.phyDropTime.GetSeconds() != 0 && !packet.payloadDrop)
                 {
                     outFiles << packet.senderNodeID << "," << packet.txId << "," << packet.reason
                              << "," << packet.startTime.GetMicroSeconds() << ","
+                             << packet.endTime.GetMicroSeconds() << "," << packet.rssi
+                             << std ::endl;
+                }
+                else if (packet.phyDropTime.GetSeconds() == 0 && packet.payloadDrop)
+                {
+                    outFiles << packet.senderNodeID << "," << packet.txId << ",PayloadDecodeError,"
+                             << packet.startTime.GetMicroSeconds() << ","
                              << packet.endTime.GetMicroSeconds() << "," << packet.rssi
                              << std ::endl;
                 }
@@ -2645,16 +2672,6 @@ main(int argc, char* argv[])
                         else if (packet.reason == WifiPhyRxfailureReason::RECEPTION_ABORTED_BY_TX)
                         {
                             nonOverlapTypeFailCount["ReceptionAbortedByTx"]++;
-                            std::cout
-                                << "\nMarked Reception as single while Reception Aborted By Tx: "
-                                << packet.txId << " RxId: " << packet.rxId
-                                << " Sender: " << packet.senderNodeID
-                                << " Intended Receiver: " << packet.receiverNodeID
-                                << " Actual Recepient: " << packet.rxNodeID
-                                << " startTime: " << packet.startTime.GetMicroSeconds()
-                                << " endTime: " << packet.endTime.GetMicroSeconds()
-                                << " txPower: " << packet.txPower << " rssi:" << packet.rssi
-                                << " Type: " << packet.hdr.GetTypeString() << std::endl;
                         }
                         totalDrops++;
                         singleFails++;
@@ -2740,9 +2757,11 @@ main(int argc, char* argv[])
                                         << " rssi: " << overlapPacket.rssi
                                         << " Type: " << overlapPacket.hdr.GetTypeString()
                                         << " Reason: Payload Decode Error"
-                                        << " Delta: "
-                                        << (packet.startTime - overlapPacket.startTime)
-                                               .GetMicroSeconds()
+                                        << " MicroSeconds Overlapped: "
+                                        << overlapTime(packet.startTime,
+                                                       packet.endTime,
+                                                       overlapPacket.startTime,
+                                                       overlapPacket.endTime)
                                         << std::endl;
                                 }
                                 else
@@ -2759,9 +2778,12 @@ main(int argc, char* argv[])
                                         << " txPower: " << overlapPacket.txPower
                                         << " rssi: " << overlapPacket.rssi
                                         << " Type: " << overlapPacket.hdr.GetTypeString()
-                                        << " Reason: " << overlapPacket.reason << " Delta: "
-                                        << (packet.startTime - overlapPacket.startTime)
-                                               .GetMicroSeconds()
+                                        << " Reason: " << overlapPacket.reason
+                                        << " MicroSeconds Overlapped: "
+                                        << overlapTime(packet.startTime,
+                                                       packet.endTime,
+                                                       overlapPacket.startTime,
+                                                       overlapPacket.endTime)
                                         << std::endl;
                                 }
                             }
@@ -2780,9 +2802,12 @@ main(int argc, char* argv[])
                                     << " endTime: " << overlapPacket.endTime.GetMicroSeconds()
                                     << " txPower: " << overlapPacket.txPower
                                     << " rssi: " << overlapPacket.rssi
-                                    << " Type: " << overlapPacket.hdr.GetTypeString() << " Delta: "
-                                    << (packet.startTime - overlapPacket.startTime)
-                                           .GetMicroSeconds()
+                                    << " Type: " << overlapPacket.hdr.GetTypeString()
+                                    << " MicroSeconds Overlapped: "
+                                    << overlapTime(packet.startTime,
+                                                   packet.endTime,
+                                                   overlapPacket.startTime,
+                                                   overlapPacket.endTime)
                                     << std::endl;
                             }
                         }
@@ -2804,66 +2829,136 @@ main(int argc, char* argv[])
                     else if (packet.payloadDrop && packet.phyDropTime.GetSeconds() == 0)
                     {
                         // Packet error because payload not enough SNR
-                        dropCount["PayloadDecodeError"]++;
-                        if (overlapData && !overlapOther)
-                        {
-                            overlapTypeFailCount["data"]++;
-                        }
-                        if (!overlapData && overlapOther)
-                        {
-                            overlapTypeFailCount["other"]++;
-                        }
-                        if (overlapData && overlapOther)
-                        {
-                            overlapTypeFailCount["both"]++;
-                        }
-                        totalDrops++;
-                    }
-                    // Packet Drop
-                    else if (packet.phyDropTime.GetSeconds() != 0)
-                    {
-                        // Packet dropped because...
-                        if (packet.reason == WifiPhyRxfailureReason(L_SIG_FAILURE) ||
-                            packet.reason == WifiPhyRxfailureReason(HT_SIG_FAILURE) ||
-                            packet.reason == WifiPhyRxfailureReason(SIG_A_FAILURE) ||
-                            packet.reason == WifiPhyRxfailureReason(SIG_B_FAILURE) ||
-                            packet.reason == WifiPhyRxfailureReason(EHT_SIG_FAILURE))
-                        {
-                            dropCount["PhyHeaderFailure"]++;
-                        }
-                        // Check if collisions happened during payload (RXING)
-                        else if (packet.reason == WifiPhyRxfailureReason::RXING)
-                        {
-                            dropCount["RXING"]++;
-                        }
-                        else if (packet.reason == WifiPhyRxfailureReason::TXING)
-                        {
-                            dropCount["TXING"]++;
-                        }
-                        else if (packet.reason == WifiPhyRxfailureReason::PREAMBLE_DETECT_FAILURE)
-                        {
-                            dropCount["PreambleDetectFailure"]++;
-                        }
-                        else if (packet.reason == WifiPhyRxfailureReason::BUSY_DECODING_PREAMBLE)
-                        {
-                            dropCount["BusyDecodingPreamble"]++;
-                        }
-                        else if (packet.reason == WifiPhyRxfailureReason::RECEPTION_ABORTED_BY_TX)
-                        {
-                            dropCount["ReceptionAbortedByTx"]++;
-                        }
 
                         if (overlapData && !overlapOther)
                         {
                             overlapTypeFailCount["data"]++;
+                            dropCount["PayloadDecodeError"]++;
                         }
                         if (!overlapData && overlapOther)
                         {
                             overlapTypeFailCount["other"]++;
+                            dropOtherCount["PayloadDecodeError"]++;
                         }
                         if (overlapData && overlapOther)
                         {
                             overlapTypeFailCount["both"]++;
+                            dropBothCount["PayloadDecodeError"]++;
+                        }
+                        totalDrops++;
+                    }
+                    // Packet Drop
+                    else if (!packet.payloadDrop && packet.phyDropTime.GetSeconds() != 0)
+                    {
+                        // Packet dropped because...
+
+                        if (overlapData && !overlapOther)
+                        {
+                            overlapTypeFailCount["data"]++;
+                            if (packet.reason == WifiPhyRxfailureReason(L_SIG_FAILURE) ||
+                                packet.reason == WifiPhyRxfailureReason(HT_SIG_FAILURE) ||
+                                packet.reason == WifiPhyRxfailureReason(SIG_A_FAILURE) ||
+                                packet.reason == WifiPhyRxfailureReason(SIG_B_FAILURE) ||
+                                packet.reason == WifiPhyRxfailureReason(EHT_SIG_FAILURE))
+                            {
+                                dropCount["PhyHeaderFailure"]++;
+                            }
+                            // Check if collisions happened during payload (RXING)
+                            else if (packet.reason == WifiPhyRxfailureReason::RXING)
+                            {
+                                dropCount["RXING"]++;
+                            }
+                            else if (packet.reason == WifiPhyRxfailureReason::TXING)
+                            {
+                                dropCount["TXING"]++;
+                            }
+                            else if (packet.reason ==
+                                     WifiPhyRxfailureReason::PREAMBLE_DETECT_FAILURE)
+                            {
+                                dropCount["PreambleDetectFailure"]++;
+                            }
+                            else if (packet.reason ==
+                                     WifiPhyRxfailureReason::BUSY_DECODING_PREAMBLE)
+                            {
+                                dropCount["BusyDecodingPreamble"]++;
+                            }
+                            else if (packet.reason ==
+                                     WifiPhyRxfailureReason::RECEPTION_ABORTED_BY_TX)
+                            {
+                                dropCount["ReceptionAbortedByTx"]++;
+                            }
+                        }
+                        if (!overlapData && overlapOther)
+                        {
+                            overlapTypeFailCount["other"]++;
+                            if (packet.reason == WifiPhyRxfailureReason(L_SIG_FAILURE) ||
+                                packet.reason == WifiPhyRxfailureReason(HT_SIG_FAILURE) ||
+                                packet.reason == WifiPhyRxfailureReason(SIG_A_FAILURE) ||
+                                packet.reason == WifiPhyRxfailureReason(SIG_B_FAILURE) ||
+                                packet.reason == WifiPhyRxfailureReason(EHT_SIG_FAILURE))
+                            {
+                                dropOtherCount["PhyHeaderFailure"]++;
+                            }
+                            // Check if collisions happened during payload (RXING)
+                            else if (packet.reason == WifiPhyRxfailureReason::RXING)
+                            {
+                                dropOtherCount["RXING"]++;
+                            }
+                            else if (packet.reason == WifiPhyRxfailureReason::TXING)
+                            {
+                                dropOtherCount["TXING"]++;
+                            }
+                            else if (packet.reason ==
+                                     WifiPhyRxfailureReason::PREAMBLE_DETECT_FAILURE)
+                            {
+                                dropOtherCount["PreambleDetectFailure"]++;
+                            }
+                            else if (packet.reason ==
+                                     WifiPhyRxfailureReason::BUSY_DECODING_PREAMBLE)
+                            {
+                                dropOtherCount["BusyDecodingPreamble"]++;
+                            }
+                            else if (packet.reason ==
+                                     WifiPhyRxfailureReason::RECEPTION_ABORTED_BY_TX)
+                            {
+                                dropOtherCount["ReceptionAbortedByTx"]++;
+                            }
+                        }
+                        if (overlapData && overlapOther)
+                        {
+                            overlapTypeFailCount["both"]++;
+                            if (packet.reason == WifiPhyRxfailureReason(L_SIG_FAILURE) ||
+                                packet.reason == WifiPhyRxfailureReason(HT_SIG_FAILURE) ||
+                                packet.reason == WifiPhyRxfailureReason(SIG_A_FAILURE) ||
+                                packet.reason == WifiPhyRxfailureReason(SIG_B_FAILURE) ||
+                                packet.reason == WifiPhyRxfailureReason(EHT_SIG_FAILURE))
+                            {
+                                dropBothCount["PhyHeaderFailure"]++;
+                            }
+                            // Check if collisions happened during payload (RXING)
+                            else if (packet.reason == WifiPhyRxfailureReason::RXING)
+                            {
+                                dropBothCount["RXING"]++;
+                            }
+                            else if (packet.reason == WifiPhyRxfailureReason::TXING)
+                            {
+                                dropBothCount["TXING"]++;
+                            }
+                            else if (packet.reason ==
+                                     WifiPhyRxfailureReason::PREAMBLE_DETECT_FAILURE)
+                            {
+                                dropBothCount["PreambleDetectFailure"]++;
+                            }
+                            else if (packet.reason ==
+                                     WifiPhyRxfailureReason::BUSY_DECODING_PREAMBLE)
+                            {
+                                dropBothCount["BusyDecodingPreamble"]++;
+                            }
+                            else if (packet.reason ==
+                                     WifiPhyRxfailureReason::RECEPTION_ABORTED_BY_TX)
+                            {
+                                dropBothCount["ReceptionAbortedByTx"]++;
+                            }
                         }
                         totalDrops++;
                     }
@@ -2889,8 +2984,9 @@ main(int argc, char* argv[])
     // Single Reception Failure Breakdown
     std::cout << "\nBreakdown of Non-Overlapping Data Frame arrival drops and decode failures"
               << std::endl;
-    std::cout << "Non-Overlapping Data Frame Arrivals dropped due to being Busy Decoding Preamble: "
-              << nonOverlapTypeFailCount["BusyDecodingPreamble"] << std::endl;
+    std::cout
+        << "Non-Overlapping Data Frame Arrivals dropped due to being Busy Decoding Preamble : "
+        << nonOverlapTypeFailCount["BusyDecodingPreamble"] << std::endl;
     std::cout << "Non-Overlapping Data Frame Arrivals dropped due to Preamble Detection Failure: "
               << nonOverlapTypeFailCount["PreambleDetectFailure"] << std::endl;
     std::cout << "Non-Overlapping Data Frame Arrivals dropped due to PHY Header Failure: "
@@ -2913,8 +3009,8 @@ main(int argc, char* argv[])
     std::cout << "Total Overlapping Data Frames Dropped or Not Decoded: "
               << overlapTypeFailCount["data"] << std::endl;
 
-    // Overlap Failure Breakdown
-    std::cout << "\nBreakdown of Overlapping Data Frame arrival drops and decode failures"
+    // Overlap (Data on Data) Failure Breakdown
+    std::cout << "\nBreakdown of Overlapping (Data on Data) Frame arrival drops and decode failures"
               << std::endl;
     std::cout << "Data Frame Arrivals dropped due to being Busy Decoding Preamble: "
               << dropCount["BusyDecodingPreamble"] << std::endl;
@@ -2939,6 +3035,25 @@ main(int argc, char* argv[])
     std::cout << "Total Overlapping Data Frames Dropped or Not Decoded: "
               << overlapTypeFailCount["other"] << std::endl;
 
+    // Overlap (Data on Non-Data) Failure Breakdown
+    std::cout
+        << "\nBreakdown of Overlapping (Data on Non-Data) Frame arrival drops and decode failures"
+        << std::endl;
+    std::cout << "Data Frame Arrivals dropped due to being Busy Decoding Preamble: "
+              << dropOtherCount["BusyDecodingPreamble"] << std::endl;
+    std::cout << "Data Frame Arrivals dropped due to Preamble Detection Failure: "
+              << dropOtherCount["PreambleDetectFailure"] << std::endl;
+    std::cout << "Data Frame Arrivals dropped due to PHY Header Failure: "
+              << dropOtherCount["PhyHeaderFailure"] << std::endl;
+    std::cout << "Data Frame Arrivals dropped due to PHY State in RXING: "
+              << dropOtherCount["RXING"] << std::endl;
+    std::cout << "Data Frame Arrivals dropped due to PHY State in TXING: "
+              << dropOtherCount["TXING"] << std::endl;
+    std::cout << "Data Frame Arrivals aborted due to transmission: "
+              << dropOtherCount["ReceptionAbortedByTx"] << std::endl;
+    std::cout << "Data Frame Arrivals that were not dropped but led to Payload Decode Error: "
+              << dropOtherCount["PayloadDecodeError"] << std::endl;
+
     // Data on Both Overlap Statistics
     std::cout
         << "\nTotal Data Frame Arrivals which overlap with Data and Non-Data Frames (1 or more): "
@@ -2948,9 +3063,27 @@ main(int argc, char* argv[])
     std::cout << "Total Overlapping Data Frames Dropped or Not Decoded: "
               << overlapTypeFailCount["both"] << std::endl;
 
+    // Overlap (Data on Both Data and Non-Data) Failure Breakdown
+    std::cout << "\nBreakdown of Overlapping (Data on Data and Non-Data) Frame arrival drops and "
+                 "decode failures"
+              << std::endl;
+    std::cout << "Data Frame Arrivals dropped due to being Busy Decoding Preamble: "
+              << dropBothCount["BusyDecodingPreamble"] << std::endl;
+    std::cout << "Data Frame Arrivals dropped due to Preamble Detection Failure: "
+              << dropBothCount["PreambleDetectFailure"] << std::endl;
+    std::cout << "Data Frame Arrivals dropped due to PHY Header Failure: "
+              << dropBothCount["PhyHeaderFailure"] << std::endl;
+    std::cout << "Data Frame Arrivals dropped due to PHY State in RXING: " << dropBothCount["RXING"]
+              << std::endl;
+    std::cout << "Data Frame Arrivals dropped due to PHY State in TXING: " << dropBothCount["TXING"]
+              << std::endl;
+    std::cout << "Data Frame Arrivals aborted due to transmission: "
+              << dropBothCount["ReceptionAbortedByTx"] << std::endl;
+    std::cout << "Data Frame Arrivals that were not dropped but led to Payload Decode Error: "
+              << dropBothCount["PayloadDecodeError"] << std::endl;
+
     std::cout << "\nMax amount of Simultaneous Receptions at any given node: " << maxOverlappingTxs
               << std::endl;
-
     // std::cout << "Total Data Frames dropped during the preamble: " << preambleCollisions
     //           << std::endl;
     // std::cout << "Total Data Frames dropped due to overlap during the payload: "
