@@ -241,7 +241,7 @@ main(int argc, char* argv[])
     wifi.SetStandard(WIFI_STANDARD_80211ax);
     if (enableObssPd)
     {
-        wifi.SetObssPdAlgorithm("ns3::ConstantObssPdAlgorithm",
+        wifi.SetObssPdAlgorithm("ns3::NewObssPdAlgorithm",
                                 "ObssPdLevel",
                                 DoubleValue(obssPdThreshold));
     }
@@ -249,7 +249,7 @@ main(int argc, char* argv[])
     WifiMacHelper mac;
     std::ostringstream oss;
     oss << "HeMcs" << mcs;
-    wifi.SetRemoteStationManager("ns3::ConstantRateWifiManager",
+    wifi.SetRemoteStationManager("ns3::NewWifiManager",
                                  "DataMode",
                                  StringValue(oss.str()),
                                  "ControlMode",

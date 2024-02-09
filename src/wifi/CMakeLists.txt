@@ -42,6 +42,7 @@ set(source_files
     model/frame-capture-model.cc
     model/frame-exchange-manager.cc
     model/he/constant-obss-pd-algorithm.cc
+    model/he/new-obss-pd-algorithm.cc
     model/he/he-capabilities.cc
     model/he/he-configuration.cc
     model/he/he-frame-exchange-manager.cc
@@ -94,6 +95,8 @@ set(source_files
     model/rate-control/ideal-wifi-manager.cc
     model/rate-control/minstrel-ht-wifi-manager.cc
     model/rate-control/minstrel-wifi-manager.cc
+    model/rate-control/new-wifi-controller.cc
+    model/rate-control/new-wifi-manager.cc
     model/rate-control/onoe-wifi-manager.cc
     model/rate-control/parf-wifi-manager.cc
     model/rate-control/rraa-wifi-manager.cc
@@ -195,6 +198,7 @@ set(header_files
     model/frame-capture-model.h
     model/frame-exchange-manager.h
     model/he/constant-obss-pd-algorithm.h
+    model/he/new-obss-pd-algorithm.h
     model/he/he-capabilities.h
     model/he/he-configuration.h
     model/he/he-frame-exchange-manager.h
@@ -247,6 +251,8 @@ set(header_files
     model/rate-control/ideal-wifi-manager.h
     model/rate-control/minstrel-ht-wifi-manager.h
     model/rate-control/minstrel-wifi-manager.h
+    model/rate-control/new-wifi-controller.h
+    model/rate-control/new-wifi-manager.h
     model/rate-control/onoe-wifi-manager.h
     model/rate-control/parf-wifi-manager.h
     model/rate-control/rraa-wifi-manager.h
