@@ -291,6 +291,11 @@ QosFrameExchangeManager::StartFrameExchange(Ptr<QosTxop> edca,
     WifiTxParameters txParams;
     txParams.m_txVector =
         GetWifiRemoteStationManager()->GetDataTxVector(mpdu->GetHeader(), m_allowedWidth);
+    if (!txParams.m_txVector.GetModeInitialized())
+    {
+        NS_LOG_DEBUG("Rate control decided not to send data");
+        return false;
+    }
 
     Ptr<WifiMpdu> item = edca->GetNextMpdu(m_linkId, mpdu, txParams, availableTime, initialFrame);
 

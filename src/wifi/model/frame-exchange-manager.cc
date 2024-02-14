@@ -324,6 +324,17 @@ FrameExchangeManager::StartTransmission(Ptr<Txop> dcf, uint16_t allowedWidth)
         return false;
     }
 
+    WifiTxParameters txParams;
+    txParams.m_txVector =
+        GetWifiRemoteStationManager()->GetDataTxVector(mpdu->GetHeader(), m_allowedWidth);
+    if (!txParams.m_txVector.GetModeInitialized())
+    {
+        NS_LOG_DEBUG("Rate control decided not to send data");
+        NotifyChannelReleased(m_dcf);
+        m_dcf = nullptr;
+        return false;
+    }
+
     m_dcf->NotifyChannelAccessed(m_linkId);
 
     NS_ASSERT(mpdu->GetHeader().IsData() || mpdu->GetHeader().IsMgt());
@@ -344,9 +355,6 @@ FrameExchangeManager::StartTransmission(Ptr<Txop> dcf, uint16_t allowedWidth)
 
     NS_ASSERT(m_protectionManager);
     NS_ASSERT(m_ackManager);
-    WifiTxParameters txParams;
-    txParams.m_txVector =
-        GetWifiRemoteStationManager()->GetDataTxVector(mpdu->GetHeader(), m_allowedWidth);
     txParams.m_protection = m_protectionManager->TryAddMpdu(mpdu, txParams);
     txParams.m_acknowledgment = m_ackManager->TryAddMpdu(mpdu, txParams);
     txParams.AddMpdu(mpdu);

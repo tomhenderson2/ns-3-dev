@@ -196,6 +196,12 @@ HtFrameExchangeManager::SendAddBaRequest(Mac48Address dest,
     WifiTxParameters txParams;
     txParams.m_txVector =
         GetWifiRemoteStationManager()->GetDataTxVector(mpdu->GetHeader(), m_allowedWidth);
+    if (!txParams.m_txVector.GetModeInitialized())
+    {
+        NS_LOG_DEBUG("Rate control decided not to send data");
+        return false;
+    }
+
     if (!TryAddMpdu(mpdu, txParams, availableTime))
     {
         NS_LOG_DEBUG("Not enough time to send the ADDBA Request frame");
@@ -563,6 +569,12 @@ HtFrameExchangeManager::SendMpduFromBaManager(Ptr<WifiMpdu> mpdu,
     WifiTxParameters txParams;
     txParams.m_txVector =
         GetWifiRemoteStationManager()->GetDataTxVector(mpdu->GetHeader(), m_allowedWidth);
+    if (!txParams.m_txVector.GetModeInitialized())
+    {
+        NS_LOG_DEBUG("Rate control decided not to send data");
+        return false;
+    }
+
 
     if (!TryAddMpdu(mpdu, txParams, availableTime))
     {
@@ -594,6 +606,12 @@ HtFrameExchangeManager::SendDataFrame(Ptr<WifiMpdu> peekedItem,
     WifiTxParameters txParams;
     txParams.m_txVector =
         GetWifiRemoteStationManager()->GetDataTxVector(peekedItem->GetHeader(), m_allowedWidth);
+    if (!txParams.m_txVector.GetModeInitialized())
+    {
+        NS_LOG_DEBUG("Rate control decided not to send data");
+        return false;
+    }
+
     Ptr<WifiMpdu> mpdu =
         edca->GetNextMpdu(m_linkId, peekedItem, txParams, availableTime, initialFrame);
 

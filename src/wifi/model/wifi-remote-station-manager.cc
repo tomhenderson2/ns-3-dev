@@ -640,9 +640,12 @@ WifiRemoteStationManager::GetDataTxVector(const WifiMacHeader& header, uint16_t 
     else
     {
         txVector = DoGetDataTxVector(Lookup(address), allowedWidth);
-        txVector.SetLdpc(txVector.GetMode().GetModulationClass() < WIFI_MOD_CLASS_HT
-                             ? false
-                             : UseLdpcForDestination(address));
+        if (txVector.GetModeInitialized())
+        {
+            txVector.SetLdpc(txVector.GetMode().GetModulationClass() < WIFI_MOD_CLASS_HT
+                                 ? false
+                                 : UseLdpcForDestination(address));
+        }
     }
     Ptr<HeConfiguration> heConfiguration = m_wifiPhy->GetDevice()->GetHeConfiguration();
     if (heConfiguration)
@@ -1124,6 +1127,10 @@ WifiRemoteStationManager::NeedRts(const WifiMacHeader& header, uint32_t size)
     NS_LOG_FUNCTION(this << header << size);
     Mac48Address address = header.GetAddr1();
     WifiTxVector txVector = GetDataTxVector(header, m_wifiPhy->GetChannelWidth());
+    if (!txVector.GetModeInitialized())
+    {
+        return false;
+    }
     const auto modulationClass = txVector.GetModulationClass();
     if (address.IsGroup())
     {
