@@ -129,7 +129,8 @@ class SpectrumWifiPhy : public WifiPhy
      * \param rxPower received signal power (dBm)
      * \param duration Signal duration
      */
-    typedef void (*SignalArrivalCallback)(bool signalType,
+    typedef void (*SignalArrivalCallback)(Ptr<const SpectrumSignalParameters> signal,
+                                          bool signalType,
                                           uint32_t senderNodeId,
                                           double rxPower,
                                           Time duration);
@@ -286,7 +287,8 @@ class SpectrumWifiPhy : public WifiPhy
     bool m_trackSignalsInactiveInterfaces; //!< flag whether signals coming from inactive spectrum
                                            //!< PHY interfaces are tracked
 
-    TracedCallback<bool, uint32_t, double, Time> m_signalCb; //!< Signal callback
+    TracedCallback<Ptr<const SpectrumSignalParameters>, bool, uint32_t, double, Time>
+        m_signalCb; //!< Signal callback
 
     double m_txMaskInnerBandMinimumRejection; //!< The minimum rejection (in dBr) for the inner band
                                               //!< of the transmit spectrum mask
