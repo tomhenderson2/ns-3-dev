@@ -432,10 +432,7 @@ class PhyEntity : public SimpleRefCount<PhyEntity>
      * Cancel and clear all running events.
      */
     virtual void CancelAllEvents();
-    /**
-     * \return \c true if there is no end preamble detection event running, \c false otherwise
-     */
-    bool NoEndPreambleDetectionEvents() const;
+
     /**
      * Cancel all end preamble detection events.
      */
