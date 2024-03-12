@@ -19,6 +19,7 @@ Release 3-dev
 ### Supported platforms
 
 ### New user-visible features
+- (wifi) 1901! - Added WifiPhyReceptionTraceHelper for Wi-Fi Phy tracing
 
 - (network) !1828 - Added a common helper to create and install applications
 - (lr-wpan) !1915 - Use MAC and PHY standard attribute ids
