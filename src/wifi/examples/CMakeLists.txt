@@ -57,3 +57,12 @@ build_lib_example(
     ${libapplications}
     ${libinternet-apps}
 )
+
+build_lib_example(
+  NAME wifi-phy-reception-trace-example
+  SOURCE_FILES wifi-phy-reception-trace-example.cc
+  LIBRARIES_TO_LINK
+    ${libwifi}
+    ${libinternet}
+    ${libmobility}
+)
