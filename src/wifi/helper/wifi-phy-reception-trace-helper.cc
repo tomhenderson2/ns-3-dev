@@ -823,7 +823,8 @@ WifiPhyReceptionTraceSink::CountAllStatistics()
                             p = mpdu->GetProtocolDataUnit();
                             WifiMacHeader hdr;
                             p->PeekHeader(hdr);
-                            if (!hdr.IsData())
+                            if (!(hdr.IsData() && (hdr.GetType() == WIFI_MAC_DATA ||
+                                                   hdr.GetType() == WIFI_MAC_QOSDATA)))
                             {
                                 shouldCount = false;
                                 break;
@@ -872,7 +873,8 @@ WifiPhyReceptionTraceSink::CountAllStatistics()
                             p = mpdu->GetProtocolDataUnit();
                             WifiMacHeader hdr;
                             p->PeekHeader(hdr);
-                            if (!hdr.IsData())
+                            if (!(hdr.IsData() && (hdr.GetType() == WIFI_MAC_DATA ||
+                                                   hdr.GetType() == WIFI_MAC_QOSDATA)))
                             {
                                 shouldCount = false;
                                 break;
@@ -954,7 +956,8 @@ WifiPhyReceptionTraceSink::CountStatistics(uint32_t nodeId, uint32_t deviceId, i
                 p = mpdu->GetProtocolDataUnit();
                 WifiMacHeader hdr;
                 p->PeekHeader(hdr);
-                if (!hdr.IsData())
+                if (!(hdr.IsData() &&
+                      (hdr.GetType() == WIFI_MAC_DATA || hdr.GetType() == WIFI_MAC_QOSDATA)))
                 {
                     shouldCount = false;
                     break;
@@ -1002,7 +1005,8 @@ WifiPhyReceptionTraceSink::CountStatistics(uint32_t nodeId, uint32_t deviceId, i
                 p = mpdu->GetProtocolDataUnit();
                 WifiMacHeader hdr;
                 p->PeekHeader(hdr);
-                if (!hdr.IsData())
+                if (!(hdr.IsData() &&
+                      (hdr.GetType() == WIFI_MAC_DATA || hdr.GetType() == WIFI_MAC_QOSDATA)))
                 {
                     shouldCount = false;
                     break;
