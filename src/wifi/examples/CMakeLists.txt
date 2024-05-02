@@ -66,3 +66,12 @@ build_lib_example(
     ${libinternet}
     ${libmobility}
 )
+
+build_lib_example(
+  NAME wifi-mac-transmission-trace-example
+  SOURCE_FILES wifi-mac-transmission-trace-example.cc
+  LIBRARIES_TO_LINK
+    ${libwifi}
+    ${libinternet}
+    ${libmobility}
+)
