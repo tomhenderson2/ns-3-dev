@@ -54,27 +54,26 @@ void
 WifiCoHelper::PrintResults(std::ostream& os)
 {
     NS_ASSERT_MSG(m_deviceNames.size() == m_numDevices, "m_deviceNames size mismatch");
-    NS_ASSERT_MSG(m_deviceMeasurement.size() == m_numDevices,
-                  "m_deviceMeasuremenets size mismatch");
+    NS_ASSERT_MSG(m_deviceRecords.size() == m_numDevices, "m_deviceRecords size mismatch");
 
     for (size_t i = 0; i < m_numDevices; i++)
     {
         std::string name = m_deviceNames[i];
-        auto deviceStates = m_deviceMeasurement[i].GetDeviceMeasurement();
+        auto stateDurations = m_deviceRecords[i].m_stateDurations;
 
         os << std::endl << "---- COT for " << name << "----" << std::endl;
         os << "Showing duration by states: " << std::endl;
-        for (const auto& it : deviceStates)
+        for (const auto& it : stateDurations)
         {
             os << it.first << ": " << it.second.GetMilliSeconds() << " ms" << std::endl;
         }
 
-        auto numLinks = m_deviceMeasurement[i].GetLinkMeasurments().size();
+        auto numLinks = m_deviceRecords[i].m_linkStateDurations.size();
         if (numLinks > 1)
         {
             os << "\n\tThis device is a MLD. Showing duration of its links: " << std::endl;
             int linkId = 0;
-            for (auto& linkStates : m_deviceMeasurement[i].GetLinkMeasurments())
+            for (auto& linkStates : m_deviceRecords[i].m_linkStateDurations)
             {
                 os << std::endl
                    << "\t---- COT for " << name << "#Link" << linkId++ << "----" << std::endl;
@@ -86,6 +85,94 @@ WifiCoHelper::PrintResults(std::ostream& os)
             }
         }
     }
+}
+
+void
+WifiCoHelper::NotifyWifiPhyState(std::size_t idx, Time start, Time duration, WifiPhyState state)
+{
+    auto& m = m_deviceRecords[idx];
+    // NS_LOG_UNCOND("NotifyWifiPhyState called on link: " << linkId << " in state: " <<
+    // state); std::cout << "NotifyWifiPhyState Called";
+
+    // std::cout << "phy state notified: " << state;
+
+    if (Simulator::Now() >= m_startTime && Simulator::Now() < m_stopTime)
+    {
+        m.AddDeviceMeasurement(start, duration, state);
+    }
+}
+
+void
+WifiCoHelper::NotifyWifiPhyStateOfLink(size_t idx,
+                                       size_t linkId,
+                                       Time start,
+                                       Time duration,
+                                       WifiPhyState state)
+{
+    auto& deviceRecord = m_deviceRecords[idx];
+    // NS_LOG_UNCOND("NotifyWifiPhyState called on link: " << linkId << " in state: " <<
+    // state); std::cout << "NotifyWifiPhyState Called";
+
+    // std::cout << "phy state notified: " << state;
+
+    if (Simulator::Now() >= m_startTime && Simulator::Now() < m_stopTime)
+    {
+        deviceRecord.AddLinkMeasurement(linkId, start, duration, state);
+    }
+}
+
+void
+WifiCoHelper::InstallDevice(std::string name,
+                            uint32_t nodeId,
+                            uint32_t netDeviceId,
+                            uint32_t numPhys)
+{
+    std::size_t idx = m_numDevices++;
+
+    m_deviceNames.push_back(name);
+    m_deviceRecords.emplace_back(numPhys /* number of attached PHYs*/);
+
+    std::ostringstream oss;
+    oss << "/NodeList/" << nodeId << "/DeviceList/" << netDeviceId << "/$ns3::WifiNetDevice/Phys/";
+
+    auto deviceCallback = MakeCallback(&WifiCoHelper::NotifyWifiPhyState, this).Bind(idx);
+    Config::ConnectWithoutContext(oss.str() + "*/State/State", deviceCallback);
+
+    if (numPhys > 1)
+    {
+        for (uint32_t i = 0; i < numPhys; i++)
+        {
+            // Assuming linkId follow sequence: 0,1,2,3..numPhys-1
+            auto linkCallback =
+                MakeCallback(&WifiCoHelper::NotifyWifiPhyStateOfLink, this).Bind(idx, i);
+            Config::ConnectWithoutContext(oss.str() + std::to_string(i) + "/State/State",
+                                          linkCallback);
+        }
+    }
+}
+
+WifiCoHelper::DeviceRecord::DeviceRecord(std::size_t numLinks)
+{
+    if (numLinks > 1)
+    {
+        m_linkStateDurations.resize(numLinks);
+    }
+}
+
+void
+WifiCoHelper::DeviceRecord::AddDeviceMeasurement(Time start, Time duration, WifiPhyState state)
+{
+    m_stateDurations[state] += duration;
+}
+
+void
+WifiCoHelper::DeviceRecord::AddLinkMeasurement(size_t linkId,
+                                               Time start,
+                                               Time duration,
+                                               WifiPhyState state)
+{
+    NS_ASSERT_MSG(linkId < m_linkStateDurations.size(), "Error in linkId " << linkId);
+    m_linkStateDurations[linkId][state] += duration;
 }
 
 } // namespace ns3
