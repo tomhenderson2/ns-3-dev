@@ -17,8 +17,12 @@
 
 #include "ns3/assert.h"
 #include "ns3/log.h"
+#include "ns3/node-list.h"
 #include "ns3/node.h"
+#include "ns3/pointer.h"
 #include "ns3/wifi-net-device.h"
+#include "ns3/wifi-phy-state-helper.h"
+#include "ns3/wifi-phy.h"
 
 #include <iostream>
 #include <string>
@@ -38,7 +42,10 @@ WifiCoHelper::WifiCoHelper(Time startTime, Time stopTime)
 void
 WifiCoHelper::Install(std::string name, uint32_t nodeId, uint32_t netDeviceId)
 {
-    InstallDevice(name, nodeId, netDeviceId, 1 /* num_phys */);
+    auto node = NodeList::GetNode(nodeId);
+    auto netDevice = node->GetDevice(netDeviceId)->GetObject<WifiNetDevice>();
+    NS_ASSERT_MSG(netDevice, "WifiNetDevice not found");
+    InstallDevice(name, nodeId, netDeviceId, netDevice->GetNPhys());
 }
 
 void
@@ -47,7 +54,6 @@ WifiCoHelper::Install(std::string name, Ptr<WifiNetDevice> netDevice)
     uint32_t nodeId = netDevice->GetNode()->GetId();
     uint32_t netDeviceId = netDevice->GetIfIndex();
     uint32_t numPhys = netDevice->GetNPhys();
-
     InstallDevice(name, nodeId, netDeviceId, numPhys);
 }
 
@@ -60,17 +66,17 @@ WifiCoHelper::PrintResults(std::ostream& os)
     for (size_t i = 0; i < m_numDevices; i++)
     {
         std::string name = m_deviceNames[i];
-        auto stateDurations = m_deviceRecords[i].m_stateDurations;
-
-        os << std::endl << "---- COT for " << name << "----" << std::endl;
-        os << "Showing duration by states: " << std::endl;
-        for (const auto& it : stateDurations)
-        {
-            os << it.first << ": " << it.second.GetMilliSeconds() << " ms" << std::endl;
-        }
-
         auto numLinks = m_deviceRecords[i].m_linkStateDurations.size();
-        if (numLinks > 1)
+        if (numLinks == 1)
+        {
+            os << std::endl << "---- COT for " << name << "----" << std::endl;
+            os << "Showing duration by states: " << std::endl;
+            for (const auto& it : m_deviceRecords[i].m_linkStateDurations[0])
+            {
+                os << it.first << ": " << it.second.GetMilliSeconds() << " ms" << std::endl;
+            }
+        }
+        else
         {
             os << "\n\tThis device is a MLD. Showing duration of its links: " << std::endl;
             int linkId = 0;
@@ -89,25 +95,11 @@ WifiCoHelper::PrintResults(std::ostream& os)
 }
 
 void
-WifiCoHelper::NotifyWifiPhyState(std::size_t idx, Time start, Time duration, WifiPhyState state)
-{
-    NS_LOG_FUNCTION(this << idx << start.As(Time::S) << duration.As(Time::US) << state);
-    auto& m = m_deviceRecords[idx];
-
-    if (Simulator::Now() >= m_startTime && Simulator::Now() < m_stopTime)
-    {
-        NS_LOG_INFO("Add device " << idx << " measurement for start " << start.As(Time::S)
-                                  << " duration " << duration.As(Time::US) << " state " << state);
-        m.AddDeviceMeasurement(start, duration, state);
-    }
-}
-
-void
-WifiCoHelper::NotifyWifiPhyStateOfLink(size_t idx,
-                                       size_t linkId,
-                                       Time start,
-                                       Time duration,
-                                       WifiPhyState state)
+WifiCoHelper::NotifyWifiPhyState(std::size_t idx,
+                                 std::size_t linkId,
+                                 Time start,
+                                 Time duration,
+                                 WifiPhyState state)
 {
     NS_LOG_FUNCTION(this << idx << linkId << start.As(Time::S) << duration.As(Time::US) << state);
     auto& deviceRecord = m_deviceRecords[idx];
@@ -132,37 +124,24 @@ WifiCoHelper::InstallDevice(std::string name,
     m_deviceNames.push_back(name);
     m_deviceRecords.emplace_back(numPhys /* number of attached PHYs*/);
 
-    std::ostringstream oss;
-    oss << "/NodeList/" << nodeId << "/DeviceList/" << netDeviceId << "/$ns3::WifiNetDevice/Phys/";
-
-    auto deviceCallback = MakeCallback(&WifiCoHelper::NotifyWifiPhyState, this).Bind(idx);
-    Config::ConnectWithoutContext(oss.str() + "*/State/State", deviceCallback);
-
-    if (numPhys > 1)
+    auto node = NodeList::GetNode(nodeId);
+    auto wifiDevice = DynamicCast<WifiNetDevice>(node->GetDevice(netDeviceId));
+    if (wifiDevice)
     {
         for (uint32_t i = 0; i < numPhys; i++)
         {
-            // Assuming linkId follow sequence: 0,1,2,3..numPhys-1
-            auto linkCallback =
-                MakeCallback(&WifiCoHelper::NotifyWifiPhyStateOfLink, this).Bind(idx, i);
-            Config::ConnectWithoutContext(oss.str() + std::to_string(i) + "/State/State",
-                                          linkCallback);
+            PointerValue v;
+            wifiDevice->GetPhy(i)->GetAttribute("State", v);
+            auto wifiPhyStateHelper = v.Get<WifiPhyStateHelper>();
+            auto linkCallback = MakeCallback(&WifiCoHelper::NotifyWifiPhyState, this).Bind(idx, i);
+            wifiPhyStateHelper->TraceConnectWithoutContext("State", linkCallback);
         }
     }
 }
 
 WifiCoHelper::DeviceRecord::DeviceRecord(std::size_t numLinks)
 {
-    if (numLinks > 1)
-    {
-        m_linkStateDurations.resize(numLinks);
-    }
-}
-
-void
-WifiCoHelper::DeviceRecord::AddDeviceMeasurement(Time start, Time duration, WifiPhyState state)
-{
-    m_stateDurations[state] += duration;
+    m_linkStateDurations.resize(numLinks);
 }
 
 void

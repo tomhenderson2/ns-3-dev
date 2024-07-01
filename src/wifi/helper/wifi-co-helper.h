@@ -81,9 +81,7 @@ class WifiCoHelper
     struct DeviceRecord
     {
         DeviceRecord(std::size_t numLinks);
-        void AddDeviceMeasurement(Time start, Time duration, WifiPhyState state);
         void AddLinkMeasurement(size_t linkId, Time start, Time duration, WifiPhyState state);
-        std::map<WifiPhyState, Time> m_stateDurations;
         std::vector<std::map<WifiPhyState, Time>> m_linkStateDurations;
     };
 
@@ -95,13 +93,11 @@ class WifiCoHelper
     std::vector<std::string> m_deviceNames{};
     std::vector<DeviceRecord> m_deviceRecords;
 
-    void NotifyWifiPhyState(std::size_t idx, Time start, Time duration, WifiPhyState state);
-
-    void NotifyWifiPhyStateOfLink(size_t idx,
-                                  size_t linkId,
-                                  Time start,
-                                  Time duration,
-                                  WifiPhyState state);
+    void NotifyWifiPhyState(std::size_t idx,
+                            std::size_t linkId,
+                            Time start,
+                            Time duration,
+                            WifiPhyState state);
 
     void InstallDevice(std::string name, uint32_t nodeId, uint32_t netDeviceId, uint32_t numPhys);
 };
