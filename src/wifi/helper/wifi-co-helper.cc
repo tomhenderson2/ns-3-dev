@@ -30,6 +30,7 @@ NS_LOG_COMPONENT_DEFINE("WifiCoHelper");
 
 WifiCoHelper::WifiCoHelper(Time startTime, Time stopTime)
 {
+    NS_LOG_FUNCTION(this << startTime.As(Time::S) << stopTime.As(Time::S));
     m_startTime = startTime;
     m_stopTime = stopTime;
 };
@@ -90,14 +91,13 @@ WifiCoHelper::PrintResults(std::ostream& os)
 void
 WifiCoHelper::NotifyWifiPhyState(std::size_t idx, Time start, Time duration, WifiPhyState state)
 {
+    NS_LOG_FUNCTION(this << idx << start.As(Time::S) << duration.As(Time::US) << state);
     auto& m = m_deviceRecords[idx];
-    // NS_LOG_UNCOND("NotifyWifiPhyState called on link: " << linkId << " in state: " <<
-    // state); std::cout << "NotifyWifiPhyState Called";
-
-    // std::cout << "phy state notified: " << state;
 
     if (Simulator::Now() >= m_startTime && Simulator::Now() < m_stopTime)
     {
+        NS_LOG_INFO("Add device " << idx << " measurement for start " << start.As(Time::S)
+                                  << " duration " << duration.As(Time::US) << " state " << state);
         m.AddDeviceMeasurement(start, duration, state);
     }
 }
@@ -109,14 +109,13 @@ WifiCoHelper::NotifyWifiPhyStateOfLink(size_t idx,
                                        Time duration,
                                        WifiPhyState state)
 {
+    NS_LOG_FUNCTION(this << idx << linkId << start.As(Time::S) << duration.As(Time::US) << state);
     auto& deviceRecord = m_deviceRecords[idx];
-    // NS_LOG_UNCOND("NotifyWifiPhyState called on link: " << linkId << " in state: " <<
-    // state); std::cout << "NotifyWifiPhyState Called";
-
-    // std::cout << "phy state notified: " << state;
-
     if (Simulator::Now() >= m_startTime && Simulator::Now() < m_stopTime)
     {
+        NS_LOG_INFO("Add device " << idx << " link " << linkId << " measurement for start "
+                                  << start.As(Time::S) << " duration " << duration.As(Time::US)
+                                  << " state " << state);
         deviceRecord.AddLinkMeasurement(linkId, start, duration, state);
     }
 }
@@ -127,6 +126,7 @@ WifiCoHelper::InstallDevice(std::string name,
                             uint32_t netDeviceId,
                             uint32_t numPhys)
 {
+    NS_LOG_FUNCTION(this << name << nodeId << netDeviceId << numPhys);
     std::size_t idx = m_numDevices++;
 
     m_deviceNames.push_back(name);
