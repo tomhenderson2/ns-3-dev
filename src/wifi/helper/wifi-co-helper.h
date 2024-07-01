@@ -16,17 +16,22 @@
 #ifndef WIFI_CO_HELPER_H
 #define WIFI_CO_HELPER_H
 
-// TODO: Remove module headers; add individual headers
-#include "ns3/core-module.h"
-#include "ns3/wifi-module.h"
+#include "ns3/callback.h"
+#include "ns3/config.h"
+#include "ns3/nstime.h"
+#include "ns3/ptr.h"
+#include "ns3/simulator.h"
+#include "ns3/wifi-phy-state.h"
 
-#include <cassert>
 #include <iostream>
+#include <map>
 #include <string>
 #include <vector>
 
 namespace ns3
 {
+
+class WifiNetDevice;
 
 /**
  * TODO: Add class doxygen

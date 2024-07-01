@@ -13,13 +13,13 @@
  * Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
  */
 
-// TODO: Remove module headers; add individual headers
 #include "wifi-co-helper.h"
 
-#include "ns3/core-module.h"
-#include "ns3/wifi-module.h"
+#include "ns3/assert.h"
+#include "ns3/log.h"
+#include "ns3/node.h"
+#include "ns3/wifi-net-device.h"
 
-#include <cassert>
 #include <iostream>
 #include <string>
 
@@ -53,8 +53,9 @@ WifiCoHelper::Install(std::string name, Ptr<WifiNetDevice> netDevice)
 void
 WifiCoHelper::PrintResults(std::ostream& os)
 {
-    assert(m_deviceNames.size() == m_numDevices);
-    assert(m_deviceMeasurement.size() == m_numDevices);
+    NS_ASSERT_MSG(m_deviceNames.size() == m_numDevices, "m_deviceNames size mismatch");
+    NS_ASSERT_MSG(m_deviceMeasurement.size() == m_numDevices,
+                  "m_deviceMeasuremenets size mismatch");
 
     for (size_t i = 0; i < m_numDevices; i++)
     {
