@@ -34,7 +34,17 @@ namespace ns3
 class WifiNetDevice;
 
 /**
- * TODO: Add class doxygen
+ * @class WifiCoHelper
+ * @brief Track channel occupancy durations for WifiNetDevice WifiPhy objects
+ *
+ * The WifiCoHelper class tracks the duration that a particular WifiPhy object is in different
+ * states.  The states are defined by the ns-3 WifiPhyStateHelper and include states such as
+ * IDLE, CCA_BUSY, TX, and RX.  The helper tracks these durations between a user-configured
+ * start and end time.  At the end of a simulation, this helper can print out statistics
+ * on channel occupancy, and permits the export of an internal data structure to allow for
+ * custom printing or statistics handling.
+ *
+ * This helper supports both single-link devices and multi-link devices (MLD).
  */
 class WifiCoHelper
 {
@@ -44,8 +54,8 @@ class WifiCoHelper
      *
      * Durations of Phy states will be measured between [startTime, stopTime)
      *
-     * \param startTime The measurement start time
-     * \param stopTime The measurement stop time
+     * @param startTime The measurement start time
+     * @param stopTime The measurement stop time
      */
     WifiCoHelper(Time startTime, Time stopTime);
 
@@ -54,30 +64,32 @@ class WifiCoHelper
      * more than one PHYs attached to the device, then it measures the
      * durations of all PHYs.
      *
-     * \param nodeId Node ID of the Node to access
-     * \param netDeviceId NetDevice ID of the NetDevice to access
-     * \param name Name of the device to print
+     * @param nodeId Node ID of the Node to access
+     * @param netDeviceId NetDevice ID of the NetDevice to access
+     * @param name Name of the device to print
      */
     void Install(std::string name, uint32_t nodeId, uint32_t netDeviceId);
 
     /**
      * Add this device to the set of devices being measured.
      *
-     * \param nodeId Node ID of the Node to access
-     * \param netDeviceId NetDevice ID of the NetDevice to access
-     * \param name Name of the device to print
+     * @param nodeId Node ID of the Node to access
+     * @param netDeviceId NetDevice ID of the NetDevice to access
+     * @param name Name of the device to print
      */
     void Install(std::string deviceName, Ptr<WifiNetDevice> wifiDevice);
 
     /**
      * Print measurement results on an output stream
      *
-     * \param os The output stream to print to
+     * @param os The output stream to print to
      */
     void PrintResults(std::ostream& os);
 
   private:
-    // TODO Add Doxygen
+    /**
+     * Data structure to track durations in each WifiPhy state
+     */
     struct DeviceRecord
     {
         DeviceRecord(std::size_t numLinks);
