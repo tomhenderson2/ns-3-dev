@@ -25,6 +25,7 @@
 
 #include <iostream>
 #include <map>
+#include <optional>
 #include <string>
 #include <vector>
 
@@ -32,6 +33,18 @@ namespace ns3
 {
 
 class WifiNetDevice;
+
+/**
+ * Data structure to track durations in each WifiPhy state. Elements in m_linkStateDurations are
+ * indexed by "PhyId".
+ */
+struct DeviceRecord
+{
+    std::string m_deviceName;
+    DeviceRecord(std::size_t numLinks, std::string deviceName);
+    void AddLinkMeasurement(size_t linkId, Time start, Time duration, WifiPhyState state);
+    std::vector<std::map<WifiPhyState, Time>> m_linkStateDurations;
+};
 
 /**
  * @class WifiCoHelper
@@ -73,7 +86,7 @@ class WifiCoHelper
     /**
      * Add this device to the set of devices being measured.
      *
-     * @param nodeId Node ID of the Node to access
+     * @param nodeId Node ID of the Node to access // TODO: Remove this extra parameter
      * @param netDeviceId NetDevice ID of the NetDevice to access
      * @param name Name of the device to print
      */
@@ -84,25 +97,20 @@ class WifiCoHelper
      *
      * @param os The output stream to print to
      */
-    void PrintResults(std::ostream& os);
+    void PrintStatistics(std::ostream& os) const;
+
+    /**
+     * Returns measurement results on each installed device.
+     *
+     */
+    const std::vector<DeviceRecord>& GetDeviceRecords() const;
 
   private:
-    /**
-     * Data structure to track durations in each WifiPhy state
-     */
-    struct DeviceRecord
-    {
-        DeviceRecord(std::size_t numLinks);
-        void AddLinkMeasurement(size_t linkId, Time start, Time duration, WifiPhyState state);
-        std::vector<std::map<WifiPhyState, Time>> m_linkStateDurations;
-    };
-
     uint32_t m_numDevices{0};
 
     Time m_startTime;
     Time m_stopTime;
 
-    std::vector<std::string> m_deviceNames{};
     std::vector<DeviceRecord> m_deviceRecords;
 
     void NotifyWifiPhyState(std::size_t idx,
@@ -112,6 +120,12 @@ class WifiCoHelper
                             WifiPhyState state);
 
     void InstallDevice(std::string name, uint32_t nodeId, uint32_t netDeviceId, uint32_t numPhys);
+
+    std::optional<std::map<WifiPhyState, double>> ComputePercentage(
+        const std::map<WifiPhyState, Time>& linkStates) const;
+
+    std::ostream& PrintLinkStates(std::ostream& os,
+                                  const std::map<WifiPhyState, Time>& linkStates) const;
 };
 
 } // namespace ns3
