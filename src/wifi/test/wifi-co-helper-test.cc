@@ -93,7 +93,7 @@ WifiCoHelperBaseTestCase::GetChannelOccupancy(size_t nodeId, size_t phyId)
 {
     auto& devRecords = m_wificohelper.GetDeviceRecords();
     auto senderRecord = std::find_if(devRecords.begin(), devRecords.end(), [nodeId](auto& x) {
-        return x.m_deviceName == "NODE_" + std::to_string(nodeId);
+        return x.m_nodeId == nodeId;
     });
     auto& phy0Stats = senderRecord->m_linkStateDurations[phyId];
     return phy0Stats;
@@ -289,12 +289,7 @@ SendOnePacketTestCase::DoSetup()
     mobility.Install(m_nodes);
 
     // Adding nodes to wificohelper
-    for (uint32_t i = 0; i < m_nodes.GetN(); i++)
-    {
-        Ptr<WifiNetDevice> wifi_device = DynamicCast<WifiNetDevice>(m_devices.Get(i));
-        NS_ASSERT(wifi_device != nullptr);
-        m_wificohelper.Install(std::string("NODE_") + std::to_string(i), wifi_device);
-    }
+    m_wificohelper.Enable(m_nodes);
 }
 
 void
@@ -470,12 +465,7 @@ MLOTestCase::DoSetup()
     mobility.SetMobilityModel("ns3::ConstantPositionMobilityModel");
     mobility.Install(m_nodes);
 
-    for (uint32_t i = 0; i < m_nodes.GetN(); i++)
-    {
-        Ptr<WifiNetDevice> wifi_device = DynamicCast<WifiNetDevice>(m_devices.Get(i));
-        NS_ASSERT(wifi_device != nullptr);
-        m_wificohelper.Install(std::string("NODE_") + std::to_string(i), wifi_device);
-    }
+    m_wificohelper.Enable(m_nodes);
 }
 
 void
@@ -634,11 +624,7 @@ SaturatedOfferedLoadTestCase::DoSetup()
     m_devices.Add(staDevices);
     m_devices.Add(apDevices);
 
-    for (size_t i = 0; i < m_nodes.GetN(); i++)
-    {
-        m_wificohelper.Install("NODE_" + std::to_string(i),
-                               DynamicCast<WifiNetDevice>(m_devices.Get(i)));
-    }
+    m_wificohelper.Enable(m_nodes);
 
     for (auto nodeIt = wifiApNode.Begin(); nodeIt != wifiApNode.End(); ++nodeIt)
     {

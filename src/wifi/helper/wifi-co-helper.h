@@ -33,15 +33,18 @@ namespace ns3
 {
 
 class WifiNetDevice;
+class NodeContainer;
+class NetDeviceContainer;
 
 /**
  * Data structure to track durations in each WifiPhy state. Elements in m_linkStateDurations are
- * indexed by "PhyId".
+ * indexed by "linkId".
  */
 struct DeviceRecord
 {
-    std::string m_deviceName;
-    DeviceRecord(std::size_t numLinks, std::string deviceName);
+    uint32_t m_nodeId;
+    uint32_t m_ifIndex;
+    DeviceRecord(Ptr<WifiNetDevice> device);
     void AddLinkMeasurement(size_t linkId, Time start, Time duration, WifiPhyState state);
     std::vector<std::map<WifiPhyState, Time>> m_linkStateDurations;
 };
@@ -73,24 +76,16 @@ class WifiCoHelper
     WifiCoHelper(Time startTime, Time stopTime);
 
     /**
-     * Add this device to the set of devices being measured.  If there are
-     * more than one PHYs attached to the device, then it measures the
-     * durations of all PHYs.
-     *
-     * @param nodeId Node ID of the Node to access
-     * @param netDeviceId NetDevice ID of the NetDevice to access
-     * @param name Name of the device to print
+     * Enables trace collection for all nodes and WifiNetDevices in the specified NodeContainer.
+     * @param nodes The NodeContainer to which traces are to be connected.
      */
-    void Install(std::string name, uint32_t nodeId, uint32_t netDeviceId);
-
+    void Enable(NodeContainer nodes);
     /**
-     * Add this device to the set of devices being measured.
-     *
-     * @param nodeId Node ID of the Node to access // TODO: Remove this extra parameter
-     * @param netDeviceId NetDevice ID of the NetDevice to access
-     * @param name Name of the device to print
+     * Enables trace collection for all nodes corresponding to the devices in the specified
+     * NetDeviceContainer.
+     * @param devices The NetDeviceContainer containing nodes to which traces are to be connected.
      */
-    void Install(std::string deviceName, Ptr<WifiNetDevice> wifiDevice);
+    void Enable(NetDeviceContainer devices);
 
     /**
      * Print measurement results on an output stream
@@ -118,8 +113,6 @@ class WifiCoHelper
                             Time start,
                             Time duration,
                             WifiPhyState state);
-
-    void InstallDevice(std::string name, uint32_t nodeId, uint32_t netDeviceId, uint32_t numPhys);
 
     std::optional<std::map<WifiPhyState, double>> ComputePercentage(
         const std::map<WifiPhyState, Time>& linkStates) const;
