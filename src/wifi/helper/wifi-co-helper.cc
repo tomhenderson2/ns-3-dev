@@ -18,9 +18,9 @@
 #include "ns3/assert.h"
 #include "ns3/log.h"
 #include "ns3/net-device-container.h"
-#include "ns3/node.h"
 #include "ns3/node-container.h"
 #include "ns3/node-list.h"
+#include "ns3/node.h"
 #include "ns3/pointer.h"
 #include "ns3/wifi-net-device.h"
 #include "ns3/wifi-phy-state-helper.h"
@@ -36,12 +36,39 @@ namespace ns3
 
 NS_LOG_COMPONENT_DEFINE("WifiCoHelper");
 
-WifiCoHelper::WifiCoHelper(Time startTime, Time stopTime)
+WifiCoHelper::WifiCoHelper()
 {
-    NS_LOG_FUNCTION(this << startTime.As(Time::S) << stopTime.As(Time::S));
-    m_startTime = startTime;
-    m_stopTime = stopTime;
-};
+    m_startTime = Time(0);
+    m_stopTime = Time::Max();
+}
+
+void
+WifiCoHelper::Start(Time start)
+{
+    NS_LOG_FUNCTION(this << "Start at " << start.As(Time::S));
+    m_startTime = start;
+}
+
+void
+WifiCoHelper::Stop(Time stop)
+{
+    NS_LOG_FUNCTION(this << "Stop at " << stop.As(Time::S));
+    m_stopTime = stop;
+}
+
+void
+WifiCoHelper::Reset()
+{
+    NS_LOG_FUNCTION(this << "Reset");
+    for (auto devIt = m_deviceRecords.begin(); devIt != m_deviceRecords.end(); devIt++)
+    {
+        for (auto linkIt = devIt->m_linkStateDurations.begin(); linkIt != devIt->m_linkStateDurations.end();
+             linkIt++)
+        {
+            linkIt->clear();
+        }
+    }
+}
 
 void
 WifiCoHelper::Enable(NodeContainer nodes)
@@ -51,7 +78,7 @@ WifiCoHelper::Enable(NodeContainer nodes)
     {
         for (uint32_t j = 0; j < nodes.Get(i)->GetNDevices(); j++)
         {
-            Ptr<WifiNetDevice> device = DynamicCast<WifiNetDevice>(nodes.Get(i)->GetDevice(j)); 
+            Ptr<WifiNetDevice> device = DynamicCast<WifiNetDevice>(nodes.Get(i)->GetDevice(j));
             if (!device)
             {
                 continue;
@@ -63,7 +90,8 @@ WifiCoHelper::Enable(NodeContainer nodes)
                 PointerValue v;
                 device->GetPhy(k)->GetAttribute("State", v);
                 auto wifiPhyStateHelper = v.Get<WifiPhyStateHelper>();
-                auto linkCallback = MakeCallback(&WifiCoHelper::NotifyWifiPhyState, this).Bind(idx, k);
+                auto linkCallback =
+                    MakeCallback(&WifiCoHelper::NotifyWifiPhyState, this).Bind(idx, k);
                 wifiPhyStateHelper->TraceConnectWithoutContext("State", linkCallback);
             }
         }
@@ -94,27 +122,33 @@ WifiCoHelper::PrintStatistics(std::ostream& os) const
 {
     NS_ASSERT_MSG(m_deviceRecords.size() == m_numDevices, "m_deviceRecords size mismatch");
 
+    // TODO: Print node and device names, if available
     for (size_t i = 0; i < m_numDevices; i++)
     {
         auto numLinks = m_deviceRecords[i].m_linkStateDurations.size();
         if (numLinks == 1)
         {
-            os << std::endl << "---- COT for " << m_deviceRecords[i].m_nodeId << ":" << m_deviceRecords[i].m_ifIndex << " ----" << std::endl;
+            os << std::endl
+               << "---- COT for " << m_deviceRecords[i].m_nodeId << ":"
+               << m_deviceRecords[i].m_ifIndex << " ----" << std::endl;
             PrintLinkStates(os, m_deviceRecords[i].m_linkStateDurations[0]);
         }
         else
         {
-            os << "\nDevice \"" << m_deviceRecords[i].m_ifIndex
+            os << "\nDevice \"" << m_deviceRecords[i].m_nodeId << ":"
+               << m_deviceRecords[i].m_ifIndex
                << "\" is a MLD. Showing duration of its links: " << std::endl;
             int linkId = 0;
             for (auto& linkStates : m_deviceRecords[i].m_linkStateDurations)
             {
                 os << std::endl
-                   << "---- COT for " << m_deviceRecords[i].m_nodeId << ":" << m_deviceRecords[i].m_ifIndex << "#Link" << linkId++ << " ---" << std::endl;
+                   << "---- COT for " << m_deviceRecords[i].m_nodeId << ":"
+                   << m_deviceRecords[i].m_ifIndex << "#Link" << linkId++ << " ---" << std::endl;
                 PrintLinkStates(os, linkStates);
             }
         }
     }
+    os << std::endl;
 }
 
 std::ostream&
@@ -184,10 +218,6 @@ WifiCoHelper::NotifyWifiPhyState(std::size_t idx,
     NS_LOG_FUNCTION(this << idx << linkId << start.As(Time::S) << duration.As(Time::US) << state);
     if (start + duration > m_startTime && start < m_stopTime)
     {
-        NS_LOG_INFO("Add device node " << m_deviceRecords[idx].m_nodeId << " index " << m_deviceRecords[idx].m_ifIndex << " link " << linkId << " measurement for start "
-                                  << start.As(Time::S) << " duration " << duration.As(Time::US)
-                                  << " state " << state);
-
         if (start < m_startTime)
         {
             duration -= m_startTime - start;
@@ -197,6 +227,10 @@ WifiCoHelper::NotifyWifiPhyState(std::size_t idx,
         {
             duration = m_stopTime - start;
         }
+        NS_LOG_INFO("Add device node "
+                    << m_deviceRecords[idx].m_nodeId << " index " << m_deviceRecords[idx].m_ifIndex
+                    << " link " << linkId << " measurement for start " << start.As(Time::S)
+                    << " duration " << duration.As(Time::US) << " state " << state);
         m_deviceRecords[idx].AddLinkMeasurement(linkId, start, duration, state);
     }
 }

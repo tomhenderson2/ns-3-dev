@@ -66,14 +66,9 @@ class WifiCoHelper
 {
   public:
     /**
-     * Construct a helper object measuring between two simulation time points
-     *
-     * Durations of Phy states will be measured between [startTime, stopTime)
-     *
-     * @param startTime The measurement start time
-     * @param stopTime The measurement stop time
+     * Default Constructor. It will measure at all times.
      */
-    WifiCoHelper(Time startTime, Time stopTime);
+    WifiCoHelper();
 
     /**
      * Enables trace collection for all nodes and WifiNetDevices in the specified NodeContainer.
@@ -86,6 +81,23 @@ class WifiCoHelper
      * @param devices The NetDeviceContainer containing nodes to which traces are to be connected.
      */
     void Enable(NetDeviceContainer devices);
+
+    /**
+     * Starts the collection of statistics from a specified start time.
+     * @param startTime The time to start collecting statistics.
+     */
+    void Start(Time startTime);
+
+    /**
+     * Stops the collection of statistics at a specified time.
+     * @param stopTime The time to stop collecting statistics.
+     */
+    void Stop(Time stopTime);
+
+    /**
+     * Resets the current statistics, clearing all counts and PPDU records.
+     */
+    void Reset();
 
     /**
      * Print measurement results on an output stream

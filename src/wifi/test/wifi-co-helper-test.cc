@@ -16,23 +16,32 @@
  *
  */
 
-#include "ns3/applications-module.h"
-#include "ns3/core-module.h"
-#include "ns3/internet-module.h"
-#include "ns3/mobility-module.h"
+#include "ns3/boolean.h"
+#include "ns3/double.h"
+#include "ns3/he-phy.h"
+#include "ns3/mobility-helper.h"
 #include "ns3/multi-model-spectrum-channel.h"
-#include "ns3/network-module.h"
+#include "ns3/object.h"
+#include "ns3/packet-socket-client.h"
+#include "ns3/packet-socket-helper.h"
+#include "ns3/packet-socket-server.h"
+#include "ns3/packet.h"
+#include "ns3/pointer.h"
+#include "ns3/spectrum-wifi-helper.h"
 #include "ns3/ssid.h"
+#include "ns3/string.h"
 #include "ns3/test.h"
+#include "ns3/uinteger.h"
 #include "ns3/wifi-co-helper.h"
-#include "ns3/wifi-module.h"
+#include "ns3/wifi-helper.h"
+#include "ns3/wifi-mpdu.h"
+#include "ns3/wifi-net-device.h"
+#include "ns3/wifi-phy-state.h"
+#include "ns3/wifi-psdu.h"
 #include "ns3/yans-wifi-helper.h"
 
-namespace ns3
-{
-
-namespace tests
-{
+using namespace ns3;
+NS_LOG_COMPONENT_DEFINE("WifiCoHelperTest");
 
 /**
  * It's a base class with some utility methods for other test cases in this file.
@@ -43,6 +52,7 @@ class WifiCoHelperBaseTestCase : public TestCase
     WifiCoHelperBaseTestCase(std::string message)
         : TestCase(message)
     {
+        m_wificohelper.Stop(m_simulationStop);
     }
 
     ~WifiCoHelperBaseTestCase() override
@@ -56,7 +66,7 @@ class WifiCoHelperBaseTestCase : public TestCase
     void SendPackets(size_t num, size_t nodeId, size_t phyId);
 
     /*
-        This function measures the time-duration that a state occupies on a Phy. It should be
+       This function measures the time-duration that a state occupies on a Phy. It should be
        attached to the WifiPhyStateHelper's trace source to receive callbacks. It sums up the
        durations in the function argument received by reference.
     */
@@ -83,7 +93,7 @@ class WifiCoHelperBaseTestCase : public TestCase
                                const std::map<WifiPhyState, Time>& expected);
 
     Time m_simulationStop{Seconds(10.0)};
-    WifiCoHelper m_wificohelper{Seconds(0.0), m_simulationStop};
+    WifiCoHelper m_wificohelper{};
     NodeContainer m_nodes;
     NetDeviceContainer m_devices;
 };
@@ -171,11 +181,17 @@ WifiCoHelperBaseTestCase::CheckChannelOccupancy(const std::map<WifiPhyState, Tim
     }
 }
 
-/*
-    Send one packet from one WifiNetDevice to other.
-    Assert on TX duration at the sender and RX duration at the receiver.
-*/
-
+/**
+ * \ingroup wifi-test
+ * \brief
+ *
+ * This test case configures two ad-hoc Wi-Fi STAs and configures one STA to send a single
+ * broadcast packet to the other at time 5 seconds.  It also configures a WifCoHelper
+ * on both STAs.
+ *
+ * Send one packet from one WifiNetDevice to other.
+ * Assert on TX duration at the sender and RX duration at the receiver.
+ */
 class SendOnePacketTestCase : public WifiCoHelperBaseTestCase
 {
   public:
@@ -301,11 +317,15 @@ SendOnePacketTestCase::DoTeardown()
     }
 }
 
-/*
-    Setup a multilink operation(MLO) scenario. Assert that channel occupancy is measured on each
-   link.
-*/
-
+/**
+ * \ingroup wifi-test
+ * \brief
+ *
+ * This test case configures two ad-hoc Wi-Fi STAs with three links. It configures one STA to send a
+ * single broadcast packet to the other on each link.  It also configures a WifCoHelper on both
+ * STAs.
+ *
+ */
 class MLOTestCase : public WifiCoHelperBaseTestCase
 {
   public:
@@ -477,9 +497,13 @@ MLOTestCase::DoTeardown()
     }
 }
 
-/*
-    Validate a saturated wifi network with one AP and an uplink STA using Bianchi model.
-*/
+/**
+ * \ingroup wifi-test
+ * \brief
+ *
+ * This test case configures one AP and one STA on a single link. It configures the STA to send
+ * traffic to AP at a saturated offered load. It configures WifiCoHelper on both AP and STA.
+ */
 class SaturatedOfferedLoadTestCase : public WifiCoHelperBaseTestCase
 {
   public:
@@ -498,7 +522,6 @@ class SaturatedOfferedLoadTestCase : public WifiCoHelperBaseTestCase
     void DoTeardown() override;
 };
 
-/** Add some help text to this case to describe what it is intended to test. */
 SaturatedOfferedLoadTestCase::SaturatedOfferedLoadTestCase()
     : WifiCoHelperBaseTestCase("A saturated wifi network with one AP and an uplink STA")
 {
@@ -607,17 +630,6 @@ SaturatedOfferedLoadTestCase::DoSetup()
     mobility.Install(wifiStaNodes);
     mobility.Install(wifiApNode);
 
-    InternetStackHelper stack;
-    stack.Install(wifiApNode);
-    stack.Install(wifiStaNodes);
-
-    Ipv4AddressHelper address;
-    address.SetBase("10.1.3.0", "255.255.255.0");
-    address.Assign(staDevices);
-    auto apInterfaces = address.Assign(apDevices);
-
-    Ipv4GlobalRoutingHelper::PopulateRoutingTables();
-
     m_nodes.Add(wifiStaNodes);
     m_nodes.Add(wifiApNode);
 
@@ -625,6 +637,10 @@ SaturatedOfferedLoadTestCase::DoSetup()
     m_devices.Add(apDevices);
 
     m_wificohelper.Enable(m_nodes);
+
+    // Install packet socket on all nodes
+    PacketSocketHelper packetSocket;
+    packetSocket.Install(m_nodes);
 
     for (auto nodeIt = wifiApNode.Begin(); nodeIt != wifiApNode.End(); ++nodeIt)
     {
@@ -635,7 +651,8 @@ SaturatedOfferedLoadTestCase::DoSetup()
         auto psServer = CreateObject<PacketSocketServer>();
         psServer->SetLocal(srvAddr);
         (*nodeIt)->AddApplication(psServer);
-        psServer->SetStartTime(Seconds(0)); // all servers start at 0 s
+        psServer->SetStartTime(Seconds(0));
+        psServer->SetStopTime(m_simulationStop);
     }
 
     for (uint32_t i = 0; i < staDevices.GetN(); ++i)
@@ -679,10 +696,8 @@ SaturatedOfferedLoadTestCase::DoTeardown()
 }
 
 /**
- * \ingroup wifi
- * The TestSuite class names the TestSuite, identifies what type of TestSuite,
- * and enables the TestCases to be run.  Typically, only the constructor for
- * this class must be defined
+ * \ingroup wifi-test
+ * \brief Wifi Channel Occupancy Helper Test Suite
  */
 class WifiCoHelperTestSuite : public TestSuite
 {
@@ -700,11 +715,7 @@ WifiCoHelperTestSuite::WifiCoHelperTestSuite()
 }
 
 /**
- * \ingroup wifi
+ * \ingroup wifi-test
  * WifiCoHelperTestSuite instance variable.
  */
 static WifiCoHelperTestSuite g_WifiCoHelperTestSuite;
-
-} // namespace tests
-
-} // namespace ns3
