@@ -32,7 +32,7 @@
 #include "ns3/string.h"
 #include "ns3/test.h"
 #include "ns3/uinteger.h"
-#include "ns3/wifi-co-helper.h"
+#include "ns3/wifi-co-trace-helper.h"
 #include "ns3/wifi-helper.h"
 #include "ns3/wifi-mpdu.h"
 #include "ns3/wifi-net-device.h"
@@ -82,7 +82,7 @@ class WifiCoHelperBaseTestCase : public TestCase
     Ptr<WifiPhyStateHelper> GetPhyStateHelper(size_t nodeId, size_t phyId);
 
     /**
-     * It get the channel occupancy measured by WifiCoHelper attached to a node and its Phy.
+     * It get the channel occupancy measured by WifiCoTraceHelper attached to a node and its Phy.
      */
     const std::map<WifiPhyState, Time>& GetChannelOccupancy(size_t nodeId, size_t phyId);
 
@@ -93,7 +93,7 @@ class WifiCoHelperBaseTestCase : public TestCase
                                const std::map<WifiPhyState, Time>& expected);
 
     Time m_simulationStop{Seconds(10.0)};
-    WifiCoHelper m_wificohelper{};
+    WifiCoTraceHelper m_wificohelper{};
     NodeContainer m_nodes;
     NetDeviceContainer m_devices;
 };
@@ -265,7 +265,7 @@ SendOnePacketTestCase::DoRun()
     {
         for (size_t p = 0; p < numPhys; p++)
         {
-            // Match the map returned by WifiCoHelper with Expected values.
+            // Match the map returned by WifiCoTraceHelper with Expected values.
             auto& actual = GetChannelOccupancy(d, p);
             auto& expected = expectedDurations[d][p];
             CheckChannelOccupancy(actual, expected);
@@ -276,7 +276,7 @@ SendOnePacketTestCase::DoRun()
 void
 SendOnePacketTestCase::DoSetup()
 {
-    // LogComponentEnable("WifiCoHelper", LOG_LEVEL_INFO);
+    // LogComponentEnable("WifiCoTraceHelper", LOG_LEVEL_INFO);
 
     uint32_t nWifi = 2;
     m_nodes.Create(nWifi);
@@ -409,10 +409,26 @@ MLOTestCase::DoRun()
     {
         for (size_t p = 0; p < numPhys; p++)
         {
-            // Match the map returned by WifiCoHelper with Expected values.
+            // Match the map returned by WifiCoTraceHelper with Expected values.
             auto& actual = GetChannelOccupancy(d, p);
             auto& expected = expectedDurations[d][p];
             CheckChannelOccupancy(actual, expected);
+        }
+    }
+
+    // Assert that statistics after reset should be cleared.
+    m_wificohelper.Reset();
+    NS_TEST_ASSERT_MSG_EQ((m_wificohelper.GetDeviceRecords().size()),
+                          numDevices,
+                          "Placeholder for device records shouldn't be cleared");
+    m_wificohelper.PrintStatistics(std::cout);
+    for (size_t d = 0; d < numDevices; d++)
+    {
+        for (size_t p = 0; p < numPhys; p++)
+        {
+            // Match the map returned by WifiCoTraceHelper with Expected values.
+            auto& statistics = GetChannelOccupancy(d, p);
+            NS_TEST_ASSERT_MSG_EQ((statistics.empty()), true, "Statistics should be cleared");
         }
     }
 }
@@ -420,7 +436,7 @@ MLOTestCase::DoRun()
 void
 MLOTestCase::DoSetup()
 {
-    // LogComponentEnable("WifiCoHelper", LOG_LEVEL_INFO);
+    // LogComponentEnable("WifiCoTraceHelper", LOG_LEVEL_INFO);
 
     uint32_t nWifi = 2;
     m_nodes.Create(nWifi);
@@ -502,7 +518,7 @@ MLOTestCase::DoTeardown()
  * \brief
  *
  * This test case configures one AP and one STA on a single link. It configures the STA to send
- * traffic to AP at a saturated offered load. It configures WifiCoHelper on both AP and STA.
+ * traffic to AP at a saturated offered load. It configures WifiCoTraceHelper on both AP and STA.
  */
 class SaturatedOfferedLoadTestCase : public WifiCoHelperBaseTestCase
 {
@@ -573,7 +589,7 @@ SaturatedOfferedLoadTestCase::DoRun()
     {
         for (size_t p = 0; p < numPhys; p++)
         {
-            // Match the map returned by WifiCoHelper with Expected values.
+            // Match the map returned by WifiCoTraceHelper with Expected values.
             auto& actual = GetChannelOccupancy(d, p);
             auto& expected = expectedDurations[d][p];
             CheckChannelOccupancy(actual, expected);
@@ -584,7 +600,7 @@ SaturatedOfferedLoadTestCase::DoRun()
 void
 SaturatedOfferedLoadTestCase::DoSetup()
 {
-    // LogComponentEnable("WifiCoHelper", LOG_LEVEL_INFO);
+    // LogComponentEnable("WifiCoTraceHelper", LOG_LEVEL_INFO);
 
     uint32_t nWifi = 1;
 
@@ -707,7 +723,7 @@ class WifiCoHelperTestSuite : public TestSuite
 };
 
 WifiCoHelperTestSuite::WifiCoHelperTestSuite()
-    : TestSuite("wificohelper", Type::UNIT)
+    : TestSuite("wifi-co-trace-helper", Type::UNIT)
 {
     AddTestCase(new SendOnePacketTestCase, TestCase::Duration::QUICK);
     AddTestCase(new MLOTestCase, TestCase::Duration::QUICK);

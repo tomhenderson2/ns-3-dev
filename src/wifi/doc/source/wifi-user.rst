@@ -1059,9 +1059,9 @@ The management and control frames (which also include beacons) are filtered out 
 the ``GetStatistics()`` methods, but when the raw PPDU records are retrieved, all PPDUs
 received are available and the user is responsible for further filtering as they see fit.
 
-WifiCoHelper
+WifiCoTraceHelper
 ============
-The ``WifiCoHelper`` (channel occupancy helper) can be used to collect statistics of Wi-Fi channel occupancy, as observed from the perspective of the WifiPhy state of devices or links (in the case of multi-link devices).  The ``WifiPhyStateHelper`` tracks the state of the WifiPhy corresponding to whether it is in idle, transmitting, receiving, or some other state.  This helper object can be added to ns-3 Wi-Fi simulations to track the duration and percentage of time spent in each state.
+The ``WifiCoTraceHelper`` (channel occupancy trace helper) can be used to collect statistics of Wi-Fi channel occupancy, as observed from the perspective of the WifiPhy state of devices or links (in the case of multi-link devices).  The ``WifiPhyStateHelper`` tracks the state of the WifiPhy corresponding to whether it is in idle, transmitting, receiving, or some other state.  This helper object can be added to ns-3 Wi-Fi simulations to track the duration and percentage of time spent in each state.
 
 Wi-Fi channel access relies also on additional busy states that conceptually reside in the MAC layer, corresponding to the Network Allocation Vector (NAV).  The idle states reported herein correspond to the PHY (physical) carrier sense state and not the MAC (virtual) carrier sense state.
 
@@ -1069,7 +1069,7 @@ This helper can be added to a simulation program with statements such as the fol
 
 .. sourcecode:: cpp
 
-    WifiCoHelper coHelper{Seconds(1.0), Seconds(11.0)};
+    WifiCoTraceHelper coHelper{Seconds(1.0), Seconds(11.0)};
 
 The above statement, if placed just prior to the call to ``Simulator::Run(),``
 will declare a helper object and configure it to collect statistics between
@@ -1078,16 +1078,14 @@ as the following sample code:
 
 .. sourcecode:: cpp
 
-    Ptr<WifiNetDevice> apDevice = ...;
-    coHelper.Install("AP", apDevice);
-    Ptr<WifiNetDevice> staDevice = ...;
-    coHelper.Install("STA", staDevice);
-
+    NodeContainer nodes = ...;
+    coHelper.Enable(nodes);
+    
 Then finally, print the results after ``Simulator::Run()`` returns:
 
 .. sourcecode:: cpp
 
-    coHelper.PrintResults(std::cout);
+    coHelper.PrintStatistics(std::cout);
 
 This will print output such as:
 

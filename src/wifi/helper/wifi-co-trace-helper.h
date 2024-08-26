@@ -25,7 +25,6 @@
 
 #include <iostream>
 #include <map>
-#include <optional>
 #include <string>
 #include <vector>
 
@@ -50,10 +49,10 @@ struct DeviceRecord
 };
 
 /**
- * @class WifiCoHelper
+ * @class WifiCoTraceHelper
  * @brief Track channel occupancy durations for WifiNetDevice WifiPhy objects
  *
- * The WifiCoHelper class tracks the duration that a particular WifiPhy object is in different
+ * The WifiCoTraceHelper class tracks the duration that a particular WifiPhy object is in different
  * states.  The states are defined by the ns-3 WifiPhyStateHelper and include states such as
  * IDLE, CCA_BUSY, TX, and RX.  The helper tracks these durations between a user-configured
  * start and end time.  At the end of a simulation, this helper can print out statistics
@@ -62,13 +61,24 @@ struct DeviceRecord
  *
  * This helper supports both single-link devices and multi-link devices (MLD).
  */
-class WifiCoHelper
+class WifiCoTraceHelper
 {
   public:
     /**
      * Default Constructor. It will measure at all times.
      */
-    WifiCoHelper();
+    WifiCoTraceHelper();
+
+    /**
+    * Construct a helper object measuring between two simulation time points
+    *
+    startTime, stopTime)
+    *
+    * @param startTime The measurement start time
+    * @param stopTime The measurement stop time
+    * Default Constructor. It will measure at all time
+    */
+    WifiCoTraceHelper(Time startTime, Time stopTime);
 
     /**
      * Enables trace collection for all nodes and WifiNetDevices in the specified NodeContainer.
@@ -95,7 +105,7 @@ class WifiCoHelper
     void Stop(Time stopTime);
 
     /**
-     * Resets the current statistics, clearing all counts and PPDU records.
+     * Resets the current statistics, clearing all Phy states and durations.
      */
     void Reset();
 
@@ -116,7 +126,7 @@ class WifiCoHelper
     uint32_t m_numDevices{0};
 
     Time m_startTime;
-    Time m_stopTime;
+    Time m_stopTime{Time::Max()};
 
     std::vector<DeviceRecord> m_deviceRecords;
 
@@ -126,7 +136,7 @@ class WifiCoHelper
                             Time duration,
                             WifiPhyState state);
 
-    std::optional<std::map<WifiPhyState, double>> ComputePercentage(
+    std::map<WifiPhyState, double> ComputePercentage(
         const std::map<WifiPhyState, Time>& linkStates) const;
 
     std::ostream& PrintLinkStates(std::ostream& os,

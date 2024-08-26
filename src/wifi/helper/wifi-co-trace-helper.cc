@@ -13,7 +13,7 @@
  * Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
  */
 
-#include "wifi-co-helper.h"
+#include "wifi-co-trace-helper.h"
 
 #include "ns3/assert.h"
 #include "ns3/log.h"
@@ -34,92 +34,91 @@
 namespace ns3
 {
 
-NS_LOG_COMPONENT_DEFINE("WifiCoHelper");
+NS_LOG_COMPONENT_DEFINE("WifiCoTraceHelper");
 
-WifiCoHelper::WifiCoHelper()
+WifiCoTraceHelper::WifiCoTraceHelper()
 {
-    m_startTime = Time(0);
-    m_stopTime = Time::Max();
+    NS_LOG_FUNCTION(this);
+}
+
+WifiCoTraceHelper::WifiCoTraceHelper(Time startTime, Time stopTime)
+{
+    NS_LOG_FUNCTION(this << startTime.As(Time::S) << stopTime.As(Time::S));
+    m_startTime = startTime;
+    m_stopTime = stopTime;
 }
 
 void
-WifiCoHelper::Start(Time start)
+WifiCoTraceHelper::Start(Time start)
 {
-    NS_LOG_FUNCTION(this << "Start at " << start.As(Time::S));
+    NS_LOG_FUNCTION(this << start.As(Time::S));
     m_startTime = start;
 }
 
 void
-WifiCoHelper::Stop(Time stop)
+WifiCoTraceHelper::Stop(Time stop)
 {
-    NS_LOG_FUNCTION(this << "Stop at " << stop.As(Time::S));
+    NS_LOG_FUNCTION(this << stop.As(Time::S));
     m_stopTime = stop;
 }
 
 void
-WifiCoHelper::Reset()
+WifiCoTraceHelper::Reset()
 {
-    NS_LOG_FUNCTION(this << "Reset");
-    for (auto devIt = m_deviceRecords.begin(); devIt != m_deviceRecords.end(); devIt++)
+    NS_LOG_FUNCTION(this);
+
+    for (auto& record : m_deviceRecords)
     {
-        for (auto linkIt = devIt->m_linkStateDurations.begin(); linkIt != devIt->m_linkStateDurations.end();
-             linkIt++)
+        for (auto& linkStats : record.m_linkStateDurations)
         {
-            linkIt->clear();
+            linkStats.clear();
         }
     }
 }
 
 void
-WifiCoHelper::Enable(NodeContainer nodes)
+WifiCoTraceHelper::Enable(NodeContainer nodes)
 {
     NS_LOG_FUNCTION(this << nodes.GetN());
+    NetDeviceContainer netDevices;
     for (uint32_t i = 0; i < nodes.GetN(); i++)
     {
         for (uint32_t j = 0; j < nodes.Get(i)->GetNDevices(); j++)
         {
-            Ptr<WifiNetDevice> device = DynamicCast<WifiNetDevice>(nodes.Get(i)->GetDevice(j));
-            if (!device)
-            {
-                continue;
-            }
-            std::size_t idx = m_numDevices++;
-            m_deviceRecords.emplace_back(device);
-            for (uint32_t k = 0; k < device->GetNPhys(); k++)
-            {
-                PointerValue v;
-                device->GetPhy(k)->GetAttribute("State", v);
-                auto wifiPhyStateHelper = v.Get<WifiPhyStateHelper>();
-                auto linkCallback =
-                    MakeCallback(&WifiCoHelper::NotifyWifiPhyState, this).Bind(idx, k);
-                wifiPhyStateHelper->TraceConnectWithoutContext("State", linkCallback);
-            }
+            netDevices.Add(nodes.Get(i)->GetDevice(j));
         }
     }
+    Enable(netDevices);
 }
 
 void
-WifiCoHelper::Enable(NetDeviceContainer devices)
+WifiCoTraceHelper::Enable(NetDeviceContainer devices)
 {
     NS_LOG_FUNCTION(this << devices.GetN());
-    NodeContainer nodes;
-    // filter NetDevice entries through a std::set to prevent duplicates in the NodeContainer
-    std::set<Ptr<Node>> nodesSeen;
-    for (uint32_t i = 0; i < devices.GetN(); i++)
+
+    for (uint32_t j = 0; j < devices.GetN(); j++)
     {
-        auto nodePtr = devices.Get(i)->GetNode();
-        if (nodesSeen.count(nodePtr) == 0)
+        auto device = DynamicCast<WifiNetDevice>(devices.Get(j));
+        if (!device)
         {
-            nodesSeen.insert(nodePtr);
-            nodes.Add(nodePtr);
+            continue;
+        }
+        auto idx = m_numDevices++;
+        m_deviceRecords.emplace_back(device);
+        for (uint32_t k = 0; k < device->GetNPhys(); k++)
+        {
+            auto wifiPhyStateHelper = device->GetPhy(k)->GetState();
+            auto linkCallback =
+                MakeCallback(&WifiCoTraceHelper::NotifyWifiPhyState, this).Bind(idx, k);
+            wifiPhyStateHelper->TraceConnectWithoutContext("State", linkCallback);
         }
     }
-    Enable(nodes);
 }
 
 void
-WifiCoHelper::PrintStatistics(std::ostream& os) const
+WifiCoTraceHelper::PrintStatistics(std::ostream& os) const
 {
+    NS_LOG_FUNCTION(this);
     NS_ASSERT_MSG(m_deviceRecords.size() == m_numDevices, "m_deviceRecords size mismatch");
 
     // TODO: Print node and device names, if available
@@ -152,20 +151,20 @@ WifiCoHelper::PrintStatistics(std::ostream& os) const
 }
 
 std::ostream&
-WifiCoHelper::PrintLinkStates(std::ostream& os,
-                              const std::map<WifiPhyState, Time>& linkStates) const
+WifiCoTraceHelper::PrintLinkStates(std::ostream& os,
+                                   const std::map<WifiPhyState, Time>& linkStates) const
 {
+    NS_LOG_FUNCTION(this);
     os << "Showing duration by states: " << std::endl;
 
     auto percents = ComputePercentage(linkStates);
     for (const auto& it : linkStates)
     {
         std::string percentValue;
-        if (percents.has_value())
+        if (!percents.empty())
         {
             std::stringstream ss;
-            ss << std::fixed << std::setprecision(2) << "(" << percents.value().at(it.first)
-               << "%)";
+            ss << std::fixed << std::setprecision(2) << "(" << percents.at(it.first) << "%)";
             ss >> percentValue;
         }
         else
@@ -179,18 +178,20 @@ WifiCoHelper::PrintLinkStates(std::ostream& os,
     return os;
 }
 
-std::optional<std::map<WifiPhyState, double>>
-WifiCoHelper::ComputePercentage(const std::map<WifiPhyState, Time>& linkStates) const
+std::map<WifiPhyState, double>
+WifiCoTraceHelper::ComputePercentage(const std::map<WifiPhyState, Time>& linkStates) const
 {
-    Time total{Seconds(0.0)};
+    NS_LOG_FUNCTION(this);
+    Time total;
     for (const auto& it : linkStates)
     {
         total += it.second;
     }
 
-    if (total == Seconds(0))
+    if (total.IsZero())
     {
-        return std::nullopt;
+        std::map<WifiPhyState, double> empty;
+        return empty;
     }
 
     std::map<WifiPhyState, double> percents;
@@ -203,17 +204,17 @@ WifiCoHelper::ComputePercentage(const std::map<WifiPhyState, Time>& linkStates) 
 }
 
 const std::vector<DeviceRecord>&
-WifiCoHelper::GetDeviceRecords() const
+WifiCoTraceHelper::GetDeviceRecords() const
 {
     return m_deviceRecords;
 }
 
 void
-WifiCoHelper::NotifyWifiPhyState(std::size_t idx,
-                                 std::size_t linkId,
-                                 Time start,
-                                 Time duration,
-                                 WifiPhyState state)
+WifiCoTraceHelper::NotifyWifiPhyState(std::size_t idx,
+                                      std::size_t linkId,
+                                      Time start,
+                                      Time duration,
+                                      WifiPhyState state)
 {
     NS_LOG_FUNCTION(this << idx << linkId << start.As(Time::S) << duration.As(Time::US) << state);
     if (start + duration > m_startTime && start < m_stopTime)
@@ -227,6 +228,7 @@ WifiCoHelper::NotifyWifiPhyState(std::size_t idx,
         {
             duration = m_stopTime - start;
         }
+        NS_ASSERT_MSG(!duration.IsNegative(), "Error, negative duration " << duration.As(Time::S));
         NS_LOG_INFO("Add device node "
                     << m_deviceRecords[idx].m_nodeId << " index " << m_deviceRecords[idx].m_ifIndex
                     << " link " << linkId << " measurement for start " << start.As(Time::S)
@@ -239,12 +241,14 @@ DeviceRecord::DeviceRecord(Ptr<WifiNetDevice> device)
     : m_nodeId(device->GetNode()->GetId()),
       m_ifIndex(device->GetIfIndex())
 {
+    NS_LOG_FUNCTION(this << device);
     m_linkStateDurations.resize(device->GetNPhys());
 }
 
 void
 DeviceRecord::AddLinkMeasurement(size_t linkId, Time start, Time duration, WifiPhyState state)
 {
+    NS_LOG_FUNCTION(this << linkId << start.As(Time::S) << duration.As(Time::S) << state);
     NS_ASSERT_MSG(linkId < m_linkStateDurations.size(), "Error in linkId " << linkId);
     m_linkStateDurations[linkId][state] += duration;
 }
