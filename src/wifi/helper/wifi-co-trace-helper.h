@@ -42,7 +42,9 @@ class NetDeviceContainer;
 struct DeviceRecord
 {
     uint32_t m_nodeId;
+    std::string m_nodeName;
     uint32_t m_ifIndex;
+    std::string m_deviceName;
     DeviceRecord(Ptr<WifiNetDevice> device);
     void AddLinkMeasurement(size_t linkId, Time start, Time duration, WifiPhyState state);
     std::vector<std::map<WifiPhyState, Time>> m_linkStateDurations;

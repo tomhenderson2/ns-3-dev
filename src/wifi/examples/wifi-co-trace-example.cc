@@ -46,6 +46,7 @@
 #include "ns3/log.h"
 #include "ns3/mobility-helper.h"
 #include "ns3/mobility-model.h"
+#include "ns3/names.h"
 #include "ns3/neighbor-cache-helper.h"
 #include "ns3/on-off-helper.h"
 #include "ns3/packet-sink-helper.h"
@@ -85,8 +86,13 @@ main(int argc, char* argv[])
 
     NodeContainer apNode;
     apNode.Create(1);
+    Names::Add("AP", apNode.Get(0));
     NodeContainer staNodes;
     staNodes.Create(4);
+    Names::Add("STA0", staNodes.Get(0));
+    Names::Add("STA1", staNodes.Get(1));
+    Names::Add("STA2", staNodes.Get(2));
+    Names::Add("STA3", staNodes.Get(3));
 
     MobilityHelper mobility;
     Ptr<ListPositionAllocator> positionAlloc = CreateObject<ListPositionAllocator>();

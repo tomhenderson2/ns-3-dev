@@ -17,6 +17,7 @@
 
 #include "ns3/assert.h"
 #include "ns3/log.h"
+#include "ns3/names.h"
 #include "ns3/net-device-container.h"
 #include "ns3/node-container.h"
 #include "ns3/node-list.h"
@@ -124,25 +125,33 @@ WifiCoTraceHelper::PrintStatistics(std::ostream& os) const
     // TODO: Print node and device names, if available
     for (size_t i = 0; i < m_numDevices; i++)
     {
+        std::string nodeName = m_deviceRecords[i].m_nodeName;
+        std::string deviceName = m_deviceRecords[i].m_deviceName;
+        if (nodeName.empty())
+        {
+            nodeName = std::to_string(m_deviceRecords[i].m_nodeId);
+        }
+        if (deviceName.empty())
+        {
+            deviceName = std::to_string(m_deviceRecords[i].m_ifIndex);
+        }
         auto numLinks = m_deviceRecords[i].m_linkStateDurations.size();
         if (numLinks == 1)
         {
             os << std::endl
-               << "---- COT for " << m_deviceRecords[i].m_nodeId << ":"
-               << m_deviceRecords[i].m_ifIndex << " ----" << std::endl;
+               << "---- COT for " << nodeName << ":" << deviceName << " ----" << std::endl;
             PrintLinkStates(os, m_deviceRecords[i].m_linkStateDurations[0]);
         }
         else
         {
-            os << "\nDevice \"" << m_deviceRecords[i].m_nodeId << ":"
-               << m_deviceRecords[i].m_ifIndex
+            os << "\nDevice \"" << nodeName << ":" << m_deviceRecords[i].m_ifIndex
                << "\" is a MLD. Showing duration of its links: " << std::endl;
             int linkId = 0;
             for (auto& linkStates : m_deviceRecords[i].m_linkStateDurations)
             {
                 os << std::endl
-                   << "---- COT for " << m_deviceRecords[i].m_nodeId << ":"
-                   << m_deviceRecords[i].m_ifIndex << "#Link" << linkId++ << " ---" << std::endl;
+                   << "---- COT for " << m_deviceRecords[i].m_nodeId << ":" << deviceName << "#Link"
+                   << linkId++ << " ---" << std::endl;
                 PrintLinkStates(os, linkStates);
             }
         }
@@ -242,6 +251,14 @@ DeviceRecord::DeviceRecord(Ptr<WifiNetDevice> device)
       m_ifIndex(device->GetIfIndex())
 {
     NS_LOG_FUNCTION(this << device);
+    if (!Names::FindName(device->GetNode()).empty())
+    {
+        m_nodeName = Names::FindName(device->GetNode());
+    }
+    if (!Names::FindName(device).empty())
+    {
+        m_deviceName = Names::FindName(device);
+    }
     m_linkStateDurations.resize(device->GetNPhys());
 }
 
