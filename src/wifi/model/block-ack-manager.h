@@ -342,6 +342,11 @@ class BlockAckManager : public Object
      * typedef for a callback to invoke when an MPDU is dropped.
      */
     typedef Callback<void, Ptr<const WifiMpdu>> DroppedOldMpdu;
+    /**
+     * typedef for a traced callback to invoke when an MPDU is successfully acknowledged,
+     * providing also the link ID of the link the MPDU was successfully sent on.
+     */
+    typedef TracedCallback<Ptr<const WifiMpdu>, uint8_t> AckedMpduTracedCallback;
 
     /**
      * \param callback the callback to invoke when a
@@ -500,6 +505,7 @@ class BlockAckManager : public Object
     TxOk m_txOkCallback;                                    ///< transmit OK callback
     TxFailed m_txFailedCallback;                            ///< transmit failed callback
     DroppedOldMpdu m_droppedOldMpduCallback;                ///< the dropped MPDU callback
+    AckedMpduTracedCallback m_ackedMpduTracedCb;            ///< the AckedMpdu traced callback
 
     /**
      * The trace source fired when a state transition occurred.

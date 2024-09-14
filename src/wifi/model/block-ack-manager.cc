@@ -40,7 +40,11 @@ BlockAckManager::GetTypeId()
             .AddTraceSource("AgreementState",
                             "The state of the ADDBA handshake",
                             MakeTraceSourceAccessor(&BlockAckManager::m_originatorAgreementState),
-                            "ns3::BlockAckManager::AgreementStateTracedCallback");
+                            "ns3::BlockAckManager::AgreementStateTracedCallback")
+            .AddTraceSource("AckedMpdu",
+                            "An MPDU that was successfully acknowledged by a Block Ack.",
+                            MakeTraceSourceAccessor(&BlockAckManager::m_ackedMpduTracedCb),
+                            "ns3::BlockAckManager::AckedMpduTracedCallback");
     return tid;
 }
 
@@ -375,6 +379,7 @@ BlockAckManager::NotifyGotAck(uint8_t linkId, Ptr<const WifiMpdu> mpdu)
     {
         if ((*queueIt)->GetHeader().GetSequenceNumber() == mpdu->GetHeader().GetSequenceNumber())
         {
+            m_ackedMpduTracedCb(*queueIt, *((*queueIt)->GetInFlightLinkIds().begin()));
             m_queue->DequeueIfQueued({*queueIt});
             HandleInFlightMpdu(linkId, queueIt, ACKNOWLEDGED, it, Simulator::Now());
             break;
@@ -464,6 +469,7 @@ BlockAckManager::NotifyGotBlockAck(uint8_t linkId,
             {
                 m_txOkCallback(*queueIt);
             }
+            m_ackedMpduTracedCb(*queueIt, *((*queueIt)->GetInFlightLinkIds().begin()));
             acked.emplace_back(*queueIt);
             queueIt = HandleInFlightMpdu(linkId, queueIt, ACKNOWLEDGED, it, now);
         }
