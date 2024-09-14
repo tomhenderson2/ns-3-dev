@@ -35,10 +35,15 @@ NS_OBJECT_ENSURE_REGISTERED(FrameExchangeManager);
 TypeId
 FrameExchangeManager::GetTypeId()
 {
-    static TypeId tid = TypeId("ns3::FrameExchangeManager")
-                            .SetParent<Object>()
-                            .AddConstructor<FrameExchangeManager>()
-                            .SetGroupName("Wifi");
+    static TypeId tid =
+        TypeId("ns3::FrameExchangeManager")
+            .SetParent<Object>()
+            .AddConstructor<FrameExchangeManager>()
+            .SetGroupName("Wifi")
+            .AddTraceSource("AckedMpdu",
+                            "An MPDU that was successfully acknowledged by a regular Ack.",
+                            MakeTraceSourceAccessor(&FrameExchangeManager::m_ackedMpduTracedCb),
+                            "ns3::FrameExchangeManager::AckedMpduTracedCallback");
     return tid;
 }
 
@@ -1412,6 +1417,7 @@ FrameExchangeManager::ReceivedNormalAck(Ptr<WifiMpdu> mpdu,
     // When fragmentation is used, only update manager when the last fragment is acknowledged
     if (!mpdu->GetHeader().IsMoreFragments())
     {
+        m_ackedMpduTracedCb(mpdu, m_linkId);
         GetWifiRemoteStationManager()->ReportRxOk(sender, rxInfo, ackTxVector);
         GetWifiRemoteStationManager()->ReportDataOk(mpdu,
                                                     rxInfo.snr,
