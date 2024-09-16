@@ -1063,6 +1063,111 @@ The management and control frames (which also include beacons) are filtered out 
 the ``GetStatistics()`` methods, but when the raw PPDU records are retrieved, all PPDUs
 received are available and the user is responsible for further filtering as they see fit.
 
+WifiTxStatsHelper
+=================
+
+The ``WifiTxStatsHelper`` is complementary to the ``WifiPhyRxTraceHelper``.  Where the latter
+is used to collect statistics of Wi-Fi reception events at the physical layer, the former
+is used for collecting statistics on the transmit side at the MAC layer, including the
+number of transmissions and retransmissions of an MPDU.  In addition, the helper tracks
+the duration of time that MPDUs are enqueued, including the durations that they reside
+within the MAC queue.
+
+The trace helper works by hooking MAC- and PHY-level traces on the applicable nodes, devices,
+and links (in multi-link operation), and maintaining per-MPDU records of every transmission.
+We explain the operation by way of first reviewing how a simulation is configured to
+use the helper, and then reviewing the public API.
+
+A sample usage of this trace helper is as follows, as can be explored by extending an
+existing Wi-fi example program.  First, declare an instance of the helper, as one might do
+with other Wi-Fi helpers, prior to calling ``Simulation::Run()``:
+
+.. sourcecode:: cpp
+
+  WifiTxStatsHelper txStatsHelper;
+
+You may need to include the trace helper's header if it is not otherwise included by the
+wifi module header:
+
+.. sourcecode:: cpp
+
+  #include "ns3/wifi-tx-stats-helper.h"
+
+Next, enable the trace helper on some subset of the Wi-Fi nodes in the simulation.  This step
+will hook traces on all of the nodes or devices enabled.  Two methods are provided, depending
+on whether a NodeContainer or NetDeviceContainer is enabled:
+
+.. sourcecode:: cpp
+
+   NodeContainer n;
+   txStatsHelper.Enable(n);
+
+or
+
+.. sourcecode:: cpp
+
+   NetDeviceContainer d;
+   txStatsHelper.Enable(d);
+
+By default, statistics will be collected between the start and stop times, which default to
+collecting statistics for the whole simulation.  To limit the duration, the following methods
+can be used, as an example:
+
+.. sourcecode:: cpp
+
+   txStatsHelper.Start(Seconds(1));
+   txStatsHelper.Stop(Seconds(10));
+
+Alternatively, the constructor is overloaded to allow these arguments to be passed there instead:
+
+.. sourcecode:: cpp
+
+  WifiTxStatsHelper txStatsHelper(Seconds(1), Seconds(10));
+
+The following three methods provide the output:
+
+.. sourcecode:: cpp
+
+   TxStatistics GetStatistics() const;
+    const SuccessRecords& GetSuccessRecords() const;
+    const FailureRecords& GetFailureRecords() const;
+
+The first method returns a struct with statistics on the transmit outcomes of the enabled
+devices.  The members of the ``TxStatistics`` struct are as follows:
+
+1. ``m_numSuccessesPerNodeDeviceLink``: This nested C++ map structure counts the number of
+   successful MPDU transmissions that were observed, organized on a per-node, per-device, and
+   per-link basis.
+2. ``m_numRetransmittedPerNodeDevice``:  This nested C++ map structure counts the number of
+   retransmissions that were observed, organized on a per-node, per-device basis.  Per-link
+   statistics are not available for retransmissions, or for the next struct member.
+3. ``m_numFailedPerNodeDevice``:  This nexted C++ map structure counts the number of failures
+   (maximum retries exceeded) that were observed, organized on a per-node, per-device basis.
+4. ``m_numSuccess``: This is an aggregate count of all successful transmissions (i.e., by
+   counting all of the elements of 1) above).
+5. ``m_numRetransmitted``: This is an aggregate count of all MPDU retransmissions (i.e., by
+   counting all of the elements of 2) above).
+6. ``m_numFailed``: This is an aggregate count of all MPDU failures (i.e., by counting all of
+   the elements of 3) above.
+
+A more detailed look can be obtained by the methods ``GetSuccessRecords()`` and
+``GetFailureRecords()``.  These methods export nested C++ maps of sucesss and failure records,
+in the form of ``struct MpduRecord``, and organized by node, and device, and also by
+link-id in the case of success records (link-id is not available for failure records).
+Each ``MpduRecord`` tracks the time of enqueue, the time of first transmission, the ack time,
+and the dequeue time (a dequeue occurs when the MPDU is either positively acked or is discarded
+due to too many retransmissions.  The node ID, device ID, MPDU sequence number, and TID are
+recorded, and the number of retransmissions (if any) are counted.  Finally, for successful
+MPDUs, the ``m_successLinkId`` field tracks the link ID that the MPDU was ultimately
+acknowledged on.  To get a complete accounting of all MPDUs tracked by the helper, both
+``GetSuccessRecords()`` and ``GetFailureRecords()`` must be queried; all MPDU results
+will end up in one of the two maps.
+
+Finally, a ``Reset()`` method is provided, to clear the success and failure records.  If
+this method is called, any in-progress MPDUs (i.e., those that have been queued but have
+neither been positively acked nor reached the maximum number of retries) are kept, but
+any completed records are deleted.
+
 HT configuration
 ================
 
