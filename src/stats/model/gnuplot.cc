@@ -10,6 +10,7 @@
 
 #include "ns3/assert.h"
 
+#include <algorithm>
 #include <ostream>
 #include <stdexcept>
 
@@ -162,8 +163,9 @@ struct Gnuplot2dDataset::Data2d : public GnuplotDataset::Data
 {
     // *** Data Variables ***
 
-    Style m_style;         //!< The plotting style to use for this dataset.
-    ErrorBars m_errorBars; //!< Whether errorbars should be used for this dataset.
+    Style m_style;             //!< The plotting style to use for this dataset.
+    std::string m_styleString; //!< The plotting style to use for this dataset.
+    ErrorBars m_errorBars;     //!< Whether errorbars should be used for this dataset.
 
     PointSet m_pointset; //!< The set of points in this data set
 
@@ -185,6 +187,7 @@ struct Gnuplot2dDataset::Data2d : public GnuplotDataset::Data
 Gnuplot2dDataset::Data2d::Data2d(const std::string& title)
     : Data(title),
       m_style(m_defaultStyle),
+      m_styleString(m_defaultStringStyle),
       m_errorBars(m_defaultErrorBars)
 {
 }
@@ -212,65 +215,72 @@ Gnuplot2dDataset::Data2d::PrintExpression(std::ostream& os,
         os << "\"" << dataFileName << "\" index " << dataFileDatasetIndex;
     }
 
-    if (!m_title.empty())
+    if (!m_title.empty() && !(m_title == "Untitled"))
     {
         os << " title \"" << m_title << "\"";
     }
 
-    switch (m_style)
+    if (!m_styleString.empty())
     {
-    case LINES:
-        os << " with lines";
-        break;
-    case POINTS:
-        switch (m_errorBars)
+        os << " " << m_styleString;
+    }
+    else
+    {
+        switch (m_style)
         {
-        case NONE:
-            os << " with points";
+        case LINES:
+            os << " with lines";
             break;
-        case X:
-            os << " with xerrorbars";
+        case POINTS:
+            switch (m_errorBars)
+            {
+            case NONE:
+                os << " with points";
+                break;
+            case X:
+                os << " with xerrorbars";
+                break;
+            case Y:
+                os << " with yerrorbars";
+                break;
+            case XY:
+                os << " with xyerrorbars";
+                break;
+            }
             break;
-        case Y:
-            os << " with yerrorbars";
+        case LINES_POINTS:
+            switch (m_errorBars)
+            {
+            case NONE:
+                os << " with linespoints";
+                break;
+            case X:
+                os << " with errorlines";
+                break;
+            case Y:
+                os << " with yerrorlines";
+                break;
+            case XY:
+                os << " with xyerrorlines";
+                break;
+            }
             break;
-        case XY:
-            os << " with xyerrorbars";
+        case DOTS:
+            os << " with dots";
+            break;
+        case IMPULSES:
+            os << " with impulses";
+            break;
+        case STEPS:
+            os << " with steps";
+            break;
+        case FSTEPS:
+            os << " with fsteps";
+            break;
+        case HISTEPS:
+            os << " with histeps";
             break;
         }
-        break;
-    case LINES_POINTS:
-        switch (m_errorBars)
-        {
-        case NONE:
-            os << " with linespoints";
-            break;
-        case X:
-            os << " with errorlines";
-            break;
-        case Y:
-            os << " with yerrorlines";
-            break;
-        case XY:
-            os << " with xyerrorlines";
-            break;
-        }
-        break;
-    case DOTS:
-        os << " with dots";
-        break;
-    case IMPULSES:
-        os << " with impulses";
-        break;
-    case STEPS:
-        os << " with steps";
-        break;
-    case FSTEPS:
-        os << " with fsteps";
-        break;
-    case HISTEPS:
-        os << " with histeps";
-        break;
     }
 
     if (!m_extra.empty())
@@ -293,7 +303,7 @@ Gnuplot2dDataset::Data2d::PrintDataFile(std::ostream& os, bool generateOneOutput
         switch (m_errorBars)
         {
         case NONE:
-            os << i->x << " " << i->y << std::endl;
+            os << i->x << " " << i->y << " " << i->label << std::endl;
             break;
         case X:
             os << i->x << " " << i->y << " " << i->dx << std::endl;
@@ -330,6 +340,8 @@ Gnuplot2dDataset::Data2d::IsEmpty() const
 
 /// Default plot style static instance
 Gnuplot2dDataset::Style Gnuplot2dDataset::m_defaultStyle = LINES;
+/// Default plot style string static instance
+std::string Gnuplot2dDataset::m_defaultStringStyle = "";
 /// Default error bars type static instance
 Gnuplot2dDataset::ErrorBars Gnuplot2dDataset::m_defaultErrorBars = NONE;
 
@@ -351,6 +363,12 @@ Gnuplot2dDataset::SetStyle(Style style)
 }
 
 void
+Gnuplot2dDataset::SetStyle(const std::string& style)
+{
+    reinterpret_cast<Data2d*>(m_data)->m_styleString = style;
+}
+
+void
 Gnuplot2dDataset::SetDefaultErrorBars(ErrorBars errorBars)
 {
     m_defaultErrorBars = errorBars;
@@ -360,6 +378,21 @@ void
 Gnuplot2dDataset::SetErrorBars(ErrorBars errorBars)
 {
     reinterpret_cast<Data2d*>(m_data)->m_errorBars = errorBars;
+}
+
+void
+Gnuplot2dDataset::Invert()
+{
+    // for (Point XYpoint : reinterpret_cast<Data2d*>(m_data)->m_pointset)
+    // {
+    //     NS_LOG_UNCOND("X: " << XYpoint.x << " Y: " << XYpoint.y << "\n");
+    // }
+    std::reverse(reinterpret_cast<Data2d*>(m_data)->m_pointset.begin(),
+                 reinterpret_cast<Data2d*>(m_data)->m_pointset.end());
+    // for (Point XYpoint : reinterpret_cast<Data2d*>(m_data)->m_pointset)
+    // {
+    //     NS_LOG_UNCOND("X: " << XYpoint.x << " Y: " << XYpoint.y << "\n");
+    // }
 }
 
 void
@@ -373,6 +406,17 @@ Gnuplot2dDataset::Add(double x, double y)
     data.y = y;
     data.dx = 0.0;
     data.dy = 0.0;
+    reinterpret_cast<Data2d*>(m_data)->m_pointset.push_back(data);
+}
+
+void
+Gnuplot2dDataset::Add(double x, double y, std::string label)
+{
+    struct Point data;
+    data.empty = false;
+    data.x = x;
+    data.y = y;
+    data.label = label;
     reinterpret_cast<Data2d*>(m_data)->m_pointset.push_back(data);
 }
 
@@ -410,6 +454,10 @@ Gnuplot2dDataset::AddEmptyLine()
 {
     Point data;
     data.empty = true;
+    data.x = 0;
+    data.y = 0;
+    data.dx = 0;
+    data.dy = 0;
     reinterpret_cast<Data2d*>(m_data)->m_pointset.push_back(data);
 }
 
@@ -548,14 +596,14 @@ Gnuplot3dDataset::Data3d::PrintExpression(std::ostream& os,
 {
     os << "\"-\" ";
 
+    if (!m_style.empty() && !(m_title == "Untitled"))
+    {
+        os << " title \"" << m_title << "\"";
+    }
+
     if (!m_style.empty())
     {
         os << " " << m_style;
-    }
-
-    if (!m_title.empty())
-    {
-        os << " title \"" << m_title << "\"";
     }
 
     if (!m_extra.empty())
@@ -575,7 +623,13 @@ Gnuplot3dDataset::Data3d::PrintDataFile(std::ostream& os, bool generateOneOutput
             continue;
         }
 
-        os << i->x << " " << i->y << " " << i->z << std::endl;
+        os << i->x << " " << i->y << " " << i->z << " " << i->label << std::endl;
+
+        // os << i->x << " " << i->y << " " << i->label << std::endl;
+        // if (i->label)
+        // {
+        //     os << i->x << " " << i->y << " " << i->z << i->label << std::endl;
+        // }
     }
     os << "e" << std::endl;
 }
@@ -619,10 +673,24 @@ Gnuplot3dDataset::Add(double x, double y, double z)
 }
 
 void
+Gnuplot3dDataset::Add(double x, double y, double z, std::string label)
+{
+    struct Point data;
+    data.empty = false;
+    data.x = x;
+    data.y = y;
+    data.label = label;
+    reinterpret_cast<Data3d*>(m_data)->m_pointset.push_back(data);
+}
+
+void
 Gnuplot3dDataset::AddEmptyLine()
 {
     Point data;
     data.empty = true;
+    data.x = 0;
+    data.y = 0;
+    data.z = 0;
     reinterpret_cast<Data3d*>(m_data)->m_pointset.push_back(data);
 }
 
@@ -843,8 +911,8 @@ Gnuplot::GenerateOutput(std::ostream& osControl, std::ostream& osData, std::stri
 
     for (auto i = m_datasets.begin() + 1; i != m_datasets.end(); ++i)
     {
-        NS_ASSERT_MSG(command == i->m_data->GetCommand(),
-                      "Cannot mix 'plot' and 'splot' GnuplotDatasets.");
+        // NS_ASSERT_MSG(command == i->m_data->GetCommand(),
+        //               "Cannot mix 'plot' and 'splot' GnuplotDatasets.");
     }
 
     osControl << command << " ";
