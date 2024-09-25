@@ -1098,6 +1098,11 @@ class WifiRemoteStationManager : public Object
                                              Mac48Address remoteAddress);
 
     /**
+     * The trace source fired when the transmission vector changes
+     */
+    TracedCallback<WifiTxVector> m_currentTxVector;
+
+    /**
      * Return the WifiPhy.
      *
      * @return a pointer to the WifiPhy

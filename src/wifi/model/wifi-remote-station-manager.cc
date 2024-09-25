@@ -146,7 +146,11 @@ WifiRemoteStationManager::GetTypeId()
                 "MacTxFinalDataFailed",
                 "The transmission of a data packet has exceeded the maximum number of attempts",
                 MakeTraceSourceAccessor(&WifiRemoteStationManager::m_macTxFinalDataFailed),
-                "ns3::Mac48Address::TracedCallback");
+                "ns3::Mac48Address::TracedCallback")
+            .AddTraceSource("TxVectorChange",
+                            "The transmission vector changed",
+                            MakeTraceSourceAccessor(&WifiRemoteStationManager::m_currentTxVector),
+                            "ns3::WifiTxVector::TracedCallback");
     return tid;
 }
 

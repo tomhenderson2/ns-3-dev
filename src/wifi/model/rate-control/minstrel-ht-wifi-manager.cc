@@ -909,7 +909,7 @@ MinstrelHtWifiManager::UpdateRate(MinstrelHtWifiRemoteStation* station)
             1 + station->m_groupsTable[maxTpGroupId].m_ratesTable[maxTp2RateId].retryCount)
         {
             NS_LOG_DEBUG("Sampling use the MaxTP rate");
-            station->m_txrate = station->m_maxTpRate2;
+            station->m_txrate = station->m_maxTpRate2; // why Tprate2?
         }
 
         /// Use the best probability rate.
@@ -1086,6 +1086,7 @@ MinstrelHtWifiManager::DoGetDataTxVector(WifiRemoteStation* st, MHz_u allowedWid
     if (m_currentRate != dataRate && !station->m_isSampling)
     {
         NS_LOG_DEBUG("New datarate: " << dataRate);
+        m_currentTxVector(txVector);
         m_currentRate = dataRate;
     }
     return txVector;
@@ -1349,11 +1350,6 @@ MinstrelHtWifiManager::FindRate(MinstrelHtWifiRemoteStation* station)
             if (sampleIdx != station->m_maxTpRate && sampleIdx != station->m_maxTpRate2 &&
                 sampleIdx != station->m_maxProbRate && sampleRateInfo.ewmaProb <= 95)
             {
-                /**
-                 * Make sure that lower rates get sampled only occasionally,
-                 * if the link is working perfectly.
-                 */
-
                 uint8_t maxTpGroupId = GetGroupId(station->m_maxTpRate);
                 uint8_t maxTp2GroupId = GetGroupId(station->m_maxTpRate2);
                 uint8_t maxTp2RateId = GetRateId(station->m_maxTpRate2);
@@ -1374,6 +1370,11 @@ MinstrelHtWifiManager::FindRate(MinstrelHtWifiRemoteStation* station)
                              << sampleDuration << " maxTp2Duration= " << maxTp2Duration
                              << " maxProbDuration= " << maxProbDuration << " sampleStreams= "
                              << +sampleStreams << " maxTpStreams= " << +maxTpStreams);
+                /**
+                 * Make sure that lower rates get sampled only occasionally,
+                 * if the link is working perfectly.
+                 */
+
                 if (sampleDuration < maxTp2Duration ||
                     (sampleStreams < maxTpStreams && sampleDuration < maxProbDuration))
                 {

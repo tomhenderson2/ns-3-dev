@@ -510,6 +510,7 @@ IdealWifiManager::DoGetDataTxVector(WifiRemoteStation* st, MHz_u allowedWidth)
     if (m_currentRate != maxDataRate)
     {
         NS_LOG_DEBUG("New datarate: " << maxDataRate);
+        m_currentTxVector(bestTxVector);
         m_currentRate = maxDataRate;
     }
     return bestTxVector;
