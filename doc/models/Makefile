@@ -362,9 +362,12 @@ SOURCEFIGS = \
 	$(SRC)/lr-wpan/doc/lr-wpan-data-example.dia \
 	$(SRC)/lr-wpan/doc/lr-wpan-phy.dia \
 	$(SRC)/lr-wpan/doc/lr-wpan-primitives.dia \
-	$(SRC)/lr-wpan/doc/802-15-4-ber.eps \
-	$(SRC)/lr-wpan/doc/802-15-4-per-sens.eps \
-	$(SRC)/lr-wpan/doc/802-15-4-psr-distance.eps \
+	$(SRC)/lr-wpan/doc/802.15.4-ber.pdf \
+	$(SRC)/lr-wpan/doc/802.15.4-ber.png \
+	$(SRC)/lr-wpan/doc/802.15.4-per-vs-rxSignal.pdf \
+	$(SRC)/lr-wpan/doc/802.15.4-per-vs-rxSignal.png \
+	$(SRC)/lr-wpan/doc/802.15.4-psr-distance.pdf \
+	$(SRC)/lr-wpan/doc/802.15.4-psr-distance.png \
 	$(SRC)/energy/doc/figures/dischargeCurve.png \
 	$(SRC)/energy/doc/figures/energyFramework.dia \
 	$(SRC)/energy/doc/figures/leadacid.png \
@@ -465,9 +468,6 @@ IMAGES_EPS = \
 	$(FIGURES)/lr-wpan-data-example.eps \
 	$(FIGURES)/lr-wpan-arch.eps \
 	$(FIGURES)/lr-wpan-assocSequence.eps \
-	$(FIGURES)/802-15-4-ber.eps \
-	$(FIGURES)/802-15-4-per-sens.eps \
-	$(FIGURES)/802-15-4-psr-distance.eps \
 	$(FIGURES)/energyFramework.eps \
 	$(FIGURES)/clear-channel.eps \
 	$(FIGURES)/assoc-manager.eps \

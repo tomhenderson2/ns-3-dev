@@ -190,9 +190,9 @@ Loading this file into gnuplot yields a file ``802.15.4-per-vs-rsSignal.eps``, w
 be converted to pdf or other formats. Packet payload size, Tx power and Rx sensitivity can be configured.
 The point where the blue line crosses with the PER indicates the Rx sensitivity. The default output is shown below.
 
-.. _fig-802-15-4-per-sens:
+.. _fig-802.15.4-per-vs-rxSignal:
 
-.. figure:: figures/802-15-4-per-sens.*
+.. figure:: figures/802.15.4-per-vs-rxSignal.*
 
     Default output of the program ``lr-wpan-per-plot.cc``
 
@@ -470,9 +470,9 @@ of multiple runs using different Rx sensitivity values. A higher Rx sensitivity 
 in a increased communication distance but also makes the radio susceptible to more interference from
 surrounding devices.
 
-.. _fig-802-15-4-psr-distance:
+.. _fig-802.15.4-psr-distance:
 
-.. figure:: figures/802-15-4-psr-distance.*
+.. figure:: figures/802.15.4-psr-distance.*
 
     Default output of the program ``lr-wpan-error-distance-plot.cc``
 
@@ -505,9 +505,17 @@ validated by hand against expected behavior.  The below plot is an example
 of the error model validation and can be reproduced by running
 ``lr-wpan-error-model-plot.cc``:
 
-.. _fig-802-15-4-ber:
+..
+  Note: The Gnuplot generates an .eps file.  To generate and save new
+  pdf and png files, use gnuplot to generate a new .eps file, and then
+  run the following two commands for converting to png and pdf without
+  loss of resolution (requires ImageMagick and epspdf utilities):
+  epspdf 802.15.4-ber.eps 802.15.4-ber.pdf
+  convert -density 300 802.15.4-ber.eps -resize 512x512 802.15.4-ber.png
 
-.. figure:: figures/802-15-4-ber.*
+.. _fig-802.15.4-ber:
+
+.. figure:: figures/802.15.4-ber.*
 
     Default output of the program ``lr-wpan-error-model-plot.cc``
 
