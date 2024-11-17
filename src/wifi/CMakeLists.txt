@@ -352,6 +352,7 @@ build_lib(
     test/block-ack-test-suite.cc
     test/channel-access-manager-test.cc
     test/inter-bss-test-suite.cc
+    test/minstrel-test-suite.cc
     test/power-rate-adaptation-test.cc
     test/power-save-test.cc
     test/spectrum-wifi-phy-test.cc
