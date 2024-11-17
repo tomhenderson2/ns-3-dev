@@ -1,4 +1,15 @@
 build_lib_example(
+  NAME minstrel-example
+  SOURCE_FILES minstrel-example.cc
+  LIBRARIES_TO_LINK
+    ${libcore}
+    ${libmobility}
+    ${libnetwork}
+    ${libwifi}
+    ${libstats}
+)
+
+build_lib_example(
   NAME wifi-phy-test
   SOURCE_FILES wifi-phy-test.cc
   LIBRARIES_TO_LINK
