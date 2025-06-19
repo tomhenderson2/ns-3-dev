@@ -132,3 +132,13 @@ build_example(
     ${libapplications}
     ${libinternet}
 )
+
+build_example(
+  NAME simple-ipv6-global-routing
+  SOURCE_FILES simple-ipv6-global-routing.cc
+  LIBRARIES_TO_LINK
+    ${libpoint-to-point}
+    ${libinternet}
+    ${libapplications}
+    ${libinternet-apps}
+)

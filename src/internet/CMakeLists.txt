@@ -12,6 +12,8 @@ set(source_files
     helper/ipv6-list-routing-helper.cc
     helper/ipv6-routing-helper.cc
     helper/ipv6-static-routing-helper.cc
+    helper/ipv6-global-routing-helper.cc
+    helper/global-routing-helper.cc
     helper/neighbor-cache-helper.cc
     helper/rip-helper.cc
     helper/ripng-helper.cc
@@ -126,6 +128,8 @@ set(source_files
     model/udp-socket-factory.cc
     model/udp-socket-impl.cc
     model/udp-socket.cc
+    model/address-global-routing.cc
+    model/ipv6-global-routing.cc
 )
 
 set(header_files
@@ -142,6 +146,8 @@ set(header_files
     helper/ipv6-list-routing-helper.h
     helper/ipv6-routing-helper.h
     helper/ipv6-static-routing-helper.h
+    helper/ipv6-global-routing-helper.h
+    helper/global-routing-helper.h
     helper/neighbor-cache-helper.h
     helper/rip-helper.h
     helper/ripng-helper.h
@@ -249,6 +255,8 @@ set(header_files
     model/udp-socket-factory.h
     model/udp-socket.h
     model/windowed-filter.h
+    model/address-global-routing.h
+    model/ipv6-global-routing.h
 )
 
 set(private_header_files)
