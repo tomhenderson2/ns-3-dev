@@ -82,7 +82,7 @@ Watt_u DbmToW(units::power::dBm_t val);
  *
  * @return ratio in linear scale
  */
-double DbToRatio(units::power::dB_t val);
+double DbToRatio(units::dimensionless::dB_t val);
 /**
  * Convert from Watts to dBm.
  *
@@ -98,7 +98,7 @@ units::power::dBm_t WToDbm(Watt_u val);
  *
  * @return the value in dB
  */
-units::power::dB_t RatioToDb(double ratio);
+units::dimensionless::dB_t RatioToDb(double ratio);
 
 /**
  * Convert from MHz to Hz.

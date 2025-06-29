@@ -63,7 +63,7 @@ class TableBasedErrorRateModel : public ErrorRateModel
      * @param precision the precision to use
      * @return the rounded SNR to the specified precision
      */
-    units::power::dB_t RoundSnr(units::power::dB_t snr, double precision) const;
+    units::dimensionless::dB_t RoundSnr(units::dimensionless::dB_t snr, double precision) const;
 
     /**
      * Fetch the frame success rate for a given Wi-Fi mode, TXVECTOR, SNR and frame size.

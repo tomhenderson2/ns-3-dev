@@ -554,7 +554,7 @@ WifiPhy::GetCcaSensitivityThreshold() const
 }
 
 void
-WifiPhy::SetRxNoiseFigure(units::power::dB_t noiseFigure)
+WifiPhy::SetRxNoiseFigure(units::dimensionless::dB_t noiseFigure)
 {
     NS_LOG_FUNCTION(this << noiseFigure);
     if (m_interference)

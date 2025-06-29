@@ -78,8 +78,103 @@ operator>>(std::istream& is, units::power::dBm_t& dBm)
     return is;
 }
 
+/**
+ * @brief Stream extraction operator for units::power::dBW_t
+ * @param [in,out] is The stream
+ * @param [out] decibel the output value
+ * @return The stream
+ */
+inline std::istream&
+operator>>(std::istream& is, units::power::dBW_t& dBW)
+{
+    std::string value;
+    is >> value;
+    bool ok = true;
+    auto pos = value.find('_');
+    if (pos == std::string::npos)
+    {
+        ok = false;
+    }
+    auto unit = value.substr(pos + 1);
+    if (unit != "dBm")
+    {
+        ok = false;
+    }
+    auto number = value.substr(0, pos);
+    if (!ok)
+    {
+        is.setstate(std::ios_base::failbit);
+    }
+    dBW = units::power::dBW_t(std::strtod(number.c_str(), nullptr));
+    return is;
+}
+
+/**
+ * @brief Stream extraction operator for units::power::Watt_t
+ * @param [in,out] is The stream
+ * @param [out] decibel the output value
+ * @return The stream
+ */
+inline std::istream&
+operator>>(std::istream& is, units::power::watt_t& Watt)
+{
+    std::string value;
+    is >> value;
+    bool ok = true;
+    auto pos = value.find('_');
+    if (pos == std::string::npos)
+    {
+        ok = false;
+    }
+    auto unit = value.substr(pos + 1);
+    if (unit != "dBm")
+    {
+        ok = false;
+    }
+    auto number = value.substr(0, pos);
+    if (!ok)
+    {
+        is.setstate(std::ios_base::failbit);
+    }
+    Watt = units::power::watt_t(std::strtod(number.c_str(), nullptr));
+    return is;
+}
+
+/**
+ * @brief Stream extraction operator for units::power::MilliWatt_t
+ * @param [in,out] is The stream
+ * @param [out] decibel the output value
+ * @return The stream
+ */
+inline std::istream&
+operator>>(std::istream& is, units::power::milliwatt_t& MilliWatt)
+{
+    std::string value;
+    is >> value;
+    bool ok = true;
+    auto pos = value.find('_');
+    if (pos == std::string::npos)
+    {
+        ok = false;
+    }
+    auto unit = value.substr(pos + 1);
+    if (unit != "dBm")
+    {
+        ok = false;
+    }
+    auto number = value.substr(0, pos);
+    if (!ok)
+    {
+        is.setstate(std::ios_base::failbit);
+    }
+    MilliWatt = units::power::milliwatt_t(std::strtod(number.c_str(), nullptr));
+    return is;
+}
+
 // aliases
+using DB = units::dimensionless::dB_t;
 using DBm = units::power::dBm_t;
+using DBW = units::power::dBW_t;
 using Watt = units::power::watt_t;
 using MilliWatt = units::power::milliwatt_t;
 

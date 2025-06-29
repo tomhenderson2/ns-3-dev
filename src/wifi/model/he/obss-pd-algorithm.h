@@ -72,10 +72,10 @@ class ObssPdAlgorithm : public Object
      * @param [in] txPowerMaxDbmMimo The MIMO TX power restricted level (dBm)
      */
     typedef void (*ResetTracedCallback)(uint8_t bssColor,
-                                        double rssiDbm,
+                                        units::power::dBm_t rssiDbm,
                                         bool powerRestricted,
-                                        double txPowerMaxDbmSiso,
-                                        double txPowerMaxDbmMimo);
+                                        units::power::dBm_t txPowerMaxDbmSiso,
+                                        units::power::dBm_t txPowerMaxDbmMimo);
 
     /**
      * @param level the current OBSS PD level
@@ -101,7 +101,7 @@ class ObssPdAlgorithm : public Object
     /**
      * TracedCallback signature for PHY reset events.
      */
-    TracedCallback<uint8_t, double, bool, double, double> m_resetEvent;
+    TracedCallback<uint8_t, units::power::dBm_t, bool, units::power::dBm_t, units::power::dBm_t> m_resetEvent;
 };
 
 } // namespace ns3

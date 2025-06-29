@@ -43,13 +43,13 @@ class SimpleFrameCaptureModel : public FrameCaptureModel
      *
      * @param margin the frame capture margin
      */
-    void SetMargin(units::power::dB_t margin);
+    void SetMargin(units::dimensionless::dB_t margin);
     /**
      * Return the frame capture margin.
      *
      * @return the frame capture margin
      */
-    units::power::dB_t GetMargin() const;
+    units::dimensionless::dB_t GetMargin() const;
 
     /**
      * This method returns whether the reception should be switched to a
@@ -64,7 +64,7 @@ class SimpleFrameCaptureModel : public FrameCaptureModel
     bool CaptureNewFrame(Ptr<Event> currentEvent, Ptr<Event> newEvent) const override;
 
   private:
-    units::power::dB_t m_margin; ///< margin for determining if a new frame
+    units::dimensionless::dB_t m_margin; ///< margin for determining if a new frame
 };
 
 } // namespace ns3

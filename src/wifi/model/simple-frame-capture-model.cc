@@ -38,7 +38,7 @@ SimpleFrameCaptureModel::GetTypeId()
                 DoubleValue(5),
                 MakeDoubleAccessor(&SimpleFrameCaptureModel::GetMargin,
                                    &SimpleFrameCaptureModel::SetMargin),
-                MakeDoubleChecker<units::power::dB_t>());
+                MakeDoubleChecker<units::dimensionless::dB_t>());
     return tid;
 }
 
@@ -53,13 +53,13 @@ SimpleFrameCaptureModel::~SimpleFrameCaptureModel()
 }
 
 void
-SimpleFrameCaptureModel::SetMargin(units::power::dB_t margin)
+SimpleFrameCaptureModel::SetMargin(units::dimensionless::dB_t margin)
 {
     NS_LOG_FUNCTION(this << margin);
     m_margin = margin;
 }
 
-units::power::dB_t
+units::dimensionless::dB_t
 SimpleFrameCaptureModel::GetMargin() const
 {
     return m_margin;

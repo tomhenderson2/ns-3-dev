@@ -336,8 +336,8 @@ WifiPhyHelper::GetRadiotapHeader(RadiotapHeader& header,
                                  uint16_t staId,
                                  SignalNoiseDbm signalNoise)
 {
-    header.SetAntennaSignalPower(signalNoise.signal);
-    header.SetAntennaNoisePower(signalNoise.noise);
+    header.SetAntennaSignalPower(signalNoise.signal.to<double>());
+    header.SetAntennaNoisePower(signalNoise.noise.to<double>());
     GetRadiotapHeader(header, packet, channelFreqMhz, p20Index, txVector, aMpdu, staId);
 }
 

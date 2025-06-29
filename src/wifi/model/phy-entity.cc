@@ -694,7 +694,7 @@ PhyEntity::EndOfMpdu(Ptr<Event> event,
     signalNoiseIt->second = rxInfo.second;
 
     RxSignalInfo rxSignalInfo;
-    rxSignalInfo.snr = DbToRatio(units::power::dB_t{rxInfo.second.signal - rxInfo.second.noise});
+    rxSignalInfo.snr = DbToRatio(units::dimensionless::dB_t{rxInfo.second.signal - rxInfo.second.noise});
     rxSignalInfo.rssi = rxInfo.second.signal;
 
     auto statusPerMpduIt = m_statusPerMpduMap.find({ppdu->GetUid(), staId});
@@ -994,8 +994,8 @@ PhyEntity::StartPreambleDetectionPeriod(Ptr<Event> event)
     NS_LOG_FUNCTION(this << *event);
     const auto rxPower = GetRxPowerForPpdu(event);
     NS_LOG_DEBUG("Sync to signal (power=" << (rxPower > Watt_u{0.0}
-                                                  ? std::to_string(WToDbm(rxPower)) + "dBm)"
-                                                  : std::to_string(rxPower) + "W)"));
+                                                  ? std::to_string(WToDbm(rxPower).to<double>()) + "dBm)"
+                                                  : std::to_string(rxPower.to<double>()) + "W)"));
     m_wifiPhy->m_interference->NotifyRxStart(
         m_wifiPhy->GetCurrentFrequencyRange()); // We need to notify it now so that it starts
                                                 // recording events
