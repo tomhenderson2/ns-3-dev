@@ -995,7 +995,7 @@ PhyEntity::StartPreambleDetectionPeriod(Ptr<Event> event)
     const auto rxPower = GetRxPowerForPpdu(event);
     NS_LOG_DEBUG("Sync to signal (power=" << (rxPower > Watt_u{0.0}
                                                   ? std::to_string(WToDbm(rxPower).to<double>()) + "dBm)"
-                                                  : std::to_string(rxPower.to<double>()) + "W)"));
+                                                  : std::to_string(rxPower) + "W)"));
     m_wifiPhy->m_interference->NotifyRxStart(
         m_wifiPhy->GetCurrentFrequencyRange()); // We need to notify it now so that it starts
                                                 // recording events
@@ -1376,7 +1376,7 @@ void
 PhyEntity::StartTx(Ptr<const WifiPpdu> ppdu)
 {
     NS_LOG_FUNCTION(this << ppdu);
-    auto txPower = m_wifiPhy->GetTxPowerForTransmission(ppdu) + m_wifiPhy->GetTxGain().to<double>();
+    auto txPower = m_wifiPhy->GetTxPowerForTransmission(ppdu) + m_wifiPhy->GetTxGain();
     auto txVector = ppdu->GetTxVector();
     auto txPowerSpectrum = GetTxPowerSpectralDensity(DbmToW(txPower), ppdu);
     Transmit(ppdu->GetTxDuration(), ppdu, txPower, txPowerSpectrum, "transmission");

@@ -10,6 +10,8 @@
 
 #include "wifi-utils.h"
 
+#include "ns3/decibel.h"
+#include "ns3/decibel-mw.h"
 #include "ns3/double.h"
 #include "ns3/log.h"
 #include "ns3/units.h"

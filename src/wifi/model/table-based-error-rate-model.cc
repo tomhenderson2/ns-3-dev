@@ -71,7 +71,7 @@ TableBasedErrorRateModel::RoundSnr(units::dimensionless::dB_t snr, double precis
 {
     NS_LOG_FUNCTION(this << snr);
     const auto multiplier = std::round(std::pow(10.0, precision));
-    return units::dimensionless::dB_t{std::floor(snr * multiplier + 0.5) / multiplier};
+    return units::dimensionless::dB_t{std::floor(snr.to<double>() * multiplier + 0.5) / multiplier};
 }
 
 std::optional<uint8_t>

@@ -1522,24 +1522,26 @@ HeFrameExchangeManager::GetHeTbTxVector(CtrlTriggerHeader trigger, Mac48Address 
             *optRssi); // cast RSSI to be on equal footing with AP Tx power information
     auto reqTxPower = units::power::dBm_t{static_cast<double>(userInfoIt->GetUlTargetRssi() + pathLossDb)};
 
-    // Convert the transmit power to a power level
+    // Convert the requested transmit power to a power level
     uint8_t numPowerLevels = m_phy->GetNTxPower();
     if (numPowerLevels > 1)
     {
-        units::power::dBm_t step =
-            (m_phy->GetTxPowerEnd() - m_phy->GetTxPowerStart()).to<double>() / (numPowerLevels - 1);
-        powerLevel = static_cast<uint8_t>(
-            ceil((reqTxPower - m_phy->GetTxPowerStart().to<double>()) /
-                 step)); // better be slightly above so as to satisfy target UL RSSI
-        if (powerLevel > numPowerLevels)
+        // Calculate the step increase in power using linear units
+        units::power::milliwatt_t txPowerStart(m_phy->GetTxPowerStart());
+        units::power::milliwatt_t txPowerEnd(m_phy->GetTxPowerEnd());
+        units::power::milliwatt_t step = (txPowerEnd - txPowerStart)/ (numPowerLevels - 1);
+        units::power::milliwatt_t reqTxPowerLinear(reqTxPower);
+        uint8_t powerLevel = 0;
+        if (reqTxPowerLinear > txPowerStart && reqTxPowerLinear <= txPowerEnd)
+        { 
+           auto reqTxPowerAboveMin = reqTxPowerLinear - txPowerStart;
+           powerLevel = static_cast<uint8_t>(ceil(reqTxPowerAboveMin.to<double>()/step.to<double>())); // better be slightly above so as to satisfy target UL RSSI
+           NS_ASSERT_MSG(powerLevel < numPowerLevels, "Error in step calculation");
+        } else if (reqTxPowerLinear > txPowerEnd)
         {
             powerLevel = numPowerLevels; // capping will trigger warning below
+            NS_LOG_WARN("The requested power level (" << reqTxPower << ") cannot be satisfied (max: " << m_phy->GetTxPowerEnd() << ")");
         }
-    }
-    if (reqTxPower > m_phy->GetPower(powerLevel).to<double>())
-    {
-        NS_LOG_WARN("The requested power level (" << reqTxPower << "dBm) cannot be satisfied (max: "
-                                                  << m_phy->GetTxPowerEnd() << "dBm)");
     }
     v.SetTxPowerLevel(powerLevel);
     NS_LOG_LOGIC("UL power control: "
@@ -1571,8 +1573,10 @@ HeFrameExchangeManager::SetTargetRssi(CtrlTriggerHeader& trigger) const
         auto itAidAddr = staList.find(userInfo.GetAid12());
         NS_ASSERT(itAidAddr != staList.end());
         auto optRssi = GetMostRecentRssi(itAidAddr->second);
-        NS_ASSERT(optRssi);
-        auto rssi = static_cast<int8_t>(*optRssi);
+        NS_ASSERT(optRssi.has_value());
+        // Move calculations out of units framework to integer, to align
+        // with the integer header encoding values
+        auto rssi = static_cast<int8_t>(optRssi.value().to<double>());
         rssi = (rssi >= -20)
                    ? -20
                    : ((rssi <= -110) ? -110 : rssi); // cap so as to keep within [-110; -20] dBm
