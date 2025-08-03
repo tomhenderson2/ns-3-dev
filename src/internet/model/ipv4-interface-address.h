@@ -10,6 +10,7 @@
 
 #include "ns3/ipv4-address.h"
 
+#include <compare>
 #include <ostream>
 #include <stdint.h>
 
@@ -153,6 +154,14 @@ class Ipv4InterfaceAddress
      */
     void SetPrimary();
 
+    /**
+     * @brief Three-way comparison operator.
+     *
+     * @param other the other operand
+     * @returns strong ordering comparison result
+     */
+    auto operator<=>(const Ipv4InterfaceAddress& other) const = default;
+
   private:
     Ipv4Address m_local; //!< Interface address
     // Note:  m_peer may be added in future when necessary
@@ -162,24 +171,6 @@ class Ipv4InterfaceAddress
 
     InterfaceAddressScope_e m_scope; //!< Address scope
     bool m_secondary;                //!< For use in multihoming
-
-    /**
-     * @brief Equal to operator.
-     *
-     * @param a the first operand
-     * @param b the first operand
-     * @returns true if the operands are equal
-     */
-    friend bool operator==(const Ipv4InterfaceAddress& a, const Ipv4InterfaceAddress& b);
-
-    /**
-     * @brief Not equal to operator.
-     *
-     * @param a the first operand
-     * @param b the first operand
-     * @returns true if the operands are not equal
-     */
-    friend bool operator!=(const Ipv4InterfaceAddress& a, const Ipv4InterfaceAddress& b);
 };
 
 /**
@@ -191,19 +182,6 @@ class Ipv4InterfaceAddress
  */
 std::ostream& operator<<(std::ostream& os, const Ipv4InterfaceAddress& addr);
 
-inline bool
-operator==(const Ipv4InterfaceAddress& a, const Ipv4InterfaceAddress& b)
-{
-    return (a.m_local == b.m_local && a.m_mask == b.m_mask && a.m_broadcast == b.m_broadcast &&
-            a.m_scope == b.m_scope && a.m_secondary == b.m_secondary);
-}
-
-inline bool
-operator!=(const Ipv4InterfaceAddress& a, const Ipv4InterfaceAddress& b)
-{
-    return (a.m_local != b.m_local || a.m_mask != b.m_mask || a.m_broadcast != b.m_broadcast ||
-            a.m_scope != b.m_scope || a.m_secondary != b.m_secondary);
-}
 
 } // namespace ns3
 
