@@ -12,10 +12,10 @@
 #include "ns3/double.h"
 #include "ns3/eht-phy.h"
 #include "ns3/log.h"
+#include "ns3/units.h"
 #include "ns3/wifi-net-device.h"
 #include "ns3/wifi-phy.h"
 #include "ns3/wifi-utils.h"
-#include "ns3/units.h"
 
 namespace ns3
 {
@@ -32,28 +32,28 @@ ObssPdAlgorithm::GetTypeId()
             .SetGroupName("Wifi")
             .AddAttribute("ObssPdLevel",
                           "The current OBSS PD level (dBm).",
-                          DecibelMwValue(units::power::dBm_t(-82.0)),
+                          DecibelMwValue(dBm_t(-82.0)),
                           MakeDecibelMwAccessor(&ObssPdAlgorithm::SetObssPdLevel,
-                                             &ObssPdAlgorithm::GetObssPdLevel),
-                          MakeDecibelMwChecker(units::power::dBm_t(-101), units::power::dBm_t(-62)))
+                                                &ObssPdAlgorithm::GetObssPdLevel),
+                          MakeDecibelMwChecker(dBm_t(-101), dBm_t(-62)))
             .AddAttribute("ObssPdLevelMin",
                           "Minimum value (dBm) of OBSS PD level.",
-                          DecibelMwValue(units::power::dBm_t(-82.0)),
+                          DecibelMwValue(dBm_t(-82.0)),
                           MakeDecibelMwAccessor(&ObssPdAlgorithm::m_obssPdLevelMin),
-                          MakeDecibelMwChecker(units::power::dBm_t(-101), units::power::dBm_t(-62)))
+                          MakeDecibelMwChecker(dBm_t(-101), dBm_t(-62)))
             .AddAttribute("ObssPdLevelMax",
                           "Maximum value (dBm) of OBSS PD level.",
-                          DecibelMwValue(units::power::dBm_t(-62.0)),
+                          DecibelMwValue(dBm_t(-62.0)),
                           MakeDecibelMwAccessor(&ObssPdAlgorithm::m_obssPdLevelMax),
-                          MakeDecibelMwChecker(units::power::dBm_t(-101), units::power::dBm_t( -62)))
+                          MakeDecibelMwChecker(dBm_t(-101), dBm_t(-62)))
             .AddAttribute("TxPowerRefSiso",
                           "The SISO reference TX power level (dBm).",
-                          DecibelMwValue(units::power::dBm_t(21)),
+                          DecibelMwValue(dBm_t(21)),
                           MakeDecibelMwAccessor(&ObssPdAlgorithm::m_txPowerRefSiso),
                           MakeDecibelMwChecker())
             .AddAttribute("TxPowerRefMimo",
                           "The MIMO reference TX power level (dBm).",
-                          DecibelMwValue(units::power::dBm_t(25)),
+                          DecibelMwValue(dBm_t(25)),
                           MakeDecibelMwAccessor(&ObssPdAlgorithm::m_txPowerRefMimo),
                           MakeDecibelMwChecker())
             .AddTraceSource("Reset",
@@ -90,8 +90,8 @@ ObssPdAlgorithm::ConnectWifiNetDevice(const Ptr<WifiNetDevice> device)
 void
 ObssPdAlgorithm::ResetPhy(HeSigAParameters params)
 {
-    units::power::dBm_t txPowerMaxSiso{0};
-    units::power::dBm_t txPowerMaxMimo{0};
+    dBm_t txPowerMaxSiso{0};
+    dBm_t txPowerMaxMimo{0};
     bool powerRestricted = false;
     // Fetch my BSS color
     Ptr<HeConfiguration> heConfiguration = m_device->GetHeConfiguration();
@@ -112,13 +112,13 @@ ObssPdAlgorithm::ResetPhy(HeSigAParameters params)
 }
 
 void
-ObssPdAlgorithm::SetObssPdLevel(units::power::dBm_t level)
+ObssPdAlgorithm::SetObssPdLevel(dBm_t level)
 {
     NS_LOG_FUNCTION(this << level);
     m_obssPdLevel = level;
 }
 
-units::power::dBm_t
+dBm_t
 ObssPdAlgorithm::GetObssPdLevel() const
 {
     return m_obssPdLevel;

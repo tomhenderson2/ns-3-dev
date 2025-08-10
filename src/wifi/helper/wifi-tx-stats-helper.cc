@@ -390,7 +390,7 @@ WifiTxStatsHelper::NotifyMacEnqueue(uint32_t nodeId, uint32_t deviceId, Ptr<cons
 }
 
 void
-WifiTxStatsHelper::NotifyTxStart(uint32_t nodeId, uint32_t deviceId, Ptr<const Packet> pkt, Watt_u)
+WifiTxStatsHelper::NotifyTxStart(uint32_t nodeId, uint32_t deviceId, Ptr<const Packet> pkt, dBm_t)
 {
     NS_LOG_FUNCTION(this << nodeId << deviceId << pkt);
     const auto now = Now();

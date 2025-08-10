@@ -14,6 +14,7 @@
 #include "wifi-units.h"
 
 #include "ns3/spectrum-value.h"
+#include "ns3/units.h"
 
 #include <vector>
 
@@ -73,7 +74,7 @@ class WifiSpectrumValueHelper
      * Spectral Density in W/Hz
      */
     static Ptr<SpectrumValue> CreateDsssTxPowerSpectralDensity(MHz_u centerFrequency,
-                                                               Watt_u txPower,
+                                                               Watt_t txPower,
                                                                MHz_u guardBandwidth);
 
     /**
@@ -93,11 +94,11 @@ class WifiSpectrumValueHelper
      */
     static Ptr<SpectrumValue> CreateOfdmTxPowerSpectralDensity(MHz_u centerFrequency,
                                                                MHz_u channelWidth,
-                                                               Watt_u txPower,
+                                                               Watt_t txPower,
                                                                MHz_u guardBandwidth,
-                                                               dBr_u minInnerBand = dBr_u{-20},
-                                                               dBr_u minOuterband = dBr_u{-28},
-                                                               dBr_u lowestPoint = dBr_u{-40});
+                                                               dB_t minInnerBand = dB_t{-20},
+                                                               dB_t minOuterband = dB_t{-28},
+                                                               dB_t lowestPoint = dB_t{-40});
 
     /**
      * Create a transmit power spectral density corresponding to OFDM duplicated over multiple 20
@@ -117,11 +118,11 @@ class WifiSpectrumValueHelper
     static Ptr<SpectrumValue> CreateDuplicated20MhzTxPowerSpectralDensity(
         const std::vector<MHz_u>& centerFrequencies,
         MHz_u channelWidth,
-        Watt_u txPower,
+        Watt_t txPower,
         MHz_u guardBandwidth,
-        dBr_u minInnerBand = dBr_u{-20},
-        dBr_u minOuterband = dBr_u{-28},
-        dBr_u lowestPoint = dBr_u{-40},
+        dB_t minInnerBand = dB_t{-20},
+        dB_t minOuterband = dB_t{-28},
+        dB_t lowestPoint = dB_t{-40},
         const std::vector<bool>& puncturedSubchannels = {});
 
     /**
@@ -142,11 +143,11 @@ class WifiSpectrumValueHelper
     static Ptr<SpectrumValue> CreateHtOfdmTxPowerSpectralDensity(
         const std::vector<MHz_u>& centerFrequencies,
         MHz_u channelWidth,
-        Watt_u txPower,
+        Watt_t txPower,
         MHz_u guardBandwidth,
-        dBr_u minInnerBand = dBr_u{-20},
-        dBr_u minOuterband = dBr_u{-28},
-        dBr_u lowestPoint = dBr_u{-40});
+        dB_t minInnerBand = dB_t{-20},
+        dB_t minOuterband = dB_t{-28},
+        dB_t lowestPoint = dB_t{-40});
 
     /**
      * Create a transmit power spectral density corresponding to OFDM
@@ -167,11 +168,11 @@ class WifiSpectrumValueHelper
     static Ptr<SpectrumValue> CreateHeOfdmTxPowerSpectralDensity(
         MHz_u centerFrequency,
         MHz_u channelWidth,
-        Watt_u txPower,
+        Watt_t txPower,
         MHz_u guardBandwidth,
-        dBr_u minInnerBand = dBr_u{-20},
-        dBr_u minOuterband = dBr_u{-28},
-        dBr_u lowestPoint = dBr_u{-40},
+        dB_t minInnerBand = dB_t{-20},
+        dB_t minOuterband = dB_t{-28},
+        dB_t lowestPoint = dB_t{-40},
         const std::vector<bool>& puncturedSubchannels = {});
 
     /**
@@ -193,11 +194,11 @@ class WifiSpectrumValueHelper
     static Ptr<SpectrumValue> CreateHeOfdmTxPowerSpectralDensity(
         const std::vector<MHz_u>& centerFrequencies,
         MHz_u channelWidth,
-        Watt_u txPower,
+        Watt_t txPower,
         MHz_u guardBandwidth,
-        dBr_u minInnerBand = dBr_u{-20},
-        dBr_u minOuterband = dBr_u{-28},
-        dBr_u lowestPoint = dBr_u{-40},
+        dB_t minInnerBand = dB_t{-20},
+        dB_t minOuterband = dB_t{-28},
+        dB_t lowestPoint = dB_t{-40},
         const std::vector<bool>& puncturedSubchannels = {});
 
     /**
@@ -216,7 +217,7 @@ class WifiSpectrumValueHelper
     static Ptr<SpectrumValue> CreateHeMuOfdmTxPowerSpectralDensity(
         const std::vector<MHz_u>& centerFrequencies,
         MHz_u channelWidth,
-        Watt_u txPower,
+        Watt_t txPower,
         MHz_u guardBandwidth,
         const std::vector<WifiSpectrumBandIndices>& ru);
 
@@ -270,12 +271,12 @@ class WifiSpectrumValueHelper
         Ptr<SpectrumValue> c,
         const std::vector<std::vector<WifiSpectrumBandIndices>>& allocatedSubBandsPerSegment,
         const WifiSpectrumBandIndices& maskBand,
-        Watt_u txPowerPerBand,
+        Watt_t txPowerPerBand,
         uint32_t nGuardBands,
         uint32_t innerSlopeWidth,
-        dBr_u minInnerBand,
-        dBr_u minOuterband,
-        dBr_u lowestPoint,
+        dB_t minInnerBand,
+        dB_t minOuterband,
+        dB_t lowestPoint,
         const std::vector<std::vector<WifiSpectrumBandIndices>>& puncturedSubBands = {},
         uint32_t puncturedSlopeWidth = 0);
 
@@ -286,7 +287,7 @@ class WifiSpectrumValueHelper
      * @param c spectrumValue to normalize (in W/Hz for each band)
      * @param txPower total transmit power to allocate
      */
-    static void NormalizeSpectrumMask(Ptr<SpectrumValue> c, Watt_u txPower);
+    static void NormalizeSpectrumMask(Ptr<SpectrumValue> c, Watt_t txPower);
 
     /**
      * Calculate the power of the specified band composed of uniformly-sized sub-bands.
@@ -297,7 +298,7 @@ class WifiSpectrumValueHelper
      *
      * @return band power
      */
-    static Watt_u GetBandPowerW(Ptr<SpectrumValue> psd,
+    static Watt_t GetBandPowerW(Ptr<SpectrumValue> psd,
                                 const std::vector<WifiSpectrumBandIndices>& segments);
 };
 

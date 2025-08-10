@@ -25,25 +25,25 @@ namespace ns3
 const Time WIFI_TU = MicroSeconds(WIFI_TU_US);
 
 double
-DbToRatio(units::dimensionless::dB_t val)
+DbToRatio(dB_u val)
 {
     return std::pow(10.0, 0.1 * val);
 }
 
 Watt_u
-DbmToW(units::power::dBm_t val)
+DbmToW(dBm_u val)
 {
     return std::pow(10.0, 0.1 * (val - 30.0));
 }
 
-units::power::dBm_t
+dBm_u
 WToDbm(Watt_u val)
 {
     NS_ASSERT(val > 0.);
     return 10.0 * std::log10(val) + 30.0;
 }
 
-units::dimensionless::dB_t
+dB_u
 RatioToDb(double ratio)
 {
     return 10.0 * std::log10(ratio);

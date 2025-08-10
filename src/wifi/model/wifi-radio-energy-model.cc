@@ -74,7 +74,7 @@ WifiRadioEnergyModel::GetTypeId()
                           MakePointerChecker<WifiTxCurrentModel>())
             .AddTraceSource(
                 "TotalEnergyConsumption",
-                "Total energy consumption of the radio device.",
+                "Total energy consumption of the radio device in watts.",
                 MakeTraceSourceAccessor(&WifiRadioEnergyModel::m_totalEnergyConsumption),
                 "ns3::TracedValueCallback::Double");
     return tid;
@@ -255,7 +255,7 @@ WifiRadioEnergyModel::SetTxCurrentModel(const Ptr<WifiTxCurrentModel> model)
 }
 
 void
-WifiRadioEnergyModel::SetTxCurrentFromModel(units::power::dBm_t txPower)
+WifiRadioEnergyModel::SetTxCurrentFromModel(dBm_t txPower)
 {
     if (m_txCurrentModel)
     {
@@ -526,7 +526,7 @@ WifiRadioEnergyModelPhyListener::NotifyRxEndError()
 }
 
 void
-WifiRadioEnergyModelPhyListener::NotifyTxStart(Time duration, units::power::dBm_t txPower)
+WifiRadioEnergyModelPhyListener::NotifyTxStart(Time duration, dBm_t txPower)
 {
     NS_LOG_FUNCTION(this << duration << txPower);
     if (m_updateTxCurrentCallback.IsNull())

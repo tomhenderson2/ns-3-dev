@@ -417,7 +417,7 @@ EhtFrameExchangeManager::ForwardPsduDown(Ptr<const WifiPsdu> psdu, WifiTxVector&
                 const auto txPower = phy->GetPower(txVector.GetTxPowerLevel()) + phy->GetTxGain();
                 // generate in-device interference on the other EMLSR link for the duration of this
                 // transmission
-                GenerateInDeviceInterference(linkId, txDuration, DbmToW(txPower));
+                GenerateInDeviceInterference(linkId, txDuration, Watt_t{txPower});
             }
         }
     }
@@ -506,14 +506,14 @@ EhtFrameExchangeManager::ForwardPsduMapDown(WifiConstPsduMap psduMap, WifiTxVect
                 const auto txPower = phy->GetPower(txVector.GetTxPowerLevel()) + phy->GetTxGain();
                 // generate in-device interference on the other EMLSR link for the duration of this
                 // transmission
-                GenerateInDeviceInterference(linkId, txDuration, DbmToW(txPower));
+                GenerateInDeviceInterference(linkId, txDuration, Watt_t{txPower});
             }
         }
     }
 }
 
 void
-EhtFrameExchangeManager::GenerateInDeviceInterference(uint8_t linkId, Time duration, Watt_u txPower)
+EhtFrameExchangeManager::GenerateInDeviceInterference(uint8_t linkId, Time duration, Watt_t txPower)
 {
     NS_LOG_FUNCTION(this << linkId << duration.As(Time::US) << txPower);
 
@@ -529,7 +529,7 @@ EhtFrameExchangeManager::GenerateInDeviceInterference(uint8_t linkId, Time durat
     NS_ASSERT(txPhy);
 
     auto psd = Create<SpectrumValue>(rxPhy->GetCurrentInterface()->GetRxSpectrumModel());
-    *psd = txPower;
+    *psd = txPower.to<double>();
 
     auto spectrumSignalParams = Create<SpectrumSignalParameters>();
     spectrumSignalParams->duration = duration;
@@ -750,7 +750,7 @@ EhtFrameExchangeManager::SendEmlOmn(const Mac48Address& dest, const MgtEmlOmn& f
     m_mac->GetQosTxop(AC_VO)->Queue(Create<WifiMpdu>(packet, hdr));
 }
 
-std::optional<units::power::dBm_t>
+std::optional<dBm_t>
 EhtFrameExchangeManager::GetMostRecentRssi(const Mac48Address& address) const
 {
     auto optRssi = HeFrameExchangeManager::GetMostRecentRssi(address);

@@ -66,12 +66,12 @@ TableBasedErrorRateModel::~TableBasedErrorRateModel()
     m_fallbackErrorModel = nullptr;
 }
 
-units::dimensionless::dB_t
-TableBasedErrorRateModel::RoundSnr(units::dimensionless::dB_t snr, double precision) const
+dB_t
+TableBasedErrorRateModel::RoundSnr(dB_t snr, double precision) const
 {
     NS_LOG_FUNCTION(this << snr);
     const auto multiplier = std::round(std::pow(10.0, precision));
-    return units::dimensionless::dB_t{std::floor(snr.to<double>() * multiplier + 0.5) / multiplier};
+    return dB_t{std::floor(snr.to<double>() * multiplier + 0.5) / multiplier};
 }
 
 std::optional<uint8_t>
@@ -200,8 +200,8 @@ TableBasedErrorRateModel::DoGetChunkSuccessRate(WifiMode mode,
         {
             double a = 0.0;
             double b = 0.0;
-            units::dimensionless::dB_t previousSnr{0.0};
-            units::dimensionless::dB_t nextSnr{0.0};
+            dB_t previousSnr{0.0};
+            dB_t nextSnr{0.0};
             for (auto i = itVector.cbegin(); i != itVector.cend(); ++i)
             {
                 if (i->first < roundedSnr)
@@ -216,7 +216,8 @@ TableBasedErrorRateModel::DoGetChunkSuccessRate(WifiMode mode,
                     break;
                 }
             }
-            per = a + (roundedSnr - previousSnr) * (b - a) / (nextSnr - previousSnr);
+            per = a + (roundedSnr.to<double>() - previousSnr.to<double>()) * (b - a) /
+                          (nextSnr.to<double>() - previousSnr.to<double>());
         }
     }
     else

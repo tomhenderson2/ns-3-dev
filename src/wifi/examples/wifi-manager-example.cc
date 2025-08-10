@@ -57,7 +57,7 @@
 #include "ns3/uinteger.h"
 #include "ns3/wifi-mac.h"
 #include "ns3/wifi-net-device.h"
-#include "ns3/units.h"
+#include "ns3/wifi-units.h"
 #include "ns3/yans-wifi-helper.h"
 
 using namespace ns3;
@@ -95,7 +95,7 @@ RateChange(uint64_t oldVal, uint64_t newVal)
 /// Step structure
 struct Step
 {
-    units::power::dBm_t stepSize;  ///< step size
+    dB_t stepSize;   ///< step size
     double stepTime; ///< step size in seconds
 };
 
@@ -124,8 +124,8 @@ struct StandardInfo
                  WifiStandard standard,
                  WifiPhyBand band,
                  MHz_u width,
-                 units::power::dB_t snrLow,
-                 units::power::dB_t snrHigh,
+                 dB_t snrLow,
+                 dB_t snrHigh,
                  double xMin,
                  double xMax,
                  double yMax)
@@ -145,8 +145,8 @@ struct StandardInfo
     WifiStandard m_standard; ///< standard
     WifiPhyBand m_band;      ///< PHY band
     MHz_u m_width;           ///< channel width
-    units::power::dB_t m_snrLow;           ///< lowest SNR
-    units::power::dB_t m_snrHigh;          ///< highest SNR
+    dB_t m_snrLow;           ///< lowest SNR
+    dB_t m_snrHigh;          ///< highest SNR
     double m_xMin;           ///< X minimum
     double m_xMax;           ///< X maximum
     double m_yMax;           ///< Y maximum
@@ -165,18 +165,18 @@ struct StandardInfo
 void
 ChangeSignalAndReportRate(Ptr<FixedRssLossModel> rssModel,
                           Step step,
-                          units::power::dBm_t rss,
-                          units::power::dBm_t noise,
+                          dBm_t rss,
+                          dBm_t noise,
                           Gnuplot2dDataset& rateDataset,
                           Gnuplot2dDataset& actualDataset)
 {
     NS_LOG_FUNCTION(rssModel << step.stepSize << step.stepTime << rss);
-    units::power::dB_t snr{rss - noise};
+    dB_t snr{rss - noise};
     rateDataset.Add(snr, g_intervalRate / 1e6);
     // Calculate received rate since last interval
     double currentRate = ((g_intervalBytes * 8) / step.stepTime) / 1e6; // Mb/s
     actualDataset.Add(snr, currentRate);
-    rssModel->SetRss(rss - step.stepSize);
+    rssModel->SetRss((rss - step.stepSize).to<double>());
     NS_LOG_INFO("At time " << Simulator::Now().As(Time::S) << "; selected rate "
                            << (g_intervalRate / 1e6) << "; observed rate " << currentRate
                            << "; setting new power to " << rss - step.stepSize);
@@ -185,7 +185,7 @@ ChangeSignalAndReportRate(Ptr<FixedRssLossModel> rssModel,
                         &ChangeSignalAndReportRate,
                         rssModel,
                         step,
-                        (rss - step.stepSize),
+                        rss - step.stepSize,
                         noise,
                         rateDataset,
                         actualDataset);
@@ -199,7 +199,7 @@ main(int argc, char* argv[])
     uint32_t steps;
     uint32_t rtsThreshold = 999999; // disabled even for large A-MPDU
     uint32_t maxAmpduSize = 65535;
-    units::power::dBm_t stepSize{1};
+    dB_t stepSize{1};
     double stepTime = 1;        // seconds
     uint32_t packetSize = 1024; // bytes
     bool broadcast = false;
@@ -229,7 +229,7 @@ main(int argc, char* argv[])
                  maxRetryCount);
     cmd.AddValue("rtsThreshold", "RTS threshold", rtsThreshold);
     cmd.AddValue("maxAmpduSize", "Max A-MPDU size", maxAmpduSize);
-    cmd.AddValue("stepSize", "Power between steps (dBm)", stepSize);
+    cmd.AddValue("stepSize", "Power between steps (dB)", stepSize);
     cmd.AddValue("stepTime", "Time on each step (seconds)", stepTime);
     cmd.AddValue("broadcast", "Send broadcast instead of unicast", broadcast);
     cmd.AddValue("serverChannelWidth",
@@ -387,8 +387,8 @@ main(int argc, char* argv[])
                      WIFI_STANDARD_80211a,
                      WIFI_PHY_BAND_5GHZ,
                      MHz_u{20},
-                     units::power::dB_t{3},
-                     units::power::dB_t{27},
+                     dB_t{3},
+                     dB_t{27},
                      0,
                      30,
                      60),
@@ -396,8 +396,8 @@ main(int argc, char* argv[])
                      WIFI_STANDARD_80211b,
                      WIFI_PHY_BAND_2_4GHZ,
                      MHz_u{22},
-                     units::power::dB_t{-5},
-                     units::power::dB_t{11},
+                     dB_t{-5},
+                     dB_t{11},
                      -6,
                      15,
                      15),
@@ -405,8 +405,8 @@ main(int argc, char* argv[])
                      WIFI_STANDARD_80211g,
                      WIFI_PHY_BAND_2_4GHZ,
                      MHz_u{20},
-                     units::power::dB_t{-5},
-                     units::power::dB_t{27},
+                     dB_t{-5},
+                     dB_t{27},
                      -6,
                      30,
                      60),
@@ -414,8 +414,8 @@ main(int argc, char* argv[])
                      WIFI_STANDARD_80211n,
                      WIFI_PHY_BAND_5GHZ,
                      serverChannelWidth,
-                     units::power::dB_t{3},
-                     units::power::dB_t{30},
+                     dB_t{3},
+                     dB_t{30},
                      0,
                      35,
                      80 * channelRateFactor),
@@ -423,8 +423,8 @@ main(int argc, char* argv[])
                      WIFI_STANDARD_80211n,
                      WIFI_PHY_BAND_2_4GHZ,
                      serverChannelWidth,
-                     units::power::dB_t{3},
-                     units::power::dB_t{30},
+                     dB_t{3},
+                     dB_t{30},
                      0,
                      35,
                      80 * channelRateFactor),
@@ -432,8 +432,8 @@ main(int argc, char* argv[])
                      WIFI_STANDARD_80211ac,
                      WIFI_PHY_BAND_5GHZ,
                      serverChannelWidth,
-                     units::power::dB_t{5},
-                     units::power::dB_t{50},
+                     dB_t{5},
+                     dB_t{50},
                      0,
                      55,
                      120 * channelRateFactor),
@@ -441,8 +441,8 @@ main(int argc, char* argv[])
                      WIFI_STANDARD_80211p,
                      WIFI_PHY_BAND_5GHZ,
                      MHz_u{10},
-                     units::power::dB_t{3},
-                     units::power::dB_t{27},
+                     dB_t{3},
+                     dB_t{27},
                      0,
                      30,
                      60),
@@ -450,8 +450,8 @@ main(int argc, char* argv[])
                      WIFI_STANDARD_80211p,
                      WIFI_PHY_BAND_5GHZ,
                      MHz_u{5},
-                     units::power::dB_t{3},
-                     units::power::dB_t{27},
+                     dB_t{3},
+                     dB_t{27},
                      0,
                      30,
                      60),
@@ -459,8 +459,8 @@ main(int argc, char* argv[])
                      WIFI_STANDARD_80211ax,
                      WIFI_PHY_BAND_6GHZ,
                      serverChannelWidth,
-                     units::power::dB_t{5},
-                     units::power::dB_t{55},
+                     dB_t{5},
+                     dB_t{55},
                      0,
                      60,
                      120 * channelRateFactor),
@@ -468,8 +468,8 @@ main(int argc, char* argv[])
                      WIFI_STANDARD_80211ax,
                      WIFI_PHY_BAND_5GHZ,
                      serverChannelWidth,
-                     units::power::dB_t{5},
-                     units::power::dB_t{55},
+                     dB_t{5},
+                     dB_t{55},
                      0,
                      60,
                      120 * channelRateFactor),
@@ -477,8 +477,8 @@ main(int argc, char* argv[])
                      WIFI_STANDARD_80211ax,
                      WIFI_PHY_BAND_2_4GHZ,
                      serverChannelWidth,
-                     units::power::dB_t{5},
-                     units::power::dB_t{55},
+                     dB_t{5},
+                     dB_t{55},
                      0,
                      60,
                      120 * channelRateFactor),
@@ -489,8 +489,8 @@ main(int argc, char* argv[])
                      WIFI_STANDARD_80211a,
                      WIFI_PHY_BAND_5GHZ,
                      MHz_u{20},
-                     units::power::dB_t{3},
-                     units::power::dB_t{27},
+                     dB_t{3},
+                     dB_t{27},
                      0,
                      30,
                      60),
@@ -498,8 +498,8 @@ main(int argc, char* argv[])
                      WIFI_STANDARD_80211b,
                      WIFI_PHY_BAND_2_4GHZ,
                      MHz_u{22},
-                     units::power::dB_t{-5},
-                     units::power::dB_t{11},
+                     dB_t{-5},
+                     dB_t{11},
                      -6,
                      15,
                      15),
@@ -507,8 +507,8 @@ main(int argc, char* argv[])
                      WIFI_STANDARD_80211g,
                      WIFI_PHY_BAND_2_4GHZ,
                      MHz_u{20},
-                     units::power::dB_t{-5},
-                     units::power::dB_t{27},
+                     dB_t{-5},
+                     dB_t{27},
                      -6,
                      30,
                      60),
@@ -516,8 +516,8 @@ main(int argc, char* argv[])
                      WIFI_STANDARD_80211n,
                      WIFI_PHY_BAND_5GHZ,
                      clientChannelWidth,
-                     units::power::dB_t{3},
-                     units::power::dB_t{30},
+                     dB_t{3},
+                     dB_t{30},
                      0,
                      35,
                      80 * channelRateFactor),
@@ -525,8 +525,8 @@ main(int argc, char* argv[])
                      WIFI_STANDARD_80211n,
                      WIFI_PHY_BAND_2_4GHZ,
                      clientChannelWidth,
-                     units::power::dB_t{3},
-                     units::power::dB_t{30},
+                     dB_t{3},
+                     dB_t{30},
                      0,
                      35,
                      80 * channelRateFactor),
@@ -534,8 +534,8 @@ main(int argc, char* argv[])
                      WIFI_STANDARD_80211ac,
                      WIFI_PHY_BAND_5GHZ,
                      clientChannelWidth,
-                     units::power::dB_t{5},
-                     units::power::dB_t{50},
+                     dB_t{5},
+                     dB_t{50},
                      0,
                      55,
                      120 * channelRateFactor),
@@ -543,8 +543,8 @@ main(int argc, char* argv[])
                      WIFI_STANDARD_80211p,
                      WIFI_PHY_BAND_5GHZ,
                      MHz_u{10},
-                     units::power::dB_t{3},
-                     units::power::dB_t{27},
+                     dB_t{3},
+                     dB_t{27},
                      0,
                      30,
                      60),
@@ -552,8 +552,8 @@ main(int argc, char* argv[])
                      WIFI_STANDARD_80211p,
                      WIFI_PHY_BAND_5GHZ,
                      MHz_u{5},
-                     units::power::dB_t{3},
-                     units::power::dB_t{27},
+                     dB_t{3},
+                     dB_t{27},
                      0,
                      30,
                      60),
@@ -561,8 +561,8 @@ main(int argc, char* argv[])
                      WIFI_STANDARD_80211ax,
                      WIFI_PHY_BAND_6GHZ,
                      clientChannelWidth,
-                     units::power::dB_t{5},
-                     units::power::dB_t{55},
+                     dB_t{5},
+                     dB_t{55},
                      0,
                      60,
                      160 * channelRateFactor),
@@ -570,8 +570,8 @@ main(int argc, char* argv[])
                      WIFI_STANDARD_80211ax,
                      WIFI_PHY_BAND_5GHZ,
                      clientChannelWidth,
-                     units::power::dB_t{5},
-                     units::power::dB_t{55},
+                     dB_t{5},
+                     dB_t{55},
                      0,
                      60,
                      160 * channelRateFactor),
@@ -579,8 +579,8 @@ main(int argc, char* argv[])
                      WIFI_STANDARD_80211ax,
                      WIFI_PHY_BAND_2_4GHZ,
                      clientChannelWidth,
-                     units::power::dB_t{5},
-                     units::power::dB_t{55},
+                     dB_t{5},
+                     dB_t{55},
                      0,
                      60,
                      160 * channelRateFactor),
@@ -609,10 +609,10 @@ main(int argc, char* argv[])
               << std::endl;
     NS_ABORT_MSG_IF(clientSelectedStandard.m_snrLow >= clientSelectedStandard.m_snrHigh,
                     "SNR values in wrong order");
-    steps = static_cast<uint32_t>(std::abs(static_cast<double>(clientSelectedStandard.m_snrHigh -
-                                                               clientSelectedStandard.m_snrLow) /
-                                           stepSize) +
-                                  1);
+    steps = static_cast<uint32_t>(
+        std::abs((clientSelectedStandard.m_snrHigh - clientSelectedStandard.m_snrLow).to<double>() /
+                 stepSize.to<double>()) +
+        1);
     NS_LOG_DEBUG("Using " << steps << " steps for SNR range " << clientSelectedStandard.m_snrLow
                           << ":" << clientSelectedStandard.m_snrHigh);
     Ptr<Node> clientNode = CreateObject<Node>();
@@ -790,13 +790,14 @@ main(int argc, char* argv[])
     // Configure signal and noise, and schedule first iteration
     const auto BOLTZMANN = 1.3803e-23;
     const dBm_per_Hz_u noiseDensity = WToDbm(BOLTZMANN * 290); // 290K @ 20 MHz
-    const units::power::dBm_t noise = noiseDensity + (10 * log10(clientSelectedStandard.m_width * 1000000));
+    const dBm_t noise =
+        dBm_t{noiseDensity + (10 * log10(clientSelectedStandard.m_width * 1000000))};
 
     NS_LOG_DEBUG("Channel width " << wifiPhyPtrClient->GetChannelWidth() << " noise " << noise);
     NS_LOG_DEBUG("NSS " << wifiPhyPtrClient->GetMaxSupportedTxSpatialStreams());
 
-    const units::power::dBm_t rssCurrent = (clientSelectedStandard.m_snrHigh + noise);
-    rssLossModel->SetRss(rssCurrent);
+    const dBm_t rssCurrent = (clientSelectedStandard.m_snrHigh + noise);
+    rssLossModel->SetRss(rssCurrent.to<double>());
     NS_LOG_INFO("Setting initial Rss to " << rssCurrent);
     // Move the STA by stepsSize meters every stepTime seconds
     Simulator::Schedule(Seconds(0.5 + stepTime),

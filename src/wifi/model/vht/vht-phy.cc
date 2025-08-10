@@ -19,7 +19,6 @@
 #include "ns3/wifi-phy.h" //only used for static mode constructor
 #include "ns3/wifi-psdu.h"
 #include "ns3/wifi-utils.h"
-#include "ns3/utils.h"
 
 #undef NS_LOG_APPEND_CONTEXT
 #define NS_LOG_APPEND_CONTEXT WIFI_PHY_NS_LOG_APPEND_CONTEXT(m_wifiPhy)
@@ -71,11 +70,11 @@ const VhtPhy::NesExceptionMap VhtPhy::m_exceptionsMap {
 /**
  * @brief map a given channel list type to the corresponding scaling factor
  */
-const std::map<WifiChannelListType, units::power::dBm_t> channelTypeToScalingFactor{
-    {WIFI_CHANLIST_PRIMARY, units::power::dBm_t{0.0}},
-    {WIFI_CHANLIST_SECONDARY, units::power::dBm_t{0.0}},
-    {WIFI_CHANLIST_SECONDARY40, units::power::dBm_t{3.0}},
-    {WIFI_CHANLIST_SECONDARY80, units::power::dBm_t{6.0}},
+const std::map<WifiChannelListType, dB_t> channelTypeToScalingFactor{
+    {WIFI_CHANLIST_PRIMARY, dB_t{0}},
+    {WIFI_CHANLIST_SECONDARY, dB_t{0}},
+    {WIFI_CHANLIST_SECONDARY40, dB_t{3}},
+    {WIFI_CHANLIST_SECONDARY80, dB_t{6}},
 };
 
 /**
@@ -534,7 +533,7 @@ VhtPhy::GetMaxPsduSize() const
     return 4692480;
 }
 
-units::power::dBm_t
+dBm_t
 VhtPhy::GetCcaThreshold(const Ptr<const WifiPpdu> ppdu, WifiChannelListType channelType) const
 {
     if (ppdu)

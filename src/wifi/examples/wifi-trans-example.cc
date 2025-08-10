@@ -7,6 +7,7 @@
  */
 
 #include "ns3/command-line.h"
+#include "ns3/decibel-mw.h"
 #include "ns3/gnuplot.h"
 #include "ns3/mobility-helper.h"
 #include "ns3/spectrum-analyzer-helper.h"
@@ -15,7 +16,7 @@
 #include "ns3/spectrum-wifi-helper.h"
 #include "ns3/ssid.h"
 #include "ns3/string.h"
-#include "ns3/units.h"
+#include "ns3/wifi-units.h"
 #include "ns3/wifi-utils.h"
 
 using namespace ns3;
@@ -46,7 +47,7 @@ main(int argc, char** argv)
 {
     std::string standardStr = "11a";
     MHz_u bw{20};
-    units::power::dBm_t pow{23};
+    dBm_t pow{23};
     bool verbose = false;
     CommandLine cmd(__FILE__);
     cmd.AddValue("standard",
@@ -236,8 +237,8 @@ main(int argc, char** argv)
     SpectrumWifiPhyHelper spectrumPhy;
     spectrumPhy.SetChannel(channel);
     spectrumPhy.SetErrorRateModel("ns3::NistErrorRateModel");
-    spectrumPhy.Set("TxPowerStart", DoubleValue(pow)); // dBm
-    spectrumPhy.Set("TxPowerEnd", DoubleValue(pow));
+    spectrumPhy.Set("TxPowerStart", DecibelMwValue(pow)); // dBm
+    spectrumPhy.Set("TxPowerEnd", DecibelMwValue(pow));
     auto channelNumber = WifiPhyOperatingChannel::FindFirst(0, freq, bw, standard, phyBand)->number;
     std::ostringstream channelSettings;
     channelSettings << "{" << +channelNumber << ", " << bw << ", " << channelBand << ", 0}";

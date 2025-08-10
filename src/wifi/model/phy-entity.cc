@@ -694,7 +694,7 @@ PhyEntity::EndOfMpdu(Ptr<Event> event,
     signalNoiseIt->second = rxInfo.second;
 
     RxSignalInfo rxSignalInfo;
-    rxSignalInfo.snr = DbToRatio(units::dimensionless::dB_t{rxInfo.second.signal - rxInfo.second.noise});
+    rxSignalInfo.snr = DbToRatio(dB_t{rxInfo.second.signal - rxInfo.second.noise});
     rxSignalInfo.rssi = rxInfo.second.signal;
 
     auto statusPerMpduIt = m_statusPerMpduMap.find({ppdu->GetUid(), staId});
@@ -829,8 +829,8 @@ PhyEntity::GetReceptionStatus(Ptr<WifiMpdu> mpdu,
     // Receive error model is optional, if we have an error model and
     // it indicates that the packet is corrupt, drop the packet.
     SignalNoiseDbm signalNoise;
-    signalNoise.signal = WToDbm(event->GetRxPower(channelWidthAndBand.second));
-    signalNoise.noise = WToDbm(event->GetRxPower(channelWidthAndBand.second) / snrPer.snr);
+    signalNoise.signal = dBm_t{event->GetRxPower(channelWidthAndBand.second)};
+    signalNoise.noise = dBm_t{event->GetRxPower(channelWidthAndBand.second)} - dB_t{snrPer.snr};
     if (GetRandomValue() > snrPer.per &&
         !(m_wifiPhy->m_postReceptionErrorModel &&
           m_wifiPhy->m_postReceptionErrorModel->IsCorrupt(mpdu->GetPacket()->Copy())))
@@ -993,9 +993,7 @@ PhyEntity::StartPreambleDetectionPeriod(Ptr<Event> event)
 {
     NS_LOG_FUNCTION(this << *event);
     const auto rxPower = GetRxPowerForPpdu(event);
-    NS_LOG_DEBUG("Sync to signal (power=" << (rxPower > Watt_u{0.0}
-                                                  ? std::to_string(WToDbm(rxPower).to<double>()) + "dBm)"
-                                                  : std::to_string(rxPower) + "W)"));
+    NS_LOG_DEBUG("Sync to signal (power=" << dBm_t{rxPower} << ")");
     m_wifiPhy->m_interference->NotifyRxStart(
         m_wifiPhy->GetCurrentFrequencyRange()); // We need to notify it now so that it starts
                                                 // recording events
@@ -1017,7 +1015,7 @@ PhyEntity::EndPreambleDetectionPeriod(Ptr<Event> event)
     // calculate PER on the measurement channel for PHY headers
     const auto measurementChannelWidth = GetMeasurementChannelWidth(event->GetPpdu());
     auto measurementBand = GetPrimaryBand(measurementChannelWidth);
-    std::optional<Watt_u>
+    std::optional<Watt_t>
         maxRxPower; // in case current event may not be sent on measurement channel
     Ptr<Event> maxEvent;
     NS_ASSERT(!m_wifiPhy->m_currentPreambleEvents.empty());
@@ -1061,9 +1059,9 @@ PhyEntity::EndPreambleDetectionPeriod(Ptr<Event> event)
     NS_LOG_DEBUG("SNR(dB)=" << RatioToDb(snr) << " at end of preamble detection period");
 
     if (const auto power = m_wifiPhy->m_currentEvent->GetRxPower(measurementBand);
-        (!m_wifiPhy->m_preambleDetectionModel && maxRxPower && (*maxRxPower > Watt_u{0.0})) ||
-        (m_wifiPhy->m_preambleDetectionModel && power > Watt_u{0.0} &&
-         m_wifiPhy->m_preambleDetectionModel->IsPreambleDetected(WToDbm(power),
+        (!m_wifiPhy->m_preambleDetectionModel && maxRxPower && (*maxRxPower > Watt_t{0.0})) ||
+        (m_wifiPhy->m_preambleDetectionModel && power > Watt_t{0.0} &&
+         m_wifiPhy->m_preambleDetectionModel->IsPreambleDetected(dBm_t{power},
                                                                  snr,
                                                                  measurementChannelWidth)))
     {
@@ -1256,7 +1254,7 @@ PhyEntity::GetRandomValue() const
     return m_wifiPhy->m_random->GetValue();
 }
 
-Watt_u
+Watt_t
 PhyEntity::GetRxPowerForPpdu(Ptr<Event> event) const
 {
     return event->GetRxPower(GetPrimaryBand(GetMeasurementChannelWidth(event->GetPpdu())));
@@ -1293,7 +1291,7 @@ PhyEntity::GetRxChannelWidth(const WifiTxVector& txVector) const
     return std::min(m_wifiPhy->GetChannelWidth(), txVector.GetChannelWidth());
 }
 
-units::power::dBm_t
+dBm_t
 PhyEntity::GetCcaThreshold(const Ptr<const WifiPpdu> ppdu,
                            WifiChannelListType /*channelType*/) const
 {
@@ -1301,9 +1299,9 @@ PhyEntity::GetCcaThreshold(const Ptr<const WifiPpdu> ppdu,
 }
 
 Time
-PhyEntity::GetDelayUntilCcaEnd(units::power::dBm_t threshold, const WifiSpectrumBandInfo& band)
+PhyEntity::GetDelayUntilCcaEnd(dBm_t threshold, const WifiSpectrumBandInfo& band)
 {
-    return m_wifiPhy->m_interference->GetEnergyDuration(DbmToW(threshold), band);
+    return m_wifiPhy->m_interference->GetEnergyDuration(threshold, band);
 }
 
 void
@@ -1378,14 +1376,14 @@ PhyEntity::StartTx(Ptr<const WifiPpdu> ppdu)
     NS_LOG_FUNCTION(this << ppdu);
     auto txPower = m_wifiPhy->GetTxPowerForTransmission(ppdu) + m_wifiPhy->GetTxGain();
     auto txVector = ppdu->GetTxVector();
-    auto txPowerSpectrum = GetTxPowerSpectralDensity(DbmToW(txPower), ppdu);
+    auto txPowerSpectrum = GetTxPowerSpectralDensity(txPower, ppdu);
     Transmit(ppdu->GetTxDuration(), ppdu, txPower, txPowerSpectrum, "transmission");
 }
 
 void
 PhyEntity::Transmit(Time txDuration,
                     Ptr<const WifiPpdu> ppdu,
-                    units::power::dBm_t txPower,
+                    dBm_t txPower,
                     Ptr<SpectrumValue> txPowerSpectrum,
                     const std::string& type)
 {

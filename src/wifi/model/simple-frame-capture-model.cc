@@ -9,12 +9,12 @@
 #include "simple-frame-capture-model.h"
 
 #include "interference-helper.h"
+#include "wifi-units.h"
 #include "wifi-utils.h"
 
-#include "ns3/double.h"
+#include "ns3/decibel.h"
 #include "ns3/log.h"
 #include "ns3/simulator.h"
-#include "ns3/units.h"
 
 namespace ns3
 {
@@ -35,10 +35,10 @@ SimpleFrameCaptureModel::GetTypeId()
                 "Margin",
                 "Reception is switched if the newly arrived frame has a power higher than "
                 "this value above the frame currently being received (expressed in dB).",
-                DoubleValue(5),
-                MakeDoubleAccessor(&SimpleFrameCaptureModel::GetMargin,
-                                   &SimpleFrameCaptureModel::SetMargin),
-                MakeDoubleChecker<units::dimensionless::dB_t>());
+                DecibelValue(dB_t{5}),
+                MakeDecibelAccessor(&SimpleFrameCaptureModel::GetMargin,
+                                    &SimpleFrameCaptureModel::SetMargin),
+                MakeDecibelChecker());
     return tid;
 }
 
@@ -53,13 +53,13 @@ SimpleFrameCaptureModel::~SimpleFrameCaptureModel()
 }
 
 void
-SimpleFrameCaptureModel::SetMargin(units::dimensionless::dB_t margin)
+SimpleFrameCaptureModel::SetMargin(dB_t margin)
 {
     NS_LOG_FUNCTION(this << margin);
     m_margin = margin;
 }
 
-units::dimensionless::dB_t
+dB_t
 SimpleFrameCaptureModel::GetMargin() const
 {
     return m_margin;
@@ -69,8 +69,14 @@ bool
 SimpleFrameCaptureModel::CaptureNewFrame(Ptr<Event> currentEvent, Ptr<Event> newEvent) const
 {
     NS_LOG_FUNCTION(this);
-    return WToDbm(currentEvent->GetRxPower()) + GetMargin() < WToDbm(newEvent->GetRxPower()) &&
-           IsInCaptureWindow(currentEvent->GetStartTime());
+    if (dBm_t{currentEvent->GetRxPower()} + GetMargin() < dBm_t{newEvent->GetRxPower()})
+    {
+        return IsInCaptureWindow(currentEvent->GetStartTime());
+    }
+    else
+    {
+        return false;
+    }
 }
 
 } // namespace ns3

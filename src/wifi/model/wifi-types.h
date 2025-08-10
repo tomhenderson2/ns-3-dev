@@ -72,7 +72,7 @@ struct MpduInfo
 /// RxSignalInfo structure containing info on the received signal
 struct RxSignalInfo
 {
-    double snr; ///< SNR in linear scale
+    double snr;               ///< SNR in linear scale
     units::power::dBm_t rssi; ///< RSSI
 };
 

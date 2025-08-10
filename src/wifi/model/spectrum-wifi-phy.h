@@ -17,6 +17,7 @@
 #include "wifi-phy.h"
 
 #include "ns3/antenna-model.h"
+#include "ns3/units.h"
 
 #include <map>
 #include <optional>
@@ -120,7 +121,7 @@ class SpectrumWifiPhy : public WifiPhy
      */
     typedef void (*SignalArrivalCallback)(Ptr<const SpectrumSignalParameters> signal,
                                           uint32_t senderNodeId,
-                                          double rxPower,
+                                          dBm_t rxPower,
                                           Time duration);
 
     /**
@@ -294,7 +295,7 @@ class SpectrumWifiPhy : public WifiPhy
     std::vector<MHz_u> m_frequenciesBeforeSwitch; //!< center frequency before channel switch
     std::vector<MHz_u> m_widthsBeforeSwitch;      //!< channel width before channel switch
 
-    TracedCallback<Ptr<const SpectrumSignalParameters>, uint32_t, double, Time>
+    TracedCallback<Ptr<const SpectrumSignalParameters>, uint32_t, dBm_t, Time>
         m_signalCb; //!< Signal callback
 
     dBr_u m_txMaskInnerBandMinimumRejection; //!< The minimum rejection for the inner band of the

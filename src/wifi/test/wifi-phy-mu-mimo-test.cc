@@ -30,6 +30,7 @@
 #include "ns3/wifi-net-device.h"
 #include "ns3/wifi-psdu.h"
 #include "ns3/wifi-spectrum-value-helper.h"
+#include "ns3/wifi-units.h"
 #include "ns3/wifi-utils.h"
 
 #include <list>
@@ -1418,7 +1419,7 @@ TestUlMuMimoPhyTransmission::RxSuccess(Ptr<const WifiPsdu> psdu,
                                        const std::vector<bool>& /*statusPerMpdu*/)
 {
     NS_LOG_FUNCTION(this << *psdu << psdu->GetAddr2() << RatioToDb(rxSignalInfo.snr) << txVector);
-    NS_TEST_ASSERT_MSG_EQ((RatioToDb(rxSignalInfo.snr) > units::power::dB_t{0.0}), true, "Incorrect SNR value");
+    NS_TEST_ASSERT_MSG_EQ((RatioToDb(rxSignalInfo.snr) > dB_t{0.0}), true, "Incorrect SNR value");
     for (std::size_t index = 0; index < m_countRxSuccessFromStas.size(); ++index)
     {
         std::ostringstream addr;
@@ -1588,11 +1589,11 @@ TestUlMuMimoPhyTransmission::DoSetup()
         phy->SetDevice(staDev);
         phy->AddChannel(spectrumChannel);
         phy->ConfigureStandard(WIFI_STANDARD_80211ax);
-        phy->SetAttribute("TxGain", DecibelValue(units::dimensionless::dB_t(1)));
+        phy->SetAttribute("TxGain", DecibelValue(dB_t(1)));
         phy->SetAttribute("TxPowerStart", DoubleValue(16.0));
         phy->SetAttribute("TxPowerEnd", DoubleValue(16.0));
         phy->SetAttribute("PowerDensityLimit", DoubleValue(100.0)); // no impact by default
-        phy->SetAttribute("RxGain", DecibelValue(units::dimensionless::dB_t(2)));
+        phy->SetAttribute("RxGain", DecibelValue(dB_t(2)));
         staDev->SetPhy(phy);
         staNode->AddDevice(staDev);
         m_phyStas.push_back(phy);

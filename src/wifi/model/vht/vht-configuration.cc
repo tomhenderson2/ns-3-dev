@@ -9,6 +9,7 @@
 #include "vht-configuration.h"
 
 #include "ns3/boolean.h"
+#include "ns3/decibel-mw.h"
 #include "ns3/double.h"
 #include "ns3/log.h"
 #include "ns3/string.h"
@@ -96,7 +97,7 @@ VhtConfiguration::GetSecondaryCcaSensitivityThresholds() const
             m_secondaryCcaSensitivityThresholds.at(MHz_u{80})};
 }
 
-const std::map<MHz_u, units::power::dBm_t>&
+const std::map<MHz_u, dBm_t>&
 VhtConfiguration::GetSecondaryCcaSensitivityThresholdsPerBw() const
 {
     return m_secondaryCcaSensitivityThresholds;

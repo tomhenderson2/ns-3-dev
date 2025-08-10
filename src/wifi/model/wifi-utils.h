@@ -11,11 +11,11 @@
 
 #include "block-ack-type.h"
 #include "wifi-types.h"
+#include "wifi-units.h"
 
 #include "ns3/fatal-error.h"
 #include "ns3/nstime.h"
 #include "ns3/ptr.h"
-#include "ns3/units.h"
 
 #include <list>
 #include <map>
@@ -68,37 +68,41 @@ operator<<(std::ostream& os, const WifiDirection& direction)
 using WifiTidLinkMapping = std::map<uint8_t, std::set<uint8_t>>;
 
 /**
- * Convert from dBm to Watts.
+ * Convert from dBm to Watts, when quantities are
+ * expressed as a weak type (underlying double).
  *
  * @param val the value in dBm
  *
  * @return the equivalent Watts for the given dBm
  */
-Watt_u DbmToW(units::power::dBm_t val);
+Watt_u DbmToW(dBm_u val);
 /**
- * Convert from dB to ratio.
+ * Convert from dB to ratio, when quantities are
+ * expressed as a weak type (underlying double).
  *
  * @param val the value in dB
  *
  * @return ratio in linear scale
  */
-double DbToRatio(units::dimensionless::dB_t val);
+double DbToRatio(dB_u val);
 /**
- * Convert from Watts to dBm.
+ * Convert from Watts to dBm, when quantities are
+ * expressed as a weak type (underlying double).
  *
  * @param val the value in Watts
  *
  * @return the equivalent dBm for the given Watts
  */
-units::power::dBm_t WToDbm(Watt_u val);
+dBm_u WToDbm(Watt_u val);
 /**
- * Convert from ratio to dB.
+ * Convert from ratio to dB, when quantities are
+ * expressed as a weak type (underlying double).
  *
  * @param ratio the ratio in linear scale
  *
  * @return the value in dB
  */
-units::dimensionless::dB_t RatioToDb(double ratio);
+dB_u RatioToDb(double ratio);
 
 /**
  * Convert from MHz to Hz.

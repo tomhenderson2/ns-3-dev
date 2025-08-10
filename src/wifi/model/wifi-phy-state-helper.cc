@@ -312,7 +312,7 @@ WifiPhyStateHelper::LogPreviousIdleAndCcaBusyStates()
 void
 WifiPhyStateHelper::SwitchToTx(Time txDuration,
                                const WifiConstPsduMap& psdus,
-                               units::power::dBm_t txPower,
+                               dBm_t txPower,
                                const WifiTxVector& txVector)
 {
     NS_LOG_FUNCTION(this << txDuration << psdus << txPower << txVector);

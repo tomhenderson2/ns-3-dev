@@ -55,7 +55,7 @@
 #include "ns3/wifi-mac-trailer.h"
 #include "ns3/wifi-net-device.h"
 #include "ns3/wifi-psdu.h"
-#include "ns3/units.h"
+#include "ns3/wifi-units.h"
 
 using namespace ns3;
 
@@ -78,8 +78,8 @@ class InterferenceExperiment
         meter_u xB;            ///< x B
         std::string txModeA;   ///< transmit mode A
         std::string txModeB;   ///< transmit mode B
-        units::power::dBm_t txPowerLevelA;   ///< transmit power level A
-        units::power::dBm_t txPowerLevelB;   ///< transmit power level B
+        dBm_t txPowerLevelA;   ///< transmit power level A
+        dBm_t txPowerLevelB;   ///< transmit power level B
         uint32_t packetSizeA;  ///< packet size A
         uint32_t packetSizeB;  ///< packet size B
         uint16_t channelA;     ///< channel number A
@@ -90,7 +90,7 @@ class InterferenceExperiment
         WifiPhyBand band;      ///< band
         WifiPreamble preamble; ///< preamble
         bool captureEnabled;   ///< whether physical layer capture is enabled
-        units::power::dB_t captureMargin;    ///< margin used for physical layer capture
+        dB_t captureMargin;    ///< margin used for physical layer capture
     };
 
     InterferenceExperiment();
@@ -186,8 +186,8 @@ InterferenceExperiment::Input::Input()
       xB(5),
       txModeA("OfdmRate54Mbps"),
       txModeB("OfdmRate54Mbps"),
-      txPowerLevelA(units::power::dBm_t{16.0206}),
-      txPowerLevelB(units::power::dBm_t{16.0206}),
+      txPowerLevelA(dBm_t{16.0206}),
+      txPowerLevelB(dBm_t{16.0206}),
       packetSizeA(1500),
       packetSizeB(1500),
       channelA(36),
@@ -198,7 +198,7 @@ InterferenceExperiment::Input::Input()
       band(WIFI_PHY_BAND_5GHZ),
       preamble(WIFI_PREAMBLE_LONG),
       captureEnabled(false),
-      captureMargin(units::power::dB_t{0})
+      captureMargin(dB_t{0})
 {
 }
 
@@ -227,14 +227,14 @@ InterferenceExperiment::Run(InterferenceExperiment::Input input)
     m_txA = CreateObject<SpectrumWifiPhy>();
     m_txA->SetDevice(devA);
     m_txA->SetTxPowerStart(DBm{input.txPowerLevelA});
-    m_txA->SetTxPowerEnd(units::power::dBm_t(input.txPowerLevelA));
+    m_txA->SetTxPowerEnd(dBm_t(input.txPowerLevelA));
 
     Ptr<Node> nodeB = CreateObject<Node>();
     Ptr<WifiNetDevice> devB = CreateObject<WifiNetDevice>();
     m_txB = CreateObject<SpectrumWifiPhy>();
     m_txB->SetDevice(devB);
-    m_txB->SetTxPowerStart(units::power::dBm_t(input.txPowerLevelB));
-    m_txB->SetTxPowerEnd(units::power::dBm_t(input.txPowerLevelB));
+    m_txB->SetTxPowerStart((input.txPowerLevelB));
+    m_txB->SetTxPowerEnd((input.txPowerLevelB));
 
     Ptr<Node> nodeRx = CreateObject<Node>();
     Ptr<WifiNetDevice> devRx = CreateObject<WifiNetDevice>();

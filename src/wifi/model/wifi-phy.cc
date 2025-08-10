@@ -34,8 +34,8 @@
 #include "ns3/simulator.h"
 #include "ns3/string.h"
 #include "ns3/tuple.h"
-#include "ns3/vht-configuration.h"
 #include "ns3/units.h"
+#include "ns3/vht-configuration.h"
 
 #include <algorithm>
 #include <numeric>
@@ -149,7 +149,7 @@ WifiPhy::GetTypeId()
                 "this threshold (dBm) for the PHY to detect the signal. "
                 "This threshold refers to a width of 20 MHz and will be "
                 "scaled to match the width of the received signal.",
-                DecibelMwValue(-101.0),
+                DecibelMwValue(dBm_t(-101.0)),
                 MakeDecibelMwAccessor(&WifiPhy::SetRxSensitivity, &WifiPhy::GetRxSensitivity),
                 MakeDecibelMwChecker())
             .AddAttribute(
@@ -157,28 +157,27 @@ WifiPhy::GetTypeId()
                 "The energy of all received signals should be higher than "
                 "this threshold (dBm) in the primary channel to allow the PHY layer "
                 "to declare CCA BUSY state.",
-                DecibelMwValue(-62.0),
+                DecibelMwValue(dBm_t(-62.0)),
                 MakeDecibelMwAccessor(&WifiPhy::SetCcaEdThreshold, &WifiPhy::GetCcaEdThreshold),
                 MakeDecibelMwChecker())
             .AddAttribute("CcaSensitivity",
                           "The energy of a received wifi signal should be higher than "
                           "this threshold (dBm) in the primary channel to allow the PHY layer "
                           "to declare CCA BUSY state.",
-                          DecibelMwValue(-82.0),
+                          DecibelMwValue(dBm_t(-82.0)),
                           MakeDecibelMwAccessor(&WifiPhy::SetCcaSensitivityThreshold,
-                                             &WifiPhy::GetCcaSensitivityThreshold),
+                                                &WifiPhy::GetCcaSensitivityThreshold),
                           MakeDecibelMwChecker())
             .AddAttribute("TxGain",
                           "Transmission gain.",
-                          DecibelValue(0.0),
+                          DecibelValue(dB_t(0)),
                           MakeDecibelAccessor(&WifiPhy::SetTxGain, &WifiPhy::GetTxGain),
                           MakeDecibelChecker())
-            .AddAttribute(
-                "RxGain",
-                "Reception gain.",
-                DecibelValue(0.0),
-                MakeDecibelAccessor(&WifiPhy::SetRxGain, &WifiPhy::GetRxGain),
-                MakeDecibelChecker(units::dimensionless::dB_t(-10), units::dimensionless::dB_t(20)))
+            .AddAttribute("RxGain",
+                          "Reception gain.",
+                          DecibelValue(dB_t(0)),
+                          MakeDecibelAccessor(&WifiPhy::SetRxGain, &WifiPhy::GetRxGain),
+                          MakeDecibelChecker(dB_t(-10), dB_t(20)))
             .AddAttribute("TxPowerLevels",
                           "Number of transmission power levels available between "
                           "TxPowerStart and TxPowerEnd included.",
@@ -187,13 +186,13 @@ WifiPhy::GetTypeId()
                           MakeUintegerChecker<uint8_t>())
             .AddAttribute("TxPowerEnd",
                           "Maximum available transmission level (dBm).",
-                          DecibelMwValue(units::power::dBm_t(16.0206)),
+                          DecibelMwValue(dBm_t(16.0206)),
                           MakeDecibelMwAccessor(&WifiPhy::SetTxPowerEnd, &WifiPhy::GetTxPowerEnd),
                           MakeDecibelMwChecker())
             .AddAttribute(
                 "TxPowerStart",
                 "Minimum available transmission level (dBm).",
-                DecibelMwValue(units::power::dBm_t(16.0206)),
+                DecibelMwValue(dBm_t(16.0206)),
                 MakeDecibelMwAccessor(&WifiPhy::SetTxPowerStart, &WifiPhy::GetTxPowerStart),
                 MakeDecibelMwChecker())
             .AddAttribute(
@@ -204,7 +203,7 @@ WifiPhy::GetTypeId()
                 " the noise output of the actual receiver to the noise output of an "
                 " ideal receiver with the same overall gain and bandwidth when the receivers "
                 " are connected to sources at the standard noise temperature T0 (usually 290 K)\".",
-                DecibelValue(7),
+                DecibelValue(dB_t(7)),
                 MakeDecibelAccessor(&WifiPhy::SetRxNoiseFigure),
                 MakeDecibelChecker())
             .AddAttribute("State",
@@ -515,46 +514,46 @@ WifiPhy::SetCapabilitiesChangedCallback(Callback<void> callback)
 }
 
 void
-WifiPhy::SetRxSensitivity(units::power::dBm_t threshold)
+WifiPhy::SetRxSensitivity(dBm_t threshold)
 {
     NS_LOG_FUNCTION(this << threshold);
     m_rxSensitivity = threshold;
 }
 
-units::power::dBm_t
+dBm_t
 WifiPhy::GetRxSensitivity() const
 {
     return m_rxSensitivity;
 }
 
 void
-WifiPhy::SetCcaEdThreshold(units::power::dBm_t threshold)
+WifiPhy::SetCcaEdThreshold(dBm_t threshold)
 {
     NS_LOG_FUNCTION(this << threshold);
     m_ccaEdThreshold = threshold;
 }
 
-units::power::dBm_t
+dBm_t
 WifiPhy::GetCcaEdThreshold() const
 {
     return m_ccaEdThreshold;
 }
 
 void
-WifiPhy::SetCcaSensitivityThreshold(units::power::dBm_t threshold)
+WifiPhy::SetCcaSensitivityThreshold(dBm_t threshold)
 {
     NS_LOG_FUNCTION(this << threshold);
     m_ccaSensitivityThreshold = threshold;
 }
 
-units::power::dBm_t
+dBm_t
 WifiPhy::GetCcaSensitivityThreshold() const
 {
     return m_ccaSensitivityThreshold;
 }
 
 void
-WifiPhy::SetRxNoiseFigure(units::dimensionless::dB_t noiseFigure)
+WifiPhy::SetRxNoiseFigure(dB_t noiseFigure)
 {
     NS_LOG_FUNCTION(this << noiseFigure);
     if (m_interference)
@@ -565,26 +564,26 @@ WifiPhy::SetRxNoiseFigure(units::dimensionless::dB_t noiseFigure)
 }
 
 void
-WifiPhy::SetTxPowerStart(units::power::dBm_t start)
+WifiPhy::SetTxPowerStart(dBm_t start)
 {
     NS_LOG_FUNCTION(this << start);
     m_txPowerBase = start;
 }
 
-units::power::dBm_t
+dBm_t
 WifiPhy::GetTxPowerStart() const
 {
     return m_txPowerBase;
 }
 
 void
-WifiPhy::SetTxPowerEnd(units::power::dBm_t end)
+WifiPhy::SetTxPowerEnd(dBm_t end)
 {
     NS_LOG_FUNCTION(this << end);
     m_txPowerEnd = end;
 }
 
-units::power::dBm_t
+dBm_t
 WifiPhy::GetTxPowerEnd() const
 {
     return m_txPowerEnd;
@@ -604,26 +603,26 @@ WifiPhy::GetNTxPower() const
 }
 
 void
-WifiPhy::SetTxGain(units::dimensionless::dB_t gain)
+WifiPhy::SetTxGain(dB_t gain)
 {
     NS_LOG_FUNCTION(this << gain);
     m_txGain = gain;
 }
 
-units::dimensionless::dB_t
+dB_t
 WifiPhy::GetTxGain() const
 {
     return m_txGain;
 }
 
 void
-WifiPhy::SetRxGain(units::dimensionless::dB_t gain)
+WifiPhy::SetRxGain(dB_t gain)
 {
     NS_LOG_FUNCTION(this << gain);
     m_rxGain = gain;
 }
 
-units::dimensionless::dB_t
+dB_t
 WifiPhy::GetRxGain() const
 {
     return m_rxGain;
@@ -721,17 +720,16 @@ WifiPhy::SetWifiRadioEnergyModel(const Ptr<WifiRadioEnergyModel> wifiRadioEnergy
     m_wifiRadioEnergyModel = wifiRadioEnergyModel;
 }
 
-units::power::dBm_t
+dBm_t
 WifiPhy::GetPower(uint8_t powerLevel) const
 {
     NS_ASSERT(m_txPowerBase <= m_txPowerEnd);
     NS_ASSERT(m_nTxPower > 0);
-    units::power::dBm_t dbm;
+    dBm_t dbm;
     if (m_nTxPower > 1)
     {
         dbm = m_txPowerBase +
-              units::dimensionless::dB_t(powerLevel * (m_txPowerEnd - m_txPowerBase).to<double>() /
-                                         (m_nTxPower - 1));
+              dB_t(powerLevel * (m_txPowerEnd - m_txPowerBase).to<double>() / (m_nTxPower - 1));
     }
     else
     {
@@ -1626,7 +1624,7 @@ WifiPhy::GetMaxPsduSize(WifiModulationClass modulation)
 }
 
 void
-WifiPhy::NotifyTxBegin(const WifiConstPsduMap& psdus, Watt_u txPower)
+WifiPhy::NotifyTxBegin(const WifiConstPsduMap& psdus, Watt_t txPower)
 {
     if (!m_phyTxBeginTrace.IsEmpty())
     {
@@ -1634,7 +1632,7 @@ WifiPhy::NotifyTxBegin(const WifiConstPsduMap& psdus, Watt_u txPower)
         {
             for (auto& mpdu : *PeekPointer(psdu.second))
             {
-                m_phyTxBeginTrace(mpdu->GetProtocolDataUnit(), txPower);
+                m_phyTxBeginTrace(mpdu->GetProtocolDataUnit(), txPower.to<double>());
             }
         }
     }
@@ -1919,20 +1917,17 @@ WifiPhy::Send(const WifiConstPsduMap& psdus, const WifiTxVector& txVector)
     auto ppdu = GetPhyEntity(txVector.GetModulationClass())->BuildPpdu(psdus, txVector, txDuration);
     m_previouslyRxPpduUid = UINT64_MAX; // reset (after creation of PPDU) to use it only once
 
-    const auto txPower = DbmToW(GetTxPowerForTransmission(ppdu) + GetTxGain().to<double>());
+    const auto txPower = GetTxPowerForTransmission(ppdu) + GetTxGain();
     NotifyTxBegin(psdus, txPower);
     if (!m_phyTxPsduBeginTrace.IsEmpty())
     {
-        m_phyTxPsduBeginTrace(psdus, txVector, txPower);
+        m_phyTxPsduBeginTrace(psdus, txVector, txPower.to<double>());
     }
     for (const auto& psdu : psdus)
     {
         NotifyMonitorSniffTx(psdu.second, GetFrequency(), txVector, psdu.first);
     }
-    m_state->SwitchToTx(txDuration,
-                        psdus,
-                        GetPower(txVector.GetTxPowerLevel()).to<double>(),
-                        txVector);
+    m_state->SwitchToTx(txDuration, psdus, GetPower(txVector.GetTxPowerLevel()), txVector);
 
     if (m_wifiRadioEnergyModel &&
         m_wifiRadioEnergyModel->GetMaximumTimeInState(WifiPhyState::TX) < txDuration)
@@ -2304,7 +2299,7 @@ WifiPhy::AbortCurrentReception(WifiPhyRxfailureReason reason)
 }
 
 void
-WifiPhy::ResetCca(bool powerRestricted, units::power::dBm_t txPowerMaxSiso, units::power::dBm_t txPowerMaxMimo)
+WifiPhy::ResetCca(bool powerRestricted, dBm_t txPowerMaxSiso, dBm_t txPowerMaxMimo)
 {
     NS_LOG_FUNCTION(this << powerRestricted << txPowerMaxSiso << txPowerMaxMimo);
     // This method might be called multiple times when receiving TB PPDUs with a BSS color
@@ -2326,13 +2321,13 @@ WifiPhy::ResetCca(bool powerRestricted, units::power::dBm_t txPowerMaxSiso, unit
     }
 }
 
-units::power::dBm_t
+dBm_t
 WifiPhy::GetTxPowerForTransmission(Ptr<const WifiPpdu> ppdu) const
 {
     NS_LOG_FUNCTION(this << m_powerRestricted << ppdu);
     const auto& txVector = ppdu->GetTxVector();
     // Get transmit power before antenna gain
-    units::power::dBm_t txPower;
+    dBm_t txPower;
     if (!m_powerRestricted)
     {
         txPower = GetPower(txVector.GetTxPowerLevel());
@@ -2341,13 +2336,11 @@ WifiPhy::GetTxPowerForTransmission(Ptr<const WifiPpdu> ppdu) const
     {
         if (txVector.GetNssMax() > 1 || txVector.GetNssTotal() > 1)
         {
-            txPower = units::power::dBm_t(
-                std::min(m_txPowerMaxMimo, GetPower(txVector.GetTxPowerLevel()).to<double>()));
+            txPower = std::min<dBm_t>(m_txPowerMaxMimo, GetPower(txVector.GetTxPowerLevel()));
         }
         else
         {
-            txPower = units::power::dBm_t(
-                std::min(m_txPowerMaxSiso, GetPower(txVector.GetTxPowerLevel()).to<double>()));
+            txPower = std::min<dBm_t>(m_txPowerMaxSiso, GetPower(txVector.GetTxPowerLevel()));
         }
     }
 
@@ -2357,12 +2350,11 @@ WifiPhy::GetTxPowerForTransmission(Ptr<const WifiPpdu> ppdu) const
                                      RatioToDb(channelWidth); // account for antenna gain since EIRP
     NS_LOG_INFO("txPower=" << txPower << " with txPowerDbmPerMhz=" << txPowerDbmPerMhz << " over "
                            << channelWidth << " MHz");
-    txPower = units::power::dBm_t(std::min(txPowerDbmPerMhz, m_powerDensityLimit) +
-                                  RatioToDb(channelWidth));
+    txPower = dBm_t{std::min(txPowerDbmPerMhz, m_powerDensityLimit) + 10 * log10(channelWidth)};
     txPower = txPower - GetTxGain(); // remove antenna gain since will be added right afterwards
     NS_LOG_INFO("txPower=" << txPower
                            << " after applying m_powerDensityLimit=" << m_powerDensityLimit);
-    return txPower.to<double>();
+    return txPower;
 }
 
 Ptr<const WifiPsdu>

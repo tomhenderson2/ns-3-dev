@@ -21,7 +21,7 @@
 #include "ns3/sta-wifi-mac.h"
 #include "ns3/wifi-mac-queue.h"
 #include "ns3/wifi-mac-trailer.h"
-#include "ns3/units.h"
+#include "ns3/wifi-units.h"
 
 #include <algorithm>
 #include <functional>
@@ -1520,27 +1520,32 @@ HeFrameExchangeManager::GetHeTbTxVector(CtrlTriggerHeader trigger, Mac48Address 
         trigger.GetApTxPower() -
         static_cast<int8_t>(
             *optRssi); // cast RSSI to be on equal footing with AP Tx power information
-    auto reqTxPower = units::power::dBm_t{static_cast<double>(userInfoIt->GetUlTargetRssi() + pathLossDb)};
+    auto reqTxPower = dBm_t{static_cast<double>(userInfoIt->GetUlTargetRssi() + pathLossDb)};
 
     // Convert the requested transmit power to a power level
     uint8_t numPowerLevels = m_phy->GetNTxPower();
     if (numPowerLevels > 1)
     {
         // Calculate the step increase in power using linear units
-        units::power::milliwatt_t txPowerStart(m_phy->GetTxPowerStart());
-        units::power::milliwatt_t txPowerEnd(m_phy->GetTxPowerEnd());
-        units::power::milliwatt_t step = (txPowerEnd - txPowerStart)/ (numPowerLevels - 1);
-        units::power::milliwatt_t reqTxPowerLinear(reqTxPower);
+        mWatt_t txPowerStart(m_phy->GetTxPowerStart());
+        mWatt_t txPowerEnd(m_phy->GetTxPowerEnd());
+        mWatt_t step = (txPowerEnd - txPowerStart) / (numPowerLevels - 1);
+        mWatt_t reqTxPowerLinear(reqTxPower);
         uint8_t powerLevel = 0;
         if (reqTxPowerLinear > txPowerStart && reqTxPowerLinear <= txPowerEnd)
-        { 
-           auto reqTxPowerAboveMin = reqTxPowerLinear - txPowerStart;
-           powerLevel = static_cast<uint8_t>(ceil(reqTxPowerAboveMin.to<double>()/step.to<double>())); // better be slightly above so as to satisfy target UL RSSI
-           NS_ASSERT_MSG(powerLevel < numPowerLevels, "Error in step calculation");
-        } else if (reqTxPowerLinear > txPowerEnd)
+        {
+            auto reqTxPowerAboveMin = reqTxPowerLinear - txPowerStart;
+            powerLevel = static_cast<uint8_t>(ceil(
+                reqTxPowerAboveMin.to<double>() /
+                step.to<double>())); // better be slightly above so as to satisfy target UL RSSI
+            NS_ASSERT_MSG(powerLevel < numPowerLevels, "Error in step calculation");
+        }
+        else if (reqTxPowerLinear > txPowerEnd)
         {
             powerLevel = numPowerLevels; // capping will trigger warning below
-            NS_LOG_WARN("The requested power level (" << reqTxPower << ") cannot be satisfied (max: " << m_phy->GetTxPowerEnd() << ")");
+            NS_LOG_WARN("The requested power level ("
+                        << reqTxPower << ") cannot be satisfied (max: " << m_phy->GetTxPowerEnd()
+                        << ")");
         }
     }
     v.SetTxPowerLevel(powerLevel);
@@ -1553,7 +1558,7 @@ HeFrameExchangeManager::GetHeTbTxVector(CtrlTriggerHeader trigger, Mac48Address 
     return v;
 }
 
-std::optional<units::power::dBm_t>
+std::optional<dBm_t>
 HeFrameExchangeManager::GetMostRecentRssi(const Mac48Address& address) const
 {
     return GetWifiRemoteStationManager()->GetMostRecentRssi(address);

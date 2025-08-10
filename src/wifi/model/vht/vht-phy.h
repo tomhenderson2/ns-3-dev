@@ -11,6 +11,7 @@
 #define VHT_PHY_H
 
 #include "ns3/ht-phy.h"
+#include "ns3/units.h"
 
 /**
  * @file
@@ -59,7 +60,7 @@ class VhtPhy : public HtPhy
     Ptr<WifiPpdu> BuildPpdu(const WifiConstPsduMap& psdus,
                             const WifiTxVector& txVector,
                             Time ppduDuration) override;
-    units::power::dBm_t GetCcaThreshold(const Ptr<const WifiPpdu> ppdu,
+    dBm_t GetCcaThreshold(const Ptr<const WifiPpdu> ppdu,
                           WifiChannelListType channelType) const override;
 
     /**

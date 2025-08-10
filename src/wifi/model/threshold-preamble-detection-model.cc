@@ -8,13 +8,13 @@
 
 #include "threshold-preamble-detection-model.h"
 
+#include "wifi-units.h"
 #include "wifi-utils.h"
 
-#include "ns3/decibel.h"
 #include "ns3/decibel-mw.h"
+#include "ns3/decibel.h"
 #include "ns3/double.h"
 #include "ns3/log.h"
-#include "ns3/units.h"
 
 namespace ns3
 {
@@ -34,12 +34,12 @@ ThresholdPreambleDetectionModel::GetTypeId()
             .AddAttribute("Threshold",
                           "Preamble is successfully detected if the SNR is at or above this value "
                           "(expressed in dB).",
-                          DecibelValue(4),
+                          DecibelValue(dB_t(4)),
                           MakeDecibelAccessor(&ThresholdPreambleDetectionModel::m_threshold),
                           MakeDecibelChecker())
             .AddAttribute("MinimumRssi",
                           "Preamble is dropped if the RSSI is below this value (expressed in dBm).",
-                          DecibelMwValue(-82),
+                          DecibelMwValue(dBm_t(-82)),
                           MakeDecibelMwAccessor(&ThresholdPreambleDetectionModel::m_rssiMin),
                           MakeDecibelMwChecker());
     return tid;
@@ -56,7 +56,7 @@ ThresholdPreambleDetectionModel::~ThresholdPreambleDetectionModel()
 }
 
 bool
-ThresholdPreambleDetectionModel::IsPreambleDetected(units::power::dBm_t rssi,
+ThresholdPreambleDetectionModel::IsPreambleDetected(dBm_t rssi,
                                                     double snr,
                                                     MHz_u channelWidth) const
 {
