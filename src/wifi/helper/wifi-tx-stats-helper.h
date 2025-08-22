@@ -357,7 +357,7 @@ class WifiTxStatsHelper
      * @param deviceId the Node ID triggering the trace
      * @param pkt The frame being sent
      */
-    void NotifyTxStart(uint32_t nodeId, uint32_t deviceId, Ptr<const Packet> pkt, Watt_u);
+    void NotifyTxStart(uint32_t nodeId, uint32_t deviceId, Ptr<const Packet> pkt, dBm_t);
     /**
      * @brief Callback for the WifiMac::AckedMpdu trace
      * @param nodeId the Node ID triggering the trace

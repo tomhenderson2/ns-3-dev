@@ -295,7 +295,7 @@ InterferenceHelper::UpdateBands(const std::vector<WifiSpectrumBandInfo>& bands,
 }
 
 void
-InterferenceHelper::SetNoiseFigure(double value)
+InterferenceHelper::SetNoiseFigure(scalar_t value)
 {
     m_noiseFigure = value;
 }
@@ -396,7 +396,7 @@ InterferenceHelper::UpdateEvent(Ptr<Event> event, const RxPowerWattPerChannelBan
     event->UpdateRxPowerW(rxPower);
 }
 
-double
+scalar_t
 InterferenceHelper::CalculateSnr(Watt_u signal,
                                  Watt_u noiseInterference,
                                  MHz_u channelWidth,
@@ -408,7 +408,7 @@ InterferenceHelper::CalculateSnr(Watt_u signal,
     // Nt is the power of thermal noise in W
     const auto Nt = BOLTZMANN * 290 * MHzToHz(channelWidth);
     // receiver noise Floor which accounts for thermal noise and non-idealities of the receiver
-    Watt_u noiseFloor{m_noiseFigure * Nt};
+    Watt_u noiseFloor{m_noiseFigure.to<double>() * Nt};
     Watt_u noise = noiseFloor + noiseInterference;
     auto snr = signal / noise; // linear scale
     NS_LOG_DEBUG("bandwidth=" << channelWidth << "MHz, signal=" << signal << "W, noise="
@@ -517,7 +517,7 @@ InterferenceHelper::CalculateMuMimoPowerW(Ptr<const Event> event,
 }
 
 double
-InterferenceHelper::CalculateChunkSuccessRate(double snir,
+InterferenceHelper::CalculateChunkSuccessRate(scalar_t sinr,
                                               Time duration,
                                               WifiMode mode,
                                               const WifiTxVector& txVector,
@@ -530,12 +530,12 @@ InterferenceHelper::CalculateChunkSuccessRate(double snir,
     const auto rate = mode.GetDataRate(txVector.GetChannelWidth());
     auto nbits = static_cast<uint64_t>(rate * duration.GetSeconds());
     const auto csr =
-        m_errorRateModel->GetChunkSuccessRate(mode, txVector, snir, nbits, m_numRxAntennas, field);
+        m_errorRateModel->GetChunkSuccessRate(mode, txVector, sinr, nbits, m_numRxAntennas, field);
     return csr;
 }
 
 double
-InterferenceHelper::CalculatePayloadChunkSuccessRate(double snir,
+InterferenceHelper::CalculatePayloadChunkSuccessRate(scalar_t sinr,
                                                      Time duration,
                                                      const WifiTxVector& txVector,
                                                      uint16_t staId) const
@@ -551,7 +551,7 @@ InterferenceHelper::CalculatePayloadChunkSuccessRate(double snir,
                                      // error rate as SISO for AWGN
     double csr = m_errorRateModel->GetChunkSuccessRate(mode,
                                                        txVector,
-                                                       snir,
+                                                       sinr,
                                                        nbits,
                                                        m_numRxAntennas,
                                                        WIFI_PPDU_FIELD_DATA,
@@ -759,7 +759,7 @@ InterferenceHelper::CalculatePayloadSnrPer(Ptr<Event> event,
     return PhyEntity::SnrPer(snr, per);
 }
 
-double
+scalar_t
 InterferenceHelper::CalculateSnr(Ptr<Event> event,
                                  MHz_u channelWidth,
                                  uint8_t nss,

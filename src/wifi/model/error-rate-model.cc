@@ -53,7 +53,7 @@ ErrorRateModel::CalculateSnr(const WifiTxVector& txVector, double ber) const
 double
 ErrorRateModel::GetChunkSuccessRate(WifiMode mode,
                                     const WifiTxVector& txVector,
-                                    double snr,
+                                    scalar_t snr,
                                     uint64_t nbits,
                                     uint8_t numRxAntennas,
                                     WifiPpduField field,

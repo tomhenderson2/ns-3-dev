@@ -12,6 +12,7 @@
 #include "phy-entity.h"
 
 #include "ns3/object.h"
+#include "ns3/units.h"
 
 namespace ns3
 {
@@ -166,7 +167,7 @@ class InterferenceHelper : public Object
      *
      * @param value noise figure in linear scale
      */
-    void SetNoiseFigure(double value);
+    void SetNoiseFigure(scalar_t value);
     /**
      * Set the error rate model for this interference helper.
      *
@@ -256,7 +257,7 @@ class InterferenceHelper : public Object
      *
      * @return the SNR for the PPDU in linear scale
      */
-    double CalculateSnr(Ptr<Event> event,
+    scalar_t CalculateSnr(Ptr<Event> event,
                         MHz_u channelWidth,
                         uint8_t nss,
                         const WifiSpectrumBandInfo& band) const;
@@ -310,7 +311,7 @@ class InterferenceHelper : public Object
      *
      * @return SNR in linear scale
      */
-    double CalculateSnr(Watt_u signal,
+    scalar_t CalculateSnr(Watt_u signal,
                         Watt_u noiseInterference,
                         MHz_u channelWidth,
                         uint8_t nss) const;
@@ -318,7 +319,7 @@ class InterferenceHelper : public Object
      * Calculate the success rate of the chunk given the SINR, duration, and TXVECTOR.
      * The duration and TXVECTOR are used to calculate how many bits are present in the chunk.
      *
-     * @param snir the SINR
+     * @param sinr the SINR
      * @param duration the duration of the chunk
      * @param mode the WifiMode
      * @param txVector the TXVECTOR
@@ -326,7 +327,7 @@ class InterferenceHelper : public Object
      *
      * @return the success rate
      */
-    double CalculateChunkSuccessRate(double snir,
+    double CalculateChunkSuccessRate(scalar_t sinr,
                                      Time duration,
                                      WifiMode mode,
                                      const WifiTxVector& txVector,
@@ -336,14 +337,14 @@ class InterferenceHelper : public Object
      * The duration and TXVECTOR are used to calculate how many bits are present in the payload
      * chunk.
      *
-     * @param snir the SINR
+     * @param sinr the SINR
      * @param duration the duration of the chunk
      * @param txVector the TXVECTOR
      * @param staId the station ID of the PSDU (only used for MU)
      *
      * @return the success rate
      */
-    double CalculatePayloadChunkSuccessRate(double snir,
+    double CalculatePayloadChunkSuccessRate(scalar_t sinr,
                                             Time duration,
                                             const WifiTxVector& txVector,
                                             uint16_t staId = SU_STA_ID) const;
@@ -515,7 +516,7 @@ class InterferenceHelper : public Object
                                         const WifiSpectrumBandInfo& band,
                                         PhyEntity::PhyHeaderSections phyHeaderSections) const;
 
-    double m_noiseFigure;                 //!< noise figure (linear)
+    scalar_t m_noiseFigure;                 //!< noise figure (linear)
     Ptr<ErrorRateModel> m_errorRateModel; //!< error rate model
     uint8_t m_numRxAntennas;         //!< the number of RX antennas in the corresponding receiver
     FirstPowerPerBand m_firstPowers; //!< first power of each band

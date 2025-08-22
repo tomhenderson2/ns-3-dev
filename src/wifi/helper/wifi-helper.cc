@@ -352,8 +352,8 @@ WifiPhyHelper::GetRadiotapHeader(Ptr<Packet> packet,
 
     if (signalNoise)
     {
-        header.SetAntennaSignalPower(signalNoise->signal);
-        header.SetAntennaNoisePower(signalNoise->noise);
+        header.SetAntennaSignalPower(signalNoise->signal.to<double>());
+        header.SetAntennaNoisePower(signalNoise->noise.to<double>());
     }
 
     header.SetTsft(Simulator::Now().GetMicroSeconds());
