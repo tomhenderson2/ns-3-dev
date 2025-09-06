@@ -80,6 +80,8 @@
 #include "ns3/yans-wifi-channel.h"
 #include "ns3/yans-wifi-helper.h"
 
+#include "ns3/units.h"
+
 using namespace ns3;
 
 NS_LOG_COMPONENT_DEFINE("WifiSimpleInterference");
@@ -150,8 +152,8 @@ int
 main(int argc, char* argv[])
 {
     std::string phyMode{"DsssRate1Mbps"};
-    dBm_u Prss{-80};
-    dBm_u Irss{-95};
+    dBm_t Prss{-80};
+    dBm_t Irss{-95};
     Time delta{"0ns"};
     uint32_t PpacketSize{1000}; // bytes
     uint32_t IpacketSize{1000}; // bytes
@@ -167,8 +169,8 @@ main(int argc, char* argv[])
                        // transmit power, based on other configuration
     CommandLine cmd(__FILE__);
     cmd.AddValue("phyMode", "Wifi Phy mode", phyMode);
-    cmd.AddValue("Prss", "Intended primary received signal strength (dBm)", Prss);
-    cmd.AddValue("Irss", "Intended interfering received signal strength (dBm)", Irss);
+    cmd.AddValue("Prss", "Intended primary received signal strength (dBm)", MakeDoubleAccessor(&Prss));
+    cmd.AddValue("Irss", "Intended interfering received signal strength (dBm)", MakeDoubleAccessor(&Irss));
     cmd.AddValue("delta", "time offset for interfering signal", delta);
     cmd.AddValue("PpacketSize", "size of application packet sent", PpacketSize);
     cmd.AddValue("IpacketSize", "size of interfering packet sent", IpacketSize);
@@ -211,9 +213,9 @@ main(int argc, char* argv[])
     NetDeviceContainer devices = wifi.Install(wifiPhy, wifiMac, c.Get(0));
     // This will disable these sending devices from detecting a signal
     // so that they do not backoff
-    wifiPhy.Set("TxGain", DoubleValue(offset + Prss));
+    wifiPhy.Set("TxGain", DoubleValue(offset + Prss.to<double>()));
     devices.Add(wifi.Install(wifiPhy, wifiMac, c.Get(1)));
-    wifiPhy.Set("TxGain", DoubleValue(offset + Irss));
+    wifiPhy.Set("TxGain", DoubleValue(offset + Irss.to<double>()));
     devices.Add(wifi.Install(wifiPhy, wifiMac, c.Get(2)));
 
     // Note that with FixedRssLossModel, the positions below are not
@@ -252,7 +254,7 @@ main(int argc, char* argv[])
     wifiPhy.EnablePcap("wifi-simple-interference", devices.Get(0));
 
     // Output what we are doing
-    NS_LOG_UNCOND("Primary packet RSS=" << Prss << " dBm and interferer RSS=" << Irss
+    NS_LOG_UNCOND("Primary packet RSS=" << Prss.to<double>() << " dBm and interferer RSS=" << Irss.to<double>()
                                         << " dBm at time offset=" << delta.As(Time::US));
 
     Simulator::ScheduleWithContext(source->GetNode()->GetId(),

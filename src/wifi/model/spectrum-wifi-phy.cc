@@ -63,21 +63,21 @@ SpectrumWifiPhy::GetTypeId()
             .AddAttribute(
                 "TxMaskInnerBandMinimumRejection",
                 "Minimum rejection (dBr) for the inner band of the transmit spectrum mask",
-                DoubleValue(-20.0),
-                MakeDoubleAccessor(&SpectrumWifiPhy::m_txMaskInnerBandMinimumRejection),
-                MakeDoubleChecker<dBr_u>())
+                DbrValue(dBr_t(-20.0)),
+                MakeDbrAccessor(&SpectrumWifiPhy::m_txMaskInnerBandMinimumRejection),
+                MakeDbrChecker())
             .AddAttribute(
                 "TxMaskOuterBandMinimumRejection",
                 "Minimum rejection (dBr) for the outer band of the transmit spectrum mask",
-                DoubleValue(-28.0),
-                MakeDoubleAccessor(&SpectrumWifiPhy::m_txMaskOuterBandMinimumRejection),
-                MakeDoubleChecker<dBr_u>())
+                DbrValue(dBr_t(-28.0)),
+                MakeDbrAccessor(&SpectrumWifiPhy::m_txMaskOuterBandMinimumRejection),
+                MakeDbrChecker())
             .AddAttribute(
                 "TxMaskOuterBandMaximumRejection",
                 "Maximum rejection (dBr) for the outer band of the transmit spectrum mask",
-                DoubleValue(-40.0),
-                MakeDoubleAccessor(&SpectrumWifiPhy::m_txMaskOuterBandMaximumRejection),
-                MakeDoubleChecker<dBr_u>())
+                DbrValue(dBr_t(-40.0)),
+                MakeDbrAccessor(&SpectrumWifiPhy::m_txMaskOuterBandMaximumRejection),
+                MakeDbrChecker())
             .AddTraceSource(
                 "SignalArrival",
                 "Trace start of all signal arrivals, including weak and foreign signals",
@@ -124,13 +124,13 @@ SpectrumWifiPhy::ComputeBands(Ptr<WifiSpectrumPhyInterface> spectrumPhyInterface
     NS_LOG_FUNCTION(this << spectrumPhyInterface);
     WifiSpectrumBands bands{};
     const auto channelWidth = spectrumPhyInterface->GetChannelWidth();
-    if (channelWidth < MHz_u{20})
+    if (channelWidth < MHz(20))
     {
         bands.push_back(GetBandForInterface(spectrumPhyInterface, channelWidth));
     }
     else
     {
-        for (MHz_u bw = channelWidth; bw >= MHz_u{20}; bw = bw / 2)
+        for (MHz_t bw = channelWidth; bw >= MHz(20); bw = bw / 2)
         {
             for (uint16_t i = 0; i < (channelWidth / bw); ++i)
             {
@@ -143,11 +143,11 @@ SpectrumWifiPhy::ComputeBands(Ptr<WifiSpectrumPhyInterface> spectrumPhyInterface
 
 RuBands
 SpectrumWifiPhy::GetRuBands(Ptr<WifiSpectrumPhyInterface> spectrumPhyInterface,
-                            MHz_u guardBandwidth)
+                            MHz_t guardBandwidth)
 {
     RuBands ruBands{};
     const auto channelWidth = spectrumPhyInterface->GetChannelWidth();
-    const auto p20Index = GetOperatingChannel().GetPrimaryChannelIndex(MHz_u{20});
+    const auto p20Index = GetOperatingChannel().GetPrimaryChannelIndex(MHz(20));
     std::vector<WifiModulationClass> modClasses{WIFI_MOD_CLASS_HE};
     if (GetStandard() >= WIFI_STANDARD_80211be)
     {
@@ -155,7 +155,7 @@ SpectrumWifiPhy::GetRuBands(Ptr<WifiSpectrumPhyInterface> spectrumPhyInterface,
     }
     for (const auto modClass : modClasses)
     {
-        for (MHz_u bw = channelWidth; bw >= MHz_u{20}; bw = bw / 2)
+        for (MHz_t bw = channelWidth; bw >= MHz(20); bw = bw / 2)
         {
             if (bw > GetMaximumChannelWidth(modClass))
             {
@@ -294,15 +294,15 @@ SpectrumWifiPhy::AddChannel(const Ptr<SpectrumChannel> channel, const FrequencyR
 
 void
 SpectrumWifiPhy::ResetSpectrumModel(Ptr<WifiSpectrumPhyInterface> spectrumPhyInterface,
-                                    const std::vector<MHz_u>& centerFrequencies,
-                                    MHz_u channelWidth)
+                                    const std::vector<MHz_t>& centerFrequencies,
+                                    MHz_t channelWidth)
 {
     std::stringstream ss;
     for (const auto& centerFrequency : centerFrequencies)
     {
-        ss << centerFrequency << " ";
+        ss << centerFrequency.GetMHz() << " ";
     }
-    NS_LOG_FUNCTION(this << spectrumPhyInterface << ss.str() << channelWidth);
+    NS_LOG_FUNCTION(this << spectrumPhyInterface << ss.str() << channelWidth.GetMHz());
 
     // We have to reset the spectrum model because we changed RF channel. Consequently,
     // we also have to add the spectrum interface to the spectrum channel again because
@@ -329,9 +329,9 @@ SpectrumWifiPhy::DoChannelSwitch()
     NS_LOG_FUNCTION(this);
     m_frequenciesBeforeSwitch = GetOperatingChannel().IsSet()
                                     ? GetOperatingChannel().GetFrequencies()
-                                    : std::vector<MHz_u>{};
+                                    : std::vector<MHz_t>{};
     m_widthsBeforeSwitch =
-        GetOperatingChannel().IsSet() ? GetOperatingChannel().GetWidths() : std::vector<MHz_u>{};
+        GetOperatingChannel().IsSet() ? GetOperatingChannel().GetWidths() : std::vector<MHz_t>{};
     WifiPhy::DoChannelSwitch();
 }
 
@@ -360,8 +360,8 @@ SpectrumWifiPhy::FinalizeChannelSwitch()
             GetInterfaceCoveringChannelBand(frequenciesAfter.at(i), widthsAfter.at(i));
         NS_ABORT_MSG_IF(!interfaceCoveringBand,
                         "No spectrum channel covers frequency range ["
-                            << frequenciesAfter.at(i) - (widthsAfter.at(i) / 2) << " MHz - "
-                            << frequenciesAfter.at(i) + (widthsAfter.at(i) / 2) << " MHz]");
+                            << (frequenciesAfter.at(i) - (widthsAfter.at(i) / 2)).GetMHz() << " MHz - "
+                            << (frequenciesAfter.at(i) + (widthsAfter.at(i) / 2)).GetMHz() << " MHz]");
         if (!newSpectrumPhyInterface)
         {
             newSpectrumPhyInterface = interfaceCoveringBand;
@@ -379,7 +379,7 @@ SpectrumWifiPhy::FinalizeChannelSwitch()
         std::stringstream ss;
         for (std::size_t i = 0; i < frequenciesAfter.size(); ++i)
         {
-            ss << "(" << frequenciesAfter.at(i) << ", " << widthsAfter.at(i) << ") ";
+            ss << "(" << frequenciesAfter.at(i).GetMHz() << ", " << widthsAfter.at(i).GetMHz() << ") ";
         }
         NS_LOG_DEBUG("Switch to existing RF interface with frequency/width "
                      << (numSegments > 1 ? "pair" : "pairs") << " of " << ss.str());
@@ -433,14 +433,14 @@ SpectrumWifiPhy::NotifyChannelSwitched()
 }
 
 void
-SpectrumWifiPhy::ConfigureInterface(const std::vector<MHz_u>& frequencies, MHz_u width)
+SpectrumWifiPhy::ConfigureInterface(const std::vector<MHz_t>& frequencies, MHz_t width)
 {
     std::stringstream ss;
     for (const auto& centerFrequency : frequencies)
     {
-        ss << centerFrequency << " ";
+        ss << centerFrequency.GetMHz() << " ";
     }
-    NS_LOG_FUNCTION(this << ss.str() << width);
+    NS_LOG_FUNCTION(this << ss.str() << width.GetMHz());
 
     if (!m_trackSignalsInactiveInterfaces)
     {
@@ -457,8 +457,8 @@ SpectrumWifiPhy::ConfigureInterface(const std::vector<MHz_u>& frequencies, MHz_u
             GetInterfaceCoveringChannelBand(frequencies.at(i), segmentWidth);
         NS_ABORT_MSG_IF(!interfaceCoveringBand,
                         "No spectrum channel covers frequency range ["
-                            << frequencies.at(i) - (segmentWidth / 2) << " MHz - "
-                            << frequencies.at(i) + (segmentWidth / 2) << " MHz]");
+                            << (frequencies.at(i) - (segmentWidth / 2)).GetMHz() << " MHz - "
+                            << (frequencies.at(i) + (segmentWidth / 2)).GetMHz() << " MHz]");
         if (!spectrumPhyInterface)
         {
             spectrumPhyInterface = interfaceCoveringBand;
@@ -510,7 +510,7 @@ SpectrumWifiPhy::StartRx(Ptr<SpectrumSignalParameters> rxParams,
         senderNodeId = rxParams->txPhy->GetDevice()->GetNode()->GetId();
     }
     NS_LOG_DEBUG("Received signal from " << senderNodeId << " with unfiltered power "
-                                         << WToDbm(Integral(*receivedSignalPsd)) << " dBm");
+                                         << WToDbm(Integral(*receivedSignalPsd).value()) << " dBm");
 
     // Integrate over our receive bandwidth (i.e., all that the receive
     // spectral mask representing our filtering allows) to find the
@@ -519,20 +519,20 @@ SpectrumWifiPhy::StartRx(Ptr<SpectrumSignalParameters> rxParams,
     const auto channelWidth = interface ? interface->GetChannelWidth() : GetChannelWidth();
     const auto& bands =
         interface ? interface->GetBands() : m_currentSpectrumPhyInterface->GetBands();
-    Watt_u totalRxPower{0.0};
+    Watt_t totalRxPower{0.0};
     RxPowerWattPerChannelBand rxPowers;
 
     const auto rxGainRatio = DbToRatio(GetRxGain());
 
     std::size_t index = 0;
-    MHz_u prevBw{0};
+    MHz_t prevBw{0};
     for (const auto& band : bands)
     {
         const auto bw =
             std::accumulate(band.frequencies.cbegin(),
                             band.frequencies.cend(),
-                            MHz_u{0},
-                            [](MHz_u sum, const auto& startStopFreqs) {
+                            MHz_t{0},
+                            [](MHz_t sum, const auto& startStopFreqs) {
                                 return sum + HzToMHz(startStopFreqs.second - startStopFreqs.first);
                             });
         NS_ASSERT(bw <= channelWidth);
@@ -545,8 +545,8 @@ SpectrumWifiPhy::StartRx(Ptr<SpectrumSignalParameters> rxParams,
         rxPowers.insert({band, rxPowerPerBand});
         NS_LOG_DEBUG("Signal power received after antenna gain for "
                      << bw << " MHz channel band " << index << ": " << rxPowerPerBand << " W"
-                     << (rxPowerPerBand > Watt_u{0.0}
-                             ? " (" + std::to_string(WToDbm(rxPowerPerBand)) + " dBm)"
+                     << (rxPowerPerBand > Watt_t{0.0}
+                             ? " (" + std::to_string(WToDbm(rxPowerPerBand).to<double>()) + " dBm)"
                              : ""));
         if (bw <= MHz_u{20})
         {
@@ -569,20 +569,20 @@ SpectrumWifiPhy::StartRx(Ptr<SpectrumSignalParameters> rxParams,
         }
     }
 
-    NS_ASSERT_MSG(totalRxPower >= Watt_u{0.0}, "Negative RX power");
+    NS_ASSERT_MSG(totalRxPower >= Watt(0.0), "Negative RX power");
     NS_LOG_DEBUG("Total signal power received after antenna gain: "
-                 << totalRxPower << " W"
-                 << (totalRxPower > Watt_u{0.0}
-                         ? " (" + std::to_string(WToDbm(totalRxPower)) + " dBm)"
+                 << totalRxPower.value() << " W"
+                 << (totalRxPower > Watt_t{0.0}
+                         ? " (" + std::to_string(WToDbm(totalRxPower.value())) + " dBm)"
                          : ""));
 
     Ptr<WifiSpectrumSignalParameters> wifiRxParams =
         DynamicCast<WifiSpectrumSignalParameters>(rxParams);
 
     // Log the signal arrival to the trace source
-    if (totalRxPower > Watt_u{0.0})
+    if (totalRxPower > Watt(0.0))
     {
-        m_signalCb(rxParams, senderNodeId, WToDbm(totalRxPower), rxDuration);
+        m_signalCb(rxParams, senderNodeId, Dbm_t(totalRxPower), rxDuration);
     }
 
     if (m_trackSignalsInactiveInterfaces && interface &&
@@ -618,12 +618,12 @@ SpectrumWifiPhy::StartRx(Ptr<SpectrumSignalParameters> rxParams,
     // Current implementation assumes constant RX power over the PPDU duration
     // Compare received TX power per MHz to normalized RX sensitivity
     const auto ppdu = GetRxPpduFromTxPpdu(wifiRxParams->ppdu);
-    if (totalRxPower < DbmToW(GetRxSensitivity()) * (ppdu->GetTxChannelWidth() / MHz_u{20}))
+    if (totalRxPower < Watt_t(GetRxSensitivity()) * (ppdu->GetTxChannelWidth() / MHz(20)))
     {
         NS_LOG_INFO("Received signal too weak to process: "
-                    << totalRxPower << " W"
-                    << (totalRxPower > Watt_u{0.0}
-                            ? " (" + std::to_string(WToDbm(totalRxPower)) + " dBm)"
+                    << totalRxPower.value() << " W"
+                    << (totalRxPower > Watt(0.0)
+                            ? " (" + std::to_string(Dbm_t(totalRxPower).GetDbm()) + " dBm)"
                             : ""));
         m_interference->Add(ppdu, rxDuration, rxPowers, GetCurrentFrequencyRange());
         SwitchMaybeToCcaBusy(nullptr);
@@ -691,14 +691,14 @@ SpectrumWifiPhy::Transmit(Ptr<WifiSpectrumSignalParameters> txParams)
     m_currentSpectrumPhyInterface->StartTx(txParams);
 }
 
-MHz_u
-SpectrumWifiPhy::GetGuardBandwidth(MHz_u currentChannelWidth) const
+MHz_t
+SpectrumWifiPhy::GetGuardBandwidth(MHz_t currentChannelWidth) const
 {
-    MHz_u guardBandwidth{0};
-    if (currentChannelWidth == MHz_u{22})
+    MHz_t guardBandwidth{0};
+    if (currentChannelWidth == MHz(22))
     {
         // handle case of DSSS transmission
-        guardBandwidth = MHz_u{10};
+        guardBandwidth = MHz(10);
     }
     else
     {
@@ -714,9 +714,9 @@ SpectrumWifiPhy::GetGuardBandwidth(MHz_u currentChannelWidth) const
 }
 
 uint32_t
-SpectrumWifiPhy::GetNumBandsBetweenSegments(const std::vector<MHz_u>& centerFrequencies,
-                                            MHz_u totalWidth,
-                                            Hz_u subcarrierSpacing)
+SpectrumWifiPhy::GetNumBandsBetweenSegments(const std::vector<MHz_t>& centerFrequencies,
+                                            MHz_t totalWidth,
+                                            Hz_t subcarrierSpacing)
 {
     const auto numSegments = centerFrequencies.size();
     NS_ABORT_MSG_IF(numSegments > 2, "Only 2 non-contiguous frequency segments are supported");
@@ -735,13 +735,13 @@ SpectrumWifiPhy::GetNumBandsBetweenSegments(const std::vector<MHz_u>& centerFreq
 
 WifiSpectrumBandInfo
 SpectrumWifiPhy::GetBandForInterface(Ptr<WifiSpectrumPhyInterface> spectrumPhyInterface,
-                                     MHz_u bandWidth,
+                                     MHz_t bandWidth,
                                      uint8_t bandIndex /* = 0 */)
 {
     const auto channelWidth = spectrumPhyInterface->GetChannelWidth();
     NS_ASSERT_MSG(bandWidth <= channelWidth,
-                  "Bandwidth (" << bandWidth << ") cannot exceed total operating channel width ("
-                                << channelWidth << ")");
+                  "Bandwidth (" << bandWidth.GetMHz() << ") cannot exceed total operating channel width ("
+                                << channelWidth.GetMHz() << ")");
     const auto subcarrierSpacing = GetSubcarrierSpacing();
     WifiSpectrumBandInfo bandInfo;
     std::size_t numSegments = 1;
@@ -798,7 +798,7 @@ SpectrumWifiPhy::GetBandForInterface(Ptr<WifiSpectrumPhyInterface> spectrumPhyIn
 }
 
 WifiSpectrumBandInfo
-SpectrumWifiPhy::GetBand(MHz_u bandWidth, uint8_t bandIndex /* = 0 */)
+SpectrumWifiPhy::GetBand(MHz_t bandWidth, uint8_t bandIndex /* = 0 */)
 {
     NS_ABORT_IF(!m_currentSpectrumPhyInterface);
     return GetBandForInterface(m_currentSpectrumPhyInterface, bandWidth, bandIndex);
@@ -824,7 +824,7 @@ SpectrumWifiPhy::ConvertIndicesToFrequenciesForInterface(
     return {Hz_u{startChannel->fc}, Hz_u{endChannel->fc}};
 }
 
-std::tuple<dBr_u, dBr_u, dBr_u>
+std::tuple<dBr_t, dBr_t, dBr_t>
 SpectrumWifiPhy::GetTxMaskRejectionParams() const
 {
     return std::make_tuple(m_txMaskInnerBandMinimumRejection,
@@ -846,15 +846,15 @@ SpectrumWifiPhy::GetSpectrumPhyInterfaces() const
 }
 
 Ptr<WifiSpectrumPhyInterface>
-SpectrumWifiPhy::GetInterfaceCoveringChannelBand(MHz_u frequency, MHz_u width) const
+SpectrumWifiPhy::GetInterfaceCoveringChannelBand(MHz_t frequency, MHz_t width) const
 {
     const auto lowFreq = frequency - (width / 2);
     const auto highFreq = frequency + (width / 2);
     const auto it = std::find_if(m_spectrumPhyInterfaces.cbegin(),
                                  m_spectrumPhyInterfaces.cend(),
                                  [lowFreq, highFreq](const auto& item) {
-                                     return ((lowFreq >= item.first.minFrequency) &&
-                                             (highFreq <= item.first.maxFrequency));
+                                     return ((lowFreq.GetMHz() >= item.first.minFrequency) &&
+                                             (highFreq.GetMHz() <= item.first.maxFrequency));
                                  });
     if (it == std::end(m_spectrumPhyInterfaces))
     {

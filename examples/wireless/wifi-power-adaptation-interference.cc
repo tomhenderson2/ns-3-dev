@@ -64,6 +64,8 @@
 #include "ns3/yans-wifi-channel.h"
 #include "ns3/yans-wifi-helper.h"
 
+#include "ns3/units.h"
+
 using namespace ns3;
 
 NS_LOG_COMPONENT_DEFINE("PowerAdaptationInterference");
@@ -197,7 +199,7 @@ class NodeStatistics
      */
     Time GetCalcTxTime(DataRate rate);
 
-    std::map<Mac48Address, dBm_u> m_currentPower;   //!< Current Tx power for each sender.
+    std::map<Mac48Address, dBm_t> m_currentPower;   //!< Current Tx power for each sender.
     std::map<Mac48Address, DataRate> m_currentRate; //!< Current Tx rate for each sender.
     uint32_t m_bytesTotal;                          //!< Number of received bytes.
     double m_totalEnergy;                           //!< Energy used.
@@ -232,7 +234,7 @@ NodeStatistics::NodeStatistics(NetDeviceContainer aps, NetDeviceContainer stas)
         Ptr<NetDevice> staDevice = stas.Get(j);
         Ptr<WifiNetDevice> wifiStaDevice = DynamicCast<WifiNetDevice>(staDevice);
         Mac48Address addr = wifiStaDevice->GetMac()->GetAddress();
-        m_currentPower[addr] = power;
+        m_currentPower[addr] = dBm_t{power};
         m_currentRate[addr] = dataRate;
     }
     m_currentRate[Mac48Address("ff:ff:ff:ff:ff:ff")] = dataRate;
@@ -294,7 +296,7 @@ NodeStatistics::PhyCallback(std::string path, Ptr<const Packet> packet, double p
     if (head.GetType() == WIFI_MAC_DATA)
     {
         const auto txTimeSeconds = GetCalcTxTime(m_currentRate[dest]).GetSeconds();
-        m_totalEnergy += DbmToW(m_currentPower[dest]) * txTimeSeconds;
+        m_totalEnergy += Watt_t(m_currentPower[dest]).to<double>() * txTimeSeconds;
         m_totalTime += txTimeSeconds;
     }
 }
@@ -302,7 +304,7 @@ NodeStatistics::PhyCallback(std::string path, Ptr<const Packet> packet, double p
 void
 NodeStatistics::PowerCallback(std::string path, double oldPower, double newPower, Mac48Address dest)
 {
-    m_currentPower[dest] = dBm_u{newPower};
+    m_currentPower[dest] = dBm_t{newPower};
 }
 
 void
@@ -445,8 +447,8 @@ main(int argc, char* argv[])
 {
     // LogComponentEnable("ConstantRateWifiManager", LOG_LEVEL_FUNCTION);
 
-    dBm_u maxPower{17};
-    dBm_u minPower{0};
+    dBm_t maxPower{17};
+    dBm_t minPower{0};
     uint32_t powerLevels{18};
 
     uint32_t rtsThreshold{2346};
@@ -467,8 +469,8 @@ main(int argc, char* argv[])
     cmd.AddValue("rtsThreshold", "RTS threshold", rtsThreshold);
     cmd.AddValue("outputFileName", "Output filename", outputFileName);
     cmd.AddValue("simuTime", "Total simulation time (sec)", simuTime);
-    cmd.AddValue("maxPower", "Maximum available transmission level (dbm).", maxPower);
-    cmd.AddValue("minPower", "Minimum available transmission level (dbm).", minPower);
+    cmd.AddValue("maxPower", "Maximum available transmission level (dbm).", MakeDoubleAccessor(&maxPower));
+    cmd.AddValue("minPower", "Minimum available transmission level (dbm).", MakeDoubleAccessor(&minPower));
     cmd.AddValue("powerLevels",
                  "Number of transmission power levels available between "
                  "TxPowerStart and TxPowerEnd included.",
@@ -507,8 +509,8 @@ main(int argc, char* argv[])
     wifi.SetRemoteStationManager("ns3::AarfWifiManager",
                                  "RtsCtsThreshold",
                                  UintegerValue(rtsThreshold));
-    wifiPhy.Set("TxPowerStart", DoubleValue(maxPower));
-    wifiPhy.Set("TxPowerEnd", DoubleValue(maxPower));
+    wifiPhy.Set("TxPowerStart", DoubleValue(maxPower.to<double>()));
+    wifiPhy.Set("TxPowerEnd", DoubleValue(maxPower.to<double>()));
 
     Ssid ssid = Ssid("AP0");
     wifiMac.SetType("ns3::StaWifiMac",
@@ -528,8 +530,8 @@ main(int argc, char* argv[])
                                  UintegerValue(powerLevels - 1),
                                  "RtsCtsThreshold",
                                  UintegerValue(rtsThreshold));
-    wifiPhy.Set("TxPowerStart", DoubleValue(minPower));
-    wifiPhy.Set("TxPowerEnd", DoubleValue(maxPower));
+    wifiPhy.Set("TxPowerStart", DoubleValue(minPower.to<double>()));
+    wifiPhy.Set("TxPowerEnd", DoubleValue(maxPower.to<double>()));
     wifiPhy.Set("TxPowerLevels", UintegerValue(powerLevels));
 
     ssid = Ssid("AP0");

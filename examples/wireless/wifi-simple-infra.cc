@@ -82,6 +82,8 @@
 #include "ns3/yans-wifi-channel.h"
 #include "ns3/yans-wifi-helper.h"
 
+#include "ns3/units.h"
+
 using namespace ns3;
 
 NS_LOG_COMPONENT_DEFINE("WifiSimpleInfra");
@@ -132,7 +134,7 @@ int
 main(int argc, char* argv[])
 {
     std::string phyMode{"DsssRate1Mbps"};
-    dBm_u rss{-80};
+    dBm_t rss{-80};
     uint32_t packetSize{1000}; // bytes
     uint32_t numPackets{1};
     Time interval{"1s"};
@@ -140,7 +142,7 @@ main(int argc, char* argv[])
 
     CommandLine cmd(__FILE__);
     cmd.AddValue("phyMode", "Wifi Phy mode", phyMode);
-    cmd.AddValue("rss", "received signal strength", rss);
+    cmd.AddValue("rss", "received signal strength", MakeDoubleAccessor(&rss));
     cmd.AddValue("packetSize", "size of application packet sent", packetSize);
     cmd.AddValue("numPackets", "number of packets generated", numPackets);
     cmd.AddValue("interval", "interval between packets", interval);
@@ -172,7 +174,7 @@ main(int argc, char* argv[])
     wifiChannel.SetPropagationDelay("ns3::ConstantSpeedPropagationDelayModel");
     // The below FixedRssLossModel will cause the rss to be fixed regardless
     // of the distance between the two stations, and the transmit power
-    wifiChannel.AddPropagationLoss("ns3::FixedRssLossModel", "Rss", DoubleValue(rss));
+    wifiChannel.AddPropagationLoss("ns3::FixedRssLossModel", "Rss", DoubleValue(rss.to<double>()));
     wifiPhy.SetChannel(wifiChannel.Create());
 
     // Add a mac and disable rate control
@@ -226,7 +228,7 @@ main(int argc, char* argv[])
     wifiPhy.EnablePcap("wifi-simple-infra", devices);
 
     // Output what we are doing
-    std::cout << "Testing " << numPackets << " packets sent with receiver rss " << rss << std::endl;
+    std::cout << "Testing " << numPackets << " packets sent with receiver rss " << rss.to<double>() << std::endl;
 
     Simulator::ScheduleWithContext(source->GetNode()->GetId(),
                                    Seconds(1),

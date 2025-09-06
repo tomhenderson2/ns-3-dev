@@ -93,6 +93,8 @@
 #include "ns3/string.h"
 #include "ns3/wifi-net-device.h"
 
+#include "ns3/units.h"
+
 using namespace ns3;
 
 std::vector<uint32_t> bytesReceived(4);
@@ -149,21 +151,21 @@ main(int argc, char* argv[])
     meter_u d1{30.0};
     meter_u d2{30.0};
     meter_u d3{150.0};
-    dBm_u powSta1{10.0};
-    dBm_u powSta2{10.0};
-    dBm_u powAp1{21.0};
-    dBm_u powAp2{21.0};
-    dBm_u ccaEdTrSta1{-62};
-    dBm_u ccaEdTrSta2{-62};
-    dBm_u ccaEdTrAp1{-62};
-    dBm_u ccaEdTrAp2{-62};
-    dBm_u minimumRssi{-82};
+    dBm_t powSta1{10.0};
+    dBm_t powSta2{10.0};
+    dBm_t powAp1{21.0};
+    dBm_t powAp2{21.0};
+    dBm_t ccaEdTrSta1{-62};
+    dBm_t ccaEdTrSta2{-62};
+    dBm_t ccaEdTrAp1{-62};
+    dBm_t ccaEdTrAp2{-62};
+    dBm_t minimumRssi{-82};
     int channelWidth{20};       // MHz
     uint32_t payloadSize{1500}; // bytes
     uint32_t mcs{0};            // MCS value
     Time interval{"1ms"};
     bool enableObssPd{true};
-    dBm_u obssPdThreshold{-72.0};
+    dBm_t obssPdThreshold{-72.0};
 
     CommandLine cmd(__FILE__);
     cmd.AddValue("duration", "Duration of simulation", duration);
@@ -172,19 +174,19 @@ main(int argc, char* argv[])
     cmd.AddValue("d1", "Distance between STA1 and AP1 (m)", d1);
     cmd.AddValue("d2", "Distance between STA2 and AP2 (m)", d2);
     cmd.AddValue("d3", "Distance between AP1 and AP2 (m)", d3);
-    cmd.AddValue("powSta1", "Power of STA1 (dBm)", powSta1);
-    cmd.AddValue("powSta2", "Power of STA2 (dBm)", powSta2);
-    cmd.AddValue("powAp1", "Power of AP1 (dBm)", powAp1);
-    cmd.AddValue("powAp2", "Power of AP2 (dBm)", powAp2);
-    cmd.AddValue("ccaEdTrSta1", "CCA-ED Threshold of STA1 (dBm)", ccaEdTrSta1);
-    cmd.AddValue("ccaEdTrSta2", "CCA-ED Threshold of STA2 (dBm)", ccaEdTrSta2);
-    cmd.AddValue("ccaEdTrAp1", "CCA-ED Threshold of AP1 (dBm)", ccaEdTrAp1);
-    cmd.AddValue("ccaEdTrAp2", "CCA-ED Threshold of AP2 (dBm)", ccaEdTrAp2);
+    cmd.AddValue("powSta1", "Power of STA1 (dBm)", MakeDoubleAccessor(&powSta1));
+    cmd.AddValue("powSta2", "Power of STA2 (dBm)", MakeDoubleAccessor(&powSta2));
+    cmd.AddValue("powAp1", "Power of AP1 (dBm)", MakeDoubleAccessor(&powAp1));
+    cmd.AddValue("powAp2", "Power of AP2 (dBm)", MakeDoubleAccessor(&powAp2));
+    cmd.AddValue("ccaEdTrSta1", "CCA-ED Threshold of STA1 (dBm)", MakeDoubleAccessor(&ccaEdTrSta1));
+    cmd.AddValue("ccaEdTrSta2", "CCA-ED Threshold of STA2 (dBm)", MakeDoubleAccessor(&ccaEdTrSta2));
+    cmd.AddValue("ccaEdTrAp1", "CCA-ED Threshold of AP1 (dBm)", MakeDoubleAccessor(&ccaEdTrAp1));
+    cmd.AddValue("ccaEdTrAp2", "CCA-ED Threshold of AP2 (dBm)", MakeDoubleAccessor(&ccaEdTrAp2));
     cmd.AddValue("minimumRssi",
                  "Minimum RSSI for the ThresholdPreambleDetectionModel",
-                 minimumRssi);
+                 MakeDoubleAccessor(&minimumRssi));
     cmd.AddValue("channelWidth", "Bandwidth of the channel in MHz [20, 40, or 80]", channelWidth);
-    cmd.AddValue("obssPdThreshold", "Threshold for the OBSS PD Algorithm", obssPdThreshold);
+    cmd.AddValue("obssPdThreshold", "Threshold for the OBSS PD Algorithm", MakeDoubleAccessor(&obssPdThreshold));
     cmd.AddValue("mcs", "The constant MCS value to transmit HE PPDUs", mcs);
     cmd.Parse(argc, argv);
 
@@ -224,7 +226,7 @@ main(int argc, char* argv[])
     }
     spectrumPhy.SetPreambleDetectionModel("ns3::ThresholdPreambleDetectionModel",
                                           "MinimumRssi",
-                                          DoubleValue(minimumRssi));
+                                          DoubleValue(minimumRssi.to<double>()));
 
     WifiHelper wifi;
     wifi.SetStandard(WIFI_STANDARD_80211ax);
@@ -232,7 +234,7 @@ main(int argc, char* argv[])
     {
         wifi.SetObssPdAlgorithm("ns3::ConstantObssPdAlgorithm",
                                 "ObssPdLevel",
-                                DoubleValue(obssPdThreshold));
+                                DoubleValue(obssPdThreshold.to<double>()));
     }
 
     WifiMacHelper mac;
@@ -244,18 +246,18 @@ main(int argc, char* argv[])
                                  "ControlMode",
                                  StringValue(oss.str()));
 
-    spectrumPhy.Set("TxPowerStart", DoubleValue(powSta1));
-    spectrumPhy.Set("TxPowerEnd", DoubleValue(powSta1));
-    spectrumPhy.Set("CcaEdThreshold", DoubleValue(ccaEdTrSta1));
+    spectrumPhy.Set("TxPowerStart", DoubleValue(powSta1.to<double>()));
+    spectrumPhy.Set("TxPowerEnd", DoubleValue(powSta1.to<double>()));
+    spectrumPhy.Set("CcaEdThreshold", DoubleValue(ccaEdTrSta1.to<double>()));
     spectrumPhy.Set("RxSensitivity", DoubleValue(-92.0));
 
     Ssid ssidA = Ssid("A");
     mac.SetType("ns3::StaWifiMac", "Ssid", SsidValue(ssidA));
     NetDeviceContainer staDeviceA = wifi.Install(spectrumPhy, mac, wifiStaNodes.Get(0));
 
-    spectrumPhy.Set("TxPowerStart", DoubleValue(powAp1));
-    spectrumPhy.Set("TxPowerEnd", DoubleValue(powAp1));
-    spectrumPhy.Set("CcaEdThreshold", DoubleValue(ccaEdTrAp1));
+    spectrumPhy.Set("TxPowerStart", DoubleValue(powAp1.to<double>()));
+    spectrumPhy.Set("TxPowerEnd", DoubleValue(powAp1.to<double>()));
+    spectrumPhy.Set("CcaEdThreshold", DoubleValue(ccaEdTrAp1.to<double>()));
     spectrumPhy.Set("RxSensitivity", DoubleValue(-92.0));
 
     mac.SetType("ns3::ApWifiMac", "Ssid", SsidValue(ssidA));
@@ -268,18 +270,18 @@ main(int argc, char* argv[])
         apDevice->GetHeConfiguration()->SetAttribute("BssColor", UintegerValue(1));
     }
 
-    spectrumPhy.Set("TxPowerStart", DoubleValue(powSta2));
-    spectrumPhy.Set("TxPowerEnd", DoubleValue(powSta2));
-    spectrumPhy.Set("CcaEdThreshold", DoubleValue(ccaEdTrSta2));
+    spectrumPhy.Set("TxPowerStart", DoubleValue(powSta2.to<double>()));
+    spectrumPhy.Set("TxPowerEnd", DoubleValue(powSta2.to<double>()));
+    spectrumPhy.Set("CcaEdThreshold", DoubleValue(ccaEdTrSta2.to<double>()));
     spectrumPhy.Set("RxSensitivity", DoubleValue(-92.0));
 
     Ssid ssidB = Ssid("B");
     mac.SetType("ns3::StaWifiMac", "Ssid", SsidValue(ssidB));
     NetDeviceContainer staDeviceB = wifi.Install(spectrumPhy, mac, wifiStaNodes.Get(1));
 
-    spectrumPhy.Set("TxPowerStart", DoubleValue(powAp2));
-    spectrumPhy.Set("TxPowerEnd", DoubleValue(powAp2));
-    spectrumPhy.Set("CcaEdThreshold", DoubleValue(ccaEdTrAp2));
+    spectrumPhy.Set("TxPowerStart", DoubleValue(powAp2.to<double>()));
+    spectrumPhy.Set("TxPowerEnd", DoubleValue(powAp2.to<double>()));
+    spectrumPhy.Set("CcaEdThreshold", DoubleValue(ccaEdTrAp2.to<double>()));
     spectrumPhy.Set("RxSensitivity", DoubleValue(-92.0));
 
     mac.SetType("ns3::ApWifiMac", "Ssid", SsidValue(ssidB));

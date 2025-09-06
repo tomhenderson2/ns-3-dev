@@ -59,6 +59,8 @@
 #include "ns3/wifi-net-device.h"
 #include "ns3/yans-wifi-helper.h"
 
+#include "ns3/units.h"
+
 using namespace ns3;
 
 NS_LOG_COMPONENT_DEFINE("WifiManagerExample");
@@ -94,7 +96,7 @@ RateChange(uint64_t oldVal, uint64_t newVal)
 /// Step structure
 struct Step
 {
-    dBm_u stepSize;  ///< step size
+    dBm_t stepSize;  ///< step size
     double stepTime; ///< step size in seconds
 };
 
@@ -123,8 +125,8 @@ struct StandardInfo
                  WifiStandard standard,
                  WifiPhyBand band,
                  MHz_u width,
-                 dB_u snrLow,
-                 dB_u snrHigh,
+                 dB_t snrLow,
+                 dB_t snrHigh,
                  double xMin,
                  double xMax,
                  double yMax)
@@ -144,8 +146,8 @@ struct StandardInfo
     WifiStandard m_standard; ///< standard
     WifiPhyBand m_band;      ///< PHY band
     MHz_u m_width;           ///< channel width
-    dB_u m_snrLow;           ///< lowest SNR
-    dB_u m_snrHigh;          ///< highest SNR
+    dB_t m_snrLow;           ///< lowest SNR
+    dB_t m_snrHigh;          ///< highest SNR
     double m_xMin;           ///< X minimum
     double m_xMax;           ///< X maximum
     double m_yMax;           ///< Y maximum
@@ -164,21 +166,21 @@ struct StandardInfo
 void
 ChangeSignalAndReportRate(Ptr<FixedRssLossModel> rssModel,
                           Step step,
-                          dBm_u rss,
-                          dBm_u noise,
+                          dBm_t rss,
+                          dBm_t noise,
                           Gnuplot2dDataset& rateDataset,
                           Gnuplot2dDataset& actualDataset)
 {
-    NS_LOG_FUNCTION(rssModel << step.stepSize << step.stepTime << rss);
-    dB_u snr{rss - noise};
-    rateDataset.Add(snr, g_intervalRate / 1e6);
+    NS_LOG_FUNCTION(rssModel << step.stepSize.to<double>() << step.stepTime << rss.to<double>());
+    dB_t snr = rss - noise;
+    rateDataset.Add(snr.to<double>(), g_intervalRate / 1e6);
     // Calculate received rate since last interval
     double currentRate = ((g_intervalBytes * 8) / step.stepTime) / 1e6; // Mb/s
-    actualDataset.Add(snr, currentRate);
-    rssModel->SetRss(rss - step.stepSize);
+    actualDataset.Add(snr.to<double>(), currentRate);
+    rssModel->SetRss((rss - step.stepSize).to<double>());
     NS_LOG_INFO("At time " << Simulator::Now().As(Time::S) << "; selected rate "
                            << (g_intervalRate / 1e6) << "; observed rate " << currentRate
-                           << "; setting new power to " << rss - step.stepSize);
+                           << "; setting new power to " << (rss - step.stepSize).to<double>());
     g_intervalBytes = 0;
     Simulator::Schedule(Seconds(step.stepTime),
                         &ChangeSignalAndReportRate,
@@ -198,7 +200,7 @@ main(int argc, char* argv[])
     uint32_t steps;
     uint32_t rtsThreshold = 999999; // disabled even for large A-MPDU
     uint32_t maxAmpduSize = 65535;
-    dBm_u stepSize{1};
+    dBm_t stepSize{1};
     double stepTime = 1;        // seconds
     uint32_t packetSize = 1024; // bytes
     bool broadcast = false;
@@ -228,7 +230,7 @@ main(int argc, char* argv[])
                  maxRetryCount);
     cmd.AddValue("rtsThreshold", "RTS threshold", rtsThreshold);
     cmd.AddValue("maxAmpduSize", "Max A-MPDU size", maxAmpduSize);
-    cmd.AddValue("stepSize", "Power between steps (dBm)", stepSize);
+    cmd.AddValue("stepSize", "Power between steps (dBm)", MakeDoubleAccessor(&stepSize));
     cmd.AddValue("stepTime", "Time on each step (seconds)", stepTime);
     cmd.AddValue("broadcast", "Send broadcast instead of unicast", broadcast);
     cmd.AddValue("serverChannelWidth",
@@ -392,8 +394,8 @@ main(int argc, char* argv[])
                      WIFI_STANDARD_80211a,
                      WIFI_PHY_BAND_5GHZ,
                      MHz_u{20},
-                     dB_u{3},
-                     dB_u{27},
+                     dB_t{3},
+                     dB_t{27},
                      0,
                      30,
                      60),

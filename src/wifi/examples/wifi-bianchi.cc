@@ -43,6 +43,8 @@
 #include "ns3/wifi-tx-stats-helper.h"
 #include "ns3/yans-wifi-helper.h"
 
+#include "ns3/units.h"
+
 #include <fstream>
 #include <iomanip>
 #include <vector>
@@ -2421,8 +2423,8 @@ class Experiment
             bool infra,
             uint16_t guardIntervalNs,
             meter_u distance,
-            dBm_u apTxPower,
-            dBm_u staTxPower,
+            dBm_t apTxPower,
+            dBm_t staTxPower,
             Time pktInterval);
 };
 
@@ -2442,8 +2444,8 @@ Experiment::Run(const WifiHelper& helper,
                 bool infra,
                 uint16_t guardIntervalNs,
                 meter_u distance,
-                dBm_u apTxPower,
-                dBm_u staTxPower,
+                dBm_t apTxPower,
+                dBm_t staTxPower,
                 Time pktInterval)
 {
     RngSeedManager::SetSeed(10);
@@ -2479,8 +2481,8 @@ Experiment::Run(const WifiHelper& helper,
                     TimeValue(MicroSeconds(beaconInterval)),
                     "Ssid",
                     SsidValue(ssid));
-        phy.Set("TxPowerStart", DoubleValue(apTxPower));
-        phy.Set("TxPowerEnd", DoubleValue(apTxPower));
+        phy.Set("TxPowerStart", DoubleValue(apTxPower.to<double>()));
+        phy.Set("TxPowerEnd", DoubleValue(apTxPower.to<double>()));
         devices = wifi.Install(phy, mac, wifiNodes.Get(0));
 
         mac.SetType("ns3::StaWifiMac",
@@ -2488,8 +2490,8 @@ Experiment::Run(const WifiHelper& helper,
                     UintegerValue(std::numeric_limits<uint32_t>::max()),
                     "Ssid",
                     SsidValue(ssid));
-        phy.Set("TxPowerStart", DoubleValue(staTxPower));
-        phy.Set("TxPowerEnd", DoubleValue(staTxPower));
+        phy.Set("TxPowerStart", DoubleValue(staTxPower.to<double>()));
+        phy.Set("TxPowerEnd", DoubleValue(staTxPower.to<double>()));
         for (uint32_t i = 1; i < nNodes; ++i)
         {
             devices.Add(wifi.Install(phy, mac, wifiNodes.Get(i)));
@@ -2498,8 +2500,8 @@ Experiment::Run(const WifiHelper& helper,
     else
     {
         mac.SetType("ns3::AdhocWifiMac");
-        phy.Set("TxPowerStart", DoubleValue(staTxPower));
-        phy.Set("TxPowerEnd", DoubleValue(staTxPower));
+        phy.Set("TxPowerStart", DoubleValue(staTxPower.to<double>()));
+        phy.Set("TxPowerEnd", DoubleValue(staTxPower.to<double>()));
         devices = wifi.Install(phy, mac, wifiNodes);
     }
 
@@ -2874,8 +2876,8 @@ main(int argc, char* argv[])
         1000; ///< The socket packet interval in microseconds (a higher value is needed to reach
               ///< saturation conditions as the channel bandwidth or the MCS increases)
     meter_u distance = 0.001; ///< The distance in meters between the AP and the STAs
-    dBm_u apTxPower{16};      ///< The transmit power of the AP (if infrastructure only)
-    dBm_u staTxPower{16};     ///< The transmit power of each STA (or all STAs if adhoc)
+    dBm_t apTxPower{16};      ///< The transmit power of the AP (if infrastructure only)
+    dBm_t staTxPower{16};     ///< The transmit power of each STA (or all STAs if adhoc)
 
     // Disable fragmentation and RTS/CTS
     Config::SetDefault("ns3::WifiRemoteStationManager::FragmentationThreshold",
@@ -2932,10 +2934,10 @@ main(int argc, char* argv[])
     cmd.AddValue("distance", "Set the distance in meters between the AP and the STAs", distance);
     cmd.AddValue("apTxPower",
                  "Set the transmit power of the AP in dBm (if infrastructure only)",
-                 apTxPower);
+                 MakeDoubleAccessor(&apTxPower));
     cmd.AddValue("staTxPower",
                  "Set the transmit power of each STA in dBm (or all STAs if adhoc)",
-                 staTxPower);
+                 MakeDoubleAccessor(&staTxPower));
     cmd.AddValue("pktInterval", "Set the socket packet interval in microseconds", pktInterval);
     cmd.Parse(argc, argv);
 

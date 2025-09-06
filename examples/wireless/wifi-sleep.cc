@@ -50,6 +50,8 @@
 #include "ns3/yans-wifi-channel.h"
 #include "ns3/yans-wifi-helper.h"
 
+#include "ns3/units.h"
+
 using namespace ns3;
 using namespace ns3::energy;
 
@@ -104,8 +106,8 @@ main(int argc, char* argv[])
     Time duration{"10s"};
     joule_u initialEnergy{7.5};
     volt_u voltage{3.0};
-    dBm_u txPowerStart{0.0};
-    dBm_u txPowerEnd{15.0};
+    dBm_t txPowerStart{0.0};
+    dBm_t txPowerEnd{15.0};
     uint32_t nTxPowerLevels{16};
     uint32_t txPowerLevel{0};
     ampere_u idleCurrent{0.273};
@@ -118,8 +120,8 @@ main(int argc, char* argv[])
     cmd.AddValue("duration", "duration of the experiment", duration);
     cmd.AddValue("initialEnergy", "Initial Energy (Joule) of each node", initialEnergy);
     cmd.AddValue("voltage", "Supply voltage (Joule)", voltage);
-    cmd.AddValue("txPowerStart", "Minimum available transmission level (dbm)", txPowerStart);
-    cmd.AddValue("txPowerEnd", "Maximum available transmission level (dbm)", txPowerEnd);
+    cmd.AddValue("txPowerStart", "Minimum available transmission level (dbm)", MakeDoubleAccessor(&txPowerStart));
+    cmd.AddValue("txPowerEnd", "Maximum available transmission level (dbm)", MakeDoubleAccessor(&txPowerEnd));
     cmd.AddValue("nTxPowerLevels",
                  "Number of transmission power levels available between txPowerStart and "
                  "txPowerEnd included",
@@ -142,8 +144,8 @@ main(int argc, char* argv[])
     wifi.SetStandard(WIFI_STANDARD_80211b);
 
     YansWifiPhyHelper wifiPhy;
-    wifiPhy.Set("TxPowerStart", DoubleValue(txPowerStart));
-    wifiPhy.Set("TxPowerEnd", DoubleValue(txPowerEnd));
+    wifiPhy.Set("TxPowerStart", DoubleValue(txPowerStart.to<double>()));
+    wifiPhy.Set("TxPowerEnd", DoubleValue(txPowerEnd.to<double>()));
     wifiPhy.Set("TxPowerLevels", UintegerValue(nTxPowerLevels));
 
     YansWifiChannelHelper wifiChannel = YansWifiChannelHelper::Default();
@@ -207,7 +209,7 @@ main(int argc, char* argv[])
 
     // compute the efficiency of the power amplifier (eta) assuming that the provided value for tx
     // current corresponds to the minimum tx power level
-    double eta = DbmToW(txPowerStart) / ((txCurrent - idleCurrent) * voltage);
+    double eta = Watt_t(txPowerStart).to<double>() / ((txCurrent - idleCurrent) * voltage);
 
     radioEnergyHelper.SetTxCurrentModel("ns3::LinearWifiTxCurrentModel",
                                         "Voltage",
